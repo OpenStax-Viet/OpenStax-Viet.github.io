@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nền Tảng Quản Lý Thời Gian — Tập 44: Xử Lý Email (lồng tiếng &amp; phụ đề tiếng Việt)</title>
+<style>
+:root{--ink:#21242c;--mut:#5f6b7a;--line:#d6d8da;--blue:#1865f2;--teal:#0b7285}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f7f8fa}
+main{max-width:960px;margin:auto;padding:22px 16px 60px}a{color:var(--blue)}
+h1{font-size:30px;line-height:1.25}video{width:100%;border-radius:14px;background:#000}
+.controls{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}.controls label{font-weight:700}
+select{padding:8px;border-radius:8px;border:1px solid var(--line);font-size:15px}
+.seg{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.seg.active{background:#e7f0fe}.tc{color:var(--teal);font-weight:700}.seg p{margin:0;line-height:1.55}
+.seg .en{grid-column:2;color:var(--mut)}.meta{color:var(--mut);line-height:1.6}
+</style></head><body><main>
+<p><a href="../index.html">← Nền Tảng Quản Lý Thời Gian (Time Management Fundamentals)</a> · <a href="../ep43/index.html">← Tập 43</a> <a href="../ep45/index.html">Tập 45 →</a></p>
+<h1>🎓 Tập 44 — Xử Lý Email (lồng tiếng &amp; phụ đề tiếng Việt)</h1>
+<p class="meta">Unit 10: Email · Lesson 44 · Processing email · 5 phút 8 giây.
+Chọn âm thanh và phụ đề: <b>Âm thanh</b> English gốc hoặc lồng tiếng Việt, <b>Phụ đề</b> Tắt / English / Tiếng Việt.</p>
+<video id="v" controls preload="metadata" playsinline>
+<source src="ep44.mp4" type="video/mp4">
+<track id="trk-en" kind="subtitles" srclang="en" label="English" src="ep44-en.vtt">
+<track id="trk-vi" kind="subtitles" srclang="vi" label="Tiếng Việt" src="ep44-vi.vtt" default>
+</video>
+<audio id="dub" src="ep44-vi-dub.mp3" preload="auto"></audio>
+<div class="controls">
+<label>🎧 Âm thanh <select id="audioSel"><option value="orig">English gốc</option><option value="vi" selected>Lồng tiếng Việt</option></select></label>
+<label>💬 Phụ đề <select id="subSel"><option value="off">Tắt</option><option value="en">English</option><option value="vi" selected>Tiếng Việt</option></select></label>
+</div>
+<h2>Bản ghi cuộn</h2>
+<div id="transcript">
+<div class="seg" data-t="0.27"><span class="tc">0:00</span><p class="vi">Bây giờ chúng ta đã sẵn sàng thực hiện một phần hướng dẫn ngắn.</p><p class="en">Now we&#x27;re ready to do a brief walkthrough.</p></div>
+<div class="seg" data-t="2.77"><span class="tc">0:02</span><p class="vi">Tôi sẽ cho bạn thấy cách xử lý một vài email ví dụ.</p><p class="en">I&#x27;m going to show you how to process a few example emails.</p></div>
+<div class="seg" data-t="6.41"><span class="tc">0:06</span><p class="vi">Email đầu tiên này là một bản tin mà tôi muốn nhận.</p><p class="en">This first email is a newsletter that I want to receive.</p></div>
+<div class="seg" data-t="9.71"><span class="tc">0:09</span><p class="vi">Tôi sẽ tự hỏi mình, bước tiếp theo là gì?</p><p class="en">I&#x27;m going to ask myself, what is the next step?</p></div>
+<div class="seg" data-t="12.75"><span class="tc">0:12</span><p class="vi">Bước tiếp theo là tạo quy tắc.</p><p class="en">The next step is to create the rule.</p></div>
+<div class="seg" data-t="15.39"><span class="tc">0:15</span><p class="vi">Khi nào việc đó sẽ được thực hiện?</p><p class="en">When will it be done?</p></div>
+<div class="seg" data-t="16.87"><span class="tc">0:16</span><p class="vi">Ngay bây giờ, vì việc đó mất năm phút hoặc ít hơn.</p><p class="en">Right now, because it&#x27;s five minutes or less.</p></div>
+<div class="seg" data-t="19.75"><span class="tc">0:19</span><p class="vi">Và nơi lưu của nó là ở đâu?</p><p class="en">And where is its home?</p></div>
+<div class="seg" data-t="22.15"><span class="tc">0:22</span><p class="vi">Hãy trả lời điều đó bằng cách tạo quy tắc.</p><p class="en">Let&#x27;s answer that by creating the rule.</p></div>
+<div class="seg" data-t="24.75"><span class="tc">0:24</span><p class="vi">Tôi sẽ nhấp chuột phải và chọn Tạo Quy Tắc.</p><p class="en">I&#x27;ll right-click and select Create Rule.</p></div>
+<div class="seg" data-t="27.79"><span class="tc">0:27</span><p class="vi">Tôi sẽ chọn mỗi khi đó là email từ người này,</p><p class="en">I&#x27;ll select whenever it&#x27;s an email from this person,</p></div>
+<div class="seg" data-t="31.31"><span class="tc">0:31</span><p class="vi">di chuyển các mục vào thư mục này.</p><p class="en">move the items to this folder.</p></div>
+<div class="seg" data-t="33.91"><span class="tc">0:33</span><p class="vi">Và sau đó tôi sẽ tạo một thư mục dưới mục tài nguyên có tên là Bản Tin.</p><p class="en">And then I&#x27;ll create a folder under resource called Newsletters.</p></div>
+<div class="seg" data-t="42.09"><span class="tc">0:42</span><p class="vi">Tôi sẽ nhấp OK, nhấp Có cho tất cả email trong thư mục.</p><p class="en">I&#x27;ll click OK, click Yes to all emails in the folder.</p></div>
+<div class="seg" data-t="46.65"><span class="tc">0:46</span><p class="vi">Và thế là tôi đã tạo xong quy tắc.</p><p class="en">And there, I&#x27;ve created the rule.</p></div>
+<div class="seg" data-t="48.41"><span class="tc">0:48</span><p class="vi">Nó đã được xử lý.</p><p class="en">It&#x27;s processed.</p></div>
+<div class="seg" data-t="49.77"><span class="tc">0:49</span><p class="vi">Hãy xử lý một email khác.</p><p class="en">Let&#x27;s do another email.</p></div>
+<div class="seg" data-t="51.33"><span class="tc">0:51</span><p class="vi">Đây là một email từ Judith hỏi tôi</p><p class="en">Here&#x27;s an email from Judith asking me</p></div>
+<div class="seg" data-t="54.01"><span class="tc">0:54</span><p class="vi">liệu tôi có thể tham dự một cuộc hẹn vào tuần tới không.</p><p class="en">if I can attend an appointment next week.</p></div>
+<div class="seg" data-t="57.05"><span class="tc">0:57</span><p class="vi">Vì vậy tôi tự hỏi mình câu hỏi, bước tiếp theo là gì?</p><p class="en">So I ask myself the question, what is the next step?</p></div>
+<div class="seg" data-t="61.21"><span class="tc">1:01</span><p class="vi">Bước tiếp theo là tôi kiểm tra lịch của mình</p><p class="en">The next step is I check my calendar</p></div>
+<div class="seg" data-t="63.61"><span class="tc">1:03</span><p class="vi">và xem liệu tôi có rảnh không.</p><p class="en">and see if I&#x27;m available.</p></div>
+<div class="seg" data-t="65.29"><span class="tc">1:05</span><p class="vi">Khi nào việc đó sẽ được thực hiện?</p><p class="en">When will it be done?</p></div>
+<div class="seg" data-t="66.61"><span class="tc">1:06</span><p class="vi">Chà, tôi có thể kiểm tra lịch của mình trong năm phút hoặc ít hơn không?</p><p class="en">Well, can I check my calendar in five minutes or less?</p></div>
+<div class="seg" data-t="69.97"><span class="tc">1:09</span><p class="vi">Có, tất nhiên là tôi có thể.</p><p class="en">Yes, of course I can.</p></div>
+<div class="seg" data-t="71.33"><span class="tc">1:11</span><p class="vi">Vì vậy tôi mở lịch của mình ra và xem.</p><p class="en">So I open up my calendar and take a look.</p></div>
+<div class="seg" data-t="73.77"><span class="tc">1:13</span><p class="vi">Thời gian họ đề xuất sẽ không phù hợp với tôi.</p><p class="en">The time they suggested will not work for me.</p></div>
+<div class="seg" data-t="76.49"><span class="tc">1:16</span><p class="vi">Tôi có một lịch trùng.</p><p class="en">I have a conflict.</p></div>
+<div class="seg" data-t="77.73"><span class="tc">1:17</span><p class="vi">Vì vậy tôi cần bắt đầu lại hệ thống xử lý từ đầu.</p><p class="en">So I need to start the processing system over again.</p></div>
+<div class="seg" data-t="81.17"><span class="tc">1:21</span><p class="vi">Bước tiếp theo là gì?</p><p class="en">What&#x27;s the next step?</p></div>
+<div class="seg" data-t="82.77"><span class="tc">1:22</span><p class="vi">Gửi thư trả lời cho họ đề xuất một thời gian mới.</p><p class="en">Send a reply to them proposing a new time.</p></div>
+<div class="seg" data-t="85.45"><span class="tc">1:25</span><p class="vi">Khi nào việc đó sẽ được thực hiện?</p><p class="en">When will it be done?</p></div>
+<div class="seg" data-t="86.73"><span class="tc">1:26</span><p class="vi">Chà, việc đó có thể được thực hiện ngay bây giờ vì nó có thể được</p><p class="en">Well, it can be done now because it can be</p></div>
+<div class="seg" data-t="88.89"><span class="tc">1:28</span><p class="vi">thực hiện trong năm phút hoặc ít hơn.</p><p class="en">done in five minutes or less.</p></div>
+<div class="seg" data-t="91.09"><span class="tc">1:31</span><p class="vi">Và nơi lưu của nó là ở đâu?</p><p class="en">And where is its home?</p></div>
+<div class="seg" data-t="93.01"><span class="tc">1:33</span><p class="vi">Khi tôi xử lý xong, tôi sẽ đưa nó vào thư mục tài nguyên.</p><p class="en">When I&#x27;m done with it, I&#x27;ll put it in the resource folder.</p></div>
+<div class="seg" data-t="96.13"><span class="tc">1:36</span><p class="vi">Vì vậy tôi gửi thư trả lời nói rằng, đây là thời gian</p><p class="en">So I send a reply saying, here is the time</p></div>
+<div class="seg" data-t="99.05"><span class="tc">1:39</span><p class="vi">mà tôi sẽ rảnh.</p><p class="en">that I&#x27;ll be available.</p></div>
+<div class="seg" data-t="100.85"><span class="tc">1:40</span><p class="vi">Và sau đó tôi nhấn Gửi.</p><p class="en">And then I hit Send.</p></div>
+<div class="seg" data-t="102.69"><span class="tc">1:42</span><p class="vi">Và bây giờ tôi đã xử lý xong email đó.</p><p class="en">And now I&#x27;m done with that email.</p></div>
+<div class="seg" data-t="104.73"><span class="tc">1:44</span><p class="vi">Vì vậy tôi có thể kéo và thả nó vào mục tài nguyên.</p><p class="en">So I can drag and drop it into resource.</p></div>
+<div class="seg" data-t="107.85"><span class="tc">1:47</span><p class="vi">Nhưng trước khi làm điều đó, hãy tưởng tượng</p><p class="en">But before I do that, let&#x27;s imagine</p></div>
+<div class="seg" data-t="110.77"><span class="tc">1:50</span><p class="vi">cuộc họp này với Judith thực sự quan trọng đối với tôi.</p><p class="en">it&#x27;s really important that I have this meeting with Judith.</p></div>
+<div class="seg" data-t="114.53"><span class="tc">1:54</span><p class="vi">Hãy nói rằng tôi phải theo dõi tiếp</p><p class="en">Let&#x27;s say that I have to follow up</p></div>
+<div class="seg" data-t="116.41"><span class="tc">1:56</span><p class="vi">và đảm bảo cuộc họp diễn ra.</p><p class="en">and make sure that the meeting takes place.</p></div>
+<div class="seg" data-t="119.01"><span class="tc">1:59</span><p class="vi">Trong trường hợp đó, có một bước tiếp theo sau bước này, đúng không?</p><p class="en">In that case, there is a next step after this, right?</p></div>
+<div class="seg" data-t="122.41"><span class="tc">2:02</span><p class="vi">Vì vậy điều tôi sẽ làm là lấy email này</p><p class="en">So what I&#x27;m going to do is take this email</p></div>
+<div class="seg" data-t="124.85"><span class="tc">2:04</span><p class="vi">và tạo một nhiệm vụ cho mình bằng cách sao chép và dán</p><p class="en">and create a task for myself by copying and pasting</p></div>
+<div class="seg" data-t="128.33"><span class="tc">2:08</span><p class="vi">các chi tiết từ email.</p><p class="en">the details from the email.</p></div>
+<div class="seg" data-t="130.37"><span class="tc">2:10</span><p class="vi">Vì vậy tôi sao chép tất cả thông tin từ email.</p><p class="en">So I copy all the information from the email.</p></div>
+<div class="seg" data-t="134.57"><span class="tc">2:14</span><p class="vi">Và sau đó tôi mở một nhiệm vụ và dán thông tin đó</p><p class="en">And then I open up a task and paste that</p></div>
+<div class="seg" data-t="137.89"><span class="tc">2:17</span><p class="vi">vào phần ghi chú của nhiệm vụ đó.</p><p class="en">into the notes of that task.</p></div>
+<div class="seg" data-t="140.33"><span class="tc">2:20</span><p class="vi">Nhân tiện, trong Outlook, tất cả những gì tôi phải làm với email đó</p><p class="en">By the way, in Outlook, all I have to do with that email</p></div>
+<div class="seg" data-t="143.93"><span class="tc">2:23</span><p class="vi">là kéo và thả nó vào nút Nhiệm Vụ.</p><p class="en">is drag and drop it to the Tasks button.</p></div>
+<div class="seg" data-t="147.25"><span class="tc">2:27</span><p class="vi">Và điều đó sẽ cho tôi kết quả tương tự.</p><p class="en">And that will get me the same result.</p></div>
+<div class="seg" data-t="149.85"><span class="tc">2:29</span><p class="vi">Sau đó tôi nhập dòng tiêu đề.</p><p class="en">Then I type in the subject line.</p></div>
+<div class="seg" data-t="152.17"><span class="tc">2:32</span><p class="vi">Tôi đang chờ thư trả lời của Judith về cuộc họp.</p><p class="en">I&#x27;m waiting for Judith&#x27;s reply on the meeting.</p></div>
+<div class="seg" data-t="154.97"><span class="tc">2:34</span><p class="vi">Cuối cùng, tôi có câu trả lời cho câu hỏi nơi lưu của nó là ở đâu?</p><p class="en">Finally, I have the answer to where is its home?</p></div>
+<div class="seg" data-t="159.13"><span class="tc">2:39</span><p class="vi">Tôi sẽ đặt lời nhắc cho mình về ngày</p><p class="en">I&#x27;m going to put a reminder to myself of the date</p></div>
+<div class="seg" data-t="161.57"><span class="tc">2:41</span><p class="vi">và giờ mà tôi muốn nhận được phản hồi từ Judith.</p><p class="en">and time by which I want to hear back from Judith.</p></div>
+<div class="seg" data-t="165.01"><span class="tc">2:45</span><p class="vi">Cuối cùng, tôi phải trả lời</p><p class="en">Finally, I have to answer the</p></div>
+<div class="seg" data-t="167.25"><span class="tc">2:47</span><p class="vi">câu hỏi nơi lưu của nó là ở đâu.</p><p class="en">where is its home question.</p></div>
+<div class="seg" data-t="168.97"><span class="tc">2:48</span><p class="vi">Chà, nơi lưu cho việc này sẽ là</p><p class="en">Well, the home for this one is going to be</p></div>
+<div class="seg" data-t="171.49"><span class="tc">2:51</span><p class="vi">danh mục đang chờ đợi.</p><p class="en">the category of at waiting for.</p></div>
+<div class="seg" data-t="176.5"><span class="tc">2:56</span><p class="vi">Tôi nhấn lưu.</p><p class="en">I hit save.</p></div>
+<div class="seg" data-t="177.66"><span class="tc">2:57</span><p class="vi">Cuối cùng, tôi đã xử lý xong email.</p><p class="en">Finally, I&#x27;m done with the email.</p></div>
+<div class="seg" data-t="180.1"><span class="tc">3:00</span><p class="vi">Vì vậy tôi kéo và thả nó vào thư mục tài nguyên và tôi đã xong.</p><p class="en">So I drag and drop it to the resource folder and I&#x27;m done.</p></div>
+<div class="seg" data-t="184.78"><span class="tc">3:04</span><p class="vi">Bây giờ tôi không phải lo lắng về nó nữa.</p><p class="en">Now I don&#x27;t have to worry about it anymore.</p></div>
+<div class="seg" data-t="186.62"><span class="tc">3:06</span><p class="vi">Máy tính sẽ thực hiện tất cả việc nhắc nhở cho tôi.</p><p class="en">The computer will do all the reminding for me.</p></div>
+<div class="seg" data-t="190.02"><span class="tc">3:10</span><p class="vi">Hãy thực hiện thêm một ví dụ nhanh nữa liên quan đến</p><p class="en">Let&#x27;s do one more quick example dealing</p></div>
+<div class="seg" data-t="192.3"><span class="tc">3:12</span><p class="vi">việc lên lịch một số công việc cho bản thân tôi.</p><p class="en">with scheduling some work for myself.</p></div>
+<div class="seg" data-t="195.26"><span class="tc">3:15</span><p class="vi">Đây là một email với ai đó nói với tôi</p><p class="en">Here&#x27;s an email with someone telling me</p></div>
+<div class="seg" data-t="197.42"><span class="tc">3:17</span><p class="vi">rằng tôi cần truy cập trang web này</p><p class="en">that I need to visit this site</p></div>
+<div class="seg" data-t="198.94"><span class="tc">3:18</span><p class="vi">để tìm hiểu thêm thông tin nhằm xem liệu đây có phải là</p><p class="en">to learn more information to see if this is</p></div>
+<div class="seg" data-t="201.74"><span class="tc">3:21</span><p class="vi">một dịch vụ chúng ta muốn sử dụng không.</p><p class="en">a service we want to use.</p></div>
+<div class="seg" data-t="203.42"><span class="tc">3:23</span><p class="vi">Vì vậy tôi tự hỏi mình, bước tiếp theo là gì?</p><p class="en">So I ask myself, what&#x27;s the next step?</p></div>
+<div class="seg" data-t="206.86"><span class="tc">3:26</span><p class="vi">Đó là truy cập trang web.</p><p class="en">It&#x27;s to visit the site.</p></div>
+<div class="seg" data-t="208.5"><span class="tc">3:28</span><p class="vi">Khi nào việc đó sẽ được thực hiện?</p><p class="en">When will it be done?</p></div>
+<div class="seg" data-t="209.9"><span class="tc">3:29</span><p class="vi">Chà, hãy nói rằng đó là điều mà tôi nghĩ</p><p class="en">Well, let&#x27;s say it&#x27;s something that I think</p></div>
+<div class="seg" data-t="211.98"><span class="tc">3:31</span><p class="vi">tôi thực sự muốn suy nghĩ kỹ lưỡng.</p><p class="en">I really want to give some good thought to.</p></div>
+<div class="seg" data-t="214.62"><span class="tc">3:34</span><p class="vi">Tôi có thể dành 30 phút xem trang web</p><p class="en">I may spend 30 minutes looking at the site</p></div>
+<div class="seg" data-t="217.22"><span class="tc">3:37</span><p class="vi">và thực sự phân tích nó một cách cẩn thận.</p><p class="en">and really analyzing it carefully.</p></div>
+<div class="seg" data-t="219.46"><span class="tc">3:39</span><p class="vi">Vì vậy trong trường hợp đó, câu hỏi khi nào việc đó sẽ được thực hiện</p><p class="en">So in that case, the when will it be done</p></div>
+<div class="seg" data-t="222.62"><span class="tc">3:42</span><p class="vi">phải được đưa vào lịch.</p><p class="en">must be calendared.</p></div>
+<div class="seg" data-t="224.54"><span class="tc">3:44</span><p class="vi">Tại sao?</p><p class="en">Why?</p></div>
+<div class="seg" data-t="225.38"><span class="tc">3:45</span><p class="vi">Bởi vì vì việc đó sẽ mất hơn 15 phút,</p><p class="en">Because since it will take over 15 minutes,</p></div>
+<div class="seg" data-t="227.9"><span class="tc">3:47</span><p class="vi">tôi phải dành thời gian cho bước này.</p><p class="en">I must budget time for this step.</p></div>
+<div class="seg" data-t="230.62"><span class="tc">3:50</span><p class="vi">Vì vậy tôi sao chép email, sau đó tôi mở cửa sổ lịch</p><p class="en">So I copy the email, then I open up the calendar window</p></div>
+<div class="seg" data-t="235.14"><span class="tc">3:55</span><p class="vi">và tạo một cuộc hẹn mới rồi dán thông tin email vào.</p><p class="en">and create a new appointment and paste in the email info.</p></div>
+<div class="seg" data-t="239.54"><span class="tc">3:59</span><p class="vi">Vì vậy tôi sẽ lên lịch thời gian này trong 30 phút,</p><p class="en">So I&#x27;m going to schedule this time for 30 minutes,</p></div>
+<div class="seg" data-t="243.34"><span class="tc">4:03</span><p class="vi">đảm bảo rằng tôi có khoảng đệm ở cả hai phía</p><p class="en">making sure that I have buffer space on either side</p></div>
+<div class="seg" data-t="246.74"><span class="tc">4:06</span><p class="vi">bởi vì tôi không muốn lên lịch cho mình quá chặt chẽ.</p><p class="en">because I don&#x27;t want to schedule myself too tightly.</p></div>
+<div class="seg" data-t="249.92"><span class="tc">4:09</span><p class="vi">Tôi sẽ phân loại cuộc hẹn này là tại máy tính,</p><p class="en">I&#x27;ll categorize this appointment as at computer,</p></div>
+<div class="seg" data-t="253.66"><span class="tc">4:13</span><p class="vi">nghĩa là nguồn lực duy nhất tôi cần là máy tính của mình.</p><p class="en">meaning the only resource I need is my computer.</p></div>
+<div class="seg" data-t="257.3"><span class="tc">4:17</span><p class="vi">Cuối cùng, nơi lưu của nó là ở đâu?</p><p class="en">Finally, where is its home?</p></div>
+<div class="seg" data-t="260.12"><span class="tc">4:20</span><p class="vi">Tất cả email đã xử lý, ngoại trừ những email hiển nhiên cần xóa,</p><p class="en">All processed email, except for the obvious deletions,</p></div>
+<div class="seg" data-t="263.44"><span class="tc">4:23</span><p class="vi">đều đi vào thư mục tài nguyên.</p><p class="en">go into the resources folder.</p></div>
+<div class="seg" data-t="265.92"><span class="tc">4:25</span><p class="vi">Tôi kéo và thả nó vào đó và việc đó hoàn tất.</p><p class="en">I drag and drop it there and it&#x27;s complete.</p></div>
+<div class="seg" data-t="269.52"><span class="tc">4:29</span><p class="vi">Xử lý email rất giống với xử lý các vật phẩm vật lý.</p><p class="en">Processing email is very similar to processing physical items.</p></div>
+<div class="seg" data-t="274.2"><span class="tc">4:34</span><p class="vi">Sự khác biệt duy nhất là phương tiện và công cụ</p><p class="en">The only difference is the medium and the tool</p></div>
+<div class="seg" data-t="276.84"><span class="tc">4:36</span><p class="vi">bạn đang sử dụng, nhưng nguyên tắc vẫn hoàn toàn giống nhau.</p><p class="en">you are using, but the principle stays exactly the same.</p></div>
+<div class="seg" data-t="281.12"><span class="tc">4:41</span><p class="vi">Bây giờ khi tôi đã hướng dẫn bạn</p><p class="en">Now that I&#x27;ve given you a walkthrough</p></div>
+<div class="seg" data-t="283.32"><span class="tc">4:43</span><p class="vi">về ba email khác nhau, đã đến lúc bạn thực hành</p><p class="en">of three different emails, it&#x27;s time for you to practice</p></div>
+<div class="seg" data-t="286.88"><span class="tc">4:46</span><p class="vi">và bắt đầu rèn luyện bản thân sử dụng</p><p class="en">and start to condition yourself to using</p></div>
+<div class="seg" data-t="289.52"><span class="tc">4:49</span><p class="vi">hệ thống xử lý cái gì, khi nào, ở đâu.</p><p class="en">the what, when, where processing system.</p></div>
+<div class="seg" data-t="292.2"><span class="tc">4:52</span><p class="vi">Bây giờ là lúc bạn bắt đầu xây dựng trí nhớ cơ bắp.</p><p class="en">Now is the time for you to begin building muscle memory.</p></div>
+<div class="seg" data-t="295.54"><span class="tc">4:55</span><p class="vi">Vì vậy để thực hành phần đào tạo tôi vừa đưa cho bạn,</p><p class="en">So to practice the training I just gave you,</p></div>
+<div class="seg" data-t="298.88"><span class="tc">4:58</span><p class="vi">hãy dành một giờ xử lý email của bạn.</p><p class="en">spend one hour processing your email.</p></div>
+<div class="seg" data-t="302.02"><span class="tc">5:02</span><p class="vi">Hãy làm ngay bây giờ.</p><p class="en">Do it right now.</p></div>
+<div class="seg" data-t="303.46"><span class="tc">5:03</span><p class="vi">Hãy xử lý càng nhiều email càng tốt trong vòng một giờ.</p><p class="en">Get through as many emails as you can within one hour.</p></div>
+</div>
+<p><a href="../ep43/index.html">← Tập 43</a> · <a href="../index.html">Tất cả 55 tập</a> · <a href="../ep45/index.html">Tập 45 →</a></p>
+</main><script>
+const v=document.getElementById('v'),dub=document.getElementById('dub');
+const aSel=document.getElementById('audioSel'),sSel=document.getElementById('subSel');
+function applyAudio(){
+ if(aSel.value==='vi'){v.volume=0.08;dub.currentTime=v.currentTime;if(!v.paused)dub.play();}
+ else{v.volume=1;dub.pause();}
+}
+function applySubs(){
+ for(const t of v.textTracks)t.mode='disabled';
+ const id=sSel.value==='en'?'trk-en':sSel.value==='vi'?'trk-vi':null;
+ if(id)document.getElementById(id).track.mode='showing';
+}
+aSel.onchange=applyAudio;sSel.onchange=applySubs;
+v.addEventListener('play',()=>{if(aSel.value==='vi'){dub.currentTime=v.currentTime;dub.play();}});
+v.addEventListener('pause',()=>dub.pause());
+v.addEventListener('seeking',()=>{dub.currentTime=v.currentTime;});
+v.addEventListener('ratechange',()=>{dub.playbackRate=v.playbackRate;});
+v.addEventListener('timeupdate',()=>{
+ if(aSel.value==='vi'&&!v.paused&&Math.abs(dub.currentTime-v.currentTime)>0.6)dub.currentTime=v.currentTime;
+ document.querySelectorAll('.seg').forEach(el=>{
+  const t=parseFloat(el.dataset.t);el.classList.toggle('active',v.currentTime>=t&&v.currentTime<t+4);
+ });
+});
+document.querySelectorAll('.seg').forEach(el=>el.onclick=()=>{v.currentTime=parseFloat(el.dataset.t);v.play();});
+applyAudio();applySubs();
+</script></body></html>

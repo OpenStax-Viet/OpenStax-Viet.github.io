@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nền Tảng Quản Lý Thời Gian — Tập 43: Tạo Quy Tắc Hoặc Bộ Lọc Email (lồng tiếng &amp; phụ đề tiếng Việt)</title>
+<style>
+:root{--ink:#21242c;--mut:#5f6b7a;--line:#d6d8da;--blue:#1865f2;--teal:#0b7285}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f7f8fa}
+main{max-width:960px;margin:auto;padding:22px 16px 60px}a{color:var(--blue)}
+h1{font-size:30px;line-height:1.25}video{width:100%;border-radius:14px;background:#000}
+.controls{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}.controls label{font-weight:700}
+select{padding:8px;border-radius:8px;border:1px solid var(--line);font-size:15px}
+.seg{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.seg.active{background:#e7f0fe}.tc{color:var(--teal);font-weight:700}.seg p{margin:0;line-height:1.55}
+.seg .en{grid-column:2;color:var(--mut)}.meta{color:var(--mut);line-height:1.6}
+</style></head><body><main>
+<p><a href="../index.html">← Nền Tảng Quản Lý Thời Gian (Time Management Fundamentals)</a> · <a href="../ep42/index.html">← Tập 42</a> <a href="../ep44/index.html">Tập 44 →</a></p>
+<h1>🎓 Tập 43 — Tạo Quy Tắc Hoặc Bộ Lọc Email (lồng tiếng &amp; phụ đề tiếng Việt)</h1>
+<p class="meta">Unit 10: Email · Lesson 43 · Creating email rules or filters · 4 phút 14 giây.
+Chọn âm thanh và phụ đề: <b>Âm thanh</b> English gốc hoặc lồng tiếng Việt, <b>Phụ đề</b> Tắt / English / Tiếng Việt.</p>
+<video id="v" controls preload="metadata" playsinline>
+<source src="ep43.mp4" type="video/mp4">
+<track id="trk-en" kind="subtitles" srclang="en" label="English" src="ep43-en.vtt">
+<track id="trk-vi" kind="subtitles" srclang="vi" label="Tiếng Việt" src="ep43-vi.vtt" default>
+</video>
+<audio id="dub" src="ep43-vi-dub.mp3" preload="auto"></audio>
+<div class="controls">
+<label>🎧 Âm thanh <select id="audioSel"><option value="orig">English gốc</option><option value="vi" selected>Lồng tiếng Việt</option></select></label>
+<label>💬 Phụ đề <select id="subSel"><option value="off">Tắt</option><option value="en">English</option><option value="vi" selected>Tiếng Việt</option></select></label>
+</div>
+<h2>Bản ghi cuộn</h2>
+<div id="transcript">
+<div class="seg" data-t="0.08"><span class="tc">0:00</span><p class="vi">Trước khi hướng dẫn bạn cách xử lý email, tôi cần dành một chút thời gian để chỉ cho bạn cách thiết lập quy tắc email, đôi khi còn được gọi là bộ lọc.</p><p class="en">Before I walk you through how to process email, I need to take a moment and show you how to set up email rules, sometimes referred to also as filters.</p></div>
+<div class="seg" data-t="9.08"><span class="tc">0:09</span><p class="vi">Quy tắc hay bộ lọc email là những quy tắc tự động về cách xử lý một số email nhất định khi chúng đến.</p><p class="en">Email rules or filters are automatic rules on how to deal with certain emails when they come in.</p></div>
+<div class="seg" data-t="16.08"><span class="tc">0:16</span><p class="vi">Ví dụ cơ bản nhất là email phiếu giảm giá từ doanh nghiệp yêu thích của bạn.</p><p class="en">The most basic example of this is a coupon email from your favorite business.</p></div>
+<div class="seg" data-t="21.08"><span class="tc">0:21</span><p class="vi">Nhiều người ngại đăng ký nhận phiếu giảm giá vì lo rằng chúng sẽ làm tắc hộp thư đến của họ.</p><p class="en">Many people are afraid to sign up for coupons because they&#x27;re worried that it&#x27;s going to clog up their email inbox.</p></div>
+<div class="seg" data-t="28.08"><span class="tc">0:28</span><p class="vi">Tôi sẽ cho bạn thấy tôi làm gì và vì sao tôi đăng ký mọi trang phiếu giảm giá của các nhà cung cấp mà tôi thường xuyên mua hàng, và vì sao điều đó không hề ảnh hưởng đến hộp thư đến của tôi.</p><p class="en">I&#x27;ll show you what I do and why I sign up for every coupon site for vendors that I frequent regularly and why it doesn&#x27;t affect my inbox at all.</p></div>
+<div class="seg" data-t="39.08"><span class="tc">0:39</span><p class="vi">Ở đây chúng ta có một phiếu giảm giá từ một tiệm pizza địa phương.</p><p class="en">Here we have a coupon from a local pizza place.</p></div>
+<div class="seg" data-t="42.08"><span class="tc">0:42</span><p class="vi">Tôi thích đặt pizza ở đó và muốn nhận được những phiếu giảm giá mà tôi thường xuyên sử dụng.</p><p class="en">I like to order pizza from them and I&#x27;d like to be able to get coupons that I use regularly.</p></div>
+<div class="seg" data-t="47.08"><span class="tc">0:47</span><p class="vi">Vậy với email này, tôi sẽ nhấp chuột phải vào email, rồi bạn sẽ thấy một tùy chọn ghi là tạo quy tắc.</p><p class="en">So what I&#x27;ll do on this email is I&#x27;ll right click on the email and then you&#x27;ll see an option that says create a rule.</p></div>
+<div class="seg" data-t="55.08"><span class="tc">0:55</span><p class="vi">Tôi cũng có thể tạo quy tắc ở mục Trang chủ, phần Di chuyển, nút Quy tắc và nhấp vào quản lý quy tắc và cảnh báo rồi thiết lập chúng thủ công.</p><p class="en">I can also create rules at home, the move section, the rules button and clicking on manage rules and alerts and set them up manually.</p></div>
+<div class="seg" data-t="65.08"><span class="tc">1:05</span><p class="vi">Nhưng dễ nhất là làm với một email có sẵn.</p><p class="en">But it&#x27;s easiest to do with an existing email.</p></div>
+<div class="seg" data-t="68.08"><span class="tc">1:08</span><p class="vi">Vậy tôi sẽ nhấp chuột phải, chọn tạo quy tắc.</p><p class="en">So I&#x27;m going to right click go to create rule.</p></div>
+<div class="seg" data-t="72.08"><span class="tc">1:12</span><p class="vi">Bạn sẽ thấy cửa sổ này, nơi bạn có thể tạo nhiều loại quy tắc khác nhau cho một email.</p><p class="en">You&#x27;ll see this window where you can create a wide variety of different rules for an email.</p></div>
+<div class="seg" data-t="77.08"><span class="tc">1:17</span><p class="vi">Nếu tôi nhận email từ một địa chỉ email nhất định, nếu email có một số từ nhất định trong tiêu đề, được gửi đến một số tài khoản email nhất định, v.v.</p><p class="en">If I get an email from a certain email address, if it has certain words in the subject is sent to certain email accounts and so on.</p></div>
+<div class="seg" data-t="84.08"><span class="tc">1:24</span><p class="vi">Cũng có những tùy chọn nâng cao hơn, nhưng thực ra tất cả những gì chúng ta cần là loại quy tắc đơn giản nhất.</p><p class="en">There are more advanced options too, but really all we need is the most simple kind of rule.</p></div>
+<div class="seg" data-t="90.08"><span class="tc">1:30</span><p class="vi">Email đó đến từ địa chỉ nào?</p><p class="en">What email address did it come from?</p></div>
+<div class="seg" data-t="92.08"><span class="tc">1:32</span><p class="vi">Tôi sẽ chọn quy tắc nếu tôi nhận email từ tiệm pizza này và tôi sẽ tự động di chuyển mục đó vào một thư mục.</p><p class="en">I&#x27;ll select the rule if I get an email from this pizza place and I&#x27;m going to automatically move the item to a folder.</p></div>
+<div class="seg" data-t="100.08"><span class="tc">1:40</span><p class="vi">Bây giờ hệ thống yêu cầu tôi chọn một thư mục.</p><p class="en">Now it asks me to select a folder.</p></div>
+<div class="seg" data-t="103.08"><span class="tc">1:43</span><p class="vi">Bạn còn nhớ thư mục tài nguyên mà tôi đã bảo bạn tạo không?</p><p class="en">Remember that resource folder that I had you create?</p></div>
+<div class="seg" data-t="106.08"><span class="tc">1:46</span><p class="vi">Ở đây, bạn có thể tạo một thư mục mới bên trong thư mục tài nguyên.</p><p class="en">Here it&#x27;s okay to create a new folder under resource.</p></div>
+<div class="seg" data-t="110.08"><span class="tc">1:50</span><p class="vi">Tôi có thể làm việc này vì một lý do.</p><p class="en">I can do this for one reason.</p></div>
+<div class="seg" data-t="112.08"><span class="tc">1:52</span><p class="vi">Đây là việc lưu trữ tự động.</p><p class="en">This is automatic filing.</p></div>
+<div class="seg" data-t="114.08"><span class="tc">1:54</span><p class="vi">Việc này không đòi hỏi tôi phải bỏ thêm công sức nào trong tương lai.</p><p class="en">It requires no future effort on my part.</p></div>
+<div class="seg" data-t="117.08"><span class="tc">1:57</span><p class="vi">Ngoài ra, việc dùng một thư mục riêng đã được phân loại sẵn giúp tiết kiệm thời gian vì tôi dễ dàng tìm lại những email theo quy tắc này khi cần.</p><p class="en">Also using a separate pre-sorted folder saves time by making it easy for me to find these rule based emails when I need them again.</p></div>
+<div class="seg" data-t="126.08"><span class="tc">2:06</span><p class="vi">Vậy tôi sẽ tạo một thư mục tên là phiếu giảm giá rồi nhấp OK.</p><p class="en">So I&#x27;m going to create a folder called coupons and then I click OK.</p></div>
+<div class="seg" data-t="131.08"><span class="tc">2:11</span><p class="vi">Sau đó tôi sẽ đảm bảo đánh dấu vào ô ghi áp dụng cho mọi email trong thư mục này rồi nhấp OK.</p><p class="en">Then I&#x27;ll make sure that I check the mark where it says apply to all emails in this folder and then click OK.</p></div>
+<div class="seg" data-t="140.08"><span class="tc">2:20</span><p class="vi">Bây giờ bạn sẽ thấy hệ thống tìm trong hộp thư đến và đưa email vào thư mục phiếu giảm giá mà tôi đã tạo.</p><p class="en">Now you&#x27;ll notice that it searches the email inbox and throws the email into the coupons folder I created.</p></div>
+<div class="seg" data-t="147.08"><span class="tc">2:27</span><p class="vi">Điều này giúp tôi rất, rất dễ dàng trong tương lai mỗi khi cần mua thứ gì đó.</p><p class="en">This makes it very, very easy for me in the future if I ever need to buy something.</p></div>
+<div class="seg" data-t="152.08"><span class="tc">2:32</span><p class="vi">Tôi chỉ cần vào thư mục phiếu giảm giá hoặc tìm kiếm email và tìm thấy nó rất nhanh để nhận giảm giá hay những ưu đãi tốt nhất.</p><p class="en">I can just go to the coupons folder or I can search for the email and find it very quickly to get the discounts or the best deals.</p></div>
+<div class="seg" data-t="160.08"><span class="tc">2:40</span><p class="vi">Bạn có thể áp dụng những loại quy tắc tương tự cho mọi loại email thông tin mà bạn nhận, chẳng hạn như bản tin và cập nhật phần mềm.</p><p class="en">You can apply these same kinds of rules for all sorts of informational emails that you get such as newsletters and software updates.</p></div>
+<div class="seg" data-t="167.08"><span class="tc">2:47</span><p class="vi">Tôi từng làm việc với một công ty cho vay thế chấp nhận cập nhật lãi suất nhiều lần trong ngày, và chúng tôi đưa tất cả vào thư mục đó.</p><p class="en">I once worked with a mortgage company that would get rate updates multiple times through the day and then we&#x27;d put them all into that folder.</p></div>
+<div class="seg" data-t="176.08"><span class="tc">2:56</span><p class="vi">Nhờ vậy, chúng không làm tắc hộp thư đến nhưng họ vẫn có thể truy cập bất cứ lúc nào khi cần thông tin mới nhất.</p><p class="en">That way it didn&#x27;t clog up the inbox but they could still access it at any time once they needed the newest information.</p></div>
+<div class="seg" data-t="183.08"><span class="tc">3:03</span><p class="vi">Bây giờ là một lưu ý quan trọng.</p><p class="en">Now an important caution.</p></div>
+<div class="seg" data-t="185.08"><span class="tc">3:05</span><p class="vi">Tránh đặt quy tắc cho một email mà bạn có thể phải xử lý thủ công.</p><p class="en">Avoid setting a rule for an email where you may have to process it manually.</p></div>
+<div class="seg" data-t="191.08"><span class="tc">3:11</span><p class="vi">Làm vậy sẽ tạo ra nhiều hơn một điểm tập hợp email.</p><p class="en">Doing so would create more than one email gathering point.</p></div>
+<div class="seg" data-t="196.08"><span class="tc">3:16</span><p class="vi">Nơi duy nhất bạn cần kiểm tra email là hộp thư đến của bạn.</p><p class="en">The only place you should even need to check email is your inbox.</p></div>
+<div class="seg" data-t="201.08"><span class="tc">3:21</span><p class="vi">Để tôi cho bạn một ví dụ.</p><p class="en">Let me give you an example.</p></div>
+<div class="seg" data-t="203.08"><span class="tc">3:23</span><p class="vi">Giả sử người dì yêu quý của bạn có thói quen gửi cho bạn những hình ảnh và câu chuyện hài hước.</p><p class="en">Let&#x27;s say your favorite aunt has the habit of sending you funny pictures and stories.</p></div>
+<div class="seg" data-t="208.08"><span class="tc">3:28</span><p class="vi">Rất nhiều.</p><p class="en">A lot.</p></div>
+<div class="seg" data-t="209.08"><span class="tc">3:29</span><p class="vi">Hãy cẩn thận khi tạo quy tắc cho bà ấy vì nếu bà ấy gửi cho bạn điều gì đó thực sự có thông tin quan trọng thì bạn có thể bỏ lỡ.</p><p class="en">Be careful about creating a rule for her because if she does send you something that does have critical information then you may miss out on it.</p></div>
+<div class="seg" data-t="219.08"><span class="tc">3:39</span><p class="vi">Hãy nhớ khi bạn đặt quy tắc cho một email, bạn đang bảo máy tính tự động trả lời mọi câu hỏi xử lý: cái gì, khi nào, ở đâu cho bạn.</p><p class="en">Remember when you set a rule for an email you&#x27;re telling the computer to automatically answer all of the what when where processing questions for you.</p></div>
+<div class="seg" data-t="228.08"><span class="tc">3:48</span><p class="vi">Bước tiếp theo là gì?</p><p class="en">What&#x27;s the next step?</p></div>
+<div class="seg" data-t="229.08"><span class="tc">3:49</span><p class="vi">Lưu email.</p><p class="en">Store the email.</p></div>
+<div class="seg" data-t="230.08"><span class="tc">3:50</span><p class="vi">Khi nào việc đó sẽ được thực hiện?</p><p class="en">When will it be done?</p></div>
+<div class="seg" data-t="231.08"><span class="tc">3:51</span><p class="vi">Ngay bây giờ.</p><p class="en">Right now.</p></div>
+<div class="seg" data-t="232.08"><span class="tc">3:52</span><p class="vi">Nhà của nó ở đâu?</p><p class="en">Where is it&#x27;s home?</p></div>
+<div class="seg" data-t="233.08"><span class="tc">3:53</span><p class="vi">Thư mục đó.</p><p class="en">The folder.</p></div>
+<div class="seg" data-t="234.08"><span class="tc">3:54</span><p class="vi">Hệ thống xử lý tất cả những việc đó tự động cho bạn.</p><p class="en">It handles all of that automatically for you.</p></div>
+<div class="seg" data-t="238.08"><span class="tc">3:58</span><p class="vi">Vì vậy hãy đảm bảo bạn không đặt quy tắc cho bất kỳ tài khoản email nào mà bạn có thể phải kiểm tra và xử lý email.</p><p class="en">So make sure that you don&#x27;t set a rule for any email account where you might have to check the email and process it.</p></div>
+<div class="seg" data-t="246.08"><span class="tc">4:06</span><p class="vi">Quy tắc và bộ lọc, khi được dùng đúng cách, có thể giúp bạn tiết kiệm thời gian quý giá và làm cho việc xử lý còn dễ dàng hơn.</p><p class="en">Rules and filters when used properly can save you valuable time and make processing even easier.</p></div>
+</div>
+<p><a href="../ep42/index.html">← Tập 42</a> · <a href="../index.html">Tất cả 55 tập</a> · <a href="../ep44/index.html">Tập 44 →</a></p>
+</main><script>
+const v=document.getElementById('v'),dub=document.getElementById('dub');
+const aSel=document.getElementById('audioSel'),sSel=document.getElementById('subSel');
+function applyAudio(){
+ if(aSel.value==='vi'){v.volume=0.08;dub.currentTime=v.currentTime;if(!v.paused)dub.play();}
+ else{v.volume=1;dub.pause();}
+}
+function applySubs(){
+ for(const t of v.textTracks)t.mode='disabled';
+ const id=sSel.value==='en'?'trk-en':sSel.value==='vi'?'trk-vi':null;
+ if(id)document.getElementById(id).track.mode='showing';
+}
+aSel.onchange=applyAudio;sSel.onchange=applySubs;
+v.addEventListener('play',()=>{if(aSel.value==='vi'){dub.currentTime=v.currentTime;dub.play();}});
+v.addEventListener('pause',()=>dub.pause());
+v.addEventListener('seeking',()=>{dub.currentTime=v.currentTime;});
+v.addEventListener('ratechange',()=>{dub.playbackRate=v.playbackRate;});
+v.addEventListener('timeupdate',()=>{
+ if(aSel.value==='vi'&&!v.paused&&Math.abs(dub.currentTime-v.currentTime)>0.6)dub.currentTime=v.currentTime;
+ document.querySelectorAll('.seg').forEach(el=>{
+  const t=parseFloat(el.dataset.t);el.classList.toggle('active',v.currentTime>=t&&v.currentTime<t+4);
+ });
+});
+document.querySelectorAll('.seg').forEach(el=>el.onclick=()=>{v.currentTime=parseFloat(el.dataset.t);v.play();});
+applyAudio();applySubs();
+</script></body></html>
