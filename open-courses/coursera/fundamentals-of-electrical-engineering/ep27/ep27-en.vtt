@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:20.230
+In this video we're finally going to use everything that we've learned in the course. And we're going to learn how communication systems actually work, and figure out the basic elements of communication system design. First let's recall what the fundamental model of communication is. There is a message that someone wants to
+
+00:00:20.230 --> 00:00:30.520
+send to some destination, and the problem is that doing that is not easy because of the channel. Nothing good happens in the channel.
+
+00:00:30.520 --> 00:00:39.920
+Signals get attenuated, sometimes filtered. There's noise, interference, all those kind of issues pop up.
+
+00:00:39.920 --> 00:01:04.590
+So to best combat how the effects the channel has on transmissions, is that the transmitter and receiver are, are there. They're systems which produce signals related to the message, which makes it easier to get the message through the channel and to bring back the original message as well as possible.
+
+00:01:04.590 --> 00:01:30.940
+Like I said, we know all the tools already to figure out how transmitters and receivers work. They involve modulation, and filtering, and we already know how to do that. The thing we need to learn is so we've figured out which tools to use, are the characteristics of the channel, that governs everything. We need to understand the structure of the
+
+00:01:30.940 --> 00:01:45.800
+message, and the channel. Well, in this video we're going to talk about the wireless channel, electromagnetic radiation. And we're going to see that it has several interesting characteristics, both good and bad. Okay.
+
+00:01:45.800 --> 00:01:58.850
+So everything in the world of antennas, wireless communication is governed by Maxwell's equations. And here I show them.
+
+00:01:58.850 --> 00:02:18.330
+We're not going to talk about how to solve them for any particular setup. What I'm more interested in are the properties of Maxwell's equations, and that's what I want to talk about. So interesting properties.
+
+00:02:18.330 --> 00:02:46.270
+First of all, those equations are linear. That is very, very important. So, the idea is that suppose there are two transmitters, one sending the signal S1 another sending signal S2, and they're coming out of these two antennas, and here we have our cell phone sitting down here. What that antenna gets, on the cell phone,
+
+00:02:46.270 --> 00:03:05.520
+is it's going to get both signals. And it looks like superposition. So what' you're going to get are both signals. You know, it could turn out that it's the transmitter sending signal 1, is what the cell phone, person using this cell phone really cares about.
+
+00:03:05.520 --> 00:03:33.130
+However S2 is going to come in also. So the idea is, how do you block this signal you really don't want? Well the signal you don't want is called interference. Interference is primarily produced by humans. It's not necessarily a natural phenomenon.
+
+00:03:33.130 --> 00:03:50.500
+Well it could be in some cases. So we have to figure out how you design a communications system as a whole so that the receiver can figure out what's coming in and pull out the signal it wants. Well, okay.
+
+00:03:50.500 --> 00:04:00.940
+Here's another, side to the linearity thing. And that is, suppose again, S1 is trying to send a signal to that cell phone.
+
+00:04:00.940 --> 00:04:23.850
+Well, let's suppose the second antenna's trying to send a signal to that cell phone. Well, they're going to pick up both, S1 is going to be picked up by that cell phone and S2 is going to be picked up by that cell phone. So the upshot of this is no privacy.
+
+00:04:23.850 --> 00:04:42.620
+Once you send a signal over an antenna, a wireless signal, any, any other system that has an antenna can pick it up. So this means you have to be a little bit careful if privacy is a concerned, about how you send that message.
+
+00:04:42.620 --> 00:04:55.670
+Okay. So another thing that's important, is that waves electromagnetic waves propagate at a speed of c. So, let me, illustrate what propagation is.
+
+00:04:55.670 --> 00:05:24.190
+Suppose I draw a axis. And it's a little interesting. Suppose this is space, and this is time. And in some particular location, I send out a pulse that's of this width and time. What propagation means is that sometime later, that same pulse appears at a different position x.
+
+00:05:24.190 --> 00:05:40.160
+So, the distance here, let's call it delta x, and the difference in time, delta t, the speed of propagation is delta x over delta t, whatever that may be.
+
+00:05:40.160 --> 00:06:06.470
+Well, for wireless signals, that speed of propagation is the speed of light. And, if you go back to Maxwell's equations, it's given by 1 over the square root of epsilon mu, and we're not going to go into the details of how that's calculated. But in free space the well-known result is
+
+00:06:06.470 --> 00:06:33.920
+that the speed of propagation is 10 to the, 3 times 10 to the 8th meters per second. That's the number we're going to use for wireless systems. Now, there's another aspect of propagation that applies for sinusoids. So, let's suppose I have a time axis, and I have a sinusoid that's coming out of an antenna, so it's propagating.
+
+00:06:33.920 --> 00:06:54.280
+So this time difference is the, that's the period, and we know that's 1 over f, from all we've already learned. However, I can also plot this as a function of space, same signal because it propagates.
+
+00:06:54.280 --> 00:07:12.400
+And now, the period in space is called the wavelength lambda. Lambda has units of distance, and it turns out for propagating waves, the wavelength times the frequency is equal to the speed of propagation.
+
+00:07:12.400 --> 00:07:21.420
+Very important result to keep in mind. So suppose we do a little example here.
+
+00:07:21.420 --> 00:07:30.880
+Suppose we have a frequency of 1 gigahertz, and that's 10 to the 9th.
+
+00:07:30.880 --> 00:08:00.380
+So that gives a wavelength of 0.3 meters, which is 30 centimeters. So the wavelength is still pretty significant compared to the size of your cell phone, if it's communicating at a frequency of 1 GHz, which is pretty close to what is used these days. Now, another less understood result is
+
+00:08:00.380 --> 00:08:28.820
+that because of Maxwell's equations and the properties of the atmosphere and other things, and the properties of antennas, is that low frequency waves do not propagate well at all. In fact, as we'll see a little bit later, the United States government does not regulate the transmission of signals below
+
+00:08:28.820 --> 00:08:42.590
+about 10 kHz. You can do anything you want. So if you try to send an audio signal from one place to another directly using an antenna it's not going to work very well, because it has no range.
+
+00:08:42.590 --> 00:08:59.410
+Low frequency waves just don't propagate. So in wireless systems, somehow we have to shift the frequencies of the message signal up to higher frequencies so they do propagate. We'll see how that works a little bit later. All right, more properties?
+
+00:08:59.410 --> 00:09:10.550
+And there's the conservation of power issue, which means that the amplitude of a signal transmitted by our wireless has to decay with distance from the transmitter.
+
+00:09:10.550 --> 00:09:23.570
+So here's a little diagram. And here we have a antenna, that let's assume, sends out a short pulse, just for fun.
+
+00:09:23.570 --> 00:09:45.050
+If you look at a specific distance R, let's say that from the antenna, the power, if you inverted the power over that sphere, right, we're in 3 dimensions here, that has to be the total power radiated by the antenna.
+
+00:09:45.050 --> 00:09:55.820
+If you go out a bit further, that power cannot be unchanged. We're essentially assuming that the wireless meeting is lossless.
+
+00:09:55.820 --> 00:10:10.410
+So there can't be a power change. However, this is a bigger surface area out here than in here. Consequently, the power at a given distance from the transmitter has to go down.
+
+00:10:10.410 --> 00:10:22.560
+You must have the result that the power any given distance from the transmission, transmitting tower times the surface area of the sphere has to be a constant.
+
+00:10:22.560 --> 00:10:40.470
+So that leads to the fundamental result that the power that a receiver gets must obey an inverse square law. So that the more distant the receiving antenna is from the transmitter, the smaller the powers might be.
+
+00:10:40.470 --> 00:10:51.200
+Or maybe said a little better, the amplitude has to go down like 1 over r. It's the fact of life, fundamental physics.
+
+00:10:51.200 --> 00:11:02.760
+Now the other thing is that materials both common and natural, can absorb and reflect waves and this depends on their characteristics.
+
+00:11:02.760 --> 00:11:26.060
+So let's suppose we're in a city environment now, where we have tall buildings and there's a radio tower trying to send a radio signal to my little car down here. Well, if there's a direct path, that's fine, but it turns out these buildings can reflect, and in most cases do.
+
+00:11:26.060 --> 00:11:37.750
+Buildings in the cities do reflect the electromagnetic energy. And actually this antenna will see both the direct and reflected paths.
+
+00:11:37.750 --> 00:11:53.350
+This turns out, causes a little bit of problem in communication systems. More importantly, suppose there's another vehicle over here, which I'm going to draw very badly, which is trying to receive the same signal.
+
+00:11:53.350 --> 00:12:15.320
+Well, that signal is blocked by the buildings, and this antenna won't receive anything. This is why driving in cities cell phone signals and radio signals can go in and out, depending on the height of the buildings and how many are, where their positioned and where their transmitter is.
+
+00:12:15.320 --> 00:12:25.130
+It's a real problem. Well it also turns out natural entities can also affect electromagnetic transmission.
+
+00:12:25.130 --> 00:12:41.140
+I'm thinking here of a tree. And you may wonder, why would a tree block a signal transmission? And the reason is because the leaves are loaded with water. That's their primary constituent.
+
+00:12:41.140 --> 00:12:56.650
+And water is a very good conductor of electricity, and essentially the tree shorts out the electromagnetic transmission, and our poor little car here, the only thing it can get is a signal by a reflected path.
+
+00:12:56.650 --> 00:13:25.330
+So if you're going through even a, a rural area, where there are lots of trees, you can have your transmission sorely affected by trees and other naturally growing things. Now, more, let's talk about that direct path a little bit more. And here we have what's called Line-of-sight communication. And that means that the transmitting
+
+00:13:25.330 --> 00:13:38.370
+receiver antenna, and the receiving antenna can quote on quote feed each other. That's why it's called Line-of-sight. There is a direct straight line path connecting the two.
+
+00:13:38.370 --> 00:14:04.880
+Because of the curvature of the Earth, this is, doesn't go on forever. If you're over here somewhere, there is no line of sight path to this receiving antenna. And, in essence you cannot send a signal from, directly from this transmitter over to the other one, because the Earth gets in the way. So it's very interesting to know what is
+
+00:14:04.880 --> 00:14:23.030
+the line of sight transmission distance. Well, simple geometry using the Pythagorean theorem, it's pretty easy to derive, shows that the line of sight distance is given by this formula. And this is the radius of the Earth.
+
+00:14:23.030 --> 00:14:32.350
+So let's suppose we have a little example here. Suppose we have a 100 meter tall antenna. That's a pretty tall antenna.
+
+00:14:32.350 --> 00:14:43.120
+And you can plug it into the formula just as well as I can. The line of sight distance is about 71 and a half kilometers.
+
+00:14:43.120 --> 00:15:05.030
+Now that's the total distance here. If you were on the ground level, let's say holding your cell phone, then that distance let's say from here over to the, from the transmitter is going to be half of that.
+
+00:15:05.030 --> 00:15:20.480
+So 35 or so, 37 kilometers is the total distance that a cell phone can be reached by a 100 meter tall antenna. So it's pretty limited.
+
+00:15:20.480 --> 00:15:39.720
+And certainly not small compared to the circumference of the Earth. This was a big problem when they were trying to develop trans-oceanic, communication. When Marconi was trying to figure out how to send wireless telegraph signals across the Atlantic Ocean.
+
+00:15:39.720 --> 00:15:57.530
+And it turns out he did this experimentally, and it turned out it worked, because he discovered, and, and quickly was explained that there is an ionosphere up there, which really helps. So here is my Earth.
+
+00:15:57.530 --> 00:16:06.880
+And let me complete the circle as well as I can. And suppose I'm over here and I'm trying to send over here.
+
+00:16:06.880 --> 00:16:18.390
+Well, there is no line of sight path. It's too far away. What[unknown] has discovered is that the ionosphere acts like an, a mirror.
+
+00:16:18.390 --> 00:16:37.890
+Signals can come up and be reflected back down to Earth, enabling communication between distant places. Now, I deliberately showed it over here as being a little iffy, and that turns out to be true.
+
+00:16:37.890 --> 00:16:57.710
+It turns out, at some frequencies, the ionosphere Is transparent, and radiation goes straight through. At other frequencies, it acts like a mirror. And so you have to understand the frequency properties of the ionosphere. It's similar to a transfer function.
+
+00:16:57.710 --> 00:17:23.550
+This is more of a reflectivity function that's a function of frequency. Then there's another phenomenon, and that is that the transmission reflection characteristics depend on the time of day. It turns out, solar radiation from our sun interacts with the ionosphere, and during the daytime, it does not look much like a
+
+00:17:23.550 --> 00:17:49.230
+mirror. Those same frequencies, where at night it looks like a mirror. And I don't know if you've ever tried this, but at night using classic AM radio, you can receive stations from a very long distance away. However if you tune into that same station during the daytime, it's impossible. You will not receive it at all, and that
+
+00:17:49.230 --> 00:17:58.780
+is because the ionosphere changes its characteristics depending if it's the sun is, is sending radiation to it, that affects it, or not.
+
+00:17:58.780 --> 00:18:24.550
+Well, how about satellite communication? Now here, almost drawn to scale the idea in satellite communication is that suppose there's a transmitter here, and here's our little satellite, up here. And the way satellite communication works is that a transmitter sends a signal up and that gets re-radiated back to Earth.
+
+00:18:24.550 --> 00:18:50.660
+And, basically it's a coverage, basically about a third of the Earth's surface, let's say. Well, now, as the Earth rotates, okay, what you want for the geosynchronous orbit is that it rotates a greater distance, but in the same time, so again, it appears that by the time the antenna gets over
+
+00:18:50.660 --> 00:18:59.820
+here, our little satellite is directly overhead still. So you don't have to change the transmitter at all.
+
+00:18:59.820 --> 00:19:13.080
+That's called a geosynchronous orbit. And so, what happens in a geosynchronous orbit is that the time it takes to go around once has to be exactly one day.
+
+00:19:13.080 --> 00:19:31.540
+And when you do the physical calculations from Newton's equations, what you get, is that means that the radius of that orbit from the center of the Earth has to be 42 million meters. That's a long, long way.
+
+00:19:31.540 --> 00:19:55.590
+And in fact, it turns out there's a significant time delay. If you take the speed of light, and try to figure out what the time delay is, the time delay in sending a signal up to the satellite and back is at least about a quarter of a second. And if you're, have to do this several
+
+00:19:55.590 --> 00:20:16.520
+round trips, so to get around the earth let's say, that it's just going to add. And so that's the big delay that you encounter in satellite communication systems. I know in the old days we used to have a telephone call from places like India from the States.
+
+00:20:16.520 --> 00:20:26.740
+They used satellite communication ,and it greatly affected the quality of the conversation, the delay was instantly noticeable.
+
+00:20:26.740 --> 00:20:51.690
+Very interesting. So anyway, those are the characteristics of wireless channels. It, there is a, just from fundamental physics, an inverse square law governs the power that a receiver, an receiving antenna can get from a transmitter. And the speed of light may be fast, but it's not infinite. And you can get significant delays between
+
+00:20:51.690 --> 00:21:12.370
+transmission and reception. It depends on distance, of course. And this really affects the satellite communications scenario. More importantly, Maxwell's equations are linear and superposition applies, which has, as I pointed out, good and bad properties.
+
+00:21:12.370 --> 00:21:37.450
+No privacy, but this enables broadcast. So one radio antenna can send to lots of receiving radios. However radio is now faced with the fact that all the other stations are sending at the same time, and you somehow have to get rid of the ones you don't want. And if you think about it for a second what this means is filtering. We'll talk about that a little bit later.
+
+00:21:37.450 --> 00:21:47.460
+And the big down side in wireless channels is that lots of interference is possible, and it's all because of the linearity and superposition principle.
+
+00:21:47.460 --> 00:21:54.550
+We're next going to talk about wireline channels, and you'll see that the characteristics are very, very different.
+
