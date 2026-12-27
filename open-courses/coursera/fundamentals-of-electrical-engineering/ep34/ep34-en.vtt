@@ -1,0 +1,317 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:10.170
+This video we're going to talk about Error Correcting Codes. How we can get around some of the errors that channels may introduce.
+
+00:00:10.170 --> 00:00:26.150
+So we're going to talk about one, as very simplest one called a repetition code. And then we're going to go on to a, much more interesting and much more useful code actually classic codes called Hamming codes.
+
+00:00:26.150 --> 00:00:42.130
+Let's go through and see what I mean by error correction. So, here again is the digital communication model, that we've had before, but there is a new thing it has been stuck in here.
+
+00:00:42.130 --> 00:00:56.890
+So, we've already talked about source coding. And how to do compression and represent the source letters efficiently with bits.
+
+00:00:56.890 --> 00:01:09.480
+Now what's going to happen the channel coder, is going to be placed here. So that it converts the, what we going to call data bits into more bits.
+
+00:01:09.480 --> 00:01:30.590
+They have a very special structure, so that by the time these bits arrive and goes out of the channel where errors can be introduced, the channel decoder can repair those errors. And hopefully produce something that's the same as the data bits produced by the source coder.
+
+00:01:30.590 --> 00:01:40.330
+So, this may seem like magic. How can the, we compensate for errors that the channel introduces after they've occurred?
+
+00:01:40.330 --> 00:02:05.860
+And that's the it's actually pretty straightforward to see how you can do that. But generating efficient error correcting codes is somewhat tricky. So, can we mitigate channel induced errors? Absolutely, and these lead to the error codes which are commonly know as ECC. So, the simplest error correcting code is the repetition code. It's pretty easy.
+
+00:02:05.860 --> 00:02:15.220
+So, you take for each bit reduced out of the source coder, you repeat it.
+
+00:02:15.220 --> 00:02:43.140
+In this case, 3 times. So, a 0 data bit becomes 3 data bits in what we are going to call the codeword. And if the data bit is a 1, we produce 3 bits that are 111. We just repeat them, that's why it's called a repetition code. So this actually helps and in more detail
+
+00:02:43.140 --> 00:02:56.730
+about what's going on. Is that you have this little drawing here. We have a sequence of data bits that looks like I've got here a 1, 0 and a 1.
+
+00:02:56.730 --> 00:03:15.160
+And if we went through our tran, digital transmitter and worried about a BPSK baseband signal set. That might produce something that looks like that. Well now if you take that same sequence and go through the channel coder, it's going to repeat the bits.
+
+00:03:15.160 --> 00:03:29.890
+So now we have 111, 000,11 and 1. One of the ones got chopped off. And when that goes through the transmitter, we now have individual bits.
+
+00:03:29.890 --> 00:03:43.180
+And the correlation receiver knows those are individual bits. And is going to try to figure out what each individual bit is. So now there is a pe for, for every one of those new bits.
+
+00:03:43.180 --> 00:03:53.650
+All right. So this creates what is called an n1 code. So we're repeating the, each source bit N times.
+
+00:03:53.650 --> 00:04:18.800
+So for every data bit that comes in, we're producing N bits, so that's what the N comma 1 means. One bit in, N capital N bits, out in the code. Now the other thing that's important here,
+
+00:04:18.800 --> 00:04:28.740
+will be important in applications is this, what has, what's known as a code rate, which is the same as Re-expression of this.
+
+00:04:28.740 --> 00:04:46.170
+It says that for every bit in, I have to send capital N bits, so it has in the case of our repetition code it has a rate of a third which we going to see is a little on the low side. But, this code can correct.
+
+00:04:46.180 --> 00:05:02.740
+All single-bit errors. And let me show you how that works. And what we're going to do is code by majority vote. So here's the idea. And this is why the number of bits N in a repetition code is odd, because we're going to vote.
+
+00:05:02.740 --> 00:05:29.750
+So, let's say that the source bit, the data bit was a zero. We're sending 3 bits so there are 8 possible received codewords that could come out of the channel. All the bits could come out correctly and no changes and so we say. It's a 0, because we're going to raise our
+
+00:05:29.750 --> 00:05:55.700
+hands and vote. All say 0, all say 1. Pick the one with the most votes. So here's a case where one bit got flipped. And what it's going to do is still majority 0, so it corrects the error. So this is how you can correct errors after they have occurred. And that's because you just repeated the same thing several times. If you go down this list, you see there
+
+00:05:55.700 --> 00:06:06.130
+are times it's possible that 2 bits occurred in there and if the error correcting code is not going to be able to correct it.
+
+00:06:06.130 --> 00:06:30.910
+So, that is why this is a single-bit error correcting code. It can correct 1 bit an error but not 2 or 3. So that turns out to be an accomplishment. So for all the 8 possibilities of received codewords, we can correct one, two, three, four of those codewords and, and
+
+00:06:30.910 --> 00:07:00.370
+understand and then say that a 0 was actually send and we get it wrong four times. And same thing is going to happen when a 1 is sent, we won't be able to correct the error for 4 of the codewords and be wrong for the other four. So, what's the probability now that the data bit is decoded wrong? So that's going to be the sum of the
+
+00:07:00.370 --> 00:07:12.820
+probabilities for the cases in which an error still occurs. And that's just how it goes up and you get that word expression.
+
+00:07:12.830 --> 00:07:24.370
+So the question is, do we win? Is this probability what's called a decoding error? We don't get the original data bit back.
+
+00:07:24.370 --> 00:07:39.220
+Is that probability bigger or smaller than pe. In other words the situation in which we sent only, only one bit which is what we would do if we had no error correction. It had better be smaller.
+
+00:07:39.220 --> 00:07:55.950
+Then it turns out it is. You can show that if pe is less then a half, that this quantity is always less than pe and sometimes much, much less.
+
+00:07:55.950 --> 00:08:23.810
+Pe is like a 1000th, 10 to the minus 3 notice this square over here, and that's going to be probably the dominant term and so, and a 1000th this probability here is roughly 3 times 10 the minus 6. So we can really reduce probability of error by adding error correcting bits. So lets over where the repetition code is,
+
+00:08:23.810 --> 00:08:44.370
+its a very simple code, not just repeat the bits, very easy to do but it has some downsides. One, it has a very low coding rate, 1 over n, and we're going to discover in just a second an error correcting code that has a much higher rate and still corrects all single-bit errors.
+
+00:08:44.370 --> 00:09:04.830
+Note that as N increases the probability of just getting 1 bit in error actually becomes smaller in the probability of getting 2 bits in error or 3 bits in error. And that's just because you keep flipping coins a lap you going to not just wind up with just 1 bit in error.
+
+00:09:04.830 --> 00:09:17.340
+That's all the repetition code can do, just correct 1 bit in there. So we definitely need more powerful codes. Well let's talk about one. Well first we need to know about what are called block codes.
+
+00:09:17.340 --> 00:09:39.480
+And this is a generalization of the repetition code. Repetition, repetition code is a special case of a block code. So here, what we're going to do is take in a block of K source bits at once and what we're going to put through the channel are N bits derived from those K.
+
+00:09:39.480 --> 00:09:49.470
+So, in the case of the repetition code we took in 1 bit and put out N. More generally we're going to try to take in more than 1 bit at a time.
+
+00:09:49.470 --> 00:10:07.200
+Input out again. And that's an NK code. And that's why I wrote before that the repetition code was an N1 code. Special case. And here's an example of a 7, 4 code, which, as you might expect, has some pretty good properties.
+
+00:10:07.200 --> 00:10:19.630
+We're going to see that as we go through. So, here's what it does. It's trying to put out a codeword of 7 bits.
+
+00:10:19.630 --> 00:10:46.700
+Here's a list of the bits and here's a, a mathematical description of how they are related to the data bits. The first 4 bits simply repeat the data bits, so they're exactly the same. And then, for bits 5, 6, and 7, they are given by, it turns out, sums of the data bits, of particular data bits.
+
+00:10:46.700 --> 00:11:06.580
+Now what that o, o with a circle around it, plus with the circle around it, means, it means exclusive or in, it's, it's usually addition and binary arithmetic when there's no carats. So you, 0, exclusive or 0 is 0.
+
+00:11:06.580 --> 00:11:18.120
+1 exclusive or 1 is 0. It's only when the 2 bits disagree, do you get a 1. And so, you may have 3 bits here.
+
+00:11:18.120 --> 00:11:27.540
+They get "added together" but the result is only going to be 1 bit. And so, no matter what the data bits are, you just apply these formulas.
+
+00:11:27.540 --> 00:11:38.140
+And that derives the 3 bits we get you might say, extra. We have 4 data bits coming through as they are.
+
+00:11:38.140 --> 00:12:06.760
+And we derive three more bits from those. Turns out these are good bits to derive, it turns out. So we gotta figure out the, how do we, can we think, how can we prove that the code I just wrote, that 7, 4 code, actually can correct errors. So we need to go and, and figure out a little bit more about error correcting codes and how to think about them.
+
+00:12:06.760 --> 00:12:24.900
+And the key to that is something called the Hamming Distance. So Hamming Richard Hamming was a Bell Labs engineer, and developed a whole sequence of things. Hamming Distance, and it turns out that 7, 4 code is a special case of the Hamming code family.
+
+00:12:24.900 --> 00:12:48.400
+So he worked on this a lot. So, we're in to find the distance between two codewords as being the sum, and I really mean sum here, of c1 exclusive over c2 so you're going to get N bits out of this.
+
+00:12:48.400 --> 00:13:01.410
+The sum, what that's going to be, is the, it means how many ones are there in that result. So you exclusive or these two things together, and then you tell me how many 1s there are.
+
+00:13:01.410 --> 00:13:11.160
+That's what sum means. Sum means think about them as a real, as actual 1 and 0, not binary numbers. So let's take an example.
+
+00:13:11.160 --> 00:13:37.920
+Suppose I have two codewords and I just pulled these out of the air. I want you to note that they differ in those 2 bits. Okay? So I claim these two codewords are a distance to a part, they differ in 2 bits. Now, mathematically we can see that if I add these two together and you can test this for yourself, and the result is this.
+
+00:13:37.920 --> 00:14:06.200
+And remember the exclusive or gives you a one only if the bits disagree. That's the key. And of course the number of bits you have in there is 2. And so that's, we know the distance between these codewords is 2. Now, I want point out something that's going to be useful later on we have this relationship here.
+
+00:14:06.200 --> 00:14:25.720
+If I take this and add it c1, I will give c2 and I will also find c1 is equal to c2 plus this binary sequence. This is going to be useful later on.
+
+00:14:25.720 --> 00:14:35.560
+Okay. Let's see why this is important.
+
+00:14:35.560 --> 00:14:46.830
+So distance is a the Hamming distance, it says how far apart 2 codewords are and how many bits have to be changed for 1 to equal to the other.
+
+00:14:46.830 --> 00:15:01.690
+So, how far apart do two codewords have to be so that in spite of the fact that there's a single-bit error, I actually can figure out what the original codeword was?
+
+00:15:01.690 --> 00:15:17.980
+How far do they have to be apart? And another way of saying that is, when can a single-bit error in one codeword not be confused as a single-bit error in another codeword? That would be a disaster.
+
+00:15:17.980 --> 00:15:35.610
+If we couldn't figure this out, and if a single-bit error occurred, we wouldn't know what the original codeword was, which means we wouldn't know the original data sequence. So they have to be far enough apart that 1, an error in 1 codeword is not confused with another codeword.
+
+00:15:35.610 --> 00:15:47.630
+So I have a little geometric picture to show you, so we can figure this out. So, sort of abstractly, we have here two codewords. We have c1 and c2. And of course, they're different.
+
+00:15:47.630 --> 00:16:05.300
+Now suppose I have a single-bit error in c1. So I'm using e1 to represent some particular single-bit error, which means this e sequence has a bunch of 0s with a 1 in one position.
+
+00:16:05.300 --> 00:16:33.590
+That's what the error decision names, and that gives, once I add these two together it gives me, let's say that. Well, suppose I had, it was possible that c2, if I add to it another single-bit error sequence, give me at the same, same place. So these sums the number of 1s in e1 and
+
+00:16:33.590 --> 00:16:45.650
+e2 is each one. How far apart are c1 and c2? Well, because I can get to c2 by taking c1.
+
+00:16:45.660 --> 00:17:04.180
+Adding e1 and then if I add in e2, that's going to get me over here. That means because these two each have a bit of bond that when I exclusive or them together I get 2 bits and the distance between them is 2.
+
+00:17:06.050 --> 00:17:24.360
+This would be a disaster in terms of pair correction. This is not a codeword, in general and it's 1 bit away from c1, it's 1 bit away from c2. I can't tell if c1 or c2 is the actual codeword. I'm in big trouble.
+
+00:17:24.370 --> 00:17:36.270
+This kind of code, if it does not have a adding distance of greater than 2, I cannot correct single-bit errors. So, what distance is good enough?
+
+00:17:36.270 --> 00:17:46.100
+I think it's pretty clear that we need to have a minimum distance between any possible pair of codewords that's greater than 3.
+
+00:17:46.100 --> 00:18:01.460
+If it's greater than 3 that's fine. But 3s the threshold. And the idea is that if we have one codeword here, and another codeword there, and an error takes us up here. Well an error might take this up here.
+
+00:18:01.460 --> 00:18:25.370
+And since these, let's say are at least the distance one apart. At least, then they won't be confused, and I can get back to the original codeword and correct that single bit error. So, this is an important criterion for having a single-bit error correcting code. And guess what?
+
+00:18:25.380 --> 00:18:36.870
+The repetition code satisfies that property. So there's only 2 codewords, because it only takes in one bit at a time.
+
+00:18:36.870 --> 00:18:53.010
+And so, we add together those codewords. We get 111 and the sum of those means there's three 1s. So sure enough, this satisfies our criterion for a single-bit error correcting code.
+
+00:18:53.010 --> 00:19:06.900
+Well, as it stands, I would have to find the distance between all possible pairs and an error correcting code and see what their distance is between them.
+
+00:19:06.900 --> 00:19:15.930
+Well it turns out, because of the properties of block codes, there's a very efficient way of doing it, which actually provides some insight in what's going on.
+
+00:19:15.930 --> 00:19:42.620
+But to do so I'm going to have to re-express these codes in terms of matrix notation. So we're going to take a little notational diversion if you will. So, we're going to say that the generation of a codeword from a data block, a bit, a block of data bits, is given by this
+
+00:19:42.620 --> 00:20:09.170
+matrix equation c equals Gb. And G here stands for generator. This is called the generator matrix. And in the case of the repetition code there's only 1 bit, cause it's an n1 code, there's only 1 bit taken in at a time its, it, it puts out 3 bits and the G that looks like that means simply repeat.
+
+00:20:09.170 --> 00:20:18.750
+If you think about it for a second what does this mean for the case of something like this when you have 1. And it means, just simply give it back.
+
+00:20:18.750 --> 00:20:29.830
+Well, lets look at our 7, 4 code which is a bit more complicated. So here's that code that I wrote before, same thing.
+
+00:20:29.830 --> 00:20:47.560
+And so now it's taking in a block of 4 data bits, putting out a block of 7 coded data bit, coded bits. And what G do I need to express this?
+
+00:20:47.560 --> 00:20:59.410
+And I claim it's pretty easy to do. So because this code just repeats the original data bits, the upper part of this matrix is the identity matrix.
+
+00:20:59.410 --> 00:21:10.530
+I, capital I, because that means just repeat the bits. The hard part, if you will, is down here but that's pretty easy to do.
+
+00:21:10.530 --> 00:21:30.670
+You simply put a 1 in the generator matrix for the bits you want in the position of the bits you want to select in your sum. So I've got three 1's and then a 0 that means data bits 1, 2 and 3. And the next one says, take data bits 2, 3 and 4. Sure enough that's what it is.
+
+00:21:30.670 --> 00:21:46.470
+Take data bits 1, 2 and 4, and that's what that is. This is a very concise way, this generator matrix is a very concise way of writing down what the code is. How it operates on the data bits.
+
+00:21:46.470 --> 00:22:02.820
+It's not clear you actually implement it this way, but it's a nice mathematical way of doing it as you can see in a second. And the reason it's important is because this code has really cool properties. In fact it's linear.
+
+00:22:02.820 --> 00:22:20.250
+Really important here. So, because this is just a matrix multiplication, this code is linear. Suppose I add together two data bits, sequences. Well that's gotta be some other databit sequence. Who knows what it is, but it's something.
+
+00:22:20.250 --> 00:22:42.540
+Well, you can know this is exclusive or still obeys the distribution laws. This is Gb1, exclusive or Gb2. Well by definition, that's c1 and that's c2. So, it obeys the superposition principle.
+
+00:22:42.540 --> 00:22:56.350
+And that has all kinds of interesting consequences. Because, since b1 plus b2 is some other data bit sequence.
+
+00:22:56.350 --> 00:23:07.460
+In our 7, 4 code these are each 7, 4 bit entries. We exclusive or those 4 bit blocks together we get some other bit block. Well that has to be some other data bit sequences.
+
+00:23:07.460 --> 00:23:24.800
+That turns out to be c3 which means it's a codeword. So adding together two codewords results in another codeword.
+
+00:23:24.800 --> 00:23:35.250
+Well, that means, that the distance between any two codewords has got to be the same as the number of bits in another codeword.
+
+00:23:35.250 --> 00:24:00.090
+So, we only need to examine individual codewords to figure out the code's error correcting capability. We just need to examine how many 1s are there in every codeword and that tells us what the Hamming distances are between all possible pairs. So, that's why I wanted to go into matrix
+
+00:24:00.090 --> 00:24:09.990
+notation to prove this linearity property. It's really important. So there's my generator matrix for my 7, 4 code I want to point out something.
+
+00:24:09.990 --> 00:24:32.950
+Suppose I have a 1 bit sequence, data bit sequence. What's the resulting codeword for that? What you should find is that the resulting codeword for that is the first column of G.
+
+00:24:32.950 --> 00:24:58.900
+If you have another simple bit data block with the 1 in the second position, that corresponds to the second column etc. So staring me in the face, in the columns of G are 4 codewords. So all I have to do is count up the number
+
+00:24:58.900 --> 00:25:09.450
+of bits in each column and sure enough, I'm a happy guy. They're all greater than 3, well that's four of the codewords.
+
+00:25:09.450 --> 00:25:18.870
+Next thing I need to do is add together two columns to create more codewords.
+
+00:25:18.870 --> 00:25:38.860
+Well, I want you to note because of the construction of this code you know that the upper part is going to have 2 bits. As long as every row, every pair here differs in at least 1 bit. I know that it's going to give me one down here, I've got two up here, so I have at least three.
+
+00:25:38.860 --> 00:25:48.160
+And if you look at the way this bottom part was constructed, you look at all pairs they differ in the bottom part in at least one place.
+
+00:25:48.160 --> 00:25:57.410
+So, that means all pairs have 3 bits have the number of bits of 3.
+
+00:25:57.410 --> 00:26:22.550
+And now if you add three of them together you can see from the top you're going to get a 1 in all cases. So that gives me a link to 3. It doesn't matter what happens down below. So this is a single-bit error correcting code. And that's because all the codewords have at least three 1s. The fact that one of them has 4 really
+
+00:26:22.550 --> 00:26:33.250
+doesn't help. It's the minimum of all these distances that matters for being able to have that single-bit error correcting code.
+
+00:26:33.250 --> 00:26:51.120
+So, and I want to point out as opposed to the repetition code, it's efficiency is much higher. Repetition code that we talked about at a, a code rate of a third, low, 1 bit in 3 bits out.
+
+00:26:51.120 --> 00:27:01.990
+Now it's 4 bits in 7 bits out. Much higher efficiency. And it too can correct single-bit errors just as well as the repetition code.
+
+00:27:01.990 --> 00:27:14.250
+So, error-correcting codes. Even though the channel introduces errors, the error correcting code can repair some of the errors.
+
+00:27:14.250 --> 00:27:31.100
+If more than one bit occur in error our single bit error correcting codes can't correct them. But at least all single bit error errors can be corrected. And I showed you with the repetition code that lowers the probability of the received bits being an error.
+
+00:27:31.100 --> 00:27:52.120
+This is very different than in analog communication. In that case, once the signal comes out of the channel, there's nothing you can do other than remove out of bound noise, but you cannot remove the out of bound noise by linear filtering you are stuck with. You can't do anything with it.
+
+00:27:52.120 --> 00:28:03.040
+Here, we're removing fixing errors and lowering the probability. We're essentially making the channel less noisy by adding error correcting bits.
+
+00:28:03.040 --> 00:28:18.310
+Now we must sent bits at a higher rate than required by the source. But efficient codes, i.e. Ones having a, a rate that's close to one are fairly easily designed. And we'll see that in a succeeding video.
+
+00:28:18.310 --> 00:28:41.640
+However, do want to point out that error correcting code have limited capabilities. We can't fix double bit errors, in fact for the case of repetition code and the Hamming code that I've showed you that if a double bit error occurs, we're going to think a single bit error occurred and we're going to correct it badly.
+
+00:28:41.640 --> 00:28:53.240
+We're going to make at any mistake, and so longer codewords double-bit errors occur more frequently than single-bit errors and that can be a problem.
+
+00:28:53.240 --> 00:28:59.980
+So in the next video I'm going to talk about how you actually do the error correction for a Hamming code.
+
