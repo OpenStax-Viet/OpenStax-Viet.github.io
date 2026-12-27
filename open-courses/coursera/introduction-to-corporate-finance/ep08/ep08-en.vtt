@@ -1,0 +1,182 @@
+WEBVTT
+
+00:00:00.530 --> 00:00:06.260
+Welcome back to Corporate Finance. This time we're going to turn to a new topic, Discounted Cash Flow Analysis.
+
+00:00:06.260 --> 00:00:10.430
+But before doing so, I want to briefly recap our last topic, Interest Rates.
+
+00:00:10.430 --> 00:00:17.220
+We started off discussing interest rate quotes and how they differed from the interest rates we used to discount cash flows.
+
+00:00:17.220 --> 00:00:27.400
+We then discussed how to discount cash flow streams when the cash flows arrive at frequencies other than annual and when the compounding of interest was something other than annual as well.
+
+00:00:27.400 --> 00:00:37.540
+We closed off the topic by discussing the term structure of interest rates and the yield curve, both of which summarize the relationship between interest rates and the term of the investment.
+
+00:00:37.540 --> 00:00:46.830
+Today we turn to discounted cash flow analysis. And I want to start the topic off by discussing how firms, or people more generally, should be making decisions.
+
+00:00:46.830 --> 00:00:51.045
+Let's get started. Hey everybody, welcome back to corporate finance.
+
+00:00:51.045 --> 00:00:55.685
+Today we're going to be shifting gears to a new topic, Discounted Cash Flow Analysis.
+
+00:00:55.685 --> 00:01:00.315
+But before doing so I want to briefly recap our last topic, interest rates.
+
+00:01:00.315 --> 00:01:07.875
+So in that topic we started off by introducing the notion of APR and EAR, and a periodic discount rate.
+
+00:01:07.875 --> 00:01:15.560
+The difference being as follows, right? APRs or Annual Percentage Rates are a means to quote interest rates.
+
+00:01:15.560 --> 00:01:22.330
+Whereas EAR, Effective Annual Rate, and the periodic interest rate are actually discount rates.
+
+00:01:22.330 --> 00:01:27.640
+They're economically relevant, they're what we care about, they're what we use to discount cash flows and make decisions.
+
+00:01:28.900 --> 00:01:43.105
+Then we use those discount rates to value and assess cash flow streams that were no longer arriving on an annual basis, and the deal with the compounding of interest on a non-annual basis.
+
+00:01:43.105 --> 00:01:53.820
+Then we closed off the topic of the discussion of the term structure of interest rates, which is the relation between the interest rate and the term of the investment or the duration of the investment.
+
+00:01:53.820 --> 00:02:02.790
+And we discussed yield curves, mostly how to construct them, what the yield means, where it comes from, and how to interpret these graphs.
+
+00:02:04.110 --> 00:02:14.560
+Now we're going to switch over to discounted cash flow analysis and I want to start by motivating the topic and providing a little bit of background by discussing decision making.
+
+00:02:14.560 --> 00:02:21.370
+So let's get started. Let's start with a question. How should we make financial decisions?
+
+00:02:21.370 --> 00:02:27.120
+Well, a reasonable answer might be to undertake those actions that create value.
+
+00:02:27.120 --> 00:02:34.190
+Value for those affected by the decision, value for the owners of a firm for example.
+
+00:02:35.760 --> 00:02:49.720
+Which actions create value? And while that's a complicated question, a sort of general answer that seems reasonable would be to consider actions in which the benefits exceed the costs.
+
+00:02:49.720 --> 00:02:54.550
+But here's a little wrinkle, what if the costs and benefits arrive at different times?
+
+00:02:54.550 --> 00:03:02.270
+Well actually, we're well equipped to deal with that wrinkle because we can compare the present value of the benefits to the present value of the costs.
+
+00:03:02.270 --> 00:03:12.840
+See, because by computing the present value we know that the discount rate, R, will adjust both for the timing and the risk of the cash flows.
+
+00:03:12.840 --> 00:03:26.890
+So that brings us to our first lesson, which is that the NPV Decision Rule, that is NPV which stands for Net Present Value.
+
+00:03:28.070 --> 00:03:36.420
+NPV. The NPV decision rule says that we should accept all projects with a positive NPV and reject all projects with a negative NPV.
+
+00:03:37.660 --> 00:03:43.510
+Where NPV is nothing more than the difference between the present value of the benefits and the present value of the cost.
+
+00:03:43.510 --> 00:03:51.330
+In other words, if the present value of the benefits is bigger than the present value of the cost, that's a good thing, that creates value.
+
+00:03:51.330 --> 00:03:56.890
+And we want to undertake that project, or make that decision that leads to positive NPV.
+
+00:03:56.890 --> 00:04:10.100
+And while this formula right here looks somewhat vague and ambiguous, it's actually masking something that we're all ready very familiar with, and that's just discounted cash flows.
+
+00:04:10.100 --> 00:04:21.010
+NPV is nothing more than discounted cash flows, except now instead of cash flow CF, I have this F in front of all the cash flows.
+
+00:04:21.010 --> 00:04:30.150
+So it's FCF. The F simply stands for free. So these are free cash flows, but they're still just cash flows nonetheless.
+
+00:04:30.150 --> 00:04:40.150
+There's nothing special there. I'm going to formally define and discuss how to compute free cash flows in our next lecture, but for the time being just recognize we're doing nothing new here.
+
+00:04:40.150 --> 00:04:53.320
+We're simply taking a stream of cash flows, FCF naught, FCF 1 through FCF T, and we're discounting them back to today, by a discount rate R, to get a present value, a net present value.
+
+00:04:54.350 --> 00:05:01.540
+That's it. And so the decision rule just says if the NPV is greater than 0, accept the project.
+
+00:05:01.540 --> 00:05:07.090
+If the NPV is less than 0, reject the project. Sorry, reject the project.
+
+00:05:07.090 --> 00:05:12.958
+And while that seems fairly easy and straightforward, actually implementing it is quite a bit more subtle.
+
+00:05:12.958 --> 00:05:17.050
+And we're going to talk about those subtleties as we move along, throughout this topic.
+
+00:05:18.690 --> 00:05:27.670
+So, before moving on to some of the mechanics of a DCF analysis, I want to talk about decision making in practice briefly.
+
+00:05:27.670 --> 00:05:41.110
+Because it's useful to motivate it and to understand what people in different areas of both finance and non-financial sectors are doing when they're making decisions.
+
+00:05:41.110 --> 00:05:59.100
+So the first thing I want to look at is this, or show you, is this survey evidence from a survey by John Graham and Cam Harvey, former colleagues at Duke, in which they surveyed CFOs from the Fortune 500 and other US domestic firms.
+
+00:05:59.100 --> 00:06:03.300
+And they asked them, how frequently do you use capital budgeting, different capital budgeting techniques.
+
+00:06:04.350 --> 00:06:07.790
+And what you can see is that there are actually a variety of responses.
+
+00:06:07.790 --> 00:06:24.200
+I've listed six here. But the majority or the predominant number of responses point to net present value and internal rate of return as the most popular decision criteria that CFOs use.
+
+00:06:24.200 --> 00:06:31.730
+That's followed somewhat closely by the payback rule, and to a lesser extent, the discounted payback rule.
+
+00:06:31.730 --> 00:06:41.260
+In our discussion of DCF, while NPV is going to be center stage, we're actually going to spend a fair amount of time discussing all of these decision rules.
+
+00:06:41.260 --> 00:06:50.900
+Because each one actually has important information for the decision making process, though each one also has certain limitations that we need to understand.
+
+00:06:52.130 --> 00:07:06.220
+Now that's in the non-financial corporate sector. If we look at what investment bankers do when they are valuing companies in fairness opinions, you can see that the large majority of investment
+
+00:07:06.220 --> 00:07:11.100
+bankers are also relying on discounted cash flow analysis, something akin to NPV.
+
+00:07:12.100 --> 00:07:18.550
+But they're also using a host of comparables methods or relying on multiples.
+
+00:07:18.550 --> 00:07:32.190
+And while this is going to take us a little bit outside of the scope of our course I might mention, if we have some time, how we use multiples in valuation exercises.
+
+00:07:32.190 --> 00:07:43.520
+If not, I might post some additional material. And finally, there's a recent survey by Paul Gompers, Steve Kaplan, and Vladimir Mukharlyamov.
+
+00:07:43.520 --> 00:07:59.950
+I hope I'm not butchering that name too poorly. But they have a really interesting survey of private equity firms in which they investigate, among many things, which criterion PE investors used to evaluate an investment.
+
+00:07:59.950 --> 00:08:10.477
+And what's interesting here is the vast majority rely on internal rate of return, by a wide margin, over any other criterion.
+
+00:08:13.518 --> 00:08:31.920
+So let's summarize this. So we're going to move through this topic of DCF, discounted cash flow, emphasizing to a certain extent the NPV rule, because that is the optimal rule in terms of always leading you to making the decision that creates value.
+
+00:08:31.920 --> 00:08:42.570
+That said, I'm going to take a much more practical perspective to corporate decision making, or financial decision making more broadly, and recognize that other rules are still informative.
+
+00:08:42.570 --> 00:08:55.330
+They're still useful. So it's not surprising that we see their use by practitioners, whether it's PE, private equity investors, or investment bankers, or CFOs.
+
+00:08:55.330 --> 00:09:11.350
+They're still informative, but the important thing to keep in mind is that these other rules have certain weaknesses that we need to understand and we need to recognize the limitations of these rules so that we can use multiple rules in conjunction to come to the best decision.
+
+00:09:13.540 --> 00:09:21.430
+So what's next? We're going to dive into how to compute free cash flows, the first stage in understanding how to execute a DCF.
+
+00:09:22.470 --> 00:09:25.960
+So, I look forward to seeing you in the next lecture. Thanks so much.
+

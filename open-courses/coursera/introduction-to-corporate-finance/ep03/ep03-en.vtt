@@ -1,0 +1,299 @@
+WEBVTT
+
+00:00:00.520 --> 00:00:07.970
+Welcome back to corporate finance. Last time we talked about compounding or the process of moving cash flows forward in time.
+
+00:00:07.970 --> 00:00:17.320
+Today I want to present several useful shortcuts to compute the present value and future value of common streams of cash flows that we see often in practice.
+
+00:00:17.320 --> 00:00:22.420
+Let's get started. Hey everybody, welcome to our third lecture on the time value of money.
+
+00:00:22.420 --> 00:00:27.303
+So, last time we talked about compounding or the process of moving cash flows forward in time.
+
+00:00:27.303 --> 00:00:37.660
+[COUGH] Excuse me. To find their future value, whereas in our first lecture we moved cash flows back in time by discounting to find their present value.
+
+00:00:37.660 --> 00:00:47.590
+So, what I want to do today is I want to give you some useful shortcuts for computing the present value or the future value of some streams of cash flows that commonly arise in practice.
+
+00:00:48.630 --> 00:00:53.710
+So let's get started. The first thing that I want to talk about is an annuity.
+
+00:00:53.710 --> 00:01:01.420
+An annuity is a finite stream of cash flows of identical magnitude in equal spacing and time, and I've highlighted key elements of this definition.
+
+00:01:02.420 --> 00:01:14.360
+So here's a timeline representing an annuity. First key aspect or feature of an annuity are cash flows of identical magnitude.
+
+00:01:14.360 --> 00:01:20.070
+All of these cash flows are the same number. So identical magnitude.
+
+00:01:20.070 --> 00:01:25.100
+Secondly, this is a finite stream of cash flow. It ends at some point in time.
+
+00:01:25.100 --> 00:01:33.040
+Okay? And that might seem like an unnecessary or obvious assumption, but you'll see that we'll deal with infinite cash flow streams in a little bit.
+
+00:01:34.670 --> 00:01:42.380
+And then the last assumption is that the spacing between the cash flows has to be equal, so it's always a year.
+
+00:01:42.380 --> 00:01:47.700
+We always get the cash flow after one year, two months, whatever that spacing is, it has to be the same.
+
+00:01:49.800 --> 00:01:55.100
+And it turns out that this cash flow stream arises in a number of situations in practice.
+
+00:01:55.100 --> 00:02:00.910
+So insurance companies sell a product called an annuity, representing its cash flow stream.
+
+00:02:01.980 --> 00:02:10.315
+Home mortgages are an example of an annuity stream. Auto leases, certain bond payments and amortizing loans are annuities.
+
+00:02:10.315 --> 00:02:20.190
+So it's actually fairly common in practice. Now if we wanted to find the present value of these cash flows, we know how to do that.
+
+00:02:20.190 --> 00:02:27.660
+We could brute force it. We can take each cash flows and discount it back to today.
+
+00:02:27.660 --> 00:02:35.190
+So imagine I had a second cash flow here. I could go CF divided by 1 plus R squared.
+
+00:02:35.190 --> 00:02:42.060
+That would bring it back to today. I could take this cash flow, CF over 1 plus R to the T minus 1.
+
+00:02:42.060 --> 00:02:47.080
+That would bring it. And I do that for all the cash flows, and then I could add them up here.
+
+00:02:47.080 --> 00:02:55.294
+That would give me the present value. But that's a bit burdensome, especially when T is big.
+
+00:02:55.294 --> 00:03:03.450
+So, what I'd like to show you is a shortcut or a simple formula to compute the present value of this cash flow stream, and here it is.
+
+00:03:03.450 --> 00:03:13.390
+We take the cash flow, CF, divide it by the discount rate and multiply it by this term in parentheses here.
+
+00:03:13.390 --> 00:03:25.990
+Now, if I move the R over here, I can re-express the present value of the annuity formula as just the annuity cash flow times this term here which is called an annuity factor.
+
+00:03:27.770 --> 00:03:32.130
+That would give me the present value of this cash flow string.
+
+00:03:34.230 --> 00:03:48.160
+One thing to keep in mind though is in order for this formula to make sense, not only do all the features defining an annuity stream have to be true, but we are assuming that the first cash flow arrives one period from today.
+
+00:03:50.140 --> 00:03:53.070
+So, for example, if my cash flow stream looked like this.
+
+00:03:53.070 --> 00:04:00.050
+This is an annuity stream of cash flows, but this formula is not going to give me the present value of this cash flow stream.
+
+00:04:00.050 --> 00:04:07.120
+Actually, what I would have to do is I could just add CF, because this is the present value.
+
+00:04:07.120 --> 00:04:18.100
+It's coming, today. Let's do an example. How much do I have to save today to withdraw $100 at the end of each of the next 20 years if I can earn 5% per annum?
+
+00:04:18.100 --> 00:04:27.790
+Well, step one is draw a timeline. I'm trying to figure out how much I have to save today in order to pull out $100 every year over the next 20 years.
+
+00:04:27.790 --> 00:04:34.880
+Well, we know how to do that by brute force. We can simply discount all of the cash flows back into today's time units and add them up.
+
+00:04:36.040 --> 00:04:42.040
+More elegant solution that we just learned, of course, is to apply our present value of annuity formula.
+
+00:04:42.040 --> 00:04:47.870
+Right. The cash flow is 100, CF. The discount rate, R, is 5%.
+
+00:04:47.870 --> 00:05:00.480
+And the time of the cash flows is 20 years. Plugging all those numbers into the formula, and computing, we get the present value of these cash flows is $1,246.22.
+
+00:05:00.480 --> 00:05:05.140
+That's how much money I have to save today in order to withdraw the $100 every year.
+
+00:05:07.753 --> 00:05:16.730
+Now let's turn to something called the growing annuity, which is as the name suggests just like an annuity but for the fact that the cash flows are growing.
+
+00:05:16.730 --> 00:05:22.110
+So it's a finite stream of cash flows, okay. Evenly spaced through time, okay.
+
+00:05:24.420 --> 00:05:29.060
+But now the cash flows aren't constant, they're growing at a constant rate, g.
+
+00:05:31.450 --> 00:05:37.060
+And this type of cash flow stream pops up in a number of instances in practice.
+
+00:05:37.060 --> 00:05:49.340
+Certain income streams, for example, your work. You might imagine that your salary grows at some constant rate or approximately some constant rate g.
+
+00:05:49.340 --> 00:05:56.550
+Certain saving strategies, maybe you want to save a certain amount each year, but you want that amount to grow with your growing income stream.
+
+00:05:57.750 --> 00:06:05.310
+In corporate finance certain project revenue and expense streams will often grow at a near constant growth rate.
+
+00:06:05.310 --> 00:06:11.810
+So it's a really useful approximation to many cash flow streams we'll come across in practice.
+
+00:06:11.810 --> 00:06:22.860
+And like our annuity stream, we can represent the present value of this cash flow stream with a simple formula as follows.
+
+00:06:22.860 --> 00:06:33.390
+We take the cash flow [COUGH] as of the first period divided by the discount rate less the growth rate, times this factor here.
+
+00:06:33.390 --> 00:06:39.540
+That will give us the present value of this cash flow stream right here.
+
+00:06:43.130 --> 00:06:49.940
+But remember, a critical assumption is that the first cash flow arrives one period from today.
+
+00:06:51.000 --> 00:07:07.130
+Okay. Let's do an example. How much do we have to save today to withdraw $100 at the end of this year $102.50 next year, $105.06 the year after, and so on for the next 19 years if we can earn 5% per annum?
+
+00:07:07.130 --> 00:07:20.880
+Well, let's draw a timeline, and what we see is that our first withdrawl of $100 occurs one year out, then $102.5, and on and on and on.
+
+00:07:20.880 --> 00:07:29.650
+What we can discern from this problem is that these cash flows are growing at a constant rate, g, equal to two and a half percent per annum.
+
+00:07:30.980 --> 00:07:39.130
+So this cash flow stream satisfies all of the requirements needed to use the present value of a growing annuity formula.
+
+00:07:41.160 --> 00:07:47.100
+So, our first cash flow of $100. Our discount rate of 5%.
+
+00:07:47.100 --> 00:07:55.852
+And, here's our growth rate of 2 1/2%. That's going to get a present value of $1,529.69.
+
+00:07:55.852 --> 00:08:02.072
+That's how much we would need to withdraw $100 growing at 2 1/2% every year.
+
+00:08:02.072 --> 00:08:09.230
+Now let's talk about a perpetuity. So a perpetuity is just like an annuity except the cash flows go on forever.
+
+00:08:09.230 --> 00:08:15.190
+We get the same amount of money equally spaced in time forever.
+
+00:08:17.610 --> 00:08:22.930
+So where does this thing come up in practice? Well, oddly enough it actually does.
+
+00:08:22.930 --> 00:08:26.990
+And something called perpetuity or consol bonds which exists over in the UK.
+
+00:08:29.860 --> 00:08:35.160
+And interestingly enough the formula for this cash flow stream is very simple.
+
+00:08:35.160 --> 00:08:38.746
+It's just the cash flow divided by the discount rate. CF over R.
+
+00:08:41.484 --> 00:08:50.050
+Let's do an example. How much do you have to save today to withdraw $100 at the end of each year forever if you can earn 5% per annum?
+
+00:08:50.050 --> 00:09:01.270
+Well, the timeline looks as follows, all right? $100 every year, forever, and clearly the brute force method of discounting each cash flow one at a time is never going to work.
+
+00:09:01.270 --> 00:09:12.304
+It's just impossible. So we have to use our formula. We take the $100, divide it by the discount rate of 5%, and that gives us $2000.
+
+00:09:12.304 --> 00:09:20.880
+We need $2000 to be able to withdraw $100 a year forever, assuming that money can earn 5% annum.
+
+00:09:20.880 --> 00:09:26.880
+And intuitively what's going on is once we get out hundred years, two hundred years, whatever.
+
+00:09:26.880 --> 00:09:33.051
+The present value of that money is so small, it's very close to zero, which is why you don't need an infinite amount of money.
+
+00:09:35.312 --> 00:09:41.410
+And the perpetuity's cousin, a growing perpetuity, is just that.
+
+00:09:41.410 --> 00:09:46.260
+It's an infinite stream of cash flow that grows at a constant rate, g.
+
+00:09:46.260 --> 00:09:52.350
+That are evenly spaced out through time. So here's a visual representation.
+
+00:09:52.350 --> 00:10:01.540
+Here's our timeline of a growing perpetuity. What's an example of a growing perpetuity in practice, well, dividend streams are much like a growing perpetuity.
+
+00:10:01.540 --> 00:10:13.710
+They're useful approximation. Don't take it literally. Companies don't last forever, but we can treat them as such Because there is no finite end date to most companies, absent some event such as a bankruptcy or
+
+00:10:13.710 --> 00:10:19.960
+an acquisition or a takeover, something like that. So, what's the formula for a growing perpetuity?
+
+00:10:19.960 --> 00:10:28.007
+Well, it's just the cash flow that we're going to receive in the first year divided by the discount rate minus the growth rate of that cash flow.
+
+00:10:30.110 --> 00:10:40.840
+Again we're going to have to assume that the first cash flow arrives one year from today to use this formula, as well as having all the other requirements being satisfied.
+
+00:10:40.840 --> 00:10:44.060
+The cash flow's being evenly spaced and then growing at a constant rate.
+
+00:10:45.420 --> 00:11:00.300
+So let's do a little example now. How much do you have to save today to withdraw $100 at the end of this year, 102.5 next year and 105.06 the year after and so on forever if you can earn 5% per annum?
+
+00:11:00.300 --> 00:11:05.245
+Well, let's draw our timeline. So we're going to get $100 here in year one.
+
+00:11:05.245 --> 00:11:13.270
+102.5 in year two, that's growing at 2.5%, as is the 105.06, if I had written it here.
+
+00:11:16.500 --> 00:11:23.900
+So our g is 2.5%. The first cash flow comes one year from today, there is our first cash flow.
+
+00:11:23.900 --> 00:11:33.560
+This goes on forever, and the spacing is equal. So this is a growing perpetuity to which we can apply our growing perpetuity present value formula.
+
+00:11:34.840 --> 00:11:45.350
+So we take the first cash flow. $100 divided by the difference between the discount rate and the growth rate to get $4000.
+
+00:11:45.350 --> 00:11:55.100
+In other words, we have $4,000 dollars today, and it's earning 5% interest per annum, every year thereafter.
+
+00:11:55.100 --> 00:12:00.420
+We can pull out $100 next year and have that amount grow by 2.5% every year thereafter.
+
+00:12:04.580 --> 00:12:07.934
+Let's summarize. We learned a couple of useful short cuts today.
+
+00:12:07.934 --> 00:12:11.060
+We talked about an annuity and its present value formula.
+
+00:12:11.060 --> 00:12:14.286
+We talked about perpetuity and its present value formula.
+
+00:12:14.286 --> 00:12:21.137
+We talked about their growing cousins, the growing annuity, the growing perpetuity, and the present value of formula for those guys.
+
+00:12:21.137 --> 00:12:33.110
+And while that might seem somewhat esoteric and bland or boring, we also discuss some of the applications that you might see in practice these cash flow streams arising.
+
+00:12:34.940 --> 00:12:46.660
+And where these short cuts are really useful, more than just finding the present value or the future value, is in finding the cash flow associated with the stream.
+
+00:12:46.660 --> 00:12:50.320
+So being able to manipulate these formulas is very important.
+
+00:12:50.320 --> 00:13:05.880
+And so in the problems you are going to spend some time in real life context, or at least as close to real life as we can get, manipulating these formulas to derive certain aspects of interest, whether
+
+00:13:05.880 --> 00:13:10.290
+it's the cash flow or the amount of time, or the discount rate or the growth rate.
+
+00:13:11.440 --> 00:13:15.390
+So tackle the problem set, it really brings the material to life.
+
+00:13:15.390 --> 00:13:19.610
+But be very careful that applying these formulas takes care.
+
+00:13:19.610 --> 00:13:33.580
+Don't blindly apply them to any setting, because as we discussed, certain characteristics of cash flows have to be met in order to, or certain requirements of the formula have to be met, in order to use it.
+
+00:13:33.580 --> 00:13:34.630
+So good luck with the problems.
+

@@ -1,0 +1,464 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:12.020
+Welcome back to corporate finance. Last time we applied our different decision criteria to our forecasted free cash flows to come up with a decision as to what to do with our tablet project.
+
+00:00:12.020 --> 00:00:16.980
+This time I want to push those assumptions around. Forecast drivers and other assumptions.
+
+00:00:16.980 --> 00:00:21.624
+See how robust our decision is in a process called sensitivity analysis.
+
+00:00:21.624 --> 00:00:25.140
+Let's get started. Everyone, welcome back to corporate finance.
+
+00:00:25.140 --> 00:00:27.030
+Today we're going to be talking about decision criteria.
+
+00:00:27.030 --> 00:00:30.330
+But as always, let's start with a recap of our last lecture.
+
+00:00:30.330 --> 00:00:35.590
+So last time we talked about decision criteria. In particular, we asked, what do we do with our free cash flow.
+
+00:00:35.590 --> 00:00:42.690
+And there were several things we could do. We could compute an NPV, we could compute an IRR, or we could compute a payback period.
+
+00:00:42.690 --> 00:00:49.220
+And we talked about how to implement those decision criteria and what decision to make, and we also alluded to some of the shortcomings of some of those decision criteria.
+
+00:00:50.250 --> 00:01:04.850
+Today I want to turn to sensitivity analysis. In other words, having set up our DCF and having completed all the inputs, now, let's push it around a little bit and just see how robust and sensitive our valuation is.
+
+00:01:04.850 --> 00:01:08.720
+So we can make the most informed decision possible. So let's get started.
+
+00:01:08.720 --> 00:01:14.050
+And we're going to start with something called break even analysis.
+
+00:01:14.050 --> 00:01:20.950
+Break even analysis finds the parameter value that sets the NPV of the project equal to zero holding fixed all other parameters.
+
+00:01:22.000 --> 00:01:28.050
+So let's look at our cost of capital and initial investment forecast drivers.
+
+00:01:28.050 --> 00:01:31.073
+The base, and I've got base up here to represent the base case.
+
+00:01:31.073 --> 00:01:33.790
+We're going to look at alternative cases in just a minute.
+
+00:01:33.790 --> 00:01:38.730
+You can see our base case assumption for the cost of capital was 12, just a little over 12%.
+
+00:01:38.730 --> 00:01:50.246
+And our initial investment was $227.7 million. The corresponding NPVs for those assumptions were 708.42.
+
+00:01:50.246 --> 00:01:57.992
+Right, it's the same as the base case. That's what we computed in our previous lectures.
+
+00:01:57.992 --> 00:02:11.031
+Okay, the Break Even values, in other words the Value for the cost of capital, such that the NPV, right here, is zero, is 43.72.
+
+00:02:11.031 --> 00:02:18.953
+But that should look familiar because the Break Even point for the cost of capital is nothing more than than the IRR.
+
+00:02:18.953 --> 00:02:32.890
+And as we discussed in the last lecture, on decision criteria, you can see there's a lot of room here before this project looks bad, at least on the cost of capital dimension.
+
+00:02:32.890 --> 00:02:41.510
+For the initial investment, our initial investment would have to be closer to $1 billion before this project started to turn negative.
+
+00:02:44.110 --> 00:02:59.590
+Now how did I get these? Well, I just used Goal Seek. What I did is I set the NPV cell, for example this cell, to zero and I would change the input parameter.
+
+00:02:59.590 --> 00:03:02.910
+And Goal Seek goes around by iterating it to find the zero value.
+
+00:03:05.250 --> 00:03:12.660
+Now I did this for all of our inputs and I can only show you a subset otherwise things get ridiculously small and doesn't fit well on the screen.
+
+00:03:14.020 --> 00:03:24.134
+But what I like to do when looking at the break even [COUGH] estimates is gauge how much room I have at least in a partial equilibrium notion.
+
+00:03:24.134 --> 00:03:28.493
+Because remember I'm only changing one parameter at a time and I'm going to emphasize that again in a second.
+
+00:03:28.493 --> 00:03:34.940
+I'm going to look at how much breathing room I have until the project turns south or becomes negative MPV.
+
+00:03:34.940 --> 00:03:43.440
+And so you can see these purple arrows identify parameters for which there seems to be a fair amount of scope for error.
+
+00:03:43.440 --> 00:03:48.660
+A large margin for error. Take a look at the PPE liquidation value here.
+
+00:03:48.660 --> 00:03:55.570
+I'm assuming I'm getting $0.50 on the dollar when I liquidate all of my plant and equipment at the end of the five years.
+
+00:03:55.570 --> 00:04:04.495
+It would take a loss of 2253% before this thing turned negative MPV.
+
+00:04:04.495 --> 00:04:09.880
+I'd have to be dealing with some kind of, maybe, nuclear waste, right, something like that.
+
+00:04:09.880 --> 00:04:19.800
+But that's not the case here. Similarly, you know, the initial unit price, unless we're going to price this thing at $77, just over $77 per unit.
+
+00:04:19.800 --> 00:04:30.240
+This project is positive NPV. This is in contrast to some of the parameters for which there doesn't seem to be quite as much a margin for error, right?
+
+00:04:30.240 --> 00:04:38.410
+So if I look at my initial market size, I'm looking to the initial market size of a million units.
+
+00:04:38.410 --> 00:04:46.280
+But if there's not a lot of enthusiasm, say a little over half a million, this project becomes NPV negative.
+
+00:04:46.280 --> 00:04:59.750
+Again, holding all other parameters constant. So, this break even analysis I think is a useful tool for gauging how much room we have one dimension at a time before the project becomes value destructive.
+
+00:05:01.460 --> 00:05:05.090
+And I want to emphasize that this is partial equilibrium analysis.
+
+00:05:05.090 --> 00:05:12.590
+It assumes the parameters are independent, right? I'm changing one parameter at a time and in some cases that's an unreasonable assumption.
+
+00:05:12.590 --> 00:05:19.930
+It's not to say the break even analysis is uninformative, it's just that we have to recognize the limitation of that analysis.
+
+00:05:19.930 --> 00:05:30.360
+Now let's turn to some comparative statics. Comparative statics are going to quantify the sensitivity of the valuation to variation in a parameter holding fixed all other parameters.
+
+00:05:30.360 --> 00:05:39.220
+So, what I'm going to do is I'm going to look at how does valuation change parameter variation from what I'll call a worst case to a best case scenario for each parameter.
+
+00:05:39.220 --> 00:05:42.760
+And again I'm going to focus on the cost of capital and the initial investment.
+
+00:05:43.970 --> 00:05:46.860
+And by my estimates and discussion with treasury, right?
+
+00:05:46.860 --> 00:05:59.830
+The sort of range of estimates for my cost of capital vary from a low of 9.61 which is a best case scenario, right, very inexpensive cost of capital, to a higher 15.01%.
+
+00:05:59.830 --> 00:06:19.557
+Likewise, my ops people tell me that this the initial investment, is likely to be $227 million, but it could go as high as 284, it could go as low as 185, depending upon short term variation in materials and labor, etc.
+
+00:06:19.557 --> 00:06:26.230
+What I see underneath each parameter estimate is the corresponding NPV.
+
+00:06:26.230 --> 00:06:34.648
+So when I change the cost to capital 15.01%, the NPV of the project is $594 million.
+
+00:06:34.648 --> 00:06:50.008
+When I Increase the cost of the initial investment from 227 to 284, the NPV moves from 708, our base case, to 649.47.
+
+00:06:50.008 --> 00:07:01.340
+So I actually like to look at this table, one, as, to get some sense of the sensitivity of the valuation's specific, to changes in specific parameters.
+
+00:07:01.340 --> 00:07:10.780
+But I also like to use it as a gut check, a reality check to make sure that the valuation varies sensibly with variation in the parameters.
+
+00:07:10.780 --> 00:07:20.010
+If I had found that as I increase the cost of capitol that the valuation here, the numbers actually went up.
+
+00:07:20.010 --> 00:07:26.440
+I've got an error somewhere in my model. So how did I get this?
+
+00:07:26.440 --> 00:07:40.420
+I just used an Excel data table. So these are inputs right here so all you do is highlight the matrix, the NPV of the project is here, in the bottom left.
+
+00:07:40.420 --> 00:07:46.580
+The parameters are in the top row. And you choose a row input cell and enter the parameter cell.
+
+00:07:46.580 --> 00:07:57.171
+That's it. Nothing more than a data table. And I did this for all the parameters, though I don't show you all the parameters here.
+
+00:07:57.171 --> 00:08:00.992
+And it's just useful to move through them to make sure things make sense.
+
+00:08:00.992 --> 00:08:05.710
+So, if I look at Initial Market Share, for example, right here.
+
+00:08:05.710 --> 00:08:16.710
+What I see is a worst case scenario of 15%, or our penetrations only 15% versus an initial penetration of 35, sorry, an initial penetration of 35 in a best case scenario.
+
+00:08:16.710 --> 00:08:21.640
+And you can see that the valuations increase with our penetration, which makes sense.
+
+00:08:21.640 --> 00:08:24.600
+We're selling more units. And notice they actually increase by a lot.
+
+00:08:24.600 --> 00:08:27.344
+We're going to see that that's an important value driver.
+
+00:08:29.805 --> 00:08:34.220
+So, what is the elasticity of the valuation with respect to each parameter?
+
+00:08:34.220 --> 00:08:49.260
+So, it's similar to what we did, but it puts a little bit more structure on the changes in the parameter, so we can compare the sensitivity of the valuation to different parameters a little bit more sensibly.
+
+00:08:49.260 --> 00:08:58.196
+So what is the elasticity? Well, it's just defined as the percentage change in the NPV divided by the percentage change in the Parameter, or Delta.
+
+00:08:58.196 --> 00:09:07.597
+Remember, this is nothing more than change. The change in the MPV divided by the change in the parameter times the ratio of the parameter to the MPV.
+
+00:09:10.476 --> 00:09:23.686
+Let's look at an example. Here's my cost of capital. What I've done is I've gone computed a cost of capital that is 1% higher and 1% lower.
+
+00:09:23.686 --> 00:09:37.184
+And I've computer the corresponding NPVs. So, to estimate the elasticity of the NPV with respect to the cost of capital, I simply looked at the delta NPV.
+
+00:09:37.184 --> 00:09:49.417
+Sorry, hello. Get rid of that guy. Delta NPV over delta parameter, delta in the cost of capital.
+
+00:09:49.417 --> 00:10:02.770
+So I've taken this guy, 703.53 minus the 713.34, and I've divided that by the difference by 12.13 minus 11.89.
+
+00:10:02.770 --> 00:10:08.130
+Then I multiply that times the average of the two numbers.
+
+00:10:08.130 --> 00:10:14.210
+So this is really just the average of the parameter values.
+
+00:10:14.210 --> 00:10:22.370
+This is the average of the NPVs, and obviously these halves cancel one another.
+
+00:10:22.370 --> 00:10:26.920
+But I wanted to put them there to emphasize that I'm just taking the average of these two points.
+
+00:10:26.920 --> 00:10:33.120
+And the reason I'm doing this is because the elasticity will vary depending upon the direction in which we calculated.
+
+00:10:33.120 --> 00:10:39.400
+Not by much, but by a little, so this is one possibility or one approach for computing it.
+
+00:10:39.400 --> 00:10:48.020
+And the elasticity I get is -0.69. All right, so a 1% increase in the cost of capital.
+
+00:10:48.020 --> 00:10:58.100
+A 1% relative increase, I should add, in the cost of capital is associated with a 0.69% decrease in the NPV of the project.
+
+00:10:59.790 --> 00:11:15.590
+And I can do that for all of the parameters. Again I'm just showing you a few, but you can see a couple parameters start popping out very quickly, such as the initial market size, our assumption on the market growth rate, right?
+
+00:11:15.590 --> 00:11:20.458
+Our initial market share. Our assumption on cost of goods sold, right?
+
+00:11:20.458 --> 00:11:34.000
+These, again, are going to correspond pretty closely to what we saw with our break even analysis, and they're really identifying that the key value drivers, the things we should really be focused on when discussing this project.
+
+00:11:36.910 --> 00:11:43.720
+But, again, like our previous analysis break even and our little scenario analyses.
+
+00:11:43.720 --> 00:11:51.090
+Well, not scenario. Sorry, our comparative statics. Comparative statics implicitly assume parameters are independent of one another.
+
+00:11:51.090 --> 00:11:55.890
+We're varying one parameter at a time, and sometimes that just doesn't make sense.
+
+00:11:55.890 --> 00:12:05.430
+So that's going to lead us to scenario analysis. What scenario analysis is going to do, it's going to quantify the sensitivity of the valuation to variation along multiple dimensions.
+
+00:12:05.430 --> 00:12:15.880
+We can can vary multiple parameters. So what I've done here, going back to that best and worst case scenario, is I said, what's the worst cast scenario for all of the parameters here?
+
+00:12:15.880 --> 00:12:22.390
+And the best case scenario for all the parameters. Now, that's not necessarily the optimal thing to do, but it's illustrative.
+
+00:12:22.390 --> 00:12:27.720
+You might want to say, what's sort of the worst case scenario if the economy goes south, right?
+
+00:12:27.720 --> 00:12:38.950
+How is that going to effect each parameter? It may not be the worst case for each parameter individually, but, jointly, it might correspond to some sort of bad economic state of the world.
+
+00:12:40.180 --> 00:12:50.709
+Having said that, I've computed what, I've set up each of these scenarios, worst, base, and best, and I've just done a little scenario analysis.
+
+00:12:52.540 --> 00:13:00.570
+And what I find is that, in the worst case scenario, this project is over half a billion dollars negative NPV.
+
+00:13:00.570 --> 00:13:07.855
+The best case scenario is $33 billion positive NPV and relative to our base scenario.
+
+00:13:07.855 --> 00:13:16.945
+Now, I wouldn't read too much into those numbers, again, because I've taken the worst case scenario for each parameter independently, and that doesn't make a lot of sense.
+
+00:13:16.945 --> 00:13:22.010
+Again, what you want to do when you're constructing these best and worst case scenarios is think, okay.
+
+00:13:22.010 --> 00:13:31.760
+Let's think about a bad economic state of the world where maybe not everything goes horrible in the project, but where some things go bad.
+
+00:13:31.760 --> 00:13:37.520
+And maybe other things are good. So, if it's a bad state of the world, maybe labor costs go down, right?
+
+00:13:37.520 --> 00:13:49.010
+And it becomes cheaper to build the plant. You want to think about these things and how parameters are related and what really represents a plausible best and worst case scenario.
+
+00:13:49.010 --> 00:13:52.440
+Now, how did I do this? I just used scenarios in Excel.
+
+00:13:52.440 --> 00:13:57.870
+That's one way to do it. That's how I initially did it, but that's actually really inefficient.
+
+00:13:57.870 --> 00:14:05.090
+A much better way is to set up a lookup table and a toggle that you can just switch all the parameters between.
+
+00:14:05.090 --> 00:14:11.460
+Much more efficient. So, here's a question. What else can we do with sensitivity analyses?
+
+00:14:11.460 --> 00:14:14.800
+We can answer some important questions that are going to come up in discussions.
+
+00:14:14.800 --> 00:14:19.720
+Here's one for example. Imagine strategy wants to reduce the price by $30.
+
+00:14:19.720 --> 00:14:24.950
+In order to increase the initial market penetration from 25% to 30% by their estimates.
+
+00:14:24.950 --> 00:14:29.750
+Does this make sense? Well, we can answer that question.
+
+00:14:31.150 --> 00:14:35.770
+In this table, what I've done is I've set up a little two way table.
+
+00:14:35.770 --> 00:14:41.550
+I've got quantity, our initial market share, right here, our initial penetration, and price here.
+
+00:14:41.550 --> 00:14:44.940
+So these are all prices. Here are all my market shares.
+
+00:14:45.980 --> 00:14:54.040
+Here's our base case scenario in which we're assuming 25% initial market share at a unit price of $200.
+
+00:14:54.040 --> 00:14:58.800
+And marketing's asking what's going to happen if we change these.
+
+00:14:58.800 --> 00:15:08.307
+Well, in particular they want to lower the price $30 from 200 to $170, and they argue that's going to increase our market share upwards of, say, 30%.
+
+00:15:08.307 --> 00:15:12.400
+Well, what does that mean from a valuation perspective?
+
+00:15:12.400 --> 00:15:22.140
+Well, if we look in this box right here, we see that the NPV is going to be somewhere between $776 million and $851 million.
+
+00:15:22.140 --> 00:15:29.560
+So what's the answer to the original question? It's a good thing, right?
+
+00:15:29.560 --> 00:15:33.600
+NPV is going to go up relative to our base. Here was our base.
+
+00:15:33.600 --> 00:15:41.550
+Marketing says drop the price. That increases penetration, and sure enough, valuations go up.
+
+00:15:42.620 --> 00:15:56.340
+So it sounds like a sensible thing to do. Marketing, on the other hand, is concerned about uncertainty surrounding the market for tablets, and wants to understand if we can shed any light on that.
+
+00:15:56.340 --> 00:16:01.432
+Can we provide some information? So here's another two way table.
+
+00:16:01.432 --> 00:16:06.703
+I've got market growth rates here. And market growth rates there.
+
+00:16:06.703 --> 00:16:13.020
+I've got market size assumptions here, initial market size.
+
+00:16:14.720 --> 00:16:19.930
+Right? Here's our base case indicated by the black outlined boxes.
+
+00:16:19.930 --> 00:16:23.710
+So the initial market size was going to be a million units.
+
+00:16:23.710 --> 00:16:37.880
+And we were assuming 2500% growth in that next year, but what this picture shows is it shows that as that growth varies, and as that market size vary, what happens to the valuation?
+
+00:16:37.880 --> 00:16:46.180
+The cells inside are NPVs, and I've color coded them so that green is at or better than our baseline, right.
+
+00:16:46.180 --> 00:16:53.140
+You can see our baseline is all along, I've held the baseline constant along the diagonal here, all 70842.
+
+00:16:53.140 --> 00:17:00.260
+Yellow is positive NPV, but worse or below the base case NPV, and red is negative NPV.
+
+00:17:02.150 --> 00:17:10.330
+And so, this provides some picture of how much slack we have, at least, along the initial market size and market growth rate assumptions.
+
+00:17:13.210 --> 00:17:22.560
+Finally, I want to talk about simulation analysis. Simulation Analysis, we're going to perform the valuation for a large number of scenarios.
+
+00:17:22.560 --> 00:17:29.960
+A whole bunch of different parameter values. What I did is I selected 500 different scenarios.
+
+00:17:29.960 --> 00:17:42.300
+What I did is I randomly drew parameter values from a distribution constrained by the best and worst case scenario for each parameter, and I did that 500 times.
+
+00:17:43.350 --> 00:17:52.470
+And I computed the NPV for all 500 draws, and I plotted them here in a histogram.
+
+00:17:52.470 --> 00:18:03.480
+So, I have here the NPV along the horizontal axis, and the y-axis is the fraction of the 500 simulated scenarios corresponding to each NPV.
+
+00:18:04.480 --> 00:18:21.970
+And this red-dashed line is the zero NPV value. And what you can see up here is 77.78% of the simulations are positive NPV, 22.2% are negative NPV.
+
+00:18:21.970 --> 00:18:26.290
+So the takeaway is, it looks like a pretty good bet. This project looks like a pretty good bet.
+
+00:18:27.360 --> 00:18:30.500
+Conditional on all of the assumptions that we've made to get there.
+
+00:18:30.500 --> 00:18:37.760
+We've been able to push it around through a host of different scenarios and this thing tends to be a positive MPV project value accretive.
+
+00:18:39.930 --> 00:18:46.650
+That said, I want to emphasize that the parameters were drawn independently of one another, and that's not ideal.
+
+00:18:46.650 --> 00:18:58.310
+It's going to lead to some implausible outcomes. And it's not a particularly reasonable assumption especially when it comes to certain parameter pairs, such as price and quantity.
+
+00:18:58.310 --> 00:19:07.510
+That's just one. Ideally you want to draw from some large, multivariate distribution, but now we're moving way outside the scope of this course into evaluation exercise.
+
+00:19:08.970 --> 00:19:14.540
+What I want to do is instead emphasize the importance of simulation analysis.
+
+00:19:14.540 --> 00:19:20.852
+Even small scale simulation analysis, say you just laid out by hand 10, 15 different scenarios.
+
+00:19:20.852 --> 00:19:26.369
+Computing power's cheap, compute the MPV and just look at how those MPV's look across the different scenarios.
+
+00:19:27.860 --> 00:19:30.620
+All right. So, let's summarize this and bring it all back together.
+
+00:19:30.620 --> 00:19:35.060
+I really want to emphasis that no DCF is complete without a sensitivity analysis.
+
+00:19:35.060 --> 00:19:41.130
+It's really an integral component of any evaluation, any sort of capital budgeting or broad evaluation I should say.
+
+00:19:41.130 --> 00:19:45.040
+It's going to help us identify where value is created or destroyed.
+
+00:19:45.040 --> 00:19:52.510
+It's going to identify the key value drivers, where we should really focus our time and effort In terms of our discussions for making the decision.
+
+00:19:52.510 --> 00:19:56.130
+It's also going to help us quantify and assess our risk exposure.
+
+00:19:56.130 --> 00:20:04.500
+How much can we lose? How frequently can we lose it? And it's going to help us understand the robustness of the profitability of the project.
+
+00:20:05.920 --> 00:20:12.550
+So, next time we're going to turn to a new topic, return on investment, which is actually closely related to our decision criteria.
+
+00:20:12.550 --> 00:20:17.360
+We're really going to hone in on IRR and look at some of its strengths and weaknesses.
+
+00:20:17.360 --> 00:20:20.130
+So, thanks again for listening, and I look forward to seeing you in the next lecture.
+

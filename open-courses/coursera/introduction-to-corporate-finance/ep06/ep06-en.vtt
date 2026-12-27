@@ -1,0 +1,296 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.849
+Welcome back to Corporate Finance. Today, we're going to turn to a new topic, interest rates.
+
+00:00:04.849 --> 00:00:09.656
+But before doing so, I want to briefly review our last topic, the time value of money.
+
+00:00:09.656 --> 00:00:16.227
+As you'll recall, we started off with some intuition, then we introduced the tools associated with the time value of money.
+
+00:00:16.227 --> 00:00:26.430
+Namely, the discount factor and the timeline, then we applied those tools to move money back in time via discounting and forward in time via compounding.
+
+00:00:26.430 --> 00:00:41.270
+We discussed some useful shortcuts to compute the present value and the future value of cash flow streams that we commonly come across in practice, streams like an annuity and a perpetuity and then we close out the topic by talking about taxes and inflation and
+
+00:00:41.270 --> 00:00:45.570
+their impact on our dollar returns and our ability to consume goods and services.
+
+00:00:46.890 --> 00:01:00.275
+In this topic, interest rates, I want to start off by talking about interest rate quoting conventions and I want to talk about how to compute the present value and future value of string of cash flow when they arrived at irregular time,
+
+00:01:00.275 --> 00:01:04.260
+non-annual and when the compounding is not annual as well.
+
+00:01:04.260 --> 00:01:08.073
+So let's get started. Hi, everyone. Welcome back to Corporate Finance.
+
+00:01:08.073 --> 00:01:11.010
+Today, we're going to be turning to a new topic, interest rates.
+
+00:01:11.010 --> 00:01:15.450
+But before doing so, I want to briefly review our first topic, Time Value of Money.
+
+00:01:16.540 --> 00:01:20.430
+So we started off that topic by introducing the concept with some intuition.
+
+00:01:20.430 --> 00:01:32.075
+What we did is we showed that cash or money received or paid at different points in time as a different time unit and as such can't be added, much like different currencies can't be added.
+
+00:01:32.075 --> 00:01:41.168
+Then we introduced the tools associated with the time value of money, namely a timeline, which is just a visual representation of when money is coming or going.
+
+00:01:41.168 --> 00:01:50.010
+And a discount factor, which is our exchange rate. For time, it's what we used to move cash flows forward and backward in time.
+
+00:01:51.030 --> 00:01:57.986
+And we use those tools to discount cash flows, that is move them back in time and compound cash flows are moving forward in time.
+
+00:01:57.986 --> 00:02:10.588
+We introduced some useful shortcuts. Namely, the present value of an annuity formula and the present perpetuity formula as well as formulas for the present value of grown annuity and a growing perpetuity.
+
+00:02:10.588 --> 00:02:22.787
+Then we closed off the topic with a discussion of taxes and inflation and investigated how those two concepts would impact both our dollar return and the purchasing power of those dollars.
+
+00:02:22.787 --> 00:02:38.962
+Now, I want to turn to interest rates in this lecture and this isn't so much a new topic as much as it is really an extension of the time value of money to incorporate institutional details and make things a little bit more realistic.
+
+00:02:38.962 --> 00:02:47.784
+So we're going to talk about interest rate quotes and we're going to learn how to deal with cash flows that don't arrive once a year, but may arrive monthly or semi annually.
+
+00:02:47.784 --> 00:02:52.927
+And we're also going to discuss how to deal with compounding of interest when it's not just annually.
+
+00:02:52.927 --> 00:03:06.330
+So let's get started. Here is a snapshot from December of 2014 of rates on five year jumbo CDs, where CD just stands for certificate of deposit.
+
+00:03:06.330 --> 00:03:11.415
+It is a savings vehicle most banks offer and here is one, two, three, four banks.
+
+00:03:11.415 --> 00:03:17.452
+Now the jumbo that just refers to, I think a minimum deposit of $100,000.
+
+00:03:17.452 --> 00:03:30.491
+So these are big deposits. And one of the things you notice when looking at these rates is when you're looking at these savings vehicles is that each one has two different rates.
+
+00:03:30.491 --> 00:03:37.108
+It has a rate and an APY and these numbers 2.37, 2.4, they're different.
+
+00:03:37.108 --> 00:03:41.590
+So that begs the question is why are they different? How are they related?
+
+00:03:41.590 --> 00:03:49.032
+And most importantly, which one is going to tell me how much money I'm going to make when I invest in this product?
+
+00:03:49.032 --> 00:03:56.427
+Well, let's go through this starting with the rate. The rate refers to the APR of the Annual Percentage Rate.
+
+00:03:56.427 --> 00:04:00.769
+That measures the amount of simple interest earned in a year.
+
+00:04:00.769 --> 00:04:06.652
+Simple interest is just the interest earned without compounding, ignoring compounding.
+
+00:04:06.652 --> 00:04:10.833
+And if you're wondering what compounding is we're going to talk about it, but just as a preview.
+
+00:04:10.833 --> 00:04:20.490
+Notice underneath rate, we have compounded daily. Simple interest ignores that compounding frequency.
+
+00:04:23.765 --> 00:04:29.430
+Now many banks quote interest rates in terms of an APR.
+
+00:04:29.430 --> 00:04:35.320
+The problem is the APR is typically not what we're going to earn or what we're going to pay.
+
+00:04:35.320 --> 00:04:46.000
+For that, we have to turn to the APY or the Annual Percentage Yield, which is really just another way of saying EAR or effective annual rate.
+
+00:04:46.000 --> 00:04:51.726
+See, the EAR that measures the actual amount of interest earned or paid in a year.
+
+00:04:51.726 --> 00:04:55.811
+That's what we care about the EAR, that's the number we care about.
+
+00:04:55.811 --> 00:05:07.514
+The rate or APR that's just a quoting convention. Now how are these different rates related?
+
+00:05:07.514 --> 00:05:14.560
+Well, before showing you the explicit mathematics, which frankly are almost trivial, let me emphasize the following.
+
+00:05:14.560 --> 00:05:22.373
+The EAR is a discount rate. The EAR is what matters for computing interest and discounting cash flows.
+
+00:05:22.373 --> 00:05:28.424
+The APR is not a discount rate, it's a means to an end.
+
+00:05:28.424 --> 00:05:40.878
+It's a quoting convention. So we're going to use APR in conjunction with compounding frequency information to get at an EAR or at a periodic discount rate, which I'll introduce in just a moment.
+
+00:05:40.878 --> 00:05:56.167
+So remember, EAR = discount rate. APR = quote. Now how do we get from one to the other?
+
+00:05:56.167 --> 00:06:04.350
+How do we go from APR to EAR or vice versa? Well, here's that simple mathematical formula I referred to just a moment ago.
+
+00:06:04.350 --> 00:06:11.640
+The EAR is related to the APR by this equality. Well, what's going on here?
+
+00:06:11.640 --> 00:06:15.160
+K, that's just the number of compounding periods per year.
+
+00:06:15.160 --> 00:06:22.565
+So imagine we had monthly compounding, that would imply k = 12.
+
+00:06:22.565 --> 00:06:34.475
+How about semi-annual? That would imply k = 2 and I'm going to introduce a little bit of notation here.
+
+00:06:34.475 --> 00:06:43.160
+I is the periodic interest rate or the periodic discount rate and that = APR over k.
+
+00:06:43.160 --> 00:06:52.600
+Let's do an example. So, imagine we're investing $100 in a CD offering 5% APR with semi-annual compounding.
+
+00:06:52.600 --> 00:07:01.670
+How much money will we have in one year? Well, there's actually two ways to approach this problem and we're going to do each in turn.
+
+00:07:01.670 --> 00:07:07.475
+The first thing we do, first thing we always do is we draw a timeline.
+
+00:07:07.475 --> 00:07:15.844
+And so today, period 0, we're going to invest $100. And the question's asking, how much money are we going to have in one year?
+
+00:07:15.844 --> 00:07:22.554
+Now, I've left this as a question mark to emphasize the fact that there are two ways to go about this.
+
+00:07:22.554 --> 00:07:28.137
+Let's go about this the first way. Go about answering this problem.
+
+00:07:28.137 --> 00:07:35.278
+The first is to work in periods. With semi-annual compounding, that means there are two periods per year.
+
+00:07:35.278 --> 00:07:39.992
+Since I'm interested in how much money I have after one year, that's after two periods.
+
+00:07:39.992 --> 00:07:46.934
+And these periods are every 6 months, period one, period two.
+
+00:07:46.934 --> 00:07:54.179
+So, if I'm going to work in periods, I better compute a periodic discount rate, that's i.
+
+00:07:54.179 --> 00:07:59.183
+Which we know is APR over k and which in this case, reduces to 2.5%.
+
+00:07:59.183 --> 00:08:10.810
+In other words, I'm going to earn 2.5% over the first 6 months and I'm going to earn 2.5% over the next 6 months.
+
+00:08:15.086 --> 00:08:20.572
+So I take my initial $100 investment, I multiply it by my periodic discount rate.
+
+00:08:20.572 --> 00:08:35.090
+And after 1 period, I've got $102.50, then I repeat. [COUGH] I take that $102.50, I multiply it by periodic discount rate to get $105 and a little over $0.6.
+
+00:08:38.131 --> 00:08:48.777
+In other words, the future value 2 periods hence of $100 in this setting, it's just 100 x(1+ i) 2.
+
+00:08:48.777 --> 00:08:58.263
+We're working in periods, so i is our discount rate and 2 is the number of periods removing the money forward in time.
+
+00:08:58.263 --> 00:09:04.903
+Now let's approach the problem from the prospective of years.
+
+00:09:04.903 --> 00:09:08.421
+Now we're looking for how much money we have after one year?
+
+00:09:08.421 --> 00:09:14.319
+But if we're going to work in years, now we need to be consistent.
+
+00:09:14.319 --> 00:09:18.755
+So after six months, this isn't one period, this is half a year.
+
+00:09:18.755 --> 00:09:32.557
+And because we are working in years, our discount rate isn't going to be the periodic interest rate, i, it's going to be the EAR, the equivalent [COUGH] with the effective annual rate, which we know from earlier is just one
+
+00:09:32.557 --> 00:09:37.459
+plus the periodic rate raised to the number of compounding periods per year.
+
+00:09:37.459 --> 00:09:44.135
+So 1 + i to the k, which in this settings comes out to be 5.0625%.
+
+00:09:44.135 --> 00:09:57.219
+In other words, over this entire period, I'm going to earn 5.0625%, which turns out to equal $105.06.
+
+00:09:57.219 --> 00:10:12.347
+That is the future value one year, [COUGH] from now of $100 is $100 x(1 + the EAR) 1.
+
+00:10:12.347 --> 00:10:19.769
+We're working in years, which gives me the exact same answer we got before, the $105.0625.
+
+00:10:19.769 --> 00:10:26.085
+So the lesson, if you discount cash flows using the EAR, then you better measures time in years.
+
+00:10:26.085 --> 00:10:32.340
+If you discount cash flows using the periodic interest rate, then you better measure time in periods.
+
+00:10:32.340 --> 00:10:42.840
+And the equality between the two that we just showed with our simple example is much more general and given by this straightforward proof, which I'm not going to discuss in detail, but I'll show you there if you're interested in looking at it.
+
+00:10:44.490 --> 00:11:01.331
+So just to summarize, we can work in periods. One, two with a periodic interest rate or we can work in years with our Effective Annual Rate.
+
+00:11:01.331 --> 00:11:09.632
+And notice I measure everything consistently. Periods versus years.
+
+00:11:13.393 --> 00:11:20.972
+So let's go back to our original example. [COUGH] We had an APR of 2.37%.
+
+00:11:20.972 --> 00:11:25.768
+We have a compounding frequency of daily, which I'm going to assume is 365 days.
+
+00:11:25.768 --> 00:11:31.005
+So you should be aware, it could be 360 days or it could be 252 business days.
+
+00:11:31.005 --> 00:11:34.929
+It depends on the convention used by that product in that institution.
+
+00:11:34.929 --> 00:11:46.761
+So these two pieces of information, the APR and k allow me to compute the periodic rate, i, which is 0.006714%.
+
+00:11:46.761 --> 00:11:57.873
+Now that's a tiny number, but we're computing interest every single day here, which means the effective annual rate, which equals (1+i) to the k.
+
+00:11:57.873 --> 00:12:06.534
+Or which in this case is (1+0.006714%) raised to the 365th power gets me to just under 2.4%.
+
+00:12:06.534 --> 00:12:16.092
+So when we round the 2.398, we get about 2.4%. So let's summarize.
+
+00:12:16.092 --> 00:12:23.820
+We learned that there are two discount rates depending on what unit of time you want to work with.
+
+00:12:23.820 --> 00:12:29.188
+If we want to think in term of periods, we want to use a periodic discount rate, that's i.
+
+00:12:29.188 --> 00:12:37.629
+If we want to work in year, we want to use the EAR, the effective annual rate, which relies on cash flows measured in years.
+
+00:12:37.629 --> 00:12:49.663
+Both of these are discount rates, they'll both get us to the same goal or the same end result, but we have to be consistent in terms of how we measure time with which discount rate we use.
+
+00:12:49.663 --> 00:12:53.680
+APR, that's a quoting convention, that's a means to an end.
+
+00:12:53.680 --> 00:13:03.380
+We use APR in conjunction with the compounding frequency to get our discount rate, whether it's the EAR or the periodic discount rate, i.
+
+00:13:04.710 --> 00:13:14.226
+And we can move between the APR and I and the EAR by a couple of very simple mathematical relations that we discussed.
+
+00:13:14.226 --> 00:13:18.384
+Now, next are a bunch of great problems that I want you to dive into.
+
+00:13:18.384 --> 00:13:29.790
+And then after you are done with those, move on to the second part of interest rates in which we are going to investigate the term structure of interest rates and talk about the yield curve, but you know what these things mean. Thank you so much.
+
