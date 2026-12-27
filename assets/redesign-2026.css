@@ -20,7 +20,7 @@ body.rd .rd-theme:hover{border-color:var(--gold);color:var(--gold)}
 body.rd header.site{position:relative;overflow:hidden;text-align:left;max-width:74rem;
 margin:1.1rem auto 0;border-radius:28px;padding:2.6rem clamp(1.2rem,4vw,3.2rem) 2.2rem;
 background:radial-gradient(560px 320px at 88% -10%,rgba(146,110,230,.45),transparent 60%),
-radial-gradient(420px 260px at -5% 110%,rgba(14,110,92,.55),transparent 60%),var(--ink);
+radial-gradient(420px 260px at -5% 110%,rgba(14,110,92,.55),transparent 60%),#101613;
 color:#f7f3ea;box-shadow:0 18px 44px rgba(16,22,19,.28)}
 body.rd header.site::before{content:"";position:absolute;inset:0;pointer-events:none;
 background:linear-gradient(rgba(247,243,234,.055) 1px,transparent 1px),
@@ -53,10 +53,9 @@ text-decoration:none;font-weight:700}
 body.rd .rd-path a:hover{border-color:var(--emerald);color:var(--emerald-d)}
 body.rd .rd-path .rd-arrow{color:var(--gold-d);font-weight:800}
 /* sticky pill nav */
-body.rd nav.shelves{position:sticky;top:52px;z-index:55;max-width:74rem;margin:0 auto;
-padding:.7rem 1.1rem;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;
-scrollbar-width:none;background:linear-gradient(var(--cream) 82%,transparent)}
-body.rd nav.shelves::-webkit-scrollbar{display:none}
+body.rd nav.shelves{position:sticky;top:61px;z-index:55;max-width:74rem;margin:0 auto;
+padding:.7rem 1.1rem;justify-content:flex-start;flex-wrap:wrap;gap:.5rem;
+background:var(--cream);border-bottom:1px solid var(--line)}
 body.rd nav.shelves a{flex:0 0 auto;background:var(--paper);border:1.5px solid var(--line);
 color:var(--ink);font-weight:700;padding:.6rem 1.05rem;min-height:44px;display:inline-flex;align-items:center}
 body.rd nav.shelves a:hover{border-color:var(--emerald);color:var(--emerald-d);transform:translateY(-1px)}
@@ -86,22 +85,21 @@ body.rd .rd-trio img{aspect-ratio:16/10;object-fit:cover;width:100%}
 body.rd #course-search{width:100%!important;max-width:640px!important;padding:.95rem 1.3rem!important;
 border:2px solid var(--ink)!important;border-radius:999px!important;font-size:16px!important;
 background:#fff;color:var(--ink);min-height:52px}
-body.rd .rd-pills{position:sticky;top:112px;z-index:50;display:flex;flex-wrap:nowrap!important;
-overflow-x:auto;padding:.55rem .1rem;scrollbar-width:none;background:linear-gradient(var(--cream) 85%,transparent)}
-body.rd .rd-pills::-webkit-scrollbar{display:none}
+body.rd .rd-pills{position:static;display:flex;flex-wrap:wrap!important;gap:.5rem;
+padding:.55rem .1rem;background:transparent}
 body.rd .cat-pill{flex:0 0 auto;min-height:44px;border:1.5px solid var(--line)!important;
 font-family:'Be Vietnam Pro',sans-serif!important}
-body.rd .cat-pill[aria-pressed="true"]{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+body.rd .cat-pill[aria-pressed="true"]{background:#101613!important;color:#fff!important;border-color:#101613!important}
 body.rd #course-count{font-weight:700;color:var(--muted)}
 body.rd .rd-empty{border:2px dashed var(--line);border-radius:var(--radius);padding:2rem 1.2rem;
 text-align:center;color:var(--muted);background:var(--paper)}
-body.rd .rd-empty button{background:var(--ink);color:#fff;border:none;border-radius:999px;
+body.rd .rd-empty button{background:#101613;color:#fff;border:none;border-radius:999px;
 padding:.7rem 1.3rem;min-height:48px;font:700 1rem 'Be Vietnam Pro',sans-serif;cursor:pointer}
 /* reveal */
 body.rd .rd-reveal{opacity:0;transform:translateY(16px)}
 body.rd .rd-reveal.rd-in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
 /* bottom nav */
-body.rd .edu-bottom{background:var(--ink)!important;border-radius:24px 24px 0 0;margin-top:1rem}
+body.rd .edu-bottom{background:#101613!important;border-radius:24px 24px 0 0;margin-top:1rem}
 body.rd .edu-bottom a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 body.rd footer.site{color:var(--muted)}
 /* dark theme */
@@ -118,8 +116,7 @@ body.rd.rd-dark .rd-path a{color:var(--ink)}
  body.rd header.site{margin:.6rem .6rem 0;padding:1.8rem 1.15rem 1.5rem;border-radius:22px}
  body.rd .rd-hero-img{display:none}
  body.rd header.site h1{max-width:none}
- body.rd nav.shelves{top:50px;padding:.6rem .7rem}
- body.rd .rd-pills{top:106px}
+ body.rd nav.shelves{top:61px;padding:.6rem .7rem}
  body.rd main{padding:.8rem .7rem 3rem}
  body.rd .rd-stat{min-width:6.4rem;flex:1}
 }
@@ -128,3 +125,22 @@ body.rd.rd-dark .rd-path a{color:var(--ink)}
  body.rd *,body.rd *::before,body.rd *::after{transition:none!important;animation:none!important}
  body.rd .rd-reveal{opacity:1;transform:none}
 }
+
+/* contrast fix 2026-12-26: hero/cards/badges/pills readable light+dark */
+body.rd section[id],body.rd article[id]{scroll-margin-top:150px}
+body.rd .cat-pill{background:var(--paper);color:var(--ink)}
+body.rd.rd-dark .badge{background:#23402f;color:#d9f2e2}
+body.rd.rd-dark .rd-trio>section.card:nth-child(1){background:var(--blue)!important;color:#fff}
+body.rd.rd-dark .rd-trio>section.card:nth-child(1) a{color:#ffe9a8}
+body.rd.rd-dark .rd-trio>section.card:nth-child(1) .badge{background:rgba(255,255,255,.22);color:#fff}
+body.rd.rd-dark .rd-trio>section.card:nth-child(2){background:var(--paper)!important;color:var(--ink)}
+body.rd.rd-dark .rd-trio>section.card:nth-child(2) a{color:#9fd8b4}
+body.rd.rd-dark .rd-trio>section.card:nth-child(3){background:var(--gold)!important;color:#241a00}
+body.rd.rd-dark .rd-trio>section.card:nth-child(3) a{color:#5c3d00}
+body.rd.rd-dark .rd-trio>section.card:nth-child(3) .badge{background:rgba(36,26,0,.16);color:#241a00}
+body.rd.rd-dark .rd-path .rd-arrow{color:var(--gold)}
+body.rd.rd-dark .rd-path{color:var(--muted)}
+body.rd.rd-dark footer.site,body.rd.rd-dark .meta{color:var(--muted)}
+body.rd.rd-dark .rd-empty{background:var(--paper);color:var(--muted)}
+body.rd.rd-dark .rd-empty button{background:var(--gold);color:#241a00}
+body.rd.rd-dark header.site{background:radial-gradient(560px 320px at 88% -10%,rgba(146,110,230,.45),transparent 60%),radial-gradient(420px 260px at -5% 110%,rgba(14,110,92,.55),transparent 60%),#101613;color:#f7f3ea}
