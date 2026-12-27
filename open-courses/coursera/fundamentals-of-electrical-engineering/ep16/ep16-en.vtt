@@ -1,0 +1,236 @@
+WEBVTT
+
+00:00:00.810 --> 00:00:13.720
+want to make a short video today to introduce you to MATLAB. This is a very popular software tool that can be used in both analog and digital signal processing you can run filters.
+
+00:00:13.720 --> 00:00:23.930
+In, in, this software package can do many many other things that are important for the kind of things you'll learn about in this course.
+
+00:00:23.930 --> 00:00:34.650
+I have the MATLAB so-called command window sitting over here on the right. I have a plot windows over here on the left, this called a figure window in, in MATLAB parlance.
+
+00:00:36.290 --> 00:00:45.450
+The important thing about MATLAB is that every variable is a matrix in general. The special case of the matrix is a vector.
+
+00:00:45.450 --> 00:01:01.520
+So it's easy to find a vector and a special case of a vector is a scalar. So you can have scalars. The way to define a variable is to simply say x equals 5 just like you would in any programming language, and sure enough we have a variable x that's equal to 5.
+
+00:01:03.300 --> 00:01:22.310
+We can define a vector very easily using the special colon notation. So, 0 colon 10. What that means is, create a vector, first element is 0, the last element is 10, and every value in between increments by 1.
+
+00:01:22.310 --> 00:01:34.100
+And if we return that, we see that we now have x is equal to a row vector with numbers, with values 0 to 10, so it's a length 11 vector.
+
+00:01:34.100 --> 00:01:52.450
+And, you can see it's a very concise thing. By the way, if I did not want to see all those values typed out, I, I know what the value of x is going to be, if I put a semicolon at the end of exactly the same expression, it does, it suppresses the type out.
+
+00:01:52.450 --> 00:02:04.200
+So you don't have to keep getting reminded what all these values are. In a little bit we'll see when that really becomes in very handy. Okay. What does this mean?
+
+00:02:06.650 --> 00:02:18.120
+Well we have a scalar 5 times the vector x and scalar times vector makes perfect sense. So we just hit return to see what the values are.
+
+00:02:18.120 --> 00:02:32.380
+We see it's the, the, all the elements of the x factor have been multiplied by 5, that's great. What does this mean? Suppose I add a scalar to a vector.
+
+00:02:33.710 --> 00:02:44.470
+Well you know, that 5 times x is a vector, 2 is a scalar. In mathematics that makes no sense. But here MATLAB has a special convention.
+
+00:02:44.470 --> 00:02:57.580
+In that if you have a vector plus a scalar, what does it? What it does is add that scalar to every element of the vector. And it does so automatically without much difficulty. And that's great.
+
+00:02:57.580 --> 00:03:08.760
+And so that's exactly what we mean by that. Maybe a little sloppy mathematically but from a programming viewpoint this is exactly what we want. How about x squared?
+
+00:03:10.090 --> 00:03:31.590
+Suppose I multiply, I want to do x times x. Well, that doesn't make any sense, and I, the error message here from MATLAB I think gives it away. Multiplication means matrix multiplication and in matrix algebra, you cannot multiply a vector times a vector.
+
+00:03:31.590 --> 00:03:44.050
+That's not what you want. What we intend here of course is to get a vector that has the value zero, one, four, nine, 16, et cetera. So MATLAB has a very special convention for that.
+
+00:03:45.500 --> 00:03:58.830
+Dot in front of the times symbol means term by term multiplication. So this is going to take x, multiply term by term, times x and that gives us exactly the kind of thing we want.
+
+00:03:59.880 --> 00:04:09.190
+So, you can do term by term multiplication, term by term division, it, everything works as you want if you just put that dot in front of the operator.
+
+00:04:10.410 --> 00:04:26.530
+Okay, let's plot something. I'm going to plot x, and I'm going to plot that against 5 times x, just for fun, and I get a straight line.
+
+00:04:26.530 --> 00:04:51.120
+Notice that MATLAB auto-scaled. It produ, automatically changed the axes for me, and this is a common thing it does which is very very helpful. Okay, so next we can plot, x to x times a dot star x. So, we get a parabola out,
+
+00:04:51.120 --> 00:05:06.740
+and notice again, it did all those scale and makes then a very nice plot. If you want to put a plot grid on it, the command grid puts on a grid so you can see a little bit more easily what the values are, any particular value you're interested in.
+
+00:05:06.740 --> 00:05:23.010
+Okay. How about I define another variable y equal to sine, or 2 times pi times x divided by 5.
+
+00:05:24.770 --> 00:05:36.920
+So what do you think that's going to do? Well let's look at the details. Here we have 2. Pi is predefined to be what you think. X is our vector, going from 0 to 10.
+
+00:05:36.920 --> 00:05:46.710
+And I'm going to divide every element of that vector by 5, that's fine. Scalar division is fine. So this whole argument here is a vector.
+
+00:05:47.800 --> 00:05:59.080
+Sine of a vector in MATLAB means term by term evaluation of the function. It's going to give us the sine of each element of this vector that I've created here.
+
+00:05:59.080 --> 00:06:23.140
+And I'm going to set that equal to my variable y. And sure enough, it does, doesn't look, the values aren't terribly interesting, and now I can plot x and y, and I get a not too nice looking sine wave, but that's the plot of that function.
+
+00:06:23.140 --> 00:06:32.290
+We know it's a sine wave, it just doesn't have very many values. If I really wanted to plot this function in some detail I need to change x.
+
+00:06:32.290 --> 00:06:53.070
+So I'm going to say x equals 0 colon, point 0 1, 210. Well, that certainly was going to create a finer plot axis for me but, you'll note there are 100 values here eh, between every integer.
+
+00:06:53.070 --> 00:07:05.690
+What this does is increment now not by one, but by 0.01. And so there are 1,000 values in this result. I don't think I want to see them all. I'm going to put the semicolon there, and that does what I want.
+
+00:07:06.690 --> 00:07:17.280
+I want to show you, I want to evaluate now the sine function again. You don't have to type it again. MATLAB has a very nice convention.
+
+00:07:17.280 --> 00:07:32.560
+If I type the first letter of a command and hit up arrow, it brings up the next, the most immediate one that began that way. And, sure enough, there's the one and it's showing you all my previous commands.
+
+00:07:32.560 --> 00:07:41.810
+That's very nice. And so I just hit return now, and I get all those values that I really didn't want to see. I forgot to hit semicolon.
+
+00:07:41.810 --> 00:07:52.060
+You can see why you want to suppress that. If I just hit up arrow, I'll get the previous command. I'll now put the semicolon there to make my display look nicer and I will plot.
+
+00:07:53.900 --> 00:08:04.400
+And there's the plot command I wanted. And now I got a lot much smoother curve. You can see this up arrow convention on the keyboard really saves you a lot of time in typing.
+
+00:08:04.400 --> 00:08:22.570
+This really helps get something working very quickly and so you can play around and, and get things going without too much difficulty. Alright, now one thing about the plot that I don't like is, it doesn't have any labels, and there's a special command for that.
+
+00:08:22.570 --> 00:08:31.960
+I can say x, label it, and you can put the val, the text you want to, to be on the label in single quotes.
+
+00:08:31.960 --> 00:08:41.830
+MATLAB convention for strings is single quotes. So I'm going to do that and sure enough I get an x for my label.
+
+00:08:41.830 --> 00:08:58.080
+I'm going to say y label of an awkward y there. And notice it puts the Y there but it also rotates it counter clock wise to make it look pretty.
+
+00:08:58.080 --> 00:09:18.280
+Well if I wanted a bit more detail about what that y axis was I can actually type in something fancy. If you know lawtech you know that back slash pi means the symbol pi, Greek letter pi.
+
+00:09:18.280 --> 00:09:34.740
+Also want you to notice that MATLAB is popping up a help, to help you remember what the arguments of y label are. So I'm going to type x over 5 which is what the value of the thing is. There's my string.
+
+00:09:34.740 --> 00:09:45.690
+Close it off and you can see you get a very pretty label that includes the symbol pi in the label. Very cool thing.
+
+00:09:45.690 --> 00:10:03.490
+There's all kinds of things that plot command does for you. I like to play around with graphics myself. If you say help, name of function, you'll get a description of what the plot command does.
+
+00:10:03.490 --> 00:10:25.620
+You can see it's, has lots and lots of detail here. But I would strongly recommend you go to the help browser. And I'm going to click this and up pops the detailed help for plot, as well as a listing of what other kinds of things you can get help for.
+
+00:10:25.620 --> 00:10:35.590
+There's all kinds of things I'll go over that in more detail a little bit later. So you can do all kinds of very nice things with the plot command.
+
+00:10:35.590 --> 00:10:46.230
+We'll use it a lot. Okay, I'm going to do something a bit more complicated, which we need to do, and that is I want to calculate a Fourier series coefficient.
+
+00:10:47.320 --> 00:10:58.280
+So I have to define, to do that I have to define a complex exponential. Well the cool thing is, is that MATLAB loves complex numbers.
+
+00:10:58.280 --> 00:11:09.910
+If you just type the square root of minus 1 it says okay no problem. It says the square root of minus 1 is equal to 0 for a real part and 1.
+
+00:11:09.910 --> 00:11:21.510
+For the imaginary part, this symbol i is here to tell you what the imaginary part is. And it has predefined values for i and j, which are the square root of minus 1.
+
+00:11:21.510 --> 00:11:39.770
+Now, it turns out, before I started, I redefined i to be something else. I frequently use i as an index for loops as well as j and if you do that in a program you can't count on that predefined value being there.
+
+00:11:40.810 --> 00:11:54.590
+For the square root of minus one, and for us that's very important symbol to have so MATLAB has a very special symbol. One i or one j, which are illegal symbol values.
+
+00:11:54.590 --> 00:12:10.600
+It can be used to interpret your predefined variables, that can be used in interpreting expressions. And you can see they're both equal to the square root of minus 1. But you can't set them equal to anything. You can't do that.
+
+00:12:11.740 --> 00:12:42.300
+So you can count on those variables being available to enter into values that need complex evaluation. So I'm going to define now my complex exponential using that. I'm going to say that's 1 j times 2 times pi times oh, let's say 0 colon .01 colon 2. And notice I put the square brackets
+
+00:12:42.300 --> 00:12:53.660
+in to en, enclose the vector, which I probably needed for this expression. I don't want to see all those values. I'm going to put the semicolon there. And I'm going to plot y.
+
+00:12:54.890 --> 00:13:09.920
+Now, that y is a complex valued vector, and what that means in MATLAB when you plot a complex valued vector, is it plots the imaginary part versus the real part, and what you get is what you think.
+
+00:13:09.920 --> 00:13:21.300
+You get a circle, notice it doesn't look like a circle. And that's because the x axis, it has a wider span than the vertical axis.
+
+00:13:21.300 --> 00:13:34.660
+I can fix that, it turns out. I can type axis square. And it makes now them have the same extent in terms of the plot.
+
+00:13:34.660 --> 00:13:46.720
+So it now really does look like a circle. Okay. So, you can plot the real value of a, of y.
+
+00:13:47.740 --> 00:13:56.960
+And notice how it's helping me with my parenthesis matching here. And of course that's the cosine. Now notice I did not give it an x argument here.
+
+00:13:57.990 --> 00:14:07.830
+And what that does is it plots it against the index for the vector. And this is a quick way of just getting a plot going so you can see what the signal looks like.
+
+00:14:07.830 --> 00:14:20.330
+And if you don't need to know what the x axis is, you can do that very readily in MATLAB. And we can plot versus the imaginary part of y.
+
+00:14:23.390 --> 00:14:36.660
+And we'll get the sine, and so everything's working as it should. Okay. I want to go back up and point out something, I'm going to go to all the commands that begin with an x.
+
+00:14:36.660 --> 00:14:49.320
+And I want to find my initial command that I started with. The first element of a vector is the, indexed by 1.
+
+00:14:49.320 --> 00:15:03.560
+The first element is x sub 1. The fourth element you would grab by typing x sub 4, so that's three is, one, two, three, four.
+
+00:15:03.560 --> 00:15:18.750
+You would frequently in many signal processing applications wish that this indexing started at zero. It doesn't. It starts at one, and this going to, as I am going to show you at least a little bit of programming hassle you have to worry about.
+
+00:15:19.790 --> 00:15:29.670
+So let's do that Fourier series calculation. I needed to find a vector that's just got a bunch of numbers in it.
+
+00:15:37.980 --> 00:15:49.610
+You're going to want to define something here. And, let's see. I've got all these numbers. I need to know the length of x, and there's a command in MATLAB for that.
+
+00:15:49.610 --> 00:16:09.570
+It says it's five. Okay. So I'm going to write a loop that times the first three, Fourier series coefficients, okay? And I'm going to call it c of k. And if you'll notice, this won't work.
+
+00:16:11.020 --> 00:16:25.280
+Because k starts at zero, which is the way the mathematics works, c of zero makes no sense. So I've gotta add one here. And I'm going to just go ahead and type the command.
+
+00:16:25.280 --> 00:16:54.930
+[BLANK_AUDIO] If I could type. [BLANK_AUDIO] And I need to have the index values of, of the x factor that's
+
+00:16:54.930 --> 00:17:04.770
+the end and I need to divide by the length which is five. And here's where the princess matching comes in handy.
+
+00:17:04.770 --> 00:17:14.370
+That matches that, that matches that. Okay. So the sum does what you think. X dot star the exponential.
+
+00:17:14.370 --> 00:17:24.000
+This exponential, as we've seen, is a vector. And I'm doing term by term multiplication of x by the, proper thing for the Fourier series calculation.
+
+00:17:24.000 --> 00:17:42.460
+And sum does what you think. For a vector it adds up all the values of the vector and gives you the result. Very easy to write. And, I type end and they're done. And if I just type the name of the Fourier series, there it is.
+
+00:17:42.460 --> 00:17:51.690
+I don't have much difficulties getting all these values out. Very, very nice. Okay.
+
+00:17:51.690 --> 00:18:03.700
+So you can see how you write a loop in MATLAB. You use the for statement to begin it. Use the end statement at the end. And it works just like it does in any other programming language.
+
+00:18:03.700 --> 00:18:14.010
+Well, I hope this shows you some things about MATLAB that are interesting. Use the documents center to look at all kinds of things you can do in mathematics.
+
+00:18:15.130 --> 00:18:26.640
+All kinds of commands are already there for you, you can greatly simplify your your work and there's all kinds of signal processing things that are in here as well.
+
+00:18:26.640 --> 00:18:30.220
+So enjoy MATLAB you're going to find it a very useful tool.
+

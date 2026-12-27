@@ -1,0 +1,362 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:09.080
+In a previous video we defined the spectrum of a discrete time signal using the discrete time Fourier transform formula.
+
+00:00:09.080 --> 00:00:26.080
+We can use that. It is the theoretical spectrum and that's the one that has all of the nice properties. However, if you actually wanted to compute it for data from a signal that was a measurement, there's a problem and we're going to talk about what those problems are.
+
+00:00:26.080 --> 00:00:35.080
+Well, in order to be able to compute a spectrum to do what's called spectral analysis, we're going to have to define something called the DFT.
+
+00:00:35.080 --> 00:00:47.080
+This isn't a new transform. It's very closely related to the DTFT, but if you switch to using the DTFT in practice, you'll now be able to compute the spectrum of any signal that you have.
+
+00:00:47.080 --> 00:01:00.080
+Of course, it explores properties and one of its properties is particularly interesting and very, very useful in applications. Well, what are the problems with the discrete time Fourier transform?
+
+00:01:00.080 --> 00:01:10.080
+So here it is. We've seen this formula before. And what are the issues with it? And there are two problems.
+
+00:01:10.080 --> 00:01:26.080
+One is the formula is geared toward infinite duration signals. This sum goes from minus infinity to infinity and that, of course, causes troubles if you have data.
+
+00:01:26.080 --> 00:01:36.080
+How are you going to evaluate this thing? You have to store a lot of signal to do it. Well, I think the solution to that is pretty obvious and that one is an easy one to solve.
+
+00:01:36.080 --> 00:01:45.080
+There's one that's a bit more subtle and a bit more interesting and that is that f is a continuous variable.
+
+00:01:45.080 --> 00:02:00.080
+f, of course, as we know, is in the range 0 to 1. And we would have to calculate this spectral formula for every possible value of f in that interval.
+
+00:02:00.080 --> 00:02:13.080
+And the question is, why do you have to compute them for all of them? And the reason is the inverse transform. So we all know that the inverse transform is an interval.
+
+00:02:13.080 --> 00:02:25.250
+And it's the fact that it's an integral is the problem.
+
+00:02:25.250 --> 00:02:34.250
+Because I need to evaluate this integral and that means I need to know that spectrum at every possible value of f.
+
+00:02:34.250 --> 00:02:45.250
+And there are an uncountably infinite number of values of f in that interval. So that makes it difficult to evaluate the original spectrum at all those points.
+
+00:02:45.250 --> 00:02:56.250
+And you might say, well, let's just approximate this integral. What do we care? I want an exact relationship between a spectrum and its original signal.
+
+00:02:56.250 --> 00:03:06.250
+I want to be able to get back that original signal with no error at all. And so the fact that we have a continuous frequency variable is indeed a problem.
+
+00:03:06.250 --> 00:03:15.250
+Can't really compute this formula for real actual signals. So how do we solve these problems?
+
+00:03:15.250 --> 00:03:24.250
+Well, I think solving the first one is pretty obvious. What we're going to do is restrict ourselves to finite duration signals.
+
+00:03:24.250 --> 00:03:35.250
+Signals that are defined over 0 to n minus 1. So capital N is the duration of this signal, the number of signal values we have.
+
+00:03:35.250 --> 00:03:47.250
+And it's because we started at 0 that this upper limit goes to n minus 1. So that's pretty straightforward. That just changes these limits to be 0 to n minus 1.
+
+00:03:47.250 --> 00:03:58.250
+And so that's easy to fix. The solution, though, to f being a continuous variable is kind of surprising. We're going to sample in frequency.
+
+00:03:58.250 --> 00:04:16.250
+So we're defining a sampling rate, which is 1 over k. And we're going to evaluate frequency at little k over k for k, little k ranging over 0 to capital K minus 1.
+
+00:04:16.250 --> 00:04:25.250
+So why would this work? Let's think about the sampling theorem that we've already talked about.
+
+00:04:25.250 --> 00:04:39.250
+If we had an analog signal and we sample it every t sub s seconds, we know we can do that if the spectrum was band limited.
+
+00:04:39.250 --> 00:04:50.250
+And, of course, the sampling rate was properly related to the bandwidth of the signal. So we sample in one domain, the time domain.
+
+00:04:50.250 --> 00:05:02.250
+And in order for that to work, we had to have in the other domain, the frequency domain, that it was band limited. Here, we're sampling in frequency.
+
+00:05:02.250 --> 00:05:12.250
+That means we need in the other domain that it be time limited. Well, that's exactly what we have when we made it finite duration.
+
+00:05:12.250 --> 00:05:25.250
+So we can sample this spectrum for when the signal is finite duration with no error if we make the sampling rate big fast enough.
+
+00:05:25.250 --> 00:05:36.250
+We want k to be big enough so that we can get back the original signal from the sampled spectrum. So the question is, how big does k have to be?
+
+00:05:36.250 --> 00:05:49.250
+Well, I'm not going to appeal to the sampling theorem. That turns out to be the long way around. What I'm going to do is appeal to the inverse transform.
+
+00:05:49.250 --> 00:05:58.250
+So from all we know, we know that the inverse transform formula, if it exists, has to be of the following form.
+
+00:05:58.250 --> 00:06:07.250
+We're going to sum the spectrum, the DFT, multiply it by a positive exponential. Sum it up.
+
+00:06:07.250 --> 00:06:32.750
+And that should be at least proportional to the original signal. Now, what we need to do is just take this, substitute it in there for s of k, and see what it takes for the result of that substitution to be our original signal.
+
+00:06:32.750 --> 00:06:42.750
+This is a little detailed. It's gone over in the notes. You'll find the derivation there. And the result is kind of, is very simple.
+
+00:06:42.750 --> 00:06:52.750
+For this formula to work, all we need is that capital K be at least as big as capital N, but it could be bigger.
+
+00:06:52.750 --> 00:07:06.750
+And as we're going to see in a second, being bigger is a very important thing. Now, I should point out that I have referred up here to capital K as being the transform length.
+
+00:07:06.750 --> 00:07:20.750
+And so because of this condition, I can change this up here to be capital K. And why that works is because I suppose I have some signal here up to N minus 1.
+
+00:07:20.750 --> 00:07:33.750
+And what are the signal values at k minus 1? Well, what I'm going to do is just augment, extend the signal with some zeros.
+
+00:07:33.750 --> 00:07:42.750
+In that way, I can refer to the capital K as a transform length. This is the actual length of the transform.
+
+00:07:42.750 --> 00:07:53.750
+And because of this property, it doesn't hurt to extend it with the zeros. Well, these zeros have a very special name.
+
+00:07:53.750 --> 00:08:02.750
+And doing this is called padding. So it's just jargon for frequently used in practice.
+
+00:08:02.750 --> 00:08:18.750
+So we're going to evaluate the DFT of a signal with a length that's greater than or equal to the signal's duration by just extending it with zeros, what we call padding.
+
+00:08:18.750 --> 00:08:27.750
+And we will be able to get back the original signal without any problem. There'll be no error in that at all.
+
+00:08:27.750 --> 00:08:36.750
+So let's see how it all works out. So we need to talk about the DFT and the inverse DFT.
+
+00:08:36.750 --> 00:08:50.750
+And here are the formulas for them. So the DFT is just as I've described. Here's the sampling and frequency at little K over capital K.
+
+00:08:50.750 --> 00:09:01.750
+And when you do have the requirement that capital K is greater than or equal to n minus 1, the inverse transform formula works.
+
+00:09:01.750 --> 00:09:12.750
+And that constant of proportionality that I mentioned before is the transform length 1 over K. Now it turns out most software packages already take care of this normalization it's built in.
+
+00:09:12.750 --> 00:09:30.750
+So you don't have to worry about it. If there's a function in MATLAB or Octave that says DFT of the less, then you take the inverse DFT, IDFT of capital S, this 1 over K is going to be taken into account.
+
+00:09:30.750 --> 00:09:45.750
+And you won't have to worry about it at all. With these formulas, we have a transform pair. So the DFT can be used for any signal that you want.
+
+00:09:45.750 --> 00:10:01.750
+You don't need a formula. All you do need to do is to find the values of the signal, whether it be a measurement, whether it be a formula, and write a program that does this, and you'll wind up with the DFT.
+
+00:10:01.750 --> 00:10:10.750
+And computing the inverse DFT is about roughly the same amount of computational work. We'll get to the amount of work you need to do in a second.
+
+00:10:10.750 --> 00:10:21.750
+Let's see how this works for an example. So I want to be clear about the padding because this is an important concept. So here's a constant signal.
+
+00:10:21.750 --> 00:10:36.750
+So capital N here is 5, and the signal is just equal to 1 for all 5 samples. I've extended it with 2 zeros, so making the transform link now 7.
+
+00:10:36.750 --> 00:10:45.750
+And I now take this signal and put it into this formula. I'm going to change that to capital K like I did before.
+
+00:10:45.750 --> 00:10:58.750
+And then I will get back a spectrum. If I take the results of that computation and put it into that formula, I will get back the original signal exactly.
+
+00:10:58.750 --> 00:11:11.750
+Now I should point out a technical point about this inverse DFT. Note that I have evaluated it only over the range 0 to N minus 1.
+
+00:11:11.750 --> 00:11:24.750
+What happens if I evaluate it outside that range? Because of the properties of the complex exponential, the inverse DFT formula produces a periodic signal.
+
+00:11:24.750 --> 00:11:38.750
+This thing, this complex exponential, is periodic with period capital K. So what happens is you start evaluating it in negative or in bigger than capital N minus 1.
+
+00:11:38.750 --> 00:11:54.750
+What you get are periodic repeats of the original signal. Well, if you go back to the sampling idea, this should be pretty clear. When we sampled in time, when we sampled a band-limited signal, once you sample it, the spectrum repeats in a certain way.
+
+00:11:54.750 --> 00:12:12.220
+Well, here we're sampling in frequency, and what has happened? We now get periodic repeats in time. And so this makes perfect sense because of the way we did the sampling to make things work out.
+
+00:12:12.220 --> 00:12:28.220
+There's no aliasing, if you will, because we chose capital K to be bigger than capital N. Well, since we restrict it to this range, what that essentially is doing is just ignoring all these periodic repeats.
+
+00:12:28.220 --> 00:12:38.220
+We don't need them. It's just the same signal values. Why take them into account? And we even can ignore the padding.
+
+00:12:38.220 --> 00:12:49.220
+We know what we padded it with. We know what the original transform length was. So we just can ignore those and we get back our original signal with no problem at all.
+
+00:12:50.220 --> 00:13:05.220
+Let me go through an extended example here to show you how this works out in practice. So here's our constant signal again, and I've chosen it to be finite duration of course.
+
+00:13:05.220 --> 00:13:16.220
+It's just going to be equal to the signal value 1. And the first thing I want to do is compute its DTFT. Well, that means I need to just put that signal into this formula.
+
+00:13:17.220 --> 00:13:28.220
+I now have finite limits corresponding to the duration of the signal. And there's the complex exponential I multiply by.
+
+00:13:28.220 --> 00:13:38.220
+Well, how do I figure out this sum analytically? And this turns out just to be a special case of the finite geometric series.
+
+00:13:38.220 --> 00:13:47.220
+It's really easy to see. And I don't know if you know, but this is the closed form expression for the geometric series.
+
+00:13:47.220 --> 00:13:56.220
+And what we have here is alpha is e to the minus j 2 pi f.
+
+00:13:56.220 --> 00:14:13.220
+So all we need to do to find the DTFT is plug it in. So we get 1 minus e to the minus j 2 pi f capital N divided by 1 minus e to the minus j 2 pi f.
+
+00:14:13.220 --> 00:14:22.220
+Well, using the same mathematical trick that we used before, I'm going to pull out half the phase from the numerator and the denominator.
+
+00:14:22.220 --> 00:14:40.220
+And we'll get a very nice closed form expression. So we get e to the minus j pi f N times e to the plus j pi f N minus e to the minus j pi f N.
+
+00:14:40.220 --> 00:14:54.720
+And that's all divided by doing the same thing downstairs, f minus e to the minus j pi.
+
+00:14:54.720 --> 00:15:06.720
+Well, you can easily see from the closed form that these are both, these are sine expressions. And so when you simplify everything, this is what you wind up with.
+
+00:15:06.720 --> 00:15:17.720
+So we get an answer that we should look fairly familiar with what we've done in the analog world. We have a linear phase, which used to be expected.
+
+00:15:17.720 --> 00:15:27.720
+And then it turns out, because of the way the math worked out, we get a sine over sine. And this is called the digital sync.
+
+00:15:27.720 --> 00:15:39.720
+And we define the digital sync to be sine in X over sine X. When we were doing analog things, we had the sync function.
+
+00:15:39.720 --> 00:15:50.720
+And what that equaled was sine X over X. And so you can see these are very close related.
+
+00:15:50.720 --> 00:16:03.720
+They all look pretty similar with the difference that because this DTFT must be periodic in F. That's why basically the sine is in the denominator.
+
+00:16:03.720 --> 00:16:15.720
+It makes everything periodic and over the right period. So everything's fine. So anyway, this is our DTFT of our constant signal.
+
+00:16:15.720 --> 00:16:28.720
+Here is the same signal, and we're going to compute its DTFT now. Well, as we know, it's just going to be a sampled version of it. And you can see from the formula that it, again, is a geometric series, finite geometric series.
+
+00:16:28.720 --> 00:16:39.720
+So you can compute it either way. And we get the same kind of answer. And it's pretty straightforward to see if that's the case.
+
+00:16:39.720 --> 00:16:56.720
+All right. Now, what happens when we plot the answer? Okay. So here is, in a specific case, the duration of our constant signal is equal to 1 for 10 values, for 10 samples.
+
+00:16:56.720 --> 00:17:10.720
+And this is just a plot of the digital sync function. And you can see it has all the kind of things you would expect, peak at the origin, and it dies down.
+
+00:17:10.720 --> 00:17:21.720
+The difference here, of course, is that it's periodic. And this is going to repeat. This is negative frequency. So this is positive frequency.
+
+00:17:21.720 --> 00:17:33.720
+And that's the only thing I need to plot because of the conjugate symmetry property. I know that the negative frequency part is a mirror image of the positive frequency part.
+
+00:17:33.720 --> 00:17:44.720
+And because it's got to be periodic, this is negative frequency too. And it's also a mirror image about the point f equals 1 half. So that's pretty straightforward.
+
+00:17:44.720 --> 00:18:02.720
+Well, what about this phase? Well, we know that the signal has linear phase. And because the original digital sync function goes negative right here, it turns out magnitudes cannot go negative, of course.
+
+00:18:02.720 --> 00:18:16.720
+That would be very hard. So what you have to have is a jump in the phase by pi. Essentially, during these intervals and frequency, you have to multiply by e to the j pi to make the mathematics work out.
+
+00:18:16.720 --> 00:18:26.720
+When it goes back positive again, we need to multiply again by another e to the j pi to make it go back to being a positive quantity.
+
+00:18:26.720 --> 00:18:37.720
+So we need another jump of pi. So in some sense, these jumps are all artifacts, but they're there to make the math work out.
+
+00:18:37.720 --> 00:18:52.720
+And when you compute spectra, you will see this, as you'll see in a second. But it's easy to see what they are. They're just a case where there's some, let's say, linear phase and the thing that has the linear phase goes negative.
+
+00:18:53.720 --> 00:19:08.720
+Alright, so what happens if we compute and plot, rather, the DFT? So here's the sample version of that digital sync function and its linear phase.
+
+00:19:08.720 --> 00:19:17.720
+And here's what happens when you plot it for the case where the transform length is exactly equal to the duration.
+
+00:19:17.720 --> 00:19:31.720
+And I don't know if you can see it very well, but there's a value at k equals 0. And all the other values, k equals 1, etc., all wind up being at the zeros of the digital sync function.
+
+00:19:31.720 --> 00:19:50.720
+So our spectrum calculation wound up being that capital S of k was capital K, as the value 10 up there turns out to be capital K, delta of k, a unit sample at k at frequency 0.
+
+00:19:50.720 --> 00:20:01.720
+k, frequency index, 0. Well, that doesn't look very right. How can this thing yield the original signal back?
+
+00:20:01.720 --> 00:20:11.720
+How can it, does the inverse DFT function work? Let's take a look. So here's the inverse DFT formula.
+
+00:20:11.720 --> 00:20:20.720
+And I'm going to go ahead and put in the formula for our spectrum.
+
+00:20:20.720 --> 00:20:33.720
+And we multiply the e to the j to pi nk over capital K. Well, the capital K is first cancel.
+
+00:20:33.720 --> 00:20:42.720
+And the only thing we get because of the unit sample is just the first term when k equals 0.
+
+00:20:42.720 --> 00:20:54.110
+All the other values of the spectrum are 0. And so after we see everything, all we get is this.
+
+00:20:54.110 --> 00:21:07.170
+Evaluated at k equals 0. Well, e to the j is 0 is 1 for all n.
+
+00:21:07.170 --> 00:21:20.470
+So we indeed get back our original signal, even though it doesn't have all the detail that we know is there from the DFT.
+
+00:21:20.470 --> 00:21:32.470
+This is why you pad. So here is a more calculations of the spectrum of the same signal, but now I'm padding.
+
+00:21:32.470 --> 00:21:42.470
+So here I extended the transform length by a factor of 2. I added 10 zeros, tacked them on to the end of the original signal.
+
+00:21:42.470 --> 00:21:58.470
+And sure enough, what you get back when you plot it is you start sampling more often. If you go up to a much larger length, 64 in this case, you now see that the spectrum portrays all the detail of the DTFT.
+
+00:21:58.470 --> 00:22:12.470
+And you can see a lot of spectral detail. The emphasize though, if all you wanted was to compute the spectrum and to get the original signal back, all you need to do is use the same transform length.
+
+00:22:12.470 --> 00:22:30.470
+That's what I showed mathematically. If you use this formula to look at the inverse DFT, you will also get the original signal back, which you'll know how the spectrum behaves, the DTFT behaves in more detail and a lot more detail here.
+
+00:22:30.470 --> 00:22:48.470
+And this is what we did when we computed the spectrogram. I used a longer transform length than the duration of the data in order to see the spectral detail so I could see the format structure and the pitch structure and the speech.
+
+00:22:48.470 --> 00:23:05.470
+I'm going to go over in a later video how we actually compute spectrograms and how this all works. But suffice it to say padding is a very, very important idea if you're really interested in the spectrum and you want to see its detail.
+
+00:23:05.470 --> 00:23:18.470
+So, this is the DFT. This is not a new transform. It is a sample version of the DTFT.
+
+00:23:18.470 --> 00:23:31.470
+And because of that, it shares similar properties. So the only thing we needed was to have a finite duration signal and we sample the spectrum.
+
+00:23:31.470 --> 00:23:47.470
+In that way we can compute the spectrum and get back the original signal. But we also know that you can pad with zeros, extend the signal with zeros, and take a longer transform.
+
+00:23:47.470 --> 00:23:58.470
+And that has the effect of sampling the spectrum more finely. And that is very, very useful in spectral analysis when you want to see all that detail that's there.
+
+00:23:58.470 --> 00:24:09.470
+Now another little fact which comes up in practice. Remember that positive frequency only goes from zero to capital K over two.
+
+00:24:09.470 --> 00:24:27.470
+If you look at the spectrum which is what the DFT functions will do for higher values of K, they're just going to be a mirror image of what happened for the positive frequency side from zero to K over two.
+
+00:24:27.470 --> 00:24:38.470
+So there's no real reason to plot it. You see what I did when I did the plots. I only plotted over that range. The other part I can find because of the conjugate symmetry properties.
+
+00:24:38.470 --> 00:24:48.470
+So this is the DFT. This is the workhorse in computing the spectrum of a signal in the digital signal processing world.
+
+00:24:48.470 --> 00:25:02.470
+Well now we're going to the next slide, the next video where we're going to talk about very efficient ways of computing the DFT that really has very many applications in practice.
+
