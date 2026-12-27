@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:23.980
+So in this video, we're going to figure out how to solve circuits in a much more quicker, much more efficient way, than we have by writing lots of equations and lots of anomalies. And, the way to see how that could be is by asking a rather interesting question, what does a source see? And of course multi-sources and current sources don't have eyes,
+
+00:00:23.980 --> 00:00:52.130
+but I'll show you what that means. When you go down the path, they're asking what the source sees, that leads to the concept of equivalent circuits, one of the most powerful concepts and circuit theory. And we'll explore series in parallel combinations and learn how to think about circuits, in terms of these structural components. Let's go back to our example that we did
+
+00:00:52.130 --> 00:01:13.380
+last time. the we have a series combination of resistors and a voltage source. And what we calculated last time was the output voltage was proportional to the input voltage with a constant proportionality, that's the resistor R2 / R1 + R2.
+
+00:01:13.380 --> 00:01:41.160
+And this as I pointed out last time is called voltage divider, and that applies any time, you have a series combination of resistors and you're applying a voltage across them. A voltage across one of them, is that resistance divided by the sum of the resistance as a rule that you can use to simplify your life. I asked you last time, what was the
+
+00:01:41.160 --> 00:01:51.290
+voltage across R1, and I think it's pretty clear, but if you plot a voltage divider, it's the resistance of the resistor.
+
+00:01:51.290 --> 00:02:16.630
+I'm talking about divided by sum times v in. very easy to see, and of course, by KVL, this and this have to add up to be v in, so everything checks out. Well, what does the source see? And what do I mean by that? The voltage source, in this case, certainly notice what it's
+
+00:02:16.630 --> 00:02:32.070
+voltage is. The question is, when it gets to see through the current. So, the idea is, I'm going to put the resistors in a box, so that the voltage source can't cheat.
+
+00:02:32.070 --> 00:02:59.060
+The only thing you can do is figure out it's current, the current going into the box by one and based on what that, how that's related to the voltage source, figure out what's inside the box. We know the V out is equal to this, and we want to know the current i1, but KCL says that i1 = i out,
+
+00:02:59.060 --> 00:03:17.510
+that's the way it always works out for a series combination, the current goes straight through them, and so it's easy to see if the currents were all the same. Well, I can figure out i out from v out by simply dividing by R2, and, that's what I get.
+
+00:03:17.510 --> 00:03:37.160
+So, what does the voltage source see? Put in a box, for all the world, the relationship between the source voltage and the current, that it's supplying to the circuit looks like that of a resistor.
+
+00:03:37.160 --> 00:04:00.570
+A single resistor having a value equal to the sum and that's the idea of what's called an equivalent circuit. So, what does the source see? It looks in here, through its current and it sees something that behaves just like a single resistor, whose value is the sum of the resistances.
+
+00:04:00.570 --> 00:04:23.330
+Of course, it doesn't know that there is a sum. It might see a resistor that looks like 1 kilo ohm. It doesn't know how many resistors or if there is only one resistor, that can equally be, well be the case. But the equivalent resistance of a series combination is the sum of the resistances.
+
+00:04:23.330 --> 00:04:36.370
+You can really use that to simplify your calculations for circuits. And by the way, this result all comes from the vi relations KVL and KCL.
+
+00:04:36.370 --> 00:04:47.960
+Putting them in a much more concise, understandable form when we think about equal answers. So, like I said, it's a single resistor.
+
+00:04:47.960 --> 00:05:14.260
+Now, let's try another simple circuit and this one has what's called a parallel structure. We have three circuit elements in parallel beside each other, connected together with wires, and that's called a parallel circuit. So we have two resistors in parallel and a current source has been placed in parallel with that.
+
+00:05:14.260 --> 00:05:40.630
+And what I want to do is I want to find out how the output current, the currents of R2 is related to the input current. Well, how many nodes, how many loops are there for writing KVL? And you should see, there are two nodes, there's a big node here, and a big node down here.
+
+00:05:40.630 --> 00:06:10.840
+We are only going to write KCL at that node, and here are two loops, so we get exactly the number of equations we need. We have two vi relations and the third one is the, where the current source. We have the KCL equation, one KCL equation, we have two KVL equations. One thing to point out is that when you
+
+00:06:10.840 --> 00:06:38.480
+have resistors in parallel, it's pretty clear that the voltage across the them, each of them is the same. And since the current source is in parallel with that, all the voltage is here, all the voltages are equal to each other, so that's not really a question. The question is what is this current and how it's related to in? Well, all we have to do is put it all together.
+
+00:06:38.480 --> 00:06:57.640
+it's not hard to show that this is the result and the way you do that is by looking at this set of equations here, the vi relations, because these two voltages are equal, these two quantities are equal.
+
+00:06:57.640 --> 00:07:23.010
+And I can substitute for i1 in this equation by solving this set for i1. What I get is i1 = R2 / R1 times i out. And if I substitute that in there and solve, I will get this result, and this is known as current divider as you might
+
+00:07:23.010 --> 00:07:47.460
+expect, so in a parallel circuit, if you have a current going in, it splits between the two resistors. So, that the, the part through this resistor is the other, the value of the other resistor divided by the sum, and so, it works in a similar way, the voltage divider, except it's not the
+
+00:07:47.460 --> 00:08:13.810
+resistance of the one that we're talking about, it's the other resistor. Okay. So what does this look like? Well, again, because we get that for the input-output relationship, well, the only way the, the current
+
+00:08:13.810 --> 00:08:41.480
+source can see what's going on is to look at its voltage. Well, that voltage is just that. Well, that's again the vi relationship for a resistor. It looks like a single resistor whose resistance is the product over the sum and I use this shorthand notation for that result. So R1 parallel R2 means R1 R2 divided by
+
+00:08:41.480 --> 00:09:05.800
+the sum of R1 and R2. So, again, what the source sees is a single resistor it does not know, there are two resistors in there. All it can tell it looks like one resistor. So, if the series in parallel combination structures are very important to recognize to help you simplify and see
+
+00:09:05.800 --> 00:09:35.550
+what's going on. So let's go through this little exercise here. I'm not going to tell you if I'm, what kind of a source I'm going to attach out here, It doesn't really matter, the question is what does the source see? Well, we have to figure out the structure first. It's clear that R1 is in parallel with all of this, or what's all of this. I see R2 in parallel with R3 at there,
+
+00:09:35.550 --> 00:10:04.900
+and then that's in series with R4, and that's going to allow us to figure out what the equivalent resistance is. So, let's start the parallel combination here, that looks like a single resistor whose value is R2 parallel R3. This set now looks like a single resistor
+
+00:10:04.900 --> 00:10:28.600
+which, whose value is R2 parallel R3 plus R4, because this parallel combination is in series with that. And then, this single resistor, is what that looks like there, is in parallel with R1, and so our final result is it's a little complicated, but very simple to write.
+
+00:10:28.600 --> 00:10:56.250
+And that is that R1 is in parallel with the combination R2 R2 and R3, and then, which is in series with R4. Well, I'm going to use those results to solve a circuit the easy way and this is actually a pretty practical circuit. So what I want to point out here is that this is the system we've already been talking about.
+
+00:10:56.250 --> 00:11:25.630
+'Kay? And what usually happens is when you try to pass that signal on to the sync, that it has an input resistance. In some sense, its equivalent resistance is something which we're going to call R sub L and L means load. And the question is, does the relationship between v in and v out change, because there is a load
+
+00:11:25.630 --> 00:11:35.430
+resistance out there? You might say, well, geez, this voltage here is the same as that voltage there, so it probably doesn't change.
+
+00:11:35.430 --> 00:11:58.230
+Well, that's not quite true, and that's because these are in parallel and these voltages are actually across the parallel combination. There's something to figure out there. I've essentially given away how you analyze it. What we discover is that the output voltage is using our series of parallel combination levels.
+
+00:11:58.230 --> 00:12:20.620
+This looks like a single resistor, which is R2 in parallel with RL, and then that's in series with R1, so we simply use voltage divider to figure it out. And is the concise expression, and when you simplify everything, you get this for a final answer.
+
+00:12:20.620 --> 00:12:47.300
+Well, that doesn't much look like the result that we had before, which was R2 / R1 + R2 * v in. So, when is, is there a situation as we change RL, that this result looks like that? If you think about that for a second, there are sort of two extremes to look at,
+
+00:12:47.300 --> 00:13:03.380
+RL going to zero, RL going to v in. That's the easy cases to look at, which is pretty clear if you had set RL to zero, the output is zero voltage, right? Because there's an RL [INAUDIBLE] More interesting is RL going to infinity.
+
+00:13:03.380 --> 00:13:26.880
+When RL goes to infinity this term down here essentially disappears, because these terms are getting big, and then the RLs cancel, and sure enough, you get this result. So, if you want to do develop the system such that when you attach it to the sync, it has input resistance RL.
+
+00:13:28.260 --> 00:13:39.070
+It better, it better be that RL is big and it's going to take until the succeeding video we define what being in comparison what is.
+
+00:13:39.070 --> 00:13:53.120
+That's in the next video. Alright. So, in summarize, the resistor equivalence. So, if you have resistors in series, the equivalent resistance looks like the sum.
+
+00:13:53.120 --> 00:14:05.130
+And voltage divider, what it looks like, the voltage across any one of them is that resistance divided by the sum of all of the resistances.
+
+00:14:05.130 --> 00:14:21.800
+If you have a lot of resistors in parallel, the equivalent conductance is the sum of the conductances and the current through any one of them is that conductance divided by the sum of the conductances.
+
+00:14:21.800 --> 00:14:50.410
+So, it turns out writing the current divider rule, which is what this is over here. In terms of conductances, it makes it look a lot like the voltage divider up here, is when you write in terms of resistances, the expressions get complicated. It's a whole lot easier to write it in terms of the conductances in this case. By the way, there's a, a minor error on
+
+00:14:50.410 --> 00:15:01.200
+this sign. It should be a voltage v here and an i there. Okay. [SOUND] So, that's what we've learned about solving circuits.
+
+00:15:01.200 --> 00:15:22.840
+The equivalent resistance idea comes up because you asked the question, what does the source see? And it turns out as you can see from all these examples, when you use the idea of an equivalent resistance along with the ideas of voltage divider and current divider, you can solve circuits rather quickly.
+
+00:15:22.840 --> 00:15:32.050
+And notice, we solved that circuit having a load resistor on it without ever writing KVL, KCL, and V averages. We just wrote down the answer.
+
+00:15:32.050 --> 00:15:47.320
+That's really very, very nice. So, the whole idea about being able to solve circuits easily means seeing the structure, what's in series with what, what's in parallel with what, and finding the equivalent resistances accordingly.
+

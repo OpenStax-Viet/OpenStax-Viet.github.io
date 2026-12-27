@@ -1,0 +1,266 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:12.850
+Bắt đầu thôi. Mọi khóa học về cơ sở kỹ thuật điện đều phải quan tâm đến thông tin, và đó là điều chúng ta bàn hôm nay.
+
+00:00:12.850 --> 00:00:29.750
+Hai thuật ngữ rất quan trọng là tín hiệu và hệ thống. Trước hết tôi định nghĩa tín hiệu; định nghĩa này rất đơn giản, bạn đã biết tín hiệu là gì rồi.
+
+00:00:29.750 --> 00:00:54.570
+Quan trọng hơn là các loại tín hiệu, cách kỹ sư điện nghĩ về và phân loại chúng. Cuối cùng tôi sẽ nối thông tin với tín hiệu, mối liên hệ này chặt hơn bạn nghĩ, tôi sẽ nói vài điều gây tranh luận.
+
+00:00:54.570 --> 00:01:09.970
+Cuối cùng là hệ thống, cách vận hành trên tín hiệu. Ghép các hệ thống lại ta có mô hình truyền thông cơ bản, mô hình rất quan trọng này.
+
+00:01:09.970 --> 00:01:32.560
+Ta sẽ quay lại nó suốt khóa học. Hiểu nó, ta hiểu hệ thống truyền thông thật hoạt động ra sao và áp dụng được điều đã học. Vậy tín hiệu là gì? Định nghĩa
+
+00:01:32.560 --> 00:01:49.100
+của tín hiệu rất dễ: nó là một hàm. Mọi điều bạn học về hàm trong giải tích đều là về tín hiệu, không khác gì. Tôi có thể vẽ một tín hiệu.
+
+00:01:49.100 --> 00:01:58.550
+Ví dụ tín hiệu là hàm của t, tức thời gian, gọi là s(t), và đây là nó.
+
+00:01:58.550 --> 00:02:07.940
+Đó là tín hiệu, chỉ vậy thôi, không phức tạp hơn một hàm.
+
+00:02:07.940 --> 00:02:26.840
+Trước khi đi xa, tôi muốn nói về tín hiệu điện, có những khía cạnh rất quan trọng trong thời đại thông tin. Tín hiệu điện là điện áp, dòng điện và sóng điện từ.
+
+00:02:26.840 --> 00:02:49.310
+Chúng mang hai đại lượng khác nhau. Thứ nhất là công suất: cắm vào ổ điện trên tường là tín hiệu điện mang công suất nuôi máy tính, tủ lạnh, máy in laser.
+
+00:02:49.310 --> 00:02:58.970
+Rất quan trọng. Cũng có tín hiệu truyền thông tin, ví dụ tín hiệu không dây điện thoại di động dùng để gọi cho một người.
+
+00:02:58.970 --> 00:03:17.410
+Nó mang thông tin, mang điều bạn nói. Khóa này không nói nhiều về công suất, mối quan tâm chính là thông tin, nhưng thiết kế hệ thống thông tin vẫn phải xét công suất.
+
+00:03:17.410 --> 00:03:36.560
+Gọi điện thoại tốn bao nhiêu công suất, hiệu quả ra sao? Đó là vấn đề quan trọng khi thiết kế hệ thống thông tin hiện đại, nên phải bàn chút về công suất, dù không tập trung vào nó.
+
+00:03:36.560 --> 00:03:56.190
+Nó sẽ xuất hiện. Các loại tín hiệu có hai nhóm lớn: tương tự và số. Tín hiệu tương tự là hàm của biến liên tục, như s(t) của tôi.
+
+00:03:56.190 --> 00:04:16.720
+Nó là hàm của thời gian và vẽ được như thế này. Sóng sin được điều khiển bởi ba tham số: biên độ
+
+00:04:16.720 --> 00:04:32.570
+quyết định độ lớn tín hiệu, tần số f0 quyết định đỉnh xuất hiện thường xuyên thế nào. Tôi huýt sáo thì đó gần như sóng sin âm thanh.
+
+00:04:32.570 --> 00:04:55.730
+Tần số tiếng huýt, cao độ của nó, ứng với f0. Pha liên quan cách sóng sin bắt đầu tại gốc. Đây là tín hiệu tương tự dạng sóng sin với công thức rõ ràng, ba tham số.
+
+00:04:55.730 --> 00:05:07.890
+Tín hiệu tương tự tiếp theo hơi khác, khác theo cách thú vị. Đây là đồ thị một đoạn lời nói.
+
+00:05:07.890 --> 00:05:20.560
+Đó là tôi nói nguyên âm e, và không có công thức. Sóng sin có công thức, lời nói không có công thức giải tích tường minh.
+
+00:05:20.560 --> 00:05:30.780
+Nhưng ta vẫn muốn vận hành trên tín hiệu để hiểu cấu trúc của chúng, dù có công thức hay không.
+
+00:05:30.780 --> 00:05:43.200
+Cấu trúc tín hiệu có công thức do ba tham số chi phối; với tín hiệu lời nói, ta phải nghĩ cấu trúc của nó là gì.
+
+00:05:43.200 --> 00:05:53.800
+Nó trông như sóng sin, nhưng các đỉnh liên tiếp không giống nhau, đỉnh các dạng sóng này không giống nhau.
+
+00:05:53.800 --> 00:06:10.130
+Ở phía dưới còn rõ hơn: đỉnh âm rất lớn rồi đỉnh âm nhỏ hơn.
+
+00:06:10.130 --> 00:06:27.030
+Chúng đan xen nhau. Đó là cách rất tẻ nhạt để tìm cấu trúc tín hiệu; ta cần cách thú vị và giàu thông tin hơn nhiều để hiểu cấu trúc tín hiệu.
+
+00:06:27.030 --> 00:06:41.150
+Ta sẽ có tín hiệu không có công thức và tín hiệu có công thức, và phải phát triển phương pháp hiểu cấu trúc của chúng
+
+00:06:41.150 --> 00:06:53.870
+dù có công thức hay không. Loại tín hiệu tiếp theo là tín hiệu số, là hàm của các số nguyên.
+
+00:06:53.870 --> 00:07:13.950
+Nó là hàm của biến độc lập rời rạc, ta lấy là các số nguyên. Ví dụ đây là tín hiệu số, một dãy số đọc từ trái sang phải, và đồ thị của nó.
+
+00:07:13.950 --> 00:07:34.330
+Dãy giá trị này, từ trái sang phải, trên xuống dưới, là tín hiệu số của tôi. Tôi không thấy nhiều cấu trúc ở đó.
+
+00:07:34.330 --> 00:07:45.120
+Tôi không thấy nó thú vị ở đâu, nhưng hãy chú ý cách tôi vẽ nó.
+
+00:07:45.120 --> 00:07:57.260
+Đây gọi là đồ thị thân (stem plot): mỗi giá trị vẽ bằng một vạch nhỏ với bong bóng ở đầu.
+
+00:07:57.260 --> 00:08:07.760
+Nó cho thấy hàm chỉ tồn tại tại các số nguyên; giá trị tại 29,5 không tồn tại, không được định nghĩa.
+
+00:08:07.760 --> 00:08:21.850
+Đó là hàm chỉ trên số nguyên, đó là tín hiệu số. Vậy thứ này là gì? Hóa ra đây cũng là tín hiệu số.
+
+00:08:21.850 --> 00:08:34.270
+Đây là văn bản, bạn có thể nói đó là tín hiệu. Nếu lấy vị trí ký tự dọc dòng,
+
+00:08:34.270 --> 00:08:52.980
+giá trị tín hiệu là một chữ cái; s(1) là chữ T hoa, đó là tín hiệu số, hàm của số nguyên. Thú vị hơn, hai thứ này là một.
+
+00:08:52.980 --> 00:09:07.570
+Tôi gõ văn bản vào máy tính, máy tính biến các ký tự thành số.
+
+00:09:07.570 --> 00:09:24.470
+T hoa là 84, h thường là 104, vân vân. Chúng hoàn toàn giống nhau. Bản văn bản thì bạn hiểu cấu trúc, biết đó là tiếng Anh, không phải ngẫu nhiên.
+
+00:09:24.470 --> 00:09:36.460
+Nó có ý nghĩa, còn dãy số thì không rõ, vẽ đồ thị càng không rõ cấu trúc là gì.
+
+00:09:36.460 --> 00:10:04.110
+Cấu trúc tín hiệu có thể phụ thuộc cách trình bày. Hãy nói về loại tín hiệu khác: hình ảnh. Lời nói là hàm của thời gian, hình ảnh là hàm của không gian.
+
+00:10:04.110 --> 00:10:13.930
+Chúng là hàm của x và y. Ví dụ ảnh đen trắng này, hình một người phụ nữ.
+
+00:10:13.930 --> 00:10:27.510
+Bạn hỏi sao lại cho xem ảnh phụ nữ đẹp? Ảnh này được dùng trong xử lý ảnh hàng chục năm làm ảnh kiểm thử.
+
+00:10:27.510 --> 00:10:38.450
+Vì một ảnh này chứa đường cong, đường thẳng, đường biên, vùng rất phức tạp
+
+00:10:38.450 --> 00:10:50.420
+gọi là kết cấu, bề mặt mịn có chuyển sắc, và một khuôn mặt, điều rất quan trọng.
+
+00:10:50.420 --> 00:11:00.620
+Khi phát triển thuật toán xử lý ảnh, bạn muốn một ảnh để kiểm tra nó hoạt động tốt thế nào.
+
+00:11:00.620 --> 00:11:21.840
+Thuật toán có thể tốt trên đường thẳng và đường cong nhưng kém trên kết cấu, nên cần ảnh kiểm thử; tiện hơn là một ảnh làm được mọi việc.
+
+00:11:21.840 --> 00:11:38.290
+Vì vậy kỹ sư điện tạo ảnh kiểm thử như thế này, dùng hàng chục năm vì có đủ mọi thứ cần thiết. Nhưng đây là một hàm.
+
+00:11:38.290 --> 00:11:49.320
+Tôi sẽ vẽ nó: đây là x và y, đây gọi là bản đồ nhiệt.
+
+00:11:49.320 --> 00:12:02.080
+Cách vẽ tín hiệu hai chiều để thấy rõ chỗ nào lớn, chỗ nào nhỏ.
+
+00:12:02.080 --> 00:12:14.760
+Giá trị lớn màu đỏ, trong ảnh ứng với màu trắng, như vùng nhỏ ở đây.
+
+00:12:14.760 --> 00:12:24.550
+Giá trị nhỏ màu xanh dương ứng với màu đen, thang xám ở giữa.
+
+00:12:24.550 --> 00:12:52.230
+Gọi là bản đồ nhiệt vì giá trị lớn nóng, màu đỏ; giá trị nhỏ lạnh, màu đen. Cách tiện lợi để xem đồ thị tín hiệu, nhưng như tín hiệu số, nhìn đồ thị
+
+00:12:52.230 --> 00:13:06.250
+của hàm tôi khó hiểu nó là gì; nhìn ảnh dễ hơn nhiều. Đây là cách máy tính thấy nó.
+
+00:13:06.250 --> 00:13:17.780
+Không có khác biệt nào giữa hai thứ, và ta sẽ hiểu sâu hơn về trình bày thông tin trong khóa học.
+
+00:13:17.780 --> 00:13:33.860
+Loại tín hiệu thú vị khác là video: dãy ảnh theo thời gian nên là hàm của ba biến.
+
+00:13:33.860 --> 00:13:45.880
+Không gian và thời gian; ảnh là tín hiệu 2D vì phụ thuộc hai biến, video là tín hiệu 3D
+
+00:13:45.880 --> 00:13:59.090
+vì phụ thuộc ba biến, đó là thuật ngữ phổ biến. Tín hiệu một chiều như lời nói đã nói.
+
+00:13:59.090 --> 00:14:29.860
+Nhưng có thể phức tạp hơn: video màu thực ra là ba tín hiệu 3D gộp lại, đỏ, xanh lá và xanh dương, mỗi cái là hàm của không gian và thời gian, tín hiệu đa trị.
+
+00:14:29.860 --> 00:14:39.890
+Ảnh màu này, xét như ảnh chứ không phải đồ thị, vẫn là ảnh 2D.
+
+00:14:39.890 --> 00:14:51.330
+Chiều của tín hiệu liên quan số biến nó phụ thuộc, không phải số giá trị nó có.
+
+00:14:51.330 --> 00:15:02.770
+Ảnh 2D này gồm thành phần đỏ, xanh lá, xanh dương, mỗi thành phần là tín hiệu 2D. Giờ đưa thông tin vào.
+
+00:15:02.770 --> 00:15:14.910
+Thông tin ở đâu? Điều gây tranh luận: thông tin không tồn tại nếu không có tín hiệu
+
+00:15:14.910 --> 00:15:26.060
+để biểu diễn nó. Văn bản là tín hiệu, mọi cuốn sách đều chứa tín hiệu theo một góc nhìn.
+
+00:15:26.060 --> 00:15:49.140
+Cấu trúc của tín hiệu đó truyền thông tin. Bạn có thể nói thông tin tồn tại không cần tín hiệu, như ký ức trong đầu tôi, nhưng ký ức được trung gian và đưa ra trong não bằng tín hiệu điện.
+
+00:15:49.140 --> 00:16:12.920
+Ta sẽ bàn chút về điều đó. Không có thông tin tồn tại tự thân mà không có tín hiệu biểu diễn nó; tín hiệu và thông tin liên kết chặt chẽ. Không phải tín hiệu nào cũng chứa thông tin, nhưng thông tin không tồn tại thiếu tín hiệu.
+
+00:16:12.920 --> 00:16:28.270
+Thông tin được mã hóa trong tín hiệu bằng cách sửa cấu trúc của nó; đó là lý do tôi nói về cấu trúc tín hiệu, thông tin nằm ở đó.
+
+00:16:28.270 --> 00:16:54.690
+Thay đổi cấu trúc là cách nghĩ về nó. Xét sóng sin ba tham số tô xanh này: nếu tôi đổi biên độ theo tín hiệu lời nói tôi đang
+
+00:16:54.690 --> 00:17:12.290
+tạo ra, đó là điều chế biên độ, nền tảng radio AM. Đổi tần số theo lời nói cho điều chế tần số, radio FM.
+
+00:17:12.290 --> 00:17:37.400
+Có điều chế pha nhưng ít dùng vì điều chế tần số có đặc tính kỹ thuật tốt hơn. Vì vậy tôi muốn tìm cấu trúc các thành phần sóng sin để thay đổi chúng theo thông tin tôi
+
+00:17:37.400 --> 00:17:54.670
+muốn mã hóa. Hệ thống làm gì? Hệ thống vận hành trên tín hiệu tạo tín hiệu đã sửa; nó có thể mã hóa thông tin và cũng
+
+00:17:54.670 --> 00:18:11.380
+trích xuất thông tin. Ta biểu diễn hệ thống bằng sơ đồ khối, ý tưởng là thế này.
+
+00:18:11.380 --> 00:18:21.810
+Đầu vào hệ thống là x, trong hầu hết hình vẽ đi vào từ phía trái khối hộp biểu diễn hệ thống.
+
+00:18:21.810 --> 00:18:42.630
+Đầu ra là y, thường ra phía phải, mũi tên chỉ đầu vào và đầu ra. Hệ thống vận hành trên tín hiệu x, làm gì đó, tạo đầu ra y.
+
+00:18:42.630 --> 00:18:56.070
+Ta có thể đi đường toán học về hàm của hàm, nhưng quá phức tạp.
+
+00:18:56.070 --> 00:19:19.110
+Không cần đường đó; chỉ cần hiểu hệ thống là thứ nhận tín hiệu đầu vào và tạo tín hiệu khác. Đây là mô hình truyền thông cơ bản tôi nói rất quan trọng.
+
+00:19:19.110 --> 00:19:31.440
+Nó là dãy hệ thống, tôi đã ghi nhãn các tín hiệu quan trọng. Nguồn có tín hiệu thông điệp.
+
+00:19:31.440 --> 00:19:40.930
+Mục tiêu hệ thống truyền thông là đưa tín hiệu đó tới đích, thuật ngữ gọi là bể chứa (sink).
+
+00:19:40.930 --> 00:19:56.220
+Tôi không biết thuật ngữ đó từ đâu, cứ theo thuật ngữ. Ý tưởng là đưa thứ chứa thông tin từ nơi này sang nơi khác.
+
+00:19:56.220 --> 00:20:13.620
+Dễ thôi nếu không có thứ như đám mây ở giữa: kênh truyền, một hệ thống khác vẽ như vậy vì nó chỉ hiện tượng ta không kiểm soát được.
+
+00:20:13.620 --> 00:20:23.350
+Tôi đảm bảo ở kênh truyền không có gì tốt xảy ra với tín hiệu; cái vào không phải cái ra.
+
+00:20:23.350 --> 00:20:39.710
+Kênh có thể làm những điều bạn không biết chi tiết với tín hiệu. Gửi thẳng thông điệp qua kênh là sai lầm lớn, thường nó không qua được.
+
+00:20:39.710 --> 00:21:01.380
+Vậy ta đưa tín hiệu thông điệp vào máy phát; máy phát tạo tín hiệu phù hợp hơn để qua kênh so với thông điệp m. Đây gọi là thiết kế kỹ thuật.
+
+00:21:01.380 --> 00:21:13.180
+Đó là việc kỹ sư điện và kỹ sư truyền thông làm: đưa tín hiệu qua kênh. Tín hiệu này gọi là thông điệp đã điều chế.
+
+00:21:13.180 --> 00:21:25.720
+Đó là tín hiệu truyền đi. Máy phát là hộp nhận thông điệp m làm đầu vào, tạo x làm đầu ra đi qua kênh.
+
+00:21:25.720 --> 00:21:53.060
+Nơi không có gì tốt xảy ra, tạo tín hiệu thu r, tin tôi đi, là thông điệp điều chế đã bị hỏng; kênh làm đủ thứ, không gì tốt cả. Việc của máy thu là đoán thông điệp đã truyền là gì, dù nó đã
+
+00:21:53.060 --> 00:22:05.520
+bị hỏng, nên tôi đặt dấu mũ trên ký hiệu vì nó không đúng bằng m, chỉ là xấp xỉ.
+
+00:22:05.520 --> 00:22:21.380
+M mũ cơ bản bằng thông điệp m cộng sai số. Khi thiết kế hệ thống truyền thông, ta chống lại kênh để giảm sai số đó.
+
+00:22:21.380 --> 00:22:46.060
+Thông điệp có mũ đi vào bể chứa, tới đích; đó là thông điệp đã giải điều chế. Đây là mọi thành phần có nhãn của mô hình cơ bản, ta sẽ nói đi nói lại, lo cách thiết kế máy phát và máy thu.
+
+00:22:46.060 --> 00:22:58.530
+Không thể thiết kế chúng tách rời nhau, ta sẽ bàn trong khóa học. Đó là mô hình cơ bản.
+
+00:22:58.530 --> 00:23:08.340
+Bạn đã biết tín hiệu là gì, hệ thống nói chung là gì, giờ sẵn sàng nghiêm túc học các thứ tiếp theo.
+
