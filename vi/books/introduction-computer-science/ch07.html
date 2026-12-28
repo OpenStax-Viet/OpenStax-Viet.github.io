@@ -1,0 +1,746 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Khoa Học Máy Tính — Chương 7 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Khoa Học Máy Tính — Chương 7</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-computer-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 7</h2><p>introcs-ch07-7-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=15bo1DTHuYR9puAsPjTmt0WyfLo-ST6MH"></audio><p>introcs-ch07-7-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1_sORIvi-JRwiZPOsgoNNsGQ4g2OKnO54"></audio><p>introcs-ch07-7-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1nhEaF64R7Xp2694ziWDUBUakm9HC6Ocz"></audio><p>introcs-ch07-7-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1UMugEZmPu-zPWrX7gb5ggvPgWEZ2AFXJ"></audio></section><article class="card"><div><figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bc56bde3b09809beab131386c0ea28cefa60bbc2" alt="Image of a supercomputer in the background with code visible in front." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.1 Các ngôn ngữ cấp cao làm dễ dàng hơn cho lập trình viên giải quyết các vấn đề và thiết kế phần mềm ở một cấp độ trên kiến trúc máy tính. (ghi công: sửa đổi từ “Computer science and engineering” của “BVECJordan”/Wikimedia Commons, CC0)</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>7.1 Nền tảng ngôn ngữ lập trình</li><li>7.2 Các cấu trúc ngôn ngữ lập trình</li><li>7.3 Các mô hình lập trình thay thế</li><li>7.4 Triển khai ngôn ngữ lập trình</li></ul>
+<h2>Giới thiệu</h2>
+<p>Lập trình là khoa học đằng sau viết các chương trình, điều làm có thể triển khai các thuật toán tận dụng kiến thức toán học và/hoặc khoa học. Lập trình cũng là một nghệ thuật yêu cầu sáng tạo và sử dụng trí tưởng tượng. Các ngôn ngữ cấp cao (HLL) cho lập trình viên khả năng sản xuất các hiện thực hóa ngôn ngữ học các thuật toán dùng một hệ thống ký hiệu tạo điều kiện tương tác người-máy tính.</p>
+<p>TechWorks là một ví dụ một công ty tập trung vào công nghệ mới; để nó tận dụng công nghệ và hoàn thành sứ mệnh đã nêu của nó, nó thường xuyên thực hiện các quyết định về HLL nào để dùng, dùng chúng chính xác cho điều gì, và nhiều yếu tố phù hợp HLL khác chẳng hạn như những điều sau:</p>
+<ul><li>Các loại ứng dụng</li><li>Các nền tảng đích</li><li>Khả năng bảo trì</li><li>Khả năng mở rộng</li><li>Hiệu năng</li><li>Bảo mật</li></ul>
+<p>TechWorks sẽ cần chọn từ một nhóm các ngôn ngữ lập trình xuất sắc trong các khu vực khác nhau. Ví dụ, JavaScript là một ngôn ngữ đa năng áp dụng tới các yếu tố tương tác người dùng sẽ thấy và tương tác với khi dùng các giao diện web của TechWorks. JavaScript là một lựa chọn tự nhiên cho nhiệm vụ này do khả năng của nó tạo các trải nghiệm người dùng động và thu hút. Cho các hoạt động phía máy chủ, lựa chọn các ngôn ngữ lập trình phải đạt một cân bằng giữa các nhu cầu công nghệ mới nhất và các sở thích lập trình viên có kinh nghiệm. JavaScript với các khung như Node cung cấp một cách tiếp cận tiên tiến, trong khi các ngôn ngữ đã thiết lập như PHP hoặc ASP.NET tự hào một nhóm lớn hơn các lập trình viên dày dạn. TechWorks sẽ cần dùng Ngôn Ngữ Truy Vấn Có Cấu Trúc (SQL) để giao tiếp với các hệ thống cơ sở dữ liệu được dùng để hỗ trợ các ứng dụng của nó. Python là một ngôn ngữ công cụ mạnh mẽ cho phân tích và thao tác dữ liệu. Các thư viện rộng lớn và cú pháp rõ ràng của nó làm nó phù hợp tốt để trích xuất các hiểu biết từ dữ liệu đã thu thập của TechWorks. Tóm lại, TechWorks sẽ cần chiến lược kết hợp việc dùng các ngôn ngữ lập trình khác nhau để tạo các ứng dụng mạnh mẽ và thân thiện với người dùng.</p>
+</div>
+
+<div><h2>7.1 Nền tảng ngôn ngữ lập trình</h2>
+<h3>Mục tiêu học tập</h3><p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Mô tả HLL là gì</li><li>Tóm tắt chọn các HLL phù hợp</li><li>Nêu dàn ý lịch sử các HLL</li><li>Mô tả triển khai các HLL</li></ul>
+<p>Một ngôn ngữ lập trình cấp cao được thiết kế để dễ cho con người đọc, viết và hiểu. Nó trừu tượng hóa hầu hết các phức tạp phần cứng cơ bản và mã máy, cho phép lập trình viên tập trung vào giải quyết các vấn đề và thiết kế phần mềm không cần quản lý các chi tiết cấp thấp kiến trúc máy tính.</p>
+<h3>HLL là gì?</h3>
+<p>Các ngôn ngữ lập trình cấp cao cho con người khả năng chỉ đạo máy tính thực hiện các nhiệm vụ và ứng dụng. Có nhiều HLL để chọn. Java là một lựa chọn phổ biến cho khả năng của nó chạy trên các hệ điều hành khác nhau (tức là Windows, macOS, Linux) và các nền tảng di động (Android). Điều này được gọi là tương thích đa nền tảng. Cho phát triển cụ thể nhắm các hệ thống Windows, C# là một tùy chọn mạnh khác. Thêm vào đó, để tạo các yếu tố trực quan một trang web, lập trình viên có thể sử dụng HTML và CSS. HTML cung cấp cấu trúc và nội dung trang web, trong khi CSS kiểm soát cách các trang web được định dạng và trình bày. Theo thời gian, nhiều HLL đã tiến hóa thành một bộ công cụ trưởng thành được dùng để tạo các ứng dụng hiện đại (Hình 7.2).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/683f36367c426e08aab071a944bc30a95c40aeeb" alt="HLLs: Foundations (1950&#xE2;&#x80;&#x93;1972) &#xE2;&#x80;&#x93; C, BCPL, ALGOL, LISP, Fortran; Revolution (1972&#xE2;&#x80;&#x93;991) &#xE2;&#x80;&#x93; Perl, Haskell, Objective-C, C++; Evolution (1991&#xE2;&#x80;&#x93;2000) &#xE2;&#x80;&#x93; JavaScript, Ruby, Java; Divergence (2000&#xE2;&#x80;&#x93;present) - Kotlin, Clojure, C#, Hack." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.2 Các ngôn ngữ lập trình cấp cao đã tiến từ các ngôn ngữ nền tảng ở giữa thế kỷ hai mươi tới hơn hai nghìn năm trăm HLL tồn tại hôm nay. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h3>Liên kết tới học tập</h3>
+<p>Có một khả năng rằng việc dùng rộng rãi một loạt HLL để phát triển các ứng dụng mạng và di động ở một quy mô toàn cầu tạo các vấn đề an ninh mạng tiềm năng. Một số HLL được coi là an toàn hơn những cái khác. Đọc bài viết này về các ngôn ngữ lập trình an toàn nhất cho thêm thông tin về bảo mật — hoặc thiếu nó — của các ngôn ngữ này.</p>
+<h4>Các động lực học tập</h4>
+<p>Nghiên cứu các khái niệm cơ bản được cung cấp bởi các HLL khác nhau cần thiết để chọn chúng đúng, sử dụng chúng hiệu quả và lập trình hiệu quả. Từ quan điểm người dùng, kiểm tra các khái niệm HLL giúp người dùng giỏi hơn ở suy nghĩ và diễn đạt các thuật toán. Từ quan điểm một người triển khai, hiểu các khái niệm HLL giúp lập trình viên trừu tượng hóa từ các máy (ảo) và trở nên giỏi hơn ở chỉ định điều họ muốn phần cứng làm không đi xuống vào các bit. Cuối cùng, nghiên cứu các khái niệm HLL giúp lập trình viên dùng tốt hơn bất kỳ HLL nào họ dùng.</p>
+<h4>Triển khai trừu tượng</h4>
+<p>Một cách để liên hệ tới trừu tượng là như một cách suy nghĩ và diễn đạt các thuật toán để chỉ ra điều lập trình viên muốn phần cứng làm. Ví dụ, tuyên bố sau đại diện một dạng trừu tượng trong ngôn ngữ lập trình Java:</p>
+<pre>System.out.println("Hello world!");</pre>
+<p>Nó nói hệ điều hành máy tính ở một cấp độ trừu tượng cao để xuất một chuỗi ký tự, điều thực tế gồm di chuyển các pixel tạo các ký tự từng cái một tới một thiết bị phần cứng.</p>
+<p>Triển khai một cấp độ cao các nhiệm vụ sẽ không thể không có trừu tượng. Ví dụ, bạn sẽ không muốn lập trình một ứng dụng hóa đơn trong các số một và không (ngôn ngữ máy); trừu tượng cho phép một lập trình viên xây dựng nó trong một cú pháp giống tiếng Anh.</p>
+<p>Trừu tượng có thể được đưa tới các cấp độ cao hơn nhiều. Nó là một trong ba nguyên tắc trung tâm (cùng với đóng gói và kế thừa) trong các HLL hướng đối tượng như C++, Java, C# và Python. Các mô hình lập trình khác nhau đã được giới thiệu trong Chương Bốn Hiện Thực Hóa Ngôn Ngữ Học Các Thuật Toán: Các Ngôn Ngữ Lập Trình Cấp Thấp, đặc biệt các cơ chế lập trình hướng đối tượng (OOP) và các tiêu chuẩn, quan điểm, hoặc bộ ý tưởng của nó có thể được dùng để mô tả cấu trúc và phương pháp luận một HLL. Các HLL hướng đối tượng giúp tổ chức thiết kế phần mềm quanh dữ liệu, hay đối tượng, thay vì các hàm và logic, như chúng ta sẽ thảo luận trong Các Mô Hình Lập Trình Thay Thế.</p>
+<h3>Chọn các HLL phù hợp</h3>
+<p>Nghiên cứu và hiểu các khái niệm HLL cho phép chúng ta dùng chúng hiệu quả nhất bằng cách trở nên quen thuộc với các tiêu chí khác nhau có thể được dùng để đánh giá chúng, điều giúp chúng ta chọn ngôn ngữ phù hợp nhất cho một dự án. Một số tiêu chí này được liệt kê trong Bảng 7.1, điều cũng cho thấy cách chúng liên quan tới các đặc điểm một HLL. Các tiêu chí này như sau:</p>
+<ul><li>khả năng đọc: đo một HLL có thể được đọc và hiểu dễ dàng như thế nào</li><li>khả năng viết: đo một HLL có thể được dùng để tạo và sửa đổi các chương trình dễ dàng như thế nào</li><li>độ tin cậy: đo sự phù hợp tới các đặc tả</li></ul>
+<p>Có nhiều tiêu chí khác bao gồm khả năng mở rộng, chi phí, tính linh hoạt, hiệu quả, tính di động và khả năng bảo trì. Chúng có thể được dùng để xác định HLL nào phù hợp nhất cho một nhiệm vụ cho trước.</p>
+<table><tr><th>Đặc điểm</th><th>Khả năng đọc</th><th>Khả năng viết</th><th>Độ tin cậy</th></tr>
+<tr><td>Đơn giản: một bộ tính năng và cấu trúc có thể quản lý</td><td>•</td><td>•</td><td>•</td></tr>
+<tr><td>Tính trực giao: một bộ tương đối nhỏ các cấu trúc nguyên thủy có thể được kết hợp trong một số tương đối nhỏ các cách</td><td>•</td><td>•</td><td>•</td></tr>
+<tr><td>Các kiểu dữ liệu: các cấu trúc định nghĩa trước đầy đủ để giữ dữ liệu</td><td>•</td><td>•</td><td>•</td></tr>
+<tr><td>Thiết kế cú pháp: dạng và ý nghĩa qua các cấu trúc tự mô tả và các từ khóa có ý nghĩa</td><td>•</td><td>•</td><td>•</td></tr>
+<tr><td>Hỗ trợ trừu tượng: ẩn mọi thứ trừ dữ liệu liên quan về một đối tượng để giảm phức tạp và tăng hiệu quả</td><td></td><td>•</td><td>•</td></tr>
+<tr><td>Tính diễn đạt: các cách tương đối thuận tiện chỉ định các hoạt động</td><td></td><td>•</td><td>•</td></tr>
+<tr><td>Kiểm tra kiểu: kiểm tra tích hợp cho các không khớp kiểu</td><td></td><td></td><td>•</td></tr>
+<tr><td>Xử lý ngoại lệ: hỗ trợ cho bắt các lỗi thời gian chạy và chỉ định các biện pháp sửa chữa</td><td></td><td></td><td>•</td></tr>
+<tr><td>Bí danh hạn chế: sự hiện diện hai hoặc nhiều phương pháp tham chiếu phân biệt cho cùng vị trí bộ nhớ</td><td></td><td></td><td>•</td></tr></table>
+<h4>Học các HLL mới</h4>
+<p>Nghiên cứu các khái niệm các HLL làm dễ dàng hơn học các HLL mới vì hầu hết có các tương tự trong cú pháp, cấu trúc và ngữ nghĩa. Cũng có vài thực hành tốt nhất áp dụng tới các HLL khác nhau. Một thực hành tốt nhất là phong cách và cấu trúc mã được chấp nhận nhất có thể được dùng để đảm bảo phát triển phần mềm đúng đắn, điều làm có thể học các ngôn ngữ mới dễ dàng một khi một lập trình viên đã thành thạo một ngôn ngữ cho trước. Các HLL được dùng nhất như các ngôn ngữ giảng dạy hôm nay là Java, C++ và Python. Java và C++ là các ngôn ngữ mất một lượng nghiên cứu đáng kể để thành thạo, trong khi Python được coi là một ngôn ngữ đơn giản hơn nhiều để học.</p>
+<p>HTML và CSS là các ngôn ngữ đánh dấu và không chính xác các ngôn ngữ lập trình như Java hoặc Python. Các tiêu chuẩn HTML và CSS chính thức có sẵn tại World Wide Web Consortium (W3C).</p>
+<h4>Dùng tốt nhất các HLL</h4>
+<p>Lập trình viên phải tìm ra cách các HLL hỗ trợ các tính năng nhất định. Ví dụ, một biến cho một tên tới một vị trí bộ nhớ được dùng trong bất kỳ HLL nào để giữ một giá trị. Tuy nhiên, các ngôn ngữ khác nhau dùng các biến khác nhau. Java là một ngôn ngữ định kiểu mạnh, có nghĩa là một biến chỉ có thể chứa một giá trị một trong các kiểu dữ liệu định nghĩa của ngôn ngữ cho toàn bộ tồn tại của nó. Do đó, một biến là một số không thể trở thành một chuỗi văn bản. JavaScript định kiểu yếu vì vậy một biến có thể tại các thời điểm khác nhau giữ các giá trị bất kỳ kiểu dữ liệu ngôn ngữ nào. Nó có thể đang lưu trữ một số, sau đó, cùng biến có thể lưu trữ một chuỗi ký tự.</p>
+<p>Một ví dụ khác là việc dùng các con trỏ trong C và C++. Như hiển thị trong Hình 7.3, con trỏ là biến giữ các địa chỉ bộ nhớ máy tính thực tế, nhưng chúng không tồn tại trong Java. Tuy nhiên, hiểu cách C xử lý bộ nhớ làm dễ dàng hơn hiểu cách dữ liệu được truyền từ một nơi tới nơi khác trong Java hoặc C#.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/07a2c6d5a67b6fba0fdf87a27bde3bbdbefa3b9b" alt="Image of AC pointer variable &#xE2;&#x80;&#x9C;a&#xE2;&#x80;&#x9D; (storage address 0002, content 1008) pointing to variable &#xE2;&#x80;&#x9C;b&#xE2;&#x80;&#x9D; (storage address 1008)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.3 Một biến con trỏ C “a” giữ địa chỉ bộ nhớ của biến “b”. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h4>Các ngôn ngữ được thúc đẩy bởi mục đích</h4>
+<p>Hãy lại tương phản C/C++ và JavaScript. Nhiều cú pháp và ngữ pháp giống, như các cấu trúc dòng điều khiển của ngôn ngữ.</p>
+<p>Bạn có thể xem lại tiêu chuẩn C/C++ hiện tại để đào sâu hơn vào một so sánh cú pháp.</p>
+<p>Vậy tại sao chọn một cái trên cái kia? Câu trả lời là các ngôn ngữ được thiết kế để hoàn thành các mục đích nhất định. C/C++ là một ngôn ngữ lập trình mục đích chung. Như vậy, nó mạnh mẽ cho các ứng dụng bao gồm cả lập trình hệ thống và lập trình giao diện người dùng đồ họa hướng đối tượng (GUI), JavaScript được dự định cho lập trình web.</p>
+<p>Mặc dù các ngôn ngữ lập trình khác nhau trong cú pháp, tất cả chúng có các thư viện hoặc gói được cài đặt như một phần môi trường phát triển ngôn ngữ. Các thư viện này phơi bày các hàm khác nhau qua một giao diện lập trình ứng dụng (API). Các hàm này hỗ trợ các nhiệm vụ ngôn ngữ được mục đích cho trong khi không yêu cầu mã hóa bổ sung. Điều sau minh họa việc dùng một hàm thư viện C++ in một chuỗi tới màn hình:</p>
+<pre>cout &lt;&lt; "Hello world!";</pre>
+<p>API của JavaScript chứa một bộ tính năng toàn diện cho phép thao tác và hành vi động các trang web. Một hàm API JavaScript in tới trang web:</p>
+<pre>document.write("Hello world!");</pre>
+<h3>Công nghệ trong cuộc sống hàng ngày</h3>
+<h4>Dùng các API Bản đồ để điều hướng thế giới của bạn</h4>
+<p>Các API là các bộ công cụ cho lập trình viên. Chúng cung cấp các khối xây dựng làm dễ dàng hơn tạo các ứng dụng phần mềm. Chức năng API cũng có thể giúp người với các tình huống cuộc sống hàng ngày. Ví dụ, Google cung cấp một API Bản đồ JavaScript cho tùy chỉnh nội dung bản đồ để hiển thị trên các trang web. Tưởng tượng bạn đang lên kế hoạch một chuyến đi đường bộ. Bạn sau đó có thể dùng API Bản đồ để tạo một bản đồ khách hàng với tuyến đường lên kế hoạch, các điểm dừng và các thời gian di chuyển ước tính của bạn. Giờ tưởng tượng bạn sở hữu một quán cà phê. API Bản đồ sau đó có thể giúp bạn hiển thị vị trí và giờ hoạt động của bạn trên một bản đồ, làm dễ dàng hơn cho khách hàng tìm bạn. Muốn học thêm về xây dựng các ứng dụng với các API? Kiểm tra tài nguyên API JavaScript Bản đồ.</p>
+<p>Tìm kiếm các API cho một HLL chúng ta đã đề cập và tìm một số chức năng áp dụng tới cuộc sống hàng ngày. Nghĩ về một ứng dụng bạn dùng mỗi ngày. Bạn nghĩ nó có thể dùng các API như thế nào? Cung cấp vài kịch bản để giải thích lựa chọn của bạn.</p>
+<h3>Lịch sử các HLL</h3>
+<p>Sự tiến hóa các HLL bắt đầu để lập trình viên có thể viết các chương trình trong một ký hiệu quen thuộc thay vì dùng các số (các ngôn ngữ máy) hoặc các ghi nhớ (các ngôn ngữ hợp ngữ). Trong khi có thể có các tương tự trong cú pháp giữa chúng, có các mục đích phân biệt sự phát triển của chúng đã xảy ra cho. Có một loạt lớn hơn nhiều các HLL hơn những cái được đề cập trong mục này, nhưng chúng ta sẽ nhìn vài cái gần.</p>
+<h4>Fortran</h4>
+<p>Trong đầu những năm một nghìn chín trăm năm mươi, IBM đã tạo một trong các trình biên dịch HLL đầu tiên cho ngôn ngữ Fortran, là một trong các tiến bộ lớn nhất duy nhất trong điện toán. Trong khi Fortran chủ yếu được dùng trong toán học và khoa học, nó có thể được đọc dễ dàng. Fortran làm có thể cho lập trình viên bình luận mã của họ bằng cách bắt đầu các dòng chương trình với “!”. Nó dùng các tuyên bố điều kiện với các tuyên bố goto để rẽ nhánh ra tới các phần khác nhau mã. Nó cũng dùng các tuyên bố lặp “do...end do”. Nó cũng là HLL đầu tiên dùng một trình biên dịch, phần mềm máy tính chuyển đổi mã nguồn từ một ngôn ngữ tới ngôn ngữ khác.</p>
+<pre>! Compute the average
+Average = Sum / List_Len
+! Count the values that are greater than the average
+Do Counter = 1, List_Len
+   If (Int_List(Counter) &gt; Average) Then
+      Result = Result + 1
+   End If
+End Do</pre>
+<h4>COBOL</h4>
+<p>Ngôn Ngữ Hướng Kinh Doanh Chung (COBOL) đã được phát triển để là một ngôn ngữ cấp cao cho kinh doanh đã được tiêu chuẩn hóa bởi nhóm Viện Tiêu Chuẩn Quốc Gia Mỹ (ANSI) trong năm một nghìn chín trăm sáu mươi tám. COBOL đại diện một cột mốc phân biệt trong sự tiến hóa khoa học máy tính vì các cách nó khác từ Fortran.</p>
+<p>Đoạn mã sau minh họa đọc một bản ghi kho và tính toán tồn kho có sẵn:</p>
+<pre>100-PRODUCE-REORDER-LINE.
+   PERFORM 110-READ-INVENTORY-RECORD.
+   IF CARD-EOF-SWITCH IS NOT EQUAL TO "Y"
+      PERFORM 120-CALCULATE AVAILABLE STOCK
+      IF AVAILABLE STOCK IS LESS THAN BAL-REORDER-POINT
+         PERFORM 130-PRINT-REORDER-LINE
+110- READ-INVENTORY-RECORD.
+   READ BAL-FWD-FILE RECORD
+      AT END
+         MOVE "Y" TO CARD-EOF-SWITCH.
+. . . .</pre>
+<p>Chúng ta có thể thấy rằng COBOL có một loại cú pháp rất khác từ Fortran. Nó được mục đích khác vì nó rất căn chỉnh tới các ứng dụng kinh doanh và lập trình các hoạt động kinh doanh cụ thể tạo các quá trình kinh doanh.</p>
+<h4>BASIC</h4>
+<p>Mã Hướng Dẫn Ký Hiệu Mục Đích Chung Của Người Mới Bắt Đầu (BASIC) đã được phát triển trong năm một nghìn chín trăm bảy mươi mốt. Nó là một ngôn ngữ lập trình đã hưởng dùng rộng rãi. Một biến thể BASIC được đề cập như Visual Basic (VB) là ngôn ngữ chịu trách nhiệm cho nhiều công việc phát triển được thực hiện trên các thế hệ mới máy tính cá nhân vì nó dễ học và đọc. Hôm nay nó đã tiến hóa thành Visual Basic .NET.</p>
+<p>Đoạn mã sau minh họa cùng tính toán và so sánh một trung bình chúng ta đã làm trong Fortran nhưng lần này trong BASIC:</p>
+<pre>REM Compute the average
+average = sum / listlen
+REM Count the values that are greater than the average
+FOR counter = 1 to listlen
+   IF intlist(Counter) &gt; average
+      THEN result = result + 1
+   End If
+NEXT</pre>
+<p>Lưu ý rằng cú pháp BASIC có gốc của nó trong Fortran nhưng hiệu quả hơn.</p>
+<h4>Pascal và C</h4>
+<p>Các ngôn ngữ lập trình được giới thiệu cho tới nay theo mô hình ngôn ngữ mệnh lệnh nhấn mạnh một cách tiếp cận “nói máy tính làm gì”. Pascal và C phân biệt chính mình bằng cách là cả các ngôn ngữ thủ tục và mệnh lệnh, và chúng đã được phát minh tại khoảng cùng thời gian. Một ngôn ngữ thủ tục cho phép lập trình viên nhóm các tuyên bố vào các khối mã trong phạm vi đó các biến có thể được định nghĩa và thao tác độc lập từ phần còn lại một chương trình. Các khối này có thể được đặt tên, trong trường hợp đó nó cho phép lập trình viên tạo các hàm hoặc thủ tục có thể được gọi từ các phần khác một chương trình. Tương tự các ngôn ngữ mệnh lệnh khác, cả Pascal và C cũng tập trung vào đánh giá các biểu thức và lưu trữ các kết quả trong các biến (ví dụ, a = 10; b = 5; c = a + b).</p>
+<p>Đoạn mã Pascal sau minh họa cùng tính toán và so sánh trung bình được tính trước đó trong BASIC:</p>
+<pre>{ Compute the average }
+average := sum / listlen;
+{ Count the values that are greater than the average }
+for counter := 1 to listlen do
+   if (intlist[counter] &gt; average) then
+      result := result + 1;</pre>
+<p>Giới thiệu các thủ tục trong Pascal đã cải thiện khả năng đọc các chương trình bằng cách cho phép lập trình viên viết mã mô-đun hơn. Pascal đã trở thành ngôn ngữ giảng dạy ưa thích trong những năm một nghìn chín trăm bảy mươi và đầu những năm một nghìn chín trăm tám mươi.</p>
+<p>Pascal đã bị che khuất trong các ứng dụng thương mại bởi C, điều đã đến tồn tại sau khi công việc ban đầu trên hệ điều hành UNIX đã được hoàn thành trong cuối những năm một nghìn chín trăm sáu mươi. Phiên bản hệ điều hành đầu tiên đó đã được viết trong ngôn ngữ hợp ngữ, nhưng trong đầu những năm một nghìn chín trăm bảy mươi, C đã trở thành một thay thế tốt hơn. Tại thời gian, nó là ngôn ngữ hoàn hảo cho tạo các hệ điều hành và là một thành công thương mại lớn.</p>
+<p>Đoạn mã C sau minh họa cùng tính toán và so sánh cùng trung bình được tính:</p>
+<pre>/* Compute the average */
+average = sum / listlen;
+/* Count the values that are greater than the average */
+for (counter = 0; counter &lt; listlen; counter++)
+   if (intlist[counter] &gt; average) result++;</pre>
+<p>Giới thiệu các hàm trong ngôn ngữ C đã cải thiện khả năng đọc và khả năng viết các chương trình bằng cách cho phép lập trình viên viết mã mô-đun hơn. Thời gian chạy ngôn ngữ C cũng hiệu quả hơn. C đã trở thành ngôn ngữ ưa thích cho các ứng dụng thương mại trong những năm một nghìn chín trăm bảy mươi và đầu những năm một nghìn chín trăm tám mươi.</p>
+<h4>C++ và Objective C</h4>
+<p>Đến giữa những năm một nghìn chín trăm tám mươi, các doanh nghiệp bắt đầu tập trung vào trải nghiệm người dùng (UX), trải nghiệm tổng thể một người dùng một ứng dụng máy tính, đặc biệt về cách dễ hoặc dễ chịu để dùng, và giao diện người dùng (UI), điểm tại đó người dùng con người tương tác với một máy tính, trang web, hoặc ứng dụng. Các UI dựa trên Windows đã được chấp nhận như các mô hình mới, điều thúc đẩy tạo các tiêu chuẩn, quan điểm và bộ ý tưởng nên được dùng để mô tả cấu trúc và phương pháp luận một HLL. Điều này dẫn tới chấp nhận mô hình OOP và tạo các ngôn ngữ OOP. Sự chuyển tới OOP cho phép phần mềm tập trung vào dữ liệu và đối tượng.</p>
+<p>Ngôn ngữ lập trình C++ đã mở rộng các tính năng ngôn ngữ cấp trung C với các tính năng OOP tạo điều kiện diễn đạt các yêu cầu thế giới thực trong các chương trình, bao gồm đặc biệt hỗ trợ các giao diện người dùng đồ họa (GUI). Microsoft đã chấp nhận C++ như ngôn ngữ lập trình cho các hệ thống Windows của nó.</p>
+<p>Cú pháp mã trong C++ cho tính toán cơ bản chính xác giống mã C được cho thấy trước đó. Có các bổ sung cú pháp chính trong C++ để hỗ trợ OOP. Nó đã trở thành ngôn ngữ ưa thích trong giữa những năm một nghìn chín trăm tám mươi và đầu những năm một nghìn chín trăm chín mươi và cho lập trình các GUI. Mã trong Hình 7.4 minh họa các cơ bản lập trình GUI Windows dùng C++ và Win32 API để tạo một ứng dụng “Hello World!” đơn giản với một giao diện người dùng đồ họa (GUI).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ced1b93fcb05b67f9317749d3a9a6f1fade23955" alt="Images of code in C++ and Win32 API." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.4 GUI này cho thấy ứng dụng “Hello World!” dùng C++ và Win32 API. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Objective-C là một ngôn ngữ lai khác từ những năm một nghìn chín trăm tám mươi sử dụng các tính năng mệnh lệnh thủ tục và hướng đối tượng. Apple đã chấp nhận nó để cung cấp sức mạnh cho các nỗ lực phát triển hệ điều hành của họ và trở nên phổ biến trong một thời gian như ngôn ngữ được chấp nhận duy nhất của Apple cho lập trình các ứng dụng cho iPhone, sau được thay thế bởi Swift.</p>
+<h4>Java</h4>
+<p>Các thiết bị điện tiêu dùng, chẳng hạn như lò vi sóng và TV tương tác, kêu gọi phát minh một ngôn ngữ OOP khác: Java. Java đã tiến hóa thành một ngôn ngữ độc lập nền tảng, mục đích chung cho các thiết bị tính toán, có thể dùng cho mọi thứ từ PC và MAC tới Android và tủ lạnh Samsung. Tới ngày này, nó còn lại một trong các ngôn ngữ được dùng rộng rãi nhất cho giảng dạy OOP và là một trong các HLL phổ biến nhất trên thế giới.</p>
+<p>Như được cho thấy trong Hình 7.5, cú pháp mã trong Java cho các tính toán điển hình tương tự cái của mã C được cho thấy trước đó. Đây là trường hợp cho hầu hết các HLL hiện đại được giới thiệu từ năm một nghìn chín trăm chín mươi.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/db4ba234546f728d31aa8136066d140071a83bc7" alt="Image showing Java Containers with a Frame (top-level container) and a Panel (Partitions). Java Components visible with Label (with TextField), and Buttons." loading="lazy" style="max-width:100%;height:auto"/>  
+    <figcaption>Hình 7.5 Đây là một số yếu tố có sẵn từ API GUI Java. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Tham chiếu tiêu chuẩn ECMAScript nếu bạn muốn đào sâu hơn vào một so sánh cú pháp bao gồm JavaScript.</p>
+<h4>Các ngôn ngữ kịch bản</h4>
+<p>Một ngôn ngữ kịch bản được đặc trưng bởi đặt một danh sách các tuyên bố mã vào một tệp, được đề cập như một kịch bản. Các tuyên bố kịch bản thường được thông dịch từng dòng thay vì được biên dịch như các đơn vị hoàn chỉnh để sản xuất các chương trình thực thi. Có các lợi thế và bất lợi tới các phương pháp thông dịch và biên dịch, điều chúng ta sẽ bao gồm trong Các Cách Tiếp Cận Triển Khai.</p>
+<p>Các ngôn ngữ kịch bản phổ biến nhất sử dụng cú pháp giống C, nhưng chúng được mục đích cho các ứng dụng khác nhau. Ví dụ, các ngôn ngữ kịch bản JavaScript và PHP được mục đích cho lập trình các ứng dụng web.</p>
+<h3>Các khái niệm trong thực hành</h3>
+<h4>Các HLL và ứng dụng web</h4>
+<p>Hầu hết các HLL được dùng để phát triển các ứng dụng web là các ngôn ngữ kịch bản. Chúng bao gồm JavaScript, PHP, ASP.NET và Python. JavaScript gần như phổ quát cho các ứng dụng phía trước (trình duyệt, phía khách hàng). Các máy chủ web chẳng hạn như máy chủ web Apache và máy chủ Dịch Vụ Thông Tin Internet (IIS) của Microsoft hỗ trợ một Giao Diện Cổng Chung (CGI) cho phép gọi các chương trình phía máy chủ bao gồm các kịch bản.</p>
+<p>Một số ngôn ngữ kịch bản này giờ được củng cố bởi các khung web được thiết kế để hỗ trợ phát triển các ứng dụng trong các ngôn ngữ cụ thể. Ví dụ, khung phổ biến nhất cho các ứng dụng web hôm nay trong JavaScript là React. Cái phổ biến nhất cho Python là Django. Một hướng dẫn tới các khung web có thể được tìm tại trang web Statista.</p>
+<h4>C#</h4>
+<p>Trong năm hai nghìn, Microsoft đã công bố C# sẽ là ngôn ngữ hàng đầu của nó. Nó cũng có cùng cú pháp cơ bản như C++ và Java. Tuy nhiên, nó được mục đích để hỗ trợ các ứng dụng Windows bằng cách gắn chặt với khung net của Microsoft, nhưng nó cũng có thể được dùng trên Linux và macOS. Net C# là một công cụ phát triển phần mềm đa ngôn ngữ, dựa trên thành phần được thiết kế để chơi tốt với mọi ngôn ngữ .Net bao gồm C#, Visual Basic.Net và Managed C++.</p>
+<h3>Tiêu điểm ngành</h3>
+<h4>Các HLL trong ngành</h4>
+<p>Các HLL quan trọng trong mỗi ngành. Một ví dụ là Python. Một phần mục đích của nó là hỗ trợ phân tích dữ liệu để xử lý dữ liệu phức tạp, một tiêu điểm chính nhiều ngành hôm nay. Nó làm điều này với các công cụ phân tích tích hợp trong API của nó có thể xử lý dữ liệu thô và sản xuất thông tin và đồ họa có thể được dùng để thực hiện các quyết định kinh doanh. Ví dụ, một công ty quan tâm tạo một đại diện đồ họa doanh số các sản phẩm của nó trên các khu vực khác nhau trong năm qua có thể dùng các thư viện phân tích dữ liệu và vẽ đồ thị Python.</p>
+<p>Bạn có thể trình bày chi tiết về việc biết về các HLL trong một ngành lựa chọn của bạn (ví dụ, tài chính, trò chơi, du lịch) sẽ hữu ích như thế nào không? Gợi ý: Nghĩ về các ngành có xu hướng chuyên môn hóa trong các khu vực cụ thể.</p>
+<h4>Các ngôn ngữ dựa trên logic</h4>
+<p>Các ngôn ngữ lập trình dựa trên logic là những cái kết hợp một cú pháp để đại diện các sự thật và quy tắc về các cách tiếp cận tới các vấn đề. Chúng đã được dùng để hỗ trợ các cách tiếp cận dựa trên quy tắc như một phần phát triển trí tuệ nhân tạo (AI), mô phỏng trí tuệ con người bởi các máy chẳng hạn như máy tính.</p>
+<p>Ngôn ngữ phổ biến nhất cho lập trình dựa trên logic là Prolog. Nó được dùng cho cả lập trình AI và ngôn ngữ học. Nó thực tế là một HLL cũ hơn đầu tiên được phát triển trong năm một nghìn chín trăm bảy mươi hai và đã ở với chúng ta, nhận cập nhật rộng lớn khi AI phát triển. Hình 7.6 minh họa ở phía trái cách các sự thật và quy tắc có thể được chỉ định trong Prolog. Cửa sổ truy vấn ở phía phải minh họa cách cơ sở dữ liệu sự thật Prolog có thể được truy vấn để tận dụng các quy tắc có sẵn.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8350e88aa85c876a0d70ab5e5c8ea866fbb4cb72" alt="Image showing (left) Program Window displaying facts and rule specifications in Prolog; (right) Query Window illustrating how the Prolog fact database can be queried to leverage available rules." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.6 Chương trình và truy vấn mẫu này cho thấy các chi tiết cách dùng Prolog. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h3>Triển khai các HLL</h3>
+<p>Mọi ngôn ngữ máy tính có thể được nhóm vào các loại cụ thể. Chúng dựa trên hỗ trợ cho các mô hình lập trình nhất định (các tiêu chuẩn, quan điểm, hoặc bộ ý tưởng có thể được dùng để mô tả cấu trúc và phương pháp luận một HLL). Các mô hình này bao gồm mệnh lệnh/thủ tục, logic, hàm, hướng đối tượng, hướng sự kiện (hành vi các chương trình được kiểm soát bởi các hành động (sự kiện) được lắng nghe và sau đó hành động trên hoặc xử lý), và lập trình song song (chia một chương trình vào các tiến trình đồng thời). Các HLL hiện đại của chúng ta gần như luôn là các kết hợp lai những cái này. Chúng ta sẽ học về điều này chi tiết hơn trong các mục con sau chương này.</p>
+<h4>Lập trình mệnh lệnh/thủ tục</h4>
+<p>Như chúng ta đã thảo luận, các HLL mệnh lệnh lấy cách tiếp cận “nói máy tính làm gì”. Cách tiếp cận này khác từ cái của các HLL khai báo nói một chương trình nhận thông tin không quy định cách chương trình nên đi về làm nó. Các ngôn ngữ khai báo được dùng để tương tác với các hệ thống được lập trình để tìm ra các chi tiết này. Một ví dụ một ngôn ngữ khai báo là Ngôn Ngữ Truy Vấn Có Cấu Trúc (SQL), được dùng để chỉ định một truy vấn một hệ thống cơ sở dữ liệu có thể xử lý để lưu trữ hoặc truy xuất dữ liệu. Các ngôn ngữ mệnh lệnh thường tập trung vào đánh giá các biểu thức và lưu trữ các kết quả trong các biến. Có các tính năng chia sẻ khác các ngôn ngữ này, chẳng hạn như lặp (vòng lặp hoặc lặp lại).</p>
+<p>Các ngôn ngữ thủ tục mở rộng mô hình mệnh lệnh. Chúng sử dụng các cuộc gọi thủ tục để thay đổi dòng điều khiển. Một thủ tục (hàm) có thể được gọi từ bất cứ nơi nào trong một chương trình để có nó thực hiện một công việc cụ thể. Một số ngôn ngữ hỗ trợ mô hình này là Fortran, COBOL, Pascal, Visual Basic, Ada, C, C++ và C#. Các ngôn ngữ kịch bản, bao gồm Python, JavaScript và PHP, cũng có thể thuộc loại này.</p>
+<h4>Lập trình hướng sự kiện</h4>
+<p>Hầu hết các ngôn ngữ mệnh lệnh cũng đón nhận lập trình hướng sự kiện. Mô hình này cho phép tạo các sự kiện (ví dụ, khi một người dùng nhấp vào một nút). Nói chung, các hệ điều hành máy tính liên tục xử lý các sự kiện các loại khác nhau kết quả từ tương tác với người dùng hoặc được tạo bởi các chương trình ứng dụng hoặc phần cứng máy tính. Trong lập trình hướng sự kiện, một chương trình được nói lắng nghe các sự kiện được chọn, chẳng hạn như nhấp đơn trên một đối tượng cụ thể (ví dụ một nút trên một UI). Lập trình viên thiết lập một trình xử lý sự kiện để xử lý sự kiện bất cứ khi nào nó được kích hoạt.</p>
+<h4>Lập trình song song</h4>
+<p>Mô hình này đề cập khả năng máy tính xử lý nhiều nhiệm vụ cùng lúc, đặc biệt hữu ích trong các hệ thống đa lõi hiện đại. Tuy nhiên, một chương trình có thể không được cho phép thực thi trên nhiều lõi không có đồng bộ hóa đúng đắn. Ví dụ, chương trình trong một lõi có thể cần một kết quả hoặc mục dữ liệu đang được sản xuất bởi chương trình trong một lõi khác. Do đó, lập trình song song hiệu quả phải có các công cụ qua đó đồng bộ hóa các tiến trình. Ngôn ngữ lập trình Ada đã giới thiệu hỗ trợ tích hợp cho lập trình đồng thời dùng các nhiệm vụ và đối tượng được bảo vệ. Các nhiệm vụ Ada được định nghĩa với từ khóa task và có các khai báo và phần thực thi của riêng chúng. Trong khi các nhiệm vụ giúp cấu trúc các chương trình trong các dòng đồng thời, các đối tượng được bảo vệ bảo vệ dữ liệu chia sẻ, đảm bảo rằng chỉ một nhiệm vụ có thể truy cập chúng tại một thời điểm để tránh các điều kiện đua và bế tắc. Các ví dụ khác các HLL hỗ trợ lập trình song song bao gồm C++, Java và C.</p>
+<h4>Các cách tiếp cận triển khai</h4>
+<p>Như chúng ta đã học, các triển khai ngôn ngữ thường được phân biệt thành những cái dựa trên biên dịch và những cái dựa trên thông dịch. Nhiều ngôn ngữ hiện đại sử dụng một phong cách thực thi lai.</p>
+<h5>Biên dịch thuần túy</h5>
+<p>Trong biên dịch thuần túy, các chương trình được dịch trực tiếp thành ngôn ngữ máy. Trình biên dịch lấy toàn bộ chương trình mã nguồn cấp cao và sản xuất một mã đối tượng tương đương. Trình biên dịch không được dùng trong thực thi thực tế chương trình; chương trình đối tượng được khởi chạy bởi hệ điều hành và thực thi trên máy cơ bản từ đầu tới cuối như được cho thấy trong Hình 7.7.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2925826c28fbbdfd80df87734153ba53e0756b8d" alt="Illustration of a Source code program (high-level source code) passing through a Compiler and resulting in an Object code program (binary zeroes and ones)" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.7 Một chương trình nguồn C++ mẫu được biên dịch thành ngôn ngữ máy để chạy trên một nền tảng cụ thể. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Các lợi thế biên dịch thuần túy là hiệu năng tốt hơn và phân tích mã tốt hơn để phát hiện các lỗi định kiểu mã nguồn. Bất lợi là chương trình đã biên dịch phụ thuộc nền tảng và phải được biên dịch lại cho các máy đích khác. Các ví dụ các ngôn ngữ biên dịch thuần túy bao gồm C và C++.</p>
+<h5>Thông dịch thuần túy</h5>
+<p>Trong thông dịch thuần túy, các chương trình được dịch bởi một chương trình khác được biết như một trình thông dịch. Trình thông dịch thực thi chương trình từng dòng. Vì trình thông dịch thực thi chương trình, nó không phụ thuộc nền tảng và được thiết kế để thực thi mã cho nền tảng nó cư trú trên đó. Các bất lợi thông dịch là tốc độ thực thi chậm hơn do phải cả dịch và chạy mỗi dòng. Các ví dụ các ngôn ngữ thông dịch thuần túy là JavaScript, PHP và Python.</p>
+<h5>Triển khai lai</h5>
+<p>Một số hệ thống triển khai ngôn ngữ là một trộn các trình biên dịch và trình thông dịch được biết như triển khai lai, một phương pháp dịch ngôn ngữ liên quan việc dùng cả một trình biên dịch và một trình thông dịch. Trình biên dịch trước tiên dịch các chương trình HLL tới một ngôn ngữ trung gian, một ngôn ngữ được tạo từ mã nguồn lập trình, nhưng CPU thường không thể thực thi trực tiếp. Một số triển khai lai cho phép thông dịch dễ dàng trong thực thi dùng dịch đúng lúc (JIT), trong đó ngôn ngữ trung gian được dịch và thực thi chính xác khi cần. Phương pháp này nhanh hơn nhiều thông dịch thuần túy.</p>
+<p>Java là một ví dụ tốt một hệ thống triển khai lai, được mục đích để cho ngôn ngữ độc lập nền tảng. Như được minh họa trong Hình 7.8, trình biên dịch dịch mã nguồn HLL tới mã byte trung gian, mã đối tượng được sản xuất bởi biên dịch Java sau đó được thông dịch bởi máy ảo Java (JVM), trình thông dịch Java dịch mã byte thành mã thực thi. Điều này cho phép cùng nguồn được dùng trên mọi nền tảng một JVM đã được xây dựng cho.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/174c5ba66bc8fc7a9708423beccc6af11b31c7a1" alt="Chart starting at Source code, then Java compiler, to Byte code, to Java virtual machine (JVM), and separating out to Windows, Linux, and Mac." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.8 Một chương trình nguồn Java được biên dịch thành một ngôn ngữ trung gian sau đó được thông dịch để sản xuất và thực thi mã đối tượng để chạy trên một nền tảng cụ thể. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>C#, và các ngôn ngữ .NET khác, được triển khai với một hệ thống JIT khác. Trình biên dịch sản xuất mã được quản lý các ngôn ngữ .NET được dịch vào đó. Môi trường thời gian chạy được biết như Thời Gian Chạy Ngôn Ngữ Chung (CLR), lấy mã được quản lý và cung cấp một thực thi JIT cho phép mọi ngôn ngữ chơi tốt với nhau. Triển khai lai này được mục đích cho đa ngôn ngữ ngoài tương thích đa nền tảng.</p>
+<h3>Nghĩ qua điều đó</h3>
+<h4>Các HLL và TechWorks</h4>
+<p>Đưa ra một ứng dụng cho TechWorks sẽ triển khai một phần cụ thể doanh nghiệp (ví dụ, tài chính, bán hàng, quảng cáo). Ngắn gọn nêu ứng dụng và mục tiêu của nó. Cho ứng dụng này, bạn sẽ chọn gì như một HLL triển khai — biên dịch, thông dịch, hoặc lai? Giải thích tại sao.</p>
+<h4>Các môi trường lập trình</h4>
+<p>Các môi trường lập trình bao gồm một bộ công cụ được dùng trong phát triển phần mềm. Tùy thuộc vào hệ điều hành và HLL bạn đang dùng, có nhiều tùy chọn cho một môi trường phát triển phần mềm. Gói công cụ này nhắm cho một HLL cụ thể giúp với chỉnh sửa mã nguồn, biên dịch và/hoặc thông dịch, gỡ lỗi, định dạng và các nhiệm vụ lập trình hữu ích khác.</p>
+<p>Bài viết này cung cấp một hướng dẫn thú vị tới các HLL hiện tại và bao gồm các ưu, nhược, cách dùng, lương trung bình và dữ liệu hữu ích khác.</p>
+</div>
+
+<div><h2>7.2 Các cấu trúc ngôn ngữ lập trình</h2>
+<h3>Mục tiêu học tập</h3><p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Thảo luận và so sánh các kiểu dữ liệu HLL</li><li>Trình diễn việc dùng các biến</li><li>Kiểm tra các biểu thức và tuyên bố HLL</li><li>Mô tả triển khai dòng điều khiển trong các HLL</li><li>Giới thiệu khái niệm các hàm</li><li>Phân loại các chương trình cấu trúc tốt</li><li>Giải thích khái niệm xử lý ngoại lệ</li><li>Tóm tắt các tệp và đầu vào/đầu ra</li></ul>
+<p>Các HLL tồn tại để giao tiếp tới một máy tính các bước logic cho tiếp cận một nhiệm vụ hoặc ứng dụng cho trước, và nhiều HLL hành xử giống. Vì điều này, một khi bạn đã thành thạo một HLL hiện đại, nó trở nên dễ dàng hơn học các ngôn ngữ bổ sung vì giờ bạn biết các câu hỏi đúng để hỏi. Ví dụ, một điểm bắt đầu có thể là tìm ra cách nhận một đầu ra chương trình đơn giản cho phép bạn thấy cách chạy một chương trình và kiểm tra các khái niệm chúng ta sắp học.</p>
+<p>Trong mục này chúng ta sẽ mô tả các khái niệm cấu trúc các HLL để cho chúng ta các công cụ chúng ta có thể so sánh chúng và học chúng theo cách nhất quán với. Một điểm bắt đầu tốt để kiểm tra các cấu trúc ngôn ngữ lập trình là trình diễn các khối xây dựng cơ bản các HLL. Chúng bao gồm các kiểu dữ liệu các ngôn ngữ có thể thao tác hợp pháp, cách chúng lưu trữ dữ liệu như vậy, cách chúng cấu trúc các biểu thức và tuyên bố qua đó chúng giao tiếp, và kiểm soát dòng lập trình.</p>
+<h3>Các kiểu dữ liệu HLL</h3>
+<p>Các kiểu dữ liệu một ngôn ngữ tạo bộ hợp pháp các loại dữ liệu một HLL có thể thao tác. Các kiểu dữ liệu này có thể rất đơn giản, hoặc chúng có thể phức tạp hơn. Kiểu dữ liệu đơn giản nhất một ngôn ngữ là một kiểu dữ liệu nguyên thủy (cũng, kiểu dữ liệu cơ bản), ví dụ, các số nguyên và char trong ngôn ngữ lập trình C. Dữ liệu tương ứng tới các biến các kiểu này thường có thể được đại diện và thao tác trực tiếp dùng phần cứng máy cả trong bộ nhớ và qua các thanh ghi.</p>
+<p>Tuy nhiên, các ngôn ngữ thường chứa các kiểu dữ liệu phức tạp cũng vậy. Một kiểu dữ liệu phức tạp gồm nhiều kiểu nguyên thủy được dùng như các khối xây dựng của chúng. Một ví dụ điều này là kiểu dữ liệu chuỗi đại diện một chuỗi ký tự. Trong ngôn ngữ lập trình C, các chuỗi ký tự là các kiểu dữ liệu phức tạp được đại diện dùng các mảng ký tự. Trong JavaScript, chuỗi là một kiểu dữ liệu nguyên thủy. Hình 7.9 truyền đạt các kiểu dữ liệu khác nhau.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/71890cfd24b270ab37296e934370edd13e02c1a1" alt="Chart of Data Types divided into Primitive (Number, String, Boolean, Undefined, Null, BigInt, Symbol) and Non-primitive (Object, Array)." loading="lazy" style="max-width:100%;height:auto"/>     
+      <figcaption>Hình 7.9 Các kiểu dữ liệu JavaScript được chia thành các kiểu nguyên thủy và phức tạp. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Nói chung, các kiểu dữ liệu là các bộ giá trị từ một miền cho trước: kiểu dữ liệu số JavaScript bao gồm miền các giá trị số dấu phẩy động có thể được đại diện trong sáu mươi bốn bit. Nó cũng gồm một bộ hợp pháp các hoạt động định nghĩa tốt có thể được thực hiện trên các giá trị miền được bao gồm bởi kiểu dữ liệu số. Các hoạt động trên các số này trong JavaScript được định nghĩa bởi các toán tử số học của ngôn ngữ.</p>
+<p>Một số ngôn ngữ tách các số thành các kiểu số nguyên (các số nguyên) và các kiểu dấu phẩy động (các số thập phân). Ngay cả giữa các ngôn ngữ tương tự như C++ và Java, có thể có các số khác nhau các kiểu dữ liệu nguyên thủy.</p>
+<h4>Các kiểu dữ liệu nguyên thủy</h4>
+<p>Các kiểu dữ liệu này được coi là nguyên thủy vì chúng liên quan rất gần tới phần cứng máy. Điều này có nghĩa là định dạng, hay mẫu bit, các giá trị thực tế có thể được nhận ra bởi các thanh ghi và đơn vị số học-logic (ALU) máy tính. Một số ví dụ các kiểu dữ liệu nguyên thủy là số, ký tự và Boolean (giữ các giá trị đúng hoặc sai), như hiển thị trong Bảng 7.2.</p>
+<table><tr><th>Java</th><th>C++</th><th>Kích thước</th><th>Phạm vi giá trị</th></tr>
+<tr><td>short int</td><td>short int</td><td>2 byte</td><td>−32.768 tới +32.767</td></tr>
+<tr><td></td><td>unsigned short int</td><td>2 byte</td><td>0 tới +65.535</td></tr>
+<tr><td>int</td><td>int</td><td>4 byte</td><td>−2.147.483.648 tới +2.147.483.647</td></tr>
+<tr><td></td><td>unsigned int</td><td>4 byte</td><td>0 tới +4.294.967.295</td></tr>
+<tr><td>long int</td><td>long int</td><td>4 byte</td><td>−2.147.483.648 tới +2.147.483.647</td></tr>
+<tr><td></td><td>unsigned long int</td><td>4 byte</td><td>0 tới +4.294.967.295</td></tr>
+<tr><td>long long int</td><td>unsigned long long int</td><td>8 byte</td><td>−9.223.372.036.854.775.808 tới 9.223.372.036.854.775.808</td></tr>
+<tr><td></td><td>unsigned long long int</td><td>8 byte</td><td>0 tới 18.446.744.073.709.551.615</td></tr></table>
+<p>Chúng ta đã học rằng định kiểu mạnh đề cập đặc điểm một HLL trong đó một biến bị hạn chế tới giữ các giá trị kiểu nó được định nghĩa với. Khái niệm ép kiểu đề cập khả năng một biến một kiểu dữ liệu bị buộc giữ một giá trị một kiểu dữ liệu khác. Nói cách khác, các quy tắc ép kiểu là một nới lỏng kiểm tra kiểu. Ví dụ, một kiểu dữ liệu int Java giữ một số nguyên kích thước bốn byte, trong khi một short int giữ một số nguyên hai byte. Chúng ta có thể hợp pháp gán giá trị short int tới int: nó được ép bởi gán, điều làm ý nghĩa tuyệt đối vì giá trị ngắn có thể vừa vào giá trị dài hơn.</p>
+<p>Mặt khác, chúng ta không thể gán một kiểu dữ liệu long tám byte Java tới một int bốn byte Java; nó quá lớn để vừa, và nếu chúng ta thử, chúng ta sẽ nhận một lỗi thời gian biên dịch sẽ không cho phép chương trình chạy. Tuy nhiên, chúng ta có thể ép gán bằng cách dùng một cơ chế gọi là một ép kiểu. Đây là một cơ chế trong nhiều HLL cho phép chúng ta buộc giá trị lớn hơn vào không gian nhỏ hơn được cho chúng ta bởi biến nhỏ hơn. Điều này có thể có các tác dụng phụ, phải được biết bởi lập trình viên để dùng cơ chế hiệu quả. Tác dụng phụ ví dụ long tới int Java là cắt ngắn: bốn byte bị loại bỏ.</p>
+<h4>Các kiểu dữ liệu phức tạp</h4>
+<p>Chúng ta đã học rằng một số kiểu dữ liệu một ngôn ngữ là các kiểu nguyên thủy, có nghĩa là dữ liệu kiểu đó có thể được đại diện trực tiếp trong các thanh ghi và vị trí bộ nhớ máy. Tuy nhiên, các ngôn ngữ thường chứa các kiểu dữ liệu phức tạp cũng vậy.</p>
+<p>Một kiểu dữ liệu phức tạp là một cái gồm nhiều kiểu nguyên thủy được dùng như các khối xây dựng của nó là lý do chúng ta cũng gọi chúng các kiểu tổng hợp. Các kiểu nhiều này có thể thuộc cùng kiểu, như trong một kiểu dữ liệu phức tạp được biết như một mảng, hoặc chúng có thể gồm các bộ các kiểu dữ liệu khác nhau trong một cấu trúc, chẳng hạn như một lớp C#.</p>
+<h5>Các mảng</h5>
+<p>Một mảng là một kiểu tổng hợp điển hình được dùng như một container dữ liệu. Một cách tuyệt vời để hình dung một mảng là như một đơn vị kệ, một cấu trúc kết nối nơi chúng ta có thể đặt các mục trên mỗi yếu tố. Một trường hợp một mảng trong trường hợp này có thể là một kệ sách được dự định chứa các sách (một sách sẽ là một kiểu tổng hợp khác).</p>
+<p>Một mảng là một biến có tên tham chiếu một khối các vị trí bộ nhớ liên tục, và mỗi “kệ” mảng là một yếu tố, chiếm chính xác nhiều byte liên tục như cần để chứa một giá trị kiểu dữ liệu đang được lưu trữ. Trong loại cấu trúc mảng đơn giản nhất, một mảng chỉ mục, các kệ được đánh số với một chỉ mục, bắt đầu tại không, hoặc vị trí bộ nhớ thấp nhất. Trong một ngôn ngữ định kiểu mạnh, mọi yếu tố một mảng phải thuộc cùng kiểu dữ liệu có nghĩa là mỗi yếu tố sẽ có một độ dài đồng nhất trong byte.</p>
+<p>Hình 7.10 minh họa một mảng trong bất kỳ số HLL nào bao gồm Java, C và C#. Chúng ta bắt đầu với khai báo mảng, cho kiểu dữ liệu mỗi yếu tố của nó, đặt tên biến mảng numbers, chỉ ra nó là một mảng với các dấu ngoặc vuông mở và đóng ([]), và gán năm giá trị tới nó với điều được biết như một khởi tạo mảng (các giá trị tách bởi dấu phẩy đặt giữa các dấu ngoặc nhọn). Chúng ta có thể thấy rằng độ dài mảng là năm, các chỉ mục chạy từ không tới bốn, và mỗi yếu tố liên tục trong bộ nhớ và dài bốn byte. Tuyên bố sau gán một yếu tố mảng tới một biến:</p>
+<pre>int myNumber = numbers[5];</pre>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f2576cfd40ef2170f3e6cdeab436a51278e10bd8" alt="Illustration of array with an array declaration, Values, Indexes, Memory addresses (with contiguous memory locations)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.10 Mỗi giá trị trong một mảng được gán một chỉ mục và một địa chỉ bộ nhớ. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h5>Các chuỗi</h5>
+<p>Các chuỗi, là một kiểu dữ liệu tổng hợp khác, là các mảng ký tự trong hầu hết các HLL. Trong các ngôn ngữ hướng đối tượng, chúng phức tạp hơn khá nhiều. Chúng được triển khai trong một số HLL như một mảng giữ các ký tự riêng lẻ như các yếu tố của nó. Các ngôn ngữ OOP thường triển khai các chuỗi như các đối tượng với các hàm tích hợp (phương pháp). Đây là một ví dụ một chuỗi trong Java:</p>
+<pre>String myUniversity = "Union Technical College";</pre>
+<h5>Các kiểu tham chiếu và con trỏ</h5>
+<p>Trong nghiên cứu các biến và kiểu dữ liệu của chúng ta cho tới nay, chúng ta đã kiểm tra khái niệm một biến là một cặp tên-giá trị. Với các kiểu nguyên thủy, vị trí bộ nhớ được tham chiếu bởi tên lưu trữ giá trị thực tế biến trực tiếp tại điểm đó.</p>
+<p>Trong trường hợp các kiểu dữ liệu phức tạp, các thứ không hoàn toàn đơn giản vậy. Hãy lấy ví dụ một chuỗi. Chúng ta có thể lưu trữ một tên trong chuỗi chẳng hạn như “Jimmy” để bắt đầu. Giờ hãy nói rằng chúng ta thay đổi giá trị tới “Johnathan” tại một thời gian sau. Bộ nhớ yêu cầu để lưu trữ giá trị giờ đã thay đổi và có lẽ nó sẽ không còn vừa trong vị trí gốc. Chúng ta đã học rằng ngôn ngữ C có một kiểu dữ liệu nguyên thủy được biết như một con trỏ. Nó được dùng vì lý do đó.</p>
+<p>Các con trỏ là các biến giữ các địa chỉ bộ nhớ máy tính thực tế (các tham chiếu). Chúng khớp kích thước từ máy, thường sáu mươi bốn bit. Chúng ta gọi một biến giữ các địa chỉ bộ nhớ một biến tham chiếu. Không có thứ như vậy trong Java hoặc C. Do đó, khi chúng ta tạo một mảng hoặc một chuỗi trong các ngôn ngữ này, giá trị thực tế được lưu trữ trong biến là địa chỉ bộ nhớ nơi đối tượng phức tạp tồn tại. Vì vậy, trong trường hợp ví dụ chuỗi của chúng ta, nếu chúng ta thay đổi tên, chúng ta có thể chỉ thay đổi giá trị trong biến của nó thành một địa chỉ bộ nhớ khác — tham chiếu Hình 7.3.</p>
+<h3>Các biến</h3>
+<p>Chúng ta đã học trong mục 7.1 Nền Tảng Ngôn Ngữ Lập Trình rằng một biến là một container được dùng trong một HLL để giữ một giá trị. Trong khoa học máy tính chúng ta có nhiều trường hợp loại cấu trúc này, chúng ta gọi một cặp tên-giá trị, một biến giống cấu trúc được đặt tên và có thể giữ các giá trị. Các kiểu giá trị chúng có thể giữ gồm các kiểu dữ liệu hợp pháp của ngôn ngữ.</p>
+<h4>Các định danh</h4>
+<p>Một tên biến được gọi là một định danh. Các HLL khác nhau có các quy tắc khác nhau về cú pháp định danh hợp pháp. Ví dụ, trong C# các quy tắc như sau:</p>
+<ul><li>Một định danh không thể là một từ khóa, là một từ được dành bởi ngôn ngữ và có một ý nghĩa đặc biệt.</li>
+<li>Một chữ cái, ký hiệu @, hoặc một dấu gạch dưới phải bắt đầu một định danh trong khi phần còn lại có thể là các chữ số, ký hiệu dấu gạch dưới, và/hoặc các chữ cái (khác từ điều này, một định danh trong PHP bắt đầu với một dấu đô la ($)).</li>
+<li>Các định danh nhạy cảm trường hợp, nơi các chữ cái viết hoa và viết thường được xử lý như phân biệt. Do đó, định danh C# myAge là một thực thể khác myAGE (Fortran, BASIC và Pascal không nhạy cảm trường hợp).</li></ul>
+<h3>Các vấn đề toàn cầu trong công nghệ</h3>
+<h4>Học về lập trình: Một rào cản ngôn ngữ cho người không nói tiếng Anh học các HLL?</h4>
+<p>Bạn đã từng đấu tranh để hiểu điều gì đó vì nó đã được giải thích trong một ngôn ngữ bạn không nói chưa? Đó là thách thức nhiều người không nói tiếng Anh đối mặt khi học các HLL. Hầu hết các HLL dùng các từ khóa tiếng Anh làm ý nghĩa tới trình biên dịch nhưng không nhất thiết tới ai đó không quen thuộc với ngôn ngữ. Vì lập trình đã trở thành một nỗ lực toàn thế giới, các từ khóa tiếng Anh có thể là một trở ngại cho người không nói tiếng Anh học các HLL. May mắn, có một mặt sáng! Trong khi các từ khóa bằng tiếng Anh, chúng gồm một bộ tương đối nhỏ các từ trong một chương trình. Sức mạnh thực tế lập trình nằm trong khả năng của nó làm việc với dữ liệu và hướng dẫn trong bất kỳ ngôn ngữ nào, điều được làm có thể qua Unicode. Unicode có thể đại diện hầu hết các bộ ký tự quốc tế, cho phép lập trình viên dùng các ký tự từ gần như bất kỳ ngôn ngữ nào bên cạnh các từ khóa tiếng Anh.</p>
+<p>Nhưng điều gì về tương lai? Khi công nghệ tiến hóa, các ngôn ngữ lập trình sẽ tìm các cách để trở nên thậm chí độc lập ngôn ngữ tự nhiên hơn không? Có lẽ các HLL tương lai sẽ cung cấp các từ khóa có thể thay đổi hoặc các cách tiếp cận hoàn toàn mới không dựa vào bất kỳ ngôn ngữ cho trước nào.</p>
+<h4>Các khai báo biến</h4>
+<p>Một biến phải được làm biết tới một trình biên dịch hoặc một trình thông dịch trước khi nó có thể được dùng bởi một chương trình máy tính. Quá trình này là khai báo và/hoặc định nghĩa biến. Trong các ngôn ngữ định kiểu mạnh, một khai báo biến gồm một tuyên bố chỉ định tên biến và kiểu dữ liệu. Các ngôn ngữ định kiểu yếu bỏ qua kiểu dữ liệu khi các giá trị được gán tới biến, có thể là các kiểu khác nhau tại các thời điểm khác nhau.</p>
+<p>Các định nghĩa biến trong các ngôn ngữ khác nhau như sau:</p>
+<p>Java: int myAge;</p>
+<p>JavaScript: var myAge;</p>
+<p>PHP: $myAge = 21;</p>
+<p>Gán giá trị đầu tiên của nó tới một biến được biết như khởi tạo, có thể được thực hiện bất kỳ lúc nào sau khai báo, chẳng hạn như trong đoạn Java sau:</p>
+<pre>int myAge;
+myAge = 21;</pre>
+<p>Là một thực hành tốt nhất luôn khởi tạo các biến khi chúng được khai báo. Điều này được biết như khai báo và khởi tạo. Điều này giữ giá trị được lưu trữ từ không xác định bất kỳ lúc nào, có thể có các hậu quả nghiêm trọng trong mã trong các tình huống khác nhau. Ví dụ, trong ngôn ngữ lập trình C, không khởi tạo một con trỏ tới một mảng ký tự trong một chương trình và sao chép một chuỗi ký tự tới vị trí bộ nhớ (chưa khởi tạo) được tham chiếu bởi con trỏ đó sau trong chương trình sẽ làm sụp đổ chương trình. Đây là một ví dụ khác trong Java:</p>
+<pre>int myAge = 21;</pre>
+<h4>Gán</h4>
+<p>Một literal là một giá trị một trong các kiểu dữ liệu hợp pháp một HLL có thể được viết trực tiếp vào mã. Ví dụ, trong JavaScript, một trong các kiểu dữ liệu là số, có thể được đại diện hoặc bởi số nguyên literal hai hoặc bởi số dấu phẩy động hai chấm không. Trong C++, một literal kiểu char có thể được viết như chuỗi trích dẫn đơn a.</p>
+<p>Lưu trữ một giá trị trong một biến được thực hiện bằng cách tạo một tuyên bố gán: Giá trị được gán có thể là một literal, hoặc nó có thể là giá trị đã được đặt trong một biến khác hoặc kết quả một biểu thức. Giá trị trong một biến cũng có thể được thay thế bằng cách dùng gán. Do đó, các biến có thể giữ các giá trị khác nhau tại các thời điểm khác nhau.</p>
+<p>Trong một biểu thức PHP tạo một gán như được cho thấy, biến nằm ở phía trái. Lưu ý rằng định danh bắt đầu với dấu đô la ($), tuân thủ các quy tắc định danh PHP. Dấu bằng (=) được biết như toán tử gán, như trong hầu hết các ngôn ngữ với cú pháp giống C (C/C++, Java, C#, Python, JavaScript, PHP).</p>
+<pre>$myAge = 21;</pre>
+<p>Trong các ngôn ngữ lập trình, chúng ta đề cập phía trái một tuyên bố gán biến (biến) như lvalue. Giá trị phía phải (literal) được đề cập như rvalue. Toán tử gán là một toán tử nhị phân, có nghĩa là nó được bao quanh bởi hai toán hạng. Toán hạng là lvalue hoặc rvalue ở mỗi phía toán tử. Rvalue một tuyên bố gán biến có thể là giá trị một biến khác như được cho thấy ở đây hoặc kết quả một biểu thức. Một ví dụ điều này trong Java như sau:</p>
+<pre>myAge = yourAge;</pre>
+<p>Hãy kiểm tra khái niệm sâu hơn một chút. Các biến có thể là các vị trí bộ nhớ có tên. Chúng ta cho một biến một tên để dễ cho con người xử lý nó. Là một thực hành tốt nhất dùng các tên chỉ ra cả mục đích biến (điều nó sẽ được dùng cho) và kiểu dữ liệu nó sẽ giữ. Vì vậy biến myAge trong ví dụ trước đáp ứng cả hai đặc điểm. Một thực hành tốt nhất HLL là dùng một quy ước đã thỏa thuận cho các tên biến. Một ví dụ là camelCase, một quy ước đặt tên loại bỏ các khoảng trống và dấu câu ủng hộ viết hoa các từ cụ thể; trong trường hợp này, chữ cái đầu tiên từ đầu tiên viết thường và nếu tên có nhiều từ, các từ sau bắt đầu với một chữ cái viết hoa (ví dụ, firstName và lastName). Các quy ước khác tồn tại chẳng hạn như trường hợp rắn (ví dụ, first_name, last_name), trường hợp kebab (ví dụ, first-name, last-name), và trường hợp Pascal (ví dụ, FirstName, LastName).</p>
+<p>Khi một chương trình được biên dịch, trình biên dịch phân bổ một vị trí bộ nhớ để giữ các giá trị biến và dành lượng bộ nhớ cần thiết để giữ giá trị như vậy dựa trên kiểu dữ liệu biến. Các địa chỉ các vị trí bộ nhớ trình biên dịch gán tới các biến có thể di chuyển, có nghĩa là trình liên kết có thể thay đổi các địa chỉ này khi tạo phiên bản thực thi chương trình, và trình tải chương trình cũng sẽ thay đổi chúng khi chạy chương trình để khớp các địa chỉ bộ nhớ thực tế trong bộ nhớ máy. Hình 7.11 minh họa điều này trông như thế nào.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/60af3fd3bb0bf2e2231656f3ef680852cdcef468" alt="Illustration of Identifier (myNumber) and its location in Memory (Address - 0012CD9CA0; Value &#xE2;&#x80;&#x93; 53)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.11 Trong JavaScript, biến, trong trường hợp này, myNumber, có một giá trị được gán tới một địa chỉ bộ nhớ. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h4>Các hằng số có tên</h4>
+<p>Một biến có thể giữ các giá trị khác nhau trong các hạn chế kiểu dữ liệu của ngôn ngữ tại các thời điểm khác nhau trong thực thi chương trình. Có các thời điểm khi chúng ta muốn một giá trị được gán tới một vị trí bộ nhớ cụ thể và không cho phép nó được thay đổi sau đó. Hầu hết các HLL hiện đại và các DLL liên kết (các thư viện liên kết động) cung cấp một cấu trúc cho mục đích này gọi là một hằng số có tên. Cũng là một thực hành tốt nhất trong hầu hết các văn hóa ngôn ngữ dùng các chữ viết hoa với các dấu gạch dưới tách nhiều từ. Tuyên bố sau trong C++ tạo một hằng số có tên:</p>
+<pre>const int PAY_RATE = 15;</pre>
+<p>Từ const là một từ khóa, int là một kiểu dữ liệu số nguyên C++ theo sau tên hằng số, bằng (=) là toán tử gán theo sau rvalue, và tuyên bố kết thúc với một kết thúc. Là một thực hành tốt nhất trong lập trình dùng các hằng số có tên bất cứ khi nào được chỉ ra và có thể. Trong ví dụ này, nếu một tỷ lệ lương nhân viên thay đổi, nó chỉ phải được thay đổi trong một điểm trong chương trình thay vì phải định vị các cách dùng của nó trong nhiều dòng mã.</p>
+<h4>Các toán tử</h4>
+<p>Nhiều như trong đại số, một toán tử trong các HLL thực hiện các loại hoạt động khác nhau (các quá trình) trên các giá trị. Các HLL khác nhau có thể hỗ trợ các toán tử khác nhau. Một số ví dụ các loại hoạt động qua đó các giá trị có thể được thao tác là các toán tử số học (toán học), các toán tử quan hệ (so sánh), các toán tử logic và các toán tử chuỗi (các chuỗi ký tự). Chúng thực hiện các hoạt động này trong các biểu thức của ngôn ngữ. Để xem lại, một biểu thức là một cấu trúc trong một ngôn ngữ lập trình đánh giá hai giá trị. Các toán tử có thể hành động trên các số khác nhau các toán hạng, thường một (một toán tử đơn), hai (một toán tử nhị phân), hoặc ba (một toán tử tam phân). Các toán tử thực hiện dưới các quy tắc nhất định quyết định thứ tự các hoạt động, hay ưu tiên. Mặc dù nhiều HLL dùng cùng toán tử, khi học một ngôn ngữ mới, cần thiết nghiên cứu các toán tử của nó để xác định rất ít ngoại lệ.</p>
+<h5>Các toán tử số học</h5>
+<p>Các toán tử số học thực hiện bốn hoạt động toán học quen thuộc trên các toán hạng của chúng: cộng (+), trừ (−), nhân (*) và chia (/). Có một hoạt động không quen thuộc nữa được biết như toán tử mô-đun (%), đánh giá tới phần còn lại sau chia. Một số ngôn ngữ cũng sử dụng một toán tử lũy thừa (**), toán tử nâng giá trị một toán hạng tới lũy thừa toán hạng thứ hai. Toán tử tăng (++) và toán tử giảm (−−) nâng hoặc hạ giá trị trong một biến bởi một, tương ứng, và được dùng trong đa số lớn các HLL. Các toán tử số học Java này được nêu trong Bảng 7.3.</p>
+<table><tr><th>Toán tử</th><th>Tên</th><th>Biểu thức ví dụ</th><th>Ý nghĩa</th></tr>
+<tr><td>*</td><td>Nhân</td><td>a * b</td><td>a nhân b</td></tr>
+<tr><td>/</td><td>Chia</td><td>a / b</td><td>a chia bởi b</td></tr>
+<tr><td>%</td><td>Phần còn lại (mô-đun)</td><td>a % b</td><td>phần còn lại sau chia a bởi b</td></tr>
+<tr><td>+</td><td>Cộng</td><td>a + b</td><td>a cộng b</td></tr>
+<tr><td>−</td><td>Trừ</td><td>a − b</td><td>a trừ b</td></tr></table>
+<h5>Các toán tử quan hệ</h5>
+<p>Các toán tử quan hệ so sánh các toán hạng của chúng, và các biểu thức dùng chúng đánh giá tới các giá trị Boolean đúng hoặc sai. Bảng 7.4 liệt kê các ký hiệu toán tử quan hệ được dùng trong đa số lớn các HLL.</p>
+<table><tr><th>Toán tử</th><th>Tên</th><th>Biểu thức ví dụ</th><th>Kết quả</th></tr>
+<tr><td>&lt;</td><td>Nhỏ hơn</td><td>1 &lt; 2</td><td>Đúng</td></tr>
+<tr><td>&gt;</td><td>Lớn hơn</td><td>1 &gt; 2</td><td>Sai</td></tr>
+<tr><td>&lt;=</td><td>Nhỏ hơn hoặc bằng</td><td>1 &lt;= 2</td><td>Đúng</td></tr>
+<tr><td>&gt;=</td><td>Lớn hơn hoặc bằng</td><td>1 &gt;= 2</td><td>Sai</td></tr>
+<tr><td>==</td><td>Bằng</td><td>1 == 2</td><td>Sai</td></tr>
+<tr><td>!=</td><td>Không bằng</td><td>1 != 2</td><td>Đúng</td></tr></table>
+<h5>Các toán tử logic</h5>
+<p>Các toán tử logic được dùng để kết nối hai hoặc nhiều biểu thức. Chúng đánh giá toàn bộ biểu thức tới các giá trị Boolean đúng hoặc sai. Bảng 7.5 liệt kê các ký hiệu toán tử logic được dùng trong đa số lớn các HLL.</p>
+<table><tr><th>Toán tử</th><th>Tên</th><th>Biểu thức ví dụ</th><th>Kết quả</th></tr>
+<tr><td>&amp;&amp;</td><td>AND logic</td><td>(1 &lt; 2) &amp;&amp; (2 &gt; 1)</td><td>Đúng</td></tr>
+<tr><td>||</td><td>OR logic</td><td>(1 &lt; 2) || (2 &gt; 1)</td><td>Đúng</td></tr>
+<tr><td>!</td><td>NOT logic</td><td>!(1 &lt; 2)</td><td>Sai</td></tr></table>
+<p>Các biểu thức dùng các toán tử logic được đánh giá dựa trên một bảng chân lý, một biểu đồ cho thấy giá trị kết quả sẽ là gì cho mỗi kết hợp các toán hạng. Bảng 7.6 cho thấy các bảng chân lý cho ba hoạt động logic chúng ta đã nghiên cứu.</p>
+<table><tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>!A</th></tr>
+<tr><td>Đúng</td><td>Đúng</td><td>Đúng</td><td>Đúng</td><td>Sai</td></tr>
+<tr><td>Đúng</td><td>Sai</td><td>Sai</td><td>Đúng</td><td>Sai</td></tr>
+<tr><td>Sai</td><td>Đúng</td><td>Sai</td><td>Đúng</td><td>Đúng</td></tr>
+<tr><td>Sai</td><td>Sai</td><td>Sai</td><td>Sai</td><td>Đúng</td></tr></table>
+<h5>Gán kết hợp</h5>
+<p>Toán tử gán có thể được kết hợp với các toán tử khác, thường toán học, như một ký hiệu tắt. Điều này được gọi là gán kết hợp. Trong cấu trúc này, hoạt động được thực hiện trước, theo sau gán. Bảng 7.7 cho thấy các biểu thức gán kết hợp phổ biến nhất.</p>
+<table><tr><th>Toán tử</th><th>Ví dụ</th><th>Tương đương tới</th></tr>
+<tr><td>+=</td><td>x += 7</td><td>x = x + 7</td></tr>
+<tr><td>−=</td><td>y −= 4</td><td>y = y − 4</td></tr>
+<tr><td>*=</td><td>z *= 2</td><td>z = z * 2</td></tr>
+<tr><td>/=</td><td>a /= b</td><td>a = a / b</td></tr>
+<tr><td>%=</td><td>c %= 9</td><td>c = c % 9</td></tr></table>
+<h4>Tài liệu và bình luận</h4>
+<p>Mọi ngôn ngữ lập trình cho phép một lập trình viên tài liệu mã của họ để cải thiện khả năng đọc mã. Đây là một thực hành tốt nhất trong lập trình và một ứng viên việc làm tiềm năng có thể không nhận một công việc không trình diễn các kỹ năng tài liệu.</p>
+<p>Tài liệu được thực hiện bằng cách dùng một cấu trúc gọi là một bình luận, một container được dùng để giữ tài liệu trong mã. Một bình luận bắt đầu với một ký hiệu định nghĩa hoặc bộ ký hiệu của ngôn ngữ theo sau văn bản bình luận chính nó. Các bình luận có thể là đơn dòng hoặc đa dòng tùy thuộc vào ký hiệu được dùng. Các ký hiệu bình luận đơn dòng chỉ ra rằng bất cứ điều gì theo trên dòng bị bỏ qua bởi trình biên dịch hoặc trình thông dịch. Các bình luận đa dòng có một ký hiệu mở và đóng hoặc bộ ký hiệu. Các ví dụ như sau:</p>
+<pre>// single line comment in C#
+int myAge = 21;
+int myAge = 21; // another single line comment in C#
+/* this is a multiline comment in JavaScript
+myAge will be used to hold the age of a student */
+int myAge = 21;</pre>
+<p>Các ngôn ngữ khác có thể dùng cú pháp khác cho các bình luận; trong Python ký hiệu là dấu thăng (#). Trong BASIC nó là từ khóa REM, viết tắt cho “remark.”</p>
+<h3>Các biểu thức và tuyên bố HLL</h3>
+<p>Các lệnh trong các HLL được cấu trúc như các tuyên bố, và các tuyên bố được tạo từ các biểu thức. Chúng ta đã học rằng một biểu thức trong một ngôn ngữ lập trình đánh giá tới một giá trị. Kiểm tra các tuyên bố sau trong một ngôn ngữ giống C:</p>
+<pre>int a = b + c * d;</pre>
+<p>Nếu nó được cho rằng b = 4, c = 6 và d = 2, một quét đơn giản tuyên bố sẽ có tuyên bố cộng đầu tiên đánh giá tới mười, với điều đó được dùng để đánh giá tuyên bố kết quả mười nhân hai, cho một giá trị hai mươi. Tuy nhiên, tính toán này không đúng vì đánh giá biểu thức trong các tuyên bố theo thứ tự ưu tiên, các quy tắc xác định thứ tự các toán tử trong các tuyên bố được đánh giá. Do đó sáu nhân hai sẽ được đánh giá trước, cho giá trị mười hai, và sau đó bốn cộng mười hai sẽ được đánh giá, cho một kết quả cuối cùng mười sáu.</p>
+<p>Các dấu ngoặc đơn có thể được dùng để sửa đổi thứ tự ưu tiên trong các tuyên bố. Các biểu thức trong các dấu ngoặc đơn luôn được đánh giá trước. Nếu chúng ta viết lại ví dụ:</p>
+<pre>int a = (b + c) * d;</pre>
+<p>chúng ta sẽ đến kết quả hai mươi. Bảng 7.8 cho thấy các kết quả các biểu thức khác nhau khi theo các quy tắc ưu tiên và áp dụng các dấu ngoặc đơn tới chúng.</p>
+<table><tr><th>Biểu thức</th><th>Giá trị</th><th>Biểu thức trong ngoặc</th><th>Giá trị</th></tr>
+<tr><td>5 + 2 * 4</td><td>13</td><td>(5 + 2) * 4</td><td>28</td></tr>
+<tr><td>10 / 5 − 3</td><td>−1</td><td>10 / (5 − 3)</td><td>5</td></tr>
+<tr><td>8 + 12 * 2 − 4</td><td>28</td><td>8 + 12 * (2 − 4)</td><td>−16</td></tr>
+<tr><td>4 + 17 % 2 − 1</td><td>4</td><td>(4 + 17) % 2 − 1</td><td>0</td></tr>
+<tr><td>6 − 3 * 2 + 7 − 1</td><td>6</td><td>(6 − 3) * (2 + 7) − 1</td><td>26</td></tr></table>
+<p>Một số biểu thức HLL dùng các toán tử logic (Java, C++, C#, JavaScript) không phải được đánh giá hoàn toàn cho các kết quả của chúng được biết, một khái niệm gọi là ngắn mạch. Tham chiếu các bảng chân lý các toán tử logic &amp;&amp; và ||, chúng ta có thể thấy rằng trong một hoạt động &amp;&amp;, cách duy nhất một kết quả đúng có thể được nhận là nếu cả hai toán hạng đúng. Do đó, nếu toán hạng đầu tiên sai, biểu thức không phải được đánh giá thêm — nó sai. Đây là ngắn mạch. Đây là một ví dụ trong JavaScript:</p>
+<pre>if (x == y || today == "Tuesday") {
+   // do_something
+}</pre>
+<p>Nếu toán hạng ở phía trái toán tử logic || đánh giá tới đúng, sau đó biểu thức đúng, và biểu thức ở phía phải toán tử || không cần được đánh giá. Ngắn mạch tăng hiệu quả và hiệu năng.</p>
+<h3>Dòng điều khiển</h3>
+<p>Như chúng ta đã học trong Giới Thiệu tới Các Cấu Trúc Dữ Liệu và Thuật Toán, chúng ta cần định nghĩa các bước sẽ được thực hiện để giải quyết một vấn đề hoặc hoàn thành một nhiệm vụ. Thứ tự trong đó, hoặc liệu, các tuyên bố một chương trình được thực thi được gọi là dòng điều khiển. Theo mặc định, các tuyên bố chương trình thực thi theo thứ tự tuần tự từ một điểm bắt đầu thiết lập; tuy nhiên, dòng điều khiển có thể được sửa đổi. Điều này cần thiết để có khả năng mô hình các tình huống thế giới thực các thuật toán của chúng ta đại diện.</p>
+<h4>Thực thi tuần tự</h4>
+<p>Thực thi các tuyên bố theo thứ tự chúng xuất hiện, thực thi tuần tự, là một sắp xếp tuyến tính các tuyên bố trong đó một tuyên bố trực tiếp theo cái khác. Đây là dòng điều khiển mặc định; nó tự động. Một ví dụ thực thi tuần tự sẽ là điều sau:</p>
+<pre>int myAge = 35;
+String myName = "Johnathan";
+boolean isStudent = true;</pre>
+<p>Các tuyên bố này sẽ thực thi từng cái một theo thứ tự chúng được viết.</p>
+<p>Một khối mã là một tuyên bố gồm một hoặc nhiều tuyên bố được cấu trúc trong một nhóm tuần tự và được phân định như vậy. Điều này cần thiết để một toàn bộ nhóm các lệnh có thể được thực thi như một cấu trúc tuần tự duy nhất. Trong các ngôn ngữ giống C, các dấu ngoặc nhọn mở và đóng ({ }) thường được dùng để biểu thị đầu và cuối một khối mã. Chúng ta có thể sửa đổi ví dụ trước thành một khối mã như sau trong Java:</p>
+<pre>{
+   int myAge = 18;
+   String myName = "Johnathan";
+   boolean isStudent = true;
+}</pre>
+<p>Lưu ý rằng các biến được định nghĩa trong các khối mã chỉ tồn tại trong ngữ cảnh khối mã đó, làm có thể quản lý phạm vi các biến trong mã chính xác hơn. Là một thực hành tốt nhất trong lập trình thụt lề mã chứa trong các cấu trúc để mã cả dễ đọc và có thể bảo trì.</p>
+<h4>Lựa chọn</h4>
+<p>Ra quyết định trong lập trình được gọi là lựa chọn. Một cấu trúc ra quyết định cho phép chúng ta chọn từ một hoặc nhiều đường thực thi trong một chương trình. Để thấy cách chúng làm việc, người ta phải hiểu khái niệm các biểu thức điều kiện.</p>
+<h5>Các biểu thức điều kiện</h5>
+<p>Đôi khi được gọi là một biểu thức Boolean, một biểu thức điều kiện đánh giá các giá trị Boolean đúng hoặc sai. Dựa trên một kết quả Boolean, một máy tính có thể quyết định đường thực thi nào để lấy. Một số ví dụ các biểu thức điều kiện theo sau:</p>
+<ul><li>value1 == value2</li><li>value1 != value2</li><li>value1 &lt; value2</li><li>value1 &lt;= value2</li></ul>
+<h5>Các tuyên bố lựa chọn</h5>
+<p>Dạng đơn giản nhất tuyên bố lựa chọn là một cấu trúc quyết định được biết như một nhánh một chiều, như được hiển thị trong Hình 7.12. Hầu hết các ngôn ngữ đại diện một tuyên bố lựa chọn là một nhánh một chiều với một cấu trúc được biết như một tuyên bố if. Các ngôn ngữ khác có thể dùng một cú pháp hơi khác. Trong Java, một tuyên bố if tương đối đơn giản dùng một khối mã trông như thế này (được đề xuất dùng các khối mã cho các tuyên bố lựa chọn đơn dòng để tránh các lỗi sau đó khi/nếu nhiều tuyên bố hơn được thêm):</p>
+<pre>short temp = 90;
+(…)
+if (temp &gt;= 95) {
+   System.out.println("It is hot");
+}</pre>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/32b727d3afb8fe4455d48582b7b3b9d7a10d2c31" alt="Illustration of one-way branch. Circle illustration displays arrows to diamond, then arrow to a circle, with arrow from diamond labeled with &#xE2;&#x80;&#x9C;temp&gt;=95&#xE2;&#x80;&#x9D;, pointing to Print &#xE2;&#x80;&#x9C;It is hot&#xE2;&#x80;&#x9D; then to same circle." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.12 Sơ đồ hoạt động ngôn ngữ mô hình hóa thống nhất (UML) này đại diện một tuyên bố lựa chọn là một nhánh một chiều. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Loại tuyên bố điều kiện duy nhất một ngôn ngữ cần là nhánh một chiều đơn giản và bất kỳ số nào chúng có thể được đặt theo thứ tự tuần tự để thực hiện bất kỳ nhiệm vụ ra quyết định nào. Tuy nhiên, một loạt các cấu trúc quyết định đã tiến hóa thành các hương vị khác nhau làm các chương trình dễ mã hóa hơn, dễ đọc hơn và có thể bảo trì hơn. Logic của nó được cho thấy trong Hình 7.13.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/38ea72ff54e49a5a27ee8bb5d143cf40e783e8db" alt="Two-way branch statement displaying (1) number % 2 == 0 going to Print &#xE2;&#x80;&#x9C;Number is odd&#xE2;&#x80;&#x9D;; (2) number % 2 !=0 leading to Print &#xE2;&#x80;&#x9C;Number is even&#xE2;&#x80;&#x9D;." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.13 Một sơ đồ hoạt động ngôn ngữ mô hình hóa thống nhất (UML) đại diện một tuyên bố lựa chọn là một nhánh hai chiều. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Trong Java, điều này có thể được mã hóa với một nhánh hai chiều dùng một tuyên bố if…else:</p>
+<pre>int myNumber = 4;
+if (myNumber % 2 == 0) {
+   System.out.println("The number is even.");
+} else {
+   System.out.println("The number is odd.");
+}</pre>
+<p>Đôi khi các quyết định có thể dẫn tới ba hoặc nhiều đường có thể. Trong các ngôn ngữ giống C, tình huống này có thể được mã hóa với một nhánh đa chiều dùng một tuyên bố if…else…if:</p>
+<pre>if (myGrade &gt;= 90) {
+   System.out.println("You got an A.");
+} else if (myGrade &gt;= 80) {
+   System.out.println("You got a B.");
+} else if (myGrade &gt;= 70) {
+   System.out.println("You got a C.");
+} else {
+   System.out.println("You need to work harder.");
+}</pre>
+<p>Nhiều ngôn ngữ lập trình đã sử dụng một tuyên bố lựa chọn bổ sung cho các thời điểm khi các quyết định dẫn tới ba hoặc nhiều đường có thể. Điều này được biết như một tuyên bố switch hoặc case, và nó có thể dễ đọc và có thể bảo trì hơn nhiều nhiều tuyên bố if nối cùng nhau. Điều này trông như sau:</p>
+<pre>switch (myGrade) {
+   case 90: System.out.println("You got an A.");
+      break;
+   case 80: System.out.println("You got a B.");
+      break;
+   default: System.out.println("You need to work harder.");
+      break;
+}</pre>
+<h4>Lặp</h4>
+<p>Cũng được biết như vòng lặp, lặp là đi quanh và thực thi lại các chuỗi tuyên bố. Một trong các sức mạnh lớn máy tính là khả năng của chúng lặp lại các hành động hết lần này tới lần khác. Các cấu trúc lặp cho phép chúng ta viết các tuyên bố sẽ được lặp lại chỉ một lần với lặp lại được giám sát bởi các cấu trúc dòng điều khiển.</p>
+<p>Số lượng các lần lặp được kiểm soát bởi các biểu thức điều kiện nhiều như lựa chọn. Loại các tuyên bố điều kiện được dùng để kiểm soát các vòng lặp được phân loại hoặc điều kiện kiểm soát hoặc đếm kiểm soát. Trong kịch bản điều kiện kiểm soát, vòng lặp sẽ tiếp tục lặp cho tới khi một điều kiện được đáp ứng. Trong một tình huống đếm kiểm soát, vòng lặp lặp lại một số lần cụ thể.</p>
+<p>Các cấu trúc lặp cũng có thể được phân loại như kiểm tra trên cùng hoặc kiểm tra dưới cùng. Trong một vòng lặp kiểm tra trên cùng, một điều kiện được đặt tại lối vào tới khối mã. Nếu điều kiện được đáp ứng, vòng lặp thực thi và sẽ tiếp tục lặp lại cho tới khi điều kiện sai. Lưu ý rằng nếu điều kiện trong một vòng lặp kiểm tra trên cùng không bao giờ đúng, vòng lặp sẽ không thực thi chút nào (ví dụ “while True:” như kiểm tra trên cùng một vòng lặp trong Python sẽ dẫn tới vòng lặp được thực thi mãi mãi).</p>
+<p>Trong vòng lặp kiểm tra dưới cùng, lính canh, biểu thức đặt điều kiện tại lối vào hoặc lối ra một vòng lặp cho lặp tiếp tục, ở lối ra sau khối mã. Một vòng lặp như thế này được đảm bảo thực thi ít nhất một lần. Lính canh quyết định liệu vòng lặp chạy lại. Nó hữu ích để đảm bảo ít nhất một lặp lại một vòng lặp.</p>
+<p>Như với các tuyên bố lựa chọn, hầu hết các ngôn ngữ có một loạt các cấu trúc để chọn và giống như trong lựa chọn, chỉ có một cái cần thiết để làm bất kỳ loại lặp nào: vòng lặp điều kiện kiểm soát kiểm tra trên cùng. Logic của nó được đại diện bởi Hình 7.14. Lưu ý rằng nó được giả định trong ví dụ này rằng biến “raining” có thể thay đổi như một kết quả một sự kiện bên ngoài trong phản ứng, nói, tới đầu ra một cảm biến phát hiện mưa và phát hành một gọi lại tới một trình xử lý sự kiện (không được cho thấy ở đây) thay đổi giá trị biến “raining” thành đúng.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2958b1f092044cbc957505256a8849f21db4bef1" alt="Diagram represents a while loop for happy=true, raining=false. Console.out(&#xE2;&#x80;&#x9C;I am happy&#xE2;&#x80;&#x9D;)&#xE2;&#x80;&#x99; if (raining ==true) {Console.out(&#xE2;&#x80;&#x9C;I am frowning&#xE2;&#x80;&#x9D;); happy=false;}" loading="lazy" style="max-width:100%;height:auto"/>   
+    <figcaption>Hình 7.14 Sơ đồ hoạt động ngôn ngữ mô hình hóa thống nhất (UML) này đại diện một vòng lặp while. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Trong hầu hết các ngôn ngữ hiện đại, một vòng lặp kiểm tra trên cùng được biết như một vòng lặp while. Cú pháp của nó trong C# như sau:</p>
+<pre>Boolean happy = true;
+Boolean rainin = false;
+while (happy == true) {
+   Console.out("I am happy");
+   if (raining == true) // raining value controlled by event handler
+   {
+      Console.out("I am frowning");
+      happy = false;
+   }
+}</pre>
+<p>Lính canh trong vòng lặp này là biến happy, và nếu điều kiện này còn lại đúng vòng lặp sẽ lặp.</p>
+<p>Loại vòng lặp này không xác định, một vòng lặp chúng ta không thể dự đoán số lượng các lần lặp (điều kiện kiểm soát). Một vòng lặp xác định có thể dự đoán ở chỗ số lượng các lần lặp của nó sẽ thực thi chính xác năm lần và có thể được xây dựng trong C# như sau:</p>
+<pre>int count = 1;
+while (count &lt;= 5) {
+   Console.out("I am smiling");
+   count = count + 1;
+}</pre>
+<p>Trong hầu hết các ngôn ngữ hiện đại một vòng lặp kiểm tra dưới cùng được biết như một vòng lặp do…while như được làm nổi bật trong Hình 7.15. Cú pháp của nó trong C# như sau:</p>
+<pre>Boolean happy = true;
+Boolean raining = false;
+do {
+   Console.out("I am smiling");
+   if (raining == true) // raining value controlled by event handler
+   {
+      Console.out("I am frowning");
+      happy = false;
+   }
+} while (happy == true)</pre>
+<p>Lính canh trong vòng lặp này vẫn là biến happy; vòng lặp sẽ lặp ít nhất một lần, và nếu điều kiện này còn lại đúng vòng lặp sẽ tiếp tục lặp.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/40e1db71b35b78882fe4c7526e44b7dad6628f13" alt="Diagram of do&#xE2;&#x80;&#xA6;while loop starting with: Boolean happy=true, Boolean raining=false, leading with arrow to: Print &#xE2;&#x80;&#x9C;I am smiling!&#xE2;&#x80;&#x9D;, then to diamond with: Raining == false. One arrow leads back to previous arrow before Print and other arrow leads to: Print &#xE2;&#x80;&#x9C;I am frowning!&#xE2;&#x80;&#x9D;" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.15 Sơ đồ hoạt động ngôn ngữ mô hình hóa thống nhất (UML) này đại diện một vòng lặp do…while. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Lính canh trong vòng lặp này lại là biến happy; nó sẽ lặp ít nhất một lần và sẽ tiếp tục nếu điều kiện này còn lại đúng. Loại vòng lặp này không xác định vì chúng ta không thể dự đoán khi nó sẽ mưa và, do đó, nó sẽ thực thi bao nhiêu lần. Chúng ta có thể xây dựng nó theo cách như vậy để làm nó đếm kiểm soát. Cho các vòng lặp đếm kiểm soát, một phong cách khác là một vòng lặp for. Cấu trúc này kiểm tra trên cùng và đếm kiểm soát. Nó ngắn gọn, thanh lịch, dễ bảo trì và hiệu quả. Một ví dụ một vòng lặp for trong PHP như sau:</p>
+<pre>for ($count = 1; $count &lt;= 5; $count = $count +1) {
+   print("the count is: "", $count);
+}</pre>
+<p>Các quy tắc như sau: trong các dấu ngoặc đơn, biểu thức đầu tiên được thực thi chỉ một lần tại lối vào đầu tiên tới vòng lặp. Biểu thức thứ hai là lính canh và nó được kiểm tra tại mọi lần lặp vòng lặp. Biểu thức cuối cùng được thực thi ở dưới cùng mỗi lần lặp và đặt nền cho lần lặp tiếp theo.</p>
+<h3>Các hàm</h3>
+<p>Các hàm đôi khi được đề cập như, hoặc được thay thế bởi, các chương trình con, chương trình phụ, thủ tục, hoặc phương pháp. Một số nhà khoa học máy tính coi chúng là các cấu trúc dòng điều khiển vì gọi một hàm để làm một công việc kéo thực thi ra khỏi chuỗi thường lệ. Nói chung, gọi hàm là mã gọi hàm cũng như truyền tới nó các giá trị có thể cần thiết cho nó làm công việc của nó trong khi được thiết kế để trả các giá trị trở lại nơi hàm đã được gọi. Tuy nhiên, trong một số ngôn ngữ lập trình như C, các hàm chỉ có thể trả một giá trị một kiểu cho trước hoặc không giá trị. Trong trường hợp đó, các tham số hàm có thể được truyền như các tham chiếu (tức là, bằng cách truyền một con trỏ như một tham số) và các giá trị liên kết với các tham số này có thể được thay đổi bởi hàm.</p>
+<p>Một cảnh báo JavaScript là một hàm API được thiết kế để gửi một thông điệp tới một trang web và chờ người dùng thừa nhận nó qua một nút OK, ví dụ. Điều sau minh họa mã gọi một hàm cảnh báo như vậy:</p>
+<pre>alert("This message is for you, click OK to continue");</pre>
+<h4>Tính mô-đun</h4>
+<p>Điều này đề cập nhu cầu một chương trình được chia thành các nhiệm vụ khác nhau. Một chương trình nhân viên có lẽ sẽ thực hiện nhiều nhiệm vụ, một trong chúng có thể là tính lương hàng tuần. Thiết kế mô-đun cho phép chúng ta chỉ định các nhiệm vụ này, đặt tên chúng, và gọi chúng không có mã hoàn thành. Chúng ta có thể định nghĩa các nhiệm vụ như các hàm và xây dựng gốc của chúng không có mọi chi tiết. Sau đó chúng ta có thể gọi chúng từ dòng điều khiển chính của chúng ta và có chúng đáp lại cuộc gọi.</p>
+<h4>Khả năng bảo trì</h4>
+<p>Nếu chúng ta phải thay đổi cách chúng ta trả nhân viên của mình, có lẽ do một thay đổi trong các khấu trừ, chúng ta phải thay đổi mã đó trong vô số nơi. Bằng cách dùng một hàm để thực hiện công việc cho mọi nhân viên, các thay đổi có thể bị giới hạn tới chỉ một nơi trong mã.</p>
+<h4>Khả năng tái sử dụng</h4>
+<p>Xây dựng các hàm để thực hiện các nhiệm vụ có nghĩa là chúng ta có thể hoặc tái sử dụng mã trong phần mềm khác và/hoặc gọi cùng mã từ các vị trí khác. Một API được gửi với hầu hết các ngôn ngữ là một ví dụ hoàn hảo. Mã của chúng ta gọi thủ tục in PHP cho thấy hiệu quả điều này — nó không phải là một phần ngôn ngữ chính nó; thay vào đó, nó là một phần API được gửi với nó.</p>
+<h4>Chữ ký hàm</h4>
+<p>Để xây dựng một hàm trong một HLL, người ta phải định nghĩa chữ ký hàm của nó. Chữ ký định nghĩa một hàm và thông báo trình biên dịch hoặc trình thông dịch các chi tiết nó cần để gọi hàm đó để thực thi. Nó cũng định nghĩa điều nó có thể trả tới mã đã gọi hàm. Điều sau minh họa một chữ ký hàm trong Java (trong trường hợp này, hàm có thể là một phương pháp) cho nhiệm vụ trả một nhân viên:</p>
+<pre>public double payEmp(String empName, double empBasePay, double empHours);</pre>
+<p>Hàm có thể được gọi để làm công việc của nó với mã sau:</p>
+<pre>myPay = payEmp("John Doe", 15.0,40.0);</pre>
+<p>Số tiền lương sẽ được tính bởi hàm và giá trị kết quả sẽ được trả tới điểm cuộc gọi và đặt trong biến.</p>
+<p>Từ public là một từ khóa trong Java được gọi là một sửa đổi truy cập; nó biểu thị nơi trong mã phương pháp này có thể được truy cập từ. Trong trường hợp này, nó có sẵn từ bất cứ nơi nào trong mã chương trình.</p>
+<p>Từ khóa double chỉ ra rằng phương pháp này sẽ trả một giá trị kiểu dữ liệu đó tới nơi phương pháp đã được gọi. Trong trường hợp này, chúng ta muốn nó trả tổng lương cho nhân viên. Trong Java, nếu chúng ta dùng từ khóa void cho trả, nó nói trình biên dịch rằng chúng ta sẽ không trả bất kỳ giá trị nào.</p>
+<p>Định danh payEmp là tên chúng ta đã cho tới phương pháp. Cú pháp của nó theo cùng quy tắc và thực hành tốt nhất được dùng cho một định danh biến trong ngôn ngữ này.</p>
+<p>Các dấu ngoặc đơn chỉ ra rằng đây là một hàm (phương pháp), qua đó phân định nó từ một định danh biến.</p>
+<p>Một tham số chính thức đại diện các giá trị hàm cần nhận để làm công việc của nó. Các tham số không yêu cầu, nhưng nếu chúng được chỉ định, cuộc gọi hàm phải truyền các giá trị tham số thực tế cho chúng vào hàm. Không làm vậy sẽ dẫn tới một lỗi biên dịch sẽ không cho phép chương trình chạy. Thực tế, không tuân thủ bất kỳ mục chữ ký nào dẫn tới một lỗi biên dịch.</p>
+<h4>Gọi hàm</h4>
+<p>Một gọi hàm trong một HLL phải tuân thủ chữ ký hàm. Một cuộc gọi Java tới hàm trông như thế này:</p>
+<pre>double thisSalary = payEmp(thisName, thisPayRate, thisHrs);</pre>
+<p>Bắt đầu từ trái tới phải, chúng ta khai báo một biến thisSalary và gán tới nó giá trị sẽ là trả hàm. Chúng ta sau đó gọi hàm, truyền các giá trị yêu cầu cho các tham số định nghĩa của nó. Thuật ngữ đối số được dùng cho các giá trị một gọi hàm phải khớp các tham số trong cả số lượng và kiểu dữ liệu.</p>
+<h5>Truyền tham số</h5>
+<p>Các tham số được truyền dùng một trong hai phương pháp. Trong truyền theo giá trị, một bản sao được thực hiện giá trị và bản sao được truyền như một đối số tới tham số. Khi nó gặp tham số, giá trị được gán và các giá trị trong biến gốc không thể bị ảnh hưởng bởi bất kỳ thay đổi nào có thể xảy ra trong hàm.</p>
+<p>Mặt khác, truyền theo tham chiếu được sử dụng trong Java để truyền một kiểu dữ liệu phức tạp, có nghĩa là giá trị lưu trữ trong biến là một con trỏ tới địa chỉ bộ nhớ đối tượng phức tạp thực tế. Giá trị sao chép vào tham số trong trường hợp này cho mã truy cập tới đối tượng chính nó trong phạm vi hàm vì vậy bất kỳ thay đổi nào thực hiện tới giá trị của nó sẽ được phản ánh trong đối tượng thực tế đã được truyền tới hàm như được cho thấy trong Hình 7.16.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/010b4370084c32294d427e0f950a4b444ef427ca" alt="Illustration of passing a parameter by the value 7 and one passing a parameter by reference Address 0f91hh0c." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.16 So sánh truyền một tham số theo giá trị so với truyền nó theo tham chiếu trong C++. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Hãy mã hóa toàn bộ hàm trong Java để nhận một chế độ xem hoàn chỉnh các thành phần của nó:</p>
+<pre>public double payEmp(String empName, double empBasePay, double empHours) {
+    double empPay = empBasePay * empHours;
+    System.out.println(empName + " is being paid " + empPay);
+    return empPay;
+}</pre>
+<p>Trong ví dụ, empBasePay và empHours được truyền theo giá trị các kiểu dữ liệu nguyên thủy. Mặt khác, empName được truyền theo tham chiếu vì chuỗi là một kiểu dữ liệu phức tạp.</p>
+<h5>Ngăn xếp gọi</h5>
+<p>Ngăn xếp gọi (ngăn xếp thực thi) là một cấu trúc dữ liệu kiểm soát gọi và trả các hàm. Các nhiệm vụ khác bao gồm lưu trữ các biến cục bộ, quyết định phạm vi, được định nghĩa như khả năng hiển thị và tuổi thọ các biến. Nó cũng có kiểm soát truyền tham số.</p>
+<p>Mô tả ngăn xếp gọi thường được thực hiện bằng cách so sánh nó tới một đơn vị khay căng tin. Các khay sạch được đẩy lên đơn vị khi chúng đến và được bật ra khỏi đơn vị khi yêu cầu. Khái niệm này được biết như vào cuối, ra đầu (LIFO). Vì vậy, khi một chương trình con được gọi, nó được đẩy lên ngăn xếp gọi. Sự hiện diện của nó và mọi phần của nó trên ngăn xếp được gọi là một khung ngăn xếp. Khi nó hoàn thành thực thi, nó được bật ra. Dòng điều khiển chương trình theo trạng thái hiện tại ngăn xếp gọi. Một ngăn xếp gọi được nêu trong Hình 7.17.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/da3a51cc88991f8e3c9485ebf4314597e2a39a72" alt="Depiction of a call stack from Higher addresses down to Lower addresses (&#xE2;&#x80;&#x9C;top of stack&#xE2;&#x80;&#x9D;)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.17 Đây là đại diện một ngăn xếp gọi. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Trong triển khai này, function1 được gọi đầu tiên. Nó được đẩy lên ngăn xếp trong định dạng khung ngăn xếp và các tham số với các giá trị của chúng được đẩy trước theo sau địa chỉ trả để dòng điều khiển có thể trở lại vị trí gọi hàm sau khi khung ngăn xếp đã được bật ra khỏi ngăn xếp. Cuối cùng, các biến cục bộ được đẩy lên khung ngăn xếp khi chúng được định nghĩa. Trong ví dụ này, function1 đã gọi function2 và đã được đẩy lên ngăn xếp. Khi nó được bật ra khỏi ngăn xếp, kiểm soát sẽ trở lại khung ngăn xếp function1.</p>
+<p>Nhìn function1, chúng ta thấy rằng các tham số đến tồn tại khi hàm được đẩy lên ngăn xếp và biến mất khi hàm được bật từ ngăn xếp. Điều tương tự đúng bất kỳ biến cục bộ nào được khai báo trong hàm. Đây là một minh họa phạm vi một biến kiểm soát cả khả năng hiển thị và tuổi thọ một biến (tức là, một biến cục bộ tới một hàm chỉ hiển thị trong phạm vi hàm đó cho thời lượng thực thi hàm đó). Phạm vi này cục bộ vì khả năng hiển thị và tuổi thọ cục bộ tới hàm; chúng không tồn tại và không thể được thấy từ bất cứ nơi nào khác trong chương trình.</p>
+<h4>Đệ quy</h4>
+<p>Đệ quy là chuỗi trong đó một hàm gọi chính nó. Nếu một hàm gọi chính nó, sau đó trường hợp tiếp theo hàm cũng sẽ gọi chính nó. Điều này tiến triển vô hạn cho tới khi ngăn xếp gọi hết bộ nhớ, trừ khi có một phương tiện trong hàm để tắt quá trình. Điều kiện này được biết như tràn ngăn xếp.</p>
+<p>Một số vấn đề hoặc nhiệm vụ nhất định chúng ta muốn một chương trình tham gia tự cho vay tới đệ quy, chẳng hạn như với một phóng tên lửa. Nếu chúng ta muốn lập trình hiển thị một chuỗi đếm ngược tới phóng, chúng ta có thể làm nó đệ quy. Chữ ký, được biết như một nguyên mẫu trong C++, có thể trông như thế này:</p>
+<pre>void countDown(long);</pre>
+<p>Như được chỉ ra bởi void, hàm sẽ trả không gì tới điểm gọi của nó. Nó có một tham số đại diện điểm bắt đầu đếm ngược. Do đó, nếu chúng ta muốn bắt đầu đếm ngược tại một trăm, cuộc gọi sẽ trông như thế này:</p>
+<pre>countDown(100);</pre>
+<p>Xây dựng hàm đệ quy có thể được thực hiện như sau:</p>
+<pre>void countDown(long count) {
+   if (count &lt; 0)
+   {
+      return;
+   }
+   cout &lt;&lt; count &lt;&lt; endl;
+   count = count - 1;
+   countDown(count);
+}</pre>
+<h3>Các chương trình cấu trúc tốt</h3>
+<p>Một thách thức chính với viết các chương trình cấu trúc tốt là phức tạp các hệ thống hôm nay, đặc biệt khi chúng bị ảnh hưởng bởi quá nhiều lập trình viên. Một tình thế khó xử phổ biến là cách chia và chinh phục nhiệm vụ viết các chương trình khi nỗ lực dựa vào khái niệm mô-đun hóa, hay chia công việc lớn thành các đơn vị độc lập sau đó có thể được gọi. Chúng ta giờ có thể mở rộng khái niệm đó để bao gồm các thực thể tồn tại trong các mảnh hoàn toàn tách biệt mã nguồn.</p>
+<p>Các chương trình rất hiệu quả được xây dựng từ các mô-đun, như được cho thấy trong Hình 7.18. Một mô-đun là một thành phần một chương trình và có một giao diện công cộng. Ví dụ, trong Java giao diện chỉ bao gồm tài liệu điều một người dùng cần để truy cập một đối tượng dẫn xuất từ một lớp, cùng với các thuộc tính và phương pháp của nó. Giao diện tài liệu chính xác cách các thành phần có thể được dùng bởi các lập trình viên khác: chúng được đặt tên gì, điều gì, nếu bất cứ điều gì, chúng yêu cầu để làm công việc của chúng, và điều chúng có thể hoặc không thể trả. Tài liệu cần thiết cho một lập trình viên khác biết cách sử dụng chúng.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/38f5d8788d5e10ba8749149447d550b33b6a6041" alt="Main Program depiction with Module 1 and Module 2 both leading to two separate functions." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.18 Sơ đồ này cho thấy một chương trình tạo từ nhiều mô-đun, mỗi cái chứa nhiều hàm. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Điều này cho phép chúng ta tham gia ẩn thông tin: ẩn các bit và byte triển khai người dùng không cần biết để sử dụng mô-đun. Một ví dụ tốt là hàm in PHP; triển khai của nó không nằm trong bất kỳ nơi nào chúng ta có thể thấy. Thay vào đó nó đến từ một mô-đun ai đó đã lập trình và được gửi với API ngôn ngữ, chẳng hạn như trong Hình 7.19.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a252e9c9ec3c16137428839d1e383ab37536d50f" alt="Screenshot of hidden print functions." loading="lazy" style="max-width:100%;height:auto"/>    
+    <figcaption>Hình 7.19 Phần này hướng dẫn PHP cho tài liệu cho cấu trúc in PHP. (ghi công: Nhóm Tài Liệu PHP, CC BY 3.0)</figcaption></figure>
+<h3>Xử lý ngoại lệ</h3>
+<p>Không mã nào hoàn hảo; do đó, bất kỳ chương trình máy tính nào có thể tạo các lỗi thời gian chạy. Loại lỗi này thường chỉ ra rằng một điều kiện ngoại lệ đã xảy ra. Các lỗi này được tạo bởi một lỗi thời gian chạy phát hiện phần cứng hoặc một điều kiện bất thường được phát hiện bởi phần mềm. Một số lỗi này bao gồm tràn số học, chia bởi không, cuối tệp trên đầu vào và các điều kiện định nghĩa người dùng (không nhất thiết các lỗi phần cứng hoặc phần mềm).</p>
+<p>Hầu hết các ngôn ngữ hiện đại chia các lỗi theo loại: một lỗi thời gian chạy là một ngoại lệ đủ nghiêm trọng nó không thể hoặc không nên được xử lý bởi phần mềm, và một ngoại lệ là một hành vi bất thường có thể được phục hồi dùng hỗ trợ xử lý ngoại lệ ngôn ngữ lập trình cung cấp (ví dụ, mệnh đề try/catch trong Java). Thuật ngữ đúng đắn là một lỗi hoặc ngoại lệ đã được ném.</p>
+<h3>Các tệp và đầu vào/đầu ra</h3>
+<p>Các tính năng xử lý tệp và các khả năng đầu vào/đầu ra (I/O) (các cơ sở cho phép một chương trình giao tiếp với thế giới bên ngoài) rất phụ thuộc vào cả hệ điều hành đang lưu trữ chương trình và HLL. Mọi HLL khác nhau trong cách chúng được xử lý. Điều sau là một số ví dụ các tuyên bố đầu ra khác nhau trong các HLL khác nhau:</p>
+<ul><li>Java: System.out.println("Hello");</li><li>C#: Console.Writeln("Hello");</li><li>C: printf("Hello");</li><li>C++: cout &lt;&lt; "Hello";</li><li>JavaScript: alert("Hello");</li><li>PHP: print("Hello");</li></ul>
+<p>Có nhiều cách xử lý I/O tệp như có các HLL. Đây là một chủ đề yêu cầu nghiên cứu với mỗi ngôn ngữ mới.</p>
+<h3>Liên kết tới học tập</h3>
+<p>Bên cạnh là một trong các ngôn ngữ lập trình được dùng nhất trên thế giới, Java là một ngôn ngữ rất có thể dạy. Như vậy, Các Cấu Trúc Ngôn Ngữ Cơ Bản của Java phục vụ như một tham chiếu tuyệt vời cho học ngôn ngữ mới này.</p>
+</div>
+
+<div><h2>7.3 Các mô hình lập trình thay thế</h2>
+<h3>Mục tiêu học tập</h3><p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Thảo luận các đặc điểm lập trình hàm</li><li>Giải thích các đặc điểm lập trình khai báo</li><li>Phân biệt các đặc điểm lập trình hướng đối tượng</li><li>Giải thích các cấu trúc HLL được dùng để hỗ trợ tính đồng thời và song song</li><li>Tóm tắt khi nào dùng các ngôn ngữ kịch bản</li></ul>
+<p>Như chúng ta đã học, các HLL có thể được phân loại thành các mô hình khác nhau, hai trong chúng là mệnh lệnh và khai báo. Có các mô hình khác rơi trong các loại chính này. Một số đáng điều tra là lập trình hàm, lập trình khai báo, lập trình hướng đối tượng và lập trình song song sử dụng tính đồng thời.</p>
+<h3>Lập trình hàm</h3>
+<p>Trong năm một nghìn chín trăm ba mươi, Alonzo Church đã phát triển mô hình tính toán lambda của điện toán, nhận tên của nó từ chữ cái Hy Lạp lambda (λ). Trong mô hình này, mỗi tham số đã được giới thiệu bởi ký hiệu lambda và tính toán đã được thực hiện bằng cách đặt các tham số vào các biểu thức theo cùng cách các chương trình cấp cao chuyển các đối số tới các hàm. Hình 7.20 làm nổi bật các HLL khác nhau.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e1d181966937bf79f7c2ffaa6e56137354ec1cfa" alt="Programming hierarchy. Imperative (divided into Procedural (divided into FORTRAN, COBOL) and Object oriented (divided into Java, C++) and Declarative (divided into Logic (divided into Prolog, Loglan) and Functional (divided into Haskell, Erlang)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.20 Các ngôn ngữ lập trình hàm có thể được phân biệt bởi các mô hình của chúng. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h4>Các khái niệm lập trình hàm</h4>
+<p>Khái niệm chính mô hình lập trình hàm là các chương trình được xây dựng bằng cách soạn các hàm và áp dụng chúng. Một hàm thuần túy là một cái sẽ trả cùng kết quả mỗi lần cho cùng các đối số, và không có đọc trạng thái có thể thay đổi chia sẻ. Trong ngữ cảnh này, dữ liệu chia sẻ có nghĩa là dữ liệu có sẵn tới nhiều vị trí hoặc phạm vi chương trình, trạng thái đại diện dữ liệu được ghi nhớ theo thời gian, và có thể thay đổi có nghĩa là nó có thể thay đổi. Nếu dữ liệu được dùng bởi hàm chia sẻ có thể thay đổi, có thể trả các kết quả khác nhau cho cùng các đối số. Một hàm thuần túy có thể không có bất kỳ tác dụng phụ nào, có nghĩa là nó không thể sửa đổi bất kỳ trạng thái nào không cục bộ tới nó. Vì lý do này, các chương trình hàm không có các tuyên bố gán, cũng được biết như tính trong suốt tham chiếu.</p>
+<p>Một số tính năng và đặc điểm cần thiết khác có thể thiếu trong một số ngôn ngữ mệnh lệnh bao gồm các hàm hạng nhất và các hàm cấp cao. Một hàm hạng nhất là một cái có thể được gán như một giá trị tới một biến. Một hàm cấp cao là một cái có thể lấy một hoặc nhiều hàm hạng nhất như các đối số. Nó cũng có thể trả các hàm như các kết quả, cho một hàm khả năng áp dụng các hàm tới các đối số của nó từng cái một. Điều này rất hữu ích trong làm mã cả linh hoạt và đơn giản hơn. Nó khuyến khích tạo các hàm nhỏ hơn chăm sóc chỉ một mảnh một công việc lớn hơn, làm cho khả năng bảo trì tuyệt vời cũng vậy.</p>
+<h4>Đánh giá lập trình hàm</h4>
+<p>Theo cùng cách bạn thực hiện các nhiệm vụ hết lần này tới lần khác mỗi ngày, lập trình hàm xử lý các hàm được dùng để thực thi các nhiệm vụ này như các công dân chính. Một số lợi ích lặp lại bao gồm làm các chương trình dễ hiểu hơn cho lập trình viên cũng như rút ngắn các chương trình. Một số nhược điểm lập trình hàm là phải di chuyển dữ liệu qua các hàm, triển khai hiệu quả khó (nhưng không không thể), và các mảng mới phải được tạo khi dữ liệu trong một yếu tố được thay đổi.</p>
+<h3>Lập trình hướng đối tượng</h3>
+<p>Một số ngôn ngữ mệnh lệnh được coi là hướng đối tượng, và hầu hết các HLL hiện đại hỗ trợ mô hình này tới một mức độ nào đó. Đặc điểm cơ bản của nó là thiết kế phần mềm quanh khái niệm một lớp, là bản thiết kế các đối tượng được xây dựng từ đó. Xây dựng một đối tượng được biết như khởi tạo hoặc xây dựng một trường hợp một lớp. Các đối tượng được tạo từ các thuộc tính (các đặc điểm) và hành vi (các phương pháp hoặc hàm).</p>
+<p>Ba nguyên tắc chính OOP là đóng gói, kế thừa và đa hình, cung cấp một khả năng rất cao trừu tượng. Với đóng gói, các thuộc tính và hành vi các lớp và đối tượng tự chứa và đi cùng chúng trong suốt tuổi thọ của chúng. Nó cũng có nghĩa là triển khai nội bộ bị ẩn từ bên ngoài lớp hoặc đối tượng. Trong kế thừa, các đối tượng lấy các thuộc tính chỉ định từ các tổ tiên của chúng. Một ví dụ là một đối tượng Dog kế thừa từ một đối tượng cha Animal. Đa hình có nghĩa là các hành vi được kế thừa có thể thực hiện theo các cách khác nhau phụ thuộc vào ngữ cảnh của chúng. Một Dog là một đối tượng Animal và tạo tiếng ồn. Một Snake cũng là một đối tượng Animal tạo tiếng ồn — một tiếng ồn khác.</p>
+<p>Mức độ một HLL phù hợp tới các nguyên tắc này đo nó hướng đối tượng như thế nào. Java và C# hoàn toàn hướng đối tượng. C/C++ là một lai các đặc điểm thủ tục và đặc điểm OOP. Các ngôn ngữ như Python, JavaScript và PHP một phần gán tới các đặc điểm này. Do đó, chúng đôi khi được đề cập như dựa trên đối tượng.</p>
+<h4>Đóng gói</h4>
+<p>Các ngôn ngữ OOP chứa các tính năng để triển khai đóng gói; chúng tự chứa và cho phép ẩn dữ liệu. Các tính năng này bao gồm các quy tắc phạm vi, ví dụ, định nghĩa các biến và phương pháp trong các lớp và dùng các sửa đổi truy cập.</p>
+<p>Các ngôn ngữ hướng đối tượng thường có các hàm tạo, và một số có các hàm hủy hỗ trợ đóng gói. Một hàm tạo là một phương pháp chuyên biệt được gọi để khởi tạo đối tượng. Rất thường, các hàm tạo có các tham số có thể được dùng để khởi tạo các giá trị các thuộc tính với các đối số được truyền tới chúng để các biến không được truy cập trực tiếp hoặc gán tới. Một hàm hủy được dùng để phá hủy đối tượng đã khởi tạo và phục hồi bộ nhớ của nó như trong C++. Java và các HLL hiện đại có một chương trình chạy nền cho thu gom rác tự động phá hủy các đối tượng và phục hồi bộ nhớ khi không còn bất kỳ tham chiếu nào tới chúng trong mã.</p>
+<p>Chúng cũng sử dụng việc dùng các phương pháp để cả đặt và trả các giá trị trong các biến để chúng không được truy cập trực tiếp. Ẩn dữ liệu được cho phép thêm trong một số HLL hiện đại như Java. Điều này tham gia một quá trình chạy nền cho thu gom rác tự động phá hủy các đối tượng và phục hồi bộ nhớ khi không còn bất kỳ tham chiếu nào tới chúng trong mã.</p>
+<p>Ẩn dữ liệu là một trong các mục tiêu chính OOP rơi dưới đóng gói. Mục đích của nó là giải quyết các chi tiết triển khai trong một lớp hoặc đối tượng không liên quan tới người dùng lớp hoặc đối tượng. Họ chỉ cần biết cách dùng chúng; do đó, các chi tiết bị ẩn và cung cấp chỉ điều cần thiết trong giao diện công cộng của nó.</p>
+<p>Hầu hết các ngôn ngữ OOP có các từ khóa public và private. Chúng được dùng để đánh dấu khả năng hiển thị và truy cập tới các thuộc tính và phương pháp bởi các khu vực mã bên ngoài mã lớp chính nó. Chúng ta gọi chúng các sửa đổi truy cập. Một thành viên là một thuộc tính hoặc phương pháp được đóng gói trong một lớp hoặc đối tượng. Một thành viên công cộng là một phần giao diện công cộng, và một thành viên riêng bị ẩn. Mã Java sau là một định nghĩa lớp rút gọn trình diễn khái niệm:</p>
+<pre>public class Rectangle {
+   // attributes
+   private double length;
+   private double width;
+   // constructors
+   public Rectangle(double length, double width) {
+      . . . . .
+   }
+   // methods
+   public double getLength() {
+      return length;
+   }
+   . . . . .
+   public double getArea() {
+      . . . . .
+   }
+}</pre>
+<p>Lớp chính nó công cộng, cấp truy cập tới nó và nội dung của nó. Các thuộc tính đều riêng, không một phần giao diện công cộng. Trong ngữ cảnh này, nhà thiết kế đã quyết định không cho phép truy cập trực tiếp tới các thuộc tính này từ bên ngoài. Thay vào đó, chúng được truy cập bởi các phương pháp công cộng, một số chúng không được cho thấy. Các phương pháp chúng ta sử dụng, gọi là getters và setters, có thể trình bày dữ liệu của chúng ta tới thế giới bên ngoài theo bất kỳ cách nào chúng ta chọn. Phương pháp có thể được mô tả như một phương pháp tiện ích có thể cung cấp công cộng dữ liệu hữu ích để họ không phải tính nó chính mình.</p>
+<h4>Kế thừa</h4>
+<p>Hình 7.21 minh họa triển khai kế thừa đơn, phương pháp luận được dùng bởi hầu hết các HLL OOP hiện đại. Các lớp và đối tượng có thể kế thừa từ chỉ một cha.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0fbcbf8addfa956c3db3c4bd07e1dc3277204de2" alt="Screenshot of single inheritance." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.21 Sơ đồ UML này cho thấy kế thừa đơn trong Java. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Chúng ta đề cập lớp cha như lớp cha trong một mối quan hệ kế thừa và các lớp con như một lớp con chứa các thuộc tính và phương pháp lớp cha của nó. Trong minh họa này, mọi thuộc tính Vehicle được kế thừa bởi Car và các lớp con khác với cùng các sửa đổi truy cập chính xác. Điều tương tự đúng mọi phương pháp.</p>
+<p>Chỉ C++ triển khai kế thừa đa, kế thừa các thuộc tính và phương pháp nhiều hơn một cha. Khái niệm này cực kỳ lộn xộn và có thể gây các vấn đề chính trong triển khai. Một ví dụ là nơi cả hai cha có một phương pháp cùng tên và nó không thể được chỉ định cái nào được kế thừa hoặc ghi đè. Để triển khai hành vi được chia sẻ từ nhiều lớp cha, Java đã giới thiệu giao diện, có thể được triển khai trong C++ để giải quyết các vấn đề kế thừa đa.</p>
+<p>Một giao diện giống một định nghĩa lớp, nhưng nó là một bộ chỉ các phương pháp. Các phương pháp này được xây dựng như các phương pháp trừu tượng. Một phương pháp trừu tượng được khai báo không có một khối mã cho triển khai. Một lớp có thể dùng một hoặc nhiều giao diện. Điều sau là một định nghĩa lớp Java sử dụng một giao diện:</p>
+<pre>public class Rectangle implements geometryMath{ }</pre>
+<p>Giao diện hoạt động như một hợp đồng với lập trình viên. Nếu lập trình viên khai báo rằng một lớp triển khai một giao diện, yêu cầu rằng lớp cung cấp mã triển khai cho các hàm tạo mọi giao diện. Một ghi đè định nghĩa một phương pháp khác với cùng tên và sửa đổi chữ ký của nó. Ghi đè tạo một trường hợp cụ thể điều đã là một phương pháp trừu tượng trong giao diện. Các giao diện xuất hiện trong Java, C#, Go, hoặc Ruby, và là cách tiếp cận chi phối, thay thế kế thừa đa thực sự.</p>
+<h4>Đa hình</h4>
+<p>Tính năng OOP trong đó các phương pháp được kế thừa có thể thực hiện theo các cách khác nhau trong các lớp con khác nhau tùy thuộc vào ngữ cảnh của chúng được gọi là đa hình. Điều này được triển khai ghi đè các phương pháp kế thừa trong một lớp con hoặc những cái trong một giao diện triển khai. Trong sơ đồ UML, hành vi khởi chạy một ô tô rất khác từ cái của một thuyền buồm hoặc một tàu tên lửa. Hành vi kết quả phụ thuộc vào ngữ cảnh vì nó không được đặt tại thời gian biên dịch. Thay vào đó, thời gian chạy quyết định làm gì khi nó gặp một đối tượng dựa trên lớp của nó. Hành vi biến hình và sản xuất các kết quả khác nhau cho cùng các cuộc gọi phương pháp tùy thuộc vào đối tượng trong tay, là ràng buộc phương pháp động hoặc ràng buộc muộn, có nghĩa là mọi phương pháp được giải quyết động tại thời gian chạy, không bởi trình biên dịch.</p>
+<h4>Đánh giá OOP</h4>
+<p>Ghi nhớ rằng một số ngôn ngữ như Java và C# hoàn toàn hướng đối tượng; một số như C++ là các lai thủ tục và hướng đối tượng, và một số trên đường hướng tới hướng đối tượng hoàn chỉnh như JavaScript, PHP và Python. Bất kỳ đánh giá nào mô hình hướng đối tượng phải được thực hiện trong ngữ cảnh nơi một ngôn ngữ cụ thể ở trên thang hướng đối tượng.</p>
+<p>Các lợi thế OOP:</p>
+<ul><li>Trừu tượng mạnh với khả năng tái sử dụng mã hiệu quả</li><li>Năng suất phát triển phần mềm và khả năng bảo trì cải thiện</li><li>Phát triển phần mềm nhanh hơn, vì vậy chi phí phát triển thấp hơn vì nó rất hiệu quả cho phát triển song song</li><li>Thích ứng tốt tới song song, nơi các chương trình có thể có nhiều hơn một phần mã chạy đồng thời</li><li>Phần mềm nhất quán hơn — ràng buộc phương pháp động sản xuất đa hình là một mệnh lệnh các lớp con triển khai cùng hành vi với các khác biệt</li></ul>
+<p>Các bất lợi OOP:</p>
+<ul><li>Đường cong học tập dốc để thành thạo OOP</li><li>Tạo chương trình có thể phức tạp</li><li>Thực thi chậm hơn do nhiều hướng dẫn được tạo hơn bởi trình biên dịch</li></ul>
+<h3>Tính đồng thời và lập trình song song</h3>
+<p>Một tiến trình, hay luồng, là một ngữ cảnh thực thi hoạt động, có nghĩa là nó là một khối mã thực thi. Khả năng một ứng dụng đa nhiệm được gọi là tính đồng thời. Khi một ứng dụng có thể đa nhiệm, nó có thể xử lý nhiều hơn một nhiệm vụ cùng lúc. Đó là trường hợp các thực thi của chúng chồng chéo trong thời gian. Trong tính đồng thời chúng ta có ảo tưởng thực thi đồng thời. Một CPU đơn lõi chỉ có thể chạy một nhiệm vụ tại một thời điểm trong khi bộ xử lý nhanh chóng chuyển giữa các tiến trình đồng thời, vì vậy tạo ảo tưởng. Chúng ta đề cập đơn vị thực thi như một luồng điều khiển vì bộ xử lý đang kiểm soát luồng nào đang thực thi tại một thời gian chỉ định.</p>
+<p>Trong song song, các chương trình có thể có nhiều hơn một luồng điều khiển chạy cùng lúc. Điều này có thể chỉ nếu chúng ta có nhiều hoặc các bộ xử lý đa lõi cho phép chúng ta sản xuất thực thi đồng thời. Chúng ta phải lập trình cho cả tính đồng thời và song song theo cùng cách vì logic thực thi giống, chỉ phần cứng vật lý khác. Quá trình mã hóa cho các môi trường này là lập trình đồng thời hoặc lập trình song song trong đó một luồng có thể được nghĩ như một trừu tượng một bộ xử lý vật lý.</p>
+<h4>Các điều kiện đua</h4>
+<p>Khi điều kiện một chương trình và các hành vi của nó không được đồng bộ hóa, một điều kiện đua xảy ra. Các điều kiện đua đều về thời gian vì các bất thường có thể xảy ra khi chúng ta không biết tiến trình nào sẽ hoàn thành trước hoặc phần nào chương trình hiện đang thực thi. Chúng ta có thể thực thi kiểm soát trên khi một tiến trình tạm dừng hoặc kết thúc trong kịch bản chạy cho tới khi bị chặn nơi một số cơ chế tạm dừng một luồng. Tình huống này không luôn là một cái tiêu cực; các điều kiện đua đôi khi có thể tích cực bằng cách cho phép đa luồng cạnh tranh không kiểm tra cho sự chú ý bộ xử lý.</p>
+<p>Trong nhiều tình huống đa nhiệm chúng ta muốn tránh các điều kiện đua và thực thi một mức độ kiểm soát thực thi; nói cách khác, chúng ta muốn đồng bộ hóa các luồng trong hoặc các tình huống xen kẽ hoặc song song.</p>
+<h4>Đồng bộ hóa</h4>
+<p>Xây dựng hợp tác giữa các luồng thực thi, hay đồng bộ hóa, thường được xử lý bằng cách trước tiên xác định các đoạn mã nào tạo một mục quan trọng. Một mục quan trọng là một khối mã ảnh hưởng các kết quả tính đồng thời hoặc song song. Một ví dụ đơn giản có thể là một chương trình nhân viên trong đó một hàm đồng thời tính lương nhân viên và một cái khác in phiếu lương. Hàm in không thể tiến tới đặt số tiền trên phiếu cho tới khi hàm tính toán trả số tiền. Các tình huống khác cần việc dùng các mục quan trọng như sau:</p>
+<ul><li>Khi nhiều luồng cần truy cập tới bộ nhớ hoặc tài nguyên chia sẻ và thời gian truy cập có thể quan trọng tới kết quả cuối cùng</li><li>Các thời điểm khi các tiến trình cần giao tiếp với nhau để tiến, thường được triển khai như truyền thông điệp giữa các tiến trình</li><li>Các trường hợp nơi mọi tiến trình đồng thời phải hoàn thành trước khi thực thi chương trình tiến</li><li>Các trường hợp nơi một hoặc nhiều tiến trình cần một số kết quả từ một tiến trình khác</li></ul>
+<p>Như hiển thị trong Hình 7.22, khi các tiến trình chạy theo một thứ tự yêu cầu, đồng bộ hóa đang xảy ra.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cf9185c2c443dfb1011692d937e07a47331c3549" alt="Illustration of four threads leading to a Critical Section." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.22 Khi nhiều luồng tìm truy cập tới một mục quan trọng, chúng cần đồng bộ hóa. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Vì mục tiêu là tránh các điều kiện đua tiêu cực, chúng ta không muốn đồng bộ hóa quá mức vì nó làm giảm mức độ song song chúng ta cần cho hiệu năng.</p>
+<h4>Triển khai đồng bộ hóa</h4>
+<p>Đồng bộ hóa phải được triển khai cẩn thận để tránh các tình huống đồng bộ hóa chính nó có thể gây:</p>
+<ul><li>đói: khi một tiến trình phải chờ để vào một mục quan trọng, nhưng các tiến trình khác độc quyền mục, và tiến trình chờ không nhận thời gian bộ xử lý.</li><li>chờ bận: khi một tiến trình liên tục nhìn để thấy liệu nó có truy cập tới một mục quan trọng, lấy thời gian bộ xử lý từ mọi tiến trình.</li><li>bế tắc: khi nhiều luồng cần một mục quan trọng đang bị độc quyền bởi một trong các tiến trình.</li></ul>
+<p>Java được biết cho triển khai mạnh đồng bộ hóa của nó. Khi được đánh dấu như synchronized, đảm bảo rằng nó chỉ có thể có một luồng thực thi trong nó cùng lúc. Bất kỳ luồng khác nào cố vào phương pháp hoặc khối mã bị chặn cho tới khi xảy ra chạy thoát phương pháp hoặc khối. Mã Java sau cho thấy cú pháp dùng từ khóa trên một phương pháp:</p>
+<pre>public synchronized void calcAverage() {
+   // all of the method code
+}</pre>
+<p>Một phương pháp đồng bộ hóa được phối hợp trên đối tượng sở hữu phương pháp. Trong OOP mỗi trường hợp đối tượng có thể có đồng bộ hóa của riêng nó. Ví dụ, chúng ta có thể có một lớp Car sở hữu một phương pháp gọi là start(). Mỗi trường hợp ô tô chúng ta xây dựng có bản sao của riêng nó phương pháp; do đó, nếu chúng ta đang khởi động một ô tô, không tiến trình khác nào có thể khởi động ô tô cụ thể đó. Nhưng nếu chúng ta có nhiều hơn một ô tô, một cái khác có thể được khởi động đồng thời.</p>
+<p>Mã Java sau cho thấy cú pháp dùng từ khóa trên một khối mã trong một phương pháp:</p>
+<pre>synchronized (this) {
+   // critical section
+}</pre>
+<p>Mã này sẽ thực thi chính xác như nếu nó đã là một phương pháp đồng bộ hóa. Từ khóa này đề cập đối tượng hiện tại, vì vậy mã này cũng đang đồng bộ hóa trên đối tượng sở hữu khối mã. Cách dùng này cung cấp nhiều độ chi tiết và thời gian thực thi hiệu quả hơn.</p>
+<p>Một công cụ mạnh khác cho đồng bộ hóa trong Java là khai báo một toàn bộ lớp như một luồng, có nghĩa là toàn bộ lớp trong một luồng thực thi duy nhất. Có hai cách để làm điều này. Đầu tiên là có lớp kế thừa từ lớp Thread từ API Java:</p>
+<pre>public class SomeThread extends Thread { }</pre>
+<p>Cách khác là có lớp triển khai một giao diện từ API:</p>
+<pre>public class SomeThread implements Runnable { }</pre>
+<p>Hoặc phương pháp luận này cung cấp truy cập tới các phương pháp hữu ích lớp Thread được kế thừa và có thể được ghi đè để hỗ trợ tình huống cụ thể. Giao diện tạo một hợp đồng với lập trình viên để triển khai các phương pháp này để hỗ trợ nhiệm vụ cụ thể.</p>
+<p>Một đối tượng Thread được kiểm soát bởi một trình lập lịch dựa trên ưu tiên. Một số phương pháp quan trọng nhất tại sự xử lý lập trình viên như sau:</p>
+<ul><li>start(): làm luồng bắt đầu thực thi</li><li>yield(): nói trình lập lịch luồng rằng luồng hiện tại sẵn sàng nhường kiểm soát của nó</li><li>sleep(int time): làm luồng hiện đang chạy tạm thời ngủ đông cho một số mili giây chỉ định</li><li>setPriority(int priority): thay đổi ưu tiên luồng hiện tại</li><li>join(int time): chờ các mili giây chỉ ra trước khi ra lệnh luồng chết</li></ul>
+<h3>Các khái niệm trong thực hành</h3>
+<h4>HLL nào làm việc tốt nhất?</h4>
+<p>Các HLL hiện đại kết hợp một loạt các mô hình lập trình để làm dễ dàng hơn giải quyết các vấn đề trong các miền và ngành khác nhau. Hai mô hình chúng ta đã nghiên cứu là lập trình hướng đối tượng và tính đồng thời.</p>
+<p>Nhu cầu một mô hình hướng đối tượng có thể được quyết định bởi nhu cầu một mức độ cao khả năng trừu tượng. Các lý do khác bao gồm năng suất cải thiện trong phát triển phần mềm, chi phí, khả năng mở rộng và khả năng bảo trì.</p>
+<p>OOP cũng thích ứng tốt tới song song, là một mô hình khác để cân nhắc. Một nhu cầu tốc độ có thể yêu cầu lựa chọn một HLL hỗ trợ tính đồng thời và/hoặc song song tốt. Có thể là trường hợp ứng dụng chúng ta xây dựng yêu cầu cả hai.</p>
+<p>Chúng ta có các lựa chọn, phổ biến nhất trong chúng là C++, Java và C#. Thu hẹp các lựa chọn của chúng ta hữu ích và đặt chúng ta trong một vị trí tuyệt vời để kiểm tra mỗi cái để thực hiện một quyết định thông tin tốt.</p>
+<p>Đôi khi OOP mong muốn, nhưng tính đồng thời có thể không. Điều này sẽ xảy ra khi lập trình các hệ điều hành như Windows với C++. Nó có một UI hướng đối tượng, nhưng nó cũng phải thao tác các yếu tố máy trực tiếp. Trong trường hợp này tính đồng thời có thể không mong muốn, vì vậy một số mô-đun nên được lập trình không có tính đồng thời bằng cách mã hóa chúng trong chỉ các khía cạnh C của ngôn ngữ.</p>
+<h3>Lập trình với các ngôn ngữ kịch bản</h3>
+<p>Các ngôn ngữ kịch bản có gốc của chúng trong kịch bản shell, ban đầu được đề cập như nối cùng nhau một nhóm các lệnh để thực hiện các nhiệm vụ trên các giao diện người dùng các hệ điều hành khác nhau như tiền GUI, Unix DOS và CPM. Các hệ điều hành hiện đại vẫn cung cấp cơ sở này trong các chương trình như Windows PowerShell. Bạn có thể nối cùng nhau một nhóm các lệnh để thực hiện các nhiệm vụ, hoặc trực tiếp trên thiết bị đầu cuối hoặc hiệu quả hơn trong các tệp hàng loạt các shell có thể thực thi. Các tệp hàng loạt được tạo trong một trình chỉnh sửa văn bản để chứa kịch bản. Chúng thường có một phần mở rộng tệp shell có thể nhận ra, chẳng hạn như backup.bat, có thể chứa các lệnh để sao lưu một máy tính MS-DOS. Các ngôn ngữ này được thông dịch tại thời gian chạy và không được biên dịch.</p>
+<p>Các ngôn ngữ kịch bản sớm bao gồm những điều sau:</p>
+<ul><li>Trình thông dịch lệnh MS-DOS</li><li>Unix: trình thông dịch dòng lệnh tiêu chuẩn khi chạy shell Bourne Unix</li><li>Microsoft PowerShell: được dùng cho tự động hóa và quản lý cấu hình trên các hệ thống Windows</li></ul>
+<p>Hầu hết các ngôn ngữ kịch bản HLL của chúng ta được dùng hôm nay tiến hóa từ những cái này, đặc biệt cho lập trình Web. Hình 7.23 cũng minh họa một số ngôn ngữ này.</p>
+<ul><li>Perl là một ngôn ngữ kịch bản cũ hơn chủ yếu được dùng cho kịch bản web dùng Giao Diện Cổng Chung (CGI), một đặc tả ngành cho giao tiếp máy chủ web với các trình duyệt web. Hai thực thể khác nhau cần các quy tắc qua đó “nói” với nhau, được biết như các giao thức như HTTP. Perl chủ yếu đã được thay thế bởi PHP, ASP.NET và các ngôn ngữ kịch bản máy chủ web khác.</li><li>Python là một HLL mục đích chung cho cả lập trình cốt lõi và web.</li><li>JavaScript là một ngôn ngữ kịch bản web mục đích chung gần như phổ quát. Nó ban đầu tập trung vào các trình duyệt web phía trước và giờ lấy một lượng lớn thị phần trên các máy chủ phía sau với phiên bản ES6 mới hơn.</li><li>PHP là một ngôn ngữ kịch bản cấp rất cao cho các máy chủ web độc lập nền tảng.</li></ul>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/efcaa9c54569531882c97df15d281061fab43566" alt="Illustration of Scripting language divided into Client side (Ajax, Java Script, JQuery, VB Script) and Server side (ASP, Java Script, JSP, Perl, Python, Ruby)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.23 Các ngôn ngữ kịch bản có thể được phân loại thêm bởi liệu chúng ở phía khách hàng hoặc phía máy chủ. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Các kịch bản Giao Diện Cổng Chung là cơ chế gốc cho kịch bản web phía máy chủ. Một kịch bản Giao Diện Cổng Chung (CGI) là một chương trình thực thi cư trú trong một thư mục đặc biệt được biết tới chương trình quản lý máy chủ web. Khi một khách hàng yêu cầu một địa chỉ web được biết như một Chỉ Báo Tài Nguyên Thống Nhất (URI), máy chủ thực thi chương trình và xuất HTML tới một màn hình có thể đọc bởi trình duyệt, hiển thị nó tới một người dùng. Ví dụ, khi bạn thực hiện một mua trực tuyến, máy chủ web khởi chạy nhiều kịch bản đằng sau hậu trường để thu thập thông tin sản phẩm, hình ảnh và giá. Hầu hết các trang web dùng các màn hình tải để cho phép một hoặc nhiều ngôn ngữ kịch bản. Mặc dù được dùng rộng rãi, các kịch bản CGI có vài bất lợi, với chính là các thời gian tải chậm bởi các trang web do phải khởi chạy mỗi kịch bản như một chương trình tách biệt.</p>
+<p>Một kịch bản phía máy chủ chạy trên một máy chủ trong miền một nhà thiết kế web và nói chung nhanh hơn một kịch bản CGI do khả năng của nó biên dịch trong thời gian thực; do đó, trong PHP, Python, Ruby và JavaScript ES6 phía sau, khách hàng chỉ thấy HTML tiêu chuẩn.</p>
+<p>Một kịch bản phía khách hàng chạy trên một máy tính khách hàng, thường dưới kiểm soát một trình duyệt web và cần một trình thông dịch trên máy khách hàng. Các kịch bản phía khách hàng thường dùng một kịch bản nhúng trong đó một ngôn ngữ được nhúng trong ngôn ngữ khác. Một ví dụ thường xuyên là JavaScript nhúng trong HTML. JavaScript cho các tính năng tương tác trên một trang web gần như tiêu chuẩn phổ quát. Microsoft sản xuất một ngôn ngữ gọi là TypeScript là một siêu tập JavaScript. Nó là một ngôn ngữ biên dịch tạo JavaScript. Nó có các lợi thế là định kiểu mạnh và có các tính năng OOP mạnh hơn. Nó có thể được dùng trên phía trước và phía sau, mặc dù nó không phổ biến như JavaScript ES6 ở phía máy chủ.</p>
+<p>Cả các ngôn ngữ phía khách hàng và phía máy chủ như JavaScript và PHP có thể được nhúng vào mã HTML với các yếu tố nhúng. Một yếu tố nhúng là một chương trình được thiết kế để chạy trong một số chương trình khác như HTML. Ở phía khách hàng, chúng ta nhúng JavaScript vào các yếu tố &lt;script&gt; HTML và một trình duyệt gọi trình thông dịch JavaScript khi nó gặp một cái. Ở phía máy chủ, chúng ta có thể nhúng PHP theo cùng cách với một số quy tắc. Kịch bản phải được cài đặt trên máy chủ và phải có một phần mở rộng tệp .php.</p>
+<h3>Liên kết tới học tập</h3>
+<p>Lập trình hướng đối tượng đã trở thành một lực lượng khổng lồ trong xây dựng hiện đại các ứng dụng phức tạp. Có nhiều ngôn ngữ để chọn, và giới thiệu này tới lập trình hướng đối tượng là một tham chiếu tuyệt vời để có khi chọn một HLL.</p>
+</div>
+
+<div><h2>7.4 Triển khai ngôn ngữ lập trình</h2>
+<h3>Mục tiêu học tập</h3><p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Thảo luận cách xây dựng và chạy các chương trình được viết trong các HLL khác nhau</li><li>Mô tả công việc một triển khai quản lý thời gian chạy HLL</li><li>Liệt kê và giải thích các phương pháp tối ưu hóa HLL khác nhau áp dụng tới các chương trình</li></ul>
+<p>Để triển khai các chương trình bạn tạo, bạn phải dùng một quá trình để tạo mã máy từ mã nguồn. Như đã thảo luận trước đó, các phương pháp chính triển khai các ngôn ngữ lập trình là biên dịch, thông dịch thuần túy và triển khai lai. Đây là các quá trình phức tạp tốt nhất học theo giai đoạn. Có các khác biệt giữa một trình biên dịch và một trình thông dịch, như được cho thấy trong Bảng 7.9.</p>
+<table><tr><th>Trình biên dịch</th><th>Trình thông dịch</th></tr>
+<tr><td>Quét và dịch toàn bộ mã nguồn cùng lúc</td><td>Quét và dịch mã nguồn từng dòng một</td></tr>
+<tr><td>Mất một lượng thời gian tương đối lớn để quét và dịch</td><td>Mất một lượng thời gian tương đối nhỏ để quét và dịch nhưng có một thời gian thực thi tổng thể dài hơn</td></tr>
+<tr><td>Luôn tạo một mã đối tượng trung gian và sẽ cần liên kết thêm, vì vậy sẽ cần nhiều bộ nhớ hơn</td><td>Không tạo một mã trung gian vì vậy rất hiệu quả về bộ nhớ của nó</td></tr>
+<tr><td>Tạo bất kỳ thông điệp lỗi nào chỉ sau khi nó quét chương trình hoàn chỉnh</td><td>Dịch và thực thi chương trình cho tới khi một lỗi được gặp, sau đó nó dừng làm việc</td></tr></table>
+<h3>Tiền xử lý</h3>
+<p>Quá trình duy nhất lấy mã nguồn lập trình viên tạo và biến đổi nó thành một ngôn ngữ khác được gọi là biên dịch. Tóm lại, nó là hiển thị từ một ngôn ngữ thành ngôn ngữ khác và bao gồm một phá cấu trúc đầu vào, và sản phẩm của nó có thể là ngôn ngữ máy. Biên dịch hiện đại thường bắt đầu với tiền xử lý, một bước trong đó mã nguồn được thao tác để sẵn sàng nó cho giai đoạn biên dịch. Một số hành động bộ tiền xử lý có thể thực hiện như sau:</p>
+<ul><li>Loại bỏ bất kỳ bình luận và khoảng trắng nào</li>
+<li>Thực thi một chỉ thị bộ tiền xử lý, mô tả các tài nguyên chương trình cần để biên dịch, thường các tệp để chèn vào mã nguồn. Bộ tiền xử lý C/C++ cung cấp một ví dụ tốt. Chỉ thị #include của C/C++ xử lý một loạt các tệp chẳng hạn như các tệp tiêu đề hoặc tiêu chuẩn chứa các định nghĩa các đối tượng và hàm từ API sẽ được dùng trong chương trình. Nó cũng có thể chăm sóc các tệp hoặc mô-đun định nghĩa người dùng. Chỉ thị #define của C/C++ đặt tên một mảnh mã cho bộ tiền xử lý thay thế mỗi lần nó thấy tên. Chỉ thị #ifdef của C/C++ nói trình biên dịch bao gồm một mảnh mã chỉ định trong biên dịch tùy thuộc vào một số điều kiện.</li>
+<li>Chỉ thị #include của C/C++ xử lý một loạt các tệp chẳng hạn như các tệp tiêu đề hoặc tiêu chuẩn chứa các định nghĩa các đối tượng và hàm từ API sẽ được dùng trong chương trình. Nó cũng có thể chăm sóc các tệp hoặc mô-đun định nghĩa người dùng.</li>
+<li>Chỉ thị #define của C/C++ đặt tên một mảnh mã cho bộ tiền xử lý thay thế mỗi lần nó thấy tên.</li>
+<li>Chỉ thị #ifdef của C/C++ nói trình biên dịch bao gồm một mảnh mã chỉ định trong biên dịch tùy thuộc vào một số điều kiện.</li>
+<li>Các nhiệm vụ khác bao gồm tiền xác định các cấu trúc cấp cao chẳng hạn như các vòng lặp và hàm.</li></ul>
+<h3>Biên dịch</h3>
+<p>Các giai đoạn biên dịch được nhóm thành ba giai đoạn thường được thực thi trong ba lượt qua mã nguồn đã tiền xử lý:</p>
+<ul><li>phía trước chịu trách nhiệm cho phân tích mã nguồn</li><li>phía giữa chịu trách nhiệm cho thực hiện các tối ưu hóa mã</li><li>phía sau (hoặc trình tạo mã) chịu trách nhiệm cho sản xuất mã đích</li></ul>
+<h4>Cấu trúc trình biên dịch phía trước</h4>
+<p>Phía trước chịu trách nhiệm cho phân tích mã nguồn cho cú pháp, ngữ nghĩa và các nhiệm vụ khác. Phần đầu tiên quá trình này là phân tích từ vựng, chuyển đổi các chuỗi ký tự mã nguồn thành các token. Đây là các chuỗi các ký hiệu nguyên tử có thể nhận ra trình biên dịch làm dễ dàng hơn nhiều cho các bước tiếp theo nhận ra chúng.</p>
+<p>Quá trình tiến tới phân tích cú pháp, thường được đề cập như phân tích hoặc đọc mã để đảm bảo nó phù hợp với các quy tắc cú pháp của ngôn ngữ. Điều này được thực hiện để kiểm tra khả năng phù hợp logic bằng cách chia mã thành các phần tách biệt.</p>
+<p>Bước tiếp theo là phân tích ngữ nghĩa, là khám phá ý nghĩa trong mã. Nó chăm sóc kiểm tra kiểu trong các ngôn ngữ định kiểu mạnh. Nó cũng thực hiện ràng buộc, liên kết các tham chiếu biến và hàm với các khai báo và định nghĩa của chúng. Trình biên dịch chạy một phân tích ngữ nghĩa tĩnh quan tâm chính nó chỉ với mã nguồn không kiểm tra các đầu vào.</p>
+<p>Phân tích ngữ nghĩa không thể tìm ra mọi ý nghĩa trong mã. Nhiều ngôn ngữ cũng dùng ràng buộc động (ràng buộc muộn) trì hoãn ràng buộc các yếu tố nhất định chẳng hạn như các đối tượng và phương pháp cho tới thời gian chạy. Điều này đặc biệt đúng các ngôn ngữ OOP hỗ trợ kế thừa và đa hình. Một số quá trình, chẳng hạn như khi một mảng đi ra khỏi giới hạn, sẽ không được biết cho tới thời gian chạy, và là một phần ngữ nghĩa động chương trình.</p>
+<p>Phân tích ngữ nghĩa kết luận với tạo và quản lý bảng ký hiệu, một cấu trúc dữ liệu được dùng để kết nối mỗi ký hiệu với thông tin cần thiết chẳng hạn như kiểu dữ liệu, phạm vi và vị trí bộ nhớ.</p>
+<h4>Cấu trúc trình biên dịch phía giữa</h4>
+<p>Công việc chính giai đoạn phía giữa biên dịch là tối ưu hóa, sản xuất điều sẽ cần thiết để tạo mã chạy nhanh nhất và hiệu quả nhất có thể. Các thuộc tính thường được tối ưu hóa là thời gian thực thi và không gian (dùng bộ nhớ). Hình 7.24 nêu quá trình này.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6c09f10d8b7e02b48ea4392e3eabf07a077eeb5c" alt="Process: Source code, Front end, Middle end, Back end, Machine code. Optimization process table. Columns: Middle End &#xE2;&#x80;&#x93; empty; Task (Optimization, Transforms), Goal (improve code and analyze and rewrite code)." loading="lazy" style="max-width:100%;height:auto"/>    
+    <figcaption>Hình 7.24 Tối ưu hóa mã là giai đoạn giữa phía trước và phía sau quá trình biên dịch. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h4>Dạng trung gian</h4>
+<p>Kết quả được tạo sau phân tích ngữ nghĩa khi chương trình vượt qua mọi kiểm tra được gọi là dạng trung gian (IF). Bản chất IF thường được chọn cho độc lập máy và dễ tối ưu hóa. Các IF thường giống mã máy cho một số máy lý tưởng tưởng tượng. Một ví dụ là mã được quản lý được nhắm để chạy dưới một môi trường thời gian chạy cụ thể. Điều này đúng C# và các ngôn ngữ Microsoft.net khác. Chúng được thiết kế để chạy dưới CLR của nó, quản lý thực thi các ngôn ngữ .NET của Microsoft. Trong trường hợp này, mục đích là cho phép mã từ các ngôn ngữ khác nhau làm việc tốt cùng nhau tại thời gian thực thi.</p>
+<h3>Công nghệ trong cuộc sống hàng ngày</h3>
+<h4>Các HLL và dữ liệu lớn</h4>
+<p>Có một nhu cầu tăng trưởng để xử lý các lượng lớn dữ liệu “lớn” để thu thập các hiểu biết trong thời gian thực về cách tốt nhất một doanh nghiệp có thể phục vụ khách hàng của nó. Điều này được gọi là phân tích dữ liệu, phân tích tính toán hệ thống dữ liệu hoặc thống kê. Netflix dùng kỹ thuật này như một phương tiện nó có thể lên kế hoạch quảng cáo nhắm mục tiêu của nó. Về cơ bản, Netflix giám sát các loại phim nào khách hàng của nó thường xem và thu thập dữ liệu liên quan nó dùng để mang vào các phim mới và quảng cáo chúng tới khách hàng của nó. Điều này đã dẫn tới một dùng tăng các khung xử lý đồng thời/song song cho phép lập trình đồng thời. Sự phổ biến đã làm các ngôn ngữ như Python nhận nhiều sự chú ý cho phân tích dữ liệu lớn. Thực hiện một số nghiên cứu trên Python và cung cấp một ý kiến tài liệu tốt về các tính năng Python hỗ trợ điều này.</p>
+<h4>Cấu trúc trình biên dịch phía sau</h4>
+<p>Quá trình phía sau được biết như tạo mã, biến đổi mã tới ngôn ngữ đích hoặc đối tượng. Nó dùng dạng trung gian mã kết hợp với bảng ký hiệu để thực hiện điều này. Như đã nêu trước đó, mã sản xuất cuối cùng không nhất thiết ngôn ngữ máy. Trong các triển khai lai, chẳng hạn như trong Java và những cái khác, mã vẫn sẽ là một loại dạng trung gian và nó được để cho một quá trình khác biến nó thành mã máy, thường tại thời gian chạy.</p>
+<p>Tạo mã biên dịch thuần túy nói chung sản xuất giai đoạn này (và mọi giai đoạn biên dịch) trong khi cũng dựa vào bảng ký hiệu, là cấu trúc chịu trách nhiệm cho theo các định danh trong một chương trình và theo dõi công việc trình biên dịch. Một khi biên dịch hoàn chỉnh, trình gỡ lỗi có thể giữ bảng ký hiệu.</p>
+<p>Giai đoạn phía sau trình biên dịch cũng có thể thực hiện tạo mã độc lập máy. Mục đích điều này là cho phép một mảnh mã nguồn tạo các hướng dẫn sẽ chạy trên các nền tảng khác nhau không thay đổi chẳng hạn như Windows và Android. Java là một ví dụ tuyệt vời điều này, như được tham chiếu trong Hình 7.25.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/714bd0e7a34edec801a3098ca1ed9c7bb2accdff" alt="Illustration of Write once (Source code to Java compiler to Byte code) to Run anywhere (Java virtual machine (JVM) separating out to: Windows JVM, Linux JVM, Mac JVM, Android JVM)." loading="lazy" style="max-width:100%;height:auto"/>    
+    <figcaption>Hình 7.25 Trình biên dịch Java tạo mã byte từ mã nguồn. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Điều này sau đó có thể được chạy trong bất kỳ môi trường nào một JVM đã được xây dựng cho.</p>
+<h4>Biên dịch các ngôn ngữ thông dịch</h4>
+<p>Trong một số ngôn ngữ, các trình biên dịch hiện diện, nhưng chúng không thuần túy và chỉ thực hiện một biên dịch chọn lọc các mảnh, hoặc tiền xử lý, nguồn còn lại. Đôi khi trình biên dịch tạo mã xây dựng các kỳ vọng quanh các quyết định sẽ không được hoàn thành cho tới thời gian chạy. Nếu các giả định này đúng, mã chạy rất nhanh. Nếu không, một kiểm tra động trở lại trình thông dịch.</p>
+<h4>Biên dịch động và đúng lúc</h4>
+<p>Đôi khi một chương trình trì hoãn biên dịch cho tới phút cuối. Trong Java, một mã byte là một bộ hướng dẫn cho một máy ảo. Quá trình biên dịch đúng lúc (JIT) là khi mã trung gian, là giai đoạn dịch ngôn ngữ sản xuất một cấp độ mã giữa mã nguồn và mã đối tượng, nhận giai đoạn biên dịch cuối cùng của nó (hoặc thường thông dịch) ngay tại đầu thời gian chạy. Mã byte là định dạng tiêu chuẩn cho phân phối các chương trình Java tới bất kỳ nền tảng thời gian chạy nào chẳng hạn như Windows, macOS và Linux. Mã byte được thông dịch bởi một máy ảo Java (JVM) đã được triển khai bởi nhà sản xuất cụ thể cho nền tảng của họ. Vì có một JVM cho macOS nhưng không cho Mac IOS, Java không tương thích với iPhone.</p>
+<h4>Hợp ngữ</h4>
+<p>Hầu hết các trình biên dịch tạo ngôn ngữ hợp ngữ phải sau đó được xử lý bởi một trình hợp ngữ để tạo một tệp đối tượng. Quá trình chuyển đổi một ngôn ngữ hợp ngữ cấp thấp trình biên dịch thành ngôn ngữ máy máy tính có thể thực thi trong dạng nhị phân được gọi là hợp ngữ. Ngôn ngữ hợp ngữ là một ngôn ngữ cấp rất thấp có một tương ứng mạnh với ngôn ngữ máy nhưng vẫn có thể đọc bởi con người, như hiển thị trong Hình 4.7. Hợp ngữ sau biên dịch có một số lợi thế phân biệt, chẳng hạn như đẩy nhanh gỡ lỗi để ngôn ngữ dễ đọc hơn trong khi làm chia sẻ có thể giữa các trình biên dịch. Nó cũng cô lập trình biên dịch từ các thay đổi cần thiết trong định dạng các tệp ngôn ngữ máy; ví dụ, khi các chip máy tính thay đổi, chỉ trình hợp ngữ phải được thay đổi.</p>
+<p>Phần cứng một máy tính không triển khai bộ hướng dẫn cấp hợp ngữ; nó được chạy bởi trình thông dịch. Trình thông dịch được viết trong các hướng dẫn cấp thấp (vi mã hoặc phần sụn). Các mục này được chứa trong bộ nhớ chỉ đọc và được thực thi bởi phần cứng.</p>
+<h4>Liên kết</h4>
+<p>Các triển khai ngôn ngữ được dự định cho xây dựng các chương trình lớn hỗ trợ biên dịch tách biệt nơi các mảnh chương trình có thể được biên dịch và xây dựng độc lập. Một khi biên dịch hoàn chỉnh, các mảnh này gọi là các đơn vị biên dịch được nối lại bởi một trình liên kết.</p>
+<p>Một chức năng quan trọng trình liên kết là nối các mô-đun các thư viện biên dịch trước các chương trình con, chẳng hạn như những cái trong API ngôn ngữ hoặc các hàm định nghĩa người dùng biên dịch trước, vào chương trình cuối cùng để chúng có thể được biên dịch tách biệt. Nếu chương trình rút từ một thư viện, nó vẫn sẽ cần được liên kết. Thêm vào đó, một trình liên kết tĩnh sản xuất một tệp đối tượng thực thi bằng cách hoàn thành các nhiệm vụ của nó trước chương trình chạy, trong khi một trình liên kết động cho phép chương trình được mang qua tới bộ nhớ cho thực thi sau khi nó chạy.</p>
+<h3>Quản lý chương trình thời gian chạy</h3>
+<p>Hệ thống thời gian chạy đề cập bộ các thư viện triển khai ngôn ngữ phụ thuộc vào cho hoạt động đúng đắn. Trình biên dịch tạo siêu dữ liệu cụ thể chương trình, dữ liệu về dữ liệu, thời gian chạy phải kiểm tra để làm công việc của nó. Được đề xuất rằng trình biên dịch và hệ thống thời gian chạy được phát triển cùng nhau để tránh một số vấn đề sau:</p>
+<ul><li>Thu gom rác: khả năng động phá hủy các đối tượng chương trình khi không còn cần thiết và phục hồi bộ nhớ của chúng</li><li>Các số biến đổi các đối số: cho các ngôn ngữ cho phép các số và kiểu khác nhau cho các đối số hàm chỉ gặp tại thời gian chạy; các ngôn ngữ hỗ trợ ghi đè hàm, chẳng hạn như Java, C++ và C#</li><li>Xử lý ngoại lệ: phục hồi được triển khai khi một chương trình gặp một lỗi thời gian chạy hoặc ngoại lệ</li><li>Xử lý sự kiện: khả năng đáp lại các xảy ra thời gian chạy chẳng hạn như một nhấp nút hoặc sự kiện không thể dự đoán khác</li><li>Triển khai đồng chương trình và luồng: các ngôn ngữ nơi triển khai có thể xử lý tính đồng thời và song song</li></ul>
+<h4>Các máy ảo</h4>
+<p>Một máy ảo (VM) cung cấp một môi trường thực thi chương trình hoàn chỉnh là tái sản xuất một kiến trúc máy tính. Nhiều ngôn ngữ hiện đại sử dụng các máy ảo như môi trường thời gian chạy của chúng. Trong khoa học máy tính nói chung, các VM có thể đề cập một VM hệ thống như được cung cấp bởi các nhà cung cấp như VMware, cung cấp mọi cơ sở phần cứng cần thiết để chạy một hệ điều hành tiêu chuẩn để các chương trình được xây dựng cho một hệ điều hành có thể chạy trên cái khác.</p>
+<p>Tuy nhiên, với các HLL chúng ta thực hiện một loại VM phân biệt khác gọi là một VM tiến trình cung cấp môi trường cần thiết bởi một tiến trình cấp người dùng duy nhất. Có lẽ ví dụ đầu tiên và tốt nhất là máy ảo Java (JVM) vì mục đích của nó là thanh lịch và hiệu quả đáp ứng một mục tiêu thiết kế chính ngôn ngữ, là độc lập phần cứng và hệ điều hành.</p>
+<p>JVM là một trình quản lý thời gian chạy và trình thông dịch hoàn chỉnh. Như chúng ta đã học, trình biên dịch Java tạo như đầu ra một dạng trung gian mã được biết như mã byte được đặt trong các tệp đối tượng với một phần mở rộng .class. Mã byte này giống cho mỗi nền tảng và hệ điều hành Java có thể được chạy trên đó. JVM được thiết kế để thực hiện bước cuối cùng thông dịch mã byte thành ngôn ngữ máy và bộ hướng dẫn hệ điều hành kiến trúc đích. Nó cũng là trình quản lý thời gian chạy cho tiến trình. Một phát minh gần đây hơn là trình biên dịch JIT Java, có thể kêu gọi nhiều tốc độ hơn một trình thông dịch JVM có thể sản xuất. Hình 7.26 minh họa các nguyên tắc này.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/20980750d1aa96b9c137771f424bdcb0038c8d9f" alt="JVM interpreter illustration from Source code (.java file) to Java compiler to Byte code (.class file) to Java virtual machine (JVM), dividing into: Interpreter for Windows, Interpreter for Linux, Interpreter for Mac." loading="lazy" style="max-width:100%;height:auto"/>    
+    <figcaption>Hình 7.26 Điều này cho thấy dịch một đoạn mã ngôn ngữ hợp ngữ thành ngôn ngữ máy nhị phân. (ghi công: Bản quyền Đại học Rice, OpenStax, dưới giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Một JVM quản lý thời gian chạy cũng như cung cấp chức năng quản lý lưu trữ đón nhận các tính năng, bao gồm các cấu trúc lớp (siêu dữ liệu), các đống, các bộ thanh ghi, các ngăn xếp luồng và lưu trữ mã.</p>
+<p>CLR Microsoft là một động vật tương tự nhưng hướng cho nền tảng .NET Microsoft và mọi ngôn ngữ thành phần của nó. CLR và JVM chia sẻ các tính năng bao gồm đa luồng và các VM dựa trên ngăn xếp, và cả hai có thu gom rác. Thêm vào đó, cả hai dùng độc lập nền tảng, tự mô tả, và chứa ký hiệu mã byte.</p>
+<h3>Tiêu điểm ngành</h3>
+<h4>Dùng các HLL đã chứng minh</h4>
+<p>Trong khi quản lý chương trình thời gian chạy dùng các máy ảo cung cấp các lợi ích linh hoạt lớn, nhiều ngành dựa vào phần mềm cấp doanh nghiệp lớn để hỗ trợ các ứng dụng kinh doanh quan trọng sứ mệnh đòi hỏi thường dựa vào các môi trường thời gian chạy truyền thống hơn và các HLL cũ hơn, đã chứng minh. Điều này đặc biệt đúng trong ngành tài chính hôm nay. Một ví dụ tốt là việc dùng Python như một ngôn ngữ cốt lõi cho chương trình Athena của J.P. Morgan và chương trình Quartz của Bank of America. Tại sao bạn nghĩ đây là trường hợp?</p>
+<h4>Gỡ lỗi ký hiệu</h4>
+<p>Trong khi các trình gỡ lỗi hiện diện trong hầu hết các máy ảo và môi trường phát triển chương trình tích hợp (IDE) và được cung cấp bởi các trình thông dịch ngôn ngữ lập trình, chúng cũng đến như các công cụ độc lập. Các trình gỡ lỗi ký hiệu hiểu cú pháp cấp cao. Tóm lại, một trình gỡ lỗi tìm các lỗi trong các chương trình. Nó cũng có thể đặt các tham số cho dừng một thực thi nếu nó tới một điểm nhất định trong mã nguồn hoặc nếu một hằng số được đọc.</p>
+<h3>Tối ưu hóa và cải thiện mã</h3>
+<p>Mục tiêu tối ưu hóa mã là làm lại các phần mã của bạn cho hiệu quả. Một số khu vực vấn đề tối ưu hóa là các tính toán dư thừa, cũng như dùng không hiệu quả các thanh ghi phần cứng, nhiều đơn vị chức năng (đầu vào, đầu ra), bộ nhớ và bộ đệm.</p>
+<p>Chúng ta có thể thông dịch các kết quả tối ưu hóa có nghĩa là nhanh và/hoặc giảm các yêu cầu bộ nhớ. Tối ưu hóa tốt nhất được thực hiện tại nhiều cấp độ, một trong chúng ở cấp độ khối cơ bản. Một khối cơ bản là một chuỗi độ dài tối thiểu các hướng dẫn sẽ luôn thực thi trong toàn bộ của nó nếu nó thực thi chút nào, tương đương tới một khối mã. Cải thiện mã ở cấp độ các khối cơ bản được biết như tối ưu hóa cục bộ, gồm loại bỏ các hoạt động dư thừa (các tải không cần thiết, các tính toán biểu thức con chung), cung cấp lập lịch hướng dẫn hiệu quả và cung cấp phân bổ thanh ghi.</p>
+<p>Tại các cấp độ cao hơn, các trình biên dịch xem lại và phân tích mọi chương trình con cho các cải thiện thêm. Các cải thiện mã tại nhiều lớp bao gồm cải thiện hiệu năng vòng lặp, phân bổ thanh ghi và lập lịch hướng dẫn được gọi là tối ưu hóa toàn cục.</p>
+<h3>Nghĩ qua điều đó</h3>
+<h4>Hiểu tối ưu hóa</h4>
+<p>Ngành y tế xem tối ưu hóa mã như một phải có. Hầu hết các hoạt động y tế sử dụng các cổng bệnh nhân cho giao tiếp giữa bệnh nhân và thực hành y tế. Điều này yêu cầu cả tốc độ và tính di động nền tảng như Windows và Android. Vì điều này, Java là ngôn ngữ lựa chọn cho các ứng dụng này. Tại sao quan trọng cho lập trình viên hiểu các kỹ thuật tối ưu hóa mã? Họ nên chỉ dựa vào trình biên dịch tối ưu hóa được cung cấp cho HLL họ dùng không? Tại sao hoặc tại sao không? Bạn sẽ trở thành một lập trình viên tốt hơn bằng cách hiểu cách mã cấp thấp hơn làm việc để có một chế độ xem cấp cao tối ưu hóa không?</p>
+<p>Như với tối ưu hóa mã, cải thiện mã cũng nhằm tăng tốc độ thực thi. Cải thiện mã tập trung vào loại bỏ dư thừa các khối cơ bản, các cải thiện vòng lặp và lập lịch hướng dẫn. Khu vực cải thiện lớn nhất tập trung vào xem lại và tăng cường hành vi các vòng lặp. Sắp xếp lại các vòng lặp có thể khó nhưng bổ ích vì mọi phụ thuộc dữ liệu phải được tôn trọng (các phụ thuộc mang vòng lặp).</p>
+<p>Kết luận người ta có thể tạo dựa trên tối ưu hóa mã và cải thiện mã là “nhu cầu tốc độ” tối quan trọng trong các môi trường phần mềm và internet toàn cầu hôm nay.</p>
+<h3>Các khái niệm trong thực hành</h3>
+<h4>Tối ưu hóa mã của bạn</h4>
+<p>Bạn có biết rằng các trình biên dịch thường có thể cải thiện hiệu năng mã của bạn không? Quá trình này được gọi là tối ưu hóa. Các trình tối ưu hóa có thể làm mã của bạn chạy nhanh hơn bằng cách dùng các kỹ thuật chẳng hạn như loại bỏ các tính toán không cần thiết, cải thiện dùng bộ nhớ và tổ chức lại mã cho hiệu quả tốt hơn.</p>
+<p>Bằng cách hiểu các kỹ thuật tối ưu hóa, bạn có thể viết mã mượt mà hơn và dùng ít tài nguyên hơn. Như một ghi chú phụ, các trình biên dịch ngôn ngữ lập trình chính thống được cung cấp bởi Microsoft và Oracle được thiết kế để tối ưu hóa thực thi các chương trình. Khung .Net Microsoft dùng các máy ảo quản lý CLR các ngôn ngữ lập trình khác nhau. Mã byte trung gian được tạo bởi các trình biên dịch nhắm các máy ảo này được tối ưu hóa dùng một số kỹ thuật được mô tả trong chương này.</p>
+</div>
+
+<div><h3>Tóm tắt</h3>
+<h3>7.1 Nền tảng ngôn ngữ lập trình</h3>
+<ul><li>Các HLL cho chúng ta khả năng sử dụng trừu tượng để xây dựng các thuật toán trong một đại diện gần tiếng Anh.</li>
+<li>Có các tiêu chí được dùng cho chọn HLL đúng đắn cho các nhiệm vụ yêu cầu. Chúng có thể bao gồm khả năng mở rộng, chi phí, tính linh hoạt, hiệu quả, tính di động và khả năng bảo trì.</li>
+<li>Các HLL được thiết kế để hoàn thành một mục đích, có thể là mục đích chung, hướng web, hướng đối tượng, hoặc hướng lập trình song song, trong số những cái khác.</li>
+<li>Các HLL được gửi với các giao diện lập trình ứng dụng (API) chứa các công cụ và đối tượng hữu ích để giúp lập trình chúng cho mục đích của chúng.</li>
+<li>Các HLL có các cách tiếp cận triển khai khác nhau. Chúng thay đổi từ biên dịch tới thông dịch tới lai.</li>
+<li>Các IDE là các môi trường cấu trúc chứa các công cụ được nhắm tới lập trình các HLL khác nhau.</li></ul>
+<h3>7.2 Các cấu trúc ngôn ngữ lập trình</h3>
+<ul><li>Mọi HLL có các kiểu dữ liệu hoặc nguyên thủy hoặc phức tạp tạo miền các kiểu dữ liệu hợp pháp chúng nhận ra.</li>
+<li>Mọi HLL có các toán tử đại diện bộ hợp pháp các hoạt động có thể được thực hiện trên các kiểu dữ liệu như cộng hoặc gán.</li>
+<li>Các HLL hỗ trợ các biến container có tên có thể giữ các giá trị hợp pháp các kiểu dữ liệu HLL và các literal, là một đại diện ngôn ngữ đơn giản các giá trị đó.</li>
+<li>Các HLL có các quy tắc cho các định danh là các tên định nghĩa người dùng các yếu tố ngôn ngữ như các biến, hằng số và hàm.</li>
+<li>Các HLL cho phép tài liệu, thường như các bình luận, để lập trình viên biết về một chương trình.</li>
+<li>Các HLL cung cấp các cấu trúc dữ liệu, chẳng hạn như các mảng, là các container để lưu trữ nhiều giá trị.</li>
+<li>Các HLL có các cấu trúc cho dòng điều khiển quyết định đường thực thi mã, thường các tuyên bố điều kiện và cấu trúc lặp.</li>
+<li>Các HLL cung cấp phương tiện để mô-đun hóa, thường dưới dạng các hàm.</li>
+<li>Một ngăn xếp gọi hoặc ngăn xếp thực thi là cấu trúc dữ liệu kiểm soát thực thi một chương trình.</li>
+<li>Hầu hết các HLL cung cấp phương tiện cho xử lý và phục hồi từ các lỗi thời gian chạy, một quá trình gọi là xử lý ngoại lệ.</li>
+<li>Các HLL có thể xử lý cả đầu vào và đầu ra tương tác người dùng và tệp.</li></ul>
+<h3>7.3 Các mô hình lập trình thay thế</h3>
+<ul><li>Lập trình hàm là một mô hình ngôn ngữ khai báo nơi các chương trình được xây dựng bằng cách soạn các hàm và áp dụng chúng; một số tính năng của nó được triển khai trong các ngôn ngữ mệnh lệnh.</li>
+<li>Lập trình hướng đối tượng (OOP) là một mô hình dựa trên các lớp và đối tượng và được triển khai rộng rãi trong nhiều HLL.</li>
+<li>Mức độ hỗ trợ đóng gói, kế thừa và đa hình chỉ ra mức độ hướng đối tượng một HLL.</li>
+<li>Tính đồng thời là hành vi một HLL khi nó có thể đa nhiệm các mục mã của riêng nó, cho ảo tưởng thực thi đồng thời.</li>
+<li>Song song là hành vi một HLL khi nó có thể đồng thời thực thi các mục mã của riêng nó, yêu cầu nhiều lõi hoặc bộ xử lý.</li>
+<li>Các ngôn ngữ kịch bản là các HLL thường được thông dịch nhưng giữ nhiều tính năng các ngôn ngữ biên dịch và thường được dùng cho lập trình web.</li></ul>
+<h3>7.4 Triển khai ngôn ngữ lập trình</h3>
+<ul><li>Các trình biên dịch là công cụ chung được dùng để triển khai quá trình dịch mã nguồn tới một ngôn ngữ khác hoặc ngôn ngữ máy hoặc gần ngôn ngữ hợp ngữ hơn.</li>
+<li>Các trình thông dịch theo cùng quá trình như các trình biên dịch với các khác biệt trong thời gian các giai đoạn dịch.</li>
+<li>Quá trình biên dịch được chia thành các giai đoạn phân biệt: một phía trước (phân tích mã), một phía giữa tùy chọn (tối ưu hóa mã), và một phía sau (tạo mã). Các nhiệm vụ này có thể được thực hiện trong chỉ hai giai đoạn: phía trước và phía sau.</li>
+<li>Nhiều trình biên dịch tạo ngôn ngữ hợp ngữ hoặc như đầu ra của chúng (cần hợp ngữ tách biệt) hoặc như đầu ra một giai đoạn (hợp ngữ được thực hiện như một phần biên dịch).</li>
+<li>Một trình liên kết hoặc trình liên kết-tải được dùng để khâu cùng nhau các mảnh mã biên dịch tách biệt cho thực thi cuối cùng.</li>
+<li>Quản lý thời gian chạy được xử lý bởi một hệ thống thời gian chạy rất ý thức chức năng trình biên dịch để cho phép việc dùng các tính năng như thu gom rác, xử lý ngoại lệ và tính đồng thời hoặc song song.</li>
+<li>Quản lý thời gian chạy có thể được xử lý bởi các máy ảo cung cấp các môi trường thực thi là các mô phỏng kiến trúc máy tính.</li>
+<li>Tối ưu hóa mã và cải thiện mã là các tính năng rất mong muốn triển khai chương trình.</li></ul>
+</div>
+<p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-computer-science/">English</a></nav></body></html>
