@@ -1,0 +1,1074 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nền Tảng Sản Xuất Bồi Đắp — Chương 4 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nền Tảng Sản Xuất Bồi Đắp — Chương 4</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/additive-manufacturing-essentials/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 4</h2><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1aYFgPhPqfN1TKxw8jB3vkmZ-Kerjusu8"></audio></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_271ba08b-7892-4b33-800d-626c30d6ef91"><div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bb590a1e4af0942638d27efa6e143fb780f32825" alt="A person in a workspace holds a small component while looking at a screen with a detailed 3D rendering of a more complex design. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+  
+<figcaption>Hình 4.1 Một sinh viên phân tích một chi tiết bằng phương pháp vật lý và bằng phần mềm thiết kế có máy tính hỗ trợ tại cơ sở Chuyển giao Tiến bộ Kỹ thuật vào Y học của Đại học California tại Davis. (ghi công: Trường Kỹ thuật Đại học California tại Davis/Flickr CC BY 2.0)</figcaption></figure></div>
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>4.1 Cách tiếp cận thiết kế</li>
+<li>4.2 Tối ưu hóa thiết kế: Triển khai trong khi cân nhắc các ràng buộc chế tạo</li>
+<li>4.3 Thách thức thiết kế trong ngành sản xuất bồi đắp và giải pháp chiến lược</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_271ba08b-7892-4b33-800d-626c30d6ef91_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="para-00001">Thiết kế cho sản xuất bồi đắp về cơ bản thách thức cách tư duy của kỹ sư thiết kế. Nó lấy mọi quy tắc thiết kế và thực hành tốt nhất tích lũy trong hơn một thế kỷ của thời đại công nghiệp rồi lật ngược phần lớn trong số đó. Tự do thiết kế không còn bị giới hạn bởi các quy tắc chế tạo truyền thống của những quy trình như gia công cơ khí và đúc. Thật ra, hầu như không có hình phạt chế tạo nào đối với thiết kế phức tạp trong sản xuất bồi đắp, nhờ đường chạy dao linh hoạt và bản chất chế tạo từng lớp của quy trình.</p><p id="para-00002">Máy sản xuất bồi đắp thường dùng tia la-de, đầu đùn hoặc công cụ khác để nung chảy hoặc lắng đọng vật liệu một cách chọn lọc. “Đường chạy dao” — tức đường đi của tia la-de hoặc vòi đùn — trong máy sản xuất bồi đắp không bị cản trở bởi độ phức tạp của chi tiết đang được thiết kế. Đường chạy dao chỉ bị giới hạn bởi hệ robot của máy, chứ không bởi hình dạng của các công cụ thông thường như trong quy trình trừ vật liệu truyền thống, chẳng hạn gia công cơ khí, vốn loại bỏ vật liệu thay vì bổ sung từng lớp. Một hình học phức tạp, hay theo ngôn ngữ của máy là một đường chạy dao, hầu như không ảnh hưởng đến việc máy phải “làm việc vất vả” đến đâu. Kết hợp với kỹ thuật xếp lớp, chi tiết đang chế tạo không bao giờ cản trở chính nó hoặc đường chạy dao, tạo ra vô số khả năng hình học gần như vô hạn.</p><p id="para-00003">Tuy nhiên, dù khả năng thiết kế với thiết kế cho sản xuất bồi đắp dường như vô tận, vẫn có những điều cần cân nhắc về cách tiếp cận quy trình đúng đắn để tránh, chẳng hạn, hậu xử lý và tháo cấu trúc đỡ tốn kém. Chương này trình bày chi tiết cách thiết kế chi tiết để có thể chế tạo khả thi bằng sản xuất bồi đắp, đồng thời thừa nhận cả tiềm năng thú vị lẫn những sắc thái kỹ thuật của các quy trình sản xuất bồi đắp. Trong chương này, nội dung thiết kế sẽ bao gồm nung chảy giường bột kim loại, lắng đọng năng lượng có định hướng, thiêu kết la-de chọn lọc polyme và đùn vật liệu polyme.</p>
+  </div>
+</div>
+</div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_7ee53d88-c9d3-49b4-a4a1-ff92927f3891"><h2 id="page_7ee53d88-c9d3-49b4-a4a1-ff92927f3891_titlecreatedbycookbook">4.1 Cách tiếp cận thiết kế</h2>
+
+<section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Đến cuối phần này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Phân biệt thuật ngữ thiết kế sản xuất bồi đắp then chốt.</li>
+      <li>Nhận biết các bước quy trình Quy trình làm việc Thiết kế Sản xuất Bồi đắp.</li>
+      <li>Sửa đổi chi tiết cho thiết kế sản xuất bồi đắp.</li>
+      <li>Hiểu cách tiếp cận hình thành ý tưởng thiết kế sản xuất bồi đắp từ đầu.</li>
+    </ul>
+</section>
+
+<section id="sect-00002"><h3>Các bước quy trình Quy trình làm việc Thiết kế Sản xuất Bồi đắp</h3>
+<p id="para-00002">Có một số bước cần để chuyển từ có ý tưởng đến in chi tiết sản xuất bồi đắp và sẵn sàng cho sử dụng. Chi tiết hóa các bước xử lý này là cái được gọi là Quy trình làm việc Thiết kế Sản xuất Bồi đắp, và tám bước thường gặp nhất được cho thấy trong Bảng 4.1</p>
+
+<div id="process-table"><table><thead>  <tr>
+    <th>Bước quy trình</th>
+    <th>Chi tiết và thành phần</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>1. Thiết kế mô hình ba chiều</td>
+    <td>Mô hình rắn ba chiều thiết kế để đáp ứng yêu cầu</td>
+  </tr>
+  <tr>
+    <td>2. Xác định kế hoạch chế tạo</td>
+    <td>Mô hình cắt lát, định hướng chế tạo, cấu trúc đỡ, đường chạy dao</td>
+  </tr>  <tr>
+    <td>3. Chuẩn bị vật liệu</td>
+    <td>Hóa học, phân bố kích thước hạt, cỡ, chứng nhận, trộn</td>
+  </tr>  <tr>
+    <td>4. Chuẩn bị hệ thống sản xuất bồi đắp</td>
+    <td>Hiệu chuẩn, kiểm tra trước sử dụng</td>
+  </tr>  <tr>
+    <td>5. Thực hiện chế tạo</td>
+    <td>Tham số, thu thập dữ liệu</td>
+  </tr>  <tr>
+    <td>6. Kiểm tra</td>
+    <td>Kích thước, luyện kim</td>
+  </tr>  <tr>
+    <td>7. Hậu xử lý</td>
+    <td>Xử lý nhiệt, gia công cơ khí, xử lý bề mặt</td>
+  </tr>  <tr>
+    <td>8. Kiểm tra cuối</td>
+    <td>Kích thước, bề mặt, kiểm tra không phá hủy</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.1</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00003">Bất kể quy trình in cụ thể, hầu hết chi tiết sản xuất bồi đắp theo 8 bước cơ bản này, mặc dù mỗi bước có thể khác nhau. Ví dụ, chi tiết nhựa không cần xử lý nhiệt ở Bước 7, nhưng xử lý bề mặt có thể tồn tại để làm nhẵn cạnh thô hoặc làm chi tiết kín nước.</p>
+<p id="para-00004">Nội dung chương này tập trung chủ yếu vào Bước 1, nhưng điều quan trọng là nhận ra nếu chi tiết được thiết kế để tận dụng khả năng tạo thiết kế phức tạp của sản xuất bồi đắp, độ phức tạp thêm có thể ảnh hưởng tiêu cực các bước tiếp theo nếu không được tính đúng trong thiết kế ở Bước 1. Ví dụ, Bước 2, 5 và 7 có thể bị ảnh hưởng bất lợi từ góc nhìn chi phí.</p>
+
+
+<section id="sect-00003"><h4><!-- no-selfclose --></h4>
+<p id="para-00005">Trong Bước 1 của Quy trình làm việc Thiết kế Sản xuất Bồi đắp, mô hình ba chiều phải được tạo. Bước này, giống sản xuất thông thường, là nền tảng tạo chi tiết sản xuất bồi đắp. Trong bước này, mô hình rắn ba chiều có thể được tạo trong bất kỳ gói phần mềm thiết kế có máy tính hỗ trợ nào. Tạo mô hình ba chiều có thể đến từ: (1) tạo thiết kế gốc trong thiết kế có máy tính hỗ trợ như cho thấy trong Hình 4.2 (2) quét chi tiết hiện có để tạo mô hình ba chiều, (3) chuyển bản vẽ hai chiều như trong Hình 4.3 thành mô hình ba chiều, hoặc (4) tải mô hình từ kho thiết kế trực tuyến.</p>
+<p id="para-00006">Tùy thuộc phương pháp nào trong bốn phương pháp này được chọn, các mức yêu cầu thiết kế khác nhau có thể cần thiết. Ví dụ, nếu người ta tạo thiết kế ba chiều gốc trong thiết kế có máy tính hỗ trợ, yêu cầu thiết kế có thể đến từ suy nghĩ của chính nhà thiết kế, hoặc có lẽ yêu cầu thiết kế đang được nhận từ khách hàng. Khi quét ba chiều chi tiết hiện có, chuyển bản vẽ hai chiều hiện có hoặc tải thiết kế hiện có, yêu cầu thiết kế có thể đã được thiết lập nhiều năm trước. Do đó, các thiết kế cổ xưa đó có thể không tối ưu cho sản xuất bồi đắp.</p>
+
+
+<div id="Figure_F05_01_solidmodel"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a98961929d7d3107fda53c77481d5449abcd2f7e" alt="Two CAD renderings of a detailed part consisting of a cylinder with an attachment point and several openings, and another cylinder at a right angle at the top. The lower image is of the same object with half of the material removed to show the inside. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.2 Mô hình rắn ba chiều trong thiết kế có máy tính hỗ trợ (ghi công: Spencer Wright trên pencerw.com, giấy phép CC-BY 4.0)</figcaption></figure></div>
+
+<div id="twoddrawing"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/82c42ca559956f578c6508ef56ebcb31415513a2" alt="Schematic drawings of the object in the previous figure, two cylinders attached at roughly right angles with several spaces and attachment points. The schematic drawing shows the object from three perspectives and includes markings with measurements and dimensions. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.3 Bản vẽ hai chiều phải được chuyển thành mô hình rắn ba chiều cho sản xuất bồi đắp (ghi công: Spencer Wright trên pencerw.com, giấy phép CC-BY 4.0)</figcaption></figure></div>
+
+<p id="para-00007">Có nhiều lựa chọn phần mềm thương mại có khả năng tạo mô hình ba chiều. Nhiều công ty công nghiệp và trường đại học sở hữu giấy phép phần mềm cụ thể, mỗi loại có đặc điểm độc đáo về hiệu năng chức năng. Danh sách các công ty thiết kế ba chiều chính tại thời điểm viết được tìm thấy trong Bảng 4.2. Lưu ý tên sản phẩm và công ty thay đổi thường xuyên, và phiên bản mới hoặc cụ thể ứng dụng có thể phù hợp hơn cho nhu cầu của bạn.</p>
+<div id="software-names"><table><thead>  <tr>
+    <th>Tên phần mềm thiết kế ba chiều</th>
+    <th>Công ty phần mềm mẹ</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>Fusion 360</td>
+    <td>Autodesk</td>
+  </tr>
+  <tr>
+    <td>Inventor</td>
+    <td>Autodesk</td>
+  </tr>
+    <tr>
+    <td>Creo</td>
+    <td>PTC</td>
+  </tr>
+    <tr>
+    <td>CATIA</td>
+    <td>Dassault</td>
+  </tr>
+    <tr>
+    <td>SolidWorks</td>
+    <td>Dassault</td>
+  </tr>
+    <tr>
+    <td>NX</td>
+    <td>Siemens</td>
+  </tr>
+    <tr>
+    <td>Solid Edge</td>
+    <td>Siemens</td>
+  </tr>
+
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.2</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00008">Blog Sculpteo duy trì danh sách tương đối cập nhật phần mềm thiết kế mã nguồn mở bạn cũng có thể dùng.</p>
+<p id="para-00009">Vì mỗi phần mềm xuất cấu trúc mã hóa riêng, giải pháp làm việc chính của sản xuất bồi đắp đã là dùng ngôn ngữ tệp chung máy sản xuất bồi đắp có thể hiểu. Để đạt điều này, mô hình rắn ba chiều thường được chuyển thành tệp STL trung tính bất kỳ phần mềm chế tạo sản xuất bồi đắp nào có thể đọc và diễn giải. Tệp STL là biểu diễn mặt của chi tiết được tạo bằng lát tam giác, quy trình xấp xỉ biên của vật thể bằng nhiều tam giác. Lát tam giác là cách sắp xếp đa giác khớp chặt với nhau trong mẫu lặp lại không khoảng trống hoặc chồng chéo, trong trường hợp này là tam giác.</p>
+<div id="note-00001"><header><h3>Tệp STL</h3></header><section>
+<div>
+  <p id="para-00010">Số tam giác của tệp STL phụ thuộc độ phân giải đầu ra do người dùng xác định từ hệ thống thiết kế. Càng nhiều tam giác được tạo, lát tam giác càng chính xác, nhưng kích thước tệp STL càng lớn. Ngược lại, ít tam giác hơn dẫn đến kích thước tệp nhỏ hơn nhưng xấp xỉ thô hơn.</p>
+  <p id="para-00011">Hữu ích cho nhà thiết kế nhận ra loại đặc điểm riêng lẻ nào chi tiết sản xuất bồi đắp sẽ có và độ phân giải tệp STL có thể ảnh hưởng thiết kế như thế nào. Không sửa đổi, máy sản xuất bồi đắp sẽ in bất cứ bề mặt STL nào được xác định. Do đó, bề mặt thô sẽ trông rất nhiều mặt sau khi in. Nếu thiết kế liên quan nhiều đặc điểm tròn, có thể đáng xác định đầu ra STL độ phân giải cao hơn trong hệ thống thiết kế ba chiều trước khi xuất sang tệp STL. Cài đặt đầu ra độ phân giải cao hơn có thể thực hiện khác nhau tùy hệ thống thiết kế. Một số hệ thống thiết kế đòi hỏi nhập giá trị hệ số tam giác hóa trước xuất tệp STL. Hệ thống thiết kế khác đơn giản xuất tệp STL dựa trên cài đặt hình dung. Hãy khám phá cài đặt xuất tệp STL của mỗi hệ thống thiết kế cẩn thận trước tạo tệp STL.</p>
+  <p id="para-00012">Trong khi STL thường vẫn là giải pháp chính chuyển thiết kế thành ngôn ngữ máy cho hệ thống sản xuất bồi đắp cụ thể, giải pháp khác đang phát triển. Mục tiêu chính của chúng là loại bỏ bước STL và cho phép người dùng đi thẳng từ thiết kế đến máy sản xuất bồi đắp.</p>
+</div></section></div>
+<p id="para-00013">Về lịch sử, tệp STL là loại định dạng số đầu tiên phát triển cho công nghệ tạo mẫu nhanh, in thạch bản lập thể. Điều này lần đầu phát triển trong thập niên 1980 và giao thức tệp chưa thay đổi kể từ đó.</p>
+<p id="para-00014">Hình 4.4 cho thấy các mức chi tiết khác nhau trong tam giác hóa trong tệp STL.</p>
+<div id="triangulation"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/60716e36ef257d85f4d3bef19864df9ff8ea39cf" alt="Three digital images of a cylindrical pipe. One image renders the pipe into a twelve sided cylinder with triangles that span each side. The second image has much smaller triangles and appears perfectly circular. The final image renders the triangles so small that they are perceptible only as dots, further smoothing the surface." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.4 Tam giác hóa của tệp STL. (ghi công: Sửa đổi từ “Tam giác hóa STL của thành ống,” trong Morente, A. và cộng sự, “Bộ giải chia hướng có khả năng mở rộng cao trên lưới Descartes đều để tính dòng chảy trong hình học phức tạp mô tả bằng tệp STL.” Fluids, Tập 8. 2023. CC BY 4.0)</figcaption></figure></div>
+<p id="para-00015">Cân bằng kích thước tệp STL và độ chính xác là thách thức cho mô hình thiết kế ba chiều phức tạp, đặc biệt, nếu mô hình có đặc điểm tế bào tích hợp trong chúng.</p>
+<p id="para-00016">Khi xuất tệp STL có thể có một số lỗi.</p>
+<ul id="list-00002">
+<li>Export Issues
+<ul id="list-00003"><li>Dung sai độ phân giải quá thấp, dẫn đến độ cong bề mặt chất lượng thấp</li>
+<li>Nhiều vật thể/mặt hiện diện trong xuất – nhiều vỏ, mặt chồng chéo</li></ul>
+</li>
+<li>Conversion issues
+<ul id="list-00004"><li>Pháp tuyến đảo ngược</li>
+<li>Đường viền xấu, lỗ lưới</li>
+<li>Tam giác chồng chéo/cắt nhau</li></ul>
+</li>
+</ul>
+<p id="para-00017">Mặc dù không phải mọi máy sản xuất bồi đắp dùng chúng, tin tốt là có định dạng thay thế cho tệp STL đã được phát triển gần đây. Một định dạng thay thế là Tệp Sản xuất Bồi đắp. Định dạng tệp này là định dạng dựa trên XML bao gồm thông tin vượt tệp STL. Cụ thể, Tệp Sản xuất Bồi đắp bao gồm 1) đơn vị và siêu dữ liệu vật thể 2) màu và kết cấu 3) nhiều vật liệu/độ dốc 4) tam giác cong tùy chọn.</p>
+<p id="para-00018">Thay thế khác là định dạng tệp Định dạng Sản xuất Ba Chiều. Nó cũng là định dạng dựa trên XML bao gồm 1) đơn vị và siêu dữ liệu vật thể 2) màu và kết cấu 3) nhiều vật liệu/độ dốc 4) phần tử mạng lưới dầm 5) thông tin cấu trúc đỡ. Thuyết phục nhà sản xuất thiết bị máy sản xuất bồi đắp áp dụng các loại định dạng thay thế này có thể khó. Một số nhà sản xuất máy làm và số khác không.</p>
+<p id="para-00019">Nhiều công ty phần mềm thiết kế ba chiều lớn đang trực tiếp làm việc với nhà sản xuất máy sản xuất bồi đắp để xuất mô hình rắn thiết kế ba chiều gốc trực tiếp sang mã máy, do đó bỏ qua bước trung gian định dạng STL, Tệp Sản xuất Bồi đắp hoặc Định dạng Sản xuất Ba Chiều hoàn toàn. Mặc dù tiến bộ vô cùng hứa hẹn, chỉ công ty phần mềm cụ thể có thỏa thuận hợp tác với nhà sản xuất máy cụ thể. Điều này dẫn đến định nghĩa không rõ định dạng tệp nào từ phần mềm thiết kế ba chiều cụ thể nào tương thích với loại máy sản xuất bồi đắp nào. Mặc dù vô cùng kém hiệu quả và cổ xưa, tệp STL là ngôn ngữ chung phổ biến khắp nhà sản xuất phần mềm và máy cho đến phát triển thêm.</p>
+</section>
+<section id="sect-00004"><h4>Tối ưu hóa cấu trúc liên kết/Thiết kế sinh thành</h4>
+<p id="para-00020">Nung chảy giường bột cho phép cấu trúc kim loại vô cùng phức tạp được tạo. Sáng tạo này mở khóa tiềm năng thiết kế hầu như không thể chế tạo bằng phương pháp sản xuất truyền thống. Có hai cách tiếp cận cơ bản tạo cấu trúc hữu cơ cho sản xuất bồi đắp:</p>
+<p id="para-00021">Tối ưu hóa cấu trúc liên kết là đầu ra toán học từ phân tích phần tử hữu hạn. Phân tích phần tử hữu hạn thúc đẩy nơi vật liệu được đặt sao cho bố cục vật liệu được tối ưu hóa trong không gian thiết kế, cho tập hợp tải, điều kiện biên và ràng buộc cho trước với mục tiêu tối đa hóa hiệu năng hệ thống cho ứng dụng cho trước. Trong khi chính xác, đầu ra tối ưu hóa cấu trúc liên kết có thể gây vấn đề về định dạng tệp và độ phân giải chi tiết giới hạn khả thi, đặc biệt cho thiết kế rất phức tạp.</p>
+<p id="para-00022">Thiết kế sinh thành cũng bao gồm phân tích phần tử hữu hạn đằng sau tối ưu hóa cấu trúc liên kết thừa nhận cùng tiêu chí tối ưu hóa vật liệu, mà sau đó nó dùng để tạo thiết kế khả thi qua thuật toán. Nó thường dùng như chiến lược khám phá thiết kế trong đó nhà thiết kế nhập nhiều mục tiêu thiết kế dưới dạng tham số chẳng hạn hiệu năng hoặc yêu cầu không gian, vật liệu, phương pháp sản xuất và ràng buộc chi phí. Về lịch sử, khám phá loạt thiết kế khả thi sẽ đòi hỏi nhiều giờ từ kỹ sư xây dựng chúng thủ công trong thiết kế, nhưng phần mềm sinh thành dùng học máy khám phá mọi hoán vị có thể của giải pháp và nhanh chóng tạo một số thay thế thiết kế. Phần mềm thử và học từ mỗi lần lặp dựa trên cái gì hoạt động và cái gì không.</p>
+<p id="para-00023">Hầu hết phần mềm tìm thấy trong Bảng 4.3 cung cấp hoặc tối ưu hóa cấu trúc liên kết hoặc thiết kế sinh thành như cách tiếp cận giảm trọng lượng, tăng chức năng trong phát triển mô hình thiết kế ba chiều ở Bước 1. Cách tiếp cận nào cũng hiệu quả tạo cấu trúc giải hàm mục tiêu thiết kế với lượng vật liệu ít nhất cần thiết. Chi tiết tối ưu hóa cấu trúc liên kết và thiết kế sinh thành có thể tìm thấy dưới đây.</p>
+
+</section>
+<section id="sect-00005"><h4>Phân tích</h4>
+<p id="para-00024">Sau khi ý tưởng chi tiết đã được tạo bằng tối ưu hóa cấu trúc liên kết hoặc thiết kế sinh thành, sau đó điều then chốt quan trọng là xác thực thiết kế vững chắc về cấu trúc bằng phần mềm phân tích phần tử hữu hạn. Phần mềm này là phương pháp máy tính dự đoán cách sản phẩm phản ứng với lực thế giới thực, rung, nhiệt, dòng chảy chất lỏng và tác động vật lý khác. Phân tích phần tử hữu hạn cho thấy sản phẩm sẽ gãy, mòn hay hoạt động cách nó được thiết kế. Nó được gọi là phân tích, nhưng trong quy trình phát triển sản phẩm, nó dùng để dự đoán điều gì sẽ xảy ra khi sản phẩm được dùng.</p>
+<p id="para-00025">Lưu ý phần mềm thiết kế sinh thành thường dùng trí tuệ nhân tạo thực hiện nhiều lần lặp thiết kế để nó vốn thực hiện phân tích phần tử hữu hạn trong khi chi tiết đang được tạo. Tuy nhiên, đáng kiểm tra độ vững chắc cấu trúc tương đối ý định thiết kế bằng phần mềm phân tích phần tử hữu hạn khác sẽ cung cấp góc nhìn không thiên vị.</p>
+<div id="software-names2"><table><thead>  <tr>
+    <th>Tên phần mềm phân tích phần tử hữu hạn/tối ưu hóa cấu trúc liên kết/sinh thành</th>
+    <th>Công ty phần mềm mẹ</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>ANSYS Mechanical</td>
+    <td>ANSYS</td>
+  </tr>
+    <tr>
+    <td>SimScale</td>
+    <td>SimScale</td>
+  </tr>
+    <tr>
+    <td>COMSOL Multiphysics</td>
+    <td>COMSOL, Inc.</td>
+  </tr>
+    <tr>
+    <td>HyperWorks</td>
+    <td>Altair Engineering</td>
+  </tr>
+    <tr>
+    <td>Autodesk Simulation</td>
+    <td>Autodesk</td>
+  </tr>
+    <tr>
+    <td>Nastran</td>
+    <td>Hexagon MSC, Siemens PLM</td>
+  </tr>
+    <tr>
+    <td>Abaqus</td>
+    <td>Dassault</td>
+  </tr>
+    <tr>
+    <td>Hexagon</td>
+    <td>MSC</td>
+  </tr>
+    <tr>
+    <td>APEX</td>
+    <td>Hexagon MSC</td>
+  </tr>
+    <tr>
+    <td>Generate</td>
+    <td>PTC Creo</td>
+  </tr>
+    <tr>
+    <td>nTop Platform</td>
+    <td>nTopology</td>
+  </tr>
+    <tr>
+    <td>CogniCAD</td>
+    <td>ParaMatters</td>
+  </tr>
+
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.3</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00026">Khi thiết kế được xác thực bằng phần mềm phân tích phần tử hữu hạn, phần mềm nhận biết vùng trong cấu trúc cần thay đổi để đảm bảo toàn vẹn cấu trúc an toàn cho chi tiết tổng thể. Đầu vào này sau đó được đưa trở lại hệ thống thiết kế ba chiều, và mô phỏng tối ưu hóa cấu trúc liên kết khác được bắt đầu. Cách tiếp cận lặp này cho phép chi tiết duy trì lượng trọng lượng tối thiểu đồng thời được xác thực cấu trúc, mặc dù lặp đôi khi nói dễ hơn làm, và quy trình làm việc luôn tiến hóa. Một số chương trình tối ưu hóa cấu trúc liên kết và sinh thành nhất định có vấn đề giải quyết mô hình và làm nhẵn vật thể ba chiều cho xuất để phân tích, đặc biệt khi đầu ra xuất là STL, vì hầu hết công cụ phân tích ưa tệp thiết kế hoặc STEP. STEP, viết tắt của Tiêu chuẩn Trao đổi Dữ liệu Sản phẩm, là tệp văn bản chứa dữ liệu mô hình ba chiều trong định dạng tiêu chuẩn.</p>
+<p id="para-00027">May mắn thay, chương trình tối ưu hóa chẳng hạn ParaMatters và MSC Apex chạy mô phỏng phân tích phần tử hữu hạn như một phần quy trình thiết kế sinh thành và sau đó tự động áp dụng làm nhẵn cho độ phân giải mô hình tốt hơn. Ví dụ MSC Apex đã nhằm xây dựng lại nền tảng tối ưu hóa theo cách nó làm nhẵn bề mặt thông minh trong môi trường thiết kế để cho lựa chọn xuất độ trung thực cao. Một khi nhà thiết kế và kỹ sư cấu trúc đã đồng ý ý tưởng thiết kế, và chất lượng mô hình tối ưu hóa chấp nhận được, chi tiết phải được chuẩn bị cho chế tạo. Tệp STL (hoặc tệp thiết lập chế tạo tương thích chẳng hạn STEP hoặc Định dạng Sản xuất Ba Chiều) được tạo và nhập vào chế tạo</p>
+</section>
+<section id="sect-00006"><h4>Chuẩn bị chế tạo</h4>
+<p id="para-00028">Bước 2 của Quy trình làm việc Thiết kế Sản xuất Bồi đắp là kế hoạch chế tạo số chuẩn bị chi tiết cho chế tạo trong máy sản xuất bồi đắp. Kế hoạch chế tạo chỉ định định hướng và bố cục chi tiết trên nền chế tạo, bao gồm độ dày lớp, cấu trúc đỡ (nếu cần) và đường chạy dao cho mỗi lớp. Xem Hình 4.5 cho ví dụ kế hoạch chế tạo.</p>
+<p id="para-00029">Thường kế hoạch chế tạo được kỹ sư sản xuất thực hiện, nhưng điều quan trọng cho kỹ sư thiết kế nhận thức hàm ý của kế hoạch chế tạo lên chi tiết sản xuất bồi đắp đang được tạo. Quyết định định hướng và bố cục chế tạo sẽ ảnh hưởng:</p>
+<ul id="list-00005"><li>Thời gian chế tạo và sử dụng vật liệu</li>
+<li>Chiều cao chế tạo và số lớp</li>
+<li>Độ thô bề mặt, bao gồm bậc thang, là gián đoạn đều đặn trong bề mặt chi tiết trông như cầu thang.</li>
+<li>Chu kỳ nhiệt và ứng suất dư</li>
+<li>Vi cấu trúc và tính chất cơ học</li>
+<li>Hậu xử lý (ví dụ tháo cấu trúc đỡ)</li></ul>
+<p id="para-00030">Phần mềm kế hoạch chế tạo sản xuất bồi đắp đang phát triển với hầu hết công ty thiết kế ba chiều thương mại lớn.</p>
+
+<div id="Figure_05_01_buildprep"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0c1a67cec578d1a590bd841a996eedf752965de6" alt="Two software screens show design and build plan processes for an additive manufacturing process. On the first screen, the three benchmark boats being printed are depicted without supports. A software dialog box is visible showing various design options, including support visibility. On the second screen, the boats now show very clear supports." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.5 Trong bước chuẩn bị, nhà thiết kế có thể chọn hiển thị và điều chỉnh toàn bộ lần chế tạo, bao gồm cấu trúc đỡ. Trong ví dụ này từ Flashforge, giao diện đơn giản cho phép người dùng kiểm soát cấu trúc đỡ nào hiển thị. Hai ví dụ Benchy (thuyền) nằm phẳng không đòi hỏi cấu trúc đỡ rộng, nhưng cái nghiêng lên ở một góc đòi hỏi cấu trúc đỡ để in ở định hướng đó. (ghi công: Sửa đổi từ “Flashforge_Dreamer_FlashPrint_#3DBenchy_Screenshot_GCode_preview” của Creative Tools/Flickr, CC BY 2.0)</figcaption></figure></div>
+</section>
+<section id="sect-00007"><h4>Định hướng chế tạo và xếp lồng</h4>
+<p id="para-00031">Trong kế hoạch chế tạo, điều then chốt quan trọng là hiểu cách định hướng và xếp lồng chi tiết sản xuất bồi đắp có thể ảnh hưởng chi phí chi tiết. Nói chung, càng nhiều chi tiết người ta có thể xếp lồng trong thể tích chế tạo, chi tiết càng ít tốn kém. Theo cách tương tự, chiều cao chế tạo càng ngắn và vật liệu đỡ hy sinh đòi hỏi càng ít, chi tiết càng ít tốn kém. Thời gian la-de/đầu đùn hoạt động trong quá trình chế tạo càng ít và cấu trúc đỡ càng tối thiểu do đó bước hậu xử lý càng ít, chi tiết càng ít tốn kém.</p>
+<p id="para-00032">Với cân nhắc chi phí chung ở trên trong tâm trí, cũng có một số quy tắc kinh nghiệm chuẩn bị chế tạo cụ thể quy trình.</p>
+<p id="para-00033">Bảng dưới đây làm nổi bật khác biệt cách chuẩn bị chế tạo có thể khác nhau tương đối loại quy trình sản xuất bồi đắp. Lưu ý đây là hướng dẫn chung và mỗi loại tổ hợp máy và vật liệu sản xuất bồi đắp có thể có yêu cầu đặc biệt giới hạn hoặc tăng tự do thiết kế.</p>
+
+<div id="table-00001"><table><thead>  <tr>
+    <th>Cách tiếp cận</th>
+    <th>Kim loại</th>
+    <th>Polyme</th>
+  </tr>
+    <tr>
+    <th>
+    </th><th>Nung chảy giường bột</th>
+    <th>Lắng đọng năng lượng có định hướng</th>
+    <th>Mô hình hóa lắng đọng nóng chảy</th>
+    <th>Thiêu kết la-de chọn lọc</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>Định hướng chế tạo</td>
+    <td>Giảm thiểu vật liệu đỡ đòi hỏi. Giữ đặc điểm &lt; 45 độ từ mặt phẳng z dọc</td>
+    <td>Giảm thiểu vật liệu đòi hỏi. Đặc điểm phải tự đỡ.</td>
+    <td>Giảm thiểu vật liệu đỡ. Giữ đặc điểm &lt; 45 độ từ mặt phẳng z dọc</td>
+    <td>Giảm thiểu đặc điểm bậc thang bằng nhận biết bề mặt với góc chế tạo thấp</td>
+  </tr>
+  <tr>
+
+    <td>Giữ đặc điểm then chốt tránh bề mặt hướng góc xuống</td>
+    <td>Tích hợp tấm chế tạo vào đặc điểm chi tiết</td>
+    <td>Giảm thiểu chiều cao chế tạo</td>
+    <td>Giữ bề mặt tỷ lệ khung hình dài dọc để ngăn biến dạng</td>
+  </tr>
+  <tr>
+
+    <td>Tránh song song của chi tiết tương đối bộ phủ lại máy</td>
+    <td>Định hướng lỗ trong mặt phẳng chế tạo X-Y</td>
+    <td>Định hướng lỗ quanh mặt phẳng chế tạo X-Y</td>
+    <td>Định hướng lỗ trong mặt phẳng chế tạo X-Y</td>
+  </tr>
+    <tr>
+
+    <td>Định hướng lỗ trong mặt phẳng chế tạo X-Y</td>
+    <td>Cân nhắc dùng tấm đế lắng đọng cho chi tiết đối xứng để giảm thiểu biến dạng</td>
+    <td>Giảm thiểu đặc điểm bậc thang</td>
+    <td>Xây dựng khối lượng đặc điểm dần dần. Góc chi tiết tương đối mặt phẳng chế tạo để tránh bắt đầu chi tiết với phơi la-de khối lượng lớn vật liệu ban đầu</td>
+  </tr>
+    <tr>
+
+    <td>Giảm thiểu chiều cao chế tạo</td>
+    <td>Xây dựng khối lượng đặc điểm dần dần. Góc chi tiết tương đối mặt phẳng chế tạo để tránh bắt đầu chi tiết với phơi la-de khối lượng lớn vật liệu ban đầu</td>
+    <td>Vật liệu dị hướng, tránh đặc điểm quan trọng cấu trúc trong trục Z của chế tạo</td>
+    <td>Giảm thiểu chiều cao chế tạo</td>
+  </tr>
+    <tr>
+
+    <td>Tránh giữ bột trong thể tích bao bọc. Đảm bảo bất kỳ thể tích kín nào có khả năng thoát bột</td>
+    <td>Thiết kế bán kính lớn tại điểm chuyển tiếp giữa tấm đế và bắt đầu chi tiết để tăng độ bền liên kết</td>
+    <td>Bề mặt phẳng lớn sẽ có xu hướng cong. Tránh định hướng chi tiết để vùng phẳng lớn giao diện tấm đế và bắt đầu chi tiết</td>
+    <td>Tránh giữ bột trong thể tích bao bọc. Đảm bảo bất kỳ thể tích kín nào có khả năng thoát bột</td>
+  </tr>
+    <tr>
+    <td>Xếp lồng</td>
+    <td>Duy trì khoảng cách &gt; 0,125 inch</td>
+    <td>Duy trì khoảng cách &gt; 0,5 inch</td>
+    <td>Duy trì khoảng cách &gt; 0,100 inch</td>
+    <td>Duy trì khoảng cách &gt; 0,175 inch</td>
+  </tr>
+    <tr>
+
+    <td>Cân nhắc trình tự phơi của chi tiết để giới hạn bắn tóe kim loại trở thành nhiễm bẩn chi tiết kề bên xuôi dòng luồng khí</td>
+    <td>Tránh đặt chi tiết quá xa nhau trong khi xếp lồng để giảm thiểu thời gian di chuyển giàn</td>
+    <td>Đóng gói càng nhiều chi tiết trên tấm chế tạo có thể để giảm chi phí đơn vị</td>
+    <td>Đóng gói càng nhiều chi tiết trong máy có thể mỗi lần chế tạo để tránh kém hiệu quả tái chế bột</td>
+  </tr>
+    <tr>
+
+    <td>Xếp lồng chủ yếu chỉ trong mặt phẳng X-Y, nung chảy chùm electron cho phép xếp lồng ba chiều hạn chế</td>
+    <td>Xếp lồng chỉ trong mặt phẳng X-Y</td>
+    <td>Xếp lồng chỉ trong mặt phẳng X-Y</td>
+    <td>Xếp lồng trong không gian ba chiều, không đòi hỏi vật liệu đỡ</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.4</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+<section id="sect-00008"><h4>Mô phỏng quy trình</h4>
+<p id="para-00034">Một khi kế hoạch chế tạo được thiết lập và định hướng chế tạo chi tiết, chiến lược tạo cấu trúc đỡ được xác định, nhà thiết kế cần hiểu nếu quá trình chế tạo thực tế có thể tạo vấn đề do hỏng phổ biến hoặc vấn đề cụ thể máy, vật liệu hoặc quy trình. Ngay cả nếu mọi thứ được lập kế hoạch đúng, vấn đề trong chế tạo sẽ không chỉ lãng phí thời gian và vật liệu, mà thực ra có thể hư hại máy móc.</p>
+<p id="para-00035">Ví dụ, với quy trình kim loại sản xuất bồi đắp, ứng suất dư bên trong tích lũy với gia nhiệt nhanh nguyên liệu đầu vào đến nóng chảy và làm nguội trở lại kim loại rắn trong chế tạo sản xuất bồi đắp. Do đó, chi tiết sẽ có xu hướng biến dạng trong và sau in, sau hậu xử lý nhiệt. Ngoài ra, cấu trúc đỡ thiết kế không đúng có thể tách lớp khỏi nền chế tạo trong chế tạo nếu quá nhiều ứng suất dư tích lũy. Điều này đặc biệt đúng với cấu trúc titan lớn, vốn được biết biến dạng và thậm chí nứt trong chế tạo. Nếu điều này xảy ra trong quy trình la-de giường bột, có rủi ro đáng kể đặc điểm phủ lại bột trong máy sản xuất bồi đắp va chạm chi tiết đã biến dạng và tách khỏi cấu trúc đỡ tương ứng trong khi in, gây hỏng chế tạo. Do đó, Mô phỏng Quy trình Sản xuất Bồi đắp dùng để giúp hiểu tác động quy trình sản xuất bồi đắp lên hình học chi tiết và chế tạo của nó.</p>
+<p id="para-00036">Mô phỏng Quy trình Sản xuất Bồi đắp là phân tích tương tác phức tạp máy và vật liệu sản xuất bồi đắp dùng phần mềm thiết kế ba chiều thiết kế đặc biệt để dự đoán biến dạng chi tiết cho chi tiết trong chế tạo sản xuất bồi đắp. Hình 4.6 làm nổi bật mô phỏng quy trình cho phép kiểm soát chính xác khía cạnh nào của chế tạo đang được cân nhắc, bao gồm quan hệ của nó với chi tiết khác. Bộ mô phỏng dùng ở đây – của Siemens – tính tránh va chạm với đầu lắng đọng la-de.</p>
+<div id="sim-soft"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/577d6094ad699b7522d90ab834b7f85cfadd4dc9" alt="A simulation software screen shows a complex menu with many choices for selecting the part, process, speed of the simulation, and other controls. On the main portion of the screen, the diagram of the printing build shows the part being manufactured as well as the printer head very close to it. The part has multiple surfaces and a combination of thin walls and a cylindrical opening. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.6 Ví dụ Mô phỏng Quy trình Sản xuất Bồi đắp. (ghi công: “NX CAM Sản xuất Bồi đắp Lai – Mô phỏng và Hỗ trợ Máy” của Siemens PLM Software/Flickr CC-BY-ND 2.0)</figcaption></figure></div>
+<p id="para-00037">Biến dạng đặc điểm trong chế tạo sản xuất bồi đắp phụ thuộc nhiều yếu tố chẳng hạn định hướng đặc điểm, vùng chuyển tiếp dày sang mỏng, cấu trúc thành mỏng, loại vật liệu, độ dày lớp, cài đặt tham số quy trình, xử lý nhiệt chọn, v.v. Do đó, phần mềm dùng để mô phỏng lượng ứng suất dư vốn có trong chế tạo sản xuất bồi đắp và bù trước số hình học để sau in và xử lý nhiệt, chi tiết sẽ gần ý định thiết kế gốc trong mô hình thiết kế ba chiều hơn. Bảng 4.5 liệt kê một số gói phần mềm mô phỏng quy trình nay sẵn có dễ dàng.</p>
+
+<div id="soft-table"><table><thead>  <tr>
+    <th>Tên phần mềm Mô phỏng Quy trình Sản xuất Bồi đắp</th>
+    <th>Công ty phần mềm mẹ</th>
+  </tr></thead><tbody>
+   <tr>
+    <td>Simufact Additive</td>
+    <td>Hexagon MSC</td>
+  </tr>
+    <tr>
+    <td>Amphyon</td>
+    <td>Additive Works</td>
+  </tr>
+    <tr>
+    <td>AM Simulation</td>
+    <td>ANSYS</td>
+  </tr>
+    <tr>
+    <td>NX</td>
+    <td>Siemens</td>
+  </tr>
+    <tr>
+    <td>NetFabb</td>
+    <td>Autodesk</td>
+  </tr>
+    <tr>
+    <td>Geonx VirFac</td>
+    <td>GE Additive</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.5</span>
+  <span> </span>
+<span>Examples of AM Process Simulation commercial software.</span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+<section id="sect-00009"><h4>Kiểm tra</h4>
+<p id="para-00038">Sau khi chi tiết sản xuất bồi đắp được chế tạo, chúng phải được kiểm tra tuân thủ kích thước và toàn vẹn cơ học (bước 6 của Quy trình làm việc Thiết kế Sản xuất Bồi đắp). Ngoài ra, mẫu cơ học và luyện kim được xây dựng đồng thời với chi tiết được thu thập và thử như nhân chứng cho quy trình sản xuất bồi đắp. Chi tiết sản xuất bồi đắp có thể khó kiểm tra bằng máy đo tọa độ thông thường do độ phức tạp chi tiết và hiện diện đặc điểm bên trong. Chi tiết sản xuất bồi đắp thường được kiểm tra bằng kỹ thuật kiểm tra ánh sáng, hoặc chụp cắt lớp vi tính dùng tia X, ví dụ (Xem phần Kiểm tra Chụp X quang trong 5.2 Kiểm tra Không phá hủy).</p>
+<p id="para-00039">Có nhiều khía cạnh kiểm tra chi tiết, và danh sách mẫu kỹ thuật kiểm tra phổ biến dùng cho sản xuất bồi đắp theo sau.</p>
+<ul id="list-00006"><li>Surface Roughness
+<ul id="list-00007"><li>Đo biên dạng, là đo độ thô bề mặt ở quy mô mịn – giá cả phải chăng và nhanh, nhưng hiệu quả hạn chế ở giá trị độ thô bề mặt cao hơn</li>
+      <li>Kính hiển vi quét la-de ba chiều – tốn kém và chậm, nhưng rất chính xác</li></ul>
+</li>
+<li>Dimensional Inspection and Metrology
+<ul id="list-00008"><li>Phương pháp tiếp xúc (ví dụ máy đo tọa độ với đầu dò chạm)</li>
+      <li>Phương pháp không tiếp xúc (ví dụ máy quét ba chiều với la-de, ánh sáng cấu trúc)</li></ul>
+</li>
+<li>Fluorescent Penetrant Inspection (FPI)
+<ul id="list-00009"><li>Dùng thuốc nhuộm huỳnh quang làm nổi bật bất thường bề mặt – hoàn thiện bề mặt sản xuất bồi đắp làm kiểm tra khó</li></ul>
+</li>
+<li>Radiographic Inspection
+<ul id="list-00010"><li>Dùng để tìm nứt bên trong, lỗ rỗng hoặc bột bị giữ – dùng hạn chế với chi tiết đặc</li>
+</ul>
+</li>
+<li>Computed Tomography (CT) Scanning
+<ul id="list-00011"><li>Có thể thấy trong vật liệu mật độ cao</li>
+      <li>Tập dữ liệu số độ phân giải cao cho diễn giải hoặc đo</li></ul>
+</li>
+</ul>
+<p id="para-00040">Từ góc nhìn kỹ thuật thiết kế, điều quan trọng là hiểu dùng độ phức tạp thiết kế cực độ sản xuất bồi đắp cho phép có thể đòi hỏi kỹ thuật kiểm tra tốn kém hơn.</p>
+</section>
+</section>
+
+
+
+<section id="sect-00010"><h3>Phân biệt thuật ngữ thiết kế sản xuất bồi đắp</h3>
+<p id="para-00041">Khi sản xuất bồi đắp trở nên phổ biến hơn trong ngành, ngôn ngữ chung nên được thiết lập trong công ty về quy trình và kỳ vọng cho Thiết kế cho Sản xuất Bồi đắp. Quan điểm về Thiết kế cho Sản xuất Bồi đắp khác nhau rộng rãi trên bài đăng mạng xã hội, tài liệu quảng bá công ty, ấn phẩm học thuật và nhóm do ngành dẫn dắt, tổ chức chuyên nghiệp. Điều quan trọng là giải quyết các khác biệt này trong tổ chức của chính bạn để mô tả hành động thiết kế cụ thể thực hiện khi phát triển ý tưởng và chuẩn bị chi tiết sản xuất bồi đắp cho chế tạo. Bằng cách này, mọi người trong tổ chức nói cùng ngôn ngữ kỹ thuật, ngay cả khi đơn giản tái tạo chi tiết của thiết kế hiện có bằng sản xuất bồi đắp.</p>
+<p id="para-00042">Trong chương này, chúng ta định nghĩa ba phân loại thiết kế riêng biệt khi nó liên quan sản xuất bồi đắp:</p>
+<ul id="list-00012"><li>Chuyển đổi chi tiết trực tiếp</li>
+<li>Sửa đổi cho Sản xuất Bồi đắp</li>
+<li>Thiết kế cho Sản xuất Bồi đắp</li>
+</ul>
+
+<p id="para-00043">Chuyển đổi chi tiết trực tiếp được định nghĩa là tái tạo sản xuất bồi đắp chính xác của thiết kế hiện có. Không sửa đổi được thực hiện cho thiết kế chi tiết vì mục tiêu là tái tạo chi tiết truyền thống làm bằng phương pháp chế tạo hiện có. Kỹ thuật này phổ biến với chi tiết có nhu cầu chế tạo nhanh, chi tiết được quét ba chiều để kỹ thuật ngược, hoặc chi tiết kế thừa không thể tìm nguồn hoặc thiết kế lại mà không có thách thức tái chứng nhận đáng kể.</p>
+
+<p id="para-00044">Sửa đổi cho Sản xuất Bồi đắp bao hàm sửa đổi nhẹ đặc điểm của thiết kế hiện có để chi tiết có thể được chế tạo dễ dàng hơn và/hoặc hiệu quả chi phí với quy trình sản xuất bồi đắp, mà không thay đổi đáng kể ý định thiết kế. Cách tiếp cận này thường nhắm đặc điểm đòi hỏi cấu trúc đỡ để giảm hậu xử lý chi tiết sản xuất bồi đắp hoặc đặc điểm có thể dẫn đến hỏng chế tạo (ví dụ thành mỏng).</p>
+
+<p id="para-00045">Thiết kế cho Sản xuất Bồi đắp liên quan tái kiến trúc hoàn toàn ý định thiết kế để tạo sản phẩm mới từ đầu chỉ có thể sản xuất bằng sản xuất bồi đắp. Loại cách tiếp cận này thường dẫn đến thiết kế lại hệ thống con trái ngược thiết kế (lại) thành phần xảy ra trong Sửa đổi cho Sản xuất Bồi đắp hoặc Chuyển đổi chi tiết trực tiếp. Điều quan trọng lưu ý khi Thiết kế cho Sản xuất Bồi đắp được áp dụng đúng, nhà thiết kế cũng sẽ bao gồm khía cạnh Sửa đổi cho Sản xuất Bồi đắp trong thiết kế.</p>
+
+<p id="para-00046">Điều vô cùng quan trọng phân biệt giữa các loại định nghĩa này vì mỗi loại đòi hỏi mức khác nhau đáng kể của a) yêu cầu chứng nhận b) chi phí lao động không tái diễn cho thiết kế c) thời gian chu kỳ thiết kế d) chi phí thử cơ học e) đầu tư phần mềm.</p>
+</section>
+
+
+
+<section id="sect-00011"><h3>Sửa đổi chi tiết cho thiết kế sản xuất bồi đắp</h3>
+<p id="para-00047">Vì chuyển đổi chi tiết trực tiếp không cho phép bất kỳ thay đổi thiết kế nào, hãy đầu tiên xem xét Sửa đổi cho Sản xuất Bồi đắp. Đó là khuynh hướng phổ biến và tự nhiên của nhiều công ty đang chuyển sản xuất chi tiết từ thông thường sang sản xuất bồi đắp, nhúng ngón chân vào nước bằng cách Sửa đổi cho Sản xuất Bồi đắp. Trái ngược đại tu hoàn toàn thiết kế chi tiết, chi tiết được chuyển từ thành phần sản xuất truyền thống sang sản xuất bồi đắp. Sửa đổi được thực hiện cho chi tiết để nó có thể được chế tạo bằng quy trình sản xuất bồi đắp thành công và hiệu quả chi phí nhất đồng thời khớp ý định thiết kế gốc.</p>
+<p id="para-00048">Quy trình sản xuất bồi đắp riêng lẻ có thể khá khác nhau và cách tiếp cận Sửa đổi cho Sản xuất Bồi đắp cũng có thể khác nhau. Do đó, hãy cân nhắc bốn quy trình sản xuất bồi đắp khác nhau khi áp dụng Sửa đổi cho Sản xuất Bồi đắp. Các quy trình sản xuất bồi đắp này là:</p>
+<ul id="list-00013">
+<li>Nung chảy Giường Bột La-de Kim loại</li>
+<li>Lắng đọng Năng lượng Trực tiếp Kim loại</li>
+<li>Sản xuất Bồi đắp Đùn Vật liệu Polyme</li>
+<li>Thiêu kết La-de Chọn lọc Polyme</li>
+</ul>
+
+<section id="sect-00012"><h4>Đặc điểm sản xuất bồi đắp</h4>
+<p id="para-00049">Sửa đổi đặc điểm sản xuất bồi đắp độc đáo tùy thuộc quy trình sản xuất bồi đắp cụ thể dùng. Bảng 4.6, làm nổi bật quy tắc kinh nghiệm cho sửa đổi đặc điểm sản xuất bồi đắp cần để chế tạo chi tiết sản xuất bồi đắp thành công.</p>
+<div id="mfam-table"><table><thead>  <tr>
+    <th>Kim loại</th>
+    <th>Polyme</th>
+  </tr>
+    <tr>
+    <th>Nung chảy giường bột</th>
+    <th>Lắng đọng năng lượng có định hướng</th>
+    <th>Mô hình hóa lắng đọng nóng chảy</th>
+    <th>Thiêu kết la-de chọn lọc</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>Thay đổi lỗ và khoang trong trục Z thành biên dạng giọt nước mắt để tránh vật liệu đỡ</td>
+    <td>Mọi cấu trúc cần tiếp cận được cho thao tác gia công cơ khí tiếp theo</td>
+    <td>Tránh góc sắc ủng hộ bán kính lớn</td>
+    <td>Tránh góc sắc ủng hộ bán kính lớn</td>
+  </tr>
+    <tr>
+
+    <td>Để giảm vật liệu đỡ, thay đổi đặc điểm 90 độ thành vát tự đỡ</td>
+    <td>Giảm thiểu lượng vật liệu gia công cơ khí</td>
+    <td>Thay đổi lỗ và khoang trong trục Z thành biên dạng giọt nước mắt để tránh vật liệu đỡ</td>
+    <td>Tránh vùng chuyển tiếp thành dày sang mỏng</td>
+  </tr>
+    <tr>
+
+    <td>Tránh góc sắc ủng hộ bán kính lớn</td>
+    <td>Tránh góc sắc ủng hộ bán kính lớn</td>
+    <td>Tránh vùng chuyển tiếp thành dày sang mỏng</td>
+    <td>Duy trì khoảng cách chiều rộng khe tối thiểu của đặc điểm &gt; 0,031 inch</td>
+  </tr>
+    <tr>
+
+    <td>Tránh vùng chuyển tiếp thành dày sang mỏng</td>
+    <td>Tránh vùng chuyển tiếp thành dày sang mỏng</td>
+    <td>Dung sai chung +/- 0,004 inch theo hướng XY</td>
+    <td>Độ dày thành tối thiểu &gt; 0,028 inch</td>
+  </tr>
+    <tr>
+
+    <td>Dung sai chung là ±0,005 inch. Nếu dung sai điều khiển số bằng máy tính đòi hỏi, chi tiết sẽ đòi hỏi gia công cơ khí hậu xử lý.</td>
+    <td>Có thể dùng để sửa chữa hàn và thêm đặc điểm vào sản phẩm hiện có</td>
+    <td>Dung sai chung +/- 0,010 theo hướng Z</td>
+    <td>Kích thước lỗ tối thiểu &gt; 0,068 inch</td>
+  </tr>
+    <tr>
+
+    <td>Duy trì khoảng cách chiều rộng khe tối thiểu của đặc điểm &gt; 0,020 inch</td>
+    <td>Dung sai chung là ±0,008 inch cho hệ thống bột thổi. Dung sai điều khiển số bằng máy tính trong gia công cơ khí hậu xử lý.</td>
+    <td>Độ dày thành tối thiểu &gt; 0,047 inch</td>
+    <td>Dung sai chung là ±0,012 inch.</td>
+  </tr>
+    <tr>
+
+    <td>Độ dày thành tối thiểu &gt; 0,016 inch</td>
+    <td>Đối với hệ thống cấp dây, dung sai hình dạng ròng hào phóng dự kiến. Dung sai điều khiển số bằng máy tính trong gia công cơ khí hậu xử lý.</td>
+    <td>Kích thước lỗ tối thiểu &gt; 0,040 inch</td>
+    <td>Lỗ thoát bột nên &gt; 0,140 inch</td>
+  </tr>
+    <tr>
+
+    <td>Kích thước lỗ tối thiểu &gt; 0,020 inch</td>
+    <td>Kích thước lỗ tối thiểu bột thổi &gt; 0,2 inch, cấp dây, &gt; 1 inch</td>
+    <td>Duy trì khoảng cách chiều rộng khe tối thiểu của đặc điểm &gt; 0,020 inch</td>
+    <td>Kích thước đặc điểm tối thiểu sẽ &gt; 0,031 inch</td>
+  </tr>
+  
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.6</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+
+</section></section>
+
+
+
+<section id="sect-00013"><h3>Thiết kế cho sản xuất bồi đắp</h3>
+<p id="para-00050">Như định nghĩa trước đây, Thiết kế cho Sản xuất Bồi đắp là tái kiến trúc hoàn toàn ý định thiết kế để tạo sản phẩm mới từ đầu chỉ có thể sản xuất bằng sản xuất bồi đắp. Sản phẩm đó có thể là chi tiết, lắp ráp, hệ thống con hoặc toàn bộ hệ thống. Thiết kế cho Sản xuất Bồi đắp đẩy bao thiết kế với tự do được làm khả thi bởi quy trình chế tạo sản xuất bồi đắp. Nó khuyến khích thiết kế bao gồm nhiều chi tiết và lắp ráp tạo thành hệ thống để giảm số chi tiết và thời gian chạm, đồng thời có thể cải thiện hiệu năng. Mức tự do đó vươn xa hơn hầu hết công nghệ chế tạo thông thường có thể xử lý. Mức tự do thiết kế cao nhất được cho phép nhiều nhất bởi quy trình chế tạo sản xuất bồi đắp giường bột chẳng hạn nung chảy giường bột kim loại, polyme và phun chất kết dính. Tự do thiết kế hạn chế hơn trong hệ thống lắng đọng năng lượng có định hướng bột thổi và phần lớn vắng mặt từ hệ thống lắng đọng năng lượng có định hướng cấp dây.</p>
+<p id="para-00051">Thường, người ta nhận thức sản xuất bồi đắp có thể tạo cấu trúc rất mới lạ và trông hữu cơ, nhưng họ không khá chắc bắt đầu ở đâu trong quy trình khi thiết kế từ đầu. Điều này đặc biệt đúng cho kỹ sư thiết kế dày dạn hơn đã có nguyên tắc Thiết kế cho Sản xuất và Lắp ráp khắc sâu trong cách tiếp cận thiết kế nhiều năm. Các kỹ thuật này liên quan nhiều thay thế chi tiết và tái sử dụng để giảm chi phí. Do đó, có thể thách thức và không thoải mái phá vỡ đến mức tự do thiết kế chưa trải nghiệm trước đây.</p>
+
+<section id="sect-00014"><h4>Hình thành ý tưởng</h4>
+<p id="para-00052">Bước đầu tiên bắt đầu tái kiến trúc thiết kế cho sản xuất bồi đắp là hiểu rõ yêu cầu sản phẩm. Cách tốt bắt đầu hiểu các yêu cầu này là phát triển phân tích hình thái, phương pháp khám phá mọi giải pháp có thể cho vấn đề đa chiều, không định lượng. “Phân tích Hình thái định nghĩa quy trình tạo giải pháp cho vấn đề bằng đầu tiên chia vấn đề thành các phần (hoặc thành phần con hoặc chức năng con), tạo ý tưởng cho mỗi phần, và sau đó khám phá tổ hợp ý tưởng kết quả để phát triển giải pháp hoặc ý tưởng” (Daley và cộng sự, 2016) Cách tiếp cận này hoạt động tốt cho thiết kế cấp hệ thống cho Thiết kế cho Sản xuất Bồi đắp. Để tạo biểu đồ hình thái, bạn bắt đầu liệt kê chức năng con đã nhận biết đáp ứng yêu cầu khách hàng. Tiếp theo, bạn phát triển giải pháp cho mỗi chức năng con.</p>
+<p id="para-00053">Để tạo ý tưởng hiệu quả cho ý tưởng mới, hữu ích tiến hành bài tập trong buổi động não nhóm để tạo danh sách chức năng con xây dựng biểu đồ hình thái. Lý tưởng, bộ kỹ năng đòi hỏi trong nhóm nên bao gồm thiết kế sản xuất bồi đắp, thiết kế sản phẩm thông thường, sản xuất quy trình sản xuất bồi đắp và đại diện khách hàng. Vì cấu trúc Thiết kế cho Sản xuất Bồi đắp thường có thể trở nên hữu cơ về bản chất, nhà thiết kế sản xuất bồi đắp cũng sẽ thành thạo kỹ năng mô phỏng sinh học.</p>
+
+<div id="note-00002"><header><h3>Mô phỏng sinh học</h3></header><section>
+<div>
+  <p id="para-00054">Theo Viện Mô phỏng Sinh học, mô phỏng sinh học có thể định nghĩa là “cách tiếp cận đổi mới tìm giải pháp bền vững cho thách thức con người bằng mô phỏng mẫu và chiến lược đã thử thách thời gian của tự nhiên. Mục tiêu là tạo sản phẩm, quy trình và chính sách—cách sống mới—thích nghi tốt với cuộc sống trên trái đất về lâu dài.” Bằng tích hợp nguyên tắc mô phỏng sinh học mô phỏng cấu trúc tự nhiên vào hình thành ý tưởng, sản phẩm vốn sẽ trở nên hiệu quả cấu trúc hơn.</p>
+  <p id="para-00055">Thiết kế cho Sản xuất Bồi đắp của cùng chi tiết cho thấy trong phần Sửa đổi cho Sản xuất Bồi đắp, ngoại trừ nay thiết kế đã được đại tu hoàn toàn và tối ưu hóa qua làm nhẹ dùng mô phỏng sinh học trong cấu trúc dạng mạng phía trên. Tỷ lệ nhánh phát triển dùng cùng tỷ lệ độ bền thấy trong logarit tự nhiên của cây.</p>
+  <div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/56fcb440fe0d68170193af4afeaa8707b0a41b18" alt="Hands hold large artificial feathers, which include the central barb, the and the smaller offshooting barbules. At the end of each barbule is a thinner hook structure. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.7 Mô phỏng sinh học được minh họa trong tạo lông nhân tạo, ban đầu ở quy mô lớn hơn nhiều lông thực tế. Thiết kế này bao gồm hầu hết khía cạnh lông, bao gồm móc ở đầu lông con, vốn trong lông tự nhiên vô hình không phóng đại. (ghi công: Sửa đổi từ “20180322-MeyersLab-Feathers-3492-export-8MP” của Trường Kỹ thuật Đại học California San Diego/Flickr, CC BY 2.0)</figcaption></figure></div>
+
+</div></section></div>
+<p id="para-00056">Yêu cầu chức năng truyền đạt trực tiếp từ khách hàng được gọi là Tiếng nói Khách hàng. Dựa trên đầu vào này từ cuộc họp động não nơi phản hồi khách hàng được truyền đạt trực tiếp, ý tưởng được tinh chỉnh và sửa đổi để phản ánh yêu cầu thật. Các yêu cầu này có thể được trọng số trong Ma trận Lựa chọn Ý tưởng Pugh, hoặc Ma trận Pugh viết tắt, dựa trên xếp hạng Tiếng nói Khách hàng. Ma trận Pugh là công cụ phân tích đánh giá dẫn đến xếp hạng ý tưởng để tạo ý tưởng hoặc lựa chọn tối ưu.</p>
+<p id="para-00057">Một khi ý tưởng được tạo, ý tưởng nên được đánh giá tương đối yêu cầu do khách hàng xác định. Dùng ma trận Pugh, mỗi ý tưởng được so sánh với thiết kế cơ sở cho mỗi yêu cầu như cho thấy trong Bảng 4.7. Ý tưởng sau đó được chấm tốt hơn (+1), tương tự (0), hoặc tệ hơn (-1) thiết kế cơ sở cho mỗi yêu cầu. Điểm sau đó được trọng số và tổng, và ý tưởng tốt nhất có điểm hợp nhất cao nhất. Với cách tiếp cận này, nhóm không chỉ chọn ý tưởng tốt nhất mà còn theo dõi quá trình ra quyết định nếu câu hỏi phát sinh sau.</p>
+<div id="pugh-table"><table><thead>  <tr>
+    <th>
+    </th><th>Thiết kế cơ sở hiện có</th>
+    <th>Hệ số trọng số Tiếng nói Khách hàng</th>
+    <th>Ý tưởng Biểu đồ Phân tích Hình thái</th>
+  </tr></thead><tbody>
+   <tr>
+    <td>Yêu cầu Tiếng nói Khách hàng</td>
+    <td>
+    </td><td>
+    </td><td>A</td>
+    <td>B</td>
+    <td>C</td>
+    <td>D</td>
+  </tr>  <tr>
+    <td>Giảm khối lượng</td>
+    <td>0</td>
+    <td>5</td>
+    <td>–1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+  </tr>  <tr>
+    <td>Chi phí</td>
+    <td>0</td>
+    <td>2</td>
+    <td>0</td>
+    <td>1</td>
+    <td>–1</td>
+    <td>–1</td>
+  </tr>  <tr>
+    <td>Hiệu năng nhiệt</td>
+    <td>0</td>
+    <td>4</td>
+    <td>0</td>
+    <td>–1</td>
+    <td>1</td>
+    <td>0</td>
+  </tr>  <tr>
+    <td>Dễ lắp đặt</td>
+    <td>0</td>
+    <td>3</td>
+    <td>–1</td>
+    <td>0</td>
+    <td>–1</td>
+    <td>1</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.7</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00058">Trong ví dụ cung cấp trong Bảng 4.7, ý tưởng tạo trong buổi động não phân tích hình thái được liệt kê ở ý tưởng A, B, C và D. Yêu cầu Tiếng nói Khách hàng được cho thấy bên trái. Cũng, lưu ý trọng số tương đối Tiếng nói Khách hàng của mỗi yêu cầu trên thang 1-5 với 5 quan trọng nhất. Sản phẩm cơ sở hiện có (hoặc của đối thủ hoặc thiết kế cũ hơn) được liệt kê với cơ sở 0 cho mọi yêu cầu. Dưới mỗi ý tưởng nhóm cung cấp điểm đánh giá cho mỗi ý tưởng là tệ hơn cơ sở (-1) hoặc tốt hơn cơ sở (1) hoặc giống (0).</p>
+<p id="para-00059">Tiếp theo, mỗi điểm đánh giá đơn giản nhân với trọng số Tiếng nói Khách hàng để tạo tổng điểm trọng số như cho thấy dưới đây.</p>
+<div id="pugh-table-sums"><table><thead>  <tr>
+    <th>
+    </th><th>Thiết kế cơ sở hiện có</th>
+    <th>Hệ số trọng số Tiếng nói Khách hàng</th>
+    <th>Ý tưởng Biểu đồ Phân tích Hình thái</th>
+  </tr></thead><tbody>
+   <tr>
+    <td>Yêu cầu Tiếng nói Khách hàng</td>
+    <td>
+    </td><td>
+    </td><td>A</td>
+    <td>B</td>
+    <td>C</td>
+    <td>D</td>
+  </tr>  <tr>
+    <td>Giảm khối lượng</td>
+    <td>0</td>
+    <td>5</td>
+    <td>–1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>0</td>
+  </tr>  <tr>
+    <td>Chi phí</td>
+    <td>0</td>
+    <td>2</td>
+    <td>0</td>
+    <td>1</td>
+    <td>–1</td>
+    <td>–1</td>
+  </tr>  <tr>
+    <td>Hiệu năng nhiệt</td>
+    <td>0</td>
+    <td>4</td>
+    <td>0</td>
+    <td>–1</td>
+    <td>1</td>
+    <td>0</td>
+  </tr>  <tr>
+    <td>Dễ lắp đặt</td>
+    <td>0</td>
+    <td>3</td>
+    <td>–1</td>
+    <td>0</td>
+    <td>–1</td>
+    <td>1</td>
+  </tr>
+    <tr>
+    <td>
+    </td><td>
+    </td><td>Tổng</td>
+    <td>–8</td>
+    <td>3</td>
+    <td>–1</td>
+    <td>1</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.8</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00060">Trong trường hợp này, ý tưởng A tệ hơn nhiều thiết kế cơ sở, với thiết kế ý tưởng B tốt hơn. Ý tưởng C và D hơi tệ hơn và tốt hơn cơ sở, tương ứng.</p>
+</section>
+
+<section id="sect-00015"><h4>Tối ưu hóa cấu trúc liên kết và Thiết kế sinh thành</h4>
+<p id="para-00061">Nay yêu cầu Tiếng nói Khách hàng được hiểu, ý tưởng được tạo, và ý tưởng được sắp xếp dùng Ma trận Pugh, công cụ thiết kế sinh thành hoặc tối ưu hóa cấu trúc liên kết có thể dùng để thể hiện ý tưởng. Thay vào đó, mô phỏng sinh học hoặc cách tiếp cận khác có thể dùng để tạo thể hiện khác nhau cho mỗi ý tưởng. Ghi nhớ chỉ vì người ta có thể tạo cấu trúc phức tạp bằng sản xuất bồi đắp, không có nghĩa người ta nên làm vậy trừ khi nó giúp đáp ứng Tiếng nói Khách hàng.</p>
+<p id="para-00062">Ý tưởng B dường như có lợi thế hơn thiết kế cơ sở trên giấy, sẽ mất bao lâu tối ưu hóa cấu trúc liên kết hoặc dùng thiết kế sinh thành? Đôi khi yêu cầu khách quan cung cấp bởi Tiếng nói Khách hàng có thể được đáp ứng chỉ bằng phương pháp chế tạo truyền thống. Tuy nhiên, nếu chúng không thể được đáp ứng bằng chế tạo truyền thống, sau đó người ta phải chuyển sang sản xuất bồi đắp.</p>
+<p id="para-00063">Dưới đây là dòng quy trình đưa định nghĩa số từ định nghĩa thiết kế ba chiều Tiếng nói Khách hàng đến kiểm tra. Nhiều loại phần mềm tồn tại ở mỗi bước chuỗi số.</p>
+<p id="para-00064">Thiết kế hiện có sẽ được đánh giá, phân tích phần tử hữu hạn chạy (trong phần mềm tối ưu hóa), tối ưu hóa áp dụng, và sau đó phân tích bổ sung chạy trên tối ưu hóa. Thiết kế tối ưu hóa sẽ được chuẩn bị cho chế tạo. Kế hoạch chế tạo sẽ được mô phỏng cho khả thi chế tạo. Chi tiết sẽ được chế tạo, và sau kiểm tra sẽ cung cấp dữ liệu thực nghiệm giúp nhà thiết kế hiểu công cụ số chính xác đến đâu, và cải thiện thiết kế có thể thực hiện trong tương lai. Điều quan trọng nhất từ góc nhìn Thiết kế cho Sản xuất Bồi đắp, tuy nhiên, là chuyển tiếp từ Định nghĩa Thiết kế sang Tối ưu hóa Cấu trúc Liên kết (hoặc Thiết kế Sinh thành).</p>
+<p id="para-00065">Sắc thái Thiết kế cho Sản xuất Bồi đắp khác là áp dụng tư duy cấp hệ thống khi dùng công cụ thiết kế sinh thành. Ý tưởng nhà thiết kế có thể dùng cho hợp nhất chi tiết cũng như làm cấu trúc nhẹ hơn.</p>
+
+<div id="fig-00002"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d47b5608bf9846e18f7f3cb8927fc907495681c8" alt="Four simulated design images of a thick hook, such as one used in an industrial application or device such as a crane. An arrow indicates a progression from the original, which was completely solid to the subsequent three images that progressively reduce material and introduce gaps in the structure while maintaining the basic shape. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.8 Dùng quy trình trí tuệ nhân tạo sinh thành, chi tiết có thể được tối ưu hóa cho trọng lượng đồng thời duy trì độ bền và hình dạng. (ghi công: “NX8 Simulation - Opt” Siemens PLS Software/Flickr CC BY ND 2.0)</figcaption></figure></div>
+<p id="para-00066">Thiết kế sinh thành cung cấp cái nhìn thoáng qua hướng tương lai thiết kế phần cứng. Dùng phần mềm lấy cảm hứng trí tuệ nhân tạo suy ra số lượng lớn hoán vị thiết kế sẽ dẫn đến chu kỳ thiết kế sản phẩm nhanh hơn tối ưu hóa hơn cho yêu cầu phần cứng.</p>
+<p id="para-00067">Quy trình làm việc thiết kế sinh thành hoặc tối ưu hóa cấu trúc liên kết cơ bản là:</p>
+<ol id="list-00014">
+<li>Xác định vật thể giữ lại – nói cách khác, thể tích trên chi tiết không nên tối ưu hóa</li>
+<li>Gán loại vật liệu – điều này tải đầu vào tính chất cho thuật toán tối ưu hóa</li>
+<li>Đặt trường hợp tải và điều kiện biên – đây là lực hoặc tải chi tiết sẽ thấy, và biên xung quanh chứa chi tiết ở vị trí nhất định trong không gian</li>
+<li>Đặt mục tiêu – thường giảm khối lượng</li>
+<li>Đặt ràng buộc chẳng hạn phân số thể tích, độ phân giải mô hình, tốc độ thiết kế và góc nhô sản xuất</li>
+<li>Tối ưu hóa! Đôi khi điều này có thể mất giờ hoặc ngày tùy độ phức tạp và sức mạnh tính toán</li>
+</ol>
+<p id="para-00068">Chuỗi số hoàn thành khi thiết kế chọn được nhập vào phần mềm chuẩn bị chế tạo để tạo kế hoạch chế tạo, sau đó chạy qua công cụ mô phỏng quy trình để đánh giá khả năng chế tạo. Một khi coi là khả thi chế tạo, chi tiết có thể gửi đến máy để chế tạo. Sau chế tạo, kết quả thực nghiệm từ kiểm tra sau đó được so sánh kết quả quy trình mô phỏng để tư vấn và sửa thiết kế, mô phỏng quy trình tương lai.</p>
+</section>
+</section>
+
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  
+    
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_299ba47c-4f97-4da2-a94b-f68ce4d8b6a1"><h2 id="page_299ba47c-4f97-4da2-a94b-f68ce4d8b6a1_titlecreatedbycookbook">4.2 Tối ưu hóa thiết kế: Triển khai trong khi cân nhắc các ràng buộc chế tạo</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Đến cuối phần này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Hiểu sắc thái thiết kế của quy trình sản xuất bồi đắp nung chảy giường bột.</li>
+      <li>Tìm hiểu một số loại đặc điểm sản xuất bồi đắp khác nhau dùng để làm nhẹ thiết kế và tăng hiệu quả chức năng.</li>
+      <li>Mô tả sắc thái của quy trình sản xuất bồi đắp lắng đọng năng lượng có định hướng.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Sản xuất bồi đắp cung cấp lượng lớn cơ hội thiết kế và sản xuất, và có nhiều công cụ, chương trình giúp đỡ. Nhưng còn nhiều phát triển chưa diễn ra trong ngành, tạo thách thức độc đáo cho tối ưu hóa hiệu năng chi tiết sản xuất bồi đắp. Phần này cung cấp hướng dẫn và chiến lược bổ sung để vượt qua ràng buộc quy trình chế tạo cụ thể, đạt thiết kế tối ưu nhất. Nó chứng minh cách tận dụng cả kỹ năng sửa đổi cho sản xuất bồi đắp và thiết kế cho sản xuất bồi đắp cùng lúc để thành công lớn hơn.</p>
+
+<section id="sect-00002"><h3>Đường dẫn bên trong</h3>
+<p id="para-00003">Khi thiết kế cho quy trình sản xuất bồi đắp chẳng hạn nung chảy giường bột, phun chất kết dính hoặc thiêu kết la-de chọn lọc polyme, một trong những lợi ích chính của sản xuất bồi đắp là khả năng tạo đường dẫn bên trong, hay khoang mở đi qua bên trong chi tiết. Tuy nhiên, có một số sắc thái khi thiết kế các loại đặc điểm này. Ví dụ, nung chảy giường bột sản xuất bồi đắp tạo thành vốn thô. Nếu đường dẫn bên trong cần nhẵn, hãy dự kiến thêm chi phí với bước hậu xử lý để làm nhẵn đường dẫn. Và ngay cả với chi phí hậu xử lý thêm, đừng dự kiến bề mặt nhẵn như gương giống chi tiết gia công cơ khí.</p>
+<p id="para-00004">Cũng đối với quy trình đòi hỏi vật liệu đỡ, biên dạng kênh tròn bên trong rất có thể cần được sửa đổi cho sản xuất bồi đắp để nó tự đỡ trong quá trình chế tạo. Nếu cấu trúc đỡ còn lại trong đường dẫn, chúng có thể khó (hoặc không thể) tháo và sẽ cản trở dòng chảy qua đường dẫn bên trong. Lưu ý thiết kế lại đường dẫn bên trong không phải vấn đề nhiều với thiêu kết la-de chọn lọc polyme và phun chất kết dính, nơi bột một mình đủ nâng đỡ mà không cần cấu trúc đỡ rắn quá mức.</p>
+</section>
+
+<section id="sect-00003"><h3>Quét và bề mặt phức tạp</h3>
+<p id="para-00005">Với sản xuất bồi đắp, hình học không cần được tạo bằng lệnh đùn, quét và quay đơn giản tìm thấy trong phương pháp phần mềm thiết kế ba chiều truyền thống. Đường cong và bề mặt phức tạp có thể dùng để tạo hình học độc đáo, hình dạng hữu cơ; miễn nhà thiết kế biết cách dùng công cụ tạo các cấu trúc này.</p>
+<p id="para-00006">Điều quan trọng là duy trì định hướng của đường dẫn bên trong, vốn là hình kim cương, để nó vẫn tự đỡ như thảo luận trong phần trước. Nếu không, bên trong có thể cần cấu trúc đỡ không thể tháo.</p>
+</section>
+
+<section id="sect-00004"><h3><!-- no-selfclose --></h3>
+<p id="para-00007">Đặc điểm tế bào, hay loại cấu trúc cơ học lặp lại một mẫu cấu trúc cụ thể, để cung cấp giải pháp thiết kế nhẹ. Các mẫu lặp này bao phủ không gian ba chiều hoặc hai chiều và được điều chỉnh để phù hợp điều kiện tải khác nhau. Trong các đặc điểm tế bào, hai loại phổ biến nhất tìm thấy trong thiết kế cho sản xuất bồi đắp là cấu trúc tổ ong và cấu trúc mạng lưới.</p>
+<p id="para-00008">Cấu trúc tổ ong theo một dạng mô phỏng sinh học lấy cảm hứng từ tổ ong. Các loại cấu trúc này thường dùng trong ngành hàng không vũ trụ làm từ kim loại hoặc composite để tạo lõi.</p>
+<p id="para-00009">“Cấu trúc mạng lưới là cấu trúc ô mở ba chiều, có trật tự cấu trúc liên kết, gồm một hoặc nhiều ô đơn vị lặp lại. Các ô này được định nghĩa bởi kích thước và kết nối của phần tử thanh cấu thành, được nối tại các nút cụ thể”. (L. Hao, và cộng sự, 2011). Các loại cấu trúc này đáp ứng yêu cầu độ cứng cụ thể, đồng thời đạt giảm trọng lượng so với cấu trúc khối. Ví dụ sản xuất bồi đắp được cho thấy trong Hình 4.9.</p>
+<p id="para-00010">Tạo tổ ong hoặc mạng lưới đang trở thành công cụ rất phổ biến của kỹ sư thiết kế sản xuất bồi đắp trong hộp công cụ, vì các loại đặc điểm này có thể được tạo trong thiêu kết la-de chọn lọc polyme hoặc đùn vật liệu, cũng như công nghệ nung chảy giường bột kim loại và phun chất kết dính. Tuy nhiên, vẫn còn một số thách thức khi dùng các cấu trúc này trong chi tiết thể hiện yêu cầu tải cao hoặc tiêu chí kiểm tra nghiêm ngặt.</p>
+<div id="F05_02_lattice"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3f82fde87e5f5dcfb0b3ee531c77dd6a12fc3222" alt="A 3D printer is shown printing a rectangular object that is structured in a lattice, with diamond-shaped cutouts throughout the object. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.9 Ví dụ cấu trúc mạng lưới. (ghi công: Sửa đổi từ “Mạng lưới đóng Form 2” của Creative Tools/Flickr CC BY 2.0)</figcaption></figure></div>
+<p id="para-00011">Đầu tiên, các đặc điểm này khó tạo bằng phần mềm thiết kế ba chiều truyền thống. Mặt khác, chúng có thể được tạo, nhưng có nên không? Tổ ong, mạng lưới và đặc điểm nhẹ khác rất tốt cho sản xuất bồi đắp, nhưng chúng có thể khó tạo và phân tích trong công cụ hiện tại. Phần mềm chẳng hạn nTopology làm quá trình tạo đặc điểm tế bào dễ hơn vì chúng có cách tiếp cận tạo hình học theo cách hiệu quả hơn. Chương trình dễ dàng tính toán và hiển thị mạng lưới phức tạp, cấu trúc hữu cơ.</p>
+
+<p id="para-00012">Thách thức thứ hai là đánh giá cấu trúc. Cũng như tạo các cấu trúc này khó trong thiết kế ba chiều, chúng còn khó tạo lưới hơn trong phần mềm phân tích phần tử hữu hạn. Đơn giản xuất các loại cấu trúc này vào phần mềm phân tích phần tử hữu hạn là thách thức. Ở cấp cao hơn, nhà phân tích cấu trúc thấy mọi biên dạng bề mặt là tiềm năng “khuyết tật” cho gãy do ứng suất. Bề mặt càng thô, rủi ro hỏng càng cao, đặc biệt với điều kiện mỏi chu kỳ cao và thấp. Với đặc điểm tổ ong, mạng lưới hoặc tế bào, nhà thiết kế tăng theo cấp số nhân tiềm năng hỏng sớm nếu bất kỳ tải đáng kể nào đi qua các loại cấu trúc bề mặt thô này. Mặt khác, như cách tăng hiệu quả truyền nhiệt, cùng sự tăng độ thô bề mặt đó có thể là đặc điểm mong muốn cho bộ trao đổi nhiệt phức tạp gồm mạng lưới.</p>
+
+<p id="para-00013">Thách thức thứ ba là kiểm tra. Nếu chi tiết gồm nhiều đặc điểm tế bào hoặc mạng lưới, nó sẽ được kiểm tra sự phù hợp ý định thiết kế theo cách hiệu quả chi phí như thế nào? Với trạng thái hiện tại của công nghệ kiểm tra sẵn có, sẽ khó tìm phương pháp kiểm tra có thể dùng trên các loại cấu trúc này trong môi trường sản xuất nối tiếp.</p>
+
+<p id="para-00014">Từ góc nhìn thiết kế, nếu nhà thiết kế dùng đặc điểm tổ ong, mạng lưới hoặc tế bào, cách tiếp cận tốt nhất sẽ là đặt chúng ở vùng không chịu tải của cấu trúc để tránh đánh giá then chốt và thách thức phần mềm mô tả ở trên.</p>
+</section>
+
+<section id="sect-00005"><h3>Lưới đẳng hướng</h3>
+<p id="para-00015">Đặc điểm lưới đẳng hướng là gân tăng cứng, thường hình tam giác, nhô ra từ bề mặt ở khoảng cách xác định từ bề mặt. Các đặc điểm này đã được dùng vài năm trong ngành như thực hành làm nhẹ cho ngành gia công điều khiển số bằng máy tính và chế tạo composite.</p>
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/569684345c2bc77bc21c024afef168d9a8cc949e" alt="A large cylindrical vessel sits in a manufacturing facility. Visible on the outside are many triangular shapes protruding from the main surface." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.10 Lưới đẳng hướng trên bình áp suất cho tàu vũ trụ CST-100. (ghi công: NASA, Phạm vi công cộng)</figcaption></figure></div>
+<p id="para-00016">Trong khi đặc điểm mạng lưới và tế bào liên kết với quy trình nung chảy giường bột, tạo lưới đẳng hướng cung cấp linh hoạt qua các loại quy trình sản xuất bồi đắp. Loại đặc điểm này cung cấp độ cứng cấu trúc với trọng lượng giảm. Cũng đáng chú ý vì áp dụng đặc điểm lưới đẳng hướng đã được dùng trong ngành một số năm, nhà phân tích cấu trúc sẽ dễ phân tích loại cấu trúc này hơn so với đặc điểm tế bào hoặc mạng lưới. Do đó, loại thiết kế này thấy ít sự giám sát chứng nhận và phân tích hơn.</p>
+<p id="para-00017">Các đặc điểm thiết kế thảo luận tối ưu hóa hình dạng và hiệu năng sản xuất bồi đắp, không phải không có thách thức nhất định. Với các thách thức và mẹo vượt qua chúng trong tâm trí, vẫn còn nhiều điều để thành thạo trong tối ưu hóa thiết kế khi nó liên quan các quy trình chế tạo sản xuất bồi đắp khác nhau. Các phần còn lại của chủ đề này sẽ phác thảo giới hạn thiết kế cơ bản theo mỗi quy trình sản xuất bồi đắp như chúng tồn tại ngày nay. Lưu ý phát triển quy trình luôn có thể mở rộng các hướng dẫn này trong tương lai.</p>
+</section>
+
+<section id="sect-00006"><h3>Ràng buộc quy trình máy nung chảy giường bột</h3>
+<p id="para-00018">Khi thiết kế chi tiết sản xuất bồi đắp cho quy trình nung chảy giường bột, nên tập trung cách quy trình có thể ràng buộc. Ràng buộc rõ ràng đầu tiên này là thể tích nền chế tạo tổng thể. Điều này giới hạn kích thước chi tiết sản xuất bồi đắp người ta có thể chế tạo trong quy trình. Mỗi năm, nhà sản xuất thiết bị phát triển máy với kích thước thể tích chế tạo lớn hơn năm trước. Có thể có khác biệt quy mô lớn cho một số quy trình sản xuất bồi đắp. Ví dụ, máy loại mô hình hóa lắng đọng nóng chảy có thể tồn tại trong phạm vi 8,6 inch x 8,6 inch x 9,5 inch ở đầu nhỏ máy in tiêu dùng đến 240 inch x 90 inch x 72 inch cho hệ thống Cincinnati BAAM lớn. Đối với kim loại nung chảy giường bột, một máy lớn hơn là GE Concept Laser Xline với thể tích chế tạo 31,5 inch x 15,75 inch x 19,68 inch. Như đã nhắc, các kích thước máy này có thể sẽ bị vượt qua bởi mẫu mới hoặc quy trình mới hơn mỗi năm. Hầu hết mọi nhà sản xuất thiết bị sản xuất bồi đắp sẽ đăng kích thước thể tích chế tạo trên trang web của họ, nên hãy chắc kiểm tra trang web công ty sản xuất bồi đắp về chi tiết sản xuất bồi đắp có thể vừa bên trong máy lớn đến đâu để thiết lập ràng buộc quy mô.</p>
+</section>
+
+<section id="sect-00007"><h3>Ràng buộc quy trình máy lắng đọng năng lượng có định hướng</h3>
+<p id="para-00019">Tùy thuộc loại quy trình lắng đọng năng lượng có định hướng, quy mô máy có thể khác nhau. Kích thước máy lắng đọng bột thổi có thể lớn tới 5 feet x 5 feet x 7 feet với máy cấp dây lớn tới 19 feet chiều dài, 4 feet rộng, 4 feet cao và 8 feet đường kính cho một số máy. Tuy nhiên, tương tự nung chảy giường bột, nhà sản xuất liên tục tăng kích thước vật lý của thể tích chế tạo. Nhà sản xuất thiết bị sản xuất bồi đắp sẽ đăng kích thước thể tích chế tạo trên trang web của họ, nên hãy chắc kiểm tra trang web công ty máy sản xuất bồi đắp về chi tiết sản xuất bồi đắp có thể vừa bên trong máy lắng đọng năng lượng có định hướng lớn đến đâu để thiết lập ràng buộc quy mô cho chi tiết chế tạo từ lắng đọng năng lượng có định hướng sản xuất bồi đắp.</p>
+</section>
+
+<section id="sect-00008"><h3>Lai so với thông thường</h3>
+<p id="para-00020">Máy lắng đọng năng lượng có định hướng lai tích hợp bước phay trong quá trình lớp chế tạo chi tiết và do đó, cung cấp chi tiết hoàn thiện bề mặt vượt trội hơn máy lắng đọng năng lượng có định hướng thông thường. Cách tiếp cận quy trình này cho phép chi tiết sản xuất bồi đắp thể hiện hoàn thiện gia công cơ khí qua mọi bề mặt chi tiết nếu mong muốn. Máy lắng đọng năng lượng có định hướng truyền thống đòi hỏi chi tiết được phay sau khi chi tiết được tạo và tháo khỏi buồng.</p>
+<p id="para-00021">Mặt tích cực dùng quy trình lắng đọng năng lượng có định hướng lai là không có thao tác phay hậu xử lý và tránh thiết lập dụng cụ cho thao tác phay thứ cấp. Điều này cho phép thông lượng nhanh hơn của chu kỳ chế tạo sản xuất bồi đắp tổng thể. Tuy nhiên, mặt tiêu cực của cách tiếp cận này là độ phức tạp thêm của yêu cầu lập trình cho quy trình lắng đọng năng lượng có định hướng lai và máy lai thường nhỏ hơn về bao chế tạo so với máy thông thường do độ phức tạp thêm của máy lai. Bản chất bao quát của quy trình cũng ngăn chi tiết đi qua chu kỳ giảm ứng suất hoặc xử lý nhiệt trước gia công cơ khí, điều này có thể có vấn đề cho kích thước cuối ở trong dung sai.</p>
+<p id="para-00022">Cũng, cả máy lắng đọng năng lượng có định hướng bột thổi lai và thông thường đều cung cấp khả năng bàn nghiêng cho tấm đế, do đó cho phép thao tác 5 trục của tấm đế. Đây là lợi thế đáng kể từ góc nhìn thiết kế. Hãy nhớ mọi máy lắng đọng năng lượng có định hướng tạo hình học không cần vật liệu đỡ. Bằng cách chế tạo chi tiết lắng đọng năng lượng có định hướng trên máy với bàn nghiêng, điều này cho phép đặc điểm chi tiết được thiết kế song song tấm đế, do đó cho phép chi tiết chuyển mặt phẳng trong chế tạo. Với cách tiếp cận này, nhà thiết kế vốn sẽ có nhiều tự do thiết kế hơn và không phải thiết kế cấu trúc đỡ hy sinh lãng phí để ổn định đặc điểm chi tiết trong in.</p>
+</section>
+
+<section id="sect-00009"><h3>Lắng đọng năng lượng có định hướng cấp dây so với bột thổi</h3>
+<p id="para-00023">Hệ thống lắng đọng năng lượng có định hướng có tốc độ lắng đọng khác nhau và dùng nguyên liệu đầu vào vật liệu khác nhau (dây so với bột), điều này có hàm ý về thiết kế và hậu xử lý. Điều này cho phép linh hoạt nếu chi tiết cần được xây dựng dạng tự do hoặc có đặc điểm thêm vào trong kịch bản sửa chữa hoặc sửa đổi.</p>
+<p id="para-00024">Thông thường, hệ thống quy mô lớn lắng đọng vũng nóng chảy dày về quy mô và được cấp dây. Từ góc nhìn thiết kế, nếu chi tiết cần có đặc điểm mỏng hơn 0,39 inch (10mm), thì hãy nhận ra các đặc điểm này sẽ khó tạo bằng hệ thống lắng đọng năng lượng có định hướng dây quy mô lớn mà không có thao tác phay hậu xử lý. Ngoài ra, do độ dày tương đối của vũng nóng chảy, lưu ý đặc điểm chuyển tiếp sắc, nhô ra có vấn đề để tạo bằng hệ thống lắng đọng năng lượng có định hướng cấp dây.</p>
+<p id="para-00025">Tuy nhiên, có mặt tích cực cho hệ thống lắng đọng năng lượng có định hướng cấp dây quy mô lớn. Đối với các chi tiết kim loại lớn hơn này, lắng đọng năng lượng có định hướng có thể là câu trả lời duy nhất. Trong Hình 4.11, gần 400 lbs vật liệu đã được lắng đọng để làm cần 7 foot trên máy xúc nhỏ này. Cần được chế tạo theo chiều dọc; nên, chất nền không tích hợp vào cấu trúc. Lỗ được thiết kế tự đỡ, và hình học được khoét rỗng, đối xứng để giảm cong vênh trong chế tạo. Sau lắng đọng, chỉ giao diện ghép nối phải được gia công cơ khí tại điểm nối. “‘Thanh’ dài 7 foot, 400 lbs được in hoàn toàn bằng thép chi phí thấp trên máy in Wolf Robotics Wolf Pack chỉ trong 5 ngày.”</p>
+<p id="para-00026">Đặc điểm của lần chế tạo này bao gồm:</p>
+<ul id="list-00002">
+<li>Chất nền chế tạo “vứt đi”</li>
+<li>Cấu trúc đối xứng rỗng giảm biến dạng</li>
+<li>Lỗ thiết kế với hình “giọt nước mắt” để phù hợp góc tự đỡ của quy trình lắng đọng năng lượng có định hướng</li>
+<li>Gia công cơ khí tối thiểu (tức bề mặt ghép nối)</li>
+</ul>
+<div id="boom"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5f14b3b6cba3fd4920ffb1748271f9f2fc6c7696" alt="An excavator is shown with its boom extended. A one-person cab sits on top of track wheels, and a three-part arm fitted with hydraulics is extended, with a clawed scoop at the end." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 4.11 Cần máy xúc lắng đọng năng lượng có định hướng quy mô lớn in 3D tại Cơ sở Trình diễn Sản xuất của Bộ Năng lượng Hoa Kỳ tại Phòng thí nghiệm Quốc gia Oak Ridge (ghi công: Sửa đổi từ “Dự án AME” của Phòng thí nghiệm Quốc gia Oak Ridge/Flickr CC BY 2.0)</figcaption></figure></div>
+<p id="para-00027">Đối với thiết kế lắng đọng năng lượng có định hướng cấp dây quy mô lớn, điều rất quan trọng là coi tấm đế chế tạo là phần tử hy sinh cho thiết kế. Đây là lý do hữu ích chọn ứng viên sản xuất bồi đắp đối xứng quanh tấm đế chế tạo vì tấm đế trở thành chi tiết trong quá trình chế tạo.</p>
+<p id="para-00028">Hệ thống quy mô trung bình thường đòi hỏi nguyên liệu bột thổi đầu vào và có thể lai hoặc dùng xử lý lắng đọng năng lượng có định hướng thông thường. Từ cách tiếp cận thiết kế, các máy lắng đọng năng lượng có định hướng bột thổi này cho phép dễ dàng xây dựng và sửa chữa chi tiết sản xuất thông thường. So với công nghệ sửa chữa thông thường chẳng hạn hàn, lắng đọng năng lượng có định hướng bột thổi cho liên kết luyện kim đặc biệt, ít cong vênh và biến dạng, tốc độ pha loãng thấp hơn, có khả năng tự động hóa và đầu vào nhiệt thấp hơn do vùng ảnh hưởng nhiệt nhỏ hơn.</p>
+<p id="para-00029">Tuy nhiên, khía cạnh hấp dẫn nhất của hệ thống lắng đọng năng lượng có định hướng bột thổi là khả năng có nhiều dòng đầu vào nguyên liệu bột. Điều này cho phép nhiều vật liệu cấp vào lắng đọng la-de đồng thời. Theo nghĩa thực tế, điều này cho phép nhà thiết kế tùy chỉnh vật liệu trong một chi tiết duy nhất. Có thể pha trộn dần thành phần vật liệu khác nhau khắp chi tiết tạo cái được gọi là Vật liệu Phân cấp Chức năng. Từ góc nhìn thiết kế, hãy tưởng tượng nếu chi tiết có đặc điểm 99% vonfram để chịu mài mòn hoặc tải nhiệt, trong khi ở vùng khác của cùng chi tiết có thể gồm 99% titan vì bản chất nhẹ. Giữa hai vùng chi tiết sẽ là pha trộn dần giữa vonfram và titan. Nếu hai vật liệu này có thể phân cấp chức năng mà không có tác động nứt bất lợi, có lẽ điều này có thể khả thi. Tồn tại toàn bộ lĩnh vực nghiên cứu vật liệu xem xét khả năng tương thích hợp kim và vật liệu cho Vật liệu Phân cấp Chức năng. Thật đáng chú ý công nghệ như lắng đọng năng lượng có định hướng bột thổi có thể cho phép ứng dụng Vật liệu Phân cấp Chức năng vào phần cứng vật lý.</p>
+<p id="para-00030">Hệ thống bột thổi quy mô nhỏ cung cấp chiều rộng vũng nóng chảy lắng đọng mịn hơn đạt qua bột thổi, nhưng thường dành cho nghiên cứu quy mô phòng thí nghiệm nhỏ hơn. Các hệ thống nhỏ hơn này cung cấp hầu hết khả năng chức năng của hệ thống quy mô trung bình, tuy nhiên, trong kích thước máy định dạng nhỏ hơn.</p>
+<p id="para-00031">Tại thời điểm viết, phần dưới cung cấp ảnh chụp các nhà sản xuất cung cấp mỗi loại hệ thống.</p>
+<p id="para-00032">Nhà sản xuất hệ thống lắng đọng năng lượng có định hướng quy mô lớn cấp dây bao gồm:</p>
+<ul id="list-00003">
+<li>Sciaky</li>
+<li>Norsk Titanium</li>
+<li>WAAM</li>
+<li>Lincoln Electric</li>
+<li>EVOBEAM</li>
+<li>Prodways</li>
+<li>Gefertec</li>
+</ul>
+
+<p id="para-00033">Nhà sản xuất hệ thống lắng đọng năng lượng có định hướng quy mô lớn bột thổi bao gồm:</p>
+<ul id="list-00004">
+<li>DMG Mori (lai)</li>
+<li>BeAM</li>
+<li>RPM Innovations</li>
+<li>Formalloy</li>
+<li>MAZAK (lai)</li>
+</ul>
+
+<p id="para-00034">Nhà sản xuất hệ thống lắng đọng năng lượng có định hướng quy mô nhỏ bột thổi bao gồm:</p>
+<ul id="list-00005">
+<li>Optomec</li>
+<li>RPM Innovations</li>
+<li>Formalloy</li>
+</ul>
+</section>
+
+<section id="sect-00010"><h3>Đùn vật liệu</h3>
+<p id="para-00035">Đùn vật liệu, thường gọi là mô hình hóa lắng đọng nóng chảy, vận hành dưới ràng buộc rất tương tự các quy trình sản xuất bồi đắp khác. Trong khi quy tắc vàng chung chế tạo ở 45 độ hoặc dốc hơn vẫn áp dụng, thiết kế cho quy trình này có thể dễ dãi hơn vì cấu trúc đỡ có thể được làm để tách ra dễ dàng hoặc trong một số trường hợp, tan trong chất lỏng. Giống nhiều quy trình dẫn động bằng vòi khác, kích thước đặc điểm nhỏ nhất bị ràng buộc theo đường kính vòi. Không đặc điểm nào có thể làm nhỏ hơn chiều rộng vật liệu đặt xuống. Điều này làm độ phức tạp thiết kế phụ thuộc đường kính vòi. Điều này quan trọng ghi nhớ khi thiết kế cho máy cụ thể. Thừa nhận quan trọng khác về đường kính vòi là cách nó sẽ ảnh hưởng độ thô bề mặt. Khi chế tạo chi tiết quy mô tương đối nhỏ, như đùn vật liệu thường được dùng cho, đường kính vòi có thể ảnh hưởng độ thô bề mặt rất nhiều. Nếu bề mặt thô có vấn đề cho ứng dụng, nó nên được bù bằng cách thổi phồng hoặc thêm lượng dư vào bề mặt để có vật liệu loại bỏ sau. Loại bỏ vật liệu hậu xử lý có thể thực hiện theo nhiều cách chẳng hạn bể hóa chất cho làm nhẵn đồng đều, gia công điều khiển số bằng máy tính bề mặt cụ thể, dòng mài mòn cho đường dẫn, và cứ thế. Quy trình chính xác dùng để đạt mục tiêu làm nhẵn bề mặt nên được lập kế hoạch cụ thể. Giống như nó nên trong bất kỳ quy trình sản xuất bồi đắp nào.</p>
+</section>
+
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_f2ff0bb4-20ad-486d-85c4-01d08705b6e3"><h2 id="page_f2ff0bb4-20ad-486d-85c4-01d08705b6e3_titlecreatedbycookbook">4.3 Thách thức thiết kế trong ngành sản xuất bồi đắp và giải pháp chiến lược</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Đến cuối phần này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Hiểu các thách thức thiết kế quanh phần mềm.</li>
+      <li>Tìm hiểu các định dạng tệp thay thế cho tệp STL.</li>
+      <li>Có kiến thức về việc áp dụng sản xuất bồi đắp trong ngành.</li>
+      <li>Hiểu các giai đoạn trưởng thành thiết kế theo một mô hình trưởng thành.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Như đã nêu trước đây, một công nghệ mới không đến mà không có cảnh báo. Thiết kế thành công trong sản xuất bồi đắp thừa nhận và giải quyết cả rủi ro kỹ thuật lẫn phi kỹ thuật đối với triển khai. Phần này thảo luận rủi ro đối với người dùng phần mềm thiết kế, và sự phát triển sắp tới để giảm thiểu chúng. Cũng thảo luận sự kháng cự văn hóa đối với sản xuất bồi đắp cản trở việc áp dụng, và cách giải quyết chiến lược những điều đó. Các giai đoạn trưởng thành thiết kế sản xuất bồi đắp được định nghĩa và ghép với một kỹ thuật tối ưu hóa thiết kế cụ thể.</p>
+
+<section id="sect-00002"><h3>Khả năng tương tác phần mềm</h3>
+<p id="para-00003">Từ góc nhìn thiết kế, có lẽ thách thức lớn nhất trong công nghiệp hóa sản xuất bồi đắp xoay quanh khó khăn tổng thể của việc chuyển từ ý tưởng thiết kế có máy tính hỗ trợ sang mã phần mềm mà máy sản xuất bồi đắp có thể diễn giải. Khả năng tương tác phần mềm được định nghĩa là chức năng của các chương trình khác nhau trao đổi thông tin, chia sẻ tệp và dùng cùng giao thức. Trong sản xuất bồi đắp, đường dòng quy trình này là cái được gọi là chuỗi giá trị số sản xuất bồi đắp. Khó khăn chuỗi giá trị số này thường có vấn đề hơn với quy trình nung chảy giường bột kim loại và lắng đọng năng lượng có định hướng, vì các quy trình này có thể gây biến dạng nhiệt nhiều hơn, đòi hỏi bước hậu xử lý bổ sung và tốn kém hơn để chế tạo. Do đó, bối cảnh phần mềm cần để thực hiện mọi chức năng này rất rối rắm.</p>
+<p id="para-00004">Bối cảnh các chương trình phần mềm rời rạc không giao tiếp tốt với nhau là kết quả của nhiều điều, từ nhà phát triển vội đưa sản phẩm ra thị trường, đến thiếu đầu tư của nhà đầu tư tư nhân để phát triển hoặc duy trì sản phẩm. Điều này dẫn đến làm việc với một loạt sản phẩm khả thi tối thiểu. Sản phẩm khả thi tối thiểu có thể khiến người tiêu dùng gặp rủi ro.</p>
+<p id="para-00005">Hơn nữa, vì ngành sản xuất bồi đắp phát triển rất nhanh, các công ty khởi nghiệp phần mềm riêng lẻ tập trung vào chức năng cơ bản đơn lẻ. Ví dụ, phần mềm khởi nghiệp “X” tập trung vào lập kế hoạch chế tạo trong khi công ty phần mềm “Y” tập trung vào mô phỏng quy trình chế tạo, trong khi công ty phần mềm “Z” tập trung vào hệ thống dựa trên đám mây tập trung vào mã hóa số dữ liệu sản xuất bồi đắp.</p>
+<p id="para-00006">Với thị trường như vậy, bối cảnh phần mềm sản xuất bồi đắp là một loạt công ty phần mềm lớn và khởi nghiệp cố gắng đáp ứng nhu cầu người tiêu dùng, trong khi các công ty lớn đã thành lập tiếp tục mua lại công ty khởi nghiệp. Tuy nhiên, sau mua lại, tích hợp thật sự là đầu tư thời gian lớn, nên thường mô-đun phần mềm hoặc đơn giản sản phẩm khả thi tối thiểu của công ty khởi nghiệp được đóng gói lại với thương hiệu công ty lớn. Điều này dẫn đến nhà thiết kế sản xuất bồi đắp bị ngập trong giải pháp phần mềm từ công ty cả lớn lẫn nhỏ cho các bước khác nhau của quy trình, với mức chồng chéo khác nhau từ sản phẩm này sang sản phẩm khác. Nhà thiết kế còn lại với các câu hỏi như: Phần mềm nào có nhiều chức năng hơn? Phần mềm nào đáng tin cậy hơn? Phần mềm nào ít tốn kém nhất? Tôi không thể đơn giản có một phần mềm đại diện chuỗi giá trị số từ tạo ý tưởng đến chế tạo chi tiết sao?</p>
+<p id="para-00007">Hãy nhớ lại từ đầu chương này các bảng giới thiệu các công ty phần mềm khác nhau cung cấp bộ công cụ sản xuất bồi đắp. Bạn có thể thấy một nhà thiết kế duy nhất có thể dùng tới 6 loại phần mềm khác nhau để đi từ ý tưởng thiết kế cho sản xuất bồi đắp qua kiểm tra phần cứng! Đây là thách thức đáng kể cho khả năng tương tác chuyển tệp số và chi phí bảo trì phần mềm hằng năm khổng lồ để duy trì.</p>
+<p id="para-00008">Từ góc nhìn khả năng tương tác, hãy tưởng tượng bạn là nhà thiết kế và bạn tạo ý tưởng giường bột la-de sản xuất bồi đắp kim loại, nơi bạn muốn tối ưu hóa cấu trúc liên kết, đặc điểm tế bào và bề mặt nhẵn trong chương trình thiết kế có máy tính hỗ trợ ba chiều bạn chọn. Sau khi nhận ra phần mềm thiết kế ba chiều của bạn không tạo các loại đặc điểm này dễ dàng, bạn cần xuất sang phần mềm độc lập để tạo các đặc điểm này, nên bạn nhập định nghĩa thiết kế ba chiều vào phần mềm độc lập để tạo các đặc điểm này tách khỏi định dạng gốc của chúng. Điều quan trọng là thừa nhận ở mỗi bước có rủi ro vô tình thay đổi mô hình chi tiết khi vào phần mềm mới khác chương trình thiết kế ba chiều gốc. May mắn thay, các nhà phát triển hàng đầu đang làm việc trên câu trả lời cho các vấn đề này, chủ yếu bằng cách cung cấp nền tảng cho phép người dùng ở lại trong thiết kế ba chiều gốc suốt chuỗi số. Bảng dưới đây phác thảo rủi ro hiện có đối với người dùng, và thừa nhận giải pháp đang được phát triển ngày nay.</p>
+<div id="table-00001"><table><thead>  <tr>
+    <th>
+    </th><th>Chức năng quy trình phần mềm</th>
+    <th>Rủi ro</th>
+    <th>Phát triển</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>Bước 1</td>
+    <td>Thiết kế có máy tính hỗ trợ → Tối ưu hóa cấu trúc liên kết</td>
+    <td>Phần mềm tối ưu hóa cấu trúc liên kết không nhập hình học đúng</td>
+    <td>Gộp vào một môi trường thiết kế, không cần nhập</td>
+  </tr>
+    <tr>
+    <td>Bước 2</td>
+    <td>Tối ưu hóa cấu trúc liên kết → Thiết kế có máy tính hỗ trợ</td>
+    <td>Phần mềm thiết kế phải thay đổi mô hình rắn “câm” đúng</td>
+    <td>Gộp vào một môi trường thiết kế, không cần nhập</td>
+  </tr>
+    <tr>
+    <td>Bước 3</td>
+    <td>Thiết kế có máy tính hỗ trợ → Phân tích phần tử hữu hạn</td>
+    <td>Nếu đặc điểm chi tiết quá phức tạp, phần mềm phân tích phần tử hữu hạn có thể không tạo lưới đúng</td>
+    <td>Gộp vào một môi trường thiết kế, không cần nhập. Thuật toán tạo lưới và làm nhẵn đặc biệt đang được phát triển</td>
+  </tr>
+    <tr>
+    <td>Bước 4</td>
+    <td>Thiết kế có máy tính hỗ trợ → Phân tích phần tử hữu hạn</td>
+    <td>Phần mềm phân tích phần tử hữu hạn có thể không tạo lưới đúng ở lần thử thứ hai</td>
+    <td>Gộp vào một môi trường thiết kế, không cần nhập. Thuật toán tạo lưới và làm nhẵn đặc biệt đang được phát triển</td>
+  </tr>
+    <tr>
+    <td>Bước 5</td>
+    <td>Phân tích phần tử hữu hạn → Thiết kế có máy tính hỗ trợ</td>
+    <td>Tệp STL có thể quá lớn tùy độ phân giải tam giác</td>
+    <td>Gộp vào một môi trường thiết kế linh hoạt xử lý mô hình độ phân giải cao tốt hơn. Thuật toán tạo lưới và làm nhẵn đặc biệt đang được phát triển</td>
+  </tr>
+    <tr>
+    <td>Bước 6</td>
+    <td>STL → Phần mềm lập kế hoạch chế tạo</td>
+    <td>Phần mềm lập kế hoạch chế tạo có thể gặp khó với kích thước tệp STL lớn</td>
+    <td>Gộp vào một môi trường thiết kế linh hoạt xử lý mô hình độ phân giải cao tốt hơn.</td>
+  </tr>
+    <tr>
+    <td>Bước 7</td>
+    <td>Sửa STL/cấu trúc đỡ</td>
+    <td>Vật liệu đỡ có thể không được tạo đúng</td>
+    <td>Gộp vào một môi trường thiết kế linh hoạt với cấu trúc đỡ thông minh, tham số.</td>
+  </tr>
+    <tr>
+    <td>Bước 8</td>
+    <td>Phần mềm lập kế hoạch chế tạo → Mô phỏng quy trình</td>
+    <td>Phần mềm mô phỏng quy trình có thể không nắm bắt mọi tác động hậu xử lý</td>
+    <td>Tiếp tục phát triển chế độ hỏng đã biết và thuật toán mô phỏng qua học máy.</td>
+  </tr>
+    <tr>
+    <td>Bước 9</td>
+    <td>Mô phỏng quy trình → Thiết kế có máy tính hỗ trợ</td>
+    <td>Bù trước có thể không chính xác, dịch chuyển đặc điểm không chính xác trong thiết kế</td>
+    <td>Tiếp tục tinh chỉnh bù dựa trên dữ liệu nhiệt thực nghiệm từ máy.</td>
+  </tr>
+    <tr>
+    <td>Bước 10</td>
+    <td>Thiết kế có máy tính hỗ trợ → Phần mềm lập kế hoạch chế tạo</td>
+    <td>Vật liệu đỡ có thể không được tạo đúng</td>
+    <td>Tiếp tục phát triển chế độ hỏng đã biết cho tạo cấu trúc đỡ vững chắc.</td>
+  </tr>
+    <tr>
+    <td>Bước 11</td>
+    <td>Phần mềm lập kế hoạch chế tạo → Mô phỏng quy trình</td>
+    <td>Phần mềm mô phỏng quy trình có thể không nắm bắt mọi tác động hậu xử lý</td>
+    <td>Tiếp tục phát triển thu thập và phân tích dữ liệu thực nghiệm cho mô phỏng cải thiện.</td>
+  </tr>
+    <tr>
+    <td>Bước 12</td>
+    <td>Tệp STL → Phần mềm lập kế hoạch chế tạo</td>
+    <td>Sự không chính xác của bộ cắt lát phần mềm lập kế hoạch chế tạo</td>
+    <td>Luôn có thể</td>
+  </tr>
+    <tr>
+    <td>Bước 13</td>
+    <td>Phần mềm lập kế hoạch chế tạo → Máy nung chảy giường bột sản xuất bồi đắp</td>
+    <td>Lưu trữ dữ liệu và quản lý cấu hình dữ liệu</td>
+    <td>Giải pháp đang phát triển để cung cấp lưu trữ thông minh với báo cáo cho khả năng hiển thị người dùng tăng</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>4.9</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00009">Sau khi theo quy trình làm việc số, vòng lặp phải được đóng bằng phản hồi hoặc dữ liệu thực nghiệm từ kiểm tra chi tiết vật lý. Quá trình kiểm tra là máy quét ánh sáng dùng phần mềm khác để phân tích sự phù hợp kích thước với định nghĩa thiết kế ba chiều gốc. Nếu may mắn, chi tiết sẽ qua kiểm tra kích thước và bạn sẽ không cần tinh chỉnh chi tiết thêm. Nếu là lần đầu cố chế tạo chi tiết, khả năng bạn sẽ cần sửa nó ở đâu đó trong chuỗi số nói trên.</p>
+
+</section>
+
+
+
+<section id="sect-00003"><h3>Áp dụng sản xuất bồi đắp</h3>
+<p id="para-00010">Vì thiết kế cho sản xuất bồi đắp là cách tư duy thiết kế gây đột phá như vậy, thường khó cho công ty thay đổi thực hành tốt nhất và tiêu chuẩn đã được đặt thành đá trong nhiều năm. Tương tự hệ thống sản xuất tinh gọn và thực hành Sáu Sigma đòi hỏi thay đổi văn hóa xảy ra trước khi trở nên hiệu quả, thiết kế cho sản xuất bồi đắp hành xử theo cách tương tự. Sự sẵn có của nhà thiết kế có cách tư duy thiết kế cho sản xuất bồi đắp là thách thức và cần thời gian để có phần mềm thích hợp, đào tạo nhân viên, thiết lập đầu tư vốn và tuân thủ quy định, tiêu chuẩn. Vì tái kiến trúc sản phẩm từ đầu là bản chất của thiết kế cho sản xuất bồi đắp, mỗi dự án có thể mất nhiều tháng để hoàn thành với nhiều bên liên quan tham gia họp thảo luận ý tưởng. Thường chi phí lao động và thời gian bổ sung này bị lãnh đạo điều hành bỏ qua khi tìm cách thu tiền nhanh từ thiết kế hữu cơ gây ấn tượng với khách hàng. Vì vậy, điều thiết yếu là có sự bảo trợ điều hành hiểu biết khi thực hiện các dự án như vậy.</p>
+<p id="para-00011">Ngoài ra, hữu ích khi giáo dục rộng rãi lợi ích của thiết kế cho sản xuất bồi đắp trong công ty để mọi người có thể chia sẻ tầm nhìn cho phép thiết kế sản phẩm mới. Và vì có thay đổi, sẽ có người hoài nghi. Rốt cuộc, thiết kế trông không giống bất cứ thứ gì đã bán trong quá khứ, có thông tin hạn chế cho bảo dưỡng thiết kế hữu cơ phức tạp, và cần nhiều dữ liệu hơn để chứng minh các quy trình như lắng đọng năng lượng có định hướng đứng vững trước sửa chữa hàn truyền thống. Nghi ngờ sẽ kéo dài, nhưng tác nhân thay đổi sẽ tiếp tục tiến hành thử nghiệm và rút kết luận dựa trên dữ liệu để vượt qua các lo ngại như vậy. Hãy nhận ra bạn không đơn độc trong hành trình triển khai thiết kế cho sản xuất bồi đắp và cách tiếp cận tốt nhất là chứng minh thiết kế qua thử nghiệm và mô phỏng.</p>
+<p id="para-00012">Ngoài khía cạnh quản lý thay đổi, một trong những thách thức lớn nhất vẫn là thiếu nhận thức về thiết kế sản xuất bồi đắp trong công ty.</p>
+<p id="para-00013">Sản xuất bồi đắp là quy trình chế tạo tương đối mới trên dòng thời gian lịch sử của quy trình chế tạo. Đúc cát và đúc mẫu chảy đã có trên trái đất hàng nghìn năm. Gia công cơ khí đã có vài trăm năm. Sản xuất bồi đắp chỉ mới có vài thập kỷ. Do đó, người ta phải trân trọng lượng lớn kiến thức kế thừa tồn tại trong phương pháp chế tạo truyền thống và sự thiếu kiến thức tương đối với sản xuất bồi đắp.</p>
+<p id="para-00014">Vì khoảng cách kiến thức tương đối về quy trình sản xuất bồi đắp trong ngành, chưa kể cách thiết kế cho nó, nhiều công ty công nghiệp hóa ở các giai đoạn khác nhau của hành trình thiết kế sản xuất bồi đắp, được đặc trưng bằng mô hình trưởng thành. Mô hình trưởng thành thiết kế giúp kỹ sư và lãnh đạo điều hành chiến lược hiệu quả, hợp lý hóa nỗ lực sản xuất bồi đắp.</p>
+<p id="para-00015">Ví dụ, Mô hình Trưởng thành Nung chảy Giường Bột tiến triển qua năm giai đoạn, tăng giá trị đóng góp sản xuất bồi đắp với mỗi giai đoạn tiếp theo.</p>
+<ul id="list-00002">
+<li>Giai đoạn 0: Tạo mẫu nhanh và dụng cụ</li>
+<li>Giai đoạn 1: Chuyển đổi chi tiết trực tiếp</li>
+<li>Giai đoạn 2: Tích hợp thiết kế chi tiết</li>
+<li>Giai đoạn 3: Tối ưu hóa cấu trúc (cấu trúc liên kết)</li>
+<li>Giai đoạn 4: Tối ưu hóa hệ thống toàn diện</li>
+</ul>
+<p id="para-00016">Ở Giai đoạn 0, hầu hết công ty thấy lợi ích dùng sản xuất bồi đắp cho nguyên mẫu nhanh và dụng cụ dưới dạng dụng cụ polyme, hỗ trợ thiết kế nhằm giới thiệu ý định thiết kế. Giá trị hạn chế thu được bởi công ty chỉ tập trung vào vùng rìa.</p>
+<p id="para-00017">Tiếp theo, ở Giai đoạn 1, công ty cuối cùng cố chạy kịch bản trường hợp nơi họ cố chế tạo sản phẩm hiện có công ty đã làm bằng sản xuất bồi đắp. Có tình huống giá trị có thể thu được từ cách tiếp cận này. Cụ thể, lợi ích này sẽ bao gồm chi tiết khó tìm nguồn và/hoặc chế tạo chi tiết đáp ứng nhanh. Tuy nhiên, thường cách tiếp cận này không ủng hộ sản xuất bồi đắp từ góc nhìn trường hợp kinh doanh vì máy sản xuất bồi đắp có thể khá tốn kém để vận hành và chi phí chi tiết sản xuất bồi đắp có thể đắt so với cùng chi tiết làm từ quy trình sản xuất thông thường. Khi nhận ra nhiều giá trị vốn có hơn trong việc hợp nhất thiết kế chi tiết/đặc điểm thông thường lại với nhau thành một chi tiết sản xuất bồi đắp duy nhất, công ty bắt đầu hiểu thêm khả năng thiết kế của sản xuất bồi đắp và chuyển sang chiến lược Giai đoạn 2 – tích hợp thiết kế chi tiết.</p>
+<p id="para-00018">Nhận ra chi tiết đã hợp nhất ở Giai đoạn 2 nay khá nặng, có lẽ chúng có thể được làm nhẹ bằng phần mềm tối ưu hóa cấu trúc liên kết tiên tiến để tạo cấu trúc trông hữu cơ vừa vững chắc về cấu trúc vừa nhẹ. Điều này dẫn đến sự giác ngộ của Giai đoạn 3, tối ưu hóa cấu trúc liên kết. Sau khi công ty thành thạo dùng tối ưu hóa cấu trúc liên kết tiên tiến hoặc kỹ thuật sinh thành, họ bắt đầu nhận ra sản phẩm mới nên được thiết kế từ đầu dùng tự do thiết kế sản xuất bồi đắp cho phép để tạo sản phẩm mang lại sự khác biệt sản phẩm toàn diện khỏi mọi thiết kế thông thường dùng trong quá khứ.</p>
+<p id="para-00019">Điều này đưa chúng ta đến Giai đoạn 4, tối ưu hóa hệ thống toàn diện. Từ điểm này, sản phẩm mới được kiến trúc giữ sản xuất bồi đắp là phương pháp chế tạo chính dùng yêu cầu cấp hệ thống để thúc đẩy thiết kế sản phẩm tối ưu hóa đến tiềm năng mới.</p>
+<p id="para-00020">Các giai đoạn mô hình trưởng thành hữu ích trong việc điều hướng áp dụng sản xuất bồi đắp, cũng như định nghĩa chiến lược của công ty hoặc kỹ sư thiết kế dùng sản xuất bồi đắp. Nó nên được coi là công cụ hữu ích cho mọi cấp tổ chức, đặc biệt khi cố khuyến khích áp dụng công nghệ.</p>
+<p id="para-00021">Thừa nhận trạng thái hiện tại và tương lai của ngành, đặc biệt về công cụ phần mềm, là then chốt cho thành công với sản xuất bồi đắp. Duy trì nhận thức rủi ro và phát triển sắp tới khi công nghệ tiến hóa nhanh, để không lãng phí thời gian vào quy trình làm việc lỗi thời. Thực hành này kết hợp phân tích giai đoạn trưởng thành thiết kế sản xuất bồi đắp sẽ giúp đảm bảo áp dụng và thành công với công nghệ sản xuất bồi đắp theo cách bền vững.</p>
+</section>
+
+
+
+
+
+
+    
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0. Truy cập miễn phí tại openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/additive-manufacturing-essentials/">English</a></nav></body></html>
