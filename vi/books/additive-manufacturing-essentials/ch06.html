@@ -1,0 +1,812 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nền Tảng Sản Xuất Bồi Đắp — Chương 6 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nền Tảng Sản Xuất Bồi Đắp — Chương 6</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/additive-manufacturing-essentials/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 6</h2><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1QXZ5x0cRqTDcvXFfmtuq605_J3nJJITB"></audio></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_2ef5e077-acfe-49c0-8e0e-db5a8d006252"><div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e18776df3d7fb37d7d4fa53c944ad8f47e394ca8" alt="Two people stand near a large machine with a very large robotic arm that holds a large printing device. The arm is about three meters tall and about half a meter wide. The printing device hangs over a large metal work bed that stands in front of  the main body of another part of the machine. One of the people reviews an instrument panel and graphical display, while another holds what appears to be a tablet or similar device. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+  
+<figcaption>Hình 6.1 Đánh giá năng lực bao gồm việc đánh giá khả năng của một nhà sản xuất trong việc thực hiện từng bước của quá trình tạo ra chi tiết hoặc hệ thống. Điều này trở nên phức tạp hơn khi có hai hay nhiều quy trình tham gia tạo ra một chi tiết. Hệ thống sản xuất bồi đắp lai này kết hợp in 3D với ép khuôn. Hệ thống có thể sản xuất các chi tiết làm từ một vật liệu cũng như chế tạo nhiều vật liệu, chẳng hạn kim loại và polyme liên kết với nhau. Nhưng trước khi những lần chế tạo như vậy được thực hiện ở quy mô và tốc độ sản xuất, máy móc, các quy trình chế tạo, nhân sự và các phương pháp kiểm tra đều phải được đánh giá và xác nhận năng lực là hiệu quả và đạt tiêu chuẩn. (ghi công: chỉnh sửa từ “Hệ thống Ép khuôn Sản xuất Bồi đắp” của Phòng thí nghiệm Quốc gia Oak Ridge trên Flickr, CC BY 2.0).</figcaption></figure></div>
+
+
+  
+  
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>6.1 Đánh giá năng lực</li>
+<li>6.2 Kiểm tra nghiệm thu sản xuất</li>
+<li>6.3 Thiết kế và quy trình cố định, quản lý thay đổi, và tương lai của chứng nhận và đánh giá năng lực</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_2ef5e077-acfe-49c0-8e0e-db5a8d006252_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="para-00001">Giống như chứng nhận, đánh giá năng lực có thể áp dụng cho nhiều hoạt động khác nhau, từ mức rất cao (một nhà máy đủ năng lực chế tạo phần cứng sản xuất bồi đắp) đến mức rất thấp (một chi tiết đủ năng lực để sản xuất). Mặc dù mỗi đánh giá năng lực này áp dụng cho những khía cạnh khác nhau của việc sản xuất phần cứng sản xuất bồi đắp, cuối cùng, tất cả đều hướng tới khả năng chế tạo lặp lại phần cứng đáp ứng các yêu cầu kỹ thuật và sẽ hoạt động như kỳ vọng khi đưa vào sử dụng.</p>
+  </div>
+</div>
+</div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_4529bd63-d6ba-4739-9bbb-cd1792b80d52"><h2 id="page_4529bd63-d6ba-4739-9bbb-cd1792b80d52_titlecreatedbycookbook">6.1 Đánh giá năng lực</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Vào cuối mục này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Phân biệt các cấp độ đánh giá năng lực (chi tiết, nhà cung cấp, máy), cách chúng áp dụng cho các ngành khác nhau, và cách có thể đạt được đánh giá năng lực.</li>
+      <li>Áp dụng đánh giá năng lực vào vai trò của nó trong các cơ sở và quy trình ngoài máy in.</li>
+      <li>Liên hệ về mặt khái niệm đánh giá năng lực với chứng nhận và thiết kế.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Một ví dụ đơn giản về mối quan hệ giữa chứng nhận và đánh giá năng lực là thiết kế một xích đu dây. Giả sử dây phải chịu tải 10.000 N. Kỹ sư chỉ định dây nylon đường kính 10mm và treo một vật nặng 15.000 N (10.000 N nhân hệ số an toàn 1,5) lên dây như một phần của quá trình chứng nhận. Cần nguồn cung dây đáng tin cậy, công ty xích đu dây đến nhiều nhà sản xuất dây với thông số kỹ thuật yêu cầu dây nylon đường kính 10mm có thể chịu 15.000 N mà không hỏng. Các nhà sản xuất dây nộp cho nhà chế tạo xích đu kết quả kiểm tra dây 10mm của họ cho thấy dây của họ có thể chịu 15.000 N mà không hỏng. Tại thời điểm này, nhà chế tạo xích đu đánh giá năng lực một số nhà sản xuất dây làm nhà cung cấp, và thêm họ vào danh sách nhà sản xuất đủ năng lực. Nói ngắn gọn:</p>
+
+<ul id="list-00002">
+<li>Nhà chế tạo xích đu chứng nhận thiết kế xích đu dây của họ phù hợp để sử dụng. Thiết kế được chứng nhận chỉ định loại dây có thể dùng;</li>
+<li>Nhà chế tạo xích đu đánh giá năng lực các nhà sản xuất dây làm nhà cung cấp dây phù hợp.</li>
+<li>Mở rộng thêm: các nhà sản xuất dây đánh giá năng lực nhà cung cấp sợi nylon phù hợp với thông số kỹ thuật của nhà sản xuất dây để dùng chế tạo dây đường kính 10mm.</li>
+</ul>
+
+<p id="para-00003">Để đưa điều này vào một ứng dụng sản xuất bồi đắp phổ biến, chế tạo máy bay, phép tương tự sẽ là:</p>
+
+
+
+<ul id="list-00003">
+<li>Nhà chế tạo xích đu tương tự nhà chế tạo hệ thống, nhà sản xuất máy bay.</li>
+<li>Nhà chế tạo dây tương tự nhà chế tạo chi tiết sản xuất bồi đắp.</li>
+<li>Nhà cung cấp sợi nylon tương tự cơ sở sản xuất bột.</li>
+</ul>
+
+<p id="para-00004">Trong ứng dụng sản xuất bồi đắp trên, để bảo đảm sản xuất đúng, hiệu quả, an toàn và hiệu suất, nhà sản xuất máy bay cần đánh giá năng lực nhà cung cấp chi tiết, và nhà cung cấp chi tiết cần đánh giá năng lực cơ sở sản xuất bột.</p>
+
+
+
+<section id="sect-00002"><h3>Đánh giá năng lực cơ sở</h3>
+<p id="para-00005">Cơ sở là cấp độ đánh giá năng lực cao nhất và thường là kết quả của một số loại đánh giá năng lực khác. Đánh giá năng lực cơ sở cũng cho thấy cơ sở (hoặc toàn bộ công ty) có các quy trình kinh doanh, sản xuất, đào tạo và chất lượng khác phù hợp được tích hợp khắp các hoạt động. Đánh giá năng lực này thường bao gồm phối hợp của các tổ chức khác nhau như sau:</p>
+<ul id="list-00004">
+<li>Chất lượng và Quản lý Cơ sở – Tổ chức sẽ sử dụng máy để chế tạo chi tiết</li>
+<li>Khách hàng Chi tiết – Tổ chức sẽ nhận các chi tiết chế tạo trên máy</li>
+<li>Nhóm Ngành hoặc Tổ chức Bên thứ ba – Tổ chức đại diện khách hàng chi tiết, như một phần của tổ chức ngành lớn hơn. Ví dụ là NADCAP, Lloyd’s Registry, v.v.</li>
+<li>Cơ quan Quản lý – Cơ quan chính phủ hoặc nhóm ngành</li>
+</ul>
+<p id="para-00006">Một cơ sở sản xuất bồi đắp đủ năng lực phải có thể chứng minh một số năng lực hệ thống, tổ chức và hướng quy trình then chốt, bao gồm có hệ thống quản lý chất lượng tổng thể, các quy trình và thiết bị liên quan sản xuất bồi đắp đã được phê duyệt, và các quy trình, thiết bị không liên quan sản xuất bồi đắp phù hợp. Ba lĩnh vực này được mô tả chi tiết hơn dưới đây.</p>
+
+<p id="para-00007">Hệ thống Quản lý Chất lượng Tổng thể: Điều này thường yêu cầu cơ sở vận hành theo một thông số kỹ thuật được ngành phê duyệt, chẳng hạn ISO-9000, AS-9100 (hàng không vũ trụ), hoặc ISO-13485 (y tế).</p>
+<p id="para-00008">Các phần điển hình của hệ thống quản lý chất lượng tổng thể là:</p>
+
+<ul id="list-00005">
+<li>Hiểu yêu cầu khách hàng và hợp đồng</li>
+<li>Vai trò và trách nhiệm lãnh đạo được tổ chức và lập tài liệu</li>
+<li>Sự tham gia của nhân viên, bao gồm đào tạo và đánh giá năng lực nhân sự</li>
+<li>Kiểm soát các quy trình kinh doanh, sản xuất và quy trình khác. Điều này bao gồm kiểm soát vật liệu, thiết kế (tệp chế tạo), phần mềm, máy móc, hướng dẫn công việc (chương trình chế tạo), người vận hành, người kiểm tra, v.v.</li>
+<li>Các quy trình cải tiến vòng kín – Giám sát sản xuất và thực hiện cải tiến một cách có kiểm soát, hoặc thực hiện hành động khắc phục kịp thời khi sự việc sai lệch</li>
+<li>Ra quyết định dựa trên dữ liệu</li>
+<li>Quản lý quan hệ với nhà cung cấp và nhà thầu phụ</li>
+</ul>
+
+<p id="para-00009">Các Quy trình và Thiết bị Liên quan Sản xuất Bồi đắp Đã được Phê duyệt: Trước khi nhận đánh giá năng lực cơ sở, thường cần các quy trình và thiết bị liên quan sản xuất bồi đắp được đánh giá năng lực. Ví dụ về các đánh giá năng lực này bao gồm xử lý và theo dõi nguyên liệu đầu vào, đánh giá năng lực ít nhất một máy sản xuất bồi đắp, và đánh giá năng lực người vận hành máy.</p>
+<p id="para-00010">Các Quy trình và Thiết bị Không Liên quan Sản xuất Bồi đắp: Điều này có thể áp dụng cho các quy trình ngoài hoạt động in thực tế. Trong một số trường hợp, các quy trình này được thực hiện trong cơ sở, hoặc chúng có thể được thực hiện ở cơ sở chị em hoặc nhà thầu phụ, những nơi đã được phê duyệt.</p>
+
+<p id="para-00011">Ví dụ về các quy trình và thiết bị này có thể yêu cầu phê duyệt là:</p>
+<ul id="list-00006">
+<li>Xử lý nhiệt</li>
+<li>Gia công cơ khí và các hậu xử lý khác</li>
+<li>Kiểm tra không phá hủy</li>
+<li>Kiểm tra cơ học và vật liệu</li>
+<li>Kiểm tra kích thước</li>
+</ul>
+<p id="para-00012">Một cơ sở sản xuất bồi đắp đủ năng lực gồm nhân sự, thiết bị và quy trình đủ năng lực phối hợp một cách tích hợp để sản xuất đáng tin cậy phần cứng sản xuất bồi đắp đáp ứng yêu cầu và liên tục được cải thiện một cách có kiểm soát.</p>
+</section>
+
+
+
+<section id="sect-00003"><h3>Đánh giá năng lực máy</h3>
+<p id="para-00013">Một máy sản xuất bồi đắp đủ năng lực là máy có thể sản xuất đáng tin cậy các chi tiết sản xuất bồi đắp đáp ứng yêu cầu. Khi ngành sản xuất bồi đắp trưởng thành, đánh giá năng lực máy đang hội tụ vào một cách tiếp cận theo giai đoạn phù hợp chặt chẽ với đánh giá năng lực thiết bị y tế. Các giai đoạn khác nhau về mục đích kiểm tra, nguyên liệu đầu vào dùng trong kiểm tra, loại kiểm tra được thực hiện, tiêu chí đạt hoặc không đạt, và ai tham gia kiểm tra đánh giá năng lực, và xác định một máy đủ năng lực.</p>
+<p id="para-00014">Các loại tổ chức khác nhau tham gia có thể bao gồm:</p>
+<ul id="list-00007">
+<li>Nhà chế tạo Máy – Tổ chức thiết kế và chế tạo máy</li>
+<li>Người dùng – Tổ chức (Cơ sở) sẽ sử dụng máy để chế tạo chi tiết</li>
+<li>Khách hàng Chi tiết – Tổ chức sẽ nhận các chi tiết chế tạo trên máy</li>
+<li>Nhóm Ngành hoặc Tổ chức Bên thứ ba – Tổ chức đại diện khách hàng chi tiết, như một phần của tổ chức công nhận ngành lớn hơn; ví dụ là Nadcap và Lloyd’s Registry</li>
+<li>Cơ quan Quản lý – Cơ quan chính phủ hoặc nhóm ngành</li>
+</ul>
+
+<p id="para-00015">Kiểm tra Nghiệm thu tại Nhà máy: Kiểm tra nghiệm thu tại nhà máy thường được tiến hành tại địa điểm chế tạo máy và do nhân viên nhà chế tạo máy thực hiện, để xác định liệu phần cứng và phần mềm của sản phẩm có đáp ứng yêu cầu hay không. Vì kiểm tra này xảy ra trước khi người dùng nghiệm thu máy, đôi khi nó được coi là ngoài phạm vi đánh giá năng lực, nhưng dù sao, nó được coi là điều kiện tiên quyết cho các giai đoạn đánh giá năng lực khác. Kiểm tra này cũng là thực tiễn tốt vì nó cung cấp dữ liệu đến một điểm đã biết mặc định hoặc cơ sở. Về cơ bản, kiểm tra nghiệm thu tại nhà máy gồm nhà chế tạo máy xác minh máy vận hành như dự định. Các bên liên quan là nhà chế tạo máy và người dùng. Trong trường hợp máy nhỏ hơn (ví dụ máy Nung chảy Giường bột bằng Laze lớp 250mm), kiểm tra này diễn ra tại nhà máy nơi máy được chế tạo. Trong trường hợp máy Lắng đọng Năng lượng Trực tiếp hoặc Ép đùn Vật liệu lớn nơi máy được lắp ráp lần đầu tại cơ sở người dùng, việc này sẽ diễn ra tại cơ sở người dùng.</p>
+<p id="para-00016">Kiểm tra nghiệm thu tại nhà máy gồm một số kiểm tra vận hành để xác minh tuân thủ thông số kỹ thuật máy. Một số kiểm tra này sẽ kiểm tra hiệu năng của các hệ thống con riêng lẻ, bao gồm các mục dưới đây.</p>
+<ul id="list-00008">
+<li>Kiểm tra chuỗi quang học trên máy nung chảy giường bột bằng laze bằng cách quét tia laze qua vùng chế tạo có một loạt đầu dò được lắp để đo biên dạng chùm, độ chính xác vị trí, tính nhất quán và công suất.</li>
+<li>Di chuyển đầu lắng đọng trên máy lắng đọng năng lượng trực tiếp hoặc ép đùn vật liệu qua toàn bộ thể tích chế tạo để xác minh độ chính xác và độ lặp lại trên thể tích đó.</li>
+<li>Đo lưu lượng khí bảo vệ trên máy để xác minh không có điểm chết trong độ bao phủ</li>
+<li>Đo nhiệt độ đầu gia nhiệt trên máy ép đùn vật liệu.</li>
+<li>Kiểm tra hệ thống trải lại bột trên một phạm vi kích thước bột và độ dày lớp để xác minh phạm vi vận hành.</li>
+<li>Xác minh vận hành hệ thống xử lý nguyên liệu đầu vào bằng cách kiểm tra tốc độ cấp vật liệu hoặc tốc độ định lượng.</li>
+</ul>
+
+<p id="para-00017">Trong khi nguyên liệu đầu vào dùng cho các kiểm tra thực tế có thể là vật liệu tiêu chuẩn do nhà chế tạo máy chỉ định, phổ biến hơn là vật liệu người dùng dự định đưa vào máy trong sản xuất. Điều này không chỉ để tránh các vấn đề nhiễm bẩn tiềm tàng, mà còn để có tính liên tục loại vật liệu từ kiểm tra nghiệm thu tại nhà máy qua Đánh giá năng lực Lắp đặt, Đánh giá năng lực Vận hành và Đánh giá năng lực Chi tiết. Sau khi các kiểm tra này hoàn thành thành công, kiểm tra nghiệm thu tại nhà máy thường kết thúc bằng việc chế tạo một loạt chi tiết kiểm tra xác nhận hiệu năng máy trên một phạm vi hình học và vị trí trong thể tích chế tạo. Các hình học này thường được nhà chế tạo máy xác định là những hình học cung cấp thông tin tốt nhất về hiệu năng máy trong thời gian và chi phí ngắn nhất. Kiểm tra kích thước sau chế tạo là phổ biến nhất, với chụp X-quang, quét cắt lớp vi tính và đo độ nhám bề mặt thường được sử dụng. Ngoài ra, các tệp nhật ký được tạo trong các lần chế tạo được phân tích để tìm bất thường. Sau khi hoàn thành thành công kiểm tra nghiệm thu tại nhà máy, máy sau đó được tháo rời đến mức cần thiết và vận chuyển đến cơ sở người dùng.</p>
+
+<p id="para-00018">Đánh giá năng lực Lắp đặt: Đây là quá trình xác minh mọi khía cạnh của cơ sở, tiện ích và thiết bị ảnh hưởng chất lượng sản phẩm tuân thủ thông số kỹ thuật, và thiết bị đã được giao đúng và lắp đặt đúng. Đánh giá năng lực lắp đặt, đôi khi được gọi là Kiểm tra Nghiệm thu tại Địa điểm, hầu như luôn diễn ra tại cơ sở người dùng, sau khi máy đã được nhận, lắp đặt và lắp ráp lại. Trong trường hợp máy chỉ được lắp ráp tại cơ sở người dùng, đánh giá năng lực lắp đặt và kiểm tra nghiệm thu tại nhà máy có thể được thực hiện đồng thời để giảm thời gian và chi phí. Trong nhiều trường hợp, giai đoạn đầu của đánh giá năng lực lắp đặt là lặp lại mọi kiểm tra nghiệm thu tại nhà máy để bảo đảm máy vừa lắp ráp lại hoạt động giống như tại nhà máy. Kiểm tra nghiệm thu tại địa điểm có thể bao gồm kiểm tra nghiệm thu tại nhà máy ban đầu nhưng sau đó tăng phạm vi theo định nghĩa của người dùng nếu họ sở hữu hoặc thêm năng lực vào máy tiêu chuẩn và do đó trở thành điều kiện mặc định cho người dùng, điều này sau đó khác với nhà máy gốc.</p>
+<p id="para-00019">Đánh giá năng lực lắp đặt thường gồm các kiểm tra bổ sung do người dùng máy yêu cầu. Trong trường hợp thanh toán cuối cùng cho máy phụ thuộc vào việc đạt đánh giá năng lực lắp đặt, nhà chế tạo máy cũng sẽ tham gia thiết kế kiểm tra và xác định tiêu chí đạt hoặc không đạt. Tùy ngành, khách hàng chi tiết hoặc bên thứ ba cũng có thể tham gia. Trong khi một số kiểm tra nghiệm thu này là loại chẩn đoán hệ thống con, chúng thường sẽ bao gồm chế tạo các chi tiết kiểm tra đại diện cho các hình học người dùng dự định chế tạo bằng máy. Nguyên liệu đầu vào sản xuất dự định hầu như luôn được dùng cho kiểm tra này, vì các lý do đã nêu. Hình F07_02_iq cho thấy một ví dụ cấu kiện đánh giá năng lực lắp đặt. Ngoài các kiểm tra thực hiện cho kiểm tra nghiệm thu tại nhà máy, các kiểm tra bổ sung đôi khi bao gồm kiểm tra hóa học, vi cấu trúc, mổ xẻ và tính chất cơ học. Tùy kiểm tra thực hiện, hậu xử lý có thể cần thiết. Kiểm tra cơ học ở giai đoạn này thường yêu cầu vượt mức tối thiểu theo thông số kỹ thuật.</p>
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0a0059ad71148b52efdfa774cc6b92119e90f71f" alt="A portion of a test part specification. The image is a portion of a square object with a number of details such as a series of adjacent squares depressed into the surface on one side, and a corresponding set of squares emerging from the surface on the opposite side. Running down the middle of the portion of the square are a set of small cylindrival shapes. Around the object are labels indicating the surface detail and its size, such as an arrow pointing to one of the depressed squares and showing negative 3 millilmeters." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 6.2 Ví dụ chi tiết kiểm tra Đánh giá năng lực Lắp đặt từ Viện Tiêu chuẩn và Công nghệ Quốc gia Hoa Kỳ. (ghi công: chỉnh sửa Hình 3 trong “Gary Mac, Hammond Pearce, Ramesh Karri, Nikhil Gupta. Định lượng độ không chắc chắn trong tập dữ liệu kích thước của hiện vật kiểm tra tiêu chuẩn sản xuất bồi đắp NIST. Dữ liệu tóm tắt, Tập 38, 2021, 107286. CC BY 4.0)</figcaption></figure></div>
+<p id="para-00020">Đánh giá năng lực Vận hành – Đây là loạt kiểm tra bảo đảm thiết bị và các hệ thống con của nó sẽ vận hành trong giới hạn chỉ định một cách nhất quán. Giai đoạn thứ ba này của đánh giá năng lực máy hầu như luôn bao gồm người dùng và khách hàng chi tiết hoặc bên thứ ba trong việc xác định kiểm tra đánh giá năng lực và tiêu chí đạt hoặc không đạt. Họ thậm chí có thể phối hợp thực hiện kiểm tra thực tế, chẳng hạn khách hàng chi tiết thực hiện các kiểm tra hóa học, vi cấu trúc và cơ học thực tế. Đây thường là trường hợp sớm nhất cơ quan quản lý tham gia, mặc dù thường ở vai trò rà soát. Một điều kiện tiên quyết khác cho đánh giá năng lực vận hành là các quy trình cơ bản để chế tạo và hậu xử lý chi tiết được khóa chặt và lập tài liệu trong cái thường được gọi là tài liệu kiểm soát quy trình.</p>
+<p id="para-00021">Các yêu cầu cho đánh giá năng lực vận hành thường được tìm thấy trong thông số kỹ thuật khách hàng chi tiết dùng để mua phần cứng sản xuất. Trong khi trong hầu hết trường hợp, thông số kỹ thuật dùng cho đánh giá năng lực vận hành là độc quyền của khách hàng chi tiết, xu hướng chung là chuyển sang thông số kỹ thuật tiêu chuẩn ngành. Ví dụ là AWS D20.1 (Thông số kỹ thuật Chế tạo Cấu kiện Kim loại dùng Sản xuất Bồi đắp) và AMS 7032 (Đánh giá năng lực Máy Sản xuất Bồi đắp). Thông số kỹ thuật sẽ bao gồm hoặc tham chiếu một thông số kỹ thuật chứa toàn bộ phạm vi kiểm tra đánh giá năng lực, cùng tiêu chí đạt hoặc không đạt phù hợp.</p>
+<p id="para-00022">Đánh giá năng lực vận hành sẽ dùng nguyên liệu đầu vào dự định cho sản xuất, vì kết quả cuối cùng là phê duyệt dùng máy để chế tạo phần cứng sản xuất theo một thông số kỹ thuật bao gồm nguyên liệu đầu vào và vật liệu chi tiết cuối cùng. Nguyên liệu đầu vào từ nguồn đủ năng lực cũng thường được yêu cầu. Hậu xử lý đầy đủ có thể cần được thực hiện để thực hiện đúng một số kiểm tra như hóa học, vi cấu trúc và tính chất cơ học. Những việc này cũng sẽ cần được thực hiện bởi các nhà hậu xử lý có phê duyệt cần thiết từ khách hàng chi tiết hoặc bên thứ ba.</p>
+<p id="para-00023">Vì mục tiêu của đánh giá năng lực vận hành là chứng minh tổ hợp máy và nguyên liệu đầu vào có khả năng chế tạo lặp lại phần cứng phù hợp thông số kỹ thuật, những điều sau thường là một phần của đánh giá năng lực vận hành:</p>
+
+<p id="para-00024">Vật liệu kiểm tra đến từ toàn bộ thể tích máy sẽ dùng cho sản xuất: Trong khi đây có thể là toàn bộ thể tích chế tạo của máy, trong nhiều trường hợp, một số phần nhất định của thể tích chế tạo sẽ không được dùng để chế tạo phần cứng sản xuất. Trong trường hợp này, vật liệu kiểm tra sẽ không đến từ các vùng này, và tài liệu đánh giá năng lực sẽ nêu vùng nào của thể tích chế tạo bị loại trừ. Một ví dụ được cho thấy trong Hình 6.3. Thể tích Đánh giá năng lực là phần thể tích chế tạo đủ năng lực để chế tạo phần cứng chỉ định.</p>
+<div id="Figure_F07_03_qualbuild"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7ca43d0ab2295a83033ccf6d08b62627ed865cc0" alt="A part is represented by one three dimensional rectangle is inside another.  The outer larger rectangle is described as the build volume.  It has measurements of 250 millimeters wide by 250 milimeters long by 300 millimeters tall. The inner rectange is described as the qualification volume, and has measurements of 230 millimeters wide and 230 millimieters long, both 10 milimeters lower than the build volume to ensure minimum layer of powder around the part.  The qualification volume is 250 millimeters tall, 15 millimeters off the bottom to allow for the build plate and supports, and 35 millimeters off the top to allow for grips on the Z direction witness coupon." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 6.3 Mối quan hệ giữa Thể tích Chế tạo và Thể tích Đánh giá năng lực</figcaption></figure></div>
+<p id="para-00025">Nhiều lô vật liệu: Trong khi một số thông số kỹ thuật cho phép mọi vật liệu kiểm tra đến từ một lần chế tạo duy nhất, những thông số khác sẽ yêu cầu 2 lần chế tạo trở lên. Các lần chế tạo này có thể cho phép cùng lô nguyên liệu đầu vào, hoặc chúng có thể yêu cầu lô nguyên liệu đầu vào khác nhau. Nhà sản xuất xem xét cùng lựa chọn cho các công đoạn hậu xử lý. Mục tiêu là cho thấy máy có thể sản xuất vật liệu phù hợp nhiều lần. Thông số kỹ thuật thậm chí có thể yêu cầu các lần chế tạo không liên tiếp hoặc nguyên liệu đầu vào chứa một phạm vi hóa học trong phạm vi thông số kỹ thuật nguyên liệu đầu vào cho phép. Trong trường hợp ví dụ này, kiểm tra hóa học và vi cấu trúc sẽ được thực hiện trên vật liệu ở vùng kẹp của mẫu, nhưng mẫu phụ hoặc vật liệu thừa bổ sung cũng có thể được dùng. (Mẫu thử là một mảnh vật liệu nhỏ được dùng làm đại diện toàn bộ lần chế tạo cho mục đích kiểm tra. Nó phổ biến trong sản xuất bồi đắp và các lĩnh vực chế tạo khác.) Cần lưu ý thiết kế các lần chế tạo kiểm tra để đánh giá năng lực đáp ứng mọi yêu cầu kích thước, hướng và vị trí mẫu thử có thể khá thách thức. Chế tạo mẫu thử dự phòng được khuyến nghị vì có thể có một kiểm tra “xấu” sau đó làm mất hiệu lực đánh giá năng lực do không đủ kiểm tra.</p>
+<p id="para-00026">Hiệu năng máy trong các lần chế tạo đáp ứng yêu cầu thông số kỹ thuật: Điều này có nghĩa máy đang được đánh giá năng lực hoạt động như kỳ vọng trong các lần chế tạo đánh giá năng lực, không có bất thường nào yêu cầu dừng chế tạo hoặc loại bỏ chi tiết, chẳng hạn mất khí bảo vệ hoặc năng lượng đầu vào.</p>
+<p id="para-00027">Phần cứng đáp ứng yêu cầu thông số kỹ thuật: Điều này có nghĩa các chi tiết và mẫu thử chế tạo trong các lần chế tạo đánh giá năng lực đáp ứng mọi yêu cầu thông số kỹ thuật về hóa học, vi cấu trúc, kích thước, kiểm tra không phá hủy, tính chất cơ học tối thiểu, v.v.</p>
+<p id="para-00028">Tính chất cơ học nhất quán: Trong khi thông số kỹ thuật cho nhiều vật liệu kỹ thuật yêu cầu tính chất cơ học của chúng đáp ứng mức tối thiểu trong thông số kỹ thuật, các thông số mới hơn đang bắt đầu yêu cầu quần thể vật liệu dùng để đánh giá năng lực khớp hoặc nhất quán hơn quần thể dùng tạo các giá trị thiết kế. Lý do là cho thấy không chỉ vật liệu đáp ứng tính chất tối thiểu, mà quy trình và máy đủ được kiểm soát để ngăn trôi trong quá trình sản xuất có thể dẫn đến chi tiết có tính chất thấp không được phát hiện trong kiểm tra nghiệm thu theo lô. Trong khi chỉ một số ít thông số kỹ thuật sản xuất bồi đắp hiện yêu cầu điều này, nó có thể trở nên phổ biến hơn khi sản xuất bồi đắp chuyển sang ứng dụng quan trọng hơn.</p>
+<p id="para-00029">Một ví dụ được cho thấy trong Bảng 6.1. Lưu ý ba hàng dưới cùng của bảng, chứa trung bình, độ lệch chuẩn, và trung bình trừ 3 độ lệch chuẩn. Độ phân tán cao trong kiểm tra Hướng X (độ lệch chuẩn 41 MPa, so với 20 MPa cho quần thể giá trị thiết kế) có nghĩa các giá trị tối thiểu tiềm tàng cho quy trình (899 độ bền kéo tối đa và 849 giới hạn chảy) nằm dưới quần thể giá trị thiết kế, mặc dù các giá trị thực tế đều trên mức tối thiểu theo thông số kỹ thuật. Có nhiều phương pháp so sánh các tập dữ liệu để xem chúng có cùng quần thể hay không, một số được mô tả trong MMPDS. Trong ví dụ này, độ phân tán cao trong độ bền kéo tối đa gợi ý mạnh mẽ quy trình khác quy trình dùng phát triển các giá trị thiết kế, và máy sẽ không đạt đánh giá năng lực vận hành nếu tính nhất quán là một tiêu chí.</p>
+
+
+
+<div id="Figure_F07_03_consistant"><table><thead>  <tr>
+    <th>Tập dữ liệu</th>
+    <th>Hướng</th>
+    <th>Hướng X</th>
+    <th>Hướng Y</th>
+    <th>Hướng Z</th>
+  </tr></thead><tbody>
+   <tr>
+    <td>Quần thể giá trị thiết kế</td>
+    <td>Tính chất</td>
+    <td>Độ bền kéo tối đa (MPa)</td>
+    <td>Giới hạn chảy (MPa)</td>
+    <td>Độ giãn dài (%)</td>
+    <td>Độ bền kéo tối đa (MPa)</td>
+    <td>Giới hạn chảy (MPa)</td>
+    <td>Độ giãn dài (%)</td>
+    <td>Độ bền kéo tối đa (MPa)</td>
+    <td>Giới hạn chảy (MPa)</td>
+    <td>Độ giãn dài (%)</td>
+  </tr>
+    <tr>
+    <td>Trung bình</td>
+    <td>1050</td>
+    <td>1000</td>
+    <td>14</td>
+    <td>1050</td>
+    <td>1000</td>
+    <td>14</td>
+    <td>1050</td>
+    <td>1000</td>
+    <td>15</td>
+  </tr>
+    <tr>
+    <td>Độ lệch chuẩn</td>
+    <td>20</td>
+    <td>20</td>
+    <td>1</td>
+
+    <td>20</td>
+    <td>20</td>
+    <td>1</td>
+
+    <td>20</td>
+    <td>20</td>
+    <td>1</td>
+  </tr>
+    <tr>
+    <td>Tối thiểu theo thông số kỹ thuật</td>
+    <td>930</td>
+    <td>860</td>
+    <td>10</td>
+    
+    <td>930</td>
+    <td>860</td>
+    <td>10</td>
+
+    <td>930</td>
+    <td>860</td>
+    <td>10</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 1-1</td>
+    <td>1090</td>
+    <td>1090</td>
+    <td>11.0</td>
+    <td>1085</td>
+    <td>1090</td>
+    <td>11.0</td>
+    <td>1090</td>
+    <td>1030</td>
+    <td>12.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 1-2</td>
+    <td>1065</td>
+    <td>1065</td>
+    <td>11.5</td>
+    <td>1080</td>
+    <td>1065</td>
+    <td>11.0</td>
+    <td>1090</td>
+    <td>1030</td>
+    <td>12.5</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 1-3</td>
+    <td>1040</td>
+    <td>990</td>
+    <td>12.0</td>
+    <td>1075</td>
+    <td>990</td>
+    <td>12.0</td>
+    <td>1040</td>
+    <td>1010</td>
+    <td>13.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 1-4</td>
+    <td>1015</td>
+    <td>965</td>
+    <td>12.5</td>
+    <td>1065</td>
+    <td>965</td>
+    <td>12.5</td>
+    <td>1015</td>
+    <td>1000</td>
+    <td>13.5</td>
+  </tr>
+    <tr>
+    <td>Lô chế tạo 2, lô nguyên liệu đầu vào 2</td>
+    <td>Kiểm tra 2-1</td>
+    <td>1010</td>
+    <td>1030</td>
+    <td>12.0</td>
+    <td>1020</td>
+    <td>1030</td>
+    <td>12.0</td>
+    <td>1020</td>
+    <td>1030</td>
+    <td>12.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 2-2</td>
+    <td>1000</td>
+    <td>1020</td>
+    <td>12.5</td>
+    <td>1010</td>
+    <td>1020</td>
+    <td>12.5</td>
+    <td>1010</td>
+    <td>1025</td>
+    <td>12.5</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 2-3</td>
+    <td>990</td>
+    <td>1015</td>
+    <td>13.0</td>
+    <td>1000</td>
+    <td>1015</td>
+    <td>13.0</td>
+    <td>1000</td>
+    <td>1010</td>
+    <td>13.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 2-4</td>
+    <td>980</td>
+    <td>990</td>
+    <td>13.5</td>
+    <td>990</td>
+    <td>990</td>
+    <td>13.5</td>
+    <td>990</td>
+    <td>1005</td>
+    <td>13.5</td>
+  </tr>
+    <tr>
+    <td>Lô chế tạo 3</td>
+    <td>Kiểm tra 3-1</td>
+    <td>1070</td>
+    <td>1030</td>
+    <td>11.0</td>
+    <td>1075</td>
+    <td>1030</td>
+    <td>11.0</td>
+    <td>1070</td>
+    <td>1020</td>
+    <td>11.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 3-2</td>
+    <td>1065</td>
+    <td>1025</td>
+    <td>11.5</td>
+    <td>1070</td>
+    <td>1025</td>
+    <td>11.5</td>
+    <td>1065</td>
+    <td>1010</td>
+    <td>11.5</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 3-3</td>
+    <td>1060</td>
+    <td>1010</td>
+    <td>12.0</td>
+    <td>1065</td>
+    <td>1010</td>
+    <td>12.0</td>
+    <td>1060</td>
+    <td>1000</td>
+    <td>12.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 3-4</td>
+    <td>1055</td>
+    <td>1005</td>
+    <td>12.5</td>
+    <td>1060</td>
+    <td>1005</td>
+    <td>12.5</td>
+    <td>1055</td>
+    <td>990</td>
+    <td>12.5</td>
+  </tr>
+    <tr>
+    <td>Thống kê đánh giá năng lực</td>
+    <td>Trung bình</td>
+    <td>1023</td>
+    <td>973</td>
+    <td>13.0</td>
+    <td>1023</td>
+    <td>1039</td>
+    <td>13.0</td>
+    <td>1029</td>
+    <td>969</td>
+    <td>13.0</td>
+  </tr>
+    <tr>
+    <td>Độ lệch chuẩn</td>
+    <td>41</td>
+    <td>41</td>
+    <td>1.0</td>
+    <td>41</td>
+    <td>36</td>
+    <td>1.0</td>
+    <td>31</td>
+    <td>31</td>
+    <td>1.0</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>6.1</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+<section id="sect-00004"><h3>Đánh giá năng lực chi tiết</h3>
+<p id="para-00030">Trong khi tạo nguyên mẫu, giảm rủi ro và phát triển tiền sản xuất cho một chi tiết có thể được thực hiện trước đánh giá năng lực máy, đánh giá năng lực chi tiết chỉ có thể diễn ra trên một máy đã được đánh giá năng lực, ngoại trừ trường hợp cơ quan kỹ thuật cho phép đánh giá năng lực máy và chi tiết đồng thời. Trong đánh giá năng lực chi tiết, người dùng chứng minh tổ hợp nguyên liệu đầu vào, máy, quy trình chế tạo chung (như lập tài liệu trong tài liệu kiểm soát quy trình), và các quy trình riêng cho chi tiết sản xuất một chi tiết không chỉ phù hợp thông số kỹ thuật chi tiết chung, mà còn yêu cầu Kỹ thuật cho chi tiết. Đánh giá năng lực chi tiết này có thể gồm 3 đến 5 hoạt động:</p>
+</section>
+
+<p id="para-00035">Tệp Chế tạo và Chế tạo: Sau khi chi tiết hoặc các chi tiết đánh giá năng lực được chế tạo, tệp nhật ký cho lần chế tạo đó, giống các lần chế tạo cho đánh giá năng lực vận hành, được rà soát và phân tích để tìm bất thường thường sẽ khiến chế tạo bị dừng hoặc chi tiết bị loại bỏ.</p>
+
+<p id="para-00036">Nghiệm thu Lô và Chi tiết Kỹ thuật: Khi lần chế tạo đã được coi là chấp nhận được, chi tiết hoặc các chi tiết đánh giá năng lực trải qua hậu xử lý, kiểm tra nghiệm thu theo lô (hóa học, mẫu kéo chứng, v.v.) và kiểm tra nghiệm thu theo chi tiết (kích thước và kiểm tra không phá hủy). Trong trường hợp gia công chi tiết cuối cùng sẽ ngăn kiểm tra mẫu phá hủy, hậu xử lý đó có thể được bỏ qua.</p>
+
+
+
+<p id="para-00037">Kiểm tra Sản phẩm Đầu tiên: Trong trường hợp chung, kiểm tra sản phẩm đầu tiên là mọi kiểm tra được thực hiện trên một sản phẩm đầu tiên hoặc các sản phẩm đầu tiên sẽ không được thực hiện trên sản phẩm sản xuất. Cho mục đích này, nó sẽ là kiểm tra kích thước và không phá hủy bổ sung. Ví dụ kiểm tra sản phẩm đầu tiên là:</p>
+
+<ul id="list-00009"><li>Trong khi kiểm tra nghiệm thu theo chi tiết có thể yêu cầu kiểm tra kích thước các giao diện then chốt và kích thước quan trọng khác, kiểm tra sản phẩm đầu tiên có thể gồm tạo đám mây điểm ba chiều của toàn bộ chi tiết và so sánh với mô hình. Điều này cũng có thể bao gồm đo độ nhám bề mặt chi tiết.</li>
+<li>Trong khi nghiệm thu theo chi tiết có thể yêu cầu kiểm tra chụp X-quang phim của chi tiết, kiểm tra sản phẩm đầu tiên cũng có thể bao gồm quét cắt lớp vi tính chi tiết. Điều này cũng có thể dùng tạo mô hình chi tiết để so sánh với mô hình Kỹ thuật.</li></ul>
+
+<p id="para-00038">Kiểm tra Phá hủy: Như đã được thực hiện trong ngành rèn và đúc hàng thập kỷ, hoặc thậm chí hàng thế kỷ, một hay nhiều sản phẩm đầu tiên có thể được kiểm tra phá hủy. Ví dụ loại kiểm tra này là:</p>
+
+<ul id="list-00010"><li>Cắt các mẫu kiểm tra cơ học từ chi tiết để xác minh tính chất cơ học của vật liệu trong chi tiết đáp ứng yêu cầu thông số kỹ thuật. Trong hầu hết trường hợp, yêu cầu duy nhất là đáp ứng mức tối thiểu theo thông số kỹ thuật, nhưng đối với chi tiết quan trọng hoặc có biên thiết kế thấp, có thể yêu cầu đủ mẫu được kiểm tra để so sánh giá trị trung bình và độ phân tán tính chất. Tùy chi tiết và số mẫu cần, có thể cần kiểm tra phá hủy nhiều chi tiết. Ngoài ra, tính chất của mẫu cắt từ chi tiết cần được so sánh với mọi mẫu kiểm tra cơ học chứng dùng cho nghiệm thu theo lô. Điều này được cho thấy trong bảng dưới đây. Trong ví dụ này, hai chi tiết được kiểm tra phá hủy, với 6 mẫu hướng X, 2 mẫu hướng Y, và 4 mẫu hướng Z cắt từ các chi tiết. Ngoài ra, 2 kiểm tra hướng X và 2 kiểm tra hướng Z được thực hiện từ mẫu chứng của lô. Trong trường hợp tập dữ liệu này, mọi giá trị kéo đều cao hơn mức tối thiểu theo thông số kỹ thuật, và giá trị độ bền kéo tối đa, giới hạn chảy cao hơn Trung bình Quần thể Giá trị Thiết kế. Trong khi số kiểm tra quá nhỏ cho so sánh thống kê thực sự, rõ ràng tính chất chi tiết nhất quán hoặc tốt hơn Quần thể Giá trị Thiết kế. Cuối cùng, giá trị từ chi tiết cao hơn giá trị từ mẫu chứng, điều này cho thấy mẫu chứng sẽ cung cấp dấu hiệu sớm nếu quy trình trôi mất kiểm soát và tính chất tổng thể thấp hơn.</li></ul>
+
+<div id="table-00001"><table><thead>  <tr>
+    <th>Tập dữ liệu</th>
+    <th>Hướng</th>
+    <th>Hướng X</th>
+    <th>Hướng Y</th>
+    <th>Hướng Z</th>
+  </tr></thead><tbody>
+   <tr>
+    <td>Quần thể giá trị thiết kế</td>
+    <td>Tính chất</td>
+    <td>Độ bền kéo tối đa (MPa)</td>
+    <td>Giới hạn chảy (MPa)</td>
+    <td>Độ giãn dài (%)</td>
+    <td>Độ bền kéo tối đa (MPa)</td>
+    <td>Giới hạn chảy (MPa)</td>
+    <td>Độ giãn dài (%)</td>
+    <td>Độ bền kéo tối đa (MPa)</td>
+    <td>Giới hạn chảy (MPa)</td>
+    <td>Độ giãn dài (%)</td>
+  </tr>
+    <tr>
+    <td>Trung bình</td>
+    <td>1050</td>
+    <td>1000</td>
+    <td>14</td>
+    <td>1050</td>
+    <td>1000</td>
+    <td>14</td>
+    <td>1050</td>
+    <td>1000</td>
+    <td>15</td>
+  </tr>
+    <tr>
+    <td>Độ lệch chuẩn</td>
+    <td>20</td>
+    <td>20</td>
+    <td>1</td>
+
+    <td>20</td>
+    <td>20</td>
+    <td>1</td>
+
+    <td>20</td>
+    <td>20</td>
+    <td>1</td>
+  </tr>
+    <tr>
+    <td>Tối thiểu theo thông số kỹ thuật</td>
+    <td>930</td>
+    <td>860</td>
+    <td>10</td>
+    
+    <td>930</td>
+    <td>860</td>
+    <td>10</td>
+
+    <td>930</td>
+    <td>860</td>
+    <td>10</td>
+  </tr>
+    <tr>
+    <td>Chi tiết phá hủy 1</td>
+    <td>Kiểm tra 1-1</td>
+    <td>1090</td>
+    <td>1090</td>
+    <td>11.0</td>
+    <td>1085</td>
+    <td>1090</td>
+    <td>11.0</td>
+    <td>1090</td>
+    <td>1030</td>
+    <td>12.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 1-2</td>
+    <td>1065</td>
+    <td>1065</td>
+    <td>11.5</td>
+    <td>1080</td>
+    <td>1065</td>
+    <td>11.5</td>
+    <td>1090</td>
+    <td>1030</td>
+    <td>12.5</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 1-3</td>
+    <td>1040</td>
+    <td>990</td>
+    <td>12.0</td>
+    <td>
+    </td><td>
+    </td><td>
+    </td><td>1040</td>
+    <td>1010</td>
+    <td>13.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 1-4</td>
+    <td>1015</td>
+    <td>965</td>
+    <td>12.5</td>
+    <td>
+    </td><td>
+    </td><td>
+    </td><td>
+    </td><td>
+    </td><td>
+  </td></tr>
+    <tr>
+    <td>Chi tiết phá hủy 2</td>
+    <td>Kiểm tra 2-1</td>
+    <td>1030</td>
+    <td>1010</td>
+    <td>12.0</td>
+    <td>1020</td>
+    <td>1030</td>
+    <td>12.0</td>
+    <td>1020</td>
+    <td>1030</td>
+    <td>14.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 2-2</td>
+    <td>1000</td>
+    <td>1020</td>
+    <td>12.5</td>
+    <td>1010</td>
+    <td>1020</td>
+    <td>12.5</td>
+    <td>1010</td>
+    <td>1025</td>
+    <td>14.5</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 2-3</td>
+    <td>990</td>
+    <td>1015</td>
+    <td>13.0</td>
+    <td>
+    </td><td>
+    </td><td>
+    </td><td>1000</td>
+    <td>1010</td>
+    <td>15.0</td>
+  </tr>
+    <tr>
+    <td>Kiểm tra 2-4</td>
+    <td>980</td>
+    <td>990</td>
+    <td>13.5</td>
+    <td>
+    </td><td>
+    </td><td>
+    </td><td>
+    </td><td>
+    </td><td>
+  </td></tr>
+
+    <tr>
+    <td>Mẫu chứng</td>
+    <td>Mẫu chứng 1</td>
+    <td>1040</td>
+    <td>990</td>
+    <td>12.0</td>
+    <td>1023</td>
+    <td>1039</td>
+    <td>13.0</td>
+    <td>1085</td>
+    <td>1035</td>
+    <td>13.0</td>
+  </tr>
+    <tr>
+
+    <td>Mẫu chứng 2</td>
+    <td>1035</td>
+    <td>985</td>
+    <td>12.5</td>
+    <td>41</td>
+    <td>36</td>
+    <td>1.0</td>
+    <td>1080</td>
+    <td>1030</td>
+    <td>13.5</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>6.2</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+
+<ul id="list-00011"><li>Cắt các mẫu cấu trúc vĩ mô (độ phóng đại khoảng 10 lần đến 50 lần) và vi cấu trúc (độ phóng đại trên 50 lần) để bảo đảm vật liệu trong chi tiết khớp kỳ vọng. Đối với mọi vật liệu, đây sẽ là tìm độ xốp, thiếu nung chảy, nếp gấp, tạp chất, v.v. quá nhỏ để phát hiện bằng kiểm tra không phá hủy hoặc phương pháp trực quan. Trong trường hợp kim loại, điều này sẽ bao gồm kích thước hạt, hướng, và sự hiện diện các pha tăng cường hoặc có hại. Trong trường hợp vật liệu composite, nó sẽ là hàm lượng cốt, kích thước, hướng và phân bố.</li>
+<li>Thực hiện kiểm tra kích thước các đặc điểm không thể tiếp cận trong sản xuất bình thường hoặc bằng kiểm tra sản phẩm đầu tiên không phá hủy, chẳng hạn độ nhám khoang trong hoặc kích thước, độ thẳng của các giàn vi mô. Những điều này có thể được so sánh với giả định kỹ thuật.</li>
+</ul>
+
+<p id="para-00039">Nếu nhiều chi tiết được chế tạo trong cùng lần chế tạo hoặc lô, cần quyết định thực hiện kiểm tra sản phẩm đầu tiên cho một, một số, hoặc mọi chi tiết, và mức độ kiểm tra. Cách tiếp cận phổ biến là thực hiện kiểm tra kích thước và không phá hủy bổ sung trên mọi chi tiết, nhưng chỉ thực hiện kiểm tra phá hủy trên một hoặc hai chi tiết, hoặc các chi tiết ở cực trị thể tích chế tạo.</p>
+
+<p id="para-00040">Kiểm tra Đánh giá năng lực Chi tiết hoặc Cấu kiện Hệ thống: Hình thức kiểm tra sản phẩm đầu tiên liên quan nhất, và thường đắt nhất là thực hiện kiểm tra đánh giá năng lực cấu kiện trên toàn bộ chi tiết. Điều này có thể gồm kiểm tra chi tiết riêng lẻ hoặc như một phần hệ thống con hoặc hệ thống. Loại kiểm tra có thể là tĩnh, mỏi hoặc thậm chí kiểm tra va đập, nứt gãy. Trong trường hợp kiểm tra hệ thống con hoặc hệ thống, chi tiết được lắp trong một hệ thống kiểm tra, thường được đo lường cao, và toàn bộ hệ thống con hoặc hệ thống trải qua kiểm tra đánh giá năng lực. Ví dụ có thể là kiểm tra một ống góp sản xuất bồi đắp cho hệ thống thủy lực.</p>
+
+<p id="para-00041">Trong trường hợp kiểm tra cấu kiện riêng lẻ, một đồ gá công phu để đưa tải vào chi tiết được thiết kế và chế tạo. Chi tiết được đo lường cao và lắp vào đồ gá, như cho thấy trong Hình 2, và chi tiết trải qua tải hoặc các tải cơ quan thiết kế xác định phù hợp cho kiểm tra đánh giá năng lực. Vì thời gian và chi phí kiểm tra như vậy, nó thường được thực hiện cho đánh giá năng lực ban đầu của một tổ hợp vật liệu, quy trình hoặc khái niệm thiết kế, với kết quả kiểm tra dùng hỗ trợ đánh giá năng lực các chi tiết tương lai mà không kiểm tra cấu kiện.</p>
+
+
+
+<section id="sect-00007"><h3>Đánh giá năng lực Quy trình / Thẩm định</h3>
+<p id="para-00042">Các đoạn trước mô tả một cấu trúc đánh giá năng lực trong đó máy được đánh giá năng lực, rồi mỗi chi tiết riêng lẻ được đánh giá năng lực. Trong khi cách tiếp cận này phù hợp trong nhiều trường hợp, nó có thể khá tốn kém và tốn thời gian, đặc biệt khi một máy hoặc tế bào máy giống hệt đang chế tạo số lượng lớn chi tiết tương tự. Một cách tiếp cận thay thế, thường được gọi trong ngành y tế là Đánh giá năng lực Quy trình hoặc Thẩm định Quy trình, và được gọi trong ngành khác là cách tiếp cận Họ Chi tiết.</p>
+
+<p id="para-00043">Hãy xem xét chế tạo các bộ phận cấy ghép thay thế hông hoặc vai. Hình dạng thân bộ phận cấy ghép điển hình về cơ bản giống nhau: Một cấu trúc giống bóng nối với một thân cong, gắn vào xương đùi (trong thay thế hông) hoặc xương cánh tay (trong thay thế vai). Từ đó, tuy nhiên, có mức độ biến thiên tốt: Bác sĩ phẫu thuật cần thân có chiều dài, độ dày khác nhau, và chi tiết bề mặt khác nhau (gân, kết cấu) cho mục đích gắn. Là một chi tiết thay thế y tế, có thể hình dung nhà sản xuất sẽ cần nhiều máy để đáp ứng tốc độ sản xuất trên hầu hết chi tiết, sẽ được thảo luận sau. Tính mong muốn thực hiện đánh giá năng lực quy trình trên họ chi tiết này rõ ràng. Thay vì đánh giá năng lực mỗi chi tiết riêng lẻ, nhà sản xuất có thể phát triển một quy trình chung (vị trí và hướng trong buồng chế tạo, tham số chế tạo, xử lý nhiệt sau chế tạo, hoàn thiện), và đánh giá năng lực bằng cách kiểm tra các cực trị và giữa các cửa sổ quy trình. Khi biến thể mới được thêm, một mức đánh giá năng lực thấp hơn (có thể chỉ kiểm tra không phá hủy, kích thước, và một sản phẩm phá hủy duy nhất) có thể cần thiết.</p>
+
+<div id="fig-00002"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/51b1d871af0f12f3940ad3e48490ca0ad279a607" alt="At one end of a metal implant is a substantial half sphere, polished smooth. It is attached to a much narrower part that tapers over its length. The tapered part has a rough texture at the top, closest to the ball, and a smoother surface at the narrower end. The implant has a series of small numbers on it and a larger number 8." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 6.4 Một bộ phận cấy ghép vai, có hình dạng quen thuộc của bóng ở một đầu, được đưa vào khớp cầu và ổ của vai, và thân được cấy vào xương cánh tay trên. Bộ phận cấy ghép hông có hình dạng hơi tương tự. Cả hai loại bộ phận cấy ghép phải được chế tạo trong một phạm vi kích thước và chiều dài để thích ứng mảng rộng kích thước cơ thể và cấu trúc xương người. Nhưng mỗi kích thước phải duy trì cùng mức chất lượng, sức mạnh và thành phần vật liệu để bảo đảm hiệu quả lâu dài và không phản ứng bất lợi. (ghi công: chỉnh sửa từ tác phẩm của Raimond Spekking trên Wikimedia Commons, CC BY-SA 2.0)</figcaption></figure></div>
+</section>
+
+<section id="sect-00008"><h3>Đánh giá năng lực nhân sự</h3>
+<p id="para-00044">Bản chất của việc có một cơ sở đủ năng lực, hoặc có kỳ vọng thành công trong đánh giá năng lực máy hoặc chi tiết, là có nhân sự đủ năng lực. Giống nhiều ngành khác, chẳng hạn hàn, đánh giá năng lực nhân sự gồm người vận hành hoặc các người vận hành trải qua một loạt đào tạo lớp học (ngày càng ảo hoặc dựa trên web) và thực hành trên thiết bị họ sẽ được đánh giá năng lực. Một số giờ tại chỗ nhất định vận hành thiết bị dưới giám sát cũng có thể được yêu cầu. Sau khi hoàn thành đào tạo, họ sau đó sẽ có một loạt kỳ thi miệng, viết và thực hành (trên máy). Sau khi đạt thành công các kỳ thi này, người vận hành được chứng nhận vận hành thiết bị. Trong một số trường hợp, đặc biệt cho chi tiết quan trọng hoặc chi tiết yêu cầu thao tác thủ công có kỹ năng, một mức đánh giá năng lực bổ sung cho chi tiết đó cũng có thể cần thiết. Giống nhiều nghề có kỹ năng, các cấp độ đánh giá năng lực sản xuất bồi đắp có thể trông như:</p>
+<ul id="list-00012"><li>Học việc – Có thể vận hành thiết bị dưới giám sát của Thợ lành nghề hoặc Bậc thầy. Nhìn chung, không đủ năng lực cho chi tiết quan trọng.</li>
+<li>Cấp thợ lành nghề – Có thể vận hành thiết bị không giám sát. Có thể giám sát học việc. Có thể đủ năng lực cho chi tiết quan trọng.</li>
+<li>Cấp bậc thầy – Có thể vận hành thiết bị không giám sát và giám sát học việc. Đủ năng lực cho chi tiết quan trọng. Chịu trách nhiệm các khía cạnh khác của cơ sở sản xuất bồi đắp, chẳng hạn phê duyệt tệp chế tạo, ký xác nhận bảo trì, quản lý đánh giá năng lực Học việc và cấp thợ lành nghề.</li>
+</ul>
+
+<p id="para-00045">Một số ngành, nhóm nghề nghiệp và cơ sở giáo dục đại học đã xem xét lại việc dùng “bậc thầy” để chỉ quyền lực trên người khác, do thuật ngữ liên kết sâu với chế độ nô lệ. Hầu như mọi bang, cơ quan chứng nhận và hệ thống cao đẳng đã quyết định tiếp tục dùng thuật ngữ, nhưng những người tham gia lĩnh vực nên xem xét hàm ý việc dùng nó và ý thức bối cảnh, hàm nghĩa của từ.</p>
+<p id="para-00046">Một số công nhân có kỹ năng, chẳng hạn thợ ống nước và thợ điện, được chứng nhận đạt các cấp độ này qua tiêu chuẩn đánh giá và kinh nghiệm riêng bang. (Nói cách khác, để tiến từ cấp thợ lành nghề lên cấp bậc thầy yêu cầu bằng chứng kinh nghiệm cụ thể.) Những người khác, chẳng hạn thợ máy, thường không có các cấp độ chính thức như vậy, nhưng công nhân vẫn có thể trình bày kinh nghiệm và năng lực của họ qua bằng chứng và sơ yếu lý lịch. Sản xuất bồi đắp có thể thuộc loại thứ hai, ít chính thức hơn, nhưng lĩnh vực đang tăng trưởng đáng kể và sẽ có nhiều cơ hội thăng tiến nghề nghiệp.</p>
+</section>
+
+
+
+<section id="sect-00009"><h3>Đánh giá năng lực nguyên liệu đầu vào</h3>
+<p id="para-00047">Không có nguyên liệu đầu vào đáp ứng đáng tin cậy thông số kỹ thuật, mọi quy trình sản xuất sẽ khó sản xuất lặp lại phần cứng đáp ứng yêu cầu, do đó cần đánh giá năng lực nguyên liệu đầu vào. Việc dùng nguyên liệu đầu vào đủ năng lực hầu như luôn là yêu cầu cho đánh giá năng lực vận hành, Đánh giá năng lực Chi tiết, hoặc Đánh giá năng lực Quy trình. Thông số kỹ thuật bao phủ in và xử lý các chi tiết sản xuất bồi đắp thường sẽ yêu cầu dùng nguyên liệu đầu vào đủ năng lực theo một thông số kỹ thuật. ASTM và SAE (Dòng AMS) đang ban hành một loạt thông số kỹ thuật nguyên liệu đầu vào cho nhiều bột, dây và sợi thường dùng. Nơi không tồn tại thông số kỹ thuật công cộng, hoặc nơi cần kiểm soát khác, tổ chức sẽ ban hành thông số kỹ thuật độc quyền riêng.</p>
+<p id="para-00048">Thông số kỹ thuật nguyên liệu đầu vào chứa yêu cầu cho các mục như sau:</p>
+      <ul id="list-00013">
+        <li>Phân loại – Tiểu loại</li>
+        <li>Hóa học – Thành phần chủ ý</li>
+        <li>Hóa học – Thành phần không chủ ý hoặc chất nhiễm bẩn</li>
+        <li>Phương pháp Chế tạo</li>
+        <li>Dạng và Kích thước Sản phẩm – Phân bố kích thước bột, đường kính dây hoặc sợi, độ dày lá</li>
+        <li>Tính chất Vật lý – Mật độ, Tốc độ Dòng, v.v.</li>
+        <li>Loại và Tần suất Kiểm tra</li>
+        <li>Đóng gói, An toàn, Xử lý, Ghi nhãn, v.v.</li>
+      </ul>
+
+<p id="para-00049">Nhiều thông số kỹ thuật này cũng chứa yêu cầu đánh giá năng lực hoặc gọi ra một thông số kỹ thuật khác bao phủ đánh giá năng lực. Đánh giá năng lực một nguyên liệu đầu vào theo thông số kỹ thuật thường yêu cầu lấy mẫu một số lô nguyên liệu đầu vào nhất định (thường 3 trở lên) và kiểm tra chúng so với yêu cầu trong thông số kỹ thuật. Nếu mọi lô đạt, nhà cung cấp nguyên liệu đầu vào sẽ được coi là đủ năng lực. Ngoài ra, mỗi lô vật liệu được sản xuất sẽ được đánh giá năng lực riêng để đáp ứng thông số kỹ thuật. Một lô bột đạt kiểm tra đánh giá năng lực sau đó có thể được chứng nhận đáp ứng thông số kỹ thuật, như đề cập trên.</p>
+<p id="para-00050">Mỗi công ty và ngành có cách tiếp cận riêng về ai có thể được đánh giá năng lực so với thông số kỹ thuật nguyên liệu đầu vào. Các ngành sản xuất phần cứng quan trọng hơn (hàng không vũ trụ, y tế) thường sẽ chỉ đánh giá năng lực nhà máy nơi nguyên liệu đầu vào được chế tạo từ tiền chất (monome cho polyme, thanh nguyên liệu cho dây hoặc bột, v.v.). Đối với chi tiết quan trọng, cơ sở sản xuất tiền chất và các tiền chất của nó (ví dụ thỏi hoặc xốp cho bột titan) có thể cần được đánh giá năng lực. Trong ngành và ứng dụng khác, một nhà phân phối (cơ sở mua nguyên liệu đầu vào và bán lại cho người dùng) có thể được đánh giá năng lực.</p>
+</section>
+
+
+
+<section id="sect-00010"><h3>Đánh giá năng lực các cơ sở, máy, nhân sự và nguồn nguyên liệu đầu vào bổ sung</h3>
+<p id="para-00051">Phương pháp đơn giản và chi phí thấp nhất để đánh giá năng lực một nguồn nguyên liệu đầu vào bổ sung là thực hiện cùng kiểm tra đánh giá năng lực (3 lô, v.v.) đã thực hiện cho nguồn gốc. Tuy nhiên, trong một số trường hợp, cơ quan kỹ thuật có thể muốn mở rộng đánh giá năng lực đó, bao gồm chế tạo và kiểm tra phần cứng. Điều này có thể được thúc đẩy bởi mức độ quan trọng của chi tiết. Một lý do khác, đặc biệt trong ngành mới nổi như sản xuất bồi đắp, là bảo đảm nguyên liệu đầu vào danh nghĩa giống nhau từ nguồn khác cũng hoạt động giống nhau trong xử lý. Mức độ đánh giá năng lực bổ sung này có thể từ chế tạo và kiểm tra một chi tiết kiểm tra đánh giá năng lực lắp đặt, đến một hay nhiều lần chế tạo và kiểm tra đánh giá năng lực vận hành, đến lặp lại kiểm tra đánh giá năng lực cho mỗi chi tiết.</p>
+<p id="para-00052">Giống nguồn nguyên liệu đầu vào bổ sung, có phạm vi rộng cho đánh giá năng lực máy bổ sung. Phạm vi này cũng bị ảnh hưởng cao bởi tính tương tự của máy bổ sung với máy ban đầu. Phạm vi tương tự có thể được biểu diễn bằng các phân loại liệt kê dưới đây.</p>
+      <ul id="list-00014">
+        <li>Giống hệt – Cùng số mẫu với phần cứng, phần sụn và phần mềm chính xác giống nhau</li>
+        <li>Rất Tương tự – Cùng số mẫu nhưng khác biệt nhỏ trong phần cứng, phần sụn hoặc phần mềm không ảnh hưởng vận hành máy. Ví dụ là cuộn sợi lớn hơn, hoặc phần mềm khác để tải tệp nhật ký chế tạo lên bộ nhớ.</li>
+        <li>Tương tự – Cùng số mẫu nhưng khác biệt trong phần cứng, phần sụn hoặc phần mềm có thể ảnh hưởng vận hành máy. Ví dụ là đầu gia nhiệt lớn hơn để cải thiện ổn định nhiệt, hoặc điện kế quét được thiết kế lại có độ tin cậy cao hơn.</li>
+        <li>Không Tương tự – Cùng số mẫu nhưng khác biệt trong phần cứng, phần sụn hoặc phần mềm sẽ ảnh hưởng vận hành máy. Ví dụ là tia laze khác, phần mềm kiểm soát quy trình, v.v.</li>
+        <li>Máy Khác – Số mẫu và thiết kế khác.</li>
+      </ul>
+<p id="para-00053">Trong khi mọi máy sẽ nhận đánh giá năng lực lắp đặt đầy đủ, đánh giá năng lực vận hành hoặc quy trình có thể từ lặp lại đầy đủ đánh giá năng lực vận hành cho máy đầu tiên (chắc chắn cho máy khác, với chứng minh giá trị tính chất vật liệu và độ phân tán tương đương), đến điều gì đó rút gọn, chẳng hạn một lần chế tạo duy nhất và kiểm tra tính chất vật liệu so với thông số kỹ thuật (Giống hệt hoặc Rất Tương tự). Tương tự, đánh giá năng lực chi tiết có thể từ kiểm tra cấu kiện đầy đủ và hoặc phá hủy (máy khác) đến kiểm tra sản phẩm đầu tiên không phá hủy (tương tự hoặc rất tương tự) đến chỉ kiểm tra nghiệm thu theo chi tiết (giống hệt). Ngoài ra, mức độ quan trọng của chi tiết sẽ đóng vai trò, với chi tiết quan trọng hơn yêu cầu đánh giá năng lực chuyên sâu hơn.</p>
+</section>
+    
+    
+
+
+  
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_c512bc40-ad01-43a7-af43-1408cfa2c39b"><h2 id="page_c512bc40-ad01-43a7-af43-1408cfa2c39b_titlecreatedbycookbook">6.2 Kiểm tra nghiệm thu sản xuất</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Vào cuối mục này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Mô tả các loại kiểm tra nghiệm thu phần cứng được sử dụng trong công nghiệp.</li>
+      <li>Phân biệt giữa kiểm tra nghiệm thu theo lô và kiểm tra nghiệm thu theo chi tiết.</li>
+      <li>Mô tả kiểm soát quy trình bằng thống kê và liên hệ khái niệm này với nghiệm thu theo lô và theo chi tiết.</li>
+    </ul>
+</section>
+
+
+
+<p id="para-00002">Mọi nội dung đã đề cập trong chương này cho đến nay đã đưa chi tiết sản xuất bồi đắp đến ngưỡng sản xuất. Khi một chi tiết đã được đánh giá năng lực, và hệ thống lắp chi tiết đó đã được chứng nhận, sản xuất nay có thể bắt đầu. Cần lưu ý rằng trong một số trường hợp chứng nhận có thể mất một năm hoặc hơn, chẳng hạn với máy bay, các chi tiết có thể đi vào sản xuất trước khi máy bay được chứng nhận đầy đủ để bàn giao và sử dụng. Trong khi các chi tiết đang được sản xuất, chúng sẽ trải qua cả kiểm tra nghiệm thu theo lô và theo chi tiết để không chỉ bảo đảm các chi tiết đáp ứng yêu cầu, mà thường còn bảo đảm nguyên liệu đầu vào và các quy trình dùng để chế tạo chúng đang được kiểm soát.</p>
+
+<section id="sect-00002"><h3>Kiểm tra nghiệm thu theo lô</h3>
+<p id="para-00003">Kiểm tra nghiệm thu theo lô là kiểm tra được thực hiện trên một nhóm (hay một lô) chi tiết để chứng tỏ quá trình xử lý mà các chi tiết nhận được đáp ứng thông số kỹ thuật. Có nhiều định nghĩa về một lô trong sản xuất bồi đắp, chẳng hạn như sau:</p>
+<ul id="list-00002">
+<li>Tất cả các chi tiết trong một lần chế tạo duy nhất ở bất kỳ quy trình nào, cùng trải qua các công đoạn hậu xử lý then chốt, chẳng hạn xử lý nhiệt.</li>
+<li>Một loạt chi tiết trong lắng đọng năng lượng trực tiếp sử dụng cùng một lô nguyên liệu đầu vào, không khí trong buồng không bao giờ bị phá vỡ, và cùng trải qua các công đoạn hậu xử lý then chốt.</li>
+<li>Một loạt chi tiết trong in phun chất kết dính được chế tạo trong nhiều lần chế tạo liên tiếp, và cùng trải qua khử chất kết dính, thiêu kết và các công đoạn hậu xử lý then chốt</li>
+<li>Một loạt chi tiết trong trùng hợp quang sử dụng cùng một lô nhựa và được chế tạo liên tiếp</li>
+</ul>
+
+<p id="para-00004">Lưu ý rằng mỗi lô về lý thuyết có thể gồm các chi tiết giống hệt nhau, đối xứng trái phải, tương tự, hoặc thậm chí khác nhau. Điều được kiểm tra trong nghiệm thu theo lô là quy trình có đáp ứng yêu cầu hay không. Vì vậy, một loại nghiệm thu theo lô là kiểm tra tệp chế tạo và giám sát quy trình để bảo đảm không có sự kiện quy trình không thể chấp nhận, chẳng hạn hỏng nguồn năng lượng, hỏng bộ trải bột, không khí bị nhiễm bẩn, v.v. Trong khi một loại nghiệm thu theo lô khác có thể là kiểm tra vật liệu chứng trong lần chế tạo để xác minh rằng vật liệu đạt danh nghĩa đã được sản xuất. Các loại kiểm tra này gồm kiểm tra cơ học (chủ yếu là kéo), kiểm tra hóa học vi cấu trúc (chủ yếu ở kim loại), v.v. Vì sản xuất bồi đắp chế tạo chi tiết theo từng lớp, cần suy nghĩ cẩn thận về vị trí của các mẫu chứng để bảo đảm chúng đại diện cho quy trình chế tạo.</p>
+<p id="para-00005">Như đôi khi được thực hiện ở các ngành khác, kiểm tra nghiệm thu theo lô phá hủy đôi khi được thực hiện trong sản xuất bồi đắp. Điều này được thúc đẩy bởi sự kết hợp giữa mức độ quan trọng của chi tiết và độ trưởng thành tổng thể của quy trình. Kiểm tra nghiệm thu theo lô phá hủy thường gồm việc chọn một hay nhiều chi tiết từ lô và thực hiện kiểm tra phá hủy trên chúng, theo cách tương tự hoặc ít toàn diện hơn kiểm tra chi tiết phá hủy để đánh giá năng lực. Các phương án khác nhau có thể được dùng để chọn chi tiết cần kiểm tra, một số yêu cầu cùng vị trí trong lô, một số khác yêu cầu vị trí ngẫu nhiên.</p>
+<p id="para-00006">Việc một hay nhiều kiểm tra này không đạt có thể dẫn đến toàn bộ lô bị loại bỏ, cần kiểm tra bổ sung để chứng minh lô hoặc chi tiết có thể chấp nhận, hoặc được cơ quan kỹ thuật phân tích để xác định liệu có chi tiết nào chấp nhận được nguyên trạng hoặc sau khi làm lại hay không.</p>
+</section>
+
+
+
+<section id="sect-00003"><h3>Kiểm tra nghiệm thu theo chi tiết</h3>
+<p id="para-00007">Kiểm tra nghiệm thu theo chi tiết xác minh rằng chi tiết đáp ứng các yêu cầu then chốt. Nó thường được thực hiện trên từng chi tiết, mặc dù vẫn tồn tại các phương án lấy mẫu (trong đó một số chi tiết có thể không được đánh giá năng lực). Một số ví dụ về kiểm tra nghiệm thu theo chi tiết gồm:</p>
+<ul id="list-00003">
+<li>Kiểm tra kích thước của các kích thước then chốt</li>
+<li>Kiểm tra không phá hủy cả thể tích chi tiết và hoặc các bề mặt chi tiết</li>
+<li>Kiểm tra độ cứng để bảo đảm đáp ứng đúng với các xử lý nhiệt</li>
+</ul>
+<p id="para-00008">Việc một hay nhiều kiểm tra này không đạt có thể dẫn đến chi tiết bị loại bỏ, cho thấy cần kiểm tra bổ sung, hoặc yêu cầu cơ quan kỹ thuật phân tích để xác định liệu chi tiết có chấp nhận được nguyên trạng hoặc sau khi làm lại hay không.</p>
+</section>
+
+
+
+<section id="sect-00004"><h3>Kiểm soát quy trình bằng thống kê</h3>
+<p id="para-00009">Các hệ thống quản lý chất lượng hiện đại thường sử dụng kiểm soát quy trình bằng thống kê, đôi khi được gọi là kiểm soát chất lượng bằng thống kê. Kiểm soát quy trình bằng thống kê gồm việc ghi lại dữ liệu từ quy trình hoặc sản phẩm và kiểm tra dữ liệu đó so với các giới hạn để xác định liệu một quy trình có đang được kiểm soát hay không. Mục tiêu là dùng việc theo dõi này để nhận cảnh báo sớm rằng một quy trình đang mất kiểm soát trước khi điều đó xảy ra và bắt đầu chế tạo phần cứng không thể chấp nhận. Là một công nghệ số và giàu dữ liệu, sản xuất bồi đắp rất phù hợp cho việc này.</p>
+
+<p id="para-00010">Ví dụ về các biến quy trình và đầu ra có thể được theo dõi gồm:</p>
+<ul id="list-00004">
+<li>Các tính chất kéo của các mẫu chứng</li>
+<li>Các kích thước then chốt của chi tiết</li>
+<li>Lượng khí quyển tiêu thụ trong quá trình chế tạo</li>
+<li>Công suất đầu ra của tia laze</li>
+<li>Nhiệt độ đỉnh của đầu phun trong ép đùn vật liệu hoặc dòng điện đỉnh trong quy trình lắng đọng năng lượng trực tiếp bằng hồ quang</li>
+</ul>
+<p id="para-00011">Việc hiểu sâu các biến then chốt trong quy trình có thể giúp nhóm sản phẩm quyết định đầu vào và đầu ra nào cần giám sát, với lựa chọn mặc định là giám sát tất cả và để phần mềm phân tích dữ liệu tiên tiến đưa ra quyết định đó. Cách thứ nhất được ưa chuộng hơn, vì cách thứ hai có thể tạo ra nhiều cảnh báo sai (báo động giả) làm nhóm sản phẩm phân tâm khỏi các nhiệm vụ khác.</p>
+</section>
+
+
+
+    
+
+
+
+    
+  
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_1783ffac-a039-47a1-bf3c-81879b547fec"><h2 id="page_1783ffac-a039-47a1-bf3c-81879b547fec_titlecreatedbycookbook">6.3 Thiết kế và quy trình cố định, quản lý thay đổi, và tương lai của chứng nhận và đánh giá năng lực</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Vào cuối mục này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Hiểu tầm quan trọng của một quy trình cố định.</li>
+      <li>Hiểu tầm quan trọng của việc có một quy trình quản lý thay đổi có kỷ luật trong sản xuất bồi đắp.</li>
+      <li>Hiểu chứng nhận và đánh giá năng lực cho sản xuất bồi đắp sẽ phát triển như thế nào khi có thêm kinh nghiệm và niềm tin vào công nghệ.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Thiết kế, chế tạo và sử dụng các chi tiết sản xuất bồi đắp cần tuân theo các giao thức thiết kế cố định, quy trình cố định (còn gọi là khóa chặt) và quản lý thay đổi được sử dụng trong thực tiễn công nghiệp hiện đại. Điều này bất chấp thực tế rằng, vì là một quy trình số hiếm khi cần dụng cụ, việc thay đổi thiết kế hoặc quy trình có thể rất dễ dàng từ góc độ thực tế. Về bản chất, khi một thiết kế hoặc quy trình đã cố định (hay khóa chặt), mọi thay đổi đối với thiết kế hoặc quy trình cần được cơ quan kỹ thuật liên quan phê duyệt để bảo đảm đánh giá năng lực chi tiết và chứng nhận hệ thống đã đạt trước đó không bị vô hiệu hóa.</p>
+
+<p id="para-00003">Cách tiếp cận quản lý thay đổi rất giống cách dùng để đánh giá năng lực các máy bổ sung. Tùy loại thay đổi, mức độ đánh giá lại năng lực có thể từ tối thiểu (kiểm tra sản phẩm đầu tiên mà không phá hủy) đến lặp lại toàn bộ đánh giá năng lực chi tiết (thay đổi thiết kế hoặc quy trình) đến lặp lại đánh giá năng lực máy và chi tiết (thay đổi quy trình). Thực tiễn tiêu chuẩn ở các tổ chức sử dụng sản xuất bồi đắp là ban đầu yêu cầu mọi thay đổi phải đưa ra hội đồng kiểm soát thay đổi để quyết định cần đánh giá lại năng lực ở mức nào. Khi tổ chức tích lũy lịch sử quản lý thay đổi, các thực tiễn tiêu chuẩn sau đó được xây dựng để xác định và lập kế hoạch các bước đánh giá lại nhanh hơn. Một dấu hiệu tốt về nhu cầu một hình thức đánh giá lại nào đó có thể thu được từ việc rà soát các biến quy trình then chốt. Tiêu chuẩn AMS 7003 (Quy trình nung chảy giường bột bằng laze) liệt kê 34 biến quy trình then chốt. Một thay đổi ở bất kỳ biến nào trong số này đều có thể kích hoạt việc đánh giá lại năng lực.</p>
+
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c223c1b1601610c25823ed6af3a5398f040d1dfd" alt="A person wearing a robust protective suit with air hoses emerging from it is holding a small part and a device. The workstation consists of a table with a grid on top rather than a solid surface. Multiple trays holding parts and other objects are nearby. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 6.5 Một chi tiết xanh được tạo thành từ bột kim loại được giữ với nhau bằng chất kết dính. Khi làm sạch bột khỏi chi tiết, kỹ thuật viên đang loại bỏ mọi bột mịn hoặc bột còn sót khỏi chi tiết trước khi nó trải qua quá trình loại bỏ chất kết dính, hay khử chất kết dính. Đánh giá năng lực sẽ bảo đảm các dụng cụ, quy trình và chính kỹ thuật viên có khả năng sản xuất chi tiết một cách lặp lại. Nếu bất kỳ yếu tố nào của quy trình đã được đánh giá năng lực thay đổi, bao gồm thay đổi nhân sự hoặc trình tự hay vị trí mới của các bước, việc đánh giá lại năng lực có thể được yêu cầu. (ghi công: Morgan Blackstock trên DVIDS, Phạm vi Công cộng)</figcaption></figure></div>
+
+<p id="para-00004">Một loại thay đổi khác có thể xảy ra là bảo trì hoặc di chuyển các máy sản xuất bồi đắp hoặc máy hậu xử lý. Trong trường hợp một hành động bảo trì nhỏ, máy có thể gần như giống hệt chính nó trước khi bảo trì, điều này thường chỉ cần một đánh giá năng lực lắp đặt đơn giản. Trong trường hợp một hành động bảo trì lớn, máy có thể được coi là không còn tương tự, điều này sẽ yêu cầu đánh giá năng lực lắp đặt, đánh giá năng lực vận hành và hiệu năng, và đánh giá lại năng lực chi tiết. Điều này tương tự nếu máy được chuyển đến một vị trí khác. Trong hầu hết các trường hợp, đánh giá năng lực lắp đặt là tất cả những gì cần thiết, trừ khi đánh giá đó không đạt và cần một hành động bảo trì. Giống như quản lý thay đổi thiết kế hoặc sản phẩm, các yêu cầu đánh giá lại ban đầu đối với các hành động bảo trì có mức độ giám sát cao cho đến khi lịch sử và các thực tiễn tiêu chuẩn được xây dựng. Trong trường hợp sản xuất gián đoạn, hoặc nếu một máy ngừng hoạt động một thời gian, một số ngành sẽ yêu cầu đánh giá năng lực lắp đặt trước khi tiếp tục sản xuất, với việc có thể cũng yêu cầu đánh giá năng lực vận hành và hiệu năng hoặc đánh giá lại năng lực chi tiết ở mức giảm.</p>
+
+
+
+<section id="sect-00002"><h3>Những thay đổi tương lai trong chứng nhận và đánh giá năng lực</h3>
+<p id="para-00005">Là một công nghệ phát triển nhanh, sản xuất bồi đắp sẽ tiếp tục phát triển và trưởng thành. Cùng với sự trưởng thành chung của công nghệ, chứng nhận và đánh giá năng lực cũng sẽ tiếp tục trưởng thành và phát triển. Hiện nay, hầu hết các tổ chức đánh giá năng lực các chi tiết sản xuất bồi đắp trên các hệ thống yêu cầu chứng nhận đều rất thận trọng trong cách tiếp cận của họ. Những thay đổi chính trong tương lai đối với chứng nhận và đánh giá năng lực sẽ là hợp lý hóa các quy trình đó.</p>
+<p id="para-00006">Vì chứng nhận thường độc lập với vật liệu và quy trình chính xác được sử dụng, chứng nhận sẽ thấy ít thay đổi hơn trong tương lai. Thay đổi chính đối với chứng nhận sẽ là hiểu biết tốt hơn về các mối quan hệ vật liệu, quy trình và tính chất, điều này sẽ cho phép chuyển các giá trị thiết kế từ riêng cho từng chi tiết sang họ chi tiết rồi sang dựa trên đặc điểm hình học. Những tiến bộ trong Kỹ thuật Vật liệu Tính toán Tích hợp kết hợp với những tiến bộ trong mô phỏng quy trình và các mã thiết kế, phân tích chi tiết sẽ cho nhà thiết kế và nhà phân tích khả năng dự đoán các tính chất dựa trên thiết kế chi tiết. Mặc dù các bảng giá trị thiết kế có thể đa chiều, so với định dạng hai chiều, có thể hình dung rằng chúng có thể được đơn giản hóa nếu tác động tiềm tàng đến hiệu năng của các giá trị thiết kế thấp hơn là tối thiểu.</p>
+<p id="para-00007">Các thay đổi bổ sung có thể gồm khai thác cùng những tiến bộ Kỹ thuật Vật liệu Tính toán Tích hợp đó và phát triển khả năng tạo ra các giá trị thiết kế nhanh hơn khi các công nghệ sản xuất bồi đắp nhanh hơn hoặc chính xác hơn được giới thiệu. Ngoài ra, chúng ta có thể chuyển kiểm tra không phá hủy từ sau chế tạo sang tại chỗ trong quá trình chế tạo, điều này có thể phù hợp với khả năng trong tương lai thực hiện sửa chữa trong quá trình chế tạo. Khả năng này, cùng với khả năng dự đoán kích thước khuyết tật tối đa không thể phát hiện, sẽ cho phép phân tích tốt hơn các cấu kiện quan trọng. Nhìn chung, chúng ta sẽ thấy kiến thức được cải thiện về hiệu năng của các hình học độc đáo của sản xuất bồi đắp để giảm lượng kiểm tra cấu kiện và hệ thống ở quy mô đầy đủ.</p>
+<p id="para-00008">Những thay đổi trong đánh giá năng lực sẽ dựa trên việc hiểu tốt hơn các biến quy trình then chốt và tác động của chúng đến hiệu năng chi tiết.</p>
+<p id="para-00009">Những thay đổi trong đánh giá năng lực có thể thể hiện theo các cách sau:</p>
+<ul id="list-00002">
+<li>Một đánh giá năng lực lắp đặt toàn diện hơn nhưng tự động hóa hơn, có thể xác định tốt hơn tình trạng và sức khỏe của một máy so với hiện nay.</li>
+<li>Giảm số lần chế tạo và kiểm tra cần thiết cho đánh giá năng lực vận hành hoặc hiệu năng, đặc biệt nhờ đánh giá năng lực lắp đặt được cải thiện.</li>
+<li>Đặc tính hóa được cải thiện và định nghĩa tốt hơn các yêu cầu nguyên liệu đầu vào để loại bỏ nhu cầu mọi đánh giá năng lực nguyên liệu đầu vào ngoài kiểm tra nghiệm thu.</li>
+<li>Những tiến bộ trong giám sát quy trình, kiểm soát quy trình và kiểm tra không phá hủy tại chỗ để loại bỏ nhu cầu kiểm tra phá hủy cho đánh giá năng lực chi tiết.</li>
+<li>Nghiệm thu theo lô và theo chi tiết dựa trên giám sát quy trình và kiểm tra không phá hủy tại chỗ của lần chế tạo, cùng với giám sát quy trình của các hậu xử lý then chốt, chẳng hạn xử lý nhiệt.</li>
+<li>Tích hợp giám sát quy trình với các đánh giá sau chế tạo như một phần của chương trình kiểm soát quy trình bằng thống kê tích hợp.</li>
+</ul>
+</section>
+
+
+
+
+
+
+
+
+    
+
+
+    
+
+
+  
+  
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0. Truy cập miễn phí tại openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/additive-manufacturing-essentials/">English</a></nav></body></html>
