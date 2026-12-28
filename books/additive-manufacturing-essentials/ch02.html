@@ -1,0 +1,1217 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Additive Manufacturing Essentials — Chapter 2 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Additive Manufacturing Essentials — Chapter 2</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/additive-manufacturing-essentials/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 2 audio</h2><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1mpwMZ3uZsRXwVbThfgciyUEvyRShux_T"></audio></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_34b2e5ce-21a8-416d-acf4-2cba12971b8f"><div id="Figure_02_00_Opener"><figure>
+      <span>
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3e0f2cc8618d0cfedd4876369d735172035e9782" alt="A patent sketch of a computer control system controlling a series of machine components including a printing jet and a bed, resembling a small tub, in which to support and maintain the object being printed. A series of labels and numbers are included in the sketch but are not defined in the image itself." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>2.1</span>
+
+
+
+  <span> </span>
+  <span>The Patent that ignited an industry. Chuck Hull’s patent titled, “Apparatus for production of three-dimensional objects by stereolithography” became the first commercial patent associated with a new technology known as stereolithography. Stereolithography, as a process, was the beginning of modern additive manufacturing and is still largely used today for prototyping and other applications in thousands of factories, schools, and other environments. (Credit: Charles A Hull, Patent US4575330, retrieved from <a href="https://patents.google.com/patent/US4575330A/en">https://patents.google.com/patent/US4575330A/en</a>)</span>
+</figcaption></figure></div>
+  
+      
+      
+  
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  <a href="2-1-processes-and-process-organization">
+    <span>2.1</span>
+    <span> </span>
+    <span>Processes and Process Organization</span>
+  </a>
+</li>
+<li>
+  <a href="2-2-vat-based-processes">
+    <span>2.2</span>
+    <span> </span>
+    <span>Vat-based Processes</span>
+  </a>
+</li>
+<li>
+  <a href="2-3-powder-bed-processes">
+    <span>2.3</span>
+    <span> </span>
+    <span>Powder Bed Processes</span>
+  </a>
+</li>
+<li>
+  <a href="2-4-liquid-addition-processes">
+    <span>2.4</span>
+    <span> </span>
+    <span>Liquid-Addition Processes</span>
+  </a>
+</li>
+<li>
+  <a href="2-5-molten-material-addition-processes">
+    <span>2.5</span>
+    <span> </span>
+    <span>Molten Material-Addition Processes</span>
+  </a>
+</li>
+<li>
+  <a href="2-6-solid-material-addition-processes">
+    <span>2.6</span>
+    <span> </span>
+    <span>Solid Material-Addition Processes</span>
+  </a>
+</li>
+<li>
+  <a href="2-7-supporting-processes">
+    <span>2.7</span>
+    <span> </span>
+    <span>Supporting Processes</span>
+  </a>
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_34b2e5ce-21a8-416d-acf4-2cba12971b8f_titlecreatedbycookbook"><span>Introduction</span>
+</h2>
+    <p id="para-00001">Within this chapter, we will walk through the various technologies and supporting processes used in additive manufacturing. These will include additive polymer, metallic and ceramic processes. In addition, we will present supporting technologies that transform AM from initially fabricated object to the completed part.</p>
+  </div>
+</div>
+</div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_ea1fab58-2057-4c8f-b791-6d31e9b18ad4"><h2 id="page_ea1fab58-2057-4c8f-b791-6d31e9b18ad4_titlecreatedbycookbook"><span>2.1</span>
+<span> </span>
+<span>Processes and Process Organization</span>
+</h2>
+    
+    <section id="sect-00001"><h3>Learning Objectives</h3>
+      <p id="para-00001">By the end of this section, students will be able to:</p>
+        <ul id="list-00001">
+          <li>Describe the basic categorization of AM technologies originally developed by ASTM.</li>
+          <li>Describe the limitations of ASTM definitions.</li>
+          <li>Apply the AM subfunctions.</li>
+        </ul>
+    </section>
+
+  
+
+
+  
+<p id="para-00002">During the early 2000s, engineers were continually inventing new AM machines and technologies. With each new development, they brought forth a new process with specific advantages and disadvantages in relation to others that already existed. These new AM technologies required different types of energy sources, feedstocks, and material types, and it soon became confusing for people – even those with deep expertise and experience – to understand exactly what type of AM was being discussed.</p>
+
+<p id="para-00003">To solve this confusion, in 2012, the American Society for Testing and Materials <span id="term-00001">(ASTM) F42</span> committee defined seven categories of AM processes, as follows:</p>
+
+
+
+<ul id="list-00002"><li><span id="term-00002">VAT Photopolymerization</span> - process in which liquid photopolymer in a vat is selectively cured by light-activated polymerization </li>
+<li><span id="term-00003">Material Jetting</span> - process in which droplets of build material are selectively deposited</li>
+<li><span id="term-00004">Binder Jetting</span> - process in which a liquid bonding agent is selectively deposited to join powder materials</li>
+<li><span id="term-00005">Material Extrusion</span> - process in which material is selectively dispensed through a nozzle or orifice</li>
+<li><span id="term-00006">Powder Bed Fusion</span> - process in which thermal energy selectively fuses regions of a powder bed</li>
+<li><span id="term-00007">Sheet Lamination</span> - process in which sheets of material are bonded to form a part </li>
+<li><span id="term-00008">Direct Energy Deposition</span> - process in which focused thermal energy is used to fuse materials by melting as they are being deposited</li></ul>
+
+
+
+<p id="para-00004">By grouping AM technologies into seven different types, it became easier for people to understand exactly what type of AM technology was being described. However, the development of process variants and hybrid AM processes began to accelerate at an unprecedented pace. By 2019, processes were being created that did not fit neatly into the seven categories.</p>
+
+
+
+<p id="para-00005">To maintain the classification method and develop a more logical way to differentiate between the technologies, experts began looking at the AM process itself in combination with the subfunctions are used to create a part. Specifically, how each <span id="term-00009">Layer</span> is created, where or how the <span id="term-00010">Material</span> feedstock is added to the layer and what <span id="term-00011">Energy</span> source is used during the process.</p>
+
+
+
+<p id="para-00006">Additional post-processing and, sometime, <em>Densification</em> steps, described below, may also be required for some processes. <a href="2-1-processes-and-process-organization#processing-table">Table 2.1</a> defines the options for each of these technologies and how often they are required.</p>
+
+
+
+<div id="processing-table"><table><thead>
+  <tr>
+    <th>
+    </th><th>Remove Supports or Substrate</th>
+    <th>Subtractive process for Dimensions</th>
+   <th>Process for Surface Finish</th>
+    <th>Process for Material Density</th>
+    <th>Heat Treat/Cure for Material Performance</th>
+  </tr>
+</thead><tbody>
+  <tr>
+    <td>Vat Photopolymerization</td>
+    <td>Very often</td>
+    <td>Rare</td>
+   <td>Sometimes</td>
+    <td>Rare</td>
+    <td>Sometimes</td>
+  </tr>
+  <tr>
+    <td>Material Extrusion</td>
+    <td>Very often</td>
+    <td>Sometimes</td>
+   <td>Sometimes</td>
+    <td>Rare</td>
+    <td>Rare</td>
+  </tr>
+  <tr>
+    <td>Power Bed Fusion</td>
+    <td>Very often</td>
+    <td>Sometimes</td>
+   <td>Sometimes</td>
+    <td>Rare</td>
+    <td>Very often</td>
+  </tr>
+  <tr>
+    <td>Directed Energy Deposition</td>
+    <td>Sometimes</td>
+    <td>Sometimes</td>
+   <td>Sometimes</td>
+    <td>Rare</td>
+    <td>Very often</td>
+  </tr>
+  <tr>
+    <td>Material Jetting</td>
+    <td>Very often</td>
+    <td>Rare</td>
+   <td>Sometimes</td>
+    <td>Sometimes</td>
+    <td>Rare</td>
+  </tr>
+  <tr>
+    <td>Binder Jetting</td>
+    <td>Rare</td>
+    <td>Sometimes</td>
+   <td>Sometimes</td>
+    <td>Sometimes</td>
+    <td>Very often</td>
+  </tr>
+  <tr>
+    <td>Sheet Lamination</td>
+    <td>Very often</td>
+    <td>Sometimes</td>
+   <td>Rare</td>
+    <td>Rare</td>
+    <td>Rare</td>
+  </tr>
+
+</tbody></table><div>
+  <span>Table </span>
+  <span>2.1</span>
+  <span> </span>
+  <span> </span>
+<span>Overview of downstream processing requirements for each AM process (Original data compiled by TBGT).</span>
+
+</div>
+</div>
+
+<p id="para-00007">For example, the Material Extrusion process is characterized by: a) wire material feedstock commonly known as filament, b) mechanical fusion from a nozzle, using c) liquification as the means to push the feedstock through the nozzle, resulting in a d) fully dense part.
+By deconstructing AM processes into three distinct subfunctions of material, layers, and energy sources, and an optional fourth, densification when required, an unlimited number of AM processes can be mapped that stretch beyond the limits of the limited ASTM process definitions. 
+</p>
+
+<section id="sect-00003"><h3>Energy Source</h3>
+<p id="para-00008">The <span id="term-00012">energy source</span> subfunction describes how the AM process initiates to create a chain of events that produces AM hardware. Using thermal energy and/or pressure overcomes the material flow stress to change the physical characteristics of the material feedstock. This can be accomplished using a number of different technologies, these include:</p>
+<ul id="list-00003"><li><span id="term-00013">Laser</span>, which is a device that emits a special type of light that can be focused in a tight spot. 
+	<ul id="list-00004"><li>Nd:YVO<sub>4</sub> (aka UV): Used in commercial SLA machines to generate ultraviolet laser energy</li>
+	<li>Nd:YAG: Used in some metal powder bed fusion machines. Typically, older machines
+	CO<sub>2</sub>: Used in SLS polymer machines</li>
+	<li>Yb-fiber: Used in most metal powder bed fusion machines and DED blown powder or wire fed machines</li></ul>
+	</li>
+<li><span id="term-00014">Plasma</span>: Similar to conventionally manufacturing process known as plasma arc welding (PAW), AM machines have been outfitted with PAW deposition heads to build up freeform structure</li>
+<li><span id="term-00015">Fluid Flow</span>: Spouts a liquid that is made up of nanoparticles of ceramic or metallic material to freeform build a part. This category may include low pressure and temperature deposition process that deposits a variety of materials through an inkjet printing head system. Materials could be conductive for circuitry or polymer based. </li>
+<li><span id="term-00016">High Pressure Gas</span>: A gas is compressed at a high pressure to act as a catalyst to the remaining process.</li>
+<li><span id="term-00017">Electrical Resistance</span>: An energy source that opposes the flow of electrical current in a circuit, thereby converting electrical energy to thermal energy</li>
+<li><span id="term-00018">Compression</span>: The phase transformation of a solid material to a liquid typically through a compression and/or material sheering in a heated process. </li>
+<li><span id="term-00019">Electron Beam</span>: A discharging of a stream of electrons generated by magnetic and electric fields</li>
+</ul>
+</section>
+
+<section id="sect-00004"><h3>Material Feedstock</h3>
+<p id="para-00009"><span id="term-00020">Material feedstock</span> is defined as the raw material form factor that is used at the beginning of the AM process, that is ultimately, physically transformed by the energy source. These may be in the forms of the following:</p>
+<ul id="list-00005"><li><span id="term-00021">Liquid</span>
+<ul id="list-00006"><li>Epoxy based photopolymer</li>
+<li>Nano particle slurry</li>
+</ul></li>
+<li><span id="term-00022">Powder</span> Either metallic or polymeric <ul id="list-00007">
+	<li>Stationary before the energy source is applied</li>
+	<li>Dynamically moving when the energy source is applied</li></ul></li>
+<li><span id="term-00023">Wire</span> Typically, in the form of conventional welding wire that is ordered in spools</li>
+<li><span id="term-00024">Polymer filament</span> A polymer monofilament feedstock that comes in spools</li>
+<li><span id="term-00025">Pellets of polymer</span> Similar to injection molding feedstock. Resin pellets created specifically for engineering plastic applications</li>
+<li><span id="term-00026">Sheets</span> Sheets or foil made from metal, plastic, paper or other fibrous material</li>
+</ul>
+  <div id="Figure_02_02_ProcessMaterials"><figure>
+    <span>
+      <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/79e6c3a13413415c04561ccdadc73dff651b6955" alt="A small container of powder next to a small puddle of a metallic liquid." loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+  
+  <figcaption>
+  <span>Figure </span>
+<span>2.2</span>
+
+
+
+  <span> </span>
+  <span>Additive manufacturing process materials come in many forms, including powder and liquid.  (credit: Modification of "Additive manufacturing process material" by Oak Ridge National Laboratory/Flickr, CC BY 2.0)</span>
+</figcaption></figure></div>
+</section>
+
+<section id="sect-00005"><h3>Layer Creation</h3>
+<p id="para-00010">Once the raw material is physically transformed into the AM processing material form factor, new layers are created during the AM process fabrication. As such, the layer is created with the energy and material coming together at a focused point. The following are ways that AM layers are formed:</p>
+
+<ul id="list-00008"><li><span id="term-00027">Curing</span>: A change in physical state of transformation within a material. The material is hardened by a cross linking of polymer chains typically from a liquid solution to a solid.</li>
+<li><span id="term-00028">Welding</span>: Joining of additive layers using high thermal energy to melt the feedstock together thereby creating a fusion of metallic or polymer layers into a homogenous structure</li>
+<li><span id="term-00029">Mechanical fusion from nozzle</span>: Joining liquified polymer material together by welding a heated bead of material to an already cooled region of polymer material </li>
+<li><span id="term-00030">Kinetic energy</span>: The successive buildup of layers by impacting new material on top of previously impacted material to form a thick coating or structure</li>
+<li><span id="term-00031">Ultrasonic energy</span>: The bonding of materials using an ultra-high frequency sound waves that is vibrates material thereby merging feedstock together to form a mechanical layered bond</li>
+<li><span id="term-00032">Friction</span>: The use of a tool or rotating body to locally increase temperature of a mater to allow solid state bonding.</li>
+</ul>
+<p id="para-00011">For some of the layer creation method, a material other than the feedstock can be applied. For example, a low-melting polymer powder used to fuse sheet materials together, an agent that increases the feedstock’s ability to absorb energy and fuse, or that prevents fusion for control of features.</p>
+</section>  
+  
+<section id="sect-00006"><h3>Full Densification</h3>
+<p id="para-00012">Though not a strict definition, full densification is an aggregate of each layer creating hardware that results in a structure which is greater than 99.5% dense directly from the machine without post-processing steps being necessary. These post-processing steps would include other non-AM related processes such as sintering, ultraviolet curing, etc. In the densification sub function, it is a binary decision. Will the part that is removed from the AM machine exhibit 99.5% microstructural density or not?</p>
+</section>
+    
+    
+
+    
+
+    
+    
+    
+    
+    
+
+  
+
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_8b3fe9c8-407e-4da3-b527-a32525ad4b3b"><h2 id="page_8b3fe9c8-407e-4da3-b527-a32525ad4b3b_titlecreatedbycookbook"><span>2.2</span>
+<span> </span>
+<span>Vat-based Processes</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Provide a baseline description of vat-based AM processes.</li>
+      <li>Differentiate based on the nuances of SLA, DLP and LCD technologies.</li>
+    </ul>
+</section>
+
+<p id="para-00002"><span id="term-00001">Stereolithography (SLA)</span> is the most common vat-based process. It has traditionally held the title of being one of the oldest 3D printing technologies still on the market and continued to be used daily throughout medical, industry and educational sectors. The SLA vat size ranges from 100mm<sup>3</sup> to 2100 x 700 x 800 mm.</p>
+
+<div id="Figure_02_03_SLAParts"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/74139afb9039fa52a9e3a339f649d51dc6ea94be" alt="A group of oval chain links in the print bed area of the 3D printer. Connected to the chain links is an extensive lattice network of much thinner structures." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>2.3</span>
+<span> </span>
+<span>SLA parts with supports</span>
+
+  <span> </span>
+  <span>SLA parts constructed with support material. The thicker oval chain links are the parts being created ,and the thinner lattice structures above the chain links are the support materials. (credit: Modification of “A Functional Chain Printed on a Formlabs Form 2 SLA 3D Printer” by Formlabs/Flickr, CC-BY 2.0)</span>
+</figcaption></figure></div>
+
+<p id="para-00003">Derivative technologies to SLA include Digital Light Projection (DLP) and Liquid Crystal Display (LCD) masking systems. <span id="term-00002">DLP</span> is an AM process where a projector screen is used to cure photopolymer resin by projecting pixels of light using a digital micromirror device. <span id="term-00003">LCD</span>, also known as <em>masked SLA</em>, uses a liquid crystal display to mask projects one full layer at a time using UV light emitting diodes as a light source. Resolution on the XY axis depends on the LCD screen pixel size. We will highlight each of the major characteristics of each 3D printing subsystem to distinguish the difference among the processes (SLA, DLP, LCD).</p>
+
+<section id="sect-00003"><h3>Material Feedstock</h3>
+<p id="para-00004">Generally, SLA, DLP, and LCD use similar materials: ultraviolet-sensitive photo curable liquid resins. The UV sensitive liquid material is filled in a tank, or vat, which holds the material. The type of liquid resin depends on the size of the machine and the machine’s UV laser wavelength energy. For example, the small desktop SLA systems have a laser wavelength of approximately 395 nm.</p>
+<p id="para-00005">Material options include:</p>
+<ul id="list-00002">
+<li>ABS-like</li>
+<li>Polypropylene-like</li>
+<li>Epoxy</li>
+<li>Polyurethane</li>
+<li>Silicone</li>
+<li>Cyanate Ester</li>
+<li>Urethane Methacrylate</li>
+</ul>
+<p id="para-00006">Once the laser discharges into the material feedstock, a solid structure is formed layer upon layer. The resultant part is considered a “green part,” whereas it is not at full material strength. Green parts are removed from the vat and post-processed in a UV light chamber to reach full material strength.</p>
+
+<p id="para-00007">
+DLP energy systems use a wavelength ranging from 400 nm up to 680 nm. Due to the differences in wavelengths, the UV sensitive liquid that is held in the vat must be compatible with the DLP system.</p>
+
+<p id="para-00008">Similarly, LCD energy systems use a wavelength from 405 nm for UV-based versions and royal blue 450 nm for daylight versions.</p>
+
+<p id="para-00009">In summary, SLA, DLP and LCD all use a vat-based material feedstock system with similar material types, however, the feedstock itself must be compatible with the light wavelength for each respective technology to produce optimal parts.</p>
+</section>
+
+<section id="sect-00004"><h3>Energy Sources</h3>
+<p id="para-00010"><em>SLA</em>: As discussed in the material section, for SLA systems, the energy source is a UV laser. The energy from the laser partially cures the liquid material, and the specific wattage varies from the large industrial SLA machines that can have up to 800mW to the small desktop machines of 400mW. The laser spot size governs how small of features one may be able to print and is steered in the X-Y plane by a set of galvanometer mirrors</p>
+<p id="para-00011"><em>DLP</em>: The DLP systems cure resin with a much different approach than the laser SLA systems. The digital light projector flashes images of layers onto the vat. A digital micromirror device (DMD) selectively directs the light. DLP printers produce layers made up of “voxels” the 3D equivalent of pixels”</p>
+<p id="para-00012"><em>LCD</em>: LCD technology is similar to DLP, with the light flashing images with LEDs. In this case, a screen reveals only the pixels necessary for the current layer. The screen eliminates the need for a special device to direct the light.</p>
+</section>
+
+<section id="sect-00005"><h3>Process Architecture </h3>
+<p id="para-00013"><span id="term-00004">SLA</span>: The platform lowers by a layer thickness and a vacuum pumping smooths out any disturbances in the surface of the liquid material using a metal re-coater blade. There are two distinct approaches to the build plate. Some SLA technologies have a platform dropping, top-down laser approach, other SLA technologies have a platform lifting, bottom-up projection. For clarity regarding the distinction, reference the images below.</p>
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1a717667e209284bbf21cdc0420d29018fb88ca3" alt="In part A, a pivoting galvanometer mirror is suspended above a platform that drops into a square container called a photopolymer resin vat. On the platform are the previously exposed layers, and a gap between the platform and the top of the resin vat contains the resin that will be printed using the laser. In part B, the pivoting galvanometer mirror is suspended below the platform that rises into a square container called a photopolymer resin vat. On the platform are the previously exposed layers, and a gap between the platform and the top of the resin vat contains the resin that will be printed using the laser. A layer of transparent glass is at the bottom of the resin vat to hold the material but allow the laser to pass through." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>2.4</span>
+
+
+
+  <span> </span>
+  <span>(a) SLA platform dropping approach (b) SLA platform raising approach</span>
+</figcaption></figure></div>
+<p id="para-00014">No matter if the build platform raises up during fabrication or lowers, the basic machine anatomy is made up of:</p>
+<ul id="list-00003"><li>Laser/Light Source</li>
+<li>Mirror/Scanning Galvanometers</li>
+<li>Build Platform and Motion System</li>
+<li>Vat (Liquid Resin)</li>
+<li>Computer / HMI</li>
+</ul>
+<p id="para-00015">The laser beam is columnated through a series of optics and steered directionally into the vat of liquid resin using scanning galvanometers as shown. The liquid resin is temporarily cured using a process known as photopolymerization.</p>
+<p id="para-00016"><span id="term-00005">DLP and LCD</span>: DLP and LCD processes exhibit the same processing architecture as SLA machines and may also be platform dropping or platform raising. However, the major difference between SLA and DLP/LCD is the energy source, which is less expensive to manufacture for DLP and even less expensive for LCD. As highlighted in the DLP energy sources subsection, DLP technology uses tiny mirrors to project an image, while the LCD machines project LED based light energy. 
+</p>
+</section>
+
+<section id="sect-00006"><h3>Part removal </h3>
+<p id="para-00017"><span id="term-00006">SLA, DLP and LCD</span>: All SLA based processes may require sacrificial support material to be designed into the part to support features of a part. This supporting material will be in either tension for platform lifting machines or in compression for platform dropping machines. In either condition, extreme care must be taken to gently remove the support material after curing.</p>
+
+<p id="para-00018">The actual parts fabricated during the SLA, DLP or LCD process may go through a rinsing system after fabrication to remove all loose resin from the part before being placed in a UV light booth for final curing. 
+</p>
+</section>
+    
+    
+    
+    
+
+    
+
+    
+    
+    
+
+
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_5a7cde38-34f4-4044-aa9b-f672a1447e16"><h2 id="page_5a7cde38-34f4-4044-aa9b-f672a1447e16_titlecreatedbycookbook"><span>2.3</span>
+<span> </span>
+<span>Powder Bed Processes</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Understand the foundation of:
+      <ul id="list-00002"><li>Powder Bed Electron Beam.</li>
+      <li>Powder Bed Fusion Laser Metal.</li>
+      <li>Selective Laser Sintering Polymer.</li>
+      <li>Binder jet.</li>
+      </ul></li>
+    </ul>
+</section>
+
+<section id="sect-00002"><h3>Powder Bed Fusion Laser Metal System Architecture</h3>
+<p id="para-00002">For metallic powder bed systems, the basic machine architecture consists of the following:</p>
+<ul id="list-00003">
+<li>Powder Distribution System
+<ul id="list-00004">
+<li>Powder Feed Tank or Hopper</li>
+<li>Roller, Rake or Knife</li>
+</ul>
+</li>
+<li>Heat Source and Control System
+<ul id="list-00005">
+<li>Laser with Optics</li>
+<li>Electron Beam with Magnetic Coil</li>
+</ul>
+</li>
+<li>Build Platform and Motion System</li>
+<li>Build Plate</li>
+<li>Gas System or Vacuum Chamber</li>
+<li>Computer / HMI</li>
+</ul>
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/db4b1e11175786d75eed472ac91e2e30ad7c9fda" alt="A powder bed fusion machine has multiple parts proceeding from left to right. In the first component, a tube brings powder into a hopper from a powder feed tank. A roller sits on top of this unit. Next is the area is the part being constructed. Above this section the laser beam, fed by an energy source, prints the part using the powder." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>2.5</span>
+
+
+
+  <span> </span>
+  <span>Basic architecture of a metal powder bed fusion machine</span>
+</figcaption></figure></div>
+</section>
+
+<section id="sect-00003"><h3>Recoating systems </h3>
+<p id="para-00003">The recoating system is a critical aspect of powder-based AM processes. It ensures that the layer is uniform and even, and it controls the thickness of the layer. Recoating, then, influences the structure, shape, and function of the part. Common recoating systems are described below.</p>
+<ul id="list-00006">
+<li><span id="term-00001">Roller</span> - The roller system, offered in a few powder bed fusion laser metal systems, affords the ability for consistent powder spreading without risk of catching on previously melted features that may have heaved out of the powder during fabrication. In some systems the roller additionally provides a downforce that compacts the powder bed, which is useful in materials systems that have some degree of compressibility.</li>
+<li><span id="term-00002">Hard knife blade</span> – While not as forgiving as the roller, this system is found in most powder bed fusion laser metal systems and electron beam melting systems and is made of a blade that spreads the powder evenly. This offers superior powder spreading consistency over the roller method. Blades can be made of several different materials from hardened steels, to erosion resistant cobalt alloys such as stellite to ceramics.</li>
+<li><span id="term-00003">Soft gasket wiper blade</span> - Offered as an option on many powder bed fusion laser metal systems. This type of system acts as a hybrid approach to powder spreading by allowing for superior powder spreading, while at the same time, remaining flexible enough to accommodate the occasional feature heaving from the powder bed during fabrication.</li>
+<li><span id="term-00004">Dosing wheel systems</span> – This system is designed to dose, or drop a measured amount of feedstock material over the bed as the recoating system traverses the print bed. Dosing is coordinated with the motion of the recoating mechanism so each area of the bed receives a uniform dose. Dosing wheel systems are often followed by a soft gasket-style wiper blade to ensure uniformity. As designed today, dosing wheel systems can require feedstocks with high flowability requirements than the other recoating system styles.</li>
+</ul>
+</section>
+
+<section id="sect-00004"><h3>Energy sources </h3>
+<ul id="list-00007">
+<li>Laser: The <span id="term-00005">Yb-fiber laser</span> is by far the most common laser found in commercial metal powder bed fusion machines. Depending on the relative scale of the machine, this laser can be specified from 100W to 1000W. Other lasers for specific applications, like green for printing copper are available.</li>
+<li>Electron Beam: The <span id="term-00006">electron beam gun</span> is used in powder bed electron beam machines. This gun is capable of over 3000W of electron energy for metallic fusion, and consists of a filament used to generate electrons, and a strong magnet used to accelerate them towards the build layer.</li>
+</ul>
+</section>
+
+<section id="sect-00005"><h3>Material Feedstock</h3>
+<p id="para-00004">Typically, the powdered material used to date for both laser and EBM systems are different in terms of the powder particle size distribution range. Most Laser Powder Bed Fusion users specify finer PSDs, such as 15-45 microns, whereas EBM powder lots are typically specified at larger PSD ranges, such as 45-105 microns. This is because the EBM process runs at an elevated temperature, and fine powders have a higher driving force for sintering which results in powder cake that is difficult to exhume parts from.</p>
+<p id="para-00005">Common materials used in metal powder bed fusion laser machines include Aluminum, Tool Steel, Cobalt Chrome, Copper, Nickel Alloys, Tungsten, Stainless Steel, and Titanium.</p>
+<p id="para-00006">Common materials used in metal powder bed electron beam machines include Titanium, Cobalt Chrome, Niobium, Pure Copper, and Nickel Alloys.</p>
+
+</section>
+
+<section id="sect-00006"><h3>Selective Laser Sintering – Polymer System Architecture</h3>
+<p id="para-00007">For Selective Laser Sintering – Polymer Systems, the basic machine architecture consists of the following:</p>
+<ul id="list-00008"><li>Powder Distribution System
+<ul id="list-00009"><li>
+Powder Feed Tank or Hopper</li>
+<li>Roller or Hard Blade</li></ul></li>
+<li>Heat Source and Control System
+<ul id="list-00010"><li>Laser with Optics</li></ul></li>
+<li>Build Platform and Motion System</li>
+<li>Build Plate</li>
+<li>Gas System</li>
+<li>Computer / HMI</li>
+</ul>
+
+<section id="sect-00007"><h4>Recoating systems</h4>
+<ul id="list-00011">
+<li>Roller - The roller system, used in SLS systems, affords the ability for consistent powder spreading without risk of catching on previously melted features that may have heaved out of the powder during fabrication.</li>
+<li>Hard knife blade – While not as forgiving as the roller, this system is found in EOS SLS systems and is made of a hardened steel blade that spreads the powder evenly. This approach offers superior powder spreading and layer thickness consistency over the roller method.</li>
+</ul>
+</section>
+<section id="sect-00008"><h4>Energy sources</h4>
+<p id="para-00008">The energy source for the polymer SLS systems is a CO2 laser. In CO2 lasers, the gas CO2, fills a tube electrified using a DC or AC current to induce the lasing. 10.6 μm is the most widely used wavelength for SLS polymers.</p>
+<p id="para-00009">The laser wattage specified for polymer SLS machines can vary depending on the specific polymer being fused, but a range between 20-50W will typically cover most of the polymer powders commercially available.</p>
+</section>
+<section id="sect-00009"><h4> Material Feedstock</h4>
+<p id="para-00010">Though not as stable in wattage as fiber lasers, the wavelength of the CO2 laser offers compatibility with the semi-crystalline polymers used in SLS. Therefore, the commercially available materials used in the SLS process are the following semi-crystalline polymers:</p>
+<ul id="list-00012"><li>Semicrystalline
+<ul id="list-00013"><li>Polyamide</li>
+<li>Polypropylene</li>
+<li>Polyaryletherketones</li></ul>
+</li></ul>
+<p id="para-00011">There are also limited cases of amorphous polymers being printed in SLS. These include:</p>
+<ul id="list-00014"><li>Amorphous
+<ul id="list-00015"><li>Elastomers</li>
+<li>Polystyrene (used for indirect tooling patterns)</li></ul>
+</li>
+</ul>
+</section>
+</section>
+
+<section id="sect-00010"><h3>Binder Jet Technology System Architecture</h3>
+<p id="para-00012">ASTM defines <span id="term-00007">binder jet technology</span> as an additive manufacturing process in which liquid bonding catalyst is selectively deposited to join powder materials. Once joined, the parts are fired in a sintering oven to melt out of the bonding catalyst and form a dense part. For binder jet machines, which range from machine size from 100mm3 to 10m3. The basic machine architecture consists of the following:</p>
+<ul id="list-00016">
+<li>Powder Distribution System – Powder Feed and Leveling Roller</li>
+<li>Binder Printhead</li>
+<li>Build Platform and Motion System</li>
+<li>Build Plate</li>
+<li>Computer / HMI</li>
+</ul>
+</section>
+
+<section id="sect-00011"><h3>Recoating system</h3>
+<ul id="list-00017"><li>Roller - The roller system, typically used in direct manufacturing systems, affords the ability for consistent powder spreading from the feed bin.</li>
+<li>Blade – Blade based systems are common in the sand and aggregate printing used in the foundry industry. These systems typically consist of a moving hopper containing the aggregate. The hopper deposits the aggregate on the powder bed, and connected hard recoater blade that ensures good layer uniformity. Vibration and/or rotary distribution systems are used to uniformly fill the moving hopper.</li>
+</ul>
+
+<p id="para-00014">One of the biggest advantages to using binder jet technology is that no sacrificial supports need to be produced with the parts. The powder itself self supports part made from the process.</p>
+</section>
+
+<section id="sect-00012"><h3>Energy source</h3>
+<p id="para-00015">The energy source used for binder jet printing is the ink jetting process itself. The ink jet deposition from the print head flows droplets of a catalyst material that acts like a glue to ‘bind’ the catalyst material to the raw material loaded in the powder bed.</p>
+</section>
+
+<section id="sect-00013"><h3>Material Feedstock</h3>
+<p id="para-00016">As the binder jet process requires no heated physical transformation, a number of different materials are available for printing. The following list of materials are commercially available for binder jetting:</p>
+<ul id="list-00018"><li>Ceramics
+<ul id="list-00019"><li>Silicon Carbide</li>
+<li>Alumina</li>
+<li>Zirconia</li>
+<li>Boron Carbide</li>
+<li>Silica</li>
+<li>Sand</li>
+</ul>
+</li></ul>
+
+<ul id="list-00020"><li>Metals
+<ul id="list-00021"><li>Titanium</li>
+<li>Tool steel</li>
+<li>Stainless steel</li>
+<li>Inconel</li>
+<li>Tungsten</li>
+<li>Tungsten Carbide</li>
+</ul>
+</li></ul>
+</section>
+
+<section id="sect-00014"><h3>Curing</h3>
+<p id="para-00017">In many binder jet processes, the printed part contains binder that is partially cured during the print process. This is known as the brown stage. In order to develop sufficient binder strength to be able to handle the parts, the entire build box is thermally cured in an oven at moderate temperature (between 100 and 300 C). After curing the parts are in the green stage, and can be removed from the build box.</p>
+</section>
+
+
+
+<section id="sect-00015"><h3>De-powdering</h3>
+<p id="para-00018"><span id="term-00008">De-powdering</span> is the act of removing unfused powder from fused powder and is typically accomplished by vacuuming of the unbound material out of the print bed, followed by layerwise removal of the printed objects.</p>
+</section>
+
+
+
+<section id="sect-00016"><h3>Debinding, Infiltration and Sintering</h3>
+<p id="para-00019">For direct manufacturing operations, after printing is complete, the parts are placed in a high temperature furnace for either the process of infiltration or sintering. Because the binder content is typically less that 5% by weight, a separate de-binding step is rarely used in BJP processes. Once parts are in the furnace, the binder is melted out burned or vaporized from the part early in the thermal cycle, and separated from the raw material powder, leaving voided areas. This is what is known as <span id="term-00009">debinding</span>. At this point in the process, the part exhibits between 50%-75% porosity, depending on the density of the powder bed, and initial binder content.</p>
+
+<ul id="list-00022">
+<li><span id="term-00010">Infiltration</span> - In infiltration another material is introduced, such as bronze, that wicks into the part void areas, resulting in lower porosity. The infiltrated material has typical mechanical properties between the base material and the infiltrate so is used for prototyping, art pieces and consumer products like jewelry.</li>
+<li><span id="term-00011">Sintering</span> - Alternatively, the part is placed in an even higher temperature furnace directly after de-powdering to go through a sintering process. During early stages in this process, the raw material powder is fused together, and as temperature increases begins the process of densification. Densification can be thought of as a process whereby the individual powder particle centers move towards each other, resulting in a shrinkage of the part. As the part densifies, the porosity present after printing curing and de-binding is eliminated, resulting in a solid piece of the printed material.</li>
+</ul>
+<p id="para-00020">During these secondary processes, it is important to note that significant shrinkage of the part will occur. Shrinkage may be as much as 20%-30% by volume if sintering process is used, whereas if the infiltration process is used, shrinkage may only be 1- 3% of the part volume.</p>
+</section>
+
+
+
+<section id="sect-00017">
+<p id="para-00021">Hewlett Packard has commercialized a binder jet technology known as Multi Jet Fusion (MJF). MJF is similar to traditional binder jet processes, however, with two notable differences. 1) the materials used in MJF are nylon polymers instead of metal and ceramic 2) the parts are heated at each layer of fusion, therefore eliminating any post-processing step.</p>
+<p id="para-00022">Like all binder jet processes, MJF affords the ability to rapidly produce a large quantity of plastic parts, nested in all three dimensions within the build chamber, without the need for sacrificial support structures. As such, this technology is meant to compete more with the injection molding industry, but with the notable difference of being able to print complex parts that may be difficult to injection mold.</p>
+</section>
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_173d8be1-b705-4c1b-a129-9e791a97bce7"><h2 id="page_173d8be1-b705-4c1b-a129-9e791a97bce7_titlecreatedbycookbook"><span>2.4</span>
+<span> </span>
+<span>Liquid-Addition Processes</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Understand material jetting.</li>
+      <li>Comprehend slurry-based AM systems.</li>
+      <li>Grasp the concept of direct ink write systems.</li>
+    </ul>
+</section>
+
+<section id="sect-00002"><h3>Material Jetting System Architecture</h3>
+<p id="para-00002"><span id="term-00001">Material jetting</span> is an AM process in which droplets of specialized materials sometimes referred to as ink are selectively applied to a build surface. The layer is typically cured using UV light, and the process repeats itself to construct the 3D object. The size limits of the machines can range from 500mm3 to 1200mm3. The basic machine architecture consists of the following:</p>
+
+<ul id="list-00002">
+<li>Jetting Head</li>
+<li>UV Lamp</li>
+<li>Build Platform and Motion System</li>
+<li>Build Plate</li>
+<li>Roller</li>
+<li>Computer / HMI</li>
+</ul>
+
+<div id="Figure_02_06_Material_jetting_system"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4622ba5dab7c773ba386275a1ff27c193cfd9232" alt="A printer block sits above a printing tray; it contains inkjet heads, a leveling roller, and a UV lamp. On the tray is the object being printed, and the tray can move up and down according to the z axis. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>2.6</span>
+
+
+
+  <span> </span>
+  <span>Material jetting system architecture</span>
+</figcaption></figure></div>
+
+<section id="sect-00003"><h4>Material Feedstock</h4>
+<ul id="list-00003">
+<li>Polypropylene</li>
+<li>ABS</li>
+<li>Acrylic thermoset photopolymers</li>
+<li>Nano ceramics</li>
+<li>Electrically conductive nano metal particles</li>
+</ul></section>
+<section id="sect-00004"><h4>Slurry based system architecture</h4>
+<p id="para-00003">The sustainable and affordable housing industry has adopted <span id="term-00002">slurry-based AM</span> as a way to make quick housing on the worksite using cement deposited on a very large gantry system. Cement is fed as a slurry into a deposition head that is suspended from a gantry to additively construct housing.</p>
+<p id="para-00004">By fabricating homes at the worksite, may pre-fabricated labor and shipping steps are eliminated, thereby making the homes more affordable.</p>
+<div id="Figure_02_04_01_Structures"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c7a86c3eb9e70c8931434cf80b74615c3902b9da" alt="Two large nearly spherical structures stand on the ground with a person walking by them. They are more than twice as tall as the person. Above the structures, a metal structure is suspended in the air with additional machinery connected to them." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>2.7</span>
+
+
+
+  <span> </span>
+  <span>AM structures can be created by a deposition head suspended from a gantry system. The system prints the cement or other material layer by layer from the ground up, with the gantry lifting the system as the layers are deposited. (credit: Modification of “The Tecla as of 2021,” by Alfredo Milano/Wikimedia Commons, CC-BY 2.5)</span>
+</figcaption></figure></div>
+</section>
+</section>
+
+<section id="sect-00005"><h3>Direct ink-writing system architecture</h3>
+<p id="para-00005"><span id="term-00003">Direct ink writing</span>, also known as aerosol jetting or robocasting, is a process that allows for the additive manufacturing of functional electronics. In this process, a conducting ink made from silver or copper sprays 1 to 5 micron droplets onto a surface using an atomizer to create an aerosol mist that moves to the deposition head. In many cases, the machines capable of doing this work also operate on a 5 axis platform. This allows for direct writing of circuitry on conformal surfaces. This aerosol spray can apply the conductive ink to a variety of substrates. Features can be from 10 microns to a few millimeters in scale. Individual layer thicknesses can range from 10nm to greater than 10 microns. The basic machine architecture consists of the following:
+</p>
+
+<ul id="list-00004">
+<li>Deposition Head</li>
+<li>Atomizer</li>
+<li>Sheath Gas</li>
+<li>Build Plate</li>
+<li>Ink Material Feed</li>
+<li>Computer / HMI</li>
+</ul>
+
+</section>
+
+   
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_d48017c0-59c3-46f6-ae0e-f3e03473c0b8"><h2 id="page_d48017c0-59c3-46f6-ae0e-f3e03473c0b8_titlecreatedbycookbook"><span>2.5</span>
+<span> </span>
+<span>Molten Material-Addition Processes</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Understand EBM wire technology.</li>
+      <li>Comprehend DED blown powder technology.</li>
+      <li>Grasp the concept of DED wire fed technology.</li>
+      <li>Realize both large and small scale polymer material extrusion.</li>
+    </ul>
+</section>
+
+
+
+
+
+
+
+<section id="sect-00002"><h3>EBM wire process architecture</h3>
+<p id="para-00002">The <span id="term-00001">Electron Beam Melting wire process</span> is used to melt metal wire feedstock with an EBM gun that discharges directly in the melt weld pool. This entire process takes place inside of a vacuum chamber. The resultant weld pool is approximately 3/8” wide and must be machined after being fabricating. Gross deposition rates range from 7 to 25 lbs. of metal per hour depending on the specific metal selected. The EBM wire process machines are quite large, existing machines scaling to 19ft x 4ft x 4ft, and the process is not size constrained. After feature deposition on the build plate substrate, the resulting structure is stress relieved and machined to the final shape.</p>
+<p id="para-00003">Relative to traditional hog-out machined parts, the advantage of using EBM wire to construct parts includes:</p>
+<ul id="list-00002">
+<li>Less material wasted during fabrication </li>
+<li>Less processing time incurred during fabrication</li>
+</ul>
+<p id="para-00004">The typical machine architecture consists of the following:</p>
+<ul id="list-00003">
+<li>Wire Feed</li>
+<li>Electron Beam Gun</li>
+<li>3 Axis Gantry</li>
+<li>Vacuum Chamber</li>
+<li>Build Plate Substrate</li>
+<li>Melt Pool Closed Loop Control Optical Feedback System</li>
+<li>Computer / HMI</li>
+</ul>
+
+<section id="sect-00003"><h4> Material Delivery System</h4>
+<p id="para-00005">The material delivery system consists of a mechanism that feeds common welding wire feedstock through a feeding system. Similar to traditional welding systems, the feed system is installed at an angle to provide the optimum material fusion upon electron beam welding</p>
+</section>
+
+<section id="sect-00004"><h4>Energy Source</h4>
+<p id="para-00006">An electron beam gun is used to provide the energy to the workpiece. The electron beam gun used in this process uses a high powered laser, ranging up to 42kW. Coupled with the feedstock, this energy creates a weld pool on the surface of the workpiece.</p>
+</section>
+
+<section id="sect-00005"><h4>Metal Wire Feedstock</h4>
+<p id="para-00007">Example wire materials that are used in this process include:</p>
+<ul id="list-00004">
+<li>Titanium</li>
+<li>Inconel</li>
+<li>Tantalum</li>
+<li>Tungsten</li>
+<li>Stainless Steel</li>
+<li>4340 Steel</li>
+<li>Aluminum</li>
+<li>Zircalloy</li>
+</ul>
+</section>
+
+</section>
+
+
+
+<section id="sect-00006"><h3>DED blown powder process architecture</h3>
+<p id="para-00008"><span id="term-00002">DED blown powder process</span> architecture is defined as an additive manufacturing process in which a laser source, attached to a gantry, melts a weld pool from a feedstock of free-flowing powder typically being discharged from a coaxial deposition head. In addition to constructing freeform geometry, DED blown powder is often used as a weld repair cladding process to efficiently laser weld cracked surfaces on various metallic structures. This entire process takes place inside of an Argon filled low pressure chamber. The resultant weld pool can range from .065” - .100” wide and exhibits a rough surface similar to a casting. The DED blown powder process machines can range in scale and capability. Some of the larger machines commercially available displays a build volume of up to 5ft x 5ft x 7ft. Hybrid DED blown powder machines are also commercially available. These machines have the ability to build layer by layer similar to a traditional AM machine, but also include the ability to stop between deposition and machine away the previously deposited surface, thereby leaving a very smooth surface finish.</p>
+<p id="para-00009">The basic machine architecture consists of the following:</p>
+<ul id="list-00005">
+<li>Powder Feed Mechanism</li>
+<li>Deposition Head </li>
+<li>Laser</li>
+<li>3 Axis or 5 Axis Gantry System with Articulating Table</li>
+<li>Argon chamber</li>
+<li>Baseplate Substrate</li>
+<li>Optional Mill Cutting System for Hybrid Machines</li>
+<li>Computer / HMI</li>
+</ul>
+
+
+<section id="sect-00007"><h4>Material Delivery System</h4>
+<p id="para-00010">Metallic powder is pressurized through a series of tubes to a coaxial deposition head, where a stream of powder is evenly distributed onto the surface of the workpiece. Only about 25% of the feedstock is melted during the deposition process, with the remaining 75% of material being recycled.</p>
+<p id="para-00011">A unique aspect of the DED blown powder process is the ability to include multiple powder feedstocks at different rates into the deposition head, thereby creating a functionally gradient weld system within a part.</p>
+</section>
+
+<section id="sect-00008"><h4>Energy Source</h4>
+<p id="para-00012">DED blown powder processes use a solid state IPG laser system. Smaller systems contain 2-3kW lasers, where some of the larger machines can showcase up to 4kW laser systems. The DED blown powder process are easily capable to scaling to much larger sizes and laser wattages will scale in relation to the machine sizing.</p>
+</section>
+
+<section id="sect-00009"><h4>Metal Powder Feedstock</h4>
+<p id="para-00013">Like all powder based additive manufacturing technologies, the particle size distribution, morphology and flowability are key variables in maintaining a quality powder. Compared to laser powder bed material and EBM, the optimum particle size distribution range for DED blown powder is much coarser and is typically between 20-200μm.</p>
+<p id="para-00014">Typical materials used in DED blown powder machines include:</p>
+<ul id="list-00006">
+<li>Nickel Alloys</li>
+<li>Cobalt Chrome</li>
+<li>Stainless Steel</li>
+<li>Titanium</li>
+</ul>
+
+</section>
+</section>
+
+<section id="sect-00010"><h3>DED wire fed process architecture</h3>
+<p id="para-00015"><span id="term-00003">DED wire fed process</span> architecture is defined as an additive manufacturing process in which a plasma arc discharging from a deposition head is attached to a gantry. This melts a weld pool from a feedstock of welding wire typically being fed from the side of the deposition head. This entire process takes place inside of an argon filled low pressure chamber or alternatively, shielded gas provides the appropriate environment to retard oxidization. The resultant weld pool can range from .125”-.250” wide and exhibits a rough surface similar to the EBM wire fed process. The DED wire fed process machines can range in scale and capability. Some of the larger machines commercially available exhibit a build volume of up to 6ft x 1.25ft x 2ft.</p>
+<p id="para-00016">The basic machine architecture consists of the following:</p>
+<ul id="list-00007">
+<li>Wire Feed Mechanism</li>
+<li>Deposition Head </li>
+<li>Optional Pre-heat head</li>
+<li>3 Axis or Gantry System</li>
+<li>Argon chamber or gas shielded deposition head</li>
+<li>Baseplate Substrate</li>
+<li>Optional Mill Cutting System for Hybrid Machines</li>
+<li>Computer / HMI</li>
+</ul>
+</section>
+
+<section id="sect-00011"><h3>Material Delivery System</h3>
+<p id="para-00017"><span id="term-00004">Metallic welding wire</span> is fed through a series of pinch rollers to a deposition head, where a plasma arc flows the molten metal onto the surface of the workpiece. As with all AM systems, layers of newly deposited material are placed on top of previously deposited layers, thereby building up structure.</p>
+</section>
+
+<section id="sect-00012"><h3>Energy Source</h3>
+<p id="para-00018">Similar to traditional welding, DED wire fed processes use a plasma arc energy source to deposit the material. Specifications for each plasma deposition head may vary between 50 to 350 amps and voltage from 27 to 31 volts. On some systems two multiple plasma arc heads are used. One head for preheating the baseplate substrate, while the other head is used for material deposition. This approach limits the amount of distortion of the baseplate during part fabrication. Similar to DED blown powder, the DED wire fed process is easily capable to scaling to much larger sizes and the amount of plasma arc heads will scale in relation to the machine sizing.</p>
+</section>
+
+<section id="sect-00013"><h3>Metal Welding Wire Feedstock</h3>
+<p id="para-00019">Much more cost effective than powder based additive manufacturing technologies, the welding wire used in DED wire fed processes reduces production costs substantially. Commercial grade off the shelf welding wire may be used which can vary in diameter from .025”-.120” and price based on the material type.</p>
+<p id="para-00020">Typical materials used in DED wire fed machines include:</p>
+<ul id="list-00008"><li>Steel</li>
+<li>Titanium</li></ul>
+</section>
+
+
+
+
+
+<section id="sect-00014"><h3>Small scale polymer material extrusion process architecture</h3>
+<p id="para-00021">One of the most common desktop AM technologies, <span id="term-00005">small scale polymer material extrusion</span> machines are available in very small scale for hobbyists (4” x 4” x 6”), and larger scale (39” x 39” x 39”) for industrial applications, and a range of sizes in between. Also known as Fused Deposition Modeling (FDM), this technology uses amorphous polymer filament as a feedstock. The feedstock is liquified in a deposition head which moves in the x-y plane, depositing the polymer material. The part is built upon a table that moves in a z direction. Variant machines also exist that allow for the build plate to move in y axis and the deposition head to move in the x and z axis.</p>
+<p id="para-00022">The basic machine architecture consists of the following:</p>
+<ul id="list-00009">
+<li>Material Feeder </li>
+<li>Heated Head/Nozzle</li>
+<li>Build Platform and Motion System</li>
+<li>Build Plate</li>
+<li>Computer / HMI</li>
+</ul>
+
+<section id="sect-00015"><h4>Delivery Systems</h4>
+<p id="para-00023"><span id="term-00006">Polymer filament</span> is pulled from a spool of material through a series of pinch rollers and pushed into a liquefier head, where it is melted. Material oozes out of the tip of the head and belted stepper motors drive a linear x-y motion, thereby depositing a small contour of material in a selective manner.</p>
+</section>
+
+<section id="sect-00016"><h4>Energy Sources</h4>
+<p id="para-00024">Electrical resistance in heating elements provide the energy to melt the polymer filament. The heating elements are embedded in the deposition head around the liquification tip. Before the process begins, the deposition tip must warm to a temperature just above the melting temperature of the filament, but not too high that it burns the filament leaving behind carbon buildup deposits.</p>
+</section>
+
+<section id="sect-00017"><h4>Material</h4>
+<p id="para-00025">A wide variety of polymers are available to be processed using small scale polymer extrusion. Typically, because of the relatively large melt range, amorphous polymers tend to be more compatible with small scale polymer extrusion than semi-crystalline. Though semi-crystalline Nylon and PEKK materials have started to become available recently. The following list provides an idea of the type of polymers compatible with small scale extrusion technology:</p>
+
+<ul id="list-00010">
+<li>PLA</li>
+<li>ABS</li>
+<li>PC</li>
+<li>PEI</li>
+<li>PPSF</li>
+<li>PEKK</li>
+<li>PA</li>
+</ul>
+</section>
+</section>
+
+
+
+<section id="sect-00018"><h3> Large scale polymer material extrusion process architecture</h3>
+<p id="para-00026">Large scale polymer material extrusion machines are available exclusively for industrial applications. Also known as big area additive manufacturing, these machines represent a very scaled up version of the small-scale polymer extrusion machines. These are enormous systems had originally been designed for laser/plasma cutting applications and retrofitted with a deposition head to create large AM machines. This technology uses polymer injection molding pellets as a feedstock as it is less expensive to scale to larger sizes relative to filament. The feedstock is liquified by a heated screw in a deposition head which moves in the x-y plane, depositing the polymer material. The part is built upon a table that moves in a z direction. Deposition rates of 80 pounds of material per hour are attained on a build workpieces as large as 240” x 90” x 72”.</p>
+
+
+<section id="sect-00019"><h4>Delivery Systems</h4>
+<p id="para-00027"><span id="term-00007">Polymer pellets</span> are stored in an air dryer system to ensure little humidity effect on the pelletized polymers. The pellets are sourced from injection molding polymer suppliers. Once dried to a desired relative humidity level, the pelletized resin is transferred through air handler lines to the injection screw. Material oozes out of the tip of the screw head and linear motors drive the large gantry up and down the part build area, thereby depositing a large contour of material in a selective manner. Various extrusion die nozzle diameters are available from .200”, .300” and .400” to adjust to specific part application feature sizes.</p>
+</section>
+
+<section id="sect-00020"><h4>Energy Sources</h4>
+<p id="para-00028">The <span id="term-00008">screw head</span> is heated and spins to create a compressive shearing effect on the pelletized polymer resin which liquifies the material for deposition. The spin rate, shape and pitch of the screw threads are adjusted depending on the material being extruded. For example, it is not uncommon to have an optimized screw for use with ABS and a different screw shape for PPS.</p>
+</section>
+
+<section id="sect-00021"><h4>Material</h4>
+<p id="para-00029">Most common injection molding materials are used for large scale polymer extrusion. These would include:</p>
+<ul id="list-00011">
+<li>PEI</li>
+<li>PPS</li>
+<li>PC</li>
+<li>PLA</li>
+<li>ABS</li>
+<li>Carbon filled ABS</li>
+<li>TPU</li>
+</ul>
+</section>
+</section>
+
+
+   
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_5fb4be2b-bc61-41fa-bcd1-8795f3a8bc99"><h2 id="page_5fb4be2b-bc61-41fa-bcd1-8795f3a8bc99_titlecreatedbycookbook"><span>2.6</span>
+<span> </span>
+<span>Solid Material-Addition Processes</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Understand sheet lamination processes.</li>
+      <li>Comprehend cold spray technology.</li>
+    </ul>
+</section>
+
+
+
+
+
+
+
+<section id="sect-00002"><h3>Sheet Lamination Process Architecture</h3>
+<p id="para-00002"><span id="term-00001">Sheet lamination</span> process architecture is defined as an additive manufacturing process in which an ultrasonic transducer attached to a 3-axis gantry fuses feedstock of thin metallic foil that is coiled approximately .5” wide with a thickness similar to aluminum foil used in everyday household needs. After a few layers of ultrasonic bonding of the foil feedstock, a mill cutter is introduced into the process and material is machined away to provide the feature definition needed to fabricate the part. After the part is completed, the part exhibits a smooth machined surface. This process is known as <span id="term-00002">ultrasonic consolidation</span>.</p>
+<p id="para-00003">Due to the relatively low temperature solid state bonding process, ultrasonic consolidation has unique benefits compared to other AM processes. These include:</p>
+<ul id="list-00002">
+<li>The ability to embed temperature sensitive objects into the part during fabrication. Some examples include strain gage wires, sensors, fiber optics, printed circuits, etc.</li>
+<li>Being able to bond very dissimilar metals together that would typically be difficult to bond using a high heat fusion process.</li>
+</ul>
+<p id="para-00004">It is worth noting that there exists an alternative sheet lamination process that involves adhesive backed paper rolls that are layered. At each layer, the paper is cut to the desired profile with a laser cutter on a gantry system. The resultant wooden part is mainly used for basic prototyping. This type of AM technology is known as Laminated Object Manufacturing (<span id="term-00003">LOM</span>) or Selective Laminated Deposition (<span id="term-00004">SLD</span>) and is very niche with limited application space. For the sake of brevity, it will be excluded from the sheet lamination discussion with a sole focus on ultrasonic consolidation.</p>
+<p id="para-00005">Commercially available ultrasonic consolidation machines are capable of a build volume of up to 6ft x 6ft x 3ft. The fundamental systems that make up an ultrasonic consolidation system includes:</p>
+<ul id="list-00003">
+<li>Foil Feed Mechanism</li>
+<li>Transducer</li>
+<li>Horn</li>
+<li>Booster</li>
+<li>3 Axis Gantry System </li>
+<li>Baseplate Substrate</li>
+<li>Mill Cutting System</li>
+<li>Computer / HMI</li>
+</ul>
+
+<section id="sect-00003"><h4>Delivery Systems</h4>
+<p id="para-00006">The transducer and horn fusion head are directly mounted to a X-Y gantry system. The gantry system moves the horn to the desired location for fusion. The <span id="term-00005">foil feedstock</span> is fed into the work area. A specified amount of force is applied from the horn onto the foil to hold it in place while the ultrasonic vibration motion takes place. After a few layers are deposited, a CNC programmed mill cuts away undesired material from the consolidated metal part profile. Water soluble material may be used as a support structure if needed for overhanging features.</p>
+</section>
+
+<section id="sect-00004"><h4>Energy Sources</h4>
+<p id="para-00007">Ultrasonic consolidation occurs primarily through the energy transfer of the transducer which generates ultrasonic vibrations at 20 kHz. The frequency is a static value whereas the amplitude value may be varied depending on the type of metal being fused. The <span id="term-00006">sonotrode</span>, which is a disc shaped horn, transmits the ultrasonic vibrations to the foil feedstock that are being fused together.</p>
+</section>
+
+<section id="sect-00005"><h4>Materials</h4>
+<p id="para-00008">There are a wide variety of metals available for the ultrasonic consolidation process, some of which may be bonded together to create functionally gradient metal. Some examples have been demonstrated include, steel-nickel, tantalum-steel, aluminum-titanium, aluminum-copper. 
+For single metal bonding, the typical materials used in the ultrasonic consolidation process include:</p>
+<ul id="list-00004">
+<li>Aluminum alloys</li>
+<li>Copper alloys</li>
+<li>Low alloy steel</li>
+<li>Titanium</li>
+</ul>
+</section>
+</section>
+
+
+
+<section id="sect-00006"><h3>Cold Spray Process Architecture</h3>
+<p id="para-00009">Cold spray technology is commonly used as a coating process; however, it has been demonstrated to be effective for freeform AM. Despite being named ‘cold’ spray, the process is heated just below the melting temperature of the metal being deposited and is anything but ‘cold’.<span id="term-00007">Cold spray</span> is an impaction process where metal powder is discharged from a gas nozzle jet at extremely high velocities. These metal powder particles impact onto a surface and buildup material based on force. Care must be taken to tune process parameters to ensure part integrity and avoid delamination and porosity in the resulting built up structure. Once the bulk geometry is deposited, the structure is transported to a 5-axis mill for final machining.</p>
+<div id="Figure_02_06_Cold_Spray_Functional_Diagram"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c9f436b778f27930c52da4728c4e780c7a839527" alt="A single tube with a high-pressure gas flow is split to move into the heating element and the powder feed, moving them both into a nozzle where they combine and are sprayed onto a build plate." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>2.8</span>
+
+
+
+  <span> </span>
+  <span>Functional diagram of cold spray system</span>
+</figcaption></figure></div>
+
+<section id="sect-00007"><h4>Delivery Systems</h4>
+<p id="para-00010">There are a number of variations to the delivery systems for cold spray. The first includes a gas nozzle jet moving in a linear motion spraying material on feedstock on a lathe producing a gradual buildup. Second, the nozzle jet may remain stationary below a tilt table shooting material vertically while a 5-axis tilt table receives the material from the nozzle creating a 3D freeform structure (shown in F02_19). A third approach includes a substrate plate mounted vertically in a stationary format while a nozzle delivers material horizontally against the build up baseplate.</p>
+</section>
+<section id="sect-00008"><h4>Energy Sources</h4>
+<p id="para-00011">The originating source of energy for cold spray technology is highly compressed heated gas. The heated gas acts as a supersonic velocity carrier to transfer the metallic powder to a substrate to be impacted on the surface up to 4000 feet/sec. The kinetic energy of the particles is transferred to plastic deformation energy in the bonding process. The gas composition is typically either helium, nitrogen, or compressed air above 15 bar resulting in a flow rate of more than 71 ft3/min. The power required for the heating the gas. can range from 3-5kW.</p>
+</section>
+<section id="sect-00009"><h4>Material</h4>
+<p id="para-00012">Similar to other AM powder based systems, cold spray is sensitive to powder particle size variation. Ceramics and metal powders can all be used for cold spray. Some of these include:</p>
+<ul id="list-00005">
+<li>Aluminum
+</li><li>Copper
+</li><li>Nickel
+</li><li>Titanium
+</li><li>Zinc
+</li><li>Tantalum
+</li><li>Niobium
+</li><li>Tungsten
+</li><li>Zirconium
+</li><li>Steel
+</li><li>Copper-Tungsten
+</li><li>Al-SiC</li>
+</ul>
+</section>
+</section>
+
+
+   
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_fc6176b8-c44d-494c-8186-db2aeff127cd"><h2 id="page_fc6176b8-c44d-494c-8186-db2aeff127cd_titlecreatedbycookbook"><span>2.7</span>
+<span> </span>
+<span>Supporting Processes</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Understand all of the post-processing requirements relative to each AM technology.</li>
+      <li>Grasp the concepts of:
+      <ul id="list-00002">
+<li>Powder removal.</li>
+<li>Support removal.</li>
+<li>Curing.</li>
+<li>Sintering and densification.</li>
+<li>Thermal post-processing (stress relief, heat treatment, HIP).</li>
+<li>Machining surface and surface preparation.</li>
+</ul>
+      </li>
+    </ul>
+</section>
+
+
+
+<p id="para-00002">Once an AM part has been processed using any of the aforementioned processes, the part will most likely endure subsequent processing steps on its journey to become a quality part. These additional steps are what is known as <span id="term-00001">post-processing</span>. The specific post-processing steps will vary significantly depending on which AM process is being considered. Reference <a href="2-1-processes-and-process-organization">Table 2.1</a> on which specific AM technology requires which specific post-processing type.</p>
+
+
+
+<section id="sect-00002"><h3>Powder/Support Removal</h3>
+<p id="para-00003">Once a part is removed from the build chamber of SLS Polymer, Binder Jet machines, the resulting volume of powder, also known as a <span id="term-00002">build cake</span>, is removed from the build chamber and de-powdered. Parts are dug out of a build cake of powder to expose the parts fabricated.</p>
+<p id="para-00004">Next, for powder bed electron beam and laser metal systems, part build cakes are removed from the machine and de-powdered. In addition to de-powdering, since these processes require supporting structure, sacrificial support structures are removed from the parts. This is accomplished by a technician using conventional hand tools to chisel, pry and machine off the support structure from the parts.</p>
+<p id="para-00005">Finally, large scale polymer material extrusion, stereolithography and liquid deposition requires a physical removal of support structure after fabrication. Small scale polymer material extrusion may also require a physical removal of support structures, however, water soluble support material has been developed that allows for support structure to be dissolved easily from the part.</p>
+
+<section id="sect-00003"><h4><!-- no-selfclose --></h4>
+<p id="para-00006">Some AM processes require curing, or the introduction of additional heat to strengthen the part after the part is built. For example, stereolithography and liquid deposition processes require a subsequent UV curing process that occurs after parts are temporarily cured in the AM machine because they are UV photopolymer based.</p>
+<p id="para-00007">For binder jet technology, a binder catalyst temporarily ‘cures’ a structure into a green part during the fabrication process so that it can be moved to a sintering and densification step.</p>
+<p id="para-00008">Curing of the binder is necessary to develop sufficient mechanical strength in the bound metal part for handling, in most of the binder jet processes. Curing is typically done as a batch process where the entire build box is fit into an oven and heated to 150-260°C (300-500°F) for a couple of hours.The temperature allows the polymer in the binder to crosslink, increasing its strength and therefore the strength of the printed part. 
+</p>
+</section>
+
+<section id="sect-00004"><h4>Sintering and Densification</h4>
+<p id="para-00009">Once binder jet technology is partially cured, it is sintered to bake out the binder material and then subjected to a densification process to reduce internal porosity.</p>
+<p id="para-00010">There are several important subtopics to sintering:  Setters and Trays, Furnace Environment and Control, De-Binding and Sintering. <a href="2-7-supporting-processes#SinteringSteps">Table 2.2</a> highlights just a few of the topics and impacts.</p>
+
+<div id="SinteringSteps"><table><thead>  <tr>
+    <th>
+    </th><th>Setters and Trays</th>
+    <th>Furnace Environment and Control</th>
+    <th>De-Binding</th>
+    <th>Sintering</th>
+  </tr></thead><tbody>
+
+  <tr>
+    <td><strong>Consideration</strong></td>
+    <td>Temperature and sintering process dependent</td>
+    <td>Atmosphere, temperature ramp control</td>
+    <td>Chemical interactions and thermal control</td>
+    <td>Final de-bind and densification</td>
+  </tr>
+  <tr>
+    <td><strong>Impact</strong></td>
+    <td>Slumping, part distortion or material interaction</td>
+    <td>Excessive time in the furnace to achieve density or de-bind</td>
+    <td>Trapped binder could be a defect</td>
+    <td>Failure to achieve density requirements or excessive sintering time</td>
+  </tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>2.2</span>
+  <span> </span>
+<span>Sintering Steps and Impacts</span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00011">Choice of atmosphere in the furnace and thermal control is closely related to the binder employed and the material being processed. There is no one single solution to sintering. The atmosphere in the furnace could be a reducing gas, flowing hydrogen, or a vacuum. Control of the furnace thermal profile is important to achieve good results given variable ramp up and hold schemes to “burn out” the binder.</p>
+<p id="para-00012">In addition to the temperature and environment, the part will be necessarily shrinking to densify. This shrinkage is influenced by gravity, so some tooling may be required to control slumping. It is also necessary to consider that great care was taken to put the binder in the right place and cured. The binder is removed as the particles transition from being held together by the binder, to being held together by powder particle to powder particle bonding. 
+</p>
+<p id="para-00013">Sintering is fairly simple in concept. Where two particles contact, atoms can begin to move from one to the other, and, with time, multiple particles coalesce in 3 stages: 1) Neck growth, 2) Intermediate sintering and 3) Final sintering. <a href="2-7-supporting-processes#SinterStages">Table 2.3</a> shows the main considerations, and <a href="2-7-supporting-processes#Figure_02_08_Stages">Figure 2.9</a> Stages of Sintering shows the stages conceptually.</p>
+
+<div id="SinterStages"><table><thead>  <tr>
+    <th>
+    </th><th>Stage 1: Neck Growth</th>
+    <th>Stage 2: Intermediate</th>
+    <th>Stage 3: Final</th>
+  </tr></thead><tbody>
+
+  <tr>
+    <td><strong>Consideration</strong></td>
+    <td>Packing density / disruption by the binder impact</td>
+    <td>Packing density and part densification</td>
+    <td>Gas egress from part</td>
+  </tr>
+  <tr>
+    <td><strong>Impact</strong></td>
+    <td>Particle contact initiates sintering</td>
+    <td>Higher density speeds sintering, part densification leads to shrinkage</td>
+    <td>Decrease in part density</td>
+  </tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>2.3</span>
+  <span> </span>
+<span>Three Stages of Sintering</span>
+
+  <span> </span>
+</div>
+</div>
+<div id="Figure_02_08_Stages"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/952f17753ef82252b3c2b787afb16d1af7266d02" alt="Sintering is depicted in four stages. First, debinding removes materials from between the particles. This reveals the small connecting neck between two particles. In sintering stage two, the pieces are brought closer together, reducing gaps between particles. And in stage three they are almost completely combined with only a very small space in the middle. The piece has condensed from four distinct particles to one almost completely coheisve particle." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>2.9</span>
+
+
+
+  <span> </span>
+  <span>Stages of Sintering: 2-dimensional view of debinding and sintering from a particle perspective.</span>
+</figcaption></figure></div>
+
+<p id="para-00014">All sintering stages are important, but the packing density of powders in the printed part is important in Stage 3 as a higher density produces more rapid sintering. The powder bed density can be impacted by the binder impacting the surface. The bulk of densification occurs during this stage which drives the entire body to shrink up to 15-20% by volume. This shrinkage results in distortion of the part, because thick features shrink more than thin features. Abrupt changes in section thickness can result in surface cracks due to the differences in shrinkage.</p>
+<p id="para-00015">Large openings and overhangs can distort due to gravity during this stage of sintering, and the drag of the shrinking part on the tray can cause the bottom of the part to shrink less than the top.</p>
+<p id="para-00016">A typical debind and sintering cycle for an Iron-based alloy is shown in Figure 2.8_Typical Debind and Sinter Cycle. Debinding occurs at the first hold at 300C, and finishes at the 2nd hold at 600c. This temperature is chosen such that stage 1 sintering begins at about the same temperature. Sintering completes stage 3 in this example cycle during the hold at 1400C.</p>
+<p id="para-00017">With the exception of sheet lamination, all metallic AM processes typically require one or more processes of stress relief, heat treatment and hot isostatic pressing to achieve full mechanical density.</p>
+</section>
+
+<section id="sect-00005"><h4>Machining/Surface Preparation</h4>
+<p id="para-00018">All metallic AM processes require some form of post-process machining. Some powder based metallic processes may simply require wire EDM or bandsaw removal of parts from the build plate. Complex parts with threaded holes and features that fit up into assemblies will at least need mating surfaces machined, and many tight tolerance features will also need machining or finishing.</p>
+<p id="para-00019">However, all metallic wire fed, sheet lamination and cold spray processes will require subsequent machining to reach final feature definition. Also, large scale polymer material extrusion will need full machining. This is due to the fact that these processes produce parts that are near net shape preforms.</p>
+<p id="para-00020">SLS polymer and small-scale polymer material extrusion may also require surface treatment of sanding, painting and seal coating to provide a smooth surface. The need for these additional steps will depend on the customer requirements.</p>
+</section>
+
+   
+
+    
+
+
+
+    <div>
+    <div id="545725">
+        <div>Which post processing steps are required for binder jet technology?</div>
+        </div>
+    </div></section>
+
+
+
+
+
+
+
+
+  
+  
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Rice University. Licensed CC BY-NC-SA 4.0. Access for free at openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/additive-manufacturing-essentials/">Tiếng Việt</a></nav></body></html>
