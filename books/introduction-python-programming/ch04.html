@@ -1,0 +1,3141 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 4 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 4</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 4 audio</h2><p>py-ch04-4-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1eOSr2tpRR0KaFjwGpsBiZ7omfJin0awP"></audio><p>py-ch04-4-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1T5QQRJmWAN_rOZz1MJsdrILE4HHmNhv4"></audio><p>py-ch04-4-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1X9Mjja2fd-u78BMg_Flo-DVW0WVygTy-"></audio><p>py-ch04-4-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=16xfc8foiNCH2OjWN_-ZHa98MqJZUaVJz"></audio><p>py-ch04-4-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1-zr89FIzimFQaxktAad-2AoLpPFB6Vna"></audio><p>py-ch04-4-6-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1E6xQHpG6MerXsqxfnZuhEHkscKA-ZIiA"></audio><p>py-ch04-4-7-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1wihmteLvsB1WT2InHcZMtJY7GL7sMuaN"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c1d208b1c11f47753d96236cc87f9918ca47f918" alt="a group of trees with paths on either side" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>4.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Fork In The Road", by Ian Sane/Flickr, CC BY 2.0</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>4.1</span>
+    <span> </span>
+    <span>Boolean values</span>
+  
+</li>
+<li>
+  
+    <span>4.2</span>
+    <span> </span>
+    <span>If-else statements</span>
+  
+</li>
+<li>
+  
+    <span>4.3</span>
+    <span> </span>
+    <span>Boolean operations</span>
+  
+</li>
+<li>
+  
+    <span>4.4</span>
+    <span> </span>
+    <span>Operator precedence</span>
+  
+</li>
+<li>
+  
+    <span>4.5</span>
+    <span> </span>
+    <span>Chained decisions</span>
+  
+</li>
+<li>
+  
+    <span>4.6</span>
+    <span> </span>
+    <span>Nested decisions</span>
+  
+</li>
+<li>
+  
+    <span>4.7</span>
+    <span> </span>
+    <span>Conditional expressions</span>
+  
+</li>
+<li>
+  
+    <span>4.8</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>The Python interpreter follows a single path of execution when executing a program. What if a programmer wants to define multiple possible paths? Ex: Instead of always taking the left path, a program uses the path width to decide which path to take. If the left path is wider, take the right path. Else, take the left path.</p><p>A <span>branch</span> is a group of statements that execute based on a condition. The Expressions chapter introduced expressions. This chapter explores how expressions can be used as conditions to make decisions in programs.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>4.1</span>
+<span> </span>
+<span>Boolean values</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Explain a Boolean value.</li>
+    <li>Use bool variables to store Boolean values.</li>
+    <li>Demonstrate converting integers, floats, and strings to Booleans.</li>
+    <li>Demonstrate converting Booleans to integers, floats, and strings.</li>
+    <li>Use comparison operators to compare integers, floats, and strings.</li>
+    </ul>
+    </section>
+    
+    <section><h3>bool data type</h3>
+    <p>People often ask binary questions such as yes/no or true/false questions. Ex: Do you like pineapple on pizza? Ex: True or false: I like pineapple on pizza. The response is a Boolean value, meaning the value is either true or false. The <span>bool</span> data type, standing for Boolean, represents a binary value of either true or false. <code>true</code> and <code>false</code> are keywords, and capitalization is required.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Crosswalk sign</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/crosswalk-sign">Example: Crosswalk sign; ch 4, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using Boolean variables</span>
+</h4>
+    <p>Consider the following code:</p>
+    <pre>    is_fruit = <span>"True"</span>
+    is_vegetable = <span>0</span>
+    is_dessert = <span>False</span></pre>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the data type of <code>is_fruit</code>?</div>
+  <ol>
+            <li>
+                <div>Boolean</div>
+                
+            </li>
+            <li>
+                <div>integer</div>
+                
+            </li>
+            <li>
+                <div>string</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the data type of <code>is_vegetable</code>?</div>
+  <ol>
+            <li>
+                <div>Boolean</div>
+                
+            </li>
+            <li>
+                <div>integer</div>
+                
+            </li>
+            <li>
+                <div>string</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the data type of <code>is_dessert</code>?</div>
+  <ol>
+            <li>
+                <div>Boolean</div>
+                
+            </li>
+            <li>
+                <div>integer</div>
+                
+            </li>
+            <li>
+                <div>string</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>How many values can a Boolean variable represent?</div>
+  <ol>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>8</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a valid value for a Boolean variable?</div>
+  <ol>
+            <li>
+                <div><code>true</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose the following is added to the code above:
+<pre>is_dessert = <span>0</span>
+print(<span>type</span>(is_dessert))
+</pre>
+What is the output?</div>
+  <ol>
+            <li>
+                <div><code>&lt;<span><span>class</span> '<span>bool</span>'&gt;</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>&lt;<span><span>class</span> '<span>int</span>'&gt;</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Type conversion with bool()</h3>
+    <p>Deciding whether a value is true or false is helpful when writing programs/statements based on decisions. Converting data types to Booleans can seem unintuitive at first. Ex: <code>Is "ice cream" True?</code> But the conversion is actually simple.</p>
+    <p><span>bool()</span> converts a value to a Boolean value, <code><span>True</span></code> or <code><span>False</span></code>.
+    </p><ul>
+    <li><code><span>True</span></code>: any non-zero number, any non-empty string</li>
+    <li><code><span>False</span></code>: 0, empty string</li>
+    </ul>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Converting integers, floats, and strings using bool()</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/converting-using-bool">Converting integers, floats, and strings using bool(); ch 4, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Converting numeric types and strings to Booleans</span>
+</h4>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>bool</span>(<span>0.000</span>)</code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>bool</span>(-<span>1</span>)</code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>bool</span>(<span>""</span>)</code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>10<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>bool</span>(<span>"0"</span>)</code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>11<span>. </span>
+
+<div>
+  
+  
+  <div>Given input <code><span>False</span></code>, what is <code><span>bool</span>(<span>input</span>())</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Converting Booleans to numeric types and strings</span>
+</h4>
+    <p>Given <code>is_on = <span>True</span></code>, what is the value of each expression?</p>
+    <div>
+    <div>12<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>float</span>(is_on)</code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>0.0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1.0</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>13<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>str</span>(is_on)</code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>"is_on"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"True"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>14<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>int</span>(is_on)</code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Comparison operators</h3>
+    <p>Programmers often have to answer questions like "Is the current user the admin?" A programmer may want to compare a string variable, user, to the string, "admin". <span>Comparison operators</span> are used to compare values, and the result is either true or false. Ex: <code>is_admin = (user == <span>"admin"</span>)</code>. <code>user</code> is compared with <code><span>"admin"</span></code> using the == operator, which tests for equality. The Boolean variable, <code>is_admin</code>, is assigned with the Boolean result.</p>
+    <p>The 6 comparison operators:
+    </p><ul>
+    <li>equal to: <span>==</span></li>
+    <li>not equal to: <span>!=</span></li>
+    <li>greater than: <span>&gt;</span></li>
+    <li>less than: <span>&lt;</span></li>
+    <li>greater than or equal to: <span>&gt;=</span></li>
+    <li>less than or equal to: <span>&lt;=</span></li>
+    </ul>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Rolling a d20 in a tabletop game</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/rolling-d20">Example: Rolling a d20 in a tabletop game; ch 4, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Comparing values</span>
+</h4>
+    <p>For each new variable, what is the value of <code>compare_result</code>?</p>
+    <div>
+    <div>15<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>x = <span>14</span>
+compare_result = (x &lt;= <span>13</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>16<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>w = <span>0</span>
+compare_result = (w != <span>0.4</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>17<span>. </span>
+
+<div>
+  
+  
+  <div><pre>v = <span>4</span>
+compare_result = (v &lt; <span>4.0</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>18<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>y = <span>2</span>
+compare_result = (y &gt; <span>"ab"</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>19<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>z = <span>"cilantro"</span>
+compare_result = (z == <span>"coriander"</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>20<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>a = <span>"dog"</span>
+compare_result = (a &lt; <span>"cat"</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>= vs ==</span>
+</h3></header><section>
+<div>
+    <p>A common mistake is using = for comparison instead of ==. Ex: <code>is_zero = num=<span>0</span></code> will always assign <code>is_zero</code> and <code>num</code> with <code><span>0</span></code>, regardless of num's original value. The = operator performs assignment and will modify the variable. The == operator performs comparison, does not modify the variable, and produces <code><span>True</span></code> or <code><span>False</span></code>.</p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+        <ul>
+    <li><a href="https://openstax.org/r/100unicodelatin">Unicode Basic Latin Chart</a></li>
+    </ul>
+  </div></section></div>
+    </section>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Friday Boolean</span>
+</h4>
+      <p>"It's Friday, I'm in love" —from "Friday I'm in Love," a song released by the Cure in 1992.</p>
+      <p>Write a program that reads in the day of the week. Assign the Boolean variable, <code>in_love</code>, with the result of whether the day is Friday or not.</p>
+      <div>
+      <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-1-boolean-values">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_02_01_Programming-practice_-Friday-boolean.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+      </div>
+      </div></section></div>
+      
+      <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Even numbers</span>
+</h4>
+      <p>Write a program that reads in an integer and prints whether the integer is even or not. Remember, a number is even if the number is divisible by 2. To test this use <code>number % <span>2</span> == <span>0</span></code>. Ex: If the input is <code><span>6</span></code>, the output is <code><span>"6 is even: True"</span></code>.</p>
+      <div>
+      <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-1-boolean-values">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_02_02_Programming-practice_-Even-numbers.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+      </div>
+      </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>4.2</span>
+<span> </span>
+<span>If-else statements</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify which operations are performed when a program with <code><span>if</span></code> and <code><span>if</span>-<span>else</span></code> statements is run.</li>
+    <li>Identify the components of an <code><span>if</span></code> and <code><span>if</span>-<span>else</span></code> statement and the necessary formatting.</li>
+    <li>Create an <code><span>if</span>-<span>else</span></code> statement to perform an operation when a condition is true and another operation otherwise.</li>
+    </ul>
+    </section>
+    
+    <section><h3>if statement</h3>
+    <p>If the weather is rainy, grab an umbrella! People make decisions based on conditions like if the weather is rainy, and programs perform operations based on conditions like a variable's value. Ex: A program adds two numbers. If the result is negative, the program prints an error.</p>
+    <p>A <span>condition</span> is an expression that evaluates to true or false. An <span>if statement</span> is a decision-making structure that contains a condition and a body of statements. If the condition is true, the body is executed. If the condition is false, the body is not executed.</p>
+    <p>The <code><span>if</span></code> statement's body must be grouped together and have one level of indentation. The PEP 8 style guide recommends four spaces per indentation level. The Python interpreter will produce an error if the body is empty.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Quantity check</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/quantity-check">Example: Quantity check; ch 4, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Using boolean variables</span>
+</h3></header><section>
+<div>
+    <p>A Boolean variable already has a value of <code><span>True</span></code> or <code><span>False</span></code> and can be used directly in a condition rather than using the equality operator. Ex: <code><span>if</span> is_raining == <span>True</span>:</code> can be simplified to <code><span>if</span> is_raining:</code>.</p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using if statements</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following, which part is the condition?
+<pre><span>if</span> age &lt; <span>12</span>:
+  print(<span>"Discount for children available"</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>age</code></div>
+                
+            </li>
+            <li>
+                <div><code>age &lt; <span>12</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"Discount for children available"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following, which lines execute if the condition is true?
+<table><tbody><tr><td><div>1</div></td><td>print(<span>"Have a great day."</span>)</td></tr><tr><td><div>2</div></td><td><span>if</span> is_raining:</td></tr><tr><td><div>3</div></td><td>  print(<span>"Don't forget an umbrella!"</span>)</td></tr><tr><td><div>4</div></td><td>print(<span>"See you soon."</span>)</td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>1, 2, 3</div>
+                
+            </li>
+            <li>
+                <div>1, 2, 4</div>
+                
+            </li>
+            <li>
+                <div>1, 2, 3, 4</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following (same as above), which lines execute if the condition is False?
+<table><tbody><tr><td><div>1</div></td><td>print(<span>"Have a great day."</span>)</td></tr><tr><td><div>2</div></td><td><span>if</span> is_raining:</td></tr><tr><td><div>3</div></td><td>  print(<span>"Don't forget an umbrella!"</span>)</td></tr><tr><td><div>4</div></td><td>print(<span>"See you soon."</span>)</td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>1, 2, 3</div>
+                
+            </li>
+            <li>
+                <div>1, 2, 4</div>
+                
+            </li>
+            <li>
+                <div>1, 2, 3, 4</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>num = -<span>10</span></code>, what is the final value of <code>num</code>?
+<pre><span>if</span> num &lt; <span>0</span>:
+  num = <span>25</span>
+<span>if</span> num &lt; <span>100</span>:
+  num = num + <span>50</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>-<span>10</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>40</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>75</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Given input <code><span>10</span></code>, what is the final value of <code>positive_num</code>?
+<pre>positive_num = <span>int</span>(<span>input</span>(<span>"Enter a positive number:"</span>))
+<span>if</span> positive_num &lt; <span>0</span>:
+  print(<span>"Negative input set to 0"</span>)
+positive_num = <span>0</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>10</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>if-else statement</h3>
+    <p>An <code><span>if</span></code> statement defines actions to be performed when a condition is true. What if an action needs to be performed only when the condition is false? Ex: If the restaurant is less than a mile away, we'll walk. Else, we'll drive.</p>
+    <p>An <span>else statement</span> is used with an <code><span>if</span></code> statement and contains a body of statements that is executed when the <code><span>if</span></code> statement's condition is false. When an <code><span>if</span>-<span>else</span></code> statement is executed, one and only one of the branches is taken. That is, the body of the <code><span>if</span></code> or the body of the <code><span>else</span></code> is executed. Note: The <code><span>else</span></code> statement is at the same level of indentation as the <code><span>if</span></code> statement, and the body is indented.</p>
+    <p><code><span>if</span>-<span>else</span></code> statement template:</p>
+    <table><tbody><tr><td><div>1</div></td><td><span># Statements before</span></td></tr><tr><td><div>2</div></td><td> </td></tr><tr><td><div>3</div></td><td>    <span>if</span> condition:</td></tr><tr><td><div>4</div></td><td>      <span># Body</span></td></tr><tr><td><div>5</div></td><td>    <span>else</span>:</td></tr><tr><td><div>6</div></td><td>      <span># Body</span></td></tr><tr><td><div>7</div></td><td>    </td></tr><tr><td><div>8</div></td><td>    <span># Statements after</span></td></tr></tbody></table>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Trivia question</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/trivia-question">Example: Trivia question; ch 4, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Exploring if-else statements</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following code, the <code><span>else</span></code> branch is taken for which range of <code>x</code>?
+<pre><span>if</span> x &gt;= <span>15</span>:
+  <span># Do something</span>
+<span>else</span>:
+  <span># Do something else</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>x &gt;= <span>15</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>x &lt;= <span>15</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>x &lt; <span>15</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>40</span></code>, what is the final value of <code>y</code>?
+<pre><span>if</span> x &gt; <span>30</span>:
+  y = x - <span>10</span>
+<span>else</span>:
+  y = x + <span>10</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>30</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>40</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>50</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>y = <span>50</span></code>, which is <i>not</i> a possible final value of <code>y</code>?
+<pre><span>if</span> x &lt; <span>50</span>:
+  y = y / <span>2</span>
+<span>else</span>:
+  y = y * <span>2</span>
+y = y + <span>5</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>30</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>55</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>105</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+  
+    
+  
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Improved division</span>
+</h4>
+    <p>The following program divides two integers. Division by 0 produces an error. Modify the program to read in a new denominator (with no prompt) if the denominator is 0.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-2-if-else-statements">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_03_03_Improved-division.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Converting temperature units</span>
+</h4>
+    <p>The following program reads in a temperature as a float and the unit as a string: "f" for Fahrenheit or "c" for Celsius.</p><p>Calculate <code>new_temp</code>, the result of converting temp from Fahrenheit to Celsius or Celsius to Fahrenheit based on unit. Calculate <code>new_unit</code>: "c" if unit is "f" and "f" if unit is "c".</p>
+    <p>Conversion formulas:
+    </p><ul>
+    <li>Degrees Celsius = (degrees Fahrenheit - 32) * 5/9</li>
+    <li>Degrees Fahrenheit = (degrees Celsius * 5/9) + 32</li>
+    </ul>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-2-if-else-statements">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_03_04_Converting-temperature-units.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>4.3</span>
+<span> </span>
+<span>Boolean operations</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Explain the purpose of logical operators.</li>
+    <li>Describe the truth tables for <code><span>and</span></code>, <code><span>or</span></code>, and <code><span>not</span></code>.</li>
+    <li>Create expressions with logical operators.</li>
+    <li>Interpret <code><span>if</span>-<span>else</span></code> statements with conditions using logical operators.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Logical operator: and</h3>
+    <p>Decisions are often based on multiple conditions. Ex: A program printing if a business is open may check that <code>hour &gt;= <span>9</span></code> and <code>hour &lt; <span>17</span></code>. A <span>logical operator</span> takes condition operand(s) and produces <code><span>True</span></code> or <code><span>False</span></code>.</p>
+    <p>Python has three logical operators: <em>and</em>, <em>or</em>, and <em>not</em>. The <span>and</span> operator takes two condition operands and returns <code><span>True</span></code> if both conditions are true.</p>
+    <div><table><thead>
+    <tr>
+    <th>p</th>
+    <th>q</th>
+    <th>p and q</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>4.1</span>
+  <span> </span>
+<span>Truth table: p and q.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Museum entry</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/museum-entry">Example: Museum entry; ch 4, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using the and operator</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above. Jaden tries to enter when the capacity is 2500 and there are 2 hours before close. Can Jaden enter?</div>
+  <ol>
+            <li>
+                <div>yes</div>
+                
+            </li>
+            <li>
+                <div>no</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above. Darcy tries to enter when the capacity is 3000. For what values of <code>hrs_to_close</code> will Darcy to be able to enter?</div>
+  <ol>
+            <li>
+                <div><code>hrs_to close &gt; <span>1.0</span></code></div>
+                
+            </li>
+            <li>
+                <div>no such value</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>is_admin = <span>False</span></code> and <code>is_online = <span>True</span></code>, what is the value of <code>is_admin</code> and <code>is_online</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>8</span></code> and <code>y = <span>21</span></code>, what is the final value of <code>z</code>?
+<pre><span>if</span> (x &lt; <span>10</span>) <span>and</span> (y &gt; <span>20</span>):
+  z = <span>5</span>
+<span>else</span>:
+  z = <span>0</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Logical operator: or</h3>
+    <p>Sometimes a decision only requires one condition to be true. Ex: If a student is in the band or choir, they will perform in the spring concert. The <span>or</span> operator takes two condition operands and returns <code><span>True</span></code> if either condition is <code>true</code>.</p>
+    <div><table><thead>
+    <tr>
+    <th>p</th>
+    <th>q</th>
+    <th>p or q</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>4.2</span>
+  <span> </span>
+<span>Truth table: p or q.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Streaming prompt</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/streaming-prompt">Example: Streaming prompt; ch 4, video 7</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using the or operator</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>days = <span>21</span></code> and <code>is_damaged</code> is <code><span>False</span></code>, is the refund processed?
+<pre><span>if</span> (days &lt; <span>30</span>) <span>or</span> is_damaged:
+  <span># Process refund</span>
+</pre></div>
+  <ol>
+            <li>
+                <div>yes</div>
+                
+            </li>
+            <li>
+                <div>no</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>For what values of <code>age</code> is there no discount?
+<pre><span>if</span> (age &lt; <span>12</span>) <span>or</span> (age &gt; <span>65</span>):
+  <span># Apply student/senior discount</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>age &gt;= <span>12</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>age &lt;= <span>65</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>(age &gt;= <span>12</span>)</code> and <code>(age &lt;= <span>65</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>a = <span>9</span></code> and <code>b = <span>10</span></code>, does the test pass?
+<pre><span>if</span> (a%<span>2</span> == <span>0</span> <span>and</span> b%<span>2</span> == <span>1</span>) <span>or</span> (a%<span>2</span> == <span>1</span> <span>and</span> b%<span>2</span> == <span>0</span>):
+  <span># Test passed</span>
+<span>else</span>:
+  <span># Test failed</span>
+</pre></div>
+  <ol>
+            <li>
+                <div>yes</div>
+                
+            </li>
+            <li>
+                <div>no</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Logical operator: not</h3>
+    <p>If the computer is not on, press the power button. The <span>not</span> operator takes one condition operand and returns <code><span>True</span></code> when the operand is false and returns <code><span>False</span></code> when the operand is true.</p>
+    <p><em>not</em> is a useful operator that can make a condition more readable and can be used to toggle a Boolean's value. Ex: <code>is_on = <span>not</span> is_on</code>.</p>
+    <div><table><thead>
+    <tr>
+    <th>p</th>
+    <th>not p</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span>False</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>True</span></pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>4.3</span>
+  <span> </span>
+<span>Truth table: not p.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Diving warning</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/diving-warning">Example: Diving warning; ch 4, video 8</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using the not operator</span>
+</h4>
+    <div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>13</span></code>, what is the value of <code><span>not</span>(x &lt; <span>10</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>18</span></code>, is <code>x</code> in the correct range?
+<pre><span>if</span> <span>not</span>(x &gt; <span>15</span> <span>and</span> x &lt; <span>20</span>):
+  <span># x in correct range</span>
+</pre></div>
+  <ol>
+            <li>
+                <div>yes</div>
+                
+            </li>
+            <li>
+                <div>no</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>10<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>is_turn = <span>False</span></code> and <code>timer = <span>65</span></code>, what is the final value of <code>is_turn</code>?
+<pre><span>if</span> timer &gt; <span>60</span>:
+  is_turn = <span>not</span> is_turn
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Speed limits</span>
+</h4>
+    <p>Write a program that reads in a car's speed as an integer and checks if the car's speed is within the freeway limits. A car's speed must be at least 45 mph but no greater than 70 mph on the freeway.</p>
+    <p>If the speed is within the limits, print "Good driving". Else, print "Follow the speed limits".</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-3-boolean-operations">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_04_05_Speed-limits.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+
+    
+
+    
+  </div>
+  
+
+<div><h2><span>4.4</span>
+<span> </span>
+<span>Operator precedence</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Describe how precedence impacts order of operations.</li>
+    <li>Describe how associativity impacts order of operations.</li>
+    <li>Explain the purpose of using parentheses in expressions with multiple operators.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Precedence</h3>
+    <p>When an expression has multiple operators, which operator is evaluated first? Precedence rules provide the priority level of operators. Operators with the highest precedence execute first. Ex: <code><span>1</span> + <span>2</span> * <span>3</span></code> is <code><span>7</span></code> because multiplication takes precedence over addition. However, <code>(<span>1</span> + <span>2</span>) * <span>3</span></code> is <code><span>9</span></code> because parentheses take precedence over multiplication.</p>
+    <div><table><thead>
+    <tr>
+    <th>Operator</th>
+    <th>Meaning</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>()</td>
+    <td>Parentheses</td>
+    </tr>
+    <tr>
+    <td>**</td>
+    <td>Exponentiation (right associative)</td>
+    </tr>
+    <tr>
+    <td>*, /, //, %</td>
+    <td>Multiplication, division, floor division, modulo</td>
+    </tr>
+    <tr>
+    <td>+, -</td>
+    <td>Addition, subtraction</td>
+    </tr>
+    <tr>
+    <td>&lt;, &lt;=, &gt;, &gt;=, ==, !=</td>
+    <td>Comparison operators</td>
+    </tr>
+    <tr>
+    <td>not</td>
+    <td><p>Logical <code><span>not</span></code> operator</p></td>
+    </tr>
+    <tr>
+    <td>and</td>
+    <td><p>Logical <code><span>and</span></code> operator</p></td>
+    </tr>
+    <tr>
+    <td>or</td>
+    <td><p>Logical <code><span>or</span></code> operator</p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>4.4</span>
+  <span> </span>
+<span>Operator precedence from highest to lowest.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Operator precedence</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/operator-precedence">Operator precedence; ch 4, video 9</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Precedence rules</span>
+</h4>
+    <p>Which part of each expression is evaluated first?</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code>x ** <span>2</span> + <span>6</span> / <span>3</span></code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>6</span> / <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>x ** <span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span> + <span>6</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>not</span> <span>3</span> * <span>5</span> &gt; <span>10</span></code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>3</span> * <span>5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>not</span> <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span> &gt; <span>10</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code>z == <span>5</span> <span>and</span> x / <span>8</span> &lt; <span>100</span></code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>5</span> <span>and</span> x</code></div>
+                
+            </li>
+            <li>
+                <div><code>x / <span>8</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>8</span> &lt; <span>100</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Associativity</h3>
+    <p>What if operators beside each other have the same level of precedence? Associativity determines the order of operations when precedence is the same. Ex: <code><span>8</span> / <span>4</span> * <span>3</span></code> is evaluated as <code>(<span>8</span>/<span>4</span>) * <span>3</span></code> rather than <code><span>8</span> / (<span>4</span>*<span>3</span>)</code> because multiplication and division are left associative. Most operators are left associative and are evaluated from left to right. Exponentiation is the main exception (noted above) and is right associative: that is, evaluated from right to left. Ex: <code><span>2</span> ** <span>3</span> ** <span>4</span></code> is evaluated as <code><span>2</span> ** (<span>3</span>**<span>4</span>)</code>.</p>
+    <p>When comparison operators are chained, the expression is converted into the equivalent combination of comparisons and evaluated from left to right. Ex. <code><span>10</span> &lt; x &lt;= <span>20</span></code> is evaluated as <code><span>10</span> &lt; x</code> and <code>x &lt;= <span>20</span></code>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Operation precedence</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/operation-precedence">Operation precedence; ch 4, video 10</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Associativity</span>
+</h4>
+    <p>How is each expression evaluated?</p>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>10</span> + <span>3</span> * <span>2</span> / <span>4</span></code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>10</span> + (<span>3</span> * (<span>2</span> / <span>4</span>))</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>10</span> + ((<span>3</span> * <span>2</span>) / <span>4</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>(<span>10</span> + <span>3</span>) * (<span>2</span> / <span>4</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>2</span> * <span>2</span> ** <span>2</span> ** <span>3</span></code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>2</span> * ((<span>2</span> ** <span>2</span>) ** <span>3</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span> * (<span>2</span> ** (<span>2</span> ** <span>3</span>))</code></div>
+                
+            </li>
+            <li>
+                <div><code>((<span>2</span>*<span>2</span>) ** <span>2</span>) ** <span>3</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>100</span> &lt; x &gt; <span>150</span></code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>100</span> &lt; x <span>and</span> x &lt; <span>150</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>100</span> &lt; x <span>or</span> x &gt; <span>150</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>100</span> &lt; x <span>and</span> x &gt; <span>150</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Enforcing order and clarity with parentheses</h3>
+    <p>Operator precedence rules can be hard to remember. Parentheses not only assert a different order of operations but also reduce confusion.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using parentheses</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/using-parentheses">Using parenthesis; ch 4, video 11</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using parentheses</span>
+</h4>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above. Why was the evaluation order different from what the programmer wanted?</div>
+  <ol>
+            <li>
+                <div>Equality has precedence over <code><span>and</span></code>.</div>
+                
+            </li>
+            <li>
+                <div>All operators are evaluated right to left.</div>
+                
+            </li>
+            <li>
+                <div>Order is random when parentheses aren't used.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>8</span></code> and <code>y = <span>9</span></code>, what is the result of the following? <br/>
+<code>x + <span>3</span> * y - <span>5</span></code>
+</div>
+  <ol>
+            <li>
+                <div><code><span>30</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>44</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>94</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>8</span></code> and <code>y = <span>9</span></code>, what is the result of the following? <br/>
+<code>(x+<span>3</span>) * (y-<span>5</span>)</code></div>
+  <ol>
+            <li>
+                <div><code><span>30</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>44</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>94</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>PEP 8 recommendations: spacing around operators</span>
+</h3></header><section>
+<div>
+    <p>The PEP 8 style guide recommends consistent spacing around operators to avoid extraneous and confusing whitespace.</p>
+    <ul>
+    <li>Avoid multiple spaces and an unequal amount of whitespace around operators with two operands.<span><br/></span>
+    Avoid: <code>x= y * <span>44</span></code><span><br/></span>
+    Better: <code>x = y * <span>44</span></code></li>
+    <li>Avoid spaces immediately inside parentheses.<span><br/></span>
+    Avoid: <code>x = ( <span>4</span> * y )</code><span><br/></span>
+    Better: <code>x = (<span>4</span> * y)</code></li>
+    <li>Surround the following operators with one space: assignment, augment assignment, comparison, Boolean.<span><br/></span>
+    Avoid: <code>x= y&lt;<span>44</span></code><span><br/></span>
+    Better: <code>x = y &lt; <span>44</span></code></li>
+    <li>Consider adding whitespace around operators with lower priority.<span><br/></span>
+    Avoid:
+    <code>x = <span>5</span> * z+<span>20</span></code><span><br/></span>
+    Better: <code>x = <span>5</span>*z + <span>20</span></code></li>
+    </ul>
+    </div></section></div>
+    </section>
+    
+    
+  </div>
+  
+
+<div><h2><span>4.5</span>
+<span> </span>
+<span>Chained decisions</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify the branches taken in an <code><span>if</span>-<span>elif</span></code> and <code><span>if</span>-<span>elif</span>-<span>else</span></code> statement.</li>
+    <li>Create a chained decision statement to evaluate multiple conditions.</li>
+    </ul>
+    </section>
+    
+    <section><h3>elif</h3>
+    <p>Sometimes, a complicated decision is based on more than a single condition. Ex: A travel planning site reviews the layovers on an itinerary. If a layover is greater than 24 hours, the site should suggest accommodations. <em>Else if</em> the layover is less than one hour, the site should alert for a possible missed connection.</p>
+    <p>Two separate <code><span>if</span></code> statements do not guarantee that only one branch is taken and might result in both branches being taken. Ex: The program below attempts to add a curve based on the input test score. If the input is <code><span>60</span></code>, both <code><span>if</span></code> statements are incorrectly executed, and the resulting score is 75.</p>
+    <pre>    score = <span>int</span>(<span>input</span>())
+    <span>if</span> score &lt; <span>70</span>:
+      score += <span>10</span>
+    <span># Wrong:</span>
+    <span>if</span> <span>70</span> &lt;= score &lt; <span>85</span>:
+      score += <span>5</span></pre>
+    <p>Chaining decision statements with <code><span>elif</span></code> allows the programmer to check for multiple conditions. An <span>elif</span> (short for else if) statement checks a condition when the prior decision statement's condition is false. An <code><span>elif</span></code> statement is part of a chain and must follow an <code><span>if</span></code> (or <code><span>elif</span></code>) statement.</p>
+    <p><code><span>if</span>-<span>elif</span></code> statement template:</p>
+    <pre>    <span># Statements before</span>
+
+    <span>if</span> condition:
+      <span># Body</span>
+    <span>elif</span> condition:
+      <span># Body</span>
+    
+    <span># Statements after</span></pre>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Livestream features</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/livestream">Example: Livestream features; ch 4, video 12</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using elif</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Fill in the blank to execute <code>Body <span>2</span></code> when <code>condition_1</code> is false and <code>condition_2</code> is true.
+<pre><span>if</span> condition_1:
+  <span># Body 1</span>
+__ condition_2:
+  <span># Body 2</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>if</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>elif</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>else</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>42</span></code> and <code>y = <span>0</span></code>, what is the final value of <code>y</code>?
+<pre><span>if</span> x &gt; <span>44</span>:
+  y += <span>2</span>
+<span>elif</span> x &lt; <span>50</span>:
+  y += <span>5</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>7</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which conditions complete the code such that if <code>x</code> is less than 0, <code>Body <span>1</span></code> executes, else if <code>x</code> equals 0, <code>Body <span>2</span></code> executes. 
+<pre><span>if</span> _________:
+  <span># Body 1</span>
+<span>elif</span> _________:
+  <span># Body 2</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>x &lt; <span>0</span></code> <br/>
+<code>x == <span>0</span></code>
+</div>
+                
+            </li>
+            <li>
+                <div><code>x == <span>0</span></code> <br/>
+<code>x &lt; <span>0</span></code>
+</div>
+                
+            </li>
+            <li>
+                <div><code>x &lt;= <span>0</span></code> <br/>
+[no condition]
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is a valid chained decision statement?</div>
+  <ol>
+            <li>
+                <div><pre><span>if</span> condition_1:
+  <span># Body 1</span>
+<span>elif</span> condition_2:
+  <span># Body 2</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>if</span> condition_1:
+  <span># Body 1</span>
+  <span>elif</span> condition_2:
+    <span># Body 2</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>elif</span> condition_1:
+  <span># Body 1</span>
+<span>if</span> condition_2:
+  <span># Body 2</span>
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>attendees = <span>350</span></code>, what is the final value of <code>rooms</code>?
+<pre>rooms = <span>1</span>
+<span>if</span> attendees &gt;= <span>100</span>:
+  rooms += <span>3</span>
+<span>if</span> attendees &lt;= <span>200</span>:
+  rooms += <span>7</span>
+<span>elif</span> attendees &lt;= <span>400</span>:
+  rooms += <span>14</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>15</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>18</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>if-elif-else statements</h3>
+    <p>Elifs can be chained with an <code><span>if</span>-<span>else</span></code> statement to create a more complex decision statement. Ex: A program shows possible chess moves depending on the piece type. If the piece is a pawn, show moving forward one (or two) places. Else if the piece is a bishop, show diagonal moves. Else if . . . (finish for the rest of the pieces).</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Possible chess moves</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/chess-moves">Example: Possible chess moves; ch 4, video 13</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using elif within if-elif-else statements</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>hour = <span>12</span></code>, what is printed?
+<pre><span>if</span> hour &lt; <span>8</span>:
+  print(<span>"Too early"</span>)
+<span>elif</span> hour &lt; <span>12</span>:
+  print(<span>"Good morning"</span>)
+<span>elif</span> hour &lt; <span>13</span>:
+  print(<span>"Lunchtime"</span>)
+<span>elif</span> hour &lt; <span>17</span>:
+  print(<span>"Good afternoon"</span>)
+<span>else</span>:
+  print(<span>"Too late"</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Good morning</code></div>
+                
+            </li>
+            <li>
+                <div><code>Lunchtime</code></div>
+                
+            </li>
+            <li>
+                <div><code>Good afternoon</code></div>
+                
+            </li>
+            <li>
+                <div><code>Too late</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Where can an <code><span>elif</span></code> statement be added?<pre>_1_
+<span>if</span> condition:
+  <span># Body</span>
+  _2_
+<span>elif</span> condition:
+  <span># Body</span>
+_3_
+<span>else</span>:
+  <span># Body</span>
+_4_
+</pre></div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = -<span>1</span></code> and <code>y = -<span>2</span></code>, what is the final value of <code>y</code>?
+<pre><span>if</span> x &lt; <span>0</span> <span>and</span> y &lt; <span>0</span>:
+  y = <span>10</span>
+<span>elif</span> x &lt; <span>0</span> <span>and</span> y &gt; <span>0</span>:
+  y = <span>20</span>
+<span>else</span>:
+  y = <span>30</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>10</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>20</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>30</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>How could the following statements be rewritten as a chained statement?
+<pre><span>if</span> price &lt; <span>9.99</span>:
+  order = <span>50</span>
+<span>if</span> <span>9.99</span> &lt;= price &lt; <span>19.99</span>:
+  order = <span>30</span>
+<span>if</span> price &gt;= <span>19.99</span>:
+  order = <span>10</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><pre><span>if</span> price &lt; <span>9.99</span>:
+  order = <span>50</span>
+<span>else</span>:
+  order = <span>30</span>
+order = <span>10</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>if</span> price &lt; <span>9.99</span>:
+  order = <span>50</span>
+<span>elif</span> price &lt; <span>19.99</span>:
+  order = <span>30</span>
+<span>elif</span> price == <span>19.99</span>:
+  order = <span>10</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>if</span> price &lt; <span>9.99</span>:
+  order = <span>50</span>
+<span>elif</span> price &lt; <span>19.99</span>:
+  order = <span>30</span>
+<span>else</span>:
+  order = <span>10</span>
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Crochet hook size conversion</span>
+</h4>
+    <p>Write a program that reads in a crochet hook's US size and computes the metric diameter in millimeters. (A subset of sizes is used.) If the input does not match B-G, the diameter should be assigned with -1.0. Ex: If the input is <code>D</code>, the output is <code><span>"3.25 mm"</span></code>.</p>
+    <p>Size conversions for US size: mm</p>
+    <ul>
+    <li>B : 2.25</li>
+    <li>C : 2.75</li>
+    <li>D : 3.25</li>
+    <li>E : 3.5</li>
+    <li>F : 3.75</li>
+    <li>G : 4.0</li>
+    </ul>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-5-chained-decisions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_06_06_Crochet-hook-size-conversion.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Color wavelengths</span>
+</h4>
+    <p>Write a program that reads in an integer representing a visible light wavelength in nanometers. Print the corresponding color using the following inclusive ranges:</p>
+    <ul>
+    <li>Violet: 380–449</li>
+    <li>Blue: 450–484</li>
+    <li>Cyan: 485–499</li>
+    <li>Green: 500–564</li>
+    <li>Yellow: 565–589</li>
+    <li>Orange: 590–624</li>
+    <li>Red: 625–750</li>
+    </ul>
+    <p>Assume the input is within the visible light spectrum, 380-750 inclusive.</p>
+    <p>Given input:</p>
+    <pre>    550</pre>
+    <p>The output is:</p>
+    <pre>    Green</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-5-chained-decisions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_06_07_Color-wavelengths.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>4.6</span>
+<span> </span>
+<span>Nested decisions</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Describe the execution paths of programs with nested <code><span>if</span>-<span>else</span></code> statements.</li>
+    <li>Implement a program with nested <code><span>if</span>-<span>else</span></code> statements.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Nested decision statements</h3>
+    <p>Suppose a programmer is writing a program that reads in a game ID and player count and prints whether the user has the right number of players for the game.</p>
+    <p>The programmer may start with:</p>
+    <pre>    <span>if</span> game == <span>1</span> <span>and</span> players &lt; <span>2</span>:
+      print(<span>"Not enough players"</span>)
+    <span>if</span> game == <span>1</span> <span>and</span> players &gt; <span>4</span>:
+      print(<span>"Too many players"</span>)
+    <span>if</span> game == <span>1</span> <span>and</span> (<span>2</span> &lt;= players &lt;= <span>4</span>):
+      print(<span>"Ready to start"</span>)
+    <span>if</span> game == <span>2</span> <span>and</span> players &lt; <span>3</span>:
+      print(<span>"Not enough players"</span>)
+    <span>if</span> game == <span>2</span> <span>and</span> players &gt; <span>6</span>:
+      print(<span>"Too many players"</span>)
+    <span>if</span> game == <span>2</span> <span>and</span> (<span>3</span> &lt;= players &lt;= <span>6</span>):
+      print(<span>"Ready to start"</span>)</pre>
+    <p>The programmer realizes the code is redundant. What if the programmer could decide the game ID first and then make a decision about players? Nesting allows a decision statement to be inside another decision statement, and is indicated by an indentation level.</p>
+    <p>An improved program:</p>
+    <pre>    <span>if</span> game == <span>1</span>:
+      <span>if</span> players &lt; <span>2</span>:
+        print(<span>"Not enough players"</span>)
+      <span>elif</span> players &gt; <span>4</span>:
+        print(<span>"Too many players"</span>)
+      <span>else</span>:
+        print(<span>"Ready to start"</span>)
+    <span>if</span> game == <span>2</span>:
+      <span>if</span> players &lt; <span>3</span>:
+        print(<span>"Not enough players"</span>)
+      <span>elif</span> players &gt; <span>6</span>:
+        print(<span>"Too many players"</span>)
+      <span>else</span>:
+        print(<span>"Ready to start"</span>)
+    <span># Test game IDs 3-end</span></pre>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Poisonous plant identification</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/plant-identification">Example: Poisonous plant identification; ch 4, video 14</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using nested if-else statements</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above. Given <code>leaf_count = <span>9</span></code> and <code>leaf_shape = <span>"teardrop"</span></code>, what is the output?</div>
+  <ol>
+            <li>
+                <div><code>Might be poison ivy</code></div>
+                
+            </li>
+            <li>
+                <div><code>Might be poison oak</code></div>
+                
+            </li>
+            <li>
+                <div><code>Might be poison sumac</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>num_dancers = <span>49</span></code>, what is printed?
+<pre><span>if</span> num_dancers &lt; <span>0</span>:
+  print(<span>"Error: num_dancers is negative"</span>)
+<span>else</span>:
+  <span>if</span> num_dancers % <span>2</span> == <span>1</span>:
+    print(<span>"Error: num_dancers is odd"</span>)
+  print(num_dancers, <span>"dancers"</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Error: num_dancers <span>is</span> odd</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>49</span> dancers</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error: num_dancers <span>is</span> odd</code><br/><code><span>49</span> dancers</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>256</span></code>, <code>y = <span>513</span></code>, and <code><span>max</span> = <span>512</span></code>, which of the following will execute?
+<pre><span>if</span> x == y:
+  <span># Body 1</span>
+<span>elif</span> x &lt; y:
+  <span># Body 2</span>
+  <span>if</span> y &gt;= <span>max</span>:
+    <span># Body 3</span>
+  <span>else</span>:
+    <span># Body 4</span>
+<span>else</span>:
+  <span># Body 5</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Body <span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Body <span>2</span></code>, <code>Body <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Body <span>2</span></code>, <code>Body <span>5</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x =<span>118</span></code>, <code>y = <span>300</span></code>, and <code><span>max</span> = <span>512</span></code>, which of the following will execute?
+<pre><span>if</span> x == y:
+  <span># Body 1</span>
+<span>elif</span> x &lt; y:
+  <span># Body 2</span>
+  <span>if</span> y &gt;= <span>max</span>:
+    <span># Body 3</span>
+<span>else</span>:
+  <span># Body 4</span>
+<span>else</span>:
+  <span># Body 5</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Body <span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Body <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Meal orders</span>
+</h4>
+    <p>Write a program that reads in a string, <code><span>"lunch"</span></code> or <code><span>"dinner"</span></code>, representing the menu choice, and an integer, <code><span>1</span></code>, <code><span>2</span></code>, or <code><span>3</span></code>, representing the user's meal choice. The program then prints the user's meal choice.</p>
+    <p>Lunch Meal Options</p>
+    <ul>
+    <li>1: Caesar salad</li>
+    <li>2: Spicy chicken wrap</li>
+    <li>3: Butternut squash soup</li>
+    </ul>
+    <p>Dinner Meal Options</p>
+    <ul>
+    <li>1: Baked salmon</li>
+    <li>2: Turkey burger</li>
+    <li>3: Mushroom risotto</li>
+    </ul>
+    <p>Ex: If the input is:<span><br/></span>
+    <code>lunch <span><br/></span>
+    3</code>
+    </p>
+    <p>The output is:<span><br/></span>
+    <code>Your order: Butternut squash soup</code></p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-6-nested-decisions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_07_07_Programming-practice_-Meal-orders.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>4.7</span>
+<span> </span>
+<span>Conditional expressions</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify the components of a conditional expression.</li>
+    <li>Create a conditional expression.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Conditional expressions</h3>
+    <p>A <span>conditional expression</span> (also known as a "ternary operator") is a simplified, single-line version of an <code><span>if</span>-<span>else</span></code> statement.</p>
+    <p>Conditional expression template:</p>
+    <pre>    expression_if_true <span>if</span> condition <span>else</span> expression_if_false</pre>
+    <p>A conditional expression is evaluated by first checking the condition. If <code>condition</code> is true, <code>expression_if_true</code> is evaluated, and the result is the resulting value of the conditional expression. Else, <code>expression_if_false</code> is evaluated, and the result is the resulting value of the conditional expression.</p>
+    <p>A variable can be assigned with a conditional expression. Ex: Finding the max of two numbers can be calculated with <code>max_num = y <span>if</span> x &lt; y <span>else</span> x</code></p>
+    <p>Note: Conditional expressions have the lowest precedence of all Python operations.</p> 
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Version check</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/version-check">Example: Version check; ch 4, video 15</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using conditional expressions</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the conditional expression version of the following <code><span>if</span>-<span>else</span></code> statement?
+<pre><span>if</span> x%<span>2</span> == <span>0</span>:
+  response = <span>'even'</span>
+<span>else</span>:
+  response = <span>'odd'</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>response = <span>if</span> x%<span>2</span> == <span>0</span> <span>"even"</span> <span>else</span> <span>"odd"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>response = <span>"odd"</span> <span>if</span> x%<span>2</span> == <span>0</span> <span>else</span> <span>"even"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>response = <span>"even"</span> <span>if</span> x%<span>2</span> == <span>0</span> <span>else</span> <span>"odd"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Given <code>x = <span>100</span></code> and <code>offset = <span>10</span></code>, what is the value of <code>result</code>?
+<pre>result = x + offset <span>if</span> x &lt; <span>100</span> <span>else</span> x - offset
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>90</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>100</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>110</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which part of the conditional expression is incorrect?
+<pre>min_num = x <span>if</span> x &lt; y <span>else</span> min_num = y
+</pre></div>
+  <ol>
+            <li>
+                <div><code>min_num = x</code></div>
+                
+            </li>
+            <li>
+                <div><code>x &lt; y</code></div>
+                
+            </li>
+            <li>
+                <div><code>min_num = y</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is an improved version of the following <code><span>if</span>-<span>else</span></code> statement?
+<pre><span>if</span> x &lt; <span>50</span>:
+  result = <span>True</span>
+<span>else</span>:
+  result = <span>False</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>result = <span>True</span> <span>if</span> x &lt; <span>50</span> <span>else</span> <span>False</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>result = x &lt; <span>50</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What are the possible values of <code>total</code>?
+<pre>total = fee + <span>10</span> <span>if</span> hours &gt; <span>12</span> <span>else</span> <span>2</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>10</span></code>, <code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>fee + <span>10</span></code>, <code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>fee + <span>10</span></code>, <code>fee + <span>2</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+
+    
+
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Ping values</span>
+</h4>
+    <p>Write a program that reads in an integer, <code>ping</code>, and prints <code>ping_report</code>, a string indicating whether the ping is low to average or too high. <code>ping</code> values under 150 have a <code>ping_report</code> of <code><span>"low to average"</span></code>. <code>ping</code> values of 150 and higher have a <code>ping_report</code> of <code><span>"too high"</span></code>. Use a conditional expression to assign <code>ping_report</code>.</p>
+    <p>Ex: If the input is <code>30</code>, the output is <code>"Ping is low to average"</code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/4-7-conditional-expressions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch4/CodeRunner_04_08_08_Ping-values.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>4.8</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <section><h3><!-- no-selfclose --></h3>
+    <p>Highlights from this chapter include:</p>
+    <ul>
+    <li>Booleans represent a value of <code><span>True</span></code> or <code><span>False</span></code>.</li>
+    <li>Comparison operators compare values and produce <code><span>True</span></code> or <code><span>False</span></code>.</li>
+    <li>Logical operators take condition operand(s) and produce <code><span>True</span></code> or <code><span>False</span></code>.</li>
+    <li>Operators are evaluated in order according to precedence and associativity.</li>
+    <li>Conditions are expressions that evaluate to <code><span>True</span></code> or <code><span>False</span></code>.</li>
+    <li>Decision statements allow different paths of execution (branches) through code based on conditions.</li>
+    <li>Decision statements can be nested inside other decision statements.</li>
+    <li>Conditional expressions are single-line versions of <code><span>if</span>-<span>else</span></code> statements.</li>
+    </ul>
+    <p>At this point, you should be able to write programs that evaluate conditions and execute code statements accordingly with the correct order of operations. The programming practice below ties together most topics presented in the chapter.</p>
+    <div><table><thead>
+    <tr>
+    <th>Function</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><pre><span>bool</span>(x)</pre></td>
+    <td><p>Converts <code>x</code> to a Boolean value, either <code><span>True</span></code> or <code><span>False</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><strong>Operator</strong></td>
+    <td><strong>Description</strong></td>
+    </tr>
+    <tr>
+    <td><p><code>x == y</code><span><br/></span>
+    (Equality)</p></td>
+    <td><p>Compares the values of <code>x</code> and <code>y</code> and returns <code><span>True</span></code> if the values are equal and <code><span>False</span></code> otherwise.
+    Ex: <code><span>10</span> == <span>10</span></code> is <code><span>True</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>x != y</code><span><br/></span>
+    (Inequality)</p></td>
+    <td><p>Compares the values of <code>x</code> and <code>y</code> and returns <code><span>True</span></code> if the values are inequal and <code><span>False</span></code> otherwise. Ex: <code><span>7</span> != <span>4</span></code> is <code><span>True</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>x &gt; y</code><span><br/></span>
+    (Greater than)</p></td>
+    <td><p>Compares the values of <code>x</code> and <code>y</code> and returns <code><span>True</span></code> if the <code>x</code> is greater than <code>y</code> and <code><span>False</span></code> otherwise. Ex: <code><span>9</span> &gt; <span>3</span></code> is <code><span>True</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>x &lt; y</code><span><br/></span>
+    (Less than)</p></td>
+    <td><p>Compares the values of <code>x</code> and <code>y</code> and returns <code><span>True</span></code> if the <code>x</code> is less than <code>y</code> and <code><span>False</span></code> otherwise. Ex: <code><span>9</span> &lt; <span>8</span></code> is <code><span>False</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>x &gt;= y</code><span><br/></span>
+    (Greater than or equal)</p></td>
+    <td><p>Compares the values of <code>x</code> and <code>y</code> and returns <code><span>True</span></code> if the <code>x</code> is greater than or equal to <code>y</code> and <code><span>False</span></code> otherwise. Ex: <code><span>2</span> &gt;= <span>2</span></code> is <code><span>True</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>x &lt;= y</code><span><br/></span>
+    (Less than or equal)</p></td>
+    <td><p>Compares the values of <code>x</code> and <code>y</code> and returns <code><span>True</span></code> if the <code>x</code> is less than or equal to <code>y</code> and <code><span>False</span></code> otherwise. Ex: <code><span>8</span> &lt;= <span>7</span></code> is <code><span>False</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>x <span>and</span> y</code><span><br/></span>
+    (Logical)</p></td>
+    <td><p>Evaluates the Boolean values of <code>x</code> and <code>y</code> and returns <code><span>True</span></code> if both are true. Ex: <code><span>True</span> <span>and</span> <span>False</span></code> is <code><span>False</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>x <span>or</span> y</code><span><br/></span>
+    (Logical)</p></td>
+    <td><p>Evaluates the Boolean values of <code>x</code> and <code>y</code> and returns <code><span>True</span></code> if either is true. Ex: <code><span>True</span> <span>or</span> <span>False</span></code> is <code><span>True</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>not</span> x</code><span><br/></span>
+    (Logical)</p></td>
+    <td><p>Evaluates the Boolean value of <code>x</code> and returns <code><span>True</span></code> if the value is false and <code><span>False</span></code> if the value is true. Ex: <code><span>not</span> <span>True</span></code> is <code><span>False</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><strong>Decision statement</strong></td>
+    <td><strong>Description</strong></td>
+    </tr>
+    <tr>
+    <td><p><code><span>if</span></code> statement</p></td>
+    <td><pre>    <span># Statements before</span>
+
+    <span>if</span> condition:
+      <span># Body</span>
+
+    <span># Statements after</span></pre></td>
+    </tr>
+    <tr>
+    <td><p><code><span>else</span></code> statement</p></td>
+    <td><pre>    <span># Statements before</span>
+
+    <span>if</span> condition:
+      <span># Body</span>
+    <span>else</span>:
+      <span># Body</span>
+
+    <span># Statements after</span></pre></td>
+    </tr>
+    <tr>
+    <td><p><code><span>elif</span></code> statement</p></td>
+    <td><pre>    <span># Statements before</span>
+
+    <span>if</span> condition:
+      <span># Body</span>
+    <span>elif</span> condition:
+      <span># Body</span>
+    <span>else</span>:
+      <span># Body</span>
+
+    <span># Statements after</span></pre></td>
+    </tr>
+    <tr>
+    <td><p>Nested <code><span>if</span></code> statement</p></td>
+    <td><pre>    <span># Statements before</span>
+
+    <span>if</span> condition:
+      <span>if</span> condition:
+        <span># Body</span>
+      <span>else</span>:
+        <span># Body</span>
+    <span>else</span>:
+      <span>if</span> condition:
+        <span># Body</span>
+      <span>else</span>:
+        <span># Body</span>
+    
+    <span># Statements after</span></pre></td>
+    </tr>
+    <tr>
+    <td><strong>Conditional expression</strong></td>
+    <td><p><code>expression_if_true <span>if</span> condition <span>else</span> expression_if_false</code></p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>4.5</span>
+  <span> </span>
+<span>Chapter 4 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+    </section>
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

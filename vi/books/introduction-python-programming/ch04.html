@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 4 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 4</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 4</h2><p>py-ch04-4-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1qEDpwQkD0GjCesAP3SbiDgcPzu1Pb1QE"></audio><p>py-ch04-4-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ndOIpXS_lMKPaOf7hMJHCC0pJFGyxM4L"></audio><p>py-ch04-4-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1u2842dn32xhDkyku3FtN5CsKghPwhqlY"></audio><p>py-ch04-4-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1oom6tYSbU7PtRB4s7cDcQ_R91AQpmHd9"></audio><p>py-ch04-4-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1aM_7byuqhwEILgkVI0uOpK0s1y_LwRZL"></audio><p>py-ch04-4-6-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1iw6S-EoWs59xOwXdLGOXjXajMvQ2l8Bv"></audio><p>py-ch04-4-7-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1qFdMouFFJ1WCk_T9WxwXDdefx7D36U5C"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c1d208b1c11f47753d96236cc87f9918ca47f918" alt="a group of trees with paths on either side" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 4.1 ghi công: sửa đổi từ tác phẩm &quot;Fork In The Road&quot;, của Ian Sane/Flickr, CC BY 2.0</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>4.1 Giá trị Boolean</li><li>4.2 Câu lệnh if-else</li><li>4.3 Phép toán Boolean</li><li>4.4 Thứ tự ưu tiên toán tử</li><li>4.5 Quyết định nối tiếp</li><li>4.6 Quyết định lồng nhau</li><li>4.7 Biểu thức điều kiện</li><li>4.8 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Trình thông dịch Python đi theo một đường thực thi duy nhất khi chạy một chương trình. Nếu lập trình viên muốn định nghĩa nhiều đường khả thi thì sao? Ví dụ: Thay vì luôn đi đường bên trái, chương trình dùng chiều rộng đường để quyết định đi đường nào. Nếu đường bên trái rộng hơn, đi đường bên phải. Ngược lại, đi đường bên trái.</p>
+<p>Nhánh là nhóm câu lệnh thực thi dựa trên một điều kiện. Chương Biểu thức đã giới thiệu biểu thức. Chương này khám phá cách biểu thức có thể dùng làm điều kiện để đưa ra quyết định trong chương trình.</p>
+</div>
+<div>
+<h2>4.1 Giá trị Boolean</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Giải thích giá trị Boolean.</li><li>Sử dụng biến bool để lưu trữ giá trị Boolean.</li><li>Trình bày chuyển đổi số nguyên, số thực và chuỗi thành Boolean.</li><li>Trình bày chuyển đổi Boolean thành số nguyên, số thực và chuỗi.</li><li>Sử dụng toán tử so sánh để so sánh số nguyên, số thực và chuỗi.</li></ul>
+<h3>Kiểu dữ liệu bool</h3>
+<p>Mọi người thường hỏi câu hỏi nhị phân như câu hỏi có/không hoặc đúng/sai. Ví dụ: Bạn có thích dứa trên pizza không? Ví dụ: Đúng hay sai: Tôi thích dứa trên pizza. Câu trả lời là giá trị Boolean, nghĩa là giá trị hoặc đúng hoặc sai. Kiểu dữ liệu bool, viết tắt của Boolean, biểu diễn giá trị nhị phân hoặc đúng hoặc sai. true và false là từ khóa, và việc viết hoa là bắt buộc.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Biển báo qua đường</h4>
+<p>Ví dụ: Biển báo qua đường; chương 4, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng biến Boolean</h4>
+<p>Xét mã sau:</p>
+<pre>    is_fruit = &quot;True&quot;
+    is_vegetable = 0
+    is_dessert = False</pre>
+<ul><li>Boolean</li><li>số nguyên</li><li>chuỗi</li><li>Boolean</li><li>số nguyên</li><li>chuỗi</li><li>Boolean</li><li>số nguyên</li><li>chuỗi</li><li>2</li><li>4</li><li>8</li><li>true</li><li>True</li><li>1</li></ul>
+<pre>is_dessert = 0
+print(type(is_dessert))</pre>
+<ul><li>&lt;class &#x27;bool&#x27;&gt;</li><li>&lt;class &#x27;int&#x27;&gt;</li><li>Lỗi</li></ul>
+<h3>Chuyển đổi kiểu với bool()</h3>
+<p>Quyết định một giá trị đúng hay sai hữu ích khi viết chương trình/câu lệnh dựa trên quyết định. Chuyển đổi kiểu dữ liệu thành Boolean có thể trông không trực quan lúc đầu. Ví dụ: &quot;ice cream&quot; có đúng không? Nhưng chuyển đổi thực ra đơn giản.</p>
+<p>bool() chuyển đổi một giá trị thành giá trị Boolean, True hoặc False.</p>
+<ul><li>True: bất kỳ số khác không nào, bất kỳ chuỗi không rỗng nào</li><li>False: 0, chuỗi rỗng</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Chuyển đổi số nguyên, số thực và chuỗi bằng bool()</h4>
+<p>Chuyển đổi số nguyên, số thực và chuỗi bằng bool(); chương 4, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Chuyển đổi kiểu số và chuỗi thành Boolean</h4>
+<ul><li>True</li><li>False</li><li>True</li><li>False</li><li>True</li><li>False</li><li>True</li><li>False</li><li>True</li><li>False</li></ul>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Chuyển đổi Boolean thành kiểu số và chuỗi</h4>
+<p>Cho is_on = True, giá trị của mỗi biểu thức là gì?</p>
+<ul><li>0.0</li><li>1.0</li><li>&quot;is_on&quot;</li><li>&quot;True&quot;</li><li>0</li><li>1</li></ul>
+<h3>Toán tử so sánh</h3>
+<p>Lập trình viên thường phải trả lời câu hỏi như &quot;Người dùng hiện tại có phải quản trị viên không?&quot; Lập trình viên có thể muốn so sánh biến chuỗi, user, với chuỗi, &quot;admin&quot;. Toán tử so sánh dùng để so sánh giá trị, và kết quả hoặc đúng hoặc sai. Ví dụ: is_admin = (user == &quot;admin&quot;). user được so sánh với &quot;admin&quot; bằng toán tử ==, kiểm tra sự bằng nhau. Biến Boolean, is_admin, được gán kết quả Boolean.</p>
+<p>6 toán tử so sánh:</p>
+<ul><li>bằng: ==</li><li>không bằng: !=</li><li>lớn hơn: &gt;</li><li>nhỏ hơn: &lt;</li><li>lớn hơn hoặc bằng: &gt;=</li><li>nhỏ hơn hoặc bằng: &lt;=</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Tung xúc xắc d20 trong trò chơi trên bàn</h4>
+<p>Ví dụ: Tung xúc xắc d20 trong trò chơi trên bàn; chương 4, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>So sánh giá trị</h4>
+<p>Với mỗi biến mới, giá trị của compare_result là gì?</p>
+<pre>x = 14
+compare_result = (x &lt;= 13)</pre>
+<ul><li>True</li><li>False</li></ul>
+<pre>w = 0
+compare_result = (w != 0.4)</pre>
+<ul><li>True</li><li>False</li></ul>
+<pre>v = 4
+compare_result = (v &lt; 4.0)</pre>
+<ul><li>True</li><li>False</li></ul>
+<pre>y = 2
+compare_result = (y &gt; &quot;ab&quot;)</pre>
+<ul><li>True</li><li>False</li><li>Lỗi</li></ul>
+<pre>z = &quot;cilantro&quot;
+compare_result = (z == &quot;coriander&quot;)</pre>
+<ul><li>True</li><li>False</li></ul>
+<pre>a = &quot;dog&quot;
+compare_result = (a &lt; &quot;cat&quot;)</pre>
+<ul><li>True</li><li>False</li></ul>
+<h3>= so với ==</h3>
+<p>Lỗi phổ biến là dùng = để so sánh thay vì ==. Ví dụ: is_zero = num=0 sẽ luôn gán is_zero và num bằng 0, bất kể giá trị gốc của num. Toán tử = thực hiện phép gán và sẽ sửa đổi biến. Toán tử == thực hiện so sánh, không sửa đổi biến, và tạo ra True hoặc False.</p>
+<h3>Khám phá thêm</h3>
+<ul><li>Bảng Unicode Latin cơ bản</li></ul>
+<h3>Thử đi</h3>
+<h4>Boolean thứ Sáu</h4>
+<p>&quot;It&#x27;s Friday, I&#x27;m in love&quot; —từ &quot;Friday I&#x27;m in Love,&quot; bài hát phát hành bởi the Cure năm 1992.</p>
+<p>Viết chương trình đọc ngày trong tuần. Gán biến Boolean, in_love, với kết quả ngày có phải thứ Sáu hay không.</p>
+<h3>Thử đi</h3>
+<h4>Số chẵn</h4>
+<p>Viết chương trình đọc một số nguyên và in số nguyên có chẵn hay không. Nhớ, số chẵn nếu số chia hết cho 2. Để kiểm tra dùng number % 2 == 0. Ví dụ: Nếu đầu vào là 6, đầu ra là &quot;6 is even: True&quot;.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Kiểu dữ liệu của biến là gì?</li><li>Biến Boolean có thể biểu diễn bao nhiêu giá trị?</li><li>Giá trị nào hợp lệ cho biến Boolean?</li><li>Giả sử sau đây thêm vào mã trên:</li><li>0.000</li><li>Cho đầu vào</li></ul></div>
+<div>
+<h2>4.2 Câu lệnh if-else</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định phép toán nào được thực hiện khi chương trình với câu lệnh if và if-else chạy.</li><li>Xác định các thành phần của câu lệnh if và if-else và định dạng cần thiết.</li><li>Tạo câu lệnh if-else để thực hiện một phép toán khi điều kiện đúng và phép toán khác trong trường hợp còn lại.</li></ul>
+<h3>Câu lệnh if</h3>
+<p>Nếu thời tiết mưa, hãy cầm ô! Mọi người đưa ra quyết định dựa trên điều kiện như nếu thời tiết mưa, và chương trình thực hiện phép toán dựa trên điều kiện như giá trị của biến. Ví dụ: Chương trình cộng hai số. Nếu kết quả âm, chương trình in lỗi.</p>
+<p>Điều kiện là biểu thức đánh giá thành đúng hoặc sai. Câu lệnh if là cấu trúc ra quyết định chứa điều kiện và thân các câu lệnh. Nếu điều kiện đúng, thân được thực thi. Nếu điều kiện sai, thân không được thực thi.</p>
+<p>Thân của câu lệnh if phải nhóm lại với nhau và có một mức thụt lề. Hướng dẫn phong cách PEP 8 khuyến nghị bốn khoảng trắng cho mỗi mức thụt lề. Trình thông dịch Python sẽ tạo lỗi nếu thân rỗng.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Kiểm tra số lượng</h4>
+<p>Ví dụ: Kiểm tra số lượng; chương 4, video 4</p>
+<h3>Sử dụng biến boolean</h3>
+<p>Biến Boolean đã có giá trị True hoặc False và có thể dùng trực tiếp trong điều kiện thay vì dùng toán tử bằng. Ví dụ: if is_raining == True: có thể đơn giản hóa thành if is_raining:.</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng câu lệnh if</h4>
+<pre>if age &lt; 12:
+  print(&quot;Discount for children available&quot;)</pre>
+<ul><li>age</li><li>age &lt; 12</li><li>print(&quot;Discount for children available&quot;)</li></ul>
+<table><tr><td>1</td><td>print(&quot;Have a great day.&quot;)</td></tr><tr><td>2</td><td>if is_raining:</td></tr><tr><td>3</td><td>print(&quot;Don&#x27;t forget an umbrella!&quot;)</td></tr><tr><td>4</td><td>print(&quot;See you soon.&quot;)</td></tr></table>
+<ul><li>1, 2, 3</li><li>1, 2, 4</li><li>1, 2, 3, 4</li></ul>
+<table><tr><td>1</td><td>print(&quot;Have a great day.&quot;)</td></tr><tr><td>2</td><td>if is_raining:</td></tr><tr><td>3</td><td>print(&quot;Don&#x27;t forget an umbrella!&quot;)</td></tr><tr><td>4</td><td>print(&quot;See you soon.&quot;)</td></tr></table>
+<ul><li>1, 2, 3</li><li>1, 2, 4</li><li>1, 2, 3, 4</li></ul>
+<pre>if num &lt; 0:
+  num = 25
+if num &lt; 100:
+  num = num + 50</pre>
+<ul><li>-10</li><li>40</li><li>75</li></ul>
+<pre>positive_num = int(input(&quot;Enter a positive number:&quot;))
+if positive_num &lt; 0:
+  print(&quot;Negative input set to 0&quot;)
+positive_num = 0</pre>
+<ul><li>10</li><li>0</li><li>Lỗi</li></ul>
+<h3>Câu lệnh if-else</h3>
+<p>Câu lệnh if định nghĩa hành động thực hiện khi điều kiện đúng. Nếu hành động cần thực hiện chỉ khi điều kiện sai thì sao? Ví dụ: Nếu nhà hàng cách chưa đến một dặm, chúng ta sẽ đi bộ. Ngược lại, chúng ta sẽ lái xe.</p>
+<p>Câu lệnh else dùng với câu lệnh if và chứa thân các câu lệnh thực thi khi điều kiện của câu lệnh if sai. Khi câu lệnh if-else thực thi, một và chỉ một nhánh được đi. Tức là, thân của if hoặc thân của else được thực thi. Lưu ý: Câu lệnh else ở cùng mức thụt lề với câu lệnh if, và thân được thụt lề.</p>
+<p>Mẫu câu lệnh if-else:</p>
+<table><tr><td>1</td><td># Câu lệnh trước</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td>if condition:</td></tr><tr><td>4</td><td># Thân</td></tr><tr><td>5</td><td>else:</td></tr><tr><td>6</td><td># Thân</td></tr><tr><td>7</td><td></td></tr><tr><td>8</td><td># Câu lệnh sau</td></tr></table>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Câu hỏi đố vui</h4>
+<p>Ví dụ: Câu hỏi đố vui; chương 4, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Khám phá câu lệnh if-else</h4>
+<pre>if x &gt;= 15:
+  # Do something
+else:
+  # Do something else</pre>
+<ul><li>x &gt;= 15</li><li>x &lt;= 15</li><li>x &lt; 15</li></ul>
+<pre>if x &gt; 30:
+  y = x - 10
+else:
+  y = x + 10</pre>
+<ul><li>30</li><li>40</li><li>50</li></ul>
+<pre>if x &lt; 50:
+  y = y / 2
+else:
+  y = y * 2
+y = y + 5</pre>
+<ul><li>30</li><li>55</li><li>105</li></ul>
+<h3>Thử đi</h3>
+<h4>Phép chia cải tiến</h4>
+<p>Chương trình sau chia hai số nguyên. Chia cho 0 tạo lỗi. Sửa chương trình để đọc mẫu số mới (không có lời nhắc) nếu mẫu số là 0.</p>
+<h3>Thử đi</h3>
+<h4>Chuyển đổi đơn vị nhiệt độ</h4>
+<p>Chương trình sau đọc nhiệt độ dưới dạng số thực và đơn vị dưới dạng chuỗi: &quot;f&quot; cho Fahrenheit hoặc &quot;c&quot; cho Celsius.</p>
+<p>Tính new_temp, kết quả chuyển đổi temp từ Fahrenheit sang Celsius hoặc Celsius sang Fahrenheit dựa trên unit. Tính new_unit: &quot;c&quot; nếu unit là &quot;f&quot; và &quot;f&quot; nếu unit là &quot;c&quot;.</p>
+<p>Công thức chuyển đổi:</p>
+<ul><li>Độ Celsius = (độ Fahrenheit - 32) * 5/9</li><li>Độ Fahrenheit = (độ Celsius * 5/9) + 32</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Cho sau đây, phần nào là điều kiện?</li><li>Cho sau đây, dòng nào thực thi nếu điều kiện đúng?</li><li>Cho sau đây (giống trên), dòng nào thực thi nếu điều kiện sai?</li><li>Cho</li><li>Cho đầu vào</li><li>Cho mã sau, giá trị là gì?</li></ul></div>
+<div>
+<h2>4.3 Phép toán Boolean</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Giải thích mục đích của toán tử logic.</li><li>Mô tả bảng chân trị cho and, or và not.</li><li>Tạo biểu thức với toán tử logic.</li><li>Giải thích câu lệnh if-else với điều kiện dùng toán tử logic.</li></ul>
+<h3>Toán tử logic: and</h3>
+<p>Quyết định thường dựa trên nhiều điều kiện. Ví dụ: Chương trình in doanh nghiệp có mở không có thể kiểm tra hour &gt;= 9 và hour &lt; 17. Toán tử logic lấy (các) toán hạng điều kiện và tạo ra True hoặc False.</p>
+<p>Python có ba toán tử logic: and, or và not. Toán tử and lấy hai toán hạng điều kiện và trả về True nếu cả hai điều kiện đúng.</p>
+<table><tr><td>p</td><td>q</td><td>p and q</td></tr><tr><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td></tr><tr><td>False</td><td>True</td><td>False</td></tr><tr><td>False</td><td>False</td><td>False</td></tr></table>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Vào bảo tàng</h4>
+<p>Ví dụ: Vào bảo tàng; chương 4, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng toán tử and</h4>
+<ul><li>có</li><li>không</li><li>hrs_to close &gt; 1.0</li><li>không có giá trị như vậy</li><li>True</li><li>False</li></ul>
+<pre>if (x &lt; 10) and (y &gt; 20):
+  z = 5
+else:
+  z = 0</pre>
+<ul><li>0</li><li>5</li></ul>
+<h3>Toán tử logic: or</h3>
+<p>Đôi khi quyết định chỉ yêu cầu một điều kiện đúng. Ví dụ: Nếu học sinh ở trong ban nhạc hoặc dàn hợp xướng, họ sẽ biểu diễn trong buổi hòa nhạc mùa xuân. Toán tử or lấy hai toán hạng điều kiện và trả về True nếu một trong hai điều kiện đúng.</p>
+<table><tr><td>p</td><td>q</td><td>p or q</td></tr><tr><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>True</td></tr><tr><td>False</td><td>False</td><td>False</td></tr></table>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Lời nhắc phát trực tuyến</h4>
+<p>Ví dụ: Lời nhắc phát trực tuyến; chương 4, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng toán tử or</h4>
+<pre>if (days &lt; 30) or is_damaged:
+  # Process refund</pre>
+<ul><li>có</li><li>không</li></ul>
+<pre>if (age &lt; 12) or (age &gt; 65):
+  # Apply student/senior discount</pre>
+<ul><li>age &gt;= 12</li><li>age &lt;= 65</li><li>(age &gt;= 12) and (age &lt;= 65)</li></ul>
+<pre>if (a%2 == 0 and b%2 == 1) or (a%2 == 1 and b%2 == 0):
+  # Test passed
+else:
+  # Test failed</pre>
+<ul><li>có</li><li>không</li></ul>
+<h3>Toán tử logic: not</h3>
+<p>Nếu máy tính không bật, nhấn nút nguồn. Toán tử not lấy một toán hạng điều kiện và trả về True khi toán hạng sai và trả về False khi toán hạng đúng.</p>
+<p>not là toán tử hữu ích có thể làm điều kiện dễ đọc hơn và có thể dùng để chuyển đổi giá trị Boolean. Ví dụ: is_on = not is_on.</p>
+<table><tr><td>p</td><td>not p</td></tr><tr><td>True</td><td>False</td></tr><tr><td>False</td><td>True</td></tr></table>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Cảnh báo lặn</h4>
+<p>Ví dụ: Cảnh báo lặn; chương 4, video 8</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng toán tử not</h4>
+<ul><li>True</li><li>False</li></ul>
+<pre>if not(x &gt; 15 and x &lt; 20):
+  # x in correct range</pre>
+<ul><li>có</li><li>không</li></ul>
+<pre>if timer &gt; 60:
+  is_turn = not is_turn</pre>
+<ul><li>True</li><li>False</li></ul>
+<h3>Thử đi</h3>
+<h4>Giới hạn tốc độ</h4>
+<p>Viết chương trình đọc tốc độ xe dưới dạng số nguyên và kiểm tra tốc độ xe có trong giới hạn đường cao tốc không. Tốc độ xe phải ít nhất 45 mph nhưng không lớn hơn 70 mph trên đường cao tốc.</p>
+<p>Nếu tốc độ trong giới hạn, in &quot;Good driving&quot;. Ngược lại, in &quot;Follow the speed limits&quot;.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng chân trị: p and q.</li><li>Xét ví dụ trên. Jaden cố vào khi sức chứa là 2500 và còn 2 giờ trước khi đóng. Jaden có thể vào không?</li><li>Xét ví dụ trên. Darcy cố vào khi sức chứa là 3000. Với giá trị nào của hrs_to_close Darcy có thể vào?</li><li>Cho biểu thức, giá trị là gì?</li><li>Bảng chân trị: p or q.</li><li>Với giá trị nào của biến điều kiện đúng?</li><li>Bảng chân trị: not p.</li></ul></div>
+<div>
+<h2>4.4 Thứ tự ưu tiên toán tử</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Mô tả thứ tự ưu tiên ảnh hưởng thứ tự phép toán như thế nào.</li><li>Mô tả tính kết hợp ảnh hưởng thứ tự phép toán như thế nào.</li><li>Giải thích mục đích dùng dấu ngoặc đơn trong biểu thức với nhiều toán tử.</li></ul>
+<h3>Thứ tự ưu tiên</h3>
+<p>Khi biểu thức có nhiều toán tử, toán tử nào đánh giá trước? Quy tắc ưu tiên cung cấp mức ưu tiên của toán tử. Toán tử có ưu tiên cao nhất thực thi trước. Ví dụ: 1 + 2 * 3 là 7 vì phép nhân ưu tiên hơn phép cộng. Tuy nhiên, (1 + 2) * 3 là 9 vì dấu ngoặc đơn ưu tiên hơn phép nhân.</p>
+<table><tr><td>Toán tử</td><td>Ý nghĩa</td></tr><tr><td>()</td><td>Dấu ngoặc đơn</td></tr><tr><td>**</td><td>Lũy thừa (kết hợp phải)</td></tr><tr><td>*, /, //, %</td><td>Nhân, chia, chia sàn, modulo</td></tr><tr><td>+, -</td><td>Cộng, trừ</td></tr><tr><td>&lt;, &lt;=, &gt;, &gt;=, ==, !=</td><td>Toán tử so sánh</td></tr><tr><td>not</td><td>Toán tử logic not</td></tr><tr><td>and</td><td>Toán tử logic and</td></tr><tr><td>or</td><td>Toán tử logic or</td></tr></table>
+<h3>Điểm kiểm tra</h3>
+<h4>Thứ tự ưu tiên toán tử</h4>
+<p>Thứ tự ưu tiên toán tử; chương 4, video 9</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Quy tắc ưu tiên</h4>
+<p>Phần nào của mỗi biểu thức đánh giá trước?</p>
+<ul><li>6 / 3</li><li>x ** 2</li><li>2 + 6</li><li>3 * 5</li><li>not 3</li><li>5 &gt; 10</li><li>5 and x</li><li>x / 8</li><li>8 &lt; 100</li></ul>
+<h3>Tính kết hợp</h3>
+<p>Nếu toán tử cạnh nhau có cùng mức ưu tiên thì sao? Tính kết hợp quyết định thứ tự phép toán khi ưu tiên giống nhau. Ví dụ: 8 / 4 * 3 đánh giá như (8/4) * 3 thay vì 8 / (4*3) vì nhân và chia kết hợp trái. Hầu hết toán tử kết hợp trái và đánh giá từ trái sang phải. Lũy thừa là ngoại lệ chính (ghi ở trên) và kết hợp phải: tức là, đánh giá từ phải sang trái. Ví dụ: 2 ** 3 ** 4 đánh giá như 2 ** (3**4).</p>
+<p>Khi toán tử so sánh nối tiếp, biểu thức chuyển đổi thành tổ hợp so sánh tương đương và đánh giá từ trái sang phải. Ví dụ 10 &lt; x &lt;= 20 đánh giá như 10 &lt; x và x &lt;= 20.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Thứ tự ưu tiên phép toán</h4>
+<p>Thứ tự ưu tiên phép toán; chương 4, video 10</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tính kết hợp</h4>
+<p>Mỗi biểu thức đánh giá như thế nào?</p>
+<ul><li>10 + (3 * (2 / 4))</li><li>10 + ((3 * 2) / 4)</li><li>(10 + 3) * (2 / 4)</li><li>2 * ((2 ** 2) ** 3)</li><li>2 * (2 ** (2 ** 3))</li><li>((2*2) ** 2) ** 3</li><li>100 &lt; x and x &lt; 150</li><li>100 &lt; x or x &gt; 150</li><li>100 &lt; x and x &gt; 150</li></ul>
+<h3>Thực thi thứ tự và rõ ràng bằng dấu ngoặc đơn</h3>
+<p>Quy tắc ưu tiên toán tử có thể khó nhớ. Dấu ngoặc đơn không chỉ khẳng định thứ tự phép toán khác mà còn giảm nhầm lẫn.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Sử dụng dấu ngoặc đơn</h4>
+<p>Sử dụng dấu ngoặc đơn; chương 4, video 11</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng dấu ngoặc đơn</h4>
+<ul><li>Bằng nhau có ưu tiên hơn and.</li><li>Tất cả toán tử đánh giá từ phải sang trái.</li><li>Thứ tự ngẫu nhiên khi không dùng dấu ngoặc đơn.</li><li>30</li><li>44</li><li>94</li><li>30</li><li>44</li><li>94</li></ul>
+<h3>Khuyến nghị PEP 8: khoảng cách quanh toán tử</h3>
+<p>Hướng dẫn phong cách PEP 8 khuyến nghị khoảng cách nhất quán quanh toán tử để tránh khoảng trắng thừa và gây nhầm lẫn.</p>
+<ul><li>Tránh nhiều khoảng trắng và lượng khoảng trắng không bằng nhau quanh toán tử với hai toán hạng. Tránh: x= y * 44 Tốt hơn: x = y * 44</li><li>Tránh khoảng trắng ngay bên trong dấu ngoặc đơn. Tránh: x = ( 4 * y ) Tốt hơn: x = (4 * y)</li><li>Bao quanh các toán tử sau bằng một khoảng trắng: gán, gán tăng cường, so sánh, Boolean. Tránh: x= y&lt;44 Tốt hơn: x = y &lt; 44</li><li>Cân nhắc thêm khoảng trắng quanh toán tử có ưu tiên thấp hơn. Tránh: x = 5 * z+20 Tốt hơn: x = 5*z + 20</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng thứ tự ưu tiên toán tử từ cao nhất đến thấp nhất.</li><li>Xét ví dụ trên. Tại sao thứ tự đánh giá khác điều lập trình viên muốn?</li><li>Cho biểu thức sau, giá trị là gì?</li></ul></div>
+<div>
+<h2>4.5 Quyết định nối tiếp</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định các nhánh đi trong câu lệnh if-elif và if-elif-else.</li><li>Tạo câu lệnh quyết định nối tiếp để đánh giá nhiều điều kiện.</li></ul>
+<h3>elif</h3>
+<p>Đôi khi, quyết định phức tạp dựa trên hơn một điều kiện. Ví dụ: Trang lập kế hoạch du lịch xem xét thời gian chờ nối chuyến trên hành trình. Nếu thời gian chờ lớn hơn 24 giờ, trang nên gợi ý chỗ ở. Ngược lại nếu thời gian chờ ít hơn một giờ, trang nên cảnh báo khả năng lỡ chuyến nối.</p>
+<p>Hai câu lệnh if riêng biệt không đảm bảo chỉ một nhánh được đi và có thể dẫn đến cả hai nhánh được đi. Ví dụ: Chương trình dưới cố cộng điểm cong dựa trên điểm kiểm tra đầu vào. Nếu đầu vào là 60, cả hai câu lệnh if thực thi sai, và điểm kết quả là 75.</p>
+<pre>    score = int(input())
+    if score &lt; 70:
+      score += 10
+    # Wrong:
+    if 70 &lt;= score &lt; 85:
+      score += 5</pre>
+<p>Nối tiếp câu lệnh quyết định với elif cho lập trình viên kiểm tra nhiều điều kiện. Câu lệnh elif (viết tắt của else if) kiểm tra điều kiện khi điều kiện của câu lệnh quyết định trước sai. Câu lệnh elif là phần của chuỗi và phải theo sau câu lệnh if (hoặc elif).</p>
+<p>Mẫu câu lệnh if-elif:</p>
+<pre>    # Statements before
+
+    if condition:
+      # Body
+    elif condition:
+      # Body
+    
+    # Statements after</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Tính năng phát trực tiếp</h4>
+<p>Ví dụ: Tính năng phát trực tiếp; chương 4, video 12</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng elif</h4>
+<pre>if condition_1:
+  # Body 1
+__ condition_2:
+  # Body 2</pre>
+<ul><li>if</li><li>elif</li><li>else</li></ul>
+<pre>if x &gt; 44:
+  y += 2
+elif x &lt; 50:
+  y += 5</pre>
+<ul><li>2</li><li>5</li><li>7</li></ul>
+<pre>if _________:
+  # Body 1
+elif _________:
+  # Body 2</pre>
+<ul><li>x &lt; 0 x == 0</li><li>x == 0 x &lt; 0</li><li>x &lt;= 0 [không điều kiện]</li><li>if condition_1: # Body 1 elif condition_2: # Body 2</li><li>if condition_1: # Body 1 elif condition_2: # Body 2</li><li>elif condition_1: # Body 1 if condition_2: # Body 2</li></ul>
+<pre>rooms = 1
+if attendees &gt;= 100:
+  rooms += 3
+if attendees &lt;= 200:
+  rooms += 7
+elif attendees &lt;= 400:
+  rooms += 14</pre>
+<ul><li>4</li><li>15</li><li>18</li></ul>
+<h3>Câu lệnh if-elif-else</h3>
+<p>Elif có thể nối tiếp với câu lệnh if-else để tạo câu lệnh quyết định phức tạp hơn. Ví dụ: Chương trình cho thấy nước đi cờ vua khả thi tùy thuộc loại quân. Nếu quân là tốt, cho thấy di chuyển tiến một (hoặc hai) ô. Ngược lại nếu quân là tượng, cho thấy nước đi chéo. Ngược lại nếu . . . (hoàn thành cho các quân còn lại).</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Nước đi cờ vua khả thi</h4>
+<p>Ví dụ: Nước đi cờ vua khả thi; chương 4, video 13</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng elif trong câu lệnh if-elif-else</h4>
+<pre>if hour &lt; 8:
+  print(&quot;Too early&quot;)
+elif hour &lt; 12:
+  print(&quot;Good morning&quot;)
+elif hour &lt; 13:
+  print(&quot;Lunchtime&quot;)
+elif hour &lt; 17:
+  print(&quot;Good afternoon&quot;)
+else:
+  print(&quot;Too late&quot;)</pre>
+<ul><li>Chào buổi sáng</li><li>Giờ ăn trưa</li><li>Chào buổi chiều</li><li>Quá muộn</li></ul>
+<pre>_1_
+if condition:
+  # Body
+  _2_
+elif condition:
+  # Body
+_3_
+else:
+  # Body
+_4_</pre>
+<ul><li>1</li><li>2</li><li>3</li><li>4</li></ul>
+<pre>if x &lt; 0 and y &lt; 0:
+  y = 10
+elif x &lt; 0 and y &gt; 0:
+  y = 20
+else:
+  y = 30</pre>
+<ul><li>10</li><li>20</li><li>30</li></ul>
+<pre>if price &lt; 9.99:
+  order = 50
+if 9.99 &lt;= price &lt; 19.99:
+  order = 30
+if price &gt;= 19.99:
+  order = 10</pre>
+<ul><li>if price &lt; 9.99: order = 50 else: order = 30 order = 10</li><li>if price &lt; 9.99: order = 50 elif price &lt; 19.99: order = 30 elif price == 19.99: order = 10</li><li>if price &lt; 9.99: order = 50 elif price &lt; 19.99: order = 30 else: order = 10</li></ul>
+<h3>Thử đi</h3>
+<h4>Chuyển đổi kích thước kim móc</h4>
+<p>Viết chương trình đọc kích thước US của kim móc và tính đường kính hệ mét bằng milimét. (Một tập con kích thước được dùng.) Nếu đầu vào không khớp B-G, đường kính nên gán -1.0. Ví dụ: Nếu đầu vào là D, đầu ra là &quot;3.25 mm&quot;.</p>
+<p>Chuyển đổi kích thước cho kích thước US: mm</p>
+<ul><li>B : 2.25</li><li>C : 2.75</li><li>D : 3.25</li><li>E : 3.5</li><li>F : 3.75</li><li>G : 4.0</li></ul>
+<h3>Thử đi</h3>
+<h4>Bước sóng màu</h4>
+<p>Viết chương trình đọc số nguyên biểu diễn bước sóng ánh sáng nhìn thấy bằng nanomét. In màu tương ứng dùng các khoảng bao gồm sau:</p>
+<ul><li>Tím: 380–449</li><li>Xanh dương: 450–484</li><li>Xanh lơ: 485–499</li><li>Xanh lá: 500–564</li><li>Vàng: 565–589</li><li>Cam: 590–624</li><li>Đỏ: 625–750</li></ul>
+<p>Giả sử đầu vào trong quang phổ ánh sáng nhìn thấy, 380-750 bao gồm.</p>
+<p>Cho đầu vào:</p>
+<pre>    550</pre>
+<p>Đầu ra là:</p>
+<pre>    Green</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Điền vào chỗ trống để thực thi thân đúng.</li><li>Điều kiện nào hoàn thành mã để nếu điều kiện thỏa mãn thân thực thi?</li><li>Câu lệnh quyết định nối tiếp nào sau đây hợp lệ?</li><li>Câu lệnh elif có thể đặt ở đâu?</li><li>Các câu lệnh sau có thể viết lại thành câu lệnh nối tiếp như thế nào?</li></ul></div>
+<div>
+<h2>4.6 Quyết định lồng nhau</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Mô tả đường thực thi của chương trình với câu lệnh if-else lồng nhau.</li><li>Triển khai chương trình với câu lệnh if-else lồng nhau.</li></ul>
+<h3>Câu lệnh quyết định lồng nhau</h3>
+<p>Giả sử lập trình viên viết chương trình đọc ID trò chơi và số người chơi và in người dùng có đúng số người chơi cho trò chơi không.</p>
+<p>Lập trình viên có thể bắt đầu với:</p>
+<pre>    if game == 1 and players &lt; 2:
+      print(&quot;Not enough players&quot;)
+    if game == 1 and players &gt; 4:
+      print(&quot;Too many players&quot;)
+    if game == 1 and (2 &lt;= players &lt;= 4):
+      print(&quot;Ready to start&quot;)
+    if game == 2 and players &lt; 3:
+      print(&quot;Not enough players&quot;)
+    if game == 2 and players &gt; 6:
+      print(&quot;Too many players&quot;)
+    if game == 2 and (3 &lt;= players &lt;= 6):
+      print(&quot;Ready to start&quot;)</pre>
+<p>Lập trình viên nhận ra mã dư thừa. Nếu lập trình viên có thể quyết định ID trò chơi trước rồi đưa ra quyết định về người chơi thì sao? Lồng nhau cho phép câu lệnh quyết định ở bên trong câu lệnh quyết định khác, và được chỉ thị bằng mức thụt lề.</p>
+<p>Chương trình cải tiến:</p>
+<pre>    if game == 1:
+      if players &lt; 2:
+        print(&quot;Not enough players&quot;)
+      elif players &gt; 4:
+        print(&quot;Too many players&quot;)
+      else:
+        print(&quot;Ready to start&quot;)
+    if game == 2:
+      if players &lt; 3:
+        print(&quot;Not enough players&quot;)
+      elif players &gt; 6:
+        print(&quot;Too many players&quot;)
+      else:
+        print(&quot;Ready to start&quot;)
+    # Test game IDs 3-end</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Nhận dạng cây độc</h4>
+<p>Ví dụ: Nhận dạng cây độc; chương 4, video 14</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng câu lệnh if-else lồng nhau</h4>
+<ul><li>Có thể là cây thường xuân độc</li><li>Có thể là cây sồi độc</li><li>Có thể là cây sơn độc</li></ul>
+<pre>if num_dancers &lt; 0:
+  print(&quot;Error: num_dancers is negative&quot;)
+else:
+  if num_dancers % 2 == 1:
+    print(&quot;Error: num_dancers is odd&quot;)
+  print(num_dancers, &quot;dancers&quot;)</pre>
+<ul><li>Error: num_dancers is odd</li><li>49 dancers</li><li>Error: num_dancers is odd49 dancers</li></ul>
+<pre>if x == y:
+  # Body 1
+elif x &lt; y:
+  # Body 2
+  if y &gt;= max:
+    # Body 3
+  else:
+    # Body 4
+else:
+  # Body 5</pre>
+<ul><li>Thân 2</li><li>Thân 2, Thân 3</li><li>Thân 2, Thân 5</li></ul>
+<pre>if x == y:
+  # Body 1
+elif x &lt; y:
+  # Body 2
+  if y &gt;= max:
+    # Body 3
+else:
+  # Body 4
+else:
+  # Body 5</pre>
+<ul><li>Thân 2</li><li>Thân 3</li><li>Lỗi</li></ul>
+<h3>Thử đi</h3>
+<h4>Đơn hàng bữa ăn</h4>
+<p>Viết chương trình đọc chuỗi, &quot;lunch&quot; hoặc &quot;dinner&quot;, biểu diễn lựa chọn thực đơn, và số nguyên, 1, 2 hoặc 3, biểu diễn lựa chọn bữa ăn của người dùng. Chương trình sau đó in lựa chọn bữa ăn của người dùng.</p>
+<p>Lựa chọn bữa trưa</p>
+<ul><li>1: Salad Caesar</li><li>2: Cuốn gà cay</li><li>3: Súp bí đỏ</li></ul>
+<p>Lựa chọn bữa tối</p>
+<ul><li>1: Cá hồi nướng</li><li>2: Burger gà tây</li><li>3: Risotto nấm</li></ul>
+<p>Ví dụ: Nếu đầu vào là: lunch 3</p>
+<p>Đầu ra là: Your order: Butternut squash soup</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Xét ví dụ trên. Cho đầu vào, đầu ra là gì?</li><li>&quot;teardrop&quot;</li><li>Cho mã sau, đầu ra là gì?</li></ul></div>
+<div>
+<h2>4.7 Biểu thức điều kiện</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định các thành phần của biểu thức điều kiện.</li><li>Tạo biểu thức điều kiện.</li></ul>
+<h3>Biểu thức điều kiện</h3>
+<p>Biểu thức điều kiện (còn gọi là &quot;toán tử ba ngôi&quot;) là phiên bản đơn giản, một dòng của câu lệnh if-else.</p>
+<p>Mẫu biểu thức điều kiện:</p>
+<pre>    expression_if_true if condition else expression_if_false</pre>
+<p>Biểu thức điều kiện đánh giá bằng cách kiểm tra điều kiện trước. Nếu điều kiện đúng, expression_if_true đánh giá, và kết quả là giá trị kết quả của biểu thức điều kiện. Ngược lại, expression_if_false đánh giá, và kết quả là giá trị kết quả của biểu thức điều kiện.</p>
+<p>Biến có thể gán bằng biểu thức điều kiện. Ví dụ: Tìm số lớn nhất trong hai số có thể tính bằng max_num = y if x &lt; y else x</p>
+<p>Lưu ý: Biểu thức điều kiện có ưu tiên thấp nhất trong tất cả phép toán Python.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Kiểm tra phiên bản</h4>
+<p>Ví dụ: Kiểm tra phiên bản; chương 4, video 15</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng biểu thức điều kiện</h4>
+<pre>if x%2 == 0:
+  response = &#x27;even&#x27;
+else:
+  response = &#x27;odd&#x27;</pre>
+<ul><li>response = if x%2 == 0 &quot;even&quot; else &quot;odd&quot;</li><li>response = &quot;odd&quot; if x%2 == 0 else &quot;even&quot;</li><li>response = &quot;even&quot; if x%2 == 0 else &quot;odd&quot;</li></ul>
+<pre>result = x + offset if x &lt; 100 else x - offset</pre>
+<ul><li>90</li><li>100</li><li>110</li></ul>
+<pre>min_num = x if x &lt; y else min_num = y</pre>
+<ul><li>min_num = x</li><li>x &lt; y</li><li>min_num = y</li></ul>
+<pre>if x &lt; 50:
+  result = True
+else:
+  result = False</pre>
+<ul><li>result = True if x &lt; 50 else False</li><li>result = x &lt; 50</li></ul>
+<pre>total = fee + 10 if hours &gt; 12 else 2</pre>
+<ul><li>10, 2</li><li>fee + 10, 2</li><li>fee + 10, fee + 2</li></ul>
+<h3>Thử đi</h3>
+<h4>Giá trị ping</h4>
+<p>Viết chương trình đọc số nguyên, ping, và in ping_report, chuỗi chỉ thị ping thấp đến trung bình hay quá cao. Giá trị ping dưới 150 có ping_report là &quot;low to average&quot;. Giá trị ping từ 150 trở lên có ping_report là &quot;too high&quot;. Sử dụng biểu thức điều kiện để gán ping_report.</p>
+<p>Ví dụ: Nếu đầu vào là 30, đầu ra là &quot;Ping is low to average&quot;.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Phiên bản biểu thức điều kiện của sau đây là gì?</li><li>Cho biểu thức, giá trị là gì?</li><li>Phần nào của biểu thức điều kiện không đúng?</li><li>Phiên bản cải tiến nào sau đây của sau đây?</li><li>Giá trị khả thi của biến là gì?</li></ul></div>
+<div>
+<h2>4.8 Tóm tắt chương</h2>
+<p>Điểm nổi bật từ chương này bao gồm:</p>
+<ul><li>Boolean biểu diễn giá trị True hoặc False.</li><li>Toán tử so sánh so sánh giá trị và tạo ra True hoặc False.</li><li>Toán tử logic lấy (các) toán hạng điều kiện và tạo ra True hoặc False.</li><li>Toán tử đánh giá theo thứ tự theo ưu tiên và tính kết hợp.</li><li>Điều kiện là biểu thức đánh giá thành True hoặc False.</li><li>Câu lệnh quyết định cho phép các đường thực thi khác nhau (nhánh) qua mã dựa trên điều kiện.</li><li>Câu lệnh quyết định có thể lồng bên trong câu lệnh quyết định khác.</li><li>Biểu thức điều kiện là phiên bản một dòng của câu lệnh if-else.</li></ul>
+<p>Tại điểm này, bạn sẽ có thể viết chương trình đánh giá điều kiện và thực thi câu lệnh mã tương ứng với thứ tự phép toán đúng. Bài thực hành lập trình dưới đây kết nối hầu hết chủ đề trình bày trong chương.</p>
+<table><tr><td>Hàm</td><td>Mô tả</td></tr><tr><td>bool(x)</td><td>Chuyển đổi x thành giá trị Boolean, hoặc True hoặc False.</td></tr><tr><td>Toán tử</td><td>Mô tả</td></tr><tr><td>x == y (Bằng nhau)</td><td>So sánh giá trị của x và y và trả về True nếu giá trị bằng nhau và False trong trường hợp còn lại. Ví dụ: 10 == 10 là True.</td></tr><tr><td>x != y (Không bằng nhau)</td><td>So sánh giá trị của x và y và trả về True nếu giá trị không bằng nhau và False trong trường hợp còn lại. Ví dụ: 7 != 4 là True.</td></tr><tr><td>x &gt; y (Lớn hơn)</td><td>So sánh giá trị của x và y và trả về True nếu x lớn hơn y và False trong trường hợp còn lại. Ví dụ: 9 &gt; 3 là True.</td></tr><tr><td>x &lt; y (Nhỏ hơn)</td><td>So sánh giá trị của x và y và trả về True nếu x nhỏ hơn y và False trong trường hợp còn lại. Ví dụ: 9 &lt; 8 là False.</td></tr><tr><td>x &gt;= y (Lớn hơn hoặc bằng)</td><td>So sánh giá trị của x và y và trả về True nếu x lớn hơn hoặc bằng y và False trong trường hợp còn lại. Ví dụ: 2 &gt;= 2 là True.</td></tr><tr><td>x &lt;= y (Nhỏ hơn hoặc bằng)</td><td>So sánh giá trị của x và y và trả về True nếu x nhỏ hơn hoặc bằng y và False trong trường hợp còn lại. Ví dụ: 8 &lt;= 7 là False.</td></tr><tr><td>x and y (Logic)</td><td>Đánh giá giá trị Boolean của x và y và trả về True nếu cả hai đúng. Ví dụ: True and False là False.</td></tr><tr><td>x or y (Logic)</td><td>Đánh giá giá trị Boolean của x và y và trả về True nếu một trong hai đúng. Ví dụ: True or False là True.</td></tr><tr><td>not x (Logic)</td><td>Đánh giá giá trị Boolean của x và trả về True nếu giá trị sai và False nếu giá trị đúng. Ví dụ: not True là False.</td></tr><tr><td>Câu lệnh quyết định</td><td>Mô tả</td></tr><tr><td>Câu lệnh if</td><td># Câu lệnh trước if condition: # Thân # Câu lệnh sau</td></tr><tr><td>Câu lệnh else</td><td># Câu lệnh trước if condition: # Thân else: # Thân # Câu lệnh sau</td></tr><tr><td>Câu lệnh elif</td><td># Câu lệnh trước if condition: # Thân elif condition: # Thân else: # Thân # Câu lệnh sau</td></tr><tr><td>Câu lệnh if lồng nhau</td><td># Câu lệnh trước if condition: if condition: # Thân else: # Thân else: if condition: # Thân else: # Thân # Câu lệnh sau</td></tr><tr><td>Biểu thức điều kiện</td><td>expression_if_true if condition else expression_if_false</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng tham chiếu chương 4.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

@@ -1,0 +1,1888 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 5 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 5</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 5 audio</h2><p>py-ch05-5-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1_0ARBMPyGU8Q2OiO7cEK5dr4LnRWGkK3"></audio><p>py-ch05-5-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1oNwJSELzHMdg1JEYlqv47x5rwCjUTDS-"></audio><p>py-ch05-5-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=10pzoJr6edWdxhToBv6jJbEz2N8ZwGZ6Y"></audio><p>py-ch05-5-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1EebR32WlPiI3_euEhGOmg2FbvdI3vhsz"></audio><p>py-ch05-5-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18rkaEo6ZtkOPUOlQU2eHcdHKOBIQvaGv"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/76fa2ac8141fced75783e2093f18bc1d381b0835" alt="an image of a fractal" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>5.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Quantum Computing", by Kevin Dooley/Flickr, CC BY 2.0</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>5.1</span>
+    <span> </span>
+    <span>While loop</span>
+  
+</li>
+<li>
+  
+    <span>5.2</span>
+    <span> </span>
+    <span>For loop</span>
+  
+</li>
+<li>
+  
+    <span>5.3</span>
+    <span> </span>
+    <span>Nested loops</span>
+  
+</li>
+<li>
+  
+    <span>5.4</span>
+    <span> </span>
+    <span>Break and continue</span>
+  
+</li>
+<li>
+  
+    <span>5.5</span>
+    <span> </span>
+    <span>Loop else</span>
+  
+</li>
+<li>
+  
+    <span>5.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>A <span>loop</span> is a code block that runs a set of statements while a given condition is true. A loop is often used for performing a repeating task. Ex: The software on a phone repeatedly checks to see if the phone is idle. Once the time set by a user is reached, the phone is locked. Loops can also be used for iterating over lists like student names in a roster, and printing the names one at a time.</p><p>In this chapter, two types of loops, <code><span>for</span></code> loop and <code><span>while</span></code> loop, are introduced. This chapter also introduces <code><span>break</span></code> and <code><span>continue</span></code> statements for controlling a loop's execution.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>5.1</span>
+<span> </span>
+<span>While loop</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Explain the loop construct in Python.</li>
+    <li>Use a <code><span>while</span></code> loop to implement repeating tasks.</li>
+    </ul>
+    </section>
+    
+    <section><h3>While loop</h3>
+    <p>A <span>while loop</span> is a code construct that runs a set of statements, known as the loop body, while a given condition, known as the loop expression, is true. At each iteration, once the loop statement is executed, the loop expression is evaluated again.</p>
+    <ul>
+    <li>If true, the loop body will execute at least one more time (also called looping or iterating one more time).</li>
+    <li>If false, the loop's execution will terminate and the next statement after the loop body will execute.</li>
+    </ul>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>While loop</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/while-loop">While loop; ch 5, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>While loop example</span>
+</h4>
+    <p>Fibonacci is a series of numbers in which each number is the sum of the two preceding numbers. The Fibonacci sequence starts with two ones: 1, 1, 2, 3, . . . . Consider the following code that prints all Fibonacci numbers less than 20, and answer the following questions.</p>
+    <pre>    <span># Initializing the first two Fibonacci numbers</span>
+    f = <span>1</span>
+    g = <span>1</span>
+    <span>print</span> (f, end = <span>' '</span>)
+
+    <span># Running the loop while the last Fibonacci number is less than 20</span>
+    <span>while</span> g &lt; <span>20</span>:
+      print(g, end = <span>' '</span>)
+      <span># Calculating the next Fibonacci number and updating the last two sequence numbers</span>
+      temp = f
+      f = g
+      g = temp + g</pre>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>How many times does the loop execute?</div>
+  <ol>
+            <li>
+                <div>5</div>
+                
+            </li>
+            <li>
+                <div>6</div>
+                
+            </li>
+            <li>
+                <div>7</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the variable <code>g</code>'s value when the while loop condition evaluates to <code><span>False</span></code>?</div>
+  <ol>
+            <li>
+                <div><code><span>13</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>20</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>21</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What are the printed values in the output?</div>
+  <ol>
+            <li>
+                <div><code><span>1</span> <span>1</span> <span>2</span> <span>3</span> <span>5</span> <span>8</span> <span>13</span> </code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span> <span>2</span> <span>3</span> <span>5</span> <span>8</span> <span>13</span> </code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span> <span>1</span> <span>2</span> <span>3</span> <span>5</span> <span>8</span> <span>13</span> <span>21</span> </code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Counting with a while loop</h3>
+    <p>A <code><span>while</span></code> loop can be used to count up or down. A counter variable can be used in the loop expression to determine the number of iterations executed. Ex: A programmer may want to print all even numbers between 1 and 20. The task can be done by using a counter initialized with 1. In each iteration, the counter's value is increased by one, and a condition can check whether the counter's value is an even number or not. The change in the counter's value in each iteration is called the <span>step size</span>. The step size can be any positive or negative value. If the step size is a positive number, the counter counts in ascending order, and if the step size is a negative number, the counter counts in descending order.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>5.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>A program printing all odd numbers between 1 and 10</h4>
+    <pre>    <span># Initialization</span>
+    counter = <span>1</span>
+
+    <span># While loop condition</span>
+    <span>while</span> counter &lt;= <span>10</span>:
+      <span>if</span> counter % <span>2</span> == <span>1</span>:
+        print(counter)
+      <span># Counting up and increasing counter's value by 1 in each iteration</span>
+      counter += <span>1</span></pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Counting with while loop</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/counting-with-while-loop">Counting with while loop; ch 5, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>while loop counting examples</span>
+</h4>
+    <p>Given the code, answer the following questions.</p>
+    <pre>    n = <span>4</span>
+    <span>while</span> n &gt; <span>0</span>:
+      print(n)
+      n = n - <span>1</span>
+    
+    print(<span>"value of n after the loop is"</span>, n)</pre>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>How many times does the loop execute?</div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which line is printed as the last line of output?</div>
+  <ol>
+            <li>
+                <div><code>value of n after the loop <span>is</span> -<span>1.</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>value of n after the loop <span>is</span> <span>0.</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>value of n after the loop <span>is</span> <span>1.</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What happens if the code is changed as follows?
+<pre>n = <span>4</span>
+<span>while</span> n &gt; <span>0</span>:
+  print(n)
+  <span># Modified line</span>
+  n = n + <span>1</span>
+
+print(<span>"value of n after the loop is"</span>, n)
+</pre></div>
+  <ol>
+            <li>
+                <div>The code will not run.</div>
+                
+            </li>
+            <li>
+                <div>The code will run for one additional iteration.</div>
+                
+            </li>
+            <li>
+                <div>The code will never terminate.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+  
+    
+  
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Reading inputs in a while loop</span>
+</h4>
+    <p>Write a program that takes user inputs in a <code><span>while</span></code> loop until the user enters <code><span>"begin"</span></code>. Test the code with the given input values to check that the loop does not terminate until the input is <code><span>"begin"</span></code>. Once the input <code><span>"begin"</span></code> is received, print <code>"The while loop
+       condition has been met."</code>.</p>
+    <p>Enter different input words to see when the <code><span>while</span></code> loop condition is met.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-1-while-loop">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_02_01_Reading-inputs-in-a-while-loop.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Sum of odd numbers</span>
+</h4>
+    <p>Write a program that reads two integer values, <code>n1</code> and <code>n2</code>. Use a <code><span>while</span></code> loop to calculate the sum of odd numbers between <code>n1</code> and <code>n2</code> (inclusive of <code>n1</code> and <code>n2</code>). Remember, a number is odd if <code>number % <span>2</span> != <span>0</span></code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-1-while-loop">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_02_02_Sum-of-odd-numbers.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>5.2</span>
+<span> </span>
+<span>For loop</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Explain the <code><span>for</span></code> loop construct.</li>
+    <li>Use a <code><span>for</span></code> loop to implement repeating tasks.</li>
+    </ul>
+    </section>
+    
+    <section><h3>For loop</h3>
+    <p>In Python, a <span>container</span> can be a range of numbers, a string of characters, or a list of values. To access objects within a container, an iterative loop can be designed to retrieve objects one at a time. A <span>for loop</span> iterates over all elements in a container. Ex: Iterating over a class roster and printing students' names.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>For loop example for iterating over a container object</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/for-loop-iterating">For loop example for iterating over a container object; ch 5, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>For loop over a string container</span>
+</h4>
+    <p>A string variable can be considered a container of multiple characters, and hence can be iterated on. Given the following code, answer the questions.</p>
+    <pre>    str_var = <span>"A string"</span>
+
+    count = <span>0</span>
+    <span>for</span> c <span>in</span> str_var:
+      count += <span>1</span>
+
+    print(count)</pre>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the program's output?</div>
+  <ol>
+            <li>
+                <div><code><span>7</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>8</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>9</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What's the code's output if the line <code>count += <span>1</span></code> is replaced with <code>count *= <span>2</span></code>?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>16</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span></code><sup><code><span>8</span></code></sup></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is printed if the code is changed as follows?
+<pre>str_var = <span>"A string"</span>
+
+count = <span>0</span>
+<span>for</span> c <span>in</span> str_var:
+  count += <span>1</span>
+  <span># New line</span>
+  print(c, end = <span>'*'</span>)
+
+print(count)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>A string*</code></div>
+                
+            </li>
+            <li>
+                <div><code>A*s*t*r*i*n*g*</code></div>
+                
+            </li>
+            <li>
+                <div><code>A* *s*t*r*i*n*g*</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3><pre>Range()</pre> function in for loop</h3>
+    <p>A <code><span>for</span></code> loop can be used for iteration and counting. The <code><span>range</span>()</code> function is a common approach for implementing counting in a <code><span>for</span></code> loop. A <span>range()</span> function generates a sequence of integers between the two numbers given a step size. This integer sequence is inclusive of the start and exclusive of the end of the sequence. The <code><span>range</span>()</code> function can take up to three input values. Examples are provided in the table below.</p>
+    <div><table><thead>
+    <tr>
+    <th>Range function</th>
+    <th>Description</th>
+    <th>Example</th>
+    <th>Output</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code><span>range</span>(end)</code></p></td>
+    <td><ul>
+    <li>Generates a sequence beginning at <code><span>0</span></code> until <code>end</code>.</li>
+    <li>Step size: <code><span>1</span></code></li>
+    </ul></td>
+    <td><p><code><span>range</span>(<span>4</span>)</code></p></td>
+    <td><p><code><span>0</span>, <span>1</span>, <span>2</span>, <span>3</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(start, end)</code></p></td>
+    <td><ul>
+    <li>Generates a sequence beginning at <code>start</code> until <code>end</code>.</li>
+    <li>Step size: <code><span>1</span></code></li>
+    </ul></td>
+    <td><p><code><span>range</span>(<span>0</span>, <span>3</span>)</code></p></td>
+    <td><p><code><span>0</span>, <span>1</span>, <span>2</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(<span>2</span>, <span>6</span>)</code></p></td>
+    <td><p><code><span>2</span>, <span>3</span>, <span>4</span>, <span>5</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(-<span>13</span>, -<span>9</span>)</code></p></td>
+    <td><p><code>-<span>13</span>, -<span>12</span>, -<span>11</span>, -<span>10</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(start, end, step)</code></p></td>
+    <td><ul>
+    <li>Generates a sequence beginning at <code>start</code> until <code>end</code>.</li>
+    <li>Step size: <code>step</code></li></ul></td>
+    <td><p><code><span>range</span>(<span>0</span>, <span>4</span>, <span>1</span>)</code></p></td>
+    <td><p><code><span>0</span>, <span>1</span>, <span>2</span>, <span>3</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(<span>1</span>, <span>7</span>, <span>2</span>)</code></p></td>
+    <td><p><code><span>1</span>, <span>3</span>, <span>5</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(<span>3</span>, -<span>2</span>, -<span>1</span>)</code></p></td>
+    <td><p><code><span>3</span>, <span>2</span>, <span>1</span>, <span>0</span>, -<span>1</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(<span>10</span>, <span>0</span>, -<span>4</span>)</code></p></td>
+    <td><p><code><span>10</span>, <span>6</span>, <span>2</span></code></p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>5.1</span>
+  <span> </span>
+<span>Using the range() function.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Example </span>
+  <span>5.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Two programs printing all integer multiples of 5 less than 50 (Notice the compactness of the <pre><span>for</span></pre> construction compared to the <pre><span>while</span></pre>)</h4>
+<div><table><tbody>
+<tr>
+<td><pre><span># For loop condition using </span>
+<span># range() function to print </span>
+<span># all multiples of 5 less than 50</span>
+<span>for</span> i <span>in</span> <span>range</span>(<span>0</span>, <span>50</span>, <span>5</span>):
+  print(i)
+</pre></td>
+<td><pre><span># While loop implementation of printing </span>
+<span># multiples of 5 less than 50</span>
+    
+<span># Initialization</span>
+i = <span>0</span>
+<span># Limiting the range to be less than 50</span>
+<span>while</span> i &lt; <span>50</span>:
+    print(i)
+    i+=<span>5</span>
+</pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>5.2</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>For loop using a range() function</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What are the arguments to the <code><span>range</span>()</code> function for the increasing sequence of every 3rd integer from 10 to 22 (inclusive of both ends)?</div>
+  <ol>
+            <li>
+                <div><code><span>range</span>(<span>10</span>, <span>23</span>, <span>3</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>range</span>(<span>10</span>, <span>22</span>, <span>3</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>range</span>(<span>22</span>, <span>10</span>, -<span>3</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What are the arguments to the <code><span>range</span>()</code> function for the decreasing sequence of every integer from 5 to 1 (inclusive of both ends)?</div>
+  <ol>
+            <li>
+                <div><code><span>range</span>(<span>5</span>, <span>1</span>, <span>1</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>range</span>(<span>5</span>, <span>1</span>, -<span>1</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>range</span>(<span>5</span>, <span>0</span>, -<span>1</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the sequence generated from <code><span>range</span>(-<span>1</span>, -<span>2</span>, -<span>1</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>-<span>1</span>, -<span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>-<span>2</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the <code><span>range</span>(<span>1</span>, <span>2</span>, -<span>1</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span>, <span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div>empty sequence</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>range</span>(<span>5</span>, <span>2</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span>, <span>2</span>, <span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span>, <span>3</span>, <span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div>empty sequence</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Counting spaces</span>
+</h4>
+    <p>Write a program using a <code><span>for</span></code> loop that takes in a string as input and counts the number of spaces in the provided string. The program must print the number of spaces counted. Ex: If the input is <code>"Hi everyone"</code>, the program outputs <code>1</code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-2-for-loop">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_03_03_Counting-spaces.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Sequences</span>
+</h4>
+    <p>Write a program that reads two integer values, <code>n1</code> and <code>n2</code>, with <code>n1 &lt; n2</code>, and performs the following tasks:
+    </p><ol>
+    <li>Prints all even numbers between the two provided numbers (inclusive of both), in ascending order.</li>
+    <li>Prints all odd numbers between the two provided numbers (exclusive of both), in descending order.</li>
+    </ol>
+    <pre>    Input: 2 8</pre>
+    <pre>    Prints:
+    2 4 6 8
+    7 5 3</pre>
+    <p>Note: the program should return an error message if the second number is smaller than the first.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-2-for-loop">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_03_04_Sequences.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>5.3</span>
+<span> </span>
+<span>Nested loops</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Implement nested <code><span>while</span></code> loops.</li>
+    <li>Implement nested <code><span>for</span></code> loops.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Nested loops</h3>
+    <p>A <span>nested loop</span> has one or more loops within the body of another loop. The two loops are referred to as <span>outer loop</span> and <span>inner loop</span>. The outer loop controls the number of the inner loop's full execution. More than one inner loop can exist in a nested loop.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Nested while loops</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/nested-while-loops">Nested while loops; ch 5, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Example </span>
+  <span>5.3</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Available appointments</h4>
+    <p>Consider a doctor's office schedule. Each appointment is 30 minutes long. A program to print available appointments can use a nested <code><span>for</span></code> loop where the outer loop iterates over the hours, and the inner loop iterates over the minutes. This example prints time in hours and minutes in the range between 8:00am and 10:00am. In this example, the outer loop iterates over the time's hour portion between 8 and 9, and the inner loop iterates over the time's minute portion between 0 and 59.</p>
+    <pre>    hour = <span>8</span>
+    minute = <span>0</span>
+    <span>while</span> hour &lt;= <span>9</span>:
+      <span>while</span> minute &lt;= <span>59</span>:
+        print(hour, <span>":"</span>, minute)
+        minute += <span>30</span>
+      hour += <span>1</span>
+      minute = <span>0</span></pre>
+    <p>The above code's output is:</p>
+    <pre>    8 : 0
+    8 : 30
+    9 : 0
+    9 : 30</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Nested while loop question set</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following code, how many times does the print statement execute?
+<pre>i = <span>1</span>
+<span>while</span> i &lt;= <span>5</span>:
+  j = <span>1</span>
+  <span>while</span> i + j &lt;= <span>5</span>:
+    print(i, j)
+    j += <span>1</span>
+  i += <span>1</span>
+</pre>
+</div>
+  <ol>
+            <li>
+                <div>5</div>
+                
+            </li>
+            <li>
+                <div>10</div>
+                
+            </li>
+            <li>
+                <div>25</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>i = <span>1</span>
+
+<span>while</span> i &lt;= <span>2</span>:
+  j = <span>1</span>
+  <span>while</span> j &lt;= <span>3</span>:
+    print(<span>'*'</span>, end = <span>''</span>)
+    j += <span>1</span>
+  print()
+  i += <span>1</span>
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><pre>******
+</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre>***
+***
+</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre>**
+**
+**
+</pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which program prints the following output?
+<pre><span>1</span> <span>2</span> <span>3</span> <span>4</span>
+<span>2</span> <span>4</span> <span>6</span> <span>8</span>
+<span>3</span> <span>6</span> <span>9</span> <span>12</span>
+<span>4</span> <span>8</span> <span>12</span> <span>16</span>
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><pre>i = <span>1</span>
+<span>while</span> i &lt;= <span>4</span>:
+  <span>while</span> j &lt;= <span>4</span>:
+    print(i * j, end = <span>' '</span>)
+    j += <span>1</span>
+  print()
+  i += <span>1</span>
+</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre>i = <span>1</span>
+<span>while</span> i &lt;= <span>4</span>:
+  j = <span>1</span>
+  <span>while</span> j &lt;= <span>4</span>:
+    print(i * j, end = <span>' '</span>)
+    j += <span>1</span>
+  print()
+  i += <span>1</span>
+</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre>i = <span>1</span>
+<span>while</span> i &lt;= <span>4</span>:
+  j = <span>1</span>
+  <span>while</span> j &lt;= <span>4</span>:
+    print(i * j, end = <span>' '</span>)
+    j += <span>1</span>
+  i += <span>1</span>
+</pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Nested for loops</h3>
+    <p>A nested <code><span>for</span></code> loop can be implemented and used in the same way as a nested <code><span>while</span></code> loop. A <code><span>for</span></code> loop is a preferable option in cases where a loop is used for counting purposes using a <code><span>range</span>()</code> function, or when iterating over a container object, including nested situations. Ex: ​​Iterating over multiple course rosters. The outer loop iterates over different courses, and the inner loop iterates over the names in each course roster.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Nested for loops</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/nested-for-loops">Nested for loops; ch 5, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Nested loop practices</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following code, how many times does the outer loop execute?
+<pre><span>for</span> i <span>in</span> <span>range</span>(<span>3</span>):
+  <span>for</span> j <span>in</span> <span>range</span>(<span>4</span>):
+    print(i, <span>' '</span>, j)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>12</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following code, how many times does the inner loop execute?
+<pre><span>for</span> i <span>in</span> <span>range</span>(<span>3</span>):
+  <span>for</span> j <span>in</span> <span>range</span>(<span>4</span>):
+    print(i, <span>' '</span>, j)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>12</div>
+                
+            </li>
+            <li>
+                <div>20</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which program prints the following output?
+<pre><span>0</span> <span>1</span> <span>2</span> <span>3</span>
+<span>0</span> <span>2</span> <span>4</span> <span>6</span>
+<span>0</span> <span>3</span> <span>6</span> <span>9</span>
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><pre><span>for</span> i <span>in</span> <span>range</span>(<span>4</span>):
+  <span>for</span> j <span>in</span> <span>range</span>(<span>4</span>):
+    print(i * j, end = <span>' '</span>)
+  print()
+</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre><span>for</span> i <span>in</span> <span>range</span>(<span>1</span>, <span>4</span>):
+  <span>for</span> j <span>in</span> <span>range</span>(<span>4</span>):
+    print(i * j)
+</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre><span>for</span> i <span>in</span> <span>range</span>(<span>1</span>, <span>4</span>):
+  <span>for</span> j <span>in</span> <span>range</span>(<span>4</span>):
+    print(i * j, end = <span>' '</span>)
+  print()
+</pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Mixed loops</span>
+</h3></header><section>
+<div>
+    <p>The two <code><span>for</span></code> and <code><span>while</span></code> loop constructs can also be mixed in a nested loop construct. Ex: Printing even numbers less than a given number in a list. The outer loop can be implemented using a <code><span>for</span></code> loop iterating over the provided list, and the inner loop iterates over all even numbers less than a given number from the list using a <code><span>while</span></code> loop.</p>
+    <pre>    numbers = [<span>12</span>, <span>5</span>, <span>3</span>]
+    
+    i = <span>0</span>
+    <span>for</span> n <span>in</span> numbers:
+      <span>while</span> i &lt; n:
+        <span>print</span> (i, end = <span>" "</span>)
+        i += <span>2</span>
+      i = <span>0</span>
+      print()</pre>
+    </div></section></div>
+    </section>
+ 
+    
+ 
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Printing a triangle of numbers</span>
+</h4>
+    <p>Write a program that prints the following output:</p>
+    <pre>     <span>1</span> <span>2</span> <span>3</span> <span>4</span> <span>5</span> <span>6</span> <span>7</span> <span>8</span> <span>9</span>
+     <span>1</span> <span>2</span> <span>3</span> <span>4</span> <span>5</span> <span>6</span> <span>7</span> <span>8</span>
+     <span>1</span> <span>2</span> <span>3</span> <span>4</span> <span>5</span> <span>6</span> <span>7</span>
+     <span>1</span> <span>2</span> <span>3</span> <span>4</span> <span>5</span> <span>6</span>
+     <span>1</span> <span>2</span> <span>3</span> <span>4</span> <span>5</span>
+     <span>1</span> <span>2</span> <span>3</span> <span>4</span>
+     <span>1</span> <span>2</span> <span>3</span>
+     <span>1</span> <span>2</span>
+     <span>1</span></pre>
+    <p><code>Finish!</code></p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-3-nested-loops">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_04_05_Printing-a-triangle-of-numbers.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Printing two triangles</span>
+</h4>
+    <p>Write a program that prints the following output using nested <code><span>while</span></code> and <code><span>for</span></code> loops:</p>
+    <pre>    ****
+    ***
+    **
+    *
+    ++++
+    +++
+    ++
+    +</pre>
+    
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-3-nested-loops">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_04_06_Printing-two-triangles.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>5.4</span>
+<span> </span>
+<span>Break and continue</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Analyze a loop's execution with <code><span>break</span></code> and <code><span>continue</span></code> statements.</li>
+    <li>Use <code><span>break</span></code> and <code><span>continue</span></code> control statements in <code><span>while</span></code> and <code><span>for</span></code> loops.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Break</h3>
+    <p>A <span>break</span> statement is used within a <code><span>for</span></code> or a <code><span>while</span></code> loop to allow the program execution to exit the loop once a given condition is triggered. A <code><span>break</span></code> statement can be used to improve runtime efficiency when further loop execution is not required.</p>
+    <p>Ex: A loop that looks for the character <code><span>"a"</span></code> in a given string called <code>user_string</code>. The loop below is a regular <code><span>for</span></code> loop for going through all the characters of <code>user_string</code>. If the character is found, the break statement takes execution out of the <code><span>for</span></code> loop. Since the task has been accomplished, the rest of the <code><span>for</span></code> loop execution is bypassed.</p>
+    <pre>    user_string = <span>"This is a string."</span>
+    <span>for</span> i <span>in</span> <span>range</span>(<span>len</span>(user_string)):
+      <span>if</span> user_string[i] == <span>'a'</span>:
+        print(<span>"Found at index:"</span>, i)
+        <span>break</span></pre>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Break statement in a while loop</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/while-break">Break statement in a while loop; ch 5, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Infinite loop</span>
+</h3></header><section>
+<div>
+    <p>A <code><span>break</span></code> statement is an essential part of a loop that does not have a termination condition. A loop without a termination condition is known as an <span>infinite loop</span>. Ex: An infinite loop that counts up starting from 1 and prints the counter's value while the counter's value is less than 10. A <code><span>break</span></code> condition is triggered when the counter's value is equal to 10, and hence the program execution exits.</p>
+    <pre>    counter = <span>1</span>
+    <span>while</span> <span>True</span>:
+      <span>if</span> counter &gt;= <span>10</span>:
+        <span>break</span>
+      print(counter)
+      counter += <span>1</span></pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using a break statement</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the following code's output?
+<pre>string_val = <span>"Hello World"</span>
+<span>for</span> c <span>in</span> string_val:
+  <span>if</span> c == <span>" "</span>:
+    <span>break</span>
+  print(c)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>Hello</code></div>
+                
+            </li>
+            <li>
+                <div><pre>Hello World</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>H
+e
+l
+l
+o</pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following code, how many times does the print statement get executed?
+<pre>i = <span>1</span>
+<span>while</span> <span>True</span>:
+  <span>if</span> i%<span>3</span> == <span>0</span> <span>and</span> i%<span>5</span> == <span>0</span>:
+    print(i)
+    <span>break</span>
+  i += <span>1</span></pre>
+</div>
+  <ol>
+            <li>
+                <div>0</div>
+                
+            </li>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>15</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the final value of i?
+<pre>i = <span>1</span>
+count = <span>0</span>
+<span>while</span> <span>True</span>:
+  <span>if</span> i%<span>2</span> == <span>0</span> <span>or</span> i%<span>3</span> == <span>0</span>:
+    count += <span>1</span>
+  <span>if</span> count &gt;= <span>5</span>:
+    print(i)
+    <span>break</span>
+  i += <span>1</span>
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>8</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>30</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Continue</h3>
+    <p>A <span>continue</span> statement allows for skipping the execution of the remainder of the loop without exiting the loop entirely. A <code><span>continue</span></code> statement can be used in a <code><span>for</span></code> or a <code><span>while</span></code> loop. After the <code><span>continue</span></code> statement's execution, the loop expression will be evaluated again and the loop will continue from the loop's expression. A <code><span>continue</span></code> statement facilitates the loop's control and readability.</p>
+        <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Continue statement in a while loop</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/while-control">Control statement in a while loop; ch 5, video 7</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using a continue statement</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following code, how many times does the print statement get executed?
+<pre>i = <span>10</span>
+<span>while</span> i &gt;= <span>0</span>:
+  i -= <span>1</span>
+  <span>if</span> i%<span>3</span> != <span>0</span>:
+    <span>continue</span>
+  print(i)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>11</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the following code's output?
+<pre><span>for</span> c <span>in</span> <span>"hi Ali"</span>:
+  <span>if</span> c == <span>" "</span>:
+    <span>continue</span>
+  print(c)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><pre>h
+i
+
+A
+l
+i</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre>h
+i
+A
+l
+i</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre>hi
+Ali</pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Using break control statement in a loop</span>
+</h4>
+    <p>Write a program that reads a string value and prints <code><span>"Found"</span></code> if the string contains a space character. Else, prints <code><span>"Not found"</span></code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-4-break-and-continue">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_05_07_Using-break-control-statement-in-a-loop.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Using a continue statement in a loop</span>
+</h4>
+    <p>Complete the following code so that the program calculates the sum of all the numbers in list <code>my_list</code> that are greater than or equal to 5.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-4-break-and-continue">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_05_08_Using-a-continue-statement-in-a-loop.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>5.5</span>
+<span> </span>
+<span>Loop else</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use loop <code><span>else</span></code> statement to identify when the loop execution is interrupted using a <code><span>break</span></code> statement.</li>
+    <li>Implement a loop <code><span>else</span></code> statement with a <code><span>for</span></code> or a <code><span>while</span></code> loop.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Loop else</h3>
+    <p>A <span>loop else</span> statement runs after the loop's execution is completed without being interrupted by a break statement. A loop <code><span>else</span></code> is used to identify if the loop is terminated normally or the execution is interrupted by a <code><span>break</span></code> statement.</p>
+    <p>Ex: A <code><span>for</span></code> loop that iterates over a list of numbers to find if the value <code><span>10</span></code> is in the list. In each iteration, if <code><span>10</span></code> is observed, the statement <code><span>"Found 10!"</span></code> is printed and the execution can terminate using a break statement. If <code><span>10</span></code> is not in the list, the loop terminates when all integers in the list are evaluated, and hence the <code><span>else</span></code> statement will run and print <code><span>"10 is not in the list."</span></code> Alternatively, a Boolean variable can be used to track whether number <code><span>10</span></code> is found after loop's execution terminates.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>5.4</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Finding the number 10 in a list</h4>
+    <p>In the code examples below, the code on the left prints <code><span>"Found 10!"</span></code> if the variable <code>i</code>'s value is <code><span>10</span></code>. If the value <code><span>10</span></code> is not in the list, the code prints <code><span>"10 is not in the list."</span></code>. The code on the right uses the <code>seen</code> Boolean variable to track if the value <code><span>10</span></code> is in the list. After loop's execution, if <code>seen</code>'s value is still false, the code prints <code><span>"10 is not in the list."</span></code>.</p>
+<div><table><tbody>
+<tr>
+<td><pre>numbers = [<span>2</span>, <span>5</span>, <span>7</span>, <span>11</span>, <span>12</span>]
+<span>for</span> i <span>in</span> numbers:
+  <span>if</span> i == <span>10</span>:
+    print(<span>"Found 10!"</span>)
+    <span>break</span>
+<span>else</span>:
+  print(<span>"10 is not in the list."</span>)
+</pre>
+</td>
+<td><pre>numbers = [<span>2</span>, <span>5</span>, <span>7</span>, <span>11</span>, <span>12</span>]
+seen = <span>False</span>
+<span>for</span> i <span>in</span> numbers:
+  <span>if</span> i == <span>10</span>:
+    print(<span>"Found 10!"</span>)
+    seen = <span>True</span>
+<span>if</span> seen == <span>False</span>:
+  print(<span>"10 is not in the list."</span>)
+</pre>
+</td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>5.3</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Loop else template</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/loop-else">Loop else template; ch 5, video 8</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Loop else practices</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?
+<pre>n = <span>16</span>
+exp = <span>0</span>
+i = n
+<span>while</span> i &gt; <span>1</span>:
+  <span>if</span> n%<span>2</span> == <span>0</span>:
+    i = i/<span>2</span>
+    exp += <span>1</span>
+  <span>else</span>:
+    <span>break</span>
+<span>else</span>:
+  print(n,<span>"is 2 to the"</span>, exp)</pre></div>
+  <ol>
+            <li>
+                <div><code><span>16</span> <span>is</span> <span>2</span> to the <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>16</span> <span>is</span> <span>2</span> to the <span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div>no output</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?
+<pre>n = <span>7</span>
+exp = <span>0</span>
+i = n
+<span>while</span> i &gt; <span>1</span>:
+  <span>if</span> n%<span>2</span> == <span>0</span>:
+    i = i//<span>2</span>
+    exp += <span>1</span>
+  <span>else</span>:
+    <span>break</span>
+<span>else</span>:
+  print(n,<span>"is 2 to the"</span>, exp)
+</pre></div>
+  <ol>
+            <li>
+                <div>no output</div>
+                
+            </li>
+            <li>
+                <div><code><span>7</span> <span>is</span> <span>2</span> to the <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>7</span> <span>is</span> <span>2</span> to the <span>2</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?
+<pre>numbers = [<span>1</span>, <span>2</span>, <span>2</span>, <span>6</span>]
+<span>for</span> i <span>in</span> numbers:
+  <span>if</span> i &gt;= <span>5</span>:
+    print(<span>"Not all numbers are less than 5."</span>)
+    <span>break</span>
+  <span>else</span>:
+    print(i)
+    <span>continue</span>
+<span>else</span>:
+  print(<span>"all numbers are less than 5."</span>)</pre></div>
+  <ol>
+            <li>
+                <div><pre><span>1</span>
+<span>2</span>
+<span>2</span>
+<span>6</span>
+Not <span>all</span> numbers are less than <span>5.</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>1</span>
+<span>2</span>
+<span>2</span>
+Not <span>all</span> numbers are less than <span>5.</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>1</span>
+<span>2</span>
+<span>2</span>
+<span>6</span>
+<span>all</span> numbers are less than <span>5.</span>
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Sum of values less than 10</span>
+</h4>
+    <p>Write a program that, given a list, calculates the sum of all integer values less than 10. If a value greater than or equal to 10 is in the list, no output should be printed. Test the code for different values in the list.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-5-loop-else">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_06_09_Sum-of-values-less-than-10.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>5.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <p>Highlights from this chapter include:</p>
+    
+    <ul>
+    <li>A <code><span>while</span></code> loop runs a set of statements, known as the loop body, while a given condition, known as the loop expression, is true.</li>
+    <li>A <code><span>for</span></code> loop can be used to iterate over elements of a container object.</li>
+    <li>A <code><span>range</span>()</code> function generates a sequence of integers between the two numbers given a step size. </li>
+    <li>A nested loop has one or more loops within the body of another loop.</li>
+    <li>A <code><span>break</span></code> statement is used within a <code><span>for</span></code> or a <code><span>while</span></code> loop to allow the program execution to exit the loop once a given condition is triggered.</li>
+    <li>A <code><span>continue</span></code> statement allows for skipping the execution of the remainder of the loop without exiting the loop entirely.</li>
+    <li>A loop <code><span>else</span></code> statement runs after the loop's execution is completed without being interrupted by a <code><span>break</span></code> statement.</li>
+    </ul>
+    
+    <p>At this point, you should be able to write programs with loop constructs. The programming practice below ties together most topics presented in the chapter.</p>
+    
+    <div><table><thead>
+    <tr>
+    <th>Function</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code><span>range</span>(end)</code></p></td>
+    <td>Generates a sequence beginning at 0 until <pre>end</pre> with step size of 1.</td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(start, end)</code></p></td>
+    <td><p>Generates a sequence beginning at <code>start</code> until <code>end</code> with step size of 1.</p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>range</span>(start, end, s)</code></p></td>
+    <td><p>Generates a sequence beginning at <code>start</code> until <code>end</code> with the step size of <code>s</code>.</p></td>
+    </tr>
+    <tr>
+    <td><strong>Loop constructs</strong></td>
+    <td><strong>Description</strong></td>
+    </tr>
+    <tr>
+    <td><p><code><span>while</span></code> loop</p></td>
+    <td><pre>    <span># initialization</span>
+    <span>while</span> expression:
+      <span># loop body</span>
+
+    <span># statements after the loop</span></pre></td>
+    </tr>
+    <tr>
+    <td><p><code><span>for</span></code> loop</p></td>
+    <td><pre>    <span># initialization</span>
+    <span>for</span> loop_variable <span>in</span> container:
+      <span># loop body</span>
+
+    <span># statements after the loop</span></pre></td>
+    </tr>
+    <tr>
+    <td><p>Nested <code><span>while</span></code> loop</p></td>
+    <td><pre>    <span>while</span> outer_loop_expression:
+      <span># outer loop body (1)</span>
+      <span>while</span> inner_loop_expression:
+        <span># inner loop body</span>
+      <span># outer loop body (2)</span>
+
+    <span># statements after the loop</span></pre></td>
+    </tr>
+    <tr>
+    <td><p><code><span>break</span></code> statement</p></td>
+    <td><pre>    <span># initialization</span>
+    <span>while</span> loop_expression:
+      <span># loop body</span>
+      <span>if</span> break_condition:
+        <span>break</span>
+      <span># remaining body of loop</span>
+
+    <span># statements after the loop</span></pre></td>
+    </tr>
+    <tr>
+    <td><p><code><span>continue</span></code> statement</p></td>
+    <td><pre>    <span># initialization</span>
+    <span>while</span> loop_expression:
+      <span># loop body</span>
+      <span>if</span> continue_condition:
+        <span>continue</span>
+      <span># remaining body of loop</span>
+
+    <span># statements after the loop</span></pre></td>
+    </tr>
+    <tr>
+    <td><p>Loop <code><span>else</span></code> statement</p></td>
+    <td><pre>    <span># initialization</span>
+    <span>for</span> loop_expression:
+      <span># loop body</span>
+      <span>if</span> break_condition:
+        <span>break</span>
+      <span># remaining body of loop</span>
+    <span>else</span>:
+      <span># loop else statement</span>
+    
+    <span># statements after the loop</span></pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>5.4</span>
+  <span> </span>
+<span>Chapter 5 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Prime numbers</span>
+</h4>
+    <p>Write a program that takes in a positive integer number (<code>N</code>) and prints out the first <code>N</code> prime numbers on separate lines.</p>
+     <p>Note: A prime number is a number that is not divisible by any positive number larger than 1. To check whether a <code>number</code> is prime, the condition of <code>number % i != <span>0</span></code> can be checked for <code>i</code> greater than <code><span>1</span></code> and less than <code>number</code>.</p>
+    <p>Ex: if <code>N = <span>6</span></code>, the output is:</p>
+    <pre>    2
+    3
+    5
+    7
+    11
+    13</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/5-6-chapter-summary">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch5/CodeRunner_05_07_10_Prime-numbers.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

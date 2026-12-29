@@ -1,0 +1,2486 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 6 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 6</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 6 audio</h2><p>py-ch06-6-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ZUrbrzYCDO9iK5rymyEKuj9F-zmpDOS5"></audio><p>py-ch06-6-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1YvRUBHS1EsWaxwKr9U-MpDdp7vQzyNFe"></audio><p>py-ch06-6-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1MLAy8JXQQBe3FNValR7sS7VQ1xO9-CBW"></audio><p>py-ch06-6-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1r6ePnb1Sgtrcvx-r_6W9dPMZdYdboucf"></audio><p>py-ch06-6-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1gS8CIza2z07PlPIXAoGljxvsfdTFgxgZ"></audio><p>py-ch06-6-6-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=12KEAAw5f3w9r5dyduvguV5wxy3ygot4T"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e85ab463263536e291c823f0511882416053603e" alt="overhead view of arcade games with people playing the games" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>6.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "IMG_3037", by Jay Roc/Flickr, Public Domain</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>6.1</span>
+    <span> </span>
+    <span>Defining functions</span>
+  
+</li>
+<li>
+  
+    <span>6.2</span>
+    <span> </span>
+    <span>Control flow</span>
+  
+</li>
+<li>
+  
+    <span>6.3</span>
+    <span> </span>
+    <span>Variable scope</span>
+  
+</li>
+<li>
+  
+    <span>6.4</span>
+    <span> </span>
+    <span>Parameters</span>
+  
+</li>
+<li>
+  
+    <span>6.5</span>
+    <span> </span>
+    <span>Return values</span>
+  
+</li>
+<li>
+  
+    <span>6.6</span>
+    <span> </span>
+    <span>Keyword arguments</span>
+  
+</li>
+<li>
+  
+    <span>6.7</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>Functions are the next step toward creating optimized code as a software developer. If the same block of code is reused repeatedly, a function allows the programmer to write the block of code once, name the block, and use the code as many times as needed by calling the block by name. Functions can read in values and return values to perform tasks, including complex calculations.</p><p>Like branching statements discussed in the Decisions chapter, functions allow different paths of execution through a program, and this chapter discusses control flow and the scope of variables in more detail.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>6.1</span>
+<span> </span>
+<span>Defining functions</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify function calls in a program.</li>
+    <li>Define a parameterless function that outputs strings.</li>
+    <li>Describe benefits of using functions.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Calling a function</h3>
+    <p>Throughout the book, functions have been called to perform tasks. Ex: <code>print()</code> prints values, and <code>sqrt()</code> calculates the square root. A <span>function</span> is a named, reusable block of code that performs a task when called.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Simple math program</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/simple-math">Example: Simple math program; ch 6, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Identifying function calls</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which line has a function call?
+<table><tbody><tr><td><div>1</div></td><td>input_num = <span>14</span></td></tr><tr><td><div>2</div></td><td>offset_num = input_num - <span>10</span></td></tr><tr><td><div>3</div></td><td>print(offset_num)</td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>line 1</div>
+                
+            </li>
+            <li>
+                <div>line 2</div>
+                
+            </li>
+            <li>
+                <div>line 3</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>How many times is print() called?
+<pre>print(<span>"Please log in"</span>)
+username = <span>input</span>(<span>"Username:"</span>)
+password = <span>input</span>(<span>"Password:"</span>)
+print(<span>"Login successful"</span>)
+print(<span>"Welcome,"</span>, username)
+</pre></div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>How many function calls are there?
+<pre><span># Use float() to convert input for area calculation</span>
+width = <span>float</span>(<span>input</span>(<span>"Enter width:"</span>))
+height = <span>float</span>(<span>input</span>(<span>"Enter height:"</span>))
+print(<span>"Area is"</span>, width*height)
+</pre></div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            <li>
+                <div>6</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Defining a function</h3>
+    <p>A function is defined using the <span>def</span> keyword. The first line contains <code><span><span>def</span></span></code> followed by the function name (in snake case), parentheses (with any parameters—discussed later), and a colon. The indented body begins with a documentation string describing the function's task and contains the function statements. A function must be defined before the function is called.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Welcome message function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/welcome-message">Example: Welcome message function; ch 6, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Defining functions</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What's wrong with the first line of the function definition?
+<pre><span><span>def</span> <span>water_plant</span>:</span>
+</pre></div>
+  <ol>
+            <li>
+                <div>A docstring should go after the colon.</div>
+                
+            </li>
+            <li>
+                <div>Parentheses should go after <code>water_plant</code>.</div>
+                
+            </li>
+            <li>
+                <div><code><span><span>def</span></span></code> should be <code>define</code> before <code>water_plant</code>.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?
+<pre><span><span>def</span> <span>print_phone_num</span>():</span>
+  print(<span>"Phone: ("</span>, <span>864</span>, <span>")"</span>, <span>555</span>, <span>"-"</span>, 0199)
+
+print(<span>"User info:"</span>)
+print_phone_num()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Phone: ( <span>864</span> ) <span>555</span> - <span>1000</span></code> <br/>
+<code>User info:</code><br/>
+<code>Phone: ( <span>864</span> ) <span>555</span> - <span>1000</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>User info:</code></div>
+                
+            </li>
+            <li>
+                <div><code>User info:</code> <br/>
+<code>Phone: ( <span>864</span> ) <span>555</span> - <span>1000</span></code>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which statement calls a function named <code>print_pc_specs()</code>?</div>
+  <ol>
+            <li>
+                <div><code>print_pc_specs</code></div>
+                
+            </li>
+            <li>
+                <div><code>print_pc_specs()</code></div>
+                
+            </li>
+            <li>
+                <div><code>print_pc_specs():</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Which is an appropriate name for a function that calculates a user's taxes?</div>
+  <ol>
+            <li>
+                <div><code>calc_tax</code></div>
+                
+            </li>
+            <li>
+                <div><code>calculate user tax</code></div>
+                
+            </li>
+            <li>
+                <div><code>c_t</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Benefits of functions</h3>
+    <p>A function promotes modularity by putting code statements related to a single task in a separate group. The body of a function can be executed repeatedly with multiple function calls, so a function promotes reusability. Modular, reusable code is easier to modify and is shareable among programmers to avoid reinventing the wheel.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Improving a program with a function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/improving-with-functions">Improving a program with a function; ch 6, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Improving programs with functions</span>
+</h4>
+    <p>Consider the code above.</p>
+    <div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>If the points were changed from floats to integers, how many statements would need to be changed in the original and revised programs respectively?</div>
+  <ol>
+            <li>
+                <div>3, 1</div>
+                
+            </li>
+            <li>
+                <div>4, 4</div>
+                
+            </li>
+            <li>
+                <div>12, 4</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>How many times can <code>calc_distance()</code> be called?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>many</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Cinema concession stand</span>
+</h4>
+    <p>Write a function, <code>concessions()</code>, that prints the food and drink options at a cinema.</p>
+    <p>Given:</p>
+    <pre>    concessions()</pre>
+    <p>The output is:</p>
+    <pre>    Food/Drink Options:
+    Popcorn: $<span>8</span>-<span>10</span>
+    Candy: $<span>3</span>-<span>5</span>
+    Soft drink: $<span>5</span>-<span>7</span></pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-1-defining-functions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_02_01_Cinema-concession-stand.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Terms and conditions prompt</span>
+</h4>
+    <p>Write a function, <code>terms()</code>, that asks the user to accept the terms and conditions, reads in <code>Y/N</code>, and outputs a response. In the main program, read in the number of users and call <code>terms()</code> for each user.</p>
+    <p>Given inputs <code><span>1</span></code> and <code><span>"Y"</span></code>, the output is:</p>
+    <pre>    Do you accept the terms and conditions?
+    Y
+    Thank you for accepting.</pre>
+    <p>Given inputs <code><span>2</span></code>, <code><span>"N"</span></code>, and <code><span>"Y"</span></code>, the output is:</p>
+    <pre>    Do you accept the terms and conditions?
+    N
+    Have a good day.
+    Do you accept the terms and conditions?
+    Y
+    Thank you for accepting.</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-1-defining-functions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_02_02_Terms-and-conditions-prompt.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>6.2</span>
+<span> </span>
+<span>Control flow</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify the control flow of a program.</li>
+    <li>Describe how control flow moves between statements and function calls.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Control flow and functions</h3>
+    <p><span>Control flow</span> is the sequence of program execution. A program's control flow begins at the main program but rarely follows a strict sequence. Ex: Control flow skips over lines when a conditional statement isn't executed.</p>
+    <p>When execution reaches a function call, control flow moves to where the function is defined and executes the function statements. Then, control flow moves back to where the function was called and continues the sequence.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Calling a brunch menu function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/brunch-menu">Calling a brunch menu function; ch 6, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Following the control flow</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which line is executed first?
+<table><tbody><tr><td><div>1</div></td><td><span><span>def</span> <span>park_greet</span>():</span></td></tr><tr><td><div>2</div></td><td>  <span>"""Output greeting."""</span></td></tr><tr><td><div>3</div></td><td>  print(<span>"Welcome. Open sunrise to sunset."</span>)</td></tr><tr><td><div>4</div></td><td> </td></tr><tr><td><div>5</div></td><td>car_count = <span>1</span></td></tr><tr><td><div>6</div></td><td>park_greet()</td></tr><tr><td><div>7</div></td><td><span>if</span> car_count &gt; <span>50</span>:</td></tr><tr><td><div>8</div></td><td>  <span># Direct to extra parking lot</span></td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Control flow moves to line 9, and <code>park_greet()</code> is called. Which line does control flow move to next?
+<table><tbody><tr><td><div>1</div></td><td><span><span>def</span> <span>extra_lot</span>():</span></td></tr><tr><td><div>2</div></td><td>  <span># Function definition</span></td></tr><tr><td><div>3</div></td><td> </td></tr><tr><td><div>4</div></td><td><span><span>def</span> <span>park_greet</span>():</span></td></tr><tr><td><div>5</div></td><td>  <span>"""Output greeting."""</span></td></tr><tr><td><div>6</div></td><td>  print(<span>"Welcome. Open sunrise to sunset."</span>)</td></tr><tr><td><div>7</div></td><td> </td></tr><tr><td><div>8</div></td><td>car_count = <span>1</span></td></tr><tr><td><div>9</div></td><td>park_greet()</td></tr><tr><td><div>10</div></td><td><span>if</span> car_count &gt; <span>50</span>:</td></tr><tr><td><div>11</div></td><td>  extra_lot()</td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>10</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Control flow moves to line 12, and <code>extra_lot()</code> is called. Which line does control flow move to after line 3 is executed?
+<table><tbody><tr><td><div>1</div></td><td><span><span>def</span> <span>extra_lot</span>():</span></td></tr><tr><td><div>2</div></td><td>  <span>"""Output extra parking lot info."""</span></td></tr><tr><td><div>3</div></td><td>  print(<span>"Take the second right to park."</span>)</td></tr><tr><td><div>4</div></td><td> </td></tr><tr><td><div>5</div></td><td><span><span>def</span> <span>park_greet</span>():</span></td></tr><tr><td><div>6</div></td><td>  <span>"""Output greeting."""</span></td></tr><tr><td><div>7</div></td><td>  print(<span>"Welcome. Open sunrise to sunset."</span>)</td></tr><tr><td><div>8</div></td><td> </td></tr><tr><td><div>9</div></td><td>car_count = <span>1</span></td></tr><tr><td><div>10</div></td><td>park_greet()</td></tr><tr><td><div>11</div></td><td><span>if</span> car_count &gt; <span>50</span>:</td></tr><tr><td><div>12</div></td><td>  extra_lot()</td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>5</div>
+                
+            </li>
+            <li>
+                <div>8</div>
+                
+            </li>
+            <li>
+                <div>12</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?
+<pre><span><span>def</span> <span>park_greet</span>():</span>
+  <span>"""Output greeting."""</span>
+  print(<span>"Welcome to the park"</span>)
+print(<span>"Open sunrise to sunset"</span>)
+
+park_greet()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Welcome to the park</code></div>
+                
+            </li>
+            <li>
+                <div><code>Welcome to the park</code> <br/>
+<code>Open sunrise to sunset</code></div>
+                
+            </li>
+            <li>
+                <div><code>Open sunrise to sunset</code> <br/>
+<code>Welcome to the park</code>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Functions calling functions</h3>
+    <p>Functions frequently call other functions to keep the modularity of each function performing one task. Ex: A function that calculates an order total may call a function that calculates sales tax. When a function called from another function finishes execution, control flow returns to the calling function.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example: Book club email messages</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/email-messages">Example: Book club email messages; ch 6, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Functions calling functions</span>
+</h4>
+    <p>Consider the book club example above.</p>
+    <div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>How many function calls occur during the execution of the program?</div>
+  <ol>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>6</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>When line 3 is reached and executed, which line does control flow return to?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>11</div>
+                
+            </li>
+            <li>
+                <div>16</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Updated terms and conditions prompt</span>
+</h4>
+    <p>Write an updated function, <code>terms()</code>, that asks the user to accept the terms and conditions, reads in <code>Y/N</code>, and outputs a response by calling <code>accepted()</code> or <code>rejected()</code>.  <code>accepted()</code> prints <code><span>"Thank you for accepting the terms."</span></code> and <code>rejected()</code> prints <code><span>"You have rejected the terms. Thank you."</span></code>.</p>
+    <p>Given inputs <code><span>2</span></code>, <code><span>"Y"</span></code> and <code><span>"N"</span></code>, the output is:</p>
+    <pre>    Do you accept the terms and conditions?
+    Y
+    Thank you for accepting the terms.</pre>
+    <p>Given a function call to <code>terms()</code> and input <code><span>"N"</span></code>, the output is:</p>
+    <pre>    Do you accept the terms and conditions?
+    N
+    You have rejected the terms. Thank you.</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-2-control-flow">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_03_03_Updated-terms-and-conditions-prompt.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Laundromat information</span>
+</h4>
+    <p>Write a program that uses three functions to print information about a laundromat, Liam's Laundry:</p>
+    <ul>
+    <li><code>laundromat_info()</code>: Prints the name, Liam's Laundry, and hours of operation, 7a - 11p,  and calls <code>washers_open()</code> and <code>dryers_open()</code></li>
+    <li><code>washers_open()</code>: Reads an integer, assigns <code>washer_count</code> with the value, and prints <code>washer_count</code></li>
+    <li><code>dryers_open()</code>: Reads an integer, assigns <code>dryer_count</code> with the value, and prints <code>dryer_count</code></li>
+    </ul>
+    <p>The main program should just call <code>laundromat_info()</code>.</p>
+    <p>Given inputs <code><span>50</span></code> and <code><span>40</span></code>, the output is:</p>
+    <pre>    Liam's Laundry
+    7a - 11p
+     Open washers: 50
+     Open dryers: 40</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-2-control-flow">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_03_04_Laundromat-information.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>6.3</span>
+<span> </span>
+<span>Variable scope</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify the scope of a program's variables.</li>
+    <li>Discuss the impact of a variable's scope.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Global scope</h3>
+    <p>A variable's <span>scope</span> is the part of a program where the variable can be accessed. A variable created outside of a function has <span>global scope</span> and can be accessed anywhere in the program. A Python program begins in global scope, and the global scope lasts for the entire program execution.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Global variables in a program with a function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/global-variables">Global variables in a program with a function; ch 6, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Global variables</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which variables are global?
+<pre>num = <span>float</span>(<span>input</span>())
+num_sq = num * num
+print(num, <span>"squared is"</span>, num_sq)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>num</code> only</div>
+                
+            </li>
+            <li>
+                <div><code>num_sq</code> only</div>
+                
+            </li>
+            <li>
+                <div><code>num</code> and <code>num_sq</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which variables have global scope?
+<pre><span><span>def</span> <span>print_square</span>():</span>
+  num_sq = num * num
+  print(num, <span>"squared is"</span>, num_sq)
+
+num = <span>float</span>(<span>input</span>())
+print_square()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>num</code> only</div>
+                
+            </li>
+            <li>
+                <div><code>num_sq</code> only</div>
+                
+            </li>
+            <li>
+                <div><code>num</code> and <code>num_sq</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which functions can access <code>num</code>?
+<pre><span><span>def</span> <span>print_double</span>():</span>
+  num_d = num * <span>2</span>
+  print(num, <span>"doubled is"</span>, num_d)
+
+<span><span>def</span> <span>print_square</span>():</span>
+  num_sq = num * num
+  print(num, <span>"squared is"</span>, num_sq)
+
+num = <span>float</span>(<span>input</span>())
+print_double()
+print_square()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>print_double()</code></div>
+                
+            </li>
+            <li>
+                <div><code>print_square()</code></div>
+                
+            </li>
+            <li>
+                <div><code>print_double()</code> and <code>print_square()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Local scope</h3>
+    <p>A variable created within a function has <span>local scope</span> and only exists within the function. A local variable cannot be accessed outside of the function in which the variable was created. After a function finishes executing, the function's local variables no longer exist.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Global and local variables in a program with a function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/global-and-local-variables">Global and local variables in a program with a function; ch 6, video 7</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Local variables</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which variables are local?
+<pre><span><span>def</span> <span>print_time</span>():</span>
+  out_str = <span>"Time is "</span> + <span>str</span>(hour) + <span>":"</span> + <span>str</span>(<span>min</span>)
+  print(out_str)
+
+hour = <span>int</span>(<span>input</span>())
+<span>min</span> = <span>int</span>(<span>input</span>())
+print_time()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>hour</code> and <code><span>min</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>out_str</code></div>
+                
+            </li>
+            <li>
+                <div><code>hour</code>, <code><span>min</span></code>, and <code>out_str</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which variables are local?
+<pre><span><span>def</span> <span>print_greeting</span>():</span>
+  print(out_str)
+
+hour = <span>int</span>(<span>input</span>())
+<span>min</span> = <span>int</span>(<span>input</span>())
+<span>if</span> hour &lt; <span>12</span>:
+  out_str = <span>"Good morning"</span>
+<span>else</span>:
+  out_str = <span>"Good day"</span>
+print_greeting()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>hour</code> and <code><span>min</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>out_str</code></div>
+                
+            </li>
+            <li>
+                <div>none</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which functions directly access <code>out_str</code>?
+<pre><span><span>def</span> <span>print_greeting</span>():</span>
+  print(<span>"Good day,"</span>)
+  print_time()
+
+<span><span>def</span> <span>print_time</span>():</span>
+  out_str = <span>"Time is "</span> + <span>str</span>(hour) + <span>":"</span> + <span>str</span>(<span>min</span>)
+  print(out_str)
+
+hour = <span>int</span>(<span>input</span>())
+<span>min</span> = <span>int</span>(<span>input</span>())
+print_greeting()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>print_greeting()</code></div>
+                
+            </li>
+            <li>
+                <div><code>print_time()</code></div>
+                
+            </li>
+            <li>
+                <div><code>print_greeting()</code> and <code>print_time()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using local and global variables together</h3>
+    <p>Python allows global and local variables to have the same name, which can lead to unexpected program behavior. A function treats a variable edited within the function as a local variable unless told otherwise. To edit a global variable inside a function, the variable must be declared with the <code><span>global</span></code> keyword.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Editing global variables in a program with a function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/editing-global-variables">Editing global variables in a program with a function; ch 6, video 8</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using both local and global variables</span>
+</h4>
+    <p>Consider the following variations on the example program with the input <code><span>9</span></code>.</p>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?
+<pre><span><span>def</span> <span>update_hour</span>():</span>
+  tmp = hour
+  <span>if</span> is_dst:
+    tmp += <span>1</span>
+  <span>else</span>:
+    tmp -= <span>1</span>
+
+is_dst = <span>True</span>
+hour = <span>int</span>(<span>input</span>(<span>"Enter hour: "</span>))
+update_hour()
+print(<span>"New hour:"</span>, hour)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>New hour: <span>9</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>New hour: <span>10</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?<br/>
+<pre><span><span>def</span> <span>update_hour</span>():</span>
+  new_hour = hour
+  <span>if</span> is_dst:
+    new_hour += <span>1</span>
+  <span>else</span>:
+    new_hour -= <span>1</span>
+
+is_dst = <span>True</span>
+hour = <span>int</span>(<span>input</span>(<span>"Enter hour: "</span>))
+update_hour()
+print(<span>"New hour:"</span>, new_hour)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>New hour: <span>9</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>New hour: <span>10</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?
+<pre><span><span>def</span> <span>update_hour</span>():</span>
+  <span>global</span> new_hour
+  new_hour = hour
+  <span>if</span> is_dst:
+    new_hour += <span>1</span>
+  <span>else</span>:
+    new_hour -= <span>1</span>
+
+is_dst = <span>True</span>
+hour = <span>int</span>(<span>input</span>(<span>"Enter hour: "</span>))
+update_hour()
+print(<span>"New hour:"</span>, new_hour)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>New hour: <span>9</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>New hour: <span>10</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Benefits of limiting scope</span>
+</h3></header><section>
+<div>
+    <p>A programmer might ask, "Why not just make all variables global variables to avoid access errors?" Making every variable global can make a program messy. Ex: A programmer debugging a large program discovers a variable has the wrong value. If the whole program can modify the variable, then the bug could be anywhere in the large program. Limiting a variable's scope to only what's necessary and restricting global variable use make a program easier to debug, maintain, and update.</p></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Battle royale game launch</span>
+</h4>
+    <p>Write a program that reads in a selected game mode and calls one of two functions to launch the game. If the input is <code><span>"br"</span></code>, call <code>battle_royale()</code>. Otherwise, call <code>practice()</code>.</p>
+    <p><code>battle_royale()</code>:</p>
+    <ul>
+    <li>Reads in the number of players.</li>
+    <li>Computes the number of teammates still needed. A full team is 3 players.</li>
+    <li>Calls the function <code>find_teammates()</code> with the calculated number.</li>
+    <li>Prints <code><span>"Match starting . . ."</span></code>.</li>
+    </ul>
+    <p><code>practice()</code>:</p>
+    <ul>
+    <li>Reads in a string representing the desired map.</li>
+    <li>Prints <code><span>"Launching practice on [desired map]"</span></code>.</li>
+    </ul>
+    <p>Note: <code>find_teammates()</code> is provided and does not need to be edited.</p>
+    <p>Given input:</p>
+    <pre>    br
+    1</pre>
+    <p>The output is:</p>
+    <pre>    Finding 2 players...
+    Match starting...</pre>
+    <p>Given input:</p>
+    <pre>    p
+    Queen's Canyon</pre>
+    <p>The output is:</p>
+    <pre>    Launching practice on Queen's Canyon</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-3-variable-scope">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_04_05_Battle-royale-game-launch.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>6.4</span>
+<span> </span>
+<span>Parameters</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify a function's arguments and parameters.</li>
+    <li>Describe how mutability affects how a function can modify arguments.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Arguments and parameters</h3>
+    <p>What if a programmer wants to write a function that prints the contents of a list? Good practice is to pass values directly to a function rather than relying on global variables. A function <span>argument</span> is a value passed as input during a function call. A function <span>parameter</span> is a variable representing the input in the function definition. Note: The terms "argument" and "parameter" are sometimes used interchangeably in conversation and documentation.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Global and local variables in a program with a function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/more-global-and-local-variables">More global and local variables in a program with a function; ch 6, video 9</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Arguments and parameters</span>
+</h4>
+    <p>Consider the following:</p>
+    <table><tbody><tr><td><div>1</div></td><td><span><span>def</span> <span>print_welcome</span>(<span>name</span>):</span></td></tr><tr><td><div>2</div></td><td>      print(<span>f"Welcome <span>{name}</span>!"</span>)</td></tr><tr><td><div>3</div></td><td> </td></tr><tr><td><div>4</div></td><td>    username = <span>int</span>(<span>input</span>(<span>"Enter new username: "</span>))</td></tr><tr><td><div>5</div></td><td>    print_welcome(username)</td></tr></tbody></table>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which is an argument?</div>
+  <ol>
+            <li>
+                <div><code>name</code></div>
+                
+            </li>
+            <li>
+                <div><code>username</code></div>
+                
+            </li>
+            <li>
+                <div><code>name</code> and <code>username</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a parameter?</div>
+  <ol>
+            <li>
+                <div><code>name</code></div>
+                
+            </li>
+            <li>
+                <div><code>username</code></div>
+                
+            </li>
+            <li>
+                <div><code>name</code> and <code>username</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the scope of <code>name</code>?</div>
+  <ol>
+            <li>
+                <div><code>print_welcome()</code> only</div>
+                
+            </li>
+            <li>
+                <div>whole program</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What would happen if <code>username</code> was changed to <code>name</code> on lines 4 and 5?</div>
+  <ol>
+            <li>
+                <div>same output</div>
+                
+            </li>
+            <li>
+                <div>error/wrong output</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Multiple arguments and parameters</h3>
+    <p>Functions can have multiple parameters. Ex: A function uses two parameters, length and width, to compute the square footage of a room. Function calls must use the correct order and number of arguments to avoid undesired behavior and errors (unless using optional or keyword arguments as discussed later).</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>6.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Using multiple arguments in a function call</h4>
+    <pre>    <span><span>def</span> <span>print_div</span>(<span>op_1, op_2</span>):</span>
+      <span>""" Prints division operation """</span>
+      print(<span>f"<span>{op_1}</span>/<span>{op_2}</span> = <span>{op_1/op_2}</span>"</span>)
+
+    num_1 = <span>6</span>
+    num_2 = <span>3</span>
+    print_div(num_1, num_2) <span># Prints "6/3 = 2.0"</span>
+    print_div(num_2, num_1) <span># Prints "3/6 = 0.5"</span>
+    print_div(num_1) <span># Error: Missing argument: op_2</span></pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Multiple arguments and parameters</span>
+</h4>
+    <p>Consider the following:</p>
+    <pre>    <span><span>def</span> <span>calc_distance</span>(<span>x1, y1, x2, y2</span>):</span>
+      dist = math.sqrt((x2-x1)**<span>2</span> + (y2-y1)**<span>2</span>)
+      print(dist)
+
+    p1_x =<span>int</span>(<span>input</span>(<span>"Enter point 1's x: "</span>))
+    p1_y =<span>int</span>(<span>input</span>(<span>"Enter point 1's y: "</span>))
+    p2_x =<span>int</span>(<span>input</span>(<span>"Enter point 2's x: "</span>))
+    p2_y =<span>int</span>(<span>input</span>(<span>"Enter point 2's y: "</span>))
+    calc_distance(p1_x, p1_y, p2_x, p2_y)</pre>
+    <div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which is an argument?</div>
+  <ol>
+            <li>
+                <div><code>p1_x</code></div>
+                
+            </li>
+            <li>
+                <div><code>x1</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a parameter?</div>
+  <ol>
+            <li>
+                <div><code>p1_y</code></div>
+                
+            </li>
+            <li>
+                <div><code>y1</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the value of <code>x2</code> for the function call, <code>calc_distance(<span>2</span>, <span>4</span>, <span>3</span>, <span>6</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>6</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Modifying arguments and mutability</h3>
+    <p>In Python, a variable is a name that refers to an object stored in memory, aka an object reference, so Python uses a <span>pass-by-object-reference</span> system. If an argument is changed in a function, the changes are kept or lost depending on the object's mutability. A <span>mutable</span> object can be modified after creation. A function's changes to the object then appear outside the function. An <span>immutable</span> object cannot be modified after creation. So a function must make a local copy to modify, and the local copy's changes don't appear outside the function.</p>
+    <p>Programmers should be cautious of modifying function arguments as these side effects can make programs difficult to debug and maintain.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>6.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Converting temperatures</h4>
+    <p>What are the values of <code>weekend_temps</code> and <code><span>type</span></code> after <code>convert_temps()</code> finishes?</p>
+    <pre>    <span><span>def</span> <span>convert_temps</span>(<span>temps, unit</span>):</span>
+      <span>if</span> unit == <span>"F"</span>:
+        <span>for</span> i <span>in</span> <span>range</span>(<span>len</span>(temps)):
+          temps[i] = (temps[i]-<span>32</span>) * <span>5</span>/<span>9</span>
+        unit = <span>"C"</span>
+      <span>else</span>:
+        <span>for</span> i <span>in</span> <span>range</span>(<span>len</span>(temps)):
+          temps[i] = (temps[i]*<span>9</span>/<span>5</span>) + <span>32</span>
+        unit = <span>"F"</span>
+
+    <span># Weekend temperatures in Fahrenheit.</span>
+    wknd_temps = [<span>49.0</span>, <span>51.0</span>, <span>44.0</span>]
+    deg_sign = <span>u"\N{DEGREE SIGN}"</span> <span># Unicode</span>
+    metric = <span>"F"</span>
+
+    <span># Convert from Fahrenheit to Celsius.</span>
+    convert_temps(wknd_temps, metric)
+    <span>for</span> temp <span>in</span> wknd_temps:
+      print(<span>f"<span>{temp:<span>.2</span>f}</span><span>{deg_sign}</span><span>{metric}</span>"</span>, end=<span>" "</span>)</pre>
+    <p>The output is <code><span>9.44</span>°F <span>10.56</span>°F <span>6.67</span>°F</code>. <code><span>type</span></code> was changed to <code><span>"C"</span></code> in the function but didn't keep the change outside of the function. Why is the list argument change kept and not the string argument change? (Hint: A list is mutable. A string is immutable.)</p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Exploring a faulty function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/faulty-function">Exploring a faulty function; ch 6, video 10</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Mutability and function arguments</span>
+</h4>
+    <div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>In <code>convert_temps()</code>, <code>wknd_temps</code> and <code>temps</code> refer to ________ in memory.</div>
+  <ol>
+            <li>
+                <div>the same object</div>
+                
+            </li>
+            <li>
+                <div>different objects</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>After <code>unit</code> is assigned with <code><span>"C"</span></code>, <code>metric</code> and <code>unit</code> refer to ________ in memory.</div>
+  <ol>
+            <li>
+                <div>the same object</div>
+                
+            </li>
+            <li>
+                <div>different objects</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>10<span>. </span>
+
+<div>
+  
+  
+  <div><code>deg_sign</code> is a string whose value cannot change once created. <code>deg_sign</code> is ________.</div>
+  <ol>
+            <li>
+                <div>immutable</div>
+                
+            </li>
+            <li>
+                <div>mutable</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>11<span>. </span>
+
+<div>
+  
+  
+  <div>On line 16, <code>unit</code> ________.</div>
+  <ol>
+            <li>
+                <div>refers to an object with the value <code><span>"C"</span></code></div>
+                
+            </li>
+            <li>
+                <div>does not exist</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Printing right triangle area</span>
+</h4>
+    <p>Write a function, <code>print_area()</code>, that takes in the base and height of a right triangle and prints the triangle's area. The area of a right triangle is <math><semantics><mrow><mrow><mfrac><mrow><mi>b</mi><mi>h</mi></mrow><mn>2</mn></mfrac></mrow></mrow><annotation-xml><mrow><mfrac><mrow><mi>b</mi><mi>h</mi></mrow><mn>2</mn></mfrac></mrow></annotation-xml></semantics></math>, where b is the base and h is the height.</p>
+    <p>Given input:</p>
+    <pre>    3
+    4</pre>
+    <p>The output is:</p>
+    <pre>    Triangle area: 6.0</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-4-parameters">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_05_06_Printing-right-triangle-area.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Curving scores</span>
+</h4>
+    <p>Write a function, <code>print_scores()</code>, that takes in a list of test scores and a number representing how many points to add. For each score, print the original score and the sum of the score and bonus. Make sure not to change the list.</p>
+    <p>Given function call:</p>
+    <pre>    print_scores([<span>67</span>, <span>68</span>, <span>72</span>, <span>71</span>, <span>69</span>], <span>10</span>)</pre>
+    <p>The output is:</p>
+    <pre>    67 would be updated to 77
+    68 would be updated to 78
+    72 would be updated to 82
+    71 would be updated to 81
+    69 would be updated to 79</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-4-parameters">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_05_07_Curving-scores.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>6.5</span>
+<span> </span>
+<span>Return values</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify a function's return value.</li>
+    <li>Employ return statements in functions to return values.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Returning from a function</h3>
+    <p>When a function finishes, the function returns and provides a result to the calling code. A <span>return statement</span> finishes the function execution and can specify a value to return to the function's caller. Functions introduced so far have not had a <code><span>return</span></code> statement, which is the same as returning <code><span>None</span></code>, representing no value.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Returning a value from a function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/returning-value-from-function">Returning a value from a function; ch 6, video 11</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using return statements</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is returned by <code>calc_mpg(miles, gallons)</code>?
+<pre><span><span>def</span> <span>calc_mpg</span>(<span>miles, gallons</span>):</span>
+  mpg = miles/gallons
+  <span>return</span> mpg
+</pre></div>
+  <ol>
+            <li>
+                <div><code>mpg</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>None</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is returned by <code>calc_sqft()</code>?
+<pre><span><span>def</span> <span>calc_sqft</span>(<span>length, width</span>):</span>
+  sqft = length * width
+  <span>return</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>sqft</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>None</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the difference between <code>hw_1()</code> and <code>hw_2()</code>?
+<pre><span><span>def</span> <span>hw_1</span>():</span>
+  print(<span>"Hello world!"</span>)
+  <span>return</span>
+
+<span><span>def</span> <span>hw_2</span>():</span>
+  print(<span>"Hello world!"</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>hw_1()</code> returns a string, <code>hw_2()</code> does not</div>
+                
+            </li>
+            <li>
+                <div><code>hw_1()</code> returns <code><span>None</span></code>, <code>hw_2()</code> does not</div>
+                
+            </li>
+            <li>
+                <div>no difference</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using multiple return statements</h3>
+    <p>Functions that have multiple execution paths may use multiple <code><span>return</span></code> statements. Ex: A function with an <code><span>if</span>-<span>else</span></code> statement may have two <code><span>return</span></code> statements for each branch. <code>Return</code> statements always end the function and return control flow to the calling code.</p>
+    <p>In the table below, <code>calc_mpg()</code> takes in miles driven and gallons of gas used and calculates a car's miles per gallon. <code>calc_mpg()</code> checks if gallons is <code><span>0</span></code> (to avoid division by 0), and if so, returns <code>-<span>1</span></code>, a value often used to indicate a problem.</p>
+<div><table><tbody>
+<tr>
+<td>
+<pre><span><span>def</span> <span>calc_mpg</span>(<span>miles, gallons</span>):</span>
+  <span>if</span> gallons &gt; <span>0</span>:
+    mpg = miles/gallons
+    <span>return</span> mpg
+  <span>else</span>:
+    print(<span>"Gallons can't be 0"</span>)
+    <span>return</span> -<span>1</span>
+    
+car_1_mpg = calc_mpg(<span>448</span>, <span>16</span>)
+print(<span>"Car 1's mpg is"</span>, car_1_mpg)
+car_2_mpg = calc_mpg(<span>300</span>, <span>0</span>)
+print(<span>"Car 2's mpg is"</span>, car_2_mpg)
+</pre></td>
+<td><pre>Car 1's mpg is 28.0
+Gallons can't be 0
+Car 2's mpg is -1
+</pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>6.1</span>
+  <span> </span>
+<span>Calculating miles-per-gallon and checking for division by zero.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Multiple return statements</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What does <code>yarn_weight(<span>3</span>)</code> return?
+<pre><span><span>def</span> <span>yarn_weight</span>(<span>num</span>):</span>
+  <span>if</span> num == <span>0</span>:
+    <span>return</span> <span>"lace"</span>
+  <span>elif</span> num == <span>1</span>:
+    <span>return</span> <span>"sock"</span>
+  <span>elif</span> num == <span>2</span>:
+    <span>return</span> <span>"sport"</span>
+  <span>elif</span> num == <span>3</span>:
+    <span>return</span> <span>"dk"</span>
+  <span>elif</span> num == <span>4</span>:
+    <span>return</span> <span>"worsted"</span>
+  <span>elif</span> num == <span>5</span>:
+    <span>return</span> <span>"bulky"</span>
+  <span>else</span>:
+    <span>return</span> <span>"super bulky"</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>"lace"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"dk"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"super bulky"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output?
+<pre><span><span>def</span> <span>inc_volume</span>(<span>level, <span>max</span></span>):</span>
+  <span>if</span> level &lt; <span>max</span>:
+    <span>return</span> level
+    level += <span>1</span>
+  <span>else</span>:
+    <span>return</span> level
+
+vol1 = inc_volume(<span>9</span>, <span>10</span>)
+print(vol1)
+vol2 = inc_volume(<span>10</span>, <span>10</span>)
+print(vol2)
+</pre></div>
+  <ol>
+            <li>
+                <div><pre><span>9</span>
+<span>10</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>10</span>
+<span>10</span>
+</pre>
+</div>
+                
+            </li>
+            <li>
+                <div><pre><span>10</span>
+<span>11</span>
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using functions as values</h3>
+    <p>Functions are objects that evaluate to values, so function calls can be used in expressions. A function call can be combined with other function calls, variables, and literals as long as the return value is compatible with the operation.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using function calls in expressions</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/function-calls-in-expressions">Using function calls in expression; ch 6, video 12</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using function values</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the updated value of <code>bill</code>?
+<pre><span><span>def</span> <span>tax</span>(<span>total</span>):</span>
+  <span>return</span> <span>.06</span> * total
+
+<span><span>def</span> <span>auto_tip</span>(<span>total</span>):</span>
+  <span>return</span> <span>.2</span> * total
+
+bill = <span>100.0</span>
+bill += tax(bill) + auto_tip(bill)
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>26.0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>126.0</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code>val2</code>?
+<pre><span><span>def</span> <span>sq</span>(<span>num</span>):</span>
+  <span>return</span> num * num
+
+<span><span>def</span> <span>offset</span>(<span>num</span>):</span>
+  <span>return</span> num - <span>2</span>
+
+val = <span>5</span>
+val2 = sq(offset(val))
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>9</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>23</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Estimated days alive</span>
+</h4>
+    <p>Write a function, <code>days_alive()</code>, that takes in an age in years and outputs the estimated days the user has been alive as an integer. Assume each year has 365.24 days. Use <code><span>round</span>()</code>, which takes a number and returns the nearest whole number.</p>
+    <p>Then write a main program that reads in a user's age and outputs the result of <code>days_alive()</code>.</p>
+    <p>Given input:</p>
+    <pre>    21</pre>
+    <p>The output is:</p>
+    <pre>    You have been alive about 7670 days.</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-5-return-values">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_06_08_Estimated-days-alive.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Averaging lists</span>
+</h4>
+    <p>Write a function, <code>avg_list()</code>, that takes in a list and returns the average of the list values.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-5-return-values">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_06_09_Averaging-lists.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>6.6</span>
+<span> </span>
+<span>Keyword arguments</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Describe the difference between positional and keyword arguments.</li>
+    <li>Create functions that use positional and keyword arguments and default parameter values.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Keyword arguments</h3>
+    <p>So far, functions have been called using <span>positional arguments</span>, which are arguments that are assigned to parameters in order. Python also allows <span>keyword arguments</span>, which are arguments that use parameter names to assign values rather than order. When mixing positional and keyword arguments, positional arguments must come first in the correct order, before any keyword arguments.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using keyword arguments</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/keyword-arguments">Using keyword arguments; ch 6, video 13</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using keyword and positional arguments</span>
+</h4>
+    <p>Consider the following function:</p>
+    <pre>    <span><span>def</span> <span>greeting</span>(<span>msg, name, count</span>):</span>
+      i = <span>0</span>
+      <span>for</span> i <span>in</span> <span>range</span>(<span>0</span>, count):
+        print(msg, name)</pre>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which is the positional argument in <code>greeting(count=<span>1</span>, name=<span>"Ash"</span>, msg=<span>"Hiya"</span>)</code>?
+</div>
+  <ol>
+            <li>
+                <div><code>count=<span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>name=<span>"Ash"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>msg=<span>"Hiya"</span></code></div>
+                
+            </li>
+            <li>
+                <div>None</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>greeting(count=<span>2</span>, name=<span>"Ash"</span>, msg=<span>"Hiya"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code>Ash Hiya</code><br/>
+<code>Ash Hiya</code></div>
+                
+            </li>
+            <li>
+                <div><code>Hiya Ash</code><br/>
+<code>Hiya Ash</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which is the positional argument in <code>greeting(<span>"Welcome"</span>, count=<span>1</span>, name=<span>"Anita"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>"Welcome"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>count=<span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>name=<span>"Anita"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which function call would produce an error?</div>
+  <ol>
+            <li>
+                <div><code>greeting(<span>"Morning"</span>, <span>"Morgan"</span>, count=<span>3</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>greeting(count=<span>1</span>,<span>"Hi"</span>, <span>"Bea"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>greeting(<span>"Cheers"</span>, <span>"Colleagues"</span>, <span>10</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Default parameter values</h3>
+    <p>Functions can define default parameter values to use if a positional or keyword argument is not provided for the parameter. Ex: <code><span><span>def</span> <span>season</span>(<span>m, d, hemi=<span>"N"</span></span>):</span></code> defines a default value of <code><span>"N"</span></code> for the hemi parameter. Note: Default parameter values are only defined once to be used by the function, so mutable objects (such as lists) should not be used as default values.</p>
+    <p>The physics example below calculates weight as a force in newtons given mass in kilograms and acceleration in <math><semantics><mrow><mrow><mfrac><mi>m</mi><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mfrac><mi>m</mi><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></mrow></annotation-xml></semantics></math>. Gravity on Earth is 9.8 <math><semantics><mrow><mrow><mfrac><mi>m</mi><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mfrac><mi>m</mi><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></mrow></annotation-xml></semantics></math>, and gravity on Mars is 3.7 <math><semantics><mrow><mrow><mfrac><mi>m</mi><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mfrac><mi>m</mi><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></mrow></annotation-xml></semantics></math>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using default parameter values</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/default-parameter-values">Using default parameter values; ch 6, video 14</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using default parameter values</span>
+</h4>
+    <p>Consider the following updated version of <code>greeting()</code>:</p>
+    <pre>    <span><span>def</span> <span>greeting</span>(<span>msg, name=<span>"Friend"</span>, count=<span>1</span></span>):</span>
+      i = <span>0</span>
+      <span>for</span> i <span>in</span> <span>range</span>(<span>0</span>, count):
+        print(msg, name)</pre>
+    <div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which parameters have default values?</div>
+  <ol>
+            <li>
+                <div><code>msg</code></div>
+                
+            </li>
+            <li>
+                <div><code>name</code> and <code>count</code></div>
+                
+            </li>
+            <li>
+                <div>all</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which function call is correct?</div>
+  <ol>
+            <li>
+                <div><code>greeting()</code></div>
+                
+            </li>
+            <li>
+                <div><code>greeting(name=<span>"Gina"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>greeting(<span>"Greetings"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>greeting(count=<span>0</span>, msg=<span>"Hello"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code>Hello Friend</code></div>
+                
+            </li>
+            <li>
+                <div>nothing</div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>PEP 8 recommendations: spacing</span>
+</h3></header><section>
+<div>
+    <p>The PEP 8 style guide recommends no spaces around <code>=</code> when indicating keyword arguments and default parameter values.</p>
+    </div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Stream donations</span>
+</h4>
+    <p>Write a function, <code>donate()</code>, that lets an online viewer send a donation to a streamer. <code>donate()</code> has three parameters:
+    </p><ul>
+    <li><code>amount</code>: amount to donate, default value: 5</li>
+    <li><code>name</code>: donor's name, default value: "Anonymous"</li>
+    <li><code>msg</code>: donor's message, default value: ""</li>
+    </ul>
+    <p>Given:</p>
+    <pre>    donate(<span>10</span>, <span>"gg"</span>)</pre>
+    <p>The output is:</p>
+    <pre>    Anonymous donated 10 credits: gg</pre>
+    <p>Write function calls that use the default values along with positional and keyword arguments.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/6-6-keyword-arguments">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch6/CodeRunner_06_07_10_Stream-donations.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>6.7</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <section><h3><!-- no-selfclose --></h3>
+    <p>Highlights from this chapter include:</p>
+    <ul>
+    <li>Functions are named blocks of code that perform tasks when called and make programs more organized and optimized.</li>
+    <li>Control flow is the sequence of program execution. Control flow moves between calling code and function code when a function is called.</li>
+    <li>Variable scope refers to where a variable can be accessed. Global variables can be accessed anywhere in a program. Local variables are limited in scope, such as to a function.</li>
+    <li>Parameters are function inputs defined with the function. Arguments are values passed to the function as input by the calling code. Parameters are assigned with the arguments' values.</li>
+    <li>Function calls can use positional arguments to map values to parameters in order.</li>
+    <li>Function calls can use keyword arguments to map values using parameter names in any order.</li>
+    <li>Functions can define default parameter values to allow for optional arguments in function calls.</li>
+    <li>Python uses a pass-by-object-reference system to assign parameters with the object values referenced by the arguments.</li>
+    <li>Functions can use <code><span>return</span></code> statements to return values back to the calling code.</li>
+    </ul>
+    <p>At this point, you should be able to write functions that have any number of parameters and return a value, and programs that call functions using keyword arguments and optional arguments.</p>
+<div><table><thead>
+<tr>
+<th>Construct</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Function definition</td>
+<td><pre><span><span>def</span> <span>function_name</span>():</span>
+  <span>"""Docstring"""</span>
+  <span># Function body</span>
+</pre></td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td><pre><span><span>def</span> <span>function_name</span>(<span>parameter_1</span>):</span>
+  <span># Function body</span>
+</pre></td>
+</tr>
+<tr>
+<td>Argument</td>
+<td><pre><span><span>def</span> <span>function_name</span>(<span>parameter_1</span>):</span>
+  <span># Function body</span>
+    
+function_name(argument_1)
+</pre></td>
+</tr>
+<tr>
+<td>Return statement</td>
+<td><pre><span><span>def</span> <span>function_name</span>():</span>
+  <span># Function body</span>
+  <span>return</span> result <span># Returns the value of result to the caller</span>
+</pre></td>
+</tr>
+<tr>
+<td>Variables (scope)</td>
+<td><pre><span><span>def</span> <span>function_name</span>(<span>parameter_1</span>):</span>
+  <span># Function body</span>
+  local_var = parameter_1 * <span>5</span>
+  <span>return</span> local_var
+
+global_var = function_name(arg_1)
+</pre></td>
+</tr>
+<tr>
+<td>Keyword arguments</td>
+<td><pre><span><span>def</span> <span>function_name</span>(<span>parameter_1, parameter_2</span>):</span>
+  <span># Function body</span>
+    
+function_name(parameter_2 = <span>5</span>, parameter_1 = <span>2</span>)
+</pre></td>
+</tr>
+<tr>
+<td>Default parameter value</td>
+<td><pre><span><span>def</span> <span>function_name</span>(<span>parameter_1 = <span>100</span></span>):</span>
+  <span># Function body</span>
+</pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>6.2</span>
+  <span> </span>
+<span>Chapter 6 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

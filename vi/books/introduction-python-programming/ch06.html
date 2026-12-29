@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 6 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 6</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 6</h2><p>py-ch06-6-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1qBbtYWWC5nXPaiAbfmvw4jk5gUg4Dww_"></audio><p>py-ch06-6-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1xQ1qgaDeTwrjVy4SZuJWsB8JEGeyNEQC"></audio><p>py-ch06-6-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1XhuYvc1-xMcC88VgnjkqFuKei0TQ3Bqw"></audio><p>py-ch06-6-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1poCvNJuoAXw4vS03aL9ZHHco0f-Wctk3"></audio><p>py-ch06-6-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1hpULzEvBB5jtbP018jCDgIRit3yuzkZF"></audio><p>py-ch06-6-6-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Xem6Etcfb0ZAH49Rsdh_Fqx-gF5FUk0e"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e85ab463263536e291c823f0511882416053603e" alt="overhead view of arcade games with people playing the games" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 6.1 ghi công: sửa đổi từ tác phẩm &quot;IMG_3037&quot;, của Jay Roc/Flickr, Miền công cộng</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>6.1 Định nghĩa hàm</li><li>6.2 Luồng kiểm soát</li><li>6.3 Phạm vi biến</li><li>6.4 Tham số</li><li>6.5 Giá trị trả về</li><li>6.6 Đối số từ khóa</li><li>6.7 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Hàm là bước tiếp theo hướng tới tạo mã tối ưu như nhà phát triển phần mềm. Nếu cùng khối mã tái sử dụng lặp lại, hàm cho lập trình viên viết khối mã một lần, đặt tên khối, và dùng mã nhiều lần cần thiết bằng cách gọi khối theo tên. Hàm có thể đọc giá trị và trả về giá trị để thực hiện nhiệm vụ, bao gồm tính toán phức tạp.</p>
+<p>Như câu lệnh rẽ nhánh thảo luận trong chương Quyết định, hàm cho phép các đường thực thi khác nhau qua chương trình, và chương này thảo luận luồng kiểm soát và phạm vi biến chi tiết hơn.</p>
+</div>
+<div>
+<h2>6.1 Định nghĩa hàm</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định lời gọi hàm trong chương trình.</li><li>Định nghĩa hàm không tham số xuất chuỗi.</li><li>Mô tả lợi ích dùng hàm.</li></ul>
+<h3>Gọi hàm</h3>
+<p>Trong suốt cuốn sách, hàm đã được gọi để thực hiện nhiệm vụ. Ví dụ: print() in giá trị, và sqrt() tính căn bậc hai. Hàm là khối mã có tên, tái sử dụng được thực hiện nhiệm vụ khi gọi.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Chương trình toán đơn giản</h4>
+<p>Ví dụ: Chương trình toán đơn giản; chương 6, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Xác định lời gọi hàm</h4>
+<table><tr><td>1</td><td>input_num = 14</td></tr><tr><td>2</td><td>offset_num = input_num - 10</td></tr><tr><td>3</td><td>print(offset_num)</td></tr></table>
+<ul><li>dòng 1</li><li>dòng 2</li><li>dòng 3</li></ul>
+<pre>print(&quot;Please log in&quot;)
+username = input(&quot;Username:&quot;)
+password = input(&quot;Password:&quot;)
+print(&quot;Login successful&quot;)
+print(&quot;Welcome,&quot;, username)</pre>
+<ul><li>1</li><li>3</li><li>5</li></ul>
+<pre># Use float() to convert input for area calculation
+width = float(input(&quot;Enter width:&quot;))
+height = float(input(&quot;Enter height:&quot;))
+print(&quot;Area is&quot;, width*height)</pre>
+<ul><li>3</li><li>5</li><li>6</li></ul>
+<h3>Định nghĩa hàm</h3>
+<p>Hàm định nghĩa bằng từ khóa def. Dòng đầu chứa def theo sau tên hàm (theo kiểu snake case), dấu ngoặc đơn (với bất kỳ tham số nào—thảo luận sau), và dấu hai chấm. Thân thụt lề bắt đầu bằng chuỗi tài liệu mô tả nhiệm vụ hàm và chứa câu lệnh hàm. Hàm phải định nghĩa trước khi hàm được gọi.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Hàm thông điệp chào mừng</h4>
+<p>Ví dụ: Hàm thông điệp chào mừng; chương 6, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Định nghĩa hàm</h4>
+<pre>def water_plant:</pre>
+<ul><li>Docstring nên đi sau dấu hai chấm.</li><li>Dấu ngoặc đơn nên đi sau water_plant.</li><li>def nên là define trước water_plant.</li></ul>
+<pre>def print_phone_num():
+  print(&quot;Phone: (&quot;, 864, &quot;)&quot;, 555, &quot;-&quot;, 0199)
+
+print(&quot;User info:&quot;)
+print_phone_num()</pre>
+<ul><li>Phone: ( 864 ) 555 - 1000 User info: Phone: ( 864 ) 555 - 1000</li><li>User info:</li><li>User info: Phone: ( 864 ) 555 - 1000</li><li>print_pc_specs</li><li>print_pc_specs()</li><li>print_pc_specs():</li><li>calc_tax</li><li>calculate user tax</li><li>c_t</li></ul>
+<h3>Lợi ích của hàm</h3>
+<p>Hàm thúc đẩy tính mô-đun bằng cách đặt câu lệnh mã liên quan đến một nhiệm vụ trong nhóm riêng. Thân hàm có thể thực thi lặp lại với nhiều lời gọi hàm, vì vậy hàm thúc đẩy khả năng tái sử dụng. Mã mô-đun, tái sử dụng dễ sửa đổi hơn và chia sẻ được giữa lập trình viên để tránh phát minh lại bánh xe.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Cải thiện chương trình bằng hàm</h4>
+<p>Cải thiện chương trình bằng hàm; chương 6, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Cải thiện chương trình bằng hàm</h4>
+<p>Xét mã trên.</p>
+<ul><li>3, 1</li><li>4, 4</li><li>12, 4</li><li>1</li><li>3</li><li>nhiều</li></ul>
+<h3>Thử đi</h3>
+<h4>Quầy nhượng quyền rạp chiếu phim</h4>
+<p>Viết hàm, concessions(), in lựa chọn thức ăn và đồ uống tại rạp chiếu phim.</p>
+<p>Cho:</p>
+<pre>    concessions()</pre>
+<p>Đầu ra là:</p>
+<pre>    Food/Drink Options:
+    Popcorn: $8-10
+    Candy: $3-5
+    Soft drink: $5-7</pre>
+<h3>Thử đi</h3>
+<h4>Lời nhắc điều khoản và điều kiện</h4>
+<p>Viết hàm, terms(), hỏi người dùng chấp nhận điều khoản và điều kiện, đọc Y/N, và xuất phản hồi. Trong chương trình chính, đọc số người dùng và gọi terms() cho mỗi người dùng.</p>
+<p>Cho đầu vào 1 và &quot;Y&quot;, đầu ra là:</p>
+<pre>    Do you accept the terms and conditions?
+    Y
+    Thank you for accepting.</pre>
+<p>Cho đầu vào 2, &quot;N&quot; và &quot;Y&quot;, đầu ra là:</p>
+<pre>    Do you accept the terms and conditions?
+    N
+    Have a good day.
+    Do you accept the terms and conditions?
+    Y
+    Thank you for accepting.</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Dòng nào có lời gọi hàm?</li><li>print() gọi bao nhiêu lần?</li><li>Có bao nhiêu lời gọi hàm?</li><li>Điều gì sai với dòng đầu định nghĩa hàm?</li><li>Đầu ra là gì?</li><li>Câu lệnh nào gọi hàm có tên cho trước?</li><li>Tên nào phù hợp cho hàm tính thuế người dùng?</li><li>Nếu điểm thay đổi từ số thực thành số nguyên, bao nhiêu câu lệnh cần thay đổi trong chương trình gốc và sửa đổi tương ứng?</li><li>Hàm có thể gọi bao nhiêu lần?</li></ul></div>
+<div>
+<h2>6.2 Luồng kiểm soát</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định luồng kiểm soát của chương trình.</li><li>Mô tả luồng kiểm soát di chuyển giữa câu lệnh và lời gọi hàm như thế nào.</li></ul>
+<h3>Luồng kiểm soát và hàm</h3>
+<p>Luồng kiểm soát là dãy thực thi chương trình. Luồng kiểm soát chương trình bắt đầu tại chương trình chính nhưng hiếm khi đi theo dãy nghiêm ngặt. Ví dụ: Luồng kiểm soát bỏ qua dòng khi câu lệnh điều kiện không thực thi.</p>
+<p>Khi thực thi đến lời gọi hàm, luồng kiểm soát di chuyển đến nơi hàm định nghĩa và thực thi câu lệnh hàm. Sau đó, luồng kiểm soát di chuyển trở lại nơi hàm được gọi và tiếp tục dãy.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Gọi hàm thực đơn bữa sáng muộn</h4>
+<p>Gọi hàm thực đơn bữa sáng muộn; chương 6, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Theo luồng kiểm soát</h4>
+<table><tr><td>1</td><td>def park_greet():</td></tr><tr><td>2</td><td>&quot;&quot;&quot;Output greeting.&quot;&quot;&quot;</td></tr><tr><td>3</td><td>print(&quot;Welcome. Open sunrise to sunset.&quot;)</td></tr><tr><td>4</td><td></td></tr><tr><td>5</td><td>car_count = 1</td></tr><tr><td>6</td><td>park_greet()</td></tr><tr><td>7</td><td>if car_count &gt; 50:</td></tr><tr><td>8</td><td># Direct to extra parking lot</td></tr></table>
+<ul><li>1</li><li>3</li><li>5</li></ul>
+<table><tr><td>1</td><td>def extra_lot():</td></tr><tr><td>2</td><td># Function definition</td></tr><tr><td>3</td><td></td></tr><tr><td>4</td><td>def park_greet():</td></tr><tr><td>5</td><td>&quot;&quot;&quot;Output greeting.&quot;&quot;&quot;</td></tr><tr><td>6</td><td>print(&quot;Welcome. Open sunrise to sunset.&quot;)</td></tr><tr><td>7</td><td></td></tr><tr><td>8</td><td>car_count = 1</td></tr><tr><td>9</td><td>park_greet()</td></tr><tr><td>10</td><td>if car_count &gt; 50:</td></tr><tr><td>11</td><td>extra_lot()</td></tr></table>
+<ul><li>1</li><li>4</li><li>10</li></ul>
+<table><tr><td>1</td><td>def extra_lot():</td></tr><tr><td>2</td><td>&quot;&quot;&quot;Output extra parking lot info.&quot;&quot;&quot;</td></tr><tr><td>3</td><td>print(&quot;Take the second right to park.&quot;)</td></tr><tr><td>4</td><td></td></tr><tr><td>5</td><td>def park_greet():</td></tr><tr><td>6</td><td>&quot;&quot;&quot;Output greeting.&quot;&quot;&quot;</td></tr><tr><td>7</td><td>print(&quot;Welcome. Open sunrise to sunset.&quot;)</td></tr><tr><td>8</td><td></td></tr><tr><td>9</td><td>car_count = 1</td></tr><tr><td>10</td><td>park_greet()</td></tr><tr><td>11</td><td>if car_count &gt; 50:</td></tr><tr><td>12</td><td>extra_lot()</td></tr></table>
+<ul><li>5</li><li>8</li><li>12</li></ul>
+<pre>def park_greet():
+  &quot;&quot;&quot;Output greeting.&quot;&quot;&quot;
+  print(&quot;Welcome to the park&quot;)
+print(&quot;Open sunrise to sunset&quot;)
+
+park_greet()</pre>
+<ul><li>Welcome to the park</li><li>Welcome to the park Open sunrise to sunset</li><li>Open sunrise to sunset Welcome to the park</li></ul>
+<h3>Hàm gọi hàm</h3>
+<p>Hàm thường gọi hàm khác để giữ tính mô-đun của mỗi hàm thực hiện một nhiệm vụ. Ví dụ: Hàm tính tổng đơn hàng có thể gọi hàm tính thuế bán hàng. Khi hàm gọi từ hàm khác kết thúc thực thi, luồng kiểm soát trở lại hàm gọi.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Tin nhắn email câu lạc bộ sách</h4>
+<p>Ví dụ: Tin nhắn email câu lạc bộ sách; chương 6, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Hàm gọi hàm</h4>
+<p>Xét ví dụ câu lạc bộ sách trên.</p>
+<ul><li>2</li><li>3</li><li>6</li><li>1</li><li>11</li><li>16</li></ul>
+<h3>Thử đi</h3>
+<h4>Lời nhắc điều khoản và điều kiện cập nhật</h4>
+<p>Viết hàm cập nhật, terms(), hỏi người dùng chấp nhận điều khoản và điều kiện, đọc Y/N, và xuất phản hồi bằng cách gọi accepted() hoặc rejected(). accepted() in &quot;Thank you for accepting the terms.&quot; và rejected() in &quot;You have rejected the terms. Thank you.&quot;.</p>
+<p>Cho đầu vào 2, &quot;Y&quot; và &quot;N&quot;, đầu ra là:</p>
+<pre>    Do you accept the terms and conditions?
+    Y
+    Thank you for accepting the terms.</pre>
+<p>Cho lời gọi hàm terms() và đầu vào &quot;N&quot;, đầu ra là:</p>
+<pre>    Do you accept the terms and conditions?
+    N
+    You have rejected the terms. Thank you.</pre>
+<h3>Thử đi</h3>
+<h4>Thông tin tiệm giặt tự động</h4>
+<p>Viết chương trình dùng ba hàm để in thông tin về tiệm giặt tự động, Liam&#x27;s Laundry:</p>
+<ul><li>laundromat_info(): In tên, Liam&#x27;s Laundry, và giờ hoạt động, 7a - 11p, và gọi washers_open() và dryers_open()</li><li>washers_open(): Đọc số nguyên, gán washer_count với giá trị, và in washer_count</li><li>dryers_open(): Đọc số nguyên, gán dryer_count với giá trị, và in dryer_count</li></ul>
+<p>Chương trình chính chỉ nên gọi laundromat_info().</p>
+<p>Cho đầu vào 50 và 40, đầu ra là:</p>
+<pre>    Liam&#x27;s Laundry
+    7a - 11p
+     Open washers: 50
+     Open dryers: 40</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Dòng nào thực thi trước?</li><li>Luồng kiểm soát di chuyển đến dòng 9, và sau đó đến đâu?</li><li>Luồng kiểm soát di chuyển đến dòng 12, và sau đó đến đâu?</li><li>Đầu ra là gì?</li><li>Bao nhiêu lời gọi hàm xảy ra trong thực thi chương trình?</li><li>Khi dòng 3 đến và thực thi, luồng kiểm soát trở lại dòng nào?</li></ul></div>
+<div>
+<h2>6.3 Phạm vi biến</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định phạm vi biến của chương trình.</li><li>Thảo luận ảnh hưởng phạm vi biến.</li></ul>
+<h3>Phạm vi toàn cục</h3>
+<p>Phạm vi biến là phần chương trình nơi biến có thể truy cập. Biến tạo bên ngoài hàm có phạm vi toàn cục và có thể truy cập bất cứ đâu trong chương trình. Chương trình Python bắt đầu trong phạm vi toàn cục, và phạm vi toàn cục kéo dài toàn bộ thực thi chương trình.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Biến toàn cục trong chương trình với hàm</h4>
+<p>Biến toàn cục trong chương trình với hàm; chương 6, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Biến toàn cục</h4>
+<pre>num = float(input())
+num_sq = num * num
+print(num, &quot;squared is&quot;, num_sq)</pre>
+<ul><li>chỉ num</li><li>chỉ num_sq</li><li>num và num_sq</li></ul>
+<pre>def print_square():
+  num_sq = num * num
+  print(num, &quot;squared is&quot;, num_sq)
+
+num = float(input())
+print_square()</pre>
+<ul><li>chỉ num</li><li>chỉ num_sq</li><li>num và num_sq</li></ul>
+<pre>def print_double():
+  num_d = num * 2
+  print(num, &quot;doubled is&quot;, num_d)
+
+def print_square():
+  num_sq = num * num
+  print(num, &quot;squared is&quot;, num_sq)
+
+num = float(input())
+print_double()
+print_square()</pre>
+<ul><li>print_double()</li><li>print_square()</li><li>print_double() và print_square()</li></ul>
+<h3>Phạm vi cục bộ</h3>
+<p>Biến tạo bên trong hàm có phạm vi cục bộ và chỉ tồn tại bên trong hàm. Biến cục bộ không thể truy cập bên ngoài hàm nơi biến tạo. Sau khi hàm kết thúc thực thi, biến cục bộ của hàm không còn tồn tại.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Biến toàn cục và cục bộ trong chương trình với hàm</h4>
+<p>Biến toàn cục và cục bộ trong chương trình với hàm; chương 6, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Biến cục bộ</h4>
+<pre>def print_time():
+  out_str = &quot;Time is &quot; + str(hour) + &quot;:&quot; + str(min)
+  print(out_str)
+
+hour = int(input())
+min = int(input())
+print_time()</pre>
+<ul><li>hour và min</li><li>out_str</li><li>hour, min và out_str</li></ul>
+<pre>def print_greeting():
+  print(out_str)
+
+hour = int(input())
+min = int(input())
+if hour &lt; 12:
+  out_str = &quot;Good morning&quot;
+else:
+  out_str = &quot;Good day&quot;
+print_greeting()</pre>
+<ul><li>hour và min</li><li>out_str</li><li>không có</li></ul>
+<pre>def print_greeting():
+  print(&quot;Good day,&quot;)
+  print_time()
+
+def print_time():
+  out_str = &quot;Time is &quot; + str(hour) + &quot;:&quot; + str(min)
+  print(out_str)
+
+hour = int(input())
+min = int(input())
+print_greeting()</pre>
+<ul><li>print_greeting()</li><li>print_time()</li><li>print_greeting() và print_time()</li></ul>
+<h3>Sử dụng biến cục bộ và toàn cục cùng nhau</h3>
+<p>Python cho phép biến toàn cục và cục bộ có cùng tên, điều có thể dẫn đến hành vi chương trình bất ngờ. Hàm coi biến sửa bên trong hàm là biến cục bộ trừ khi được bảo khác. Để sửa biến toàn cục bên trong hàm, biến phải khai báo bằng từ khóa global.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Sửa biến toàn cục trong chương trình với hàm</h4>
+<p>Sửa biến toàn cục trong chương trình với hàm; chương 6, video 8</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng cả biến cục bộ và toàn cục</h4>
+<p>Xét các biến thể sau trên chương trình ví dụ với đầu vào 9.</p>
+<pre>def update_hour():
+  tmp = hour
+  if is_dst:
+    tmp += 1
+  else:
+    tmp -= 1
+
+is_dst = True
+hour = int(input(&quot;Enter hour: &quot;))
+update_hour()
+print(&quot;New hour:&quot;, hour)</pre>
+<ul><li>New hour: 9</li><li>New hour: 10</li><li>Lỗi</li></ul>
+<pre>def update_hour():
+  new_hour = hour
+  if is_dst:
+    new_hour += 1
+  else:
+    new_hour -= 1
+
+is_dst = True
+hour = int(input(&quot;Enter hour: &quot;))
+update_hour()
+print(&quot;New hour:&quot;, new_hour)</pre>
+<ul><li>New hour: 9</li><li>New hour: 10</li><li>Lỗi</li></ul>
+<pre>def update_hour():
+  global new_hour
+  new_hour = hour
+  if is_dst:
+    new_hour += 1
+  else:
+    new_hour -= 1
+
+is_dst = True
+hour = int(input(&quot;Enter hour: &quot;))
+update_hour()
+print(&quot;New hour:&quot;, new_hour)</pre>
+<ul><li>New hour: 9</li><li>New hour: 10</li><li>Lỗi</li></ul>
+<h3>Lợi ích giới hạn phạm vi</h3>
+<p>Lập trình viên có thể hỏi, &quot;Tại sao không làm tất cả biến thành biến toàn cục để tránh lỗi truy cập?&quot; Làm mọi biến toàn cục có thể làm chương trình lộn xộn. Ví dụ: Lập trình viên gỡ lỗi chương trình lớn phát hiện biến có giá trị sai. Nếu toàn bộ chương trình có thể sửa biến, lỗi có thể bất cứ đâu trong chương trình lớn. Giới hạn phạm vi biến chỉ những gì cần thiết và hạn chế dùng biến toàn cục làm chương trình dễ gỡ lỗi, bảo trì và cập nhật hơn.</p>
+<h3>Thử đi</h3>
+<h4>Khởi động trò chơi battle royale</h4>
+<p>Viết chương trình đọc chế độ trò chơi chọn và gọi một trong hai hàm để khởi động trò chơi. Nếu đầu vào là &quot;br&quot;, gọi battle_royale(). Ngược lại, gọi practice().</p>
+<p>battle_royale():</p>
+<ul><li>Đọc số người chơi.</li><li>Tính số đồng đội vẫn cần. Đội đầy đủ là 3 người chơi.</li><li>Gọi hàm find_teammates() với số tính được.</li><li>In &quot;Match starting . . .&quot;.</li></ul>
+<p>practice():</p>
+<ul><li>Đọc chuỗi biểu diễn bản đồ mong muốn.</li><li>In &quot;Launching practice on [desired map]&quot;.</li></ul>
+<p>Lưu ý: find_teammates() cung cấp và không cần sửa.</p>
+<p>Cho đầu vào:</p>
+<pre>    br
+    1</pre>
+<p>Đầu ra là:</p>
+<pre>    Finding 2 players...
+    Match starting...</pre>
+<p>Cho đầu vào:</p>
+<pre>    p
+    Queen&#x27;s Canyon</pre>
+<p>Đầu ra là:</p>
+<pre>    Launching practice on Queen&#x27;s Canyon</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Biến nào toàn cục?</li><li>Biến nào có phạm vi toàn cục?</li><li>Hàm nào có thể truy cập biến?</li><li>Biến nào cục bộ?</li><li>Hàm nào truy cập trực tiếp biến?</li><li>Đầu ra là gì?</li></ul></div>
+<div>
+<h2>6.4 Tham số</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định đối số và tham số của hàm.</li><li>Mô tả tính khả biến ảnh hưởng hàm có thể sửa đối số như thế nào.</li></ul>
+<h3>Đối số và tham số</h3>
+<p>Nếu lập trình viên muốn viết hàm in nội dung danh sách thì sao? Thực hành tốt là truyền giá trị trực tiếp đến hàm thay vì dựa vào biến toàn cục. Đối số hàm là giá trị truyền làm đầu vào trong lời gọi hàm. Tham số hàm là biến biểu diễn đầu vào trong định nghĩa hàm. Lưu ý: Thuật ngữ &quot;đối số&quot; và &quot;tham số&quot; đôi khi dùng thay thế nhau trong cuộc trò chuyện và tài liệu.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Biến toàn cục và cục bộ trong chương trình với hàm</h4>
+<p>Thêm biến toàn cục và cục bộ trong chương trình với hàm; chương 6, video 9</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Đối số và tham số</h4>
+<p>Xét sau đây:</p>
+<table><tr><td>1</td><td>def print_welcome(name):</td></tr><tr><td>2</td><td>print(f&quot;Welcome {name}!&quot;)</td></tr><tr><td>3</td><td></td></tr><tr><td>4</td><td>username = int(input(&quot;Enter new username: &quot;))</td></tr><tr><td>5</td><td>print_welcome(username)</td></tr></table>
+<ul><li>name</li><li>username</li><li>name và username</li><li>name</li><li>username</li><li>name và username</li><li>chỉ print_welcome()</li><li>toàn bộ chương trình</li><li>cùng đầu ra</li><li>lỗi/đầu ra sai</li></ul>
+<h3>Nhiều đối số và tham số</h3>
+<p>Hàm có thể có nhiều tham số. Ví dụ: Hàm dùng hai tham số, length và width, để tính diện tích phòng. Lời gọi hàm phải dùng đúng thứ tự và số đối số để tránh hành vi không mong muốn và lỗi (trừ khi dùng đối số tùy chọn hoặc từ khóa như thảo luận sau).</p>
+<h3>Ví dụ 6.1</h3>
+<h4>Sử dụng nhiều đối số trong lời gọi hàm</h4>
+<pre>    def print_div(op_1, op_2):
+      &quot;&quot;&quot; Prints division operation &quot;&quot;&quot;
+      print(f&quot;{op_1}/{op_2} = {op_1/op_2}&quot;)
+
+    num_1 = 6
+    num_2 = 3
+    print_div(num_1, num_2) # Prints &quot;6/3 = 2.0&quot;
+    print_div(num_2, num_1) # Prints &quot;3/6 = 0.5&quot;
+    print_div(num_1) # Error: Missing argument: op_2</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Nhiều đối số và tham số</h4>
+<p>Xét sau đây:</p>
+<pre>    def calc_distance(x1, y1, x2, y2):
+      dist = math.sqrt((x2-x1)**2 + (y2-y1)**2)
+      print(dist)
+
+    p1_x =int(input(&quot;Enter point 1&#x27;s x: &quot;))
+    p1_y =int(input(&quot;Enter point 1&#x27;s y: &quot;))
+    p2_x =int(input(&quot;Enter point 2&#x27;s x: &quot;))
+    p2_y =int(input(&quot;Enter point 2&#x27;s y: &quot;))
+    calc_distance(p1_x, p1_y, p2_x, p2_y)</pre>
+<ul><li>p1_x</li><li>x1</li><li>p1_y</li><li>y1</li><li>2</li><li>4</li><li>3</li><li>6</li><li>Lỗi</li></ul>
+<h3>Sửa đối số và tính khả biến</h3>
+<p>Trong Python, biến là tên tham chiếu đến đối tượng lưu trong bộ nhớ, còn gọi là tham chiếu đối tượng, vì vậy Python dùng hệ thống truyền theo tham chiếu đối tượng. Nếu đối số thay đổi trong hàm, thay đổi giữ hoặc mất tùy thuộc tính khả biến của đối tượng. Đối tượng khả biến có thể sửa sau khi tạo. Thay đổi của hàm đối với đối tượng sau đó xuất hiện bên ngoài hàm. Đối tượng bất biến không thể sửa sau khi tạo. Vì vậy hàm phải tạo bản sao cục bộ để sửa, và thay đổi bản sao cục bộ không xuất hiện bên ngoài hàm.</p>
+<p>Lập trình viên nên thận trọng sửa đối số hàm vì tác dụng phụ này có thể làm chương trình khó gỡ lỗi và bảo trì.</p>
+<h3>Ví dụ 6.2</h3>
+<h4>Chuyển đổi nhiệt độ</h4>
+<p>Giá trị của weekend_temps và type sau khi convert_temps() kết thúc là gì?</p>
+<pre>    def convert_temps(temps, unit):
+      if unit == &quot;F&quot;:
+        for i in range(len(temps)):
+          temps[i] = (temps[i]-32) * 5/9
+        unit = &quot;C&quot;
+      else:
+        for i in range(len(temps)):
+          temps[i] = (temps[i]*9/5) + 32
+        unit = &quot;F&quot;
+
+    # Weekend temperatures in Fahrenheit.
+    wknd_temps = [49.0, 51.0, 44.0]
+    deg_sign = u&quot;\N{DEGREE SIGN}&quot; # Unicode
+    metric = &quot;F&quot;
+
+    # Convert from Fahrenheit to Celsius.
+    convert_temps(wknd_temps, metric)
+    for temp in wknd_temps:
+      print(f&quot;{temp:.2f}{deg_sign}{metric}&quot;, end=&quot; &quot;)</pre>
+<p>Đầu ra là 9.44°F 10.56°F 6.67°F. type thay đổi thành &quot;C&quot; trong hàm nhưng không giữ thay đổi bên ngoài hàm. Tại sao thay đổi đối số danh sách giữ và thay đổi đối số chuỗi không? (Gợi ý: Danh sách khả biến. Chuỗi bất biến.)</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Khám phá hàm lỗi</h4>
+<p>Khám phá hàm lỗi; chương 6, video 10</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tính khả biến và đối số hàm</h4>
+<ul><li>cùng đối tượng</li><li>đối tượng khác nhau</li><li>cùng đối tượng</li><li>đối tượng khác nhau</li><li>bất biến</li><li>khả biến</li><li>tham chiếu đến đối tượng với giá trị &quot;C&quot;</li><li>không tồn tại</li></ul>
+<h3>Thử đi</h3>
+<h4>In diện tích tam giác vuông</h4>
+<p>Viết hàm, print_area(), lấy đáy và chiều cao tam giác vuông và in diện tích tam giác. Diện tích tam giác vuông là bh2bh2, trong đó b là đáy và h là chiều cao.</p>
+<p>Cho đầu vào:</p>
+<pre>    3
+    4</pre>
+<p>Đầu ra là:</p>
+<pre>    Triangle area: 6.0</pre>
+<h3>Thử đi</h3>
+<h4>Cong điểm</h4>
+<p>Viết hàm, print_scores(), lấy danh sách điểm kiểm tra và số biểu diễn bao nhiêu điểm cộng. Với mỗi điểm, in điểm gốc và tổng điểm và điểm thưởng. Đảm bảo không thay đổi danh sách.</p>
+<p>Cho lời gọi hàm:</p>
+<pre>    print_scores([67, 68, 72, 71, 69], 10)</pre>
+<p>Đầu ra là:</p>
+<pre>    67 would be updated to 77
+    68 would be updated to 78
+    72 would be updated to 82
+    71 would be updated to 81
+    69 would be updated to 79</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Cái nào là đối số?</li><li>Cái nào là tham số?</li><li>Phạm vi của biến là gì?</li><li>Điều gì xảy ra nếu đối số thay đổi?</li><li>Giá trị của biến sẽ là gì?</li><li>Sau lời gọi hàm, giá trị là gì?</li><li>Trên dòng 16, điều gì xảy ra?</li></ul></div>
+<div>
+<h2>6.5 Giá trị trả về</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định giá trị trả về của hàm.</li><li>Sử dụng câu lệnh return trong hàm để trả về giá trị.</li></ul>
+<h3>Trả về từ hàm</h3>
+<p>Khi hàm kết thúc, hàm trả về và cung cấp kết quả cho mã gọi. Câu lệnh return kết thúc thực thi hàm và có thể chỉ định giá trị trả về cho bên gọi hàm. Hàm giới thiệu đến nay chưa có câu lệnh return, giống như trả về None, biểu diễn không giá trị.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Trả về giá trị từ hàm</h4>
+<p>Trả về giá trị từ hàm; chương 6, video 11</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng câu lệnh return</h4>
+<pre>def calc_mpg(miles, gallons):
+  mpg = miles/gallons
+  return mpg</pre>
+<ul><li>mpg</li><li>None</li><li>Lỗi</li></ul>
+<pre>def calc_sqft(length, width):
+  sqft = length * width
+  return</pre>
+<ul><li>sqft</li><li>None</li><li>Lỗi</li></ul>
+<pre>def hw_1():
+  print(&quot;Hello world!&quot;)
+  return
+
+def hw_2():
+  print(&quot;Hello world!&quot;)</pre>
+<ul><li>hw_1() trả về chuỗi, hw_2() không</li><li>hw_1() trả về None, hw_2() không</li><li>không khác biệt</li></ul>
+<h3>Sử dụng nhiều câu lệnh return</h3>
+<p>Hàm có nhiều đường thực thi có thể dùng nhiều câu lệnh return. Ví dụ: Hàm với câu lệnh if-else có thể có hai câu lệnh return cho mỗi nhánh. Câu lệnh return luôn kết thúc hàm và trả luồng kiểm soát cho mã gọi.</p>
+<p>Trong bảng dưới, calc_mpg() lấy số dặm lái và gallon xăng dùng và tính số dặm mỗi gallon của xe. calc_mpg() kiểm tra gallons có 0 không (để tránh chia cho 0), và nếu vậy, trả về -1, giá trị thường dùng để chỉ thị vấn đề.</p>
+<table><tr><td>def calc_mpg(miles, gallons): if gallons &gt; 0: mpg = miles/gallons return mpg else: print(&quot;Gallons can&#x27;t be 0&quot;) return -1 car_1_mpg = calc_mpg(448, 16) print(&quot;Car 1&#x27;s mpg is&quot;, car_1_mpg) car_2_mpg = calc_mpg(300, 0) print(&quot;Car 2&#x27;s mpg is&quot;, car_2_mpg)</td><td>Car 1&#x27;s mpg is 28.0 Gallons can&#x27;t be 0 Car 2&#x27;s mpg is -1</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Nhiều câu lệnh return</h4>
+<pre>def yarn_weight(num):
+  if num == 0:
+    return &quot;lace&quot;
+  elif num == 1:
+    return &quot;sock&quot;
+  elif num == 2:
+    return &quot;sport&quot;
+  elif num == 3:
+    return &quot;dk&quot;
+  elif num == 4:
+    return &quot;worsted&quot;
+  elif num == 5:
+    return &quot;bulky&quot;
+  else:
+    return &quot;super bulky&quot;</pre>
+<ul><li>&quot;lace&quot;</li><li>&quot;dk&quot;</li><li>&quot;super bulky&quot;</li></ul>
+<pre>def inc_volume(level, max):
+  if level &lt; max:
+    return level
+    level += 1
+  else:
+    return level
+
+vol1 = inc_volume(9, 10)
+print(vol1)
+vol2 = inc_volume(10, 10)
+print(vol2)</pre>
+<ul><li>9 10</li><li>10 10</li><li>10 11</li></ul>
+<h3>Sử dụng hàm làm giá trị</h3>
+<p>Hàm là đối tượng đánh giá thành giá trị, vì vậy lời gọi hàm có thể dùng trong biểu thức. Lời gọi hàm có thể kết hợp với lời gọi hàm khác, biến và hằng miễn giá trị trả về tương thích với phép toán.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Sử dụng lời gọi hàm trong biểu thức</h4>
+<p>Sử dụng lời gọi hàm trong biểu thức; chương 6, video 12</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng giá trị hàm</h4>
+<pre>def tax(total):
+  return .06 * total
+
+def auto_tip(total):
+  return .2 * total
+
+bill = 100.0
+bill += tax(bill) + auto_tip(bill)</pre>
+<ul><li>26.0</li><li>126.0</li></ul>
+<pre>def sq(num):
+  return num * num
+
+def offset(num):
+  return num - 2
+
+val = 5
+val2 = sq(offset(val))</pre>
+<ul><li>9</li><li>23</li></ul>
+<h3>Thử đi</h3>
+<h4>Ước tính ngày sống</h4>
+<p>Viết hàm, days_alive(), lấy tuổi theo năm và xuất ước tính ngày người dùng đã sống dưới dạng số nguyên. Giả sử mỗi năm có 365.24 ngày. Sử dụng round(), lấy số và trả về số nguyên gần nhất.</p>
+<p>Sau đó viết chương trình chính đọc tuổi người dùng và xuất kết quả days_alive().</p>
+<p>Cho đầu vào:</p>
+<pre>    21</pre>
+<p>Đầu ra là:</p>
+<pre>    You have been alive about 7670 days.</pre>
+<h3>Thử đi</h3>
+<h4>Trung bình danh sách</h4>
+<p>Viết hàm, avg_list(), lấy danh sách và trả về trung bình giá trị danh sách.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Hàm trả về gì?</li><li>Khác biệt giữa hai hàm là gì?</li><li>Bảng tính số dặm mỗi gallon và kiểm tra chia cho không.</li><li>Hàm trả về gì?</li><li>Đầu ra là gì?</li><li>Giá trị cập nhật của biến là gì?</li><li>Giá trị của biểu thức là gì?</li></ul></div>
+<div>
+<h2>6.6 Đối số từ khóa</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Mô tả khác biệt giữa đối số vị trí và từ khóa.</li><li>Tạo hàm dùng đối số vị trí và từ khóa và giá trị tham số mặc định.</li></ul>
+<h3>Đối số từ khóa</h3>
+<p>Đến nay, hàm đã gọi dùng đối số vị trí, là đối số gán cho tham số theo thứ tự. Python cũng cho phép đối số từ khóa, là đối số dùng tên tham số để gán giá trị thay vì thứ tự. Khi hỗn hợp đối số vị trí và từ khóa, đối số vị trí phải đến trước theo đúng thứ tự, trước bất kỳ đối số từ khóa nào.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Sử dụng đối số từ khóa</h4>
+<p>Sử dụng đối số từ khóa; chương 6, video 13</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng đối số từ khóa và vị trí</h4>
+<p>Xét hàm sau:</p>
+<pre>    def greeting(msg, name, count):
+      i = 0
+      for i in range(0, count):
+        print(msg, name)</pre>
+<ul><li>count=1</li><li>name=&quot;Ash&quot;</li><li>msg=&quot;Hiya&quot;</li><li>None</li><li>Ash Hiya Ash Hiya</li><li>Hiya Ash Hiya Ash</li><li>&quot;Welcome&quot;</li><li>count=1</li><li>name=&quot;Anita&quot;</li><li>greeting(&quot;Morning&quot;, &quot;Morgan&quot;, count=3)</li><li>greeting(count=1,&quot;Hi&quot;, &quot;Bea&quot;)</li><li>greeting(&quot;Cheers&quot;, &quot;Colleagues&quot;, 10)</li></ul>
+<h3>Giá trị tham số mặc định</h3>
+<p>Hàm có thể định nghĩa giá trị tham số mặc định để dùng nếu đối số vị trí hoặc từ khóa không cung cấp cho tham số. Ví dụ: def season(m, d, hemi=&quot;N&quot;): định nghĩa giá trị mặc định &quot;N&quot; cho tham số hemi. Lưu ý: Giá trị tham số mặc định chỉ định nghĩa một lần để hàm dùng, vì vậy đối tượng khả biến (như danh sách) không nên dùng làm giá trị mặc định.</p>
+<p>Ví dụ vật lý dưới tính trọng lượng như lực bằng newton cho khối lượng kilôgam và gia tốc ms2ms2. Trọng lực Trái Đất là 9.8 ms2ms2, và trọng lực Sao Hỏa là 3.7 ms2ms2.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Sử dụng giá trị tham số mặc định</h4>
+<p>Sử dụng giá trị tham số mặc định; chương 6, video 14</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng giá trị tham số mặc định</h4>
+<p>Xét phiên bản cập nhật sau của greeting():</p>
+<pre>    def greeting(msg, name=&quot;Friend&quot;, count=1):
+      i = 0
+      for i in range(0, count):
+        print(msg, name)</pre>
+<ul><li>msg</li><li>name và count</li><li>tất cả</li><li>greeting()</li><li>greeting(name=&quot;Gina&quot;)</li><li>greeting(&quot;Greetings&quot;)</li><li>Hello Friend</li><li>không có gì</li><li>Lỗi</li></ul>
+<h3>Khuyến nghị PEP 8: khoảng cách</h3>
+<p>Hướng dẫn phong cách PEP 8 khuyến nghị không khoảng trắng quanh = khi chỉ thị đối số từ khóa và giá trị tham số mặc định.</p>
+<h3>Thử đi</h3>
+<h4>Quyên góp phát trực tuyến</h4>
+<p>Viết hàm, donate(), cho người xem trực tuyến gửi quyên góp cho người phát trực tuyến. donate() có ba tham số:</p>
+<ul><li>amount: số tiền quyên góp, giá trị mặc định: 5</li><li>name: tên người quyên góp, giá trị mặc định: &quot;Anonymous&quot;</li><li>msg: tin nhắn người quyên góp, giá trị mặc định: &quot;&quot;</li></ul>
+<p>Cho:</p>
+<pre>    donate(10, &quot;gg&quot;)</pre>
+<p>Đầu ra là:</p>
+<pre>    Anonymous donated 10 credits: gg</pre>
+<p>Viết lời gọi hàm dùng giá trị mặc định cùng đối số vị trí và từ khóa.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đối số vị trí trong lời gọi là gì?</li><li>Đầu ra của lời gọi là gì?</li><li>Lời gọi hàm nào tạo lỗi?</li><li>Tham số nào có giá trị mặc định?</li><li>Lời gọi hàm nào đúng?</li><li>&quot;Hello&quot;</li></ul></div>
+<div>
+<h2>6.7 Tóm tắt chương</h2>
+<p>Điểm nổi bật từ chương này bao gồm:</p>
+<ul><li>Hàm là khối mã có tên thực hiện nhiệm vụ khi gọi và làm chương trình có tổ chức và tối ưu hơn.</li><li>Luồng kiểm soát là dãy thực thi chương trình. Luồng kiểm soát di chuyển giữa mã gọi và mã hàm khi hàm được gọi.</li><li>Phạm vi biến đề cập nơi biến có thể truy cập. Biến toàn cục có thể truy cập bất cứ đâu trong chương trình. Biến cục bộ giới hạn phạm vi, như đến hàm.</li><li>Tham số là đầu vào hàm định nghĩa với hàm. Đối số là giá trị truyền đến hàm làm đầu vào bởi mã gọi. Tham số gán với giá trị đối số.</li><li>Lời gọi hàm có thể dùng đối số vị trí để ánh xạ giá trị đến tham số theo thứ tự.</li><li>Lời gọi hàm có thể dùng đối số từ khóa để ánh xạ giá trị dùng tên tham số theo bất kỳ thứ tự nào.</li><li>Hàm có thể định nghĩa giá trị tham số mặc định để cho phép đối số tùy chọn trong lời gọi hàm.</li><li>Python dùng hệ thống truyền theo tham chiếu đối tượng để gán tham số với giá trị đối tượng đối số tham chiếu.</li><li>Hàm có thể dùng câu lệnh return để trả giá trị lại mã gọi.</li></ul>
+<p>Tại điểm này, bạn sẽ có thể viết hàm có bất kỳ số tham số nào và trả về giá trị, và chương trình gọi hàm dùng đối số từ khóa và tùy chọn.</p>
+<table><tr><td>Cấu trúc</td><td>Mô tả</td></tr><tr><td>Định nghĩa hàm</td><td>def function_name(): &quot;&quot;&quot;Docstring&quot;&quot;&quot; # Thân hàm</td></tr><tr><td>Tham số</td><td>def function_name(parameter_1): # Thân hàm</td></tr><tr><td>Đối số</td><td>def function_name(parameter_1): # Thân hàm function_name(argument_1)</td></tr><tr><td>Câu lệnh return</td><td>def function_name(): # Thân hàm return result # Trả giá trị result cho bên gọi</td></tr><tr><td>Biến (phạm vi)</td><td>def function_name(parameter_1): # Thân hàm local_var = parameter_1 * 5 return local_var global_var = function_name(arg_1)</td></tr><tr><td>Đối số từ khóa</td><td>def function_name(parameter_1, parameter_2): # Thân hàm function_name(parameter_2 = 5, parameter_1 = 2)</td></tr><tr><td>Giá trị tham số mặc định</td><td>def function_name(parameter_1 = 100): # Thân hàm</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng tham chiếu chương 6.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>
