@@ -1,0 +1,2256 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Khoa Học Máy Tính — Chương 11 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Khoa Học Máy Tính — Chương 11</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-computer-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 11</h2><p>introcs-ch11-11-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1La9Cg4_JrLeL1DUe_pd3SU9ML0mLuILh"></audio><p>introcs-ch11-11-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1PXIbtETslXji8xF1gHWhP0tcKpRojSxO"></audio><p>introcs-ch11-11-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1NTluMnsx6DXtepq1FjzYwQfKwKEjt5Pi"></audio><p>introcs-ch11-11-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18c4qdvhmDrXj79N7jHk2HN3_BHPq6bpH"></audio><p>introcs-ch11-11-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1JJ2TARdhmKCmbMNVe9jwlkXEjP0Ea29t"></audio><p>introcs-ch11-11-6-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1R7PGIgf6O4vRExQLzR6o6ZOhkKMcGEN0"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2db21c91a25c5bb810098621fb09dedca108118c" alt="A photo of an individual using a computer." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.1 Cần nhiều vai trò xây dựng thiết kế đáp ứng trong phát triển ứng dụng web cho nhiều ứng dụng hệ thống. (nguồn: bản chỉnh sửa của “190827-F-ND912-035” của Tech. Sgt. R. J. Biermann/Lt. Col. Wilson/U.S. Air Force, Public Domain)</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>11.1 Kiến trúc ứng dụng web hiện đại</li><li>11.2 WAD đáp ứng mẫu với Bootstrap và Django</li><li>11.3 WAD đáp ứng mẫu với Bootstrap/React và Node</li><li>11.4 WAD đáp ứng mẫu với Bootstrap/React và Django</li><li>11.5 WAD gốc mẫu với React Native và Node hoặc Django</li><li>11.6 Ứng dụng Ethereum Blockchain Web 2.0/Web 3.0 mẫu</li></ul>
+<h2>Giới thiệu</h2>
+<p>TechWorks đang tạo vài ứng dụng web năm nay cho dòng sản phẩm mới. Một ứng dụng là trang web tạo hình ảnh AI và nhà đấu giá bán hình ảnh. Tư vấn bên ngoài đã được đưa vào, và họ đã xác định kiến trúc Web 2.0/3.0 kết hợp phù hợp nhất giải pháp này. Tuy nhiên, đội kỹ thuật sẽ thực hiện công việc cần có kinh nghiệm công nghệ Web 3.0. Do đó, tư vấn khuyến nghị TechWorks lấy ứng dụng máy tính để bàn nội bộ phổ biến quản lý danh sách việc cần làm và tạo lại nó ứng dụng dựa trên Web 2.0/3.0 kết hợp để kỹ sư có thể có kinh nghiệm thực tiễn khung và công nghệ ứng dụng web khác nhau, với lợi ích bổ sung truy cập việc cần làm của họ từ bất cứ đâu.</p>
+<p>Đội kỹ thuật TechWorks đã quyết định thực hiện phát hành lặp ứng dụng việc cần làm, bắt đầu ứng dụng web đáp ứng, vì chúng sẽ hiển thị tốt kích thước màn hình khác nhau, từ màn hình lớn đến hiển thị nhỏ hơn như điện thoại và máy tính bảng. Tiếp theo, họ sẽ sử dụng khung ứng dụng web gốc nhắm thiết bị cụ thể như Android và iPhone. Cuối cùng, họ sẽ khám phá xây dựng ứng dụng việc cần làm dựa trên Web 2.0/3.0 sử dụng công nghệ chuỗi khối, vì họ tin cách tiếp cận này sẽ cho họ kỹ năng cần thiết tạo giải pháp tương lai.</p>
+</div>
+<div>
+<h2>11.1 Kiến trúc ứng dụng web hiện đại</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Hiểu việc sử dụng hiển thị phía máy chủ và mẫu MVC</li><li>Liên hệ công nghệ sử dụng tạo ứng dụng Web 2.0 đáp ứng</li><li>Làm quen công nghệ sử dụng tạo ứng dụng di động gốc</li><li>Hiểu cách tạo ứng dụng Web 3.0 cũng như ứng dụng Web 2.0/3.0 kết hợp</li></ul>
+<p>World Wide Web, hoặc Web như biết ngày nay, bắt đầu cách liên kết nội dung (chủ yếu văn bản và hình ảnh) lưu trữ máy chủ hoặc máy khác nhau. Nó phát minh bởi Tim Berners-Lee năm 1989 khi ông làm nhà nghiên cứu Tổ chức Nghiên cứu Hạt nhân Châu Âu (CERN), nhà Phòng thí nghiệm Vật lý Hạt Châu Âu. Sir Tim Berners-Lee phong tước hiệp sĩ Nữ hoàng Elizabeth II năm 2004 công việc tiên phong của ông. Ông tạo Giao thức Truyền Siêu văn bản (HTTP) hoạt động trên Giao thức Điều khiển Truyền/Giao thức Internet (TCP/IP), giao thức chính sử dụng Internet. Máy khách (trình duyệt web) truyền yêu cầu HTTP máy chủ web, là ứng dụng phần mềm chạy Bộ định vị Tài nguyên Thống nhất (URL) chỉ định vị trí Web truy cập nó, và phản hồi bằng cung cấp trang hiển thị ngôn ngữ đánh dấu siêu văn bản (HTML). Mô hình yêu cầu và phản hồi đơn giản này, mô hình máy khách-máy chủ, dễ triển khai và cho phép tăng trưởng nhanh Web. Giai đoạn Web này, bắt đầu sau 1989 và kết thúc khoảng 2004, sẽ trở nên biết Web 1.0, giai đoạn tương tác người dùng hạn chế chủ yếu đọc và chọn trang web. Trang web là tài liệu thường viết HTML và xem trình duyệt. Hình 11.2 hiển thị kiến trúc Web 1.0 đơn giản và sử dụng phổ biến. Lớp mã hóa sau thêm giao thức HTTP, kết quả tạo giao thức HTTPS. Điều này làm có thể bảo vệ chia sẻ thông tin nhạy cảm qua Web khỏi tấn công nghe lén. Trong khi máy chủ web chỉ phục vụ trang web ban đầu, Giao diện Cổng Chung (CGI) sau thêm sau triển khai ban đầu máy chủ web làm có thể liên kết ứng dụng qua URL Web.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c6178f62034ae2b977674f9a3c96d29cac34c3a5" alt="Web 1.0 architecture and usage model: User interaction. Internet, browser. Internet, web server (static pages (HTML 1&#xE2;&#x80;&#x93;4, CSS 1&#xE2;&#x80;&#x93;2, JS) or scripts (CGI))." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.2 Kiến trúc này phác thảo tương tác người dùng trang web Web 1.0. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Khi Web phát triển từ kiến trúc cơ bản này, nhu cầu trải nghiệm động và tương tác hơn trở nên rõ ràng. Người dùng không còn hài lòng đơn giản xem trang tĩnh; họ muốn đóng góp nội dung và tương tác người dùng khác. Cũng gọi xuất bản trực tuyến, xuất bản web xuất bản nội dung Web trong khi áp dụng mô hình xuất bản truyền thống. Nó giống số hóa bách khoa toàn thư (hình ảnh và văn bản) và đặt nó trực tuyến siêu liên kết. Ngày nay, trang web đơn giản chức năng hạn chế, như blog sớm hoặc trang tĩnh, vẫn theo mô hình này. Mô hình tương tác hơn có thể mở rộng đáp ứng nhu cầu người dùng cần hỗ trợ mong muốn người dùng cung cấp nội dung và tương tác người dùng khác. Mẫu thiết kế là giải pháp tái sử dụng vấn đề thiết kế phần mềm phổ biến. Hình 11.3 minh họa mẫu thiết kế Model-View-Controller (MVC) sử dụng tách lớp mô hình dữ liệu, trình bày và logic kinh doanh ứng dụng web truyền thống thành thành phần của nó.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/025c4ef56b3352ec461dc5d59bb32bca3230ec6d" alt="Web 2.0 Model-View-Controller pattern: User (interacts with View; View is updated and seen), View (alerts Controller), Controller (updates data in Model), Model (sends response back to View)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.3 Hình này hiển thị tương tác người dùng mẫu Model-View-Controller. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Triển khai gốc mẫu MVC Web là View sẽ gửi yêu cầu Controller và Controller có dữ liệu Model và hiển thị nó trang HTML chuyển trình duyệt mục đích trình bày. Công nghệ AJAX sau giới thiệu cho phép triển khai đầy đủ hơn MVC Web cho phép cập nhật không đồng bộ thành phần trang và không yêu cầu làm mới trang trình duyệt lấy dữ liệu.</p>
+<p>Theo định luật Moore, tuyên bố số bóng bán dẫn mạch tích hợp tăng gấp đôi khoảng mỗi hai năm, sức mạnh xử lý thiết bị nhỏ hơn như máy tính xách tay, máy tính bảng và điện thoại di động trở thành cách ưa thích người dùng tương tác Web. Khi tốc độ truyền dữ liệu Internet và băng thông tăng qua phần cứng tốt hơn, cáp quang và công nghệ không dây di động, hiển thị giao diện tương tác ứng dụng web di chuyển phía máy chủ phía máy khách. Điều này dẫn có thể chạy ứng dụng gốc (ứng dụng) điện thoại không dây di động có thể tận dụng tính năng hiển thị thiết bị cụ thể. Trong thay đổi mô hình ngược ứng dụng web, mô hình dữ liệu di chuyển khỏi điện thoại và máy chủ xa. Giải pháp này dẫn trải nghiệm người dùng phong phú hơn biết Web 2.0, là giai đoạn Web tập trung tương tác xã hội. Giai đoạn này bắt đầu 2004, và trang web mạng xã hội sử dụng Web 2.0, như Facebook (nay Meta) và Twitter (nay X), là ví dụ nổi tiếng giai đoạn web tương tác xã hội này.</p>
+<p>Giai đoạn tiếp theo web, Web 3.0, là giai đoạn Web hoạt động người dùng có thể tập trung truy cập phi tập trung giải pháp và dữ liệu, đang thấy thay đổi mô hình máy khách-máy chủ truyền thống hơn mô hình mạng ngang hàng. Mạng ngang hàng (P2P) là mạng thiết bị kết nối và có thể chia sẻ dữ liệu và xử lý mà không cần máy chủ tập trung. Ngang hàng sơ đồ này có thể thực hiện vai trò máy khách, máy chủ truyền thống, hoặc cả hai. Thay đổi này thúc đẩy web tin cậy, phi tập trung và mở, nơi công ty lớn không sở hữu dữ liệu, mà dữ liệu sở hữu tập thể người dùng. Sử dụng công nghệ khác như trí tuệ nhân tạo tạo sinh (GenAI), được cung cấp học máy, nhằm cải thiện truy cập thông tin bằng trung gian tìm kiếm người dùng cuối tạo thông tin ý nghĩa tương ứng nội dung có sẵn Web. Trong khi lợi ích trí tuệ nhân tạo và học máy rộng lớn, cho phép xử lý dữ liệu và ra quyết định tăng cường, quan trọng như nhau xem xét rủi ro. Công nghệ này có thể đặt lo ngại đạo đức, như vấn đề riêng tư dữ liệu, thuật toán thiên vị, và tiềm năng lạm dụng, do đó nhấn mạnh tầm quan trọng phát triển và triển khai có trách nhiệm. Đặc biệt, trong khi công nghệ GenAI hấp dẫn và có thể thành công một số trường hợp, GenAI cũng biết ảo giác và tạo phản hồi không dự đoán và thường không chính xác tìm kiếm web. Ứng dụng mẫu giai đoạn Web 3.0 và sau vẫn xác định. Vẫn, nếu giai đoạn trước Web bất kỳ chỉ báo nào, nó sẽ thay đổi căn bản cách chúng ta vận hành thế giới công nghệ luôn phát triển.</p>
+<p>Trong mục này, chúng ta sẽ khám phá kiến trúc ứng dụng tìm ứng dụng Web 2.0, ứng dụng di động gốc và ứng dụng Web 3.0 thiết kế thế nào.</p>
+<h3>Vấn đề toàn cầu công nghệ</h3>
+<h4>Tầm quan trọng quốc tế hóa và bản địa hóa khung</h4>
+<p>Ứng dụng web sử dụng toàn thế giới, và yêu cầu quốc tế hóa và bản địa hóa cụ thể phải tuân thủ tạo điều kiện tạo ứng dụng web mọi người khắp thế giới có thể sử dụng. Điều này có thể thách thức. Để đáp ứng điều kiện tiên quyết quốc tế hóa và bản địa hóa, dịch vụ và sản phẩm phải linh hoạt cạnh tranh thị trường quốc tế. Điều này bao gồm có khả năng thích ứng nhu cầu văn hóa thị trường mục tiêu khắp thế giới. Thị trường toàn cầu, rào cản ngôn ngữ chỉ là một vấn đề quốc tế hóa và bản địa hóa phải xem xét ứng dụng web.1</p>
+<h3>Hiển thị phía máy chủ và mẫu MVC</h3>
+<p>Web chuyển giai đoạn 1.0, sử dụng chính xem nội dung gồm văn bản và hình ảnh, giai đoạn 2.0 tương tác người dùng. Khi nó phát triển, ba công nghệ thống trị cảnh quan lập trình Web, thường gọi bộ ba:</p>
+<ul><li>ngôn ngữ đánh dấu siêu văn bản (HTML): ngôn ngữ đánh dấu tiêu chuẩn sử dụng mô tả cấu trúc và nội dung trang web.</li><li>bảng kiểu xếp tầng (CSS): ngôn ngữ bảng kiểu tiêu chuẩn sử dụng thay đổi kiểu trình bày nội dung tìm HTML (hoặc ngôn ngữ đánh dấu khác).</li><li>JavaScript (JS): ngôn ngữ kịch bản thêm tương tác nội dung web và chức năng phía máy chủ. Các ngôn ngữ kịch bản khác nhau và cách tiếp cận cạnh tranh sử dụng trước chấp nhận JavaScript.</li></ul>
+<p>Chấp nhận HTML đã cho Web, và giới thiệu CSS 1996, thúc đẩy mạnh hơn tách nội dung và kiểu giới thiệu để tạo kiểu nội dung có thể chỉ định chỉ phần bảng kiểu thay vì thẻ HTML. Trang web thời gian này chủ yếu gồm nội dung tĩnh, sẽ tạo và cung cấp máy chủ web. Về bản chất, người dùng sẽ chọn hành động trình duyệt gửi yêu cầu HTTP máy chủ như sau:</p>
+<ul><li>Khi nhấp siêu liên kết trang web, trình duyệt sẽ gửi yêu cầu HTTP GET máy chủ web. Yêu cầu này hỏi tài nguyên cụ thể (như trang web hoặc hình ảnh), và máy chủ sẽ phản hồi bằng gửi dữ liệu yêu cầu trở lại trình duyệt.</li><li>Khi điền biểu mẫu trang web và nhấp nút gửi, trình duyệt sẽ gửi yêu cầu HTTP POST máy chủ. Yêu cầu này bao gồm dữ liệu nhập (như tên người dùng và mật khẩu), và máy chủ xử lý nó và phản hồi tương ứng.</li></ul>
+<p>Về bản chất, máy chủ web thực hiện mọi hiển thị nội dung HTML phía máy chủ, và máy khách (trình duyệt web) sẽ trình bày điều nó nhận. Trình duyệt mô hình này hoạt động máy khách mỏng, vì nó có chức năng tối thiểu. Hình 11.4 minh họa thành phần kiến trúc Web 2.0 truyền thống sử dụng công nghệ dựa trên Java. Lưu ý thay đổi tương tác người dùng trang web so với trang web Web 1.0. Cũng lưu ý người dùng có thể tương tác ứng dụng qua máy chủ ứng dụng có thể truy xuất dữ liệu cơ sở dữ liệu hoặc hệ thống tệp. Điều này cho phép hỗ trợ quản lý phiên web cho phép điều hướng nhiều trang.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/85f3221a410264808919a551c06ce9c68aa72985" alt="Web 2.0 traditional architecture and usage model: User interaction. Internet, browser. Internet, web server (dynamic pages (HTML 4, CSS 2, JS) or JSP, ASP.NET), application server (JavaBeans, ADO.NET), datastore(s) (SQL DBs, File Systems)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.4 Điều này minh họa tương tác người dùng kiến trúc Web 2.0 truyền thống. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Nhiều ứng dụng web gốc không trạng thái, nghĩa yêu cầu trước không ảnh hưởng yêu cầu tương lai. Ví dụ, không thể tạo giỏ hàng phần phiên web sẽ theo dõi phiên và điều mua trang và duy trì trạng thái (tức nội dung trường hợp này) giỏ hàng. Ngược lại, ứng dụng có trạng thái là phần mềm duy trì trạng thái ứng dụng theo thời gian, trong khi trường hợp ứng dụng không trạng thái, trạng thái không duy trì hệ thống và hành động trước không tác động hành động tương lai. Ứng dụng không trạng thái đơn giản và dễ triển khai và duy trì hơn nhưng cung cấp chức năng hạn chế.</p>
+<p>Như đề cập trước, Web 2.0 phần thúc đẩy nhu cầu người dùng chức năng tương tác hơn. Tương tác yêu cầu duy trì một số trạng thái (ví dụ phiên web và nội dung giỏ hàng ví dụ trước), do đó tăng độ phức tạp hệ thống. Điều này tăng nhu cầu máy chủ web gần mọi xử lý cần tạo và trình bày nội dung trang web. Chức năng tăng dẫn hệ thống phức tạp hơn, và tách trách nhiệm rõ ràng giữa thể hiện trang web, logic kinh doanh (tức logic triển khai phần ứng dụng web), và lớp bền vững cần cải thiện chất lượng và hiệu suất trang web trong khi tận dụng chuyên môn kỹ thuật lĩnh vực cho trước.</p>
+<p>Như bạn học Chương 10 Quản lý Kiến trúc Doanh nghiệp và Giải pháp, mẫu Model-View-Controller phù hợp giải quyết tách trách nhiệm này. Mẫu MVC, Model là lớp bền vững chịu trách nhiệm lưu trữ và truy xuất dữ liệu. Nó có API xác định rõ Controller sử dụng. View là lớp trình bày xử lý giao diện người dùng. Cuối cùng, Controller hoạt động lớp logic kinh doanh thực hiện xử lý và thực thi quy tắc tạo nội dung áp dụng lĩnh vực ứng dụng cho trước và tách giao diện người dùng dữ liệu. Nó cũng có API xác định rõ View hiểu. Khái niệm thiết kế thực tiễn tốt nhất sử dụng tạo hệ thống phần mềm cách đảm bảo liên kết yếu thành phần khác gọi liên kết lỏng. Khái niệm này cho phép tách mối quan tâm giữa thành phần, dẫn duy trì gắn kết cao chức năng trang web. Thành phần MVC liên kết lỏng thành phần khác nhau có thể tương tác nhau truy cập chức năng cụ thể mỗi thành phần cung cấp. Gắn kết cao đảm bảo mọi điều cần cung cấp chức năng cụ thể bao gồm một thành phần. Ví dụ, trang web ngân hàng, chức năng gửi và rút tiền có thể cùng vị trí máy chủ cùng thành phần đảm bảo gắn kết cao; tuy nhiên, tính năng đăng ký khoản vay có thể nằm thành phần khác. Ba khung ứng dụng web phía máy chủ phổ biến triển khai mẫu MVC là Apache Struts, ASP.NET và Ruby on Rails.</p>
+<h3>Khái niệm thực tiễn</h3>
+<h4>API đóng vai trò lớn dịch vụ web</h4>
+<p>Hiểu API và giao thức của chúng giúp xác định nền tảng nào đang truy cập và mức nào. API cho phép truy cập bất kỳ phần mềm nào mục đích hoặc chức năng cụ thể. API có thể sử dụng hợp đồng giữa nhiều ứng dụng.</p>
+<p>API hoạt động thế nào? Kiến trúc API thường giải thích thuật ngữ máy khách và máy chủ. Ứng dụng gửi yêu cầu gọi máy khách, và ứng dụng gửi phản hồi gọi máy chủ. Ví dụ, trường hợp API dịch vụ thời tiết, cơ sở dữ liệu dịch vụ thời tiết duy trì phía máy chủ, và ứng dụng di động chạy thiết bị di động máy khách.</p>
+<p>Phía máy chủ thực hiện đa số chức năng. Nó sử dụng kết hợp HTML mẫu, công nghệ controller và máy chủ ứng dụng (ví dụ ASP.NET, C#), và SQL. JavaScript gửi trình duyệt sử dụng jQuery hỗ trợ đa trình duyệt, hoặc nó có thể sử dụng JavaScript và XML Không đồng bộ giao tiếp máy chủ web mà không làm mới trang. JavaScript và XML Không đồng bộ (AJAX) trao đổi lượng dữ liệu nhỏ giữa máy khách và máy chủ. Đội kỹ thuật sử dụng nền tảng web như vậy phải hiểu và thực thi tách trách nhiệm giữa thành phần MVC đảm bảo sửa đổi tương lai, đặc biệt thay đổi đáng kể, có thể thực hiện mà không tái kiến trúc hệ thống. Vì đội kỹ thuật cần biết ngôn ngữ lập trình khác nhau lớp khác nhau, có thể có một số kháng cự nội bộ điều này, và có thể cám dỗ đi quanh lớp thực hiện sửa nhanh. Về bản chất, đảm bảo kiến trúc nền tảng web hiểu và sử dụng đúng, tuân thủ kiến trúc dựa trên chuyên môn thành viên đội kỹ thuật và hơn bản chất công cụ sử dụng.</p>
+<h3>Ứng dụng Web 2.0 đáp ứng</h3>
+<p>Giữa những năm 2000, JavaScript trở nên phổ biến chức năng trình duyệt phía máy khách. Công nghệ AJAX và jQuery cho phép nhà phát triển tạo ứng dụng một trang (SPA). Đối với người dùng cuối, SPA cung cấp chức năng như ứng dụng máy tính để bàn truyền thống và cải thiện mạnh trải nghiệm người dùng bằng giảm độ trễ. Không còn yêu cầu máy chủ web đắt cần kết quả làm mới trang đầy đủ trình duyệt. Thay vào đó, truyền dữ liệu nhỏ có thể gửi và nhận giữa trình duyệt và máy chủ qua AJAX. Hình 11.5 so sánh vòng đời SPA ứng dụng Web 2.0 truyền thống.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/42e009094a460b0dd36b35ce498dbf7007e14589" alt="Web 2.0 traditional life cycle: Client to server (first HTTP get), server to client (rendered web page), client to server (HTTP gets/posts), server to client (rendered web page). SPA life cycle: Client to server (first HTTP get), server to client (rendered web page), client to server (AJAX), server to client (JSON/XML)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.5 Đây là so sánh vòng đời giữa ứng dụng Web 2.0 truyền thống và SPA. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h3>Liên kết học tập</h3>
+<p>World Wide Web Consortium (W3C) phát triển tiêu chuẩn và hướng dẫn Web. Bạn có thể khám phá thêm chúng và xem xét một số tiêu chuẩn dự thảo hiện tại của chúng.</p>
+<p>jQuery, thư viện JavaScript nguồn mở, đảm bảo nhà phát triển web có thể viết JavaScript mô hình đối tượng tài liệu trình duyệt chung (DOM) sẽ chạy bất kể trình duyệt người dùng. DOM là giao diện lập trình trình duyệt cung cấp. Nó cho phép kịch bản, viết JavaScript ví dụ, tương tác cấu trúc trang web. Khi trang web tải trình duyệt, trình duyệt tạo DOM trang. Cấu trúc DOM là cấu trúc cây phân cấp tổ chức yếu tố trang đối tượng. Mô hình DOM sử dụng cho phép truy cập động và tạo điều kiện thao tác nội dung, cấu trúc và kiểu trang web. Hình 11.6 minh họa kiến trúc SPA điển hình một trang web cung cấp trình duyệt. Lưu ý mô hình này, tương tác người dùng trang tăng lượng nội dung người dùng tạo.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bce2d433df824e2acf4ac268a6cfbff431728894" alt="Web 2.0 SPA architecture and usage model: User interaction. Internet, browser (HTML 5, CSS 3, JavaScript). Internet, web server (single page), application server (JavaBeans, ADO.NET), API Gateway, multiples (API, datastore)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.6 Điều này minh họa tương tác người dùng ứng dụng một trang (SPA). (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>SPA tinh vi hơn yêu cầu lượng lớn JavaScript phía máy khách. Nhiều người dùng cuối có máy yếu hoặc trình duyệt web lỗi thời, và SPA thực hiện kém.</p>
+<p>Đầu những năm 2010, khung ứng dụng web giới thiệu tạo ứng dụng web phía máy khách phức tạp thực hiện tốt, cho trải nghiệm như ứng dụng máy tính để bàn gốc, và dễ nhà phát triển tạo hơn. Ứng dụng này theo mẫu Model-View-ViewModel (MVVM). Hình 11.7 minh họa mối quan hệ giữa thành phần View, ViewModel và Model.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fbf831f5558b70702d5c249803745fc80b5ba6a3" alt="Web 2.0 Model-View-ViewModel pattern: View to ViewModel (data binding), ViewModel to View (ViewModel data, change events). Model to ViewModel (read), ViewModel to Model (add/modify/delete, change events)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.7 Liên kết dữ liệu, sự kiện và hành động khác nhau xảy ra giữa thành phần mẫu Model-View-ViewModel. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Mẫu này như mẫu MVC chúng ta đã khám phá trước; tuy nhiên, vài khác biệt chủ chốt tồn tại. Sau đây là một số tương đồng và khác biệt:</p>
+<ul><li>View chịu trách nhiệm trình bày và chỉ tương tác ViewModel. Điều này tương tự trách nhiệm vai trò View và tương tác Controller mẫu MVC. View tại đây liên kết hàm và thuộc tính ViewModel và nhận thông báo hoạt động và thay đổi dữ liệu. Nó không tương tác trực tiếp Model.</li><li>Model tương tự Model mẫu MVC và chịu trách nhiệm truy xuất và lưu trữ dữ liệu. Nó không biết điều gì ViewModel.</li><li>ViewModel tương tự Controller nó tách mối quan hệ giữa View và Model và xử lý thao tác dữ liệu. ViewModel phản hồi thông báo Model và sẽ gửi sự kiện View nếu cần. Vì View liên kết ViewModel, ViewModel không biết điều gì View. ViewModel có thể hoạt động Model cục bộ trình duyệt, Model xa, hoặc cả hai.</li></ul>
+<p>Không giống mẫu MVC trước liên quan hiển thị phía máy chủ, mẫu MVVM chạy hoàn toàn máy khách. API Chuyển Trạng thái Đại diện (REST) tách thành phần Model và ViewModel phía máy khách logic kinh doanh phía máy chủ và kho bền vững. API dựa trên REST (còn gọi RESTful) theo kiểu kiến trúc thiết kế Web. API này sử dụng định dạng tệp Ký hiệu Đối tượng JavaScript (JSON) đại diện dữ liệu thông tin thuộc tính-giá trị dựa văn bản. Hình 11.8 minh họa mẫu MVVM áp dụng SPA.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6c3f9eac265dc5786dbdad1bc96129d8d80a8e2b" alt="Web 2.0 SPA architecture and Model-View-ViewModel pattern: User, Internet, browser (View viewModel). Internet, web server, API gateway, model(s) (API, Datastore)." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.8 Điều này minh họa mẫu Model-View-ViewModel áp dụng kiến trúc SPA. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Như bạn có thể thấy sơ đồ, mô hình này phức tạp hơn mẫu MVC đơn giản hơn. Chất lượng API phần xác định hiệu quả mẫu này. API dựa trên REST hưởng lợi khám phá được (tức mọi URI API có thể tìm nút API gốc) và nên phiên bản (tức theo dõi thay đổi giao diện mục đích tương thích) để nâng cấp không phá người dùng API. Không phiên bản API, liên kết giữa máy khách và máy chủ tăng (do liên kết ngữ nghĩa và cú pháp), và nâng cấp trở nên tốn kém. Tương tự URL, Bộ định danh Tài nguyên Thống nhất (URI) là chuỗi ký tự xác định tài nguyên Web.</p>
+<p>Bất kể thiếu sót này, khung dựa trình duyệt sớm chứng minh giá trị tạo ứng dụng phía máy khách phong phú. Tiêu chuẩn web phát triển, và khung mới hơn xuất hiện tuân thủ tiêu chuẩn mới hơn và giải quyết nhiều vấn đề tiền nhiệm của chúng. Khung SPA phổ biến bao gồm Angular, Ember.js, React và Vue.js. Chúng thường sử dụng kết hợp công cụ phía máy chủ, tạo “full stack” công nghệ phát triển giải pháp. Công nghệ phía máy chủ phổ biến ngăn xếp này là Node, môi trường thời gian chạy thực thi mã JavaScript.</p>
+<p>Cách tiếp cận giảm thiểu dữ liệu truyền giữa API và máy khách giảm lưu lượng mạng hoặc đơn giản hóa truy cập dữ liệu kết quả hai cách tiếp cận chính. Một là làm phẳng mô hình dữ liệu. Thay vì trả dữ liệu định dạng lồng nhau (như cơ sở dữ liệu quan hệ), dữ liệu trả sẽ “làm phẳng” chuỗi cặp khóa-giá trị, mỗi kết quả giá trị trả duy nhất. Nếu yêu cầu cụ thể có thể thực hiện, dữ liệu làm phẳng sẽ ưa thích điều hướng dữ liệu lồng nhau cải thiện hiệu suất. Tuy nhiên, tạo API phù hợp yêu cầu cụ thể có thể thách thức. Giải pháp khác sử dụng GraphQL, ngôn ngữ truy vấn và thao tác nguồn mở. Với GraphQL, người gọi API của nó có thể soạn yêu cầu cụ thể chỉ trả dữ liệu cần, làm truy cập nhiều dịch vụ như kiến trúc vi dịch vụ cung cấp mở rộng hơn.</p>
+<h3>Suy nghĩ kỹ</h3>
+<h4>Lựa chọn khung</h4>
+<p>Cho nhiều khung ứng dụng web và gốc có sẵn ngày nay, có quy trình tạo điều kiện lựa chọn khung này không?</p>
+<h3>Ứng dụng di động gốc</h3>
+<p>Ứng dụng di động gốc thiết kế chạy hệ điều hành di động cụ thể (tức Android, iOS). Hệ điều hành Android và iOS thống trị thị trường thiết bị di động. Năm 2023, Android có khoảng 70% thị phần toàn thế giới, iOS khoảng 29%. Samsung, KaiOS, Windows, Linux và khác tạo 1% thị trường còn lại.2</p>
+<p>Tuy nhiên, Hoa Kỳ năm 2023, iOS là hệ điều hành chiếm ưu thế khoảng 61% thị trường và Android 38%. Tại đây, chúng ta sẽ xem cụ thể phát triển ứng dụng di động gốc bằng tập trung Android và iOS.3</p>
+<h4>Phát triển ứng dụng gốc Android</h4>
+<p>Phát triển ứng dụng gốc tận dụng tính năng cụ thể có sẵn thiết bị di động. Người tạo hệ điều hành Android (OS) ban đầu thiết kế nó hệ điều hành máy ảnh kỹ thuật số; tuy nhiên, họ sớm chuyển hướng và thay đổi nó hệ điều hành điện thoại thông minh. Ngày nay, hệ điều hành Android chạy hầu hết thiết bị di động toàn thế giới. Nó có thể tìm Google Pixel, Samsung, OnePlus và điện thoại khác.</p>
+<p>Nhà phát triển ứng dụng di động Android có hệ sinh thái phong phú gồm công cụ phát triển, ngôn ngữ lập trình, đào tạo và dịch vụ. Công cụ phát triển chính là:</p>
+<ul><li>Android Studio là IDE chính thức phát triển Android, xây dựng phần mềm IntelliJ IDEA JetBrains.</li><li>Jetpack Compose là bộ công cụ xây dựng giao diện người dùng gốc (UI).</li><li>Firebase là nền tảng phát triển ứng dụng và bộ dịch vụ xác thực người dùng, tích hợp quảng cáo, chạy kiểm tra A/B và hơn nữa. Firebase bao gồm công cụ kiểm tra A/B giúp kiểm tra thay đổi ứng dụng web thấy thay đổi tác động chỉ số chủ chốt như doanh thu và giữ chân khách hàng thế nào. Nhà phát triển có khả năng sẽ viết phần mềm Java, Kotlin hoặc C++. Java lịch sử là ngôn ngữ chính phát triển Android. Nó chạy Máy ảo Java (JVM), cho phép tạo phần mềm độc lập nền tảng. Kotlin là ngôn ngữ phát triển Android ưa thích. Nó chạy JVM nhưng cũng chạy Bộ Phát triển Gốc Android (NDK), sử dụng phần ứng dụng quan trọng hiệu suất. NDK thực hiện tốt hơn JVM, và nó cung cấp truy cập trực tiếp thành phần thiết bị vật lý (ví dụ cảm biến và màn hình cảm ứng). Mã C và C++ cũng có thể chạy NDK.</li></ul>
+<p>Ứng dụng phát triển Android phân phối qua Cửa hàng Ứng dụng. Google Play là cửa hàng ứng dụng chính, nhưng khác bao gồm Amazon Appstore, HUAWEI AppGallery và Samsung Galaxy Store.</p>
+<h3>Liên kết học tập</h3>
+<p>Để khám phá phát triển ứng dụng Android thêm, Google cung cấp đào tạo miễn phí. Bạn có thể bắt đầu bằng tạo chương trình Android “Hello World” đầu tiên của bạn.</p>
+<h4>Phát triển ứng dụng gốc iOS</h4>
+<p>iPhone Apple phát hành 2007 và nhanh thống trị thị trường điện thoại di động Hoa Kỳ do giao diện màn hình cảm ứng đơn giản, trực quan dựa trên thành công máy nghe nhạc, iPod, đóng góp phổ biến của nó. Hệ điều hành iOS chạy hệ sinh thái thiết bị Apple, bao gồm iPhone, Apple TV, Apple Watch và hơn nữa.</p>
+<p>Xcode là IDE chính sử dụng mọi phát triển thiết bị Apple. Nhà phát triển sẽ mã Objective-C hoặc Swift. Objective-C là ngôn ngữ phát triển chính iOS; tuy nhiên, nó thách thức học. Năm 2014, Apple phát hành ngôn ngữ lập trình Swift thiết kế cụ thể phát triển iOS. Nó cung cấp tính năng ngôn ngữ cấp cao, làm dễ phát triển phần mềm hơn và quản lý bộ nhớ tích hợp, làm ít dễ sập hơn.</p>
+<h3>Điểm nhấn ngành</h3>
+<h4>Lựa chọn khung dựa trên ngành</h4>
+<p>Khung ứng dụng gốc quan trọng mọi ngành ngày nay. Ví dụ, ứng dụng sức khỏe di động trở nên khá phổ biến. Đồng hồ thông minh có thể thu thập dữ liệu liên quan sức khỏe sử dụng cảm biến khác nhau và ứng dụng sức khỏe di động có thể tận dụng dữ liệu cung cấp báo cáo hữu ích người dùng khi họ tập thể dục. Sử dụng khung ứng dụng gốc cung cấp thời gian tải nhanh hơn, hoạt ảnh và chuyển đổi mượt, bảo mật tối ưu, và trải nghiệm người dùng liền mạch, làm dễ theo dõi và truy cập dữ liệu chăm sóc sức khỏe ngay lập tức.</p>
+<p>Nhược điểm sử dụng khung ứng dụng gốc bao gồm quy trình phát triển dài hơn, chi phí tăng, bảo trì và cập nhật phức tạp, phụ thuộc nền tảng, vấn đề quy định và tuân thủ, và rào cản người dùng cuối.</p>
+<h4>Lợi ích và nhược điểm giữa phát triển ứng dụng di động gốc, web và kết hợp</h4>
+<p>Ứng dụng gốc có lợi ích truy cập phần cứng và cảm biến cụ thể thiết bị (ví dụ máy ảnh, gia tốc kế), dữ liệu (ví dụ vị trí, liên hệ), và tối ưu hiệu suất.</p>
+<p>Tuy nhiên, chúng có nhược điểm phụ thuộc thiết bị và có sẵn chủ yếu qua cửa hàng ứng dụng độc quyền (Google Play Android và App Store Apple iOS). Nhà phát triển cần học ngôn ngữ và thư viện khác nhau thiết bị. Tuy nhiên, phát triển đa nền tảng có thể khung (ví dụ Flutter, Kotlin Multiplatform Mobile), cho phép nhà phát triển mã một ngôn ngữ và chạy giải pháp cả hai nền tảng.</p>
+<p>Ứng dụng web cũng có thể chạy trình duyệt thiết bị di động. Chúng có lợi thế riêng đáp ứng và có thể chạy kích thước màn hình khác nhau—do đó cho phép một cơ sở mã có thể tăng năng suất và giảm chi phí. Nhược điểm ứng dụng web thiết bị di động là truy cập hạn chế tính năng phần cứng và phần mềm, hiệu suất thấp hơn ứng dụng gốc, và ứng dụng web có thể thực hiện khác phụ thuộc trình duyệt di động. Truyền thống, ứng dụng web không trông như ứng dụng gốc. Năm 2017, Google giới thiệu Progressive Web Apps Android, cho phép ứng dụng web trông và cảm thấy tương tự ứng dụng gốc.</p>
+<p>Cuối cùng, ứng dụng kết hợp là ứng dụng web bọc bên trong khung thiết bị gốc (ví dụ Apache Cordova). Ứng dụng này có lợi thế sử dụng phát triển ứng dụng web truyền thống trong khi truy cập và sử dụng chức năng thiết bị và chạy nhiều nền tảng di động. Nhược điểm là tốc độ giảm và lỗ hổng bảo mật tiềm năng tìm khung.</p>
+<h3>Khái niệm thực tiễn</h3>
+<h4>Mẫu và khung phần mềm</h4>
+<p>Như thảo luận Chương 9 Kỹ thuật Phần mềm và Chương 10 Quản lý Kiến trúc Doanh nghiệp và Giải pháp, kiểu kiến trúc, mẫu kiến trúc và mẫu thiết kế thường sử dụng thực thi thuộc tính chất lượng giải pháp phần mềm. Để tạo điều kiện tạo và bảo trì ứng dụng web và trang web giao dịch mở rộng, khung ứng dụng web và khung ứng dụng gốc tận dụng mẫu áp dụng, như MVC, tạo và cải thiện vài thập kỷ qua. Khung web sử dụng khung ứng dụng web tạo điều kiện sử dụng HTML5, CSS3 và JavaScript và xuất bản trang web đáp ứng có thể hiển thị trình duyệt hiện đại mọi thiết bị mục tiêu hiện đại. Khung ứng dụng web giúp xử lý yêu cầu điều khiển UI kết quả xuất bản hoặc cập nhật trang web. Khung ứng dụng gốc tận dụng khả năng có sẵn thiết bị mục tiêu cụ thể như iPhone và điện thoại Android. Tổ chức nhiều ngành dựa ứng dụng web và khung liên quan kinh doanh hàng ngày.</p>
+<h3>Ứng dụng Web 3.0</h3>
+<p>Web 3.0 là giai đoạn tiếp theo Web. Nó vẫn đang nhận ra, và tương tự Web 1.0 và 2.0, nó chỉ có thể hiểu đầy đủ nhìn lại. Công nghệ và sử dụng Web chồng chéo giữa giai đoạn, giai đoạn mới hơn trở nên ưa thích giai đoạn tiền nhiệm của chúng. Nếu Web 1.0 là web chỉ đọc, và Web 2.0 là web tham gia (viết), thì Web 3.0 có thể là web đọc, viết và thực thi.</p>
+<p>Tim Berners-Lee đã gọi Web 3.0 Web Ngữ nghĩa, hệ thống tác nhân tự trị, là chương trình phần mềm phản hồi sự kiện. Mô hình đó đã thay đổi năm. Trong khi AI (và công nghệ khác như AR/VR) có khả năng sẽ tạo phần Web 3.0 hoặc Web x.0, nguyên tắc quản lý giai đoạn tiếp theo dự kiến quanh web phi tập trung, không cần phép và tin cậy.</p>
+<p>Web 3.0 thấy thay đổi mô hình máy khách-máy chủ truyền thống hơn mô hình mạng ngang hàng. Mạng ngang hàng là mạng thiết bị kết nối và có thể chia sẻ dữ liệu và xử lý mà không cần máy chủ tập trung. Ngang hàng sơ đồ này có thể thực hiện vai trò máy khách, máy chủ truyền thống, hoặc cả hai. Thay đổi này sẽ thúc đẩy web tin cậy, phi tập trung và mở, nơi công ty lớn không sở hữu dữ liệu, mà mọi người sở hữu tập thể nó. Công nghệ như hợp đồng thông minh cho phép mô hình tin cậy cần hệ thống phi tập trung. Trí tuệ nhân tạo và học máy sẽ cải thiện truy cập thông tin qua hiểu ý nghĩa nội dung có sẵn Web. Ứng dụng mẫu giai đoạn Web 3.0 sẽ xác định tương lai. Vẫn, nếu giai đoạn trước Web bất kỳ chỉ báo nào, nó sẽ thay đổi căn bản cách chúng ta vận hành thế giới công nghệ luôn phát triển.</p>
+<p>Cuối cùng, ứng dụng Web 3.0 sẽ chạy web hỗ trợ ứng dụng Web 1.0 và 2.0, kết quả có khả năng kiến trúc kết hợp phần Web 2.0 và 3.0.</p>
+<h4>Kiến trúc ứng dụng Web 3.0</h4>
+<p>Ứng dụng Web 3.0 kiến trúc không máy chủ tập trung, vì vậy chúng coi ứng dụng phi tập trung (DApp), là ứng dụng thực thi hợp đồng thông minh và chạy công nghệ sổ cái phân phối (DLT). Hợp đồng thông minh là chương trình có thể thực thi sổ cái phân phối. Sổ cái phân phối sử dụng nút mạng độc lập ghi, chia sẻ và đồng bộ giao dịch sổ cái điện tử tương ứng thay vì giữ chúng máy chủ tập trung. Mã hiển thị mọi bên, và tin cậy đặt mã thay vì bên thứ ba tập trung. Sổ cái phân phối ghi giao dịch giữa tài khoản ghi nhiều nơi. Chuỗi khối là loại DLT.</p>
+<p>Hãy so sánh ứng dụng Web 2.0 truyền thống DApp 3.0. Web 2.0, nếu bạn tạo trang web người dùng đăng hình ảnh và bình luận chúng, bạn sẽ cần chức năng xác thực người dùng, ủy quyền hành động của họ, tạo UI thêm hình ảnh, duyệt hình ảnh và đăng bình luận. Để làm điều này, bạn sẽ cần máy chủ web mặt trước và xử lý mặt sau logic kinh doanh và lưu trữ dữ liệu. Máy chủ này sẽ chạy trung tâm dữ liệu công ty hoặc nhà cung cấp đám mây. Công ty sẽ sở hữu mọi mã và dữ liệu, bao gồm siêu dữ liệu cách bạn tương tác trang web (ví dụ điều bạn bình luận, bao lâu bạn xem hình ảnh). Nhắc lại, Hình 11.4 minh họa kiến trúc Web 2.0 truyền thống (lưu ý: mục đích của chúng ta, kiến trúc SPA cũng có thể sử dụng tại đây).</p>
+<p>DApp Web 3.0, chức năng tạo ứng dụng đăng hình ảnh và bình luận chúng sẽ vẫn giống. Khác biệt chính sẽ nơi mã chạy và ai sở hữu mã và dữ liệu. Hãy chia điều này chuỗi bước thay đổi giải pháp tập trung phân phối.</p>
+<p>Để bắt đầu, chúng ta có thể giữ mặt trước máy chủ web và thay thế mã mặt sau ứng dụng phân phối. Chuỗi khối Ethereum, ví dụ, là máy trạng thái xác định chạy mạng ngang hàng. Máy trạng thái xác định có mô hình tính toán dựa trên số trạng thái hữu hạn và chuyển đổi giữa chúng phản hồi đầu vào. Nó đảm bảo một chuyển đổi trạng thái khác phản hồi đầu vào. Vì nó dựa trên máy trạng thái xác định, chuỗi khối Ethereum thường gọi “máy tính thế giới.” Giao dịch chuỗi khối Ethereum là gọi phương pháp triển khai hợp đồng thông minh. Gọi phương pháp này kết quả thay đổi dữ liệu (còn gọi trạng thái) duy trì hợp đồng chuỗi khối. Chuỗi khối Ethereum ghi giao dịch khối thêm chuỗi khối của nó. Thay đổi máy trạng thái chính nó (ví dụ sửa đổi cấu trúc dữ liệu khối hoặc giao dịch sử dụng chuỗi khối Ethereum) yêu cầu đồng thuận giữa nhà cung cấp nút hỗ trợ mạng chuỗi khối ngang hàng. Bất kỳ ai thế giới có thể đọc hoặc viết máy—cơ quan trung ương không quản lý nó.</p>
+<p>Hợp đồng thông minh tạo mã và viết ngôn ngữ cấp cao như Solidity hoặc Vyper. Mã hợp đồng cấp cao biên dịch mã byte có thể thực thi Máy ảo Ethereum (EVM). Mỗi khối chứa con trỏ băm khối trước, dấu thời gian và dữ liệu giao dịch. Con trỏ băm bao gồm băm mật mã (tức tóm tắt kích thước cố định khối trước làm có thể xác minh khối trước không thay đổi từ lưu trữ chuỗi khối; phần mật mã đảm bảo giá trị băm có một số thuộc tính đặc biệt và, đặc biệt, dữ liệu gốc không thể suy ra giá trị băm).</p>
+<p>Hình 11.9 thay thế thành phần mặt sau truyền thống trang web chuỗi khối. Tương tác người dùng trang web nhất quán trang web Web 2.0 truyền thống, vì xử lý mặt sau ẩn người dùng, mặc dù nó đã thay thế nút chuỗi khối.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/80e5fc0faaf7ca8bfc578f158628f1789537129e" alt="Web 3.0 DApp architecture web server and blockchain: User, Internet, browser. Internet, web server, JSON RPC, blockchain (smart contract(s), blockchain VM, block(s))." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.9 Đây là trang web Web 2.0 truyền thống thành phần mặt sau thay thế DApp. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Hình, máy chủ web nói chuyện nút chuỗi khối, gọi nút đầy đủ. Nút đầy đủ là máy tính duy trì bản sao chuỗi khối và chạy phần mềm chuỗi khối. Vận hành nút đầy đủ có thể trở nên đắt vì bạn cần cung cấp phần cứng và trả phí tham gia mạng Ethereum. Người dùng cuối chuỗi khối thường sử dụng ví phần mềm như MetaMask truy cập nút chuỗi khối hoặc sử dụng ví bên thứ ba nhà cung cấp như Infura, Alchemy hoặc QuickNode cung cấp. MetaMask là công nghệ ví lưu trữ khóa riêng người dùng trình duyệt của họ.</p>
+<p>Nhà cung cấp chuỗi khối sử dụng đặc tả JSON-RPC quản lý giao tiếp máy khách/người dùng cuối. Gọi thủ tục xa này (RPC) nhẹ và không phụ thuộc vận chuyển.</p>
+<p>Như đề cập trước, bất kỳ máy khách nào có thể truy cập chuỗi khối qua nhà cung cấp ví, yêu cầu tạo tài khoản và có ID ví. Khi đăng nhập ví của họ, máy khách có thể thực hiện giao dịch chuỗi khối, kết thúc đọc và/hoặc viết chuỗi khối và thay đổi trạng thái hợp đồng thông minh. ID ví sử dụng ký giao dịch để chúng có thể truy vết ví máy khách. Ví dụ của chúng ta, duyệt ảnh ứng dụng Web 3.0 là giao dịch đọc sẽ không yêu cầu ký điều gì; tuy nhiên, thêm ảnh và bình luận sẽ.</p>
+<p>Thêm dữ liệu chuỗi khối phát sinh chi phí vì nút giờ cần lưu trữ dữ liệu đó. Người dùng chịu chi phí này. Tưởng tượng trả mỗi lần bạn tải ảnh ứng dụng mạng xã hội yêu thích. Thay vì lưu trữ dữ liệu chuỗi khối, cách tiếp cận hiệu quả chi phí sẽ lưu trữ dữ liệu sử dụng giao thức Hệ thống Tệp Liên Hành tinh (IPFS). IPFS là giao thức chia sẻ tệp phân phối ngang hàng. Bạn có thể qua nhà cung cấp như Pinata có giá trị băm dữ liệu (tức tóm tắt độ dài cố định dữ liệu không thể sử dụng có dữ liệu gốc) bạn tải IPFS và lưu trữ giá trị băm đó chuỗi khối qua giao diện hợp đồng thông minh, do đó giảm chi phí lưu trữ dữ liệu chuỗi khối.</p>
+<p>Hình 11.10 hiển thị thêm:</p>
+<ul><li>nhà cung cấp giữa máy chủ web và DApp</li><li>người ký khi người dùng muốn viết ứng dụng</li><li>bao gồm IPFS lưu trữ dữ liệu</li></ul>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0dc8e4fb29718794657ed6a44023add321dcdad0" alt="Web 3.0 DApp architecture with provider, signer, and IPFS. User, Internet, browser, signer. Internet, web server, JSON RPC, Provider, IPFS/SWARM. Provider, blockchain (smart contract(s), blockchain VM, block(s))." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.10 Kiến trúc này đã thêm người ký, nhà cung cấp và IPFS. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Đến điểm này, chúng ta đã giữ logic mặt trước máy chủ web lưu trữ vị trí tập trung. Đây là cách tiếp cận tạm thời tốt tổ chức muốn chuyển giải pháp kế thừa DApp theo thời gian. Vì IPFS sẽ lưu trữ một số dữ liệu DApp, hãy di chuyển HTML, CSS và JavaScript mặt trước đó và tải nó trình duyệt như ứng dụng SPA.</p>
+<p>Như SPA, chúng ta muốn ứng dụng chạy không đồng bộ và phản hồi sự kiện (như thay đổi dữ liệu) khi chúng xảy ra. Web3.js là thư viện JavaScript sử dụng JSON-RPC phản hồi sự kiện kích hoạt khi hợp đồng thông minh thực thi. Ngoài ra, The Graph là giải pháp sử dụng GraphQL làm dễ truy vấn dữ liệu chuỗi khối hơn.</p>
+<p>Hình 11.11 hiển thị kiến trúc cập nhật mặt trước nằm IPFS và thêm The Graph (liệt kê GraphQL) truy vấn cải thiện chuỗi khối.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/136726813c959ee2b7c6afc930853e02dcb8a437" alt="Web 3.0 DApp architecture with IPFS and graphing: User, Internet, browser, signer. Internet, IPFS SWARM, Signer. JSON RPC: Provider, IPFS/SWARM; GraphQL, blockchain (smart contract(s), blockchain VM, block(s))." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.11 Trang web mặt trước đã di chuyển IPFS, và khả năng truy vấn đồ thị đã thêm. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Điều này kết quả ứng dụng Web 3.0; tuy nhiên, có vấn đề kiến trúc này chúng ta sẽ xem xét tiếp theo.</p>
+<h4>Thách thức ứng dụng Web 3.0</h4>
+<p>Chuỗi khối hiện có vấn đề mở rộng. Kích thước trung bình khối đã tăng năm, và phí giao dịch liên kết mỗi giao dịch. Phí phổ biến là giá gas, là chi phí xác thực giao dịch và cập nhật sổ cái. Ngoài ra, hiệu suất tiêu cực có thể xảy ra chuỗi khối lượng giao dịch lớn.</p>
+<p>Một cách tiếp cận giúp mở rộng là sử dụng chuỗi bên. Chuỗi bên là chuỗi khối thứ cấp (tức cấp 2 hoặc L2) tăng hiệu suất mạng chuỗi khối bằng tổng hợp giao dịch ngoài chuỗi (tức ngoài mainnet/mạng Ethereum) và cam kết chúng mainnet cùng lúc. Polygon là hệ thống mở rộng L2 phổ biến chuỗi bên. Kỹ thuật mở rộng L2 khác bao gồm cuộn chuỗi khối, là giao thức thiết kế cho phép thông lượng cao và chi phí thấp hơn. Chúng giải quyết mở rộng bằng đóng gói giao dịch và giảm kích thước dữ liệu tăng hiệu quả giao dịch và hạn chế chi phí lưu trữ. Ví dụ cuộn chuỗi khối bao gồm cuộn lạc quan và không kiến thức. Cuộn lạc quan là giao thức tăng đầu ra giao dịch bằng đóng gói nhiều giao dịch lô, xử lý ngoài chuỗi. Trường hợp này, dữ liệu giao dịch ghi mainnet qua kỹ thuật nén dữ liệu hạ chi phí và tăng tốc độ giao dịch. Cuộn lạc quan Ethereum có thể cải thiện khả năng mở rộng yếu tố 10 đến 100. Cuộn không kiến thức (zk-rollup) là giao thức đóng gói giao dịch lô thực thi ngoài mainnet. Mỗi lô, nhà vận hành zk-rollup gửi tóm tắt thay đổi yêu cầu khi giao dịch lô đã thực thi. Nhà vận hành cũng đã sản xuất bằng chứng hợp lệ chứng minh thay đổi chính xác. Bằng chứng này nhỏ đáng kể dữ liệu giao dịch vì vậy nhanh và rẻ xác minh chúng hơn. Ngoài ra, zk-rollup sử dụng Ethereum giảm kích thước dữ liệu giao dịch qua kỹ thuật nén, kết thúc giảm phí người dùng.</p>
+<p>Hình 11.12 hiển thị thêm chuỗi bên kiến trúc giảm nhẹ một số thách thức liên kết DApp Web 3.0. Lưu ý tương tác người dùng ứng dụng Web 3.0 đã tăng chủ yếu đọc nội dung mô hình Web 1.0 tham gia đầy đủ hơn nội dung và chức năng ứng dụng Web 3.0 thế nào.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0fbda2bbfc8461f5d8b4296beda270030460b511" alt="Web 3.0 DApp architecture and usage model: User interaction. Internet, browser, signer. Internet, IPFS SWARM, Signer. JSON RPC, Provider, IPFS/SWARM. JSON RPC, GraphQL, blockchain. Sidechains, blockchain (smart contract(s), blockchain VM, block(s))." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.12 Tương tác người dùng ứng dụng Web 3.0 đầy đủ nhấn mạnh tại đây. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Như bạn có thể thấy, kiến trúc đã trở nên khá phức tạp hỗ trợ DApp hiệu quả. Tuy nhiên, Web 3.0 vẫn giai đoạn mới sinh, và hiện có vài giải pháp và công cụ đang phát triển làm xây dựng và triển khai DApp Web 3.0 dễ hơn nữa. Hardhat là hệ sinh thái nhà phát triển xây dựng và triển khai hợp đồng thông minh mạng cục bộ kiểm tra.</p>
+<p>Kiến trúc này tập trung chuỗi khối và sử dụng Ethereum triển khai chính. Tuy nhiên, có giải pháp DLT khác. Hashgraph là cách tiếp cận chỉ nút chọn lưu trữ toàn bộ chuỗi khối, và cơ chế bỏ phiếu giới thiệu xác thực khối đúng không. Stacks là DLT khác chỉ hợp đồng thông minh phi tập trung, và dữ liệu kiểm soát chủ sở hữu của nó. Chủ sở hữu có thể chia sẻ hoặc loại bỏ nó—đảm bảo riêng tư dữ liệu.</p>
+<h3>Công nghệ đời sống hàng ngày</h3>
+<h4>Sử dụng khung</h4>
+<p>Ứng dụng web sử dụng ngày nay cung cấp trang web thương mại mọi người truy cập hoàn thành giao dịch trực tuyến mua hàng bất kỳ loại nào. Ứng dụng web di động và phiên bản gốc chúng cũng có sẵn điện thoại thông minh và đồng hồ giúp làm cùng. Sử dụng khung ứng dụng web và gốc giúp mọi người đời sống hàng ngày thế nào? Cung cấp vài kịch bản minh họa giải thích ý kiến của bạn. Kịch bản của bạn không nên hạn chế mô tả khung sử dụng thế nào, mà mô tả tình huống khung này áp dụng đời thực.</p>
+<h3>Ứng dụng Web 2.0/3.0 kết hợp</h3>
+<p>Do phẩm chất và hạn chế kiến trúc Web 2.0 và 3.0, có khả năng chúng ta sẽ thấy giải pháp kết hợp hai cách tiếp cận và tận dụng thuộc tính tốt nhất của chúng. Một cách làm điều này sẽ có quy trình luồng công việc yêu cầu tỷ lệ thay đổi cao triển khai kiến trúc Web 2.0, trong khi quy trình hưởng lợi sử dụng sổ cái phân phối thực thi Web 3.0. Ví dụ, trang web thương mại truyền thống có thể tiếp tục sử dụng kiến trúc Web 2.0, trong khi giải pháp thanh toán có thể mở rộng bằng truy cập kiến trúc Web 3.0 thực hiện thanh toán sử dụng tiền mã hóa (ví dụ Bitcoin).</p>
+<p>Hãy xem xét ứng dụng tạo tác phẩm nghệ thuật AI. Nhiều giải pháp tồn tại ngày nay làm điều này; tuy nhiên, chúng ta muốn ứng dụng của chúng ta cho “quyền sở hữu” tác phẩm nghệ thuật kỹ thuật số một người tạo. Mô hình AI đào tạo nhận diện tác phẩm nghệ thuật hiện có (ví dụ tranh có sẵn qua API wikiart.org) có thể bản quyền—vì vậy quyền sở hữu vẫn đang xác định tòa án. Tại đây, thuật ngữ quyền sở hữu sử dụng ghi công tạo hình ảnh AI và không hơn. Trong khi mô hình AI rất phổ biến, một số công ty không muốn chia sẻ dữ liệu người tạo mô hình AI và ưa thích mô hình AI triển khai cơ sở hạ tầng riêng đảm bảo riêng tư đầy đủ. Mã thông báo không thể thay thế (NFT) là bộ định danh kỹ thuật số duy nhất chuỗi khối người dùng có thể muốn tạo hình ảnh của họ và có thể bán (tức chuyển quyền sở hữu) thị trường. Trường hợp sử dụng phổ biến ứng dụng này có thể là:</p>
+<ul><li>Người dùng đăng nhập trang web và nhập lời nhắc tạo hình ảnh.</li><li>Sau vài vòng điều chỉnh lời nhắc của họ, họ kết thúc hình ảnh họ muốn.</li><li>Người dùng trả tạo mã thông báo không thể thay thế hình ảnh, lưu trữ thị trường chuỗi khối bán.</li></ul>
+<p>Như bạn có thể tưởng tượng, chạy trình tạo hình ảnh AI chuỗi khối có thể không thực hiện tốt. Tương tự, tạo NFT không công nghệ chuỗi khối phản trực giác. Do đó, kiến trúc giải pháp này cần bao gồm cả cách tiếp cận Web 2.0 và 3.0.</p>
+<p>Hình 11.13 hiển thị API sẽ thực hiện nâng nặng làm việc mô hình AI tạo tác phẩm nghệ thuật thế nào. Khi người dùng hài lòng, họ sẽ tương tác khía cạnh UI thực thi hợp đồng thông minh tạo và thêm NFT chuỗi khối. Giao dịch sẽ xảy ra chuỗi khối. API có thể tương tác trực tiếp chuỗi khối, tìm tác phẩm tương tự.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/440df064882f909bf1c770e93556b51dd886df21" alt="Web 2.0 and 3.0 hybrid architecture: User, browser, JSON XML, API gateway. Browser, Internet, web server, API gateway, API(s), datastore(s). API(s), JSON RPC, Provider, blockchain. Signer, provider, blockchain (smart contract(s), blockchain VM, block(s))." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.13 Điều này phác thảo tương tác người dùng ứng dụng Web 2.0/3.0 kết hợp. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Mô hình này vẫn có máy chủ Web 2.0 tập trung tạo tác phẩm nghệ thuật và quản lý tài khoản; tuy nhiên, phần xử lý quyền sở hữu NFT và bán quyền sở hữu đó quản lý cơ sở hạ tầng chuỗi khối Web 3.0. Cách tiếp cận này phục vụ nhu cầu nhiều doanh nghiệp muốn tận dụng tính năng Web 3.0 trong khi bảo tồn trang web Web 2.0 gốc của họ.</p>
+<h3>Liên kết học tập</h3>
+<p>Dòng thời gian này hiển thị lịch sử khung web hiển thị nhiều khung cũng như một số cập nhật của chúng.</p>
+</div>
+<div>
+<h2>11.2 WAD đáp ứng mẫu với Bootstrap và Django</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Tạo ứng dụng web Todo với Bootstrap và Django</li><li>Tạo dự án Django</li><li>Tạo và đăng ký ứng dụng Todo</li><li>Định nghĩa mô hình Todo</li><li>Thiết lập API REST Django</li><li>Tạo giao diện người dùng</li></ul>
+<p>Trong mô-đun này, bạn sẽ tạo ứng dụng Todo đáp ứng đơn giản. Để thực hiện điều này, bạn sẽ sử dụng Bootstrap và Django. Bootstrap là khung ứng dụng web đáp ứng nguồn mở, và Django là khung phát triển ứng dụng web dựa trên Python. Cả hai khung rất phổ biến do dễ sử dụng của chúng.</p>
+<h3>Tạo ứng dụng web Todo với Bootstrap và Django</h3>
+<p>Ứng dụng web Todo tiểu mục này sử dụng Bootstrap và Django. Mẫu CSS Bootstrap sử dụng tính năng UI. Django phục vụ cả mặt trước và mặt sau. Mẫu Django là phần giao diện người dùng lấy và đặt dữ liệu qua yêu cầu HTTP. Yêu cầu đến sau đó xử lý API xây dựng sử dụng Django REST Framework.</p>
+<h3>Điều kiện tiên quyết</h3>
+<p>Để xây dựng ứng dụng Todo, bạn phải cài đặt Python, PIP, Django, Django REST Framework, Bootstrap và jQuery. Ứng dụng Todo trang sau phát triển và kiểm tra phiên bản phần mềm cụ thể. Để tránh lỗi, vui lòng đảm bảo bạn cài đặt cùng phiên bản: Python v3.9.4, PIP v21.3.1, Django v4.0.1, Django REST Framework v3.13.1, Bootstrap v4.5.0 và jQuery v3.5.1.</p>
+<p>Các bước xây dựng ứng dụng Todo như sau:</p>
+<ul><li>Cài đặt và thiết lập môi trường lập trình cục bộ Python 3.</li><li>Tải xuống và cài đặt Python 3.9.4.</li><li>Hình 11.14 hiển thị thêm Python và thư mục con Scripts của nó dữ liệu môi trường đường dẫn của bạn (Windows, cập nhật đường dẫn có thể là: C:\Users\your_username\AppData\Local\Programs\Python\Python39 và C:\Users\your_username\AppData\Local\Programs\Python\Python39\Scripts).</li></ul>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3303f769ff4ebfdbd9a24608107b5a0039ee7779" alt="Edit environment variable window shows adding Python and its Scripts folders." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.14 Đây là điều xuất hiện khi thêm thư mục Python và Scripts của nó đường dẫn biến môi trường Windows. (Sử dụng với sự cho phép của Microsoft.)</figcaption></figure>
+<ul><li>Tạo venv Python: $ python -m venv py394venv</li><li>Kích hoạt venv: $ cd py394venv Windows: $ .\Scripts\activate.bat macOS: $ source ./bin/activate</li><li>Cài đặt môi trường lập trình cục bộ Django: $ pip install Django==4.0.1</li><li>Cài đặt môi trường lập trình cục bộ Django REST Framework: $ pip install djangorestframework==3.13.1]</li></ul>
+<p>Hình 11.15 hiển thị chuỗi bước cần cài đặt môi trường Python làm việc Django và Django REST Framework.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8d30aa9c8a9c10338332bdc26737325c32e70415" alt="Sequence of steps needed to install the Python environment." loading="lazy" style="max-width:100%;height:auto"/>
+    
+    <figcaption>Hình 11.15 Ảnh chụp màn hình này hiển thị chuỗi bước cần cài đặt môi trường Python. (Sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<h3>Tạo dự án Django</h3>
+<p>Bước đầu tiên xây dựng ứng dụng web Django là tạo dự án Django, là thư mục cấp cao sử dụng chứa thư mục và tệp cần chạy ứng dụng web Django. Để tạo dự án Django, chạy lệnh sau:</p>
+<pre>$ mkdir BootstrapDjangoToDoApp
+$ cd BootstrapDjangoToDoApp
+$ django-admin startproject ToDoApp.</pre>
+<p>Dấu chấm cuối lệnh cuối rất quan trọng đảm bảo tệp phụ thuộc Django tạo thư mục hiện tại. Bằng theo lệnh này, thư mục, BootstrapDjangoToDoApp/, sẽ tạo và tệp phụ thuộc Django sẽ tạo như hiển thị Hình 11.16.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/02f952ca2710c84f2f1b9dcebf2f998bf875fa7e" alt="Directory BootstrapDjanoToDoApp includes Django-dependent files: _pycache_, static, _init_.py, asgi.py, settings.py, urls.py, wsgi.py, db.sqlite3, manage.py." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.16 Thư mục BootstrapDjangoToDoApp/ bao gồm tệp phụ thuộc Django này. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Bảng cơ sở dữ liệu tích hợp Django sử dụng quản lý người dùng, nhóm, di chuyển, v.v. ứng dụng web. Để tạo bảng này, chạy lệnh migrate:</p>
+<pre>$ python manage.py migrate</pre>
+<p>Bước cuối tạo dự án Django là xác nhận thiết lập đã hoàn thành. Để làm điều này, chạy lệnh runserver hiển thị tại đây:</p>
+<pre>$ python manage.py runserver</pre>
+<p>Để xác nhận thêm thiết lập dự án Django đã hoàn thành, khởi chạy trình duyệt và điều hướng http://localhost:8000. Hình 11.17 hiển thị trang Django.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2e96dbf86523a4f50cbf65c3b789c1839a284bed" alt="Django page shown once project setup is complete: The install worked successfully! Congratulations!" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.17 Khi thiết lập dự án Django hoàn thành thành công, trang này nên xuất hiện http://localhost:8000. (nguồn: Django là thương hiệu đăng ký Django Software Foundation.)</figcaption></figure>
+<h3>Liên kết học tập</h3>
+<p>Django là khung web Python miễn phí và nguồn mở có thể làm phát triển web hiệu quả hơn và ít tốn thời gian hơn. Với nhấn mạnh hợp lý hóa phát triển web và làm dễ nhà phát triển web đáp ứng thời hạn hơn, Django cũng yêu cầu ít mã hơn.</p>
+<h3>Tạo và đăng ký ứng dụng Todo</h3>
+<p>Khi dự án Django hoàn thành và thiết lập thành công, bước tiếp theo là tạo ứng dụng Todo và đăng ký nó dự án Django. Để thực hiện điều này, chạy lệnh sau:</p>
+<pre>$ python manage.py startapp todo</pre>
+<p>Thư mục todo/ sẽ tạo dưới thư mục dự án Django, BootstrapDjangoToDoApp/. Tệp liên quan ứng dụng Todo sẽ tạo như hiển thị Hình 11.18.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5ea32f72ad01ab383fe295ca19662fceb02f43ba" alt="Todo/ directory generated under the Django project directory: _pycache_, migrations, static, _init_.py, admin.py, apps.py, models.py, tests.py, urls.py, views.py." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.18 Điều này hiển thị thư mục todo/, tạo dưới thư mục dự án Django, BootstrapDjangoToDoApp/. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Tiếp theo, ứng dụng Todo phải đăng ký dự án Django ứng dụng đã cài đặt để Django có thể nhận diện nó. Để làm điều này, mở tệp ToDoApp/settings.py. Tìm biến INSTALLED_APPS như thấy Hình 11.19. Thêm ‘todo’ danh sách như hiển thị. Vì Django REST Framework sẽ sử dụng, cũng thêm ‘rest_framework’ danh sách.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c5c4e675546c75a44286a3258cb35af389937a14" alt="A list of installed apps includes &#xE2;&#x80;&#x98;rest_framework&#xE2;&#x80;&#x99; and &#xE2;&#x80;&#x98;todo&#xE2;&#x80;&#x99;." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.19 Để đăng ký ứng dụng Todo dự án Django ứng dụng đã cài đặt, danh sách ứng dụng đã cài đặt nên bao gồm ‘rest_framework’ và ‘todo’. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h3>Định nghĩa mô hình Todo</h3>
+<p>Khi bạn đăng ký và cài đặt ứng dụng web ToDo, bạn sẽ có thể tạo nhiệm vụ todo, có thể gán danh mục. Bước tiếp theo là tạo mô hình. Hai mô hình sẽ tạo Category và TodoList. Mở tệp todo/models.py và thêm mã hiển thị.</p>
+<pre># -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.db import models
+from django.utils import timezone
+
+# Create your models here.
+class Category(models.Model):
+
+  name = models.CharField(max_length=100)
+
+  class Meta:
+    verbose_name = (&quot;Category&quot;)
+    verbose_name_plural = (&quot;Categories&quot;)
+
+  def __str__(self):
+    return self.name
+
+class TodoList(models.Model):
+  title = models.CharField(max_length=250)
+  content = models.TextField(blank=True)
+  created = models.DateField(default=timezone.now().strftime(&quot;%Y-%m-%d&quot;))
+  due_date = models.DateField(default=timezone.now().strftime(&quot;%Y-%m-%d&quot;))
+  category = models.ForeignKey(Category, default=&quot;General&quot;, on_delete=models.DO_NOTHING)
+  class Meta:
+    ordering = [&quot;-created&quot;] # order by most recently created
+  def __str__(self):
+    return self.title</pre>
+<p>Lớp Python Category và TodoList mô tả thuộc tính mô hình bảng Category và TodoList, tương ứng. Mô hình TodoList chứa trường ForeignKey mô hình Category. Mỗi mục todo sẽ liên kết một danh mục. Sau tạo mô hình, tệp di chuyển cần tạo tạo bảng vật lý cơ sở dữ liệu. Để tạo tệp di chuyển, chạy lệnh sau:</p>
+<pre>    $ python manage.py makemigrations todo
+    </pre>
+<p>Lệnh này sẽ tạo tệp di chuyển todo/migrations/, sẽ trông mã sau.</p>
+<pre># Generated by Django 4.0.1 on 2022-01-30 21:14
+
+from django.db import migrations, models
+import django.db.models.deletion
+
+
+class Migration(migrations.Migration):
+
+  initial = True
+
+  dependencies = [
+  ]
+
+  operations = [
+     migrations.CreateModel(
+        name=&#x27;Category&#x27;,
+        fields=[
+           (&#x27;id&#x27;, models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name=&#x27;ID&#x27;)),
+           (&#x27;name&#x27;, models.CharField(max_length=100)),
+        ],
+        options={
+           &#x27;verbose_name&#x27;: &#x27;Category&#x27;,
+           &#x27;verbose_name_plural&#x27;: &#x27;Categories&#x27;,
+        },
+     ),
+     migrations.CreateModel(
+        name=&#x27;TodoList&#x27;,
+        fields=[
+           (&#x27;id&#x27;, models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name=&#x27;ID&#x27;)),
+           (&#x27;title&#x27;, models.CharField(max_length=250)),
+           (&#x27;content&#x27;, models.TextField(blank=True)),
+           (&#x27;created&#x27;, models.DateField(default=&#x27;2022-01-30&#x27;)),
+           (&#x27;due_date&#x27;, models.DateField(default=&#x27;2022-01-30&#x27;)),
+           (&#x27;category&#x27;, models.ForeignKey(default=&#x27;General&#x27;, on_delete=django.db.models.deletion.DO_NOTHING, to=&#x27;todo.category&#x27;)),
+        ],
+        options={
+           &#x27;ordering&#x27;: [&#x27;-created&#x27;],
+        },
+     ),
+  ]</pre>
+<p>Bước tiếp theo là áp dụng thay đổi tệp di chuyển cơ sở dữ liệu, thực hiện bằng chạy lệnh sau:</p>
+<pre>$ python manage.py migrate</pre>
+<p>Ứng dụng này, Django sử dụng cơ sở dữ liệu sqlite3 mặc định (db.sqlite3). Vui lòng lưu ý Django hỗ trợ cơ sở dữ liệu khác, bao gồm MySQL và PostgreSQL. Để định nghĩa mô hình Todo, bạn có thể sử dụng giao diện quản trị Django mặc định thực hiện hoạt động CRUD cơ sở dữ liệu. Để sử dụng giao diện quản trị, mở tệp todo/admin.py và đăng ký mô hình như thấy đoạn mã sau.</p>
+<pre># -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.contrib import admin
+from . import models
+
+# Register your models here.
+class TodoListAdmin(admin.ModelAdmin):
+  list_display = (&quot;title&quot;, &quot;created&quot;, &quot;due_date&quot;)
+
+class CategoryAdmin(admin.ModelAdmin):
+  list_display = (&quot;name&quot;,)
+
+admin.site.register(models.TodoList, TodoListAdmin)
+admin.site.register(models.Category, CategoryAdmin)</pre>
+<p>Bước tiếp theo là tạo tài khoản siêu người dùng cho phép truy cập giao diện quản trị. Để làm điều này, chạy lệnh sau và theo nhắc nhập tên người dùng, địa chỉ thư điện tử và mật khẩu siêu người dùng.</p>
+<pre>$ python manage.py createsuperuser</pre>
+<p>Khi bước này hoàn thành, khởi động lại máy chủ sử dụng lệnh sau:</p>
+<pre>$ python manage.py runserver</pre>
+<p>Sau điều này hoàn thành, mở trình duyệt và điều hướng http://localhost:8000/admin/. Để truy cập giao diện quản trị, đăng nhập thông tin đăng nhập bạn thiết lập siêu người dùng. Khi bạn đăng nhập giao diện quản trị, bạn nên thấy trang sau Hình 11.20. Trang này, bạn sẽ có khả năng tạo, chỉnh sửa và xóa danh mục và mục todo.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/30032081985a0d5cadc2b1ce85f89c551901a41e" alt="The Django administration interface shows site administration tools to create, edit, and delete categories and todo items." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.20 Giao diện quản trị là nơi siêu người dùng có thể tạo, chỉnh sửa và xóa danh mục và mục todo ứng dụng web Todo. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h3>Thiết lập API REST Django</h3>
+<p>Trước đó, bạn cài đặt Django REST Framework, cung cấp bộ công cụ xây dựng API. Mục này, bạn sẽ tạo bộ tuần tự hóa, hàm View và bộ định tuyến yêu cầu API.</p>
+<h4>Tạo bộ tuần tự hóa</h4>
+<p>Bước tiếp theo là triển khai hai bộ tuần tự hóa, một mô hình Category và một mô hình TodoList. Bộ tuần tự hóa là công cụ kiểm soát đầu ra phản hồi và chuyển dữ liệu phức tạp nội dung, như JSON. Thư mục todo/, tạo tệp, serializers.py, và thêm mã hiển thị đoạn mã sau. Lớp bộ tuần tự hóa kế thừa serializers.ModelSerializer vì lớp này tạo bộ tuần tự hóa, trường tương ứng trường Model định nghĩa trước. Mỗi bộ tuần tự hóa chỉ định Model làm việc và trường bao gồm đối tượng JSON, là mọi trường.</p>
+<pre># todo/serializers.py
+
+from rest_framework import serializers
+from .models import TodoList, Category
+
+class CategorySerializer(serializers.ModelSerializer):
+  class Meta:
+    model = Category
+    fields = &quot;__all__&quot;
+
+class TodoSerializer(serializers.ModelSerializer):
+  class Meta:
+    model = TodoList
+    fields = &quot;__all__&quot;</pre>
+<h4>Tạo View</h4>
+<p>Sau bạn tạo mỗi bộ tuần tự hóa, bước tiếp theo là tạo hàm View tương ứng cả bộ tuần tự hóa Category và Todo. Để làm điều này, mở todo/views.py và thêm mã hiển thị đoạn mã sau. Lớp viewsets, cung cấp triển khai mặc định hoạt động CRUD, nhập rest_framework. Lớp CategoryView và TodoView cung cấp tập truy vấn danh mục và mục todo, tương ứng. Chúng cũng chỉ định serializer_class định nghĩa mục trước.</p>
+<pre># -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.shortcuts import render,redirect
+from rest_framework import viewsets
+from .serializers import TodoSerializer, CategorySerializer
+from .models import TodoList, Category
+import datetime
+
+# Create your views here.
+
+class CategoryView(viewsets.ModelViewSet):
+  queryset = Category.objects.all()
+  serializer_class = CategorySerializer
+
+class TodoView(viewsets.ModelViewSet):
+  queryset = TodoList.objects.all()
+  serializer_class = TodoSerializer</pre>
+<h4>Tạo bộ định tuyến</h4>
+<p>Bước tiếp theo là tạo bộ định tuyến cung cấp đường dẫn URL API. Để làm điều này, mở tệp todo/urls.py và thêm mã hiển thị đoạn mã sau:</p>
+<pre>from django.urls import path, include
+#from todo import views as todo_views
+from rest_framework import routers
+from todo.views import *
+
+router = routers.DefaultRouter()
+router.register(r&#x27;categories&#x27;, CategoryView, basename=&#x27;Categories&#x27;)
+router.register(r&#x27;todos&#x27;, TodoView, basename=&#x27;Todos&#x27;)
+
+urlpatterns = [
+  path(&#x27;&#x27;, index, name=&quot;TodoList&quot;),
+  path(r&#x27;api/&#x27;, include(router.urls)),
+]</pre>
+<p>Khi bạn hoàn thành bước này, khởi chạy máy chủ Django sử dụng lệnh sau:</p>
+<pre>    $ python manage.py runserver
+    </pre>
+<p>Để truy cập API, khởi chạy trình duyệt và điều hướng http://127.0.0.1:8000/api/. Như hiển thị Hình 11.21, bạn nên thấy hai đường dẫn API liệt kê, một danh mục và khác mục todo.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b98187274e9856da6a602e605330dc6439a158d8" alt="Screenshot of API paths &#xE2;&#x80;&#x93; one for categories and one for todo items." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.21 Khi đường dẫn URL API tạo, hai đường dẫn API liệt kê—một đường dẫn danh mục và khác todo. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Mục Todo phụ thuộc danh mục. Để thực hiện hoạt động CRUD bảng Category, nhấp đường dẫn API categories, như hiển thị Hình 11.22.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/17f814b973cdf67eb2728bf2f840f25dfcedb5e9" alt="Screenshot of Category List with API path." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.22 Đường dẫn API có thể sử dụng thực hiện hoạt động CRUD bảng Category. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Khi bạn truy cập trang Category List, nhập tên danh mục trường gần dưới trang và nhấp nút Post lưu nó. Bạn có thể thêm tên danh mục bổ sung. Khi bạn lưu mỗi tên sử dụng nút Post, danh mục sẽ xuất hiện định dạng JSON, như minh họa Hình 11.23.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/58c3983cc1bf54d4b7967bcc935e2d3d63a95a4b" alt="Screenshot of JSON format on Category List." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.23 Category List tạo định dạng JSON sau lưu tên danh mục. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Để đảm bảo danh mục có thể cập nhật hoặc xóa cần, khóa chính, là “id”, phải bao gồm đường dẫn API (ví dụ /api/categories/{id}/). Ví dụ, cập nhật hoặc xóa danh mục id=3, đường dẫn API là /api/categories/3/. Như hiển thị Hình 11.24, khi danh mục này kéo trang Category Instance, nút DELETE hiển thị đầu xóa danh mục. Nếu danh mục cần cập nhật, nút PUT hiển thị gần dưới có thể sử dụng cập nhật.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/45be292c13a4a5c831bc4b230dc343a1b7b43bdf" alt="Screenshot of Category Instance displaying DELETE and PUT buttons." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.24 Trang Category Instance cung cấp nút DELETE và PUT, tương ứng, có thể sử dụng xóa hoặc cập nhật danh mục. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Tiếp theo, điều hướng trở lại gốc API. Nhấp đường dẫn API todos thấy, như phác thảo Hình 11.25, mục Todo có trường Category xuất hiện danh sách thả xuống danh mục. Hoạt động CRUD cũng có thể thực hiện bảng TodoList. Điều này sẽ thực hiện tiếp theo qua giao diện người dùng qua mẫu.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/51121b90bb1d83a4492dc18444961ea24d813b3a" alt="Screenshot of Todo List with drop down category showing Work and Personal." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.25 Sau bộ định tuyến tạo, mục Todo có trường Category xuất hiện danh sách thả xuống danh mục, như “Work” và “Personal.” (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h3>Tạo giao diện người dùng</h3>
+<p>Để sử dụng và điều khiển ứng dụng Todo, bạn phải tạo giao diện người dùng (UI). Mục này sẽ phác thảo các bước làm điều này.</p>
+<h4>Cài đặt Bootstrap</h4>
+<p>Bước đầu tiên tạo UI là cài đặt Bootstrap, là khung ứng dụng web đáp ứng nguồn mở, có thể sử dụng ứng dụng web như Django tạo UI. Để cài đặt Bootstrap ứng dụng Django, bạn có vài lựa chọn. Kịch bản này, phương pháp hiệu quả là tải xuống tệp CSS và JS Bootstrap và thêm chúng thư mục static/, như hiển thị Hình 11.26. Để làm điều này, đầu tiên tạo thư mục static/ thư mục dự án Django. Ngoài ra, cài đặt jQuery, tải xuống tệp JS và thêm nó thư mục static/. Cuối cùng, thêm tệp CSS tùy chỉnh bao gồm kiểu cá nhân ứng dụng web Django.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/da10295b175854d21f1996ac20a37d482e79270d" alt="Screenshot of static directory with css and js files listed." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.26 Phương pháp hiệu quả cài đặt Bootstrap ứng dụng Django là tải xuống tệp CSS và JS Bootstrap và thêm chúng thư mục static/. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Sau thêm tệp CSS và JS thư mục static/, bước tiếp theo là mở tệp ToDoApp/settings.py, điều hướng dưới tệp, và thêm biến đường dẫn hiển thị đoạn mã sau.</p>
+<pre># Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/4.0/howto/static-files/
+
+STATIC_URL = &#x27;static/&#x27;
+
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+STATIC_ROOT = os.path.join(PROJECT_ROOT, &#x27;static&#x27;)</pre>
+<h4>Tạo View</h4>
+<p>Bước tiếp theo là tạo View. Hàm View cần trang mẫu, tạo mục tiếp theo. Hàm View cũng cần tương tác cơ sở dữ liệu cả tạo và xóa mục todo.</p>
+<p>Để tạo View, mở tệp todo/views.py và thêm mã hiển thị đoạn mã sau. Mã này lấy đối tượng yêu cầu HTTP. Nếu phương pháp yêu cầu là POST, mục todo tạo hoặc xóa, phụ thuộc nút nào nhấp. Nếu không, phương pháp yêu cầu là GET và mục todo hiển thị người dùng.</p>
+<pre>def index(request): # index view
+  todos = TodoList.objects.all() # query all todos with object manager
+  categories = Category.objects.all() # get all categories with object manager
+  if request.method == &quot;POST&quot;: # check if request method is POST
+    if &quot;taskAdd&quot; in request.POST: # check if request is to add a todo item
+      title = request.POST[&quot;description&quot;] # title
+      date = str(request.POST[&quot;date&quot;]) # date
+      category = request.POST[&quot;category_select&quot;] # category
+      content = title + &quot; -- &quot; + date + &quot; &quot; + category # content
+      Todo = TodoList(title=title, content=content, due_date=date, category=Category.objects.get(name=category))
+      Todo.save() # save todo item
+      return redirect(&quot;/&quot;) # reload page
+    if &quot;taskDelete&quot; in request.POST: # check if request is to delete a todo
+      checkedlist = request.POST[&quot;checkedbox&quot;] # checked todos to be deleted
+      for todo_id in checkedlist:
+        todo = TodoList.objects.get(id=int(todo_id)) # get todo id
+        todo.delete() # delete todo
+  return render(request, &quot;index.html&quot;, {&quot;todos&quot;: todos, &quot;categories&quot;:categories})</pre>
+<h4>Tạo mẫu</h4>
+<p>Bước cuối xây dựng ứng dụng web Django là tạo mẫu, là tệp HTML cũng có thể chứa mã Python nhúng. Tạo tệp gọi style.css dưới thư mục /static/css và chèn mã hiển thị tại đây tệp đó. Mẫu thảo luận mục sau yêu cầu bảng kiểu này.</p>
+<pre>/* basic reset */
+*,
+*:before,
+*:after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+/* app */
+html {
+  font-size: 100%;
+}
+
+body {
+  background: #e6f9ff;
+  font-family: &quot;Open Sans&quot;, sans-serif;
+}
+/* super basic grid structure */
+.container {
+  width: 600px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 20px 0;
+  -webkit-box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+.row {
+  display: block;
+  padding: 10px;
+  text-align: center;
+  width: 100%;
+  clear: both;
+  overflow: hidden;
+}
+
+.half {
+  width: 50%;
+  float: left;
+}
+
+.content {
+  background: #fff;
+}
+
+/* logo */
+h1 {
+  font-family: &quot;Rokkitt&quot;, sans-serif;
+  color: #666;
+  text-align: center;
+  font-weight: 400;
+  margin: 0;
+}
+
+.tagline {
+  margin-top: -10px;
+  text-align: center;
+  padding: 5px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #777;
+}
+
+/* inputs */
+.inputContainer {
+  height: 60px;
+  border-top: 1px solid #e5e5e5;
+  position: relative;
+  overflow: hidden;
+}
+
+.inputContainer.last {
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 20px;
+}
+
+.inputContainer.half.last.right {
+  border-left: 1px solid #efefef;
+}
+
+input[type=&quot;date&quot;],
+input[type=&quot;text&quot;],
+select {
+  height: 100%;
+  width: 100%;
+  padding: 0 20px;
+  position: absolute;
+  top: 0;
+  vertical-align: middle;
+  display: inline-block;
+  border: none;
+  border-radius: none;
+  font-size: 13px;
+  color: #777;
+  margin: 0;
+  font-family: &quot;Open Sans&quot;, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  -webkit-transition: background 0.3s;
+  transition: background 0.3s;
+}
+
+input[type=&quot;date&quot;] {
+  cursor: pointer;
+}
+
+input[type=&quot;date&quot;]:focus,
+input[type=&quot;text&quot;]:focus,
+select:focus {
+  outline: none;
+  background: #ecf0f1;
+}
+
+::-webkit-input-placeholder {
+  color: lightgrey;
+  font-weight: normal;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+}
+::-moz-placeholder {
+  color: lightgrey;
+  font-weight: normal;
+  transition: all 0.3s;
+}
+::-ms-input-placeholder {
+  color: lightgrey;
+  font-weight: normal;
+  transition: all 0.3s;
+}
+input:-moz-placeholder {
+  color: lightgrey;
+  font-weight: normal;
+  transition: all 0.3s;
+}
+
+input:focus::-webkit-input-placeholder {
+  color: #95a5a6;
+  font-weight: bold;
+}
+
+input:focus::-moz-input-placeholder {
+  color: #95a5a6;
+  font-weight: bold;
+}
+
+.inputContainer label {
+  padding: 5px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #777;
+  display: block;
+  position: absolute;
+}
+
+button {
+  font-family: &quot;Open Sans&quot;, sans-serif;
+  background: transparent;
+  border-radius: 2px;
+  border: none;
+  outline: none;
+  height: 50px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+  padding-left: 30px;
+  padding-right: 15px;
+}
+
+.icon {
+  position: absolute;
+  top: 30%;
+  left: 10px;
+  font-size: 20px;
+}
+
+.taskAdd {
+  background: #444;
+  padding-left: 31px;
+}
+
+.taskAdd:hover {
+  background: #303030;
+}
+
+.taskDelete {
+  background: #e74c3c;
+  padding-left: 30px;
+}
+
+.taskDelete:hover {
+  background: #c0392b;
+}
+
+/* task styles */
+.taskList {
+  list-style: none;
+  padding: 0 20px;
+}
+
+.taskItem {
+  border-top: 1px solid #e5e5e5;
+  padding: 15px 0;
+  color: #777;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.taskList .taskItem:nth-child(even) {
+  background: #fcfcfc;
+}
+
+.taskCheckbox {
+  margin-right: 1em;
+}
+
+.complete-true {
+  text-decoration: line-through;
+  color: #bebebe;
+}
+
+.taskList .taskDate {
+  color: #95a5a6;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  display: block;
+  margin-left: 41px;
+}
+
+.fa-calendar {
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+[class*=&quot;category-&quot;] {
+  display: inline-block;
+  font-size: 10px;
+  background: #444;
+  vertical-align: middle;
+  color: #fff;
+  padding: 10px;
+  width: 75px;
+  text-align: center;
+  border-radius: 2px;
+  float: right;
+  font-weight: normal;
+  text-transform: uppercase;
+  margin-right: 20px;
+}
+
+.category- {
+  background: transparent;
+}
+
+.category-Personal {
+  background: #2980b9;
+}
+
+.category-Work {
+  background: #8e44ad;
+}
+
+.category-School {
+  background: #f39c12;
+}
+
+.category-Cleaning {
+  background: #16a085;
+}
+
+.category-Other {
+  background: #d35400;
+}
+
+footer {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #777;
+}
+
+footer a {
+  color: #f39c12;
+}
+/* custom checkboxes */
+.taskCheckbox {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+  display: inline-block;
+  cursor: pointer;
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+}
+
+.taskCheckbox:focus {
+  outline: none;
+}
+
+.taskCheckbox:before,
+.taskCheckbox:checked:before {
+  font-family: &quot;FontAwesome&quot;;
+  color: #444;
+  font-size: 20px;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+}
+
+.taskCheckbox:before {
+  content: &quot;\f096&quot;;
+}
+
+.taskCheckbox:checked:before {
+  content: &quot;\f14a&quot;;
+  color: #16a085;
+}
+/* custom select menu */
+.taskCategory {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding-left: 16.5px; /*specific positioning due to difficult behavior of select element*/
+  background: #fff;
+}
+
+.selectArrow {
+  position: absolute;
+  z-index: 10;
+  top: 35%;
+  right: 0;
+  margin-right: 20px;
+  color: #777;
+  pointer-events: none;
+}
+
+.taskCategory option {
+  background: #fff;
+  border: none;
+  outline: none;
+  padding: 0 100px;
+}</pre>
+<p>Tệp mẫu đầu tiên là base.html, là tệp bao gồm liên kết Bootstrap và jQuery. Để minh họa liên kết này, đoạn tệp base.html hiển thị mã. Thanh điều hướng Bootstrap triển khai tệp này.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;title&gt;TodoApp - Django&lt;/title&gt;
+    {% load static %}
+    &lt;!-- Bootstrap CSS --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/css/bootstrap.min.css&quot; /&gt;
+    &lt;link
+      rel=&quot;stylesheet&quot;
+      type=&quot;text/css&quot;
+      href=&quot;https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css&quot;
+    /&gt;
+    &lt;link
+      rel=&quot;stylesheet&quot;
+      type=&quot;text/css&quot;
+      href=&quot;{% static &#x27;css/style.css&#x27; %}&quot;
+    /&gt;
+    &lt;!-- jQuery --&gt;
+    &lt;script
+      type=&quot;text/javascript&quot;
+      src=&quot;{% static &#x27;js/jquery-3.5.1.min.js&#x27; %}&quot;&gt;&lt;/script&gt;
+    &lt;!-- Popper --&gt;
+    &lt;script
+      type=&quot;text/javascript&quot;
+      src=&quot;{% static &#x27;js/popper.min.js&#x27; %}&quot;&gt;&lt;/script&gt;
+    &lt;!-- Bootstrap Core JavaScript --&gt;
+    &lt;script
+    type=&quot;text/javascript&quot;
+    src=&quot;{% static &#x27;js/bootstrap.bundle.min.js&#x27; %}&quot;&gt;&lt;/script&gt;
+&lt;script
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;nav class=&quot;navbar navbar-dark bg-dark justify-content-between&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot;&gt;ToDo&lt;/a&gt;
+    &lt;form class=&quot;form-inline&quot;&gt;
+      &lt;input
+        class=&quot;form-control mr-sm-2&quot;
+        type=&quot;search&quot;
+        placeholder=&quot;Search&quot;
+        aria-label=&quot;Search&quot;
+      /&gt;
+      &lt;button class=&quot;btn btn-outline-info my-2 my-sm-0&quot; type=&quot;submit&quot;&gt;
+        Search
+        &lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/nav&gt;
+    &lt;div&gt;{% block content %} {% endblock content %}&lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>Tệp mẫu thứ hai là index.html, liệt kê bất kỳ mục todo hiện có nào và bao gồm biểu mẫu tạo hoặc xóa mục todo. Đoạn tệp index.html hiển thị mã sau. Tệp index.html cũng mở rộng mẫu base.html, cho phép thanh điều hướng Bootstrap triển khai base.html chèn trang này và mọi trang mở rộng nó.</p>
+<pre>{% extends &quot;./base.html&quot; %} {% load static %} {% block content %}
+ &lt;div django-app=&quot;TaskManager&quot;&gt;
+  &lt;div class=&quot;container mt-5&quot;&gt;
+   &lt;div class=&quot;content&quot;&gt;
+    &lt;h1&gt;Todo List&lt;/h1&gt;
+    &lt;!--&lt;p class=&quot;tagline&quot;&gt;Django Todo App&lt;/p&gt;--&gt;
+    &lt;form action=&quot;&quot; method=&quot;post&quot;&gt;
+     {% csrf_token %}
+     &lt;!-- csrf token for basic security --&gt;
+     &lt;div class=&quot;inputContainer&quot;&gt;
+       &lt;input
+        type=&quot;text&quot;
+        id=&quot;description&quot;
+        class=&quot;taskName&quot;
+        placeholder=&quot;What do you need to do?&quot;
+        name=&quot;description&quot;
+        required
+       /&gt;
+       &lt;label for=&quot;description&quot;&gt;Description&lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;inputContainer half last&quot;&gt;
+       &lt;i class=&quot;fa fa-caret-down selectArrow&quot;&gt;&lt;/emphasis&gt;
+       &lt;select id=&quot;category&quot; class=&quot;taskCategory&quot; name=&quot;category_select&quot;&gt;
+        &lt;option class=&quot;disabled&quot; value=&quot;&quot;&gt;Choose a category&lt;/option&gt;
+       {% for category in categories %}
+       &lt;option
+        class=&quot;&quot;
+        value=&quot;{{ category.name }}&quot;
+        name=&quot;{{ category.name }}&quot;
+       &gt;
+        {{ category.name }}
+       &lt;/option&gt;
+       {% endfor %}
+      &lt;/select&gt;
+      &lt;label for=&quot;category&quot;&gt;Category&lt;/label&gt;
+     &lt;/div&gt;
+     &lt;div class=&quot;inputContainer half last right&quot;&gt;
+      &lt;input type=&quot;date&quot; id=&quot;dueDate&quot; class=&quot;taskDate&quot; name=&quot;date&quot; /&gt;
+      &lt;label for=&quot;dueDate&quot;&gt;Due Date&lt;/label&gt;
+     &lt;/div&gt;
+     &lt;div class=&quot;row&quot;&gt;
+      &lt;button class=&quot;taskAdd&quot; name=&quot;taskAdd&quot; type=&quot;submit&quot;&gt;
+       &lt;i class=&quot;fa fa-plus icon&quot;&gt;&lt;/emphasis&gt;Add task
+      &lt;/button&gt;
+      &lt;button
+       class=&quot;taskDelete&quot;
+       name=&quot;taskDelete&quot;
+       formnovalidate=&quot;&quot;
+       type=&quot;submit&quot;
+       onclick=&quot;$(&#x27;input#sublist&#x27;).click();&quot;
+      &gt;
+       &lt;i class=&quot;fa fa-trash-o icon&quot;&gt;&lt;/emphasis&gt;Delete Tasks
+      &lt;/button&gt;
+     &lt;/div&gt;
+     &lt;ul class=&quot;taskList&quot;&gt;
+      {% for todo in todos %}
+      &lt;!-- django template lang - for loop --&gt;
+      &lt;li class=&quot;taskItem&quot;&gt;
+        &lt;input
+         type=&quot;checkbox&quot;
+         class=&quot;taskCheckbox&quot;
+         name=&quot;checkedbox&quot;
+         id=&quot;{{ todo.id }}&quot;
+         value=&quot;{{ todo.id }}&quot;
+        /&gt;
+        &lt;label for=&quot;{{ todo.id }}&quot;
+&gt;&lt;span class=&quot;complete-&quot;&gt;{{ todo.title }}&lt;/span&gt;&lt;/label&gt;
+        &lt;span class=&quot;category-{{ todo.category }}&quot;
+         &gt;{{ todo.category }}&lt;/span&gt;
+         &gt;{{ todo.category }}&lt;/span
+&lt;strong class=&quot;taskDate&quot;
+&gt;&lt;i class=&quot;fa fa-calendar&quot;&gt;&lt;/emphasis&gt;Created: {{todo.created}} - Due:
+         &gt;{{ todo.category }}&lt;/span
+{{todo.due_date}}&lt;/strong&gt;
+        &gt;{{ todo.category }}&lt;/span
+       &lt;/li&gt;
+        {% endfor %}
+       &lt;/ul&gt;
+       &lt;!-- taskList --&gt;
+      &lt;/form&gt;
+     &lt;/div&gt;
+     &lt;!-- content --&gt;
+    &lt;/div&gt;
+  &lt;!-- container --&gt;
+&lt;/div&gt;
+{% endblock %}</pre>
+<p>Bước đầu tiên truy cập ứng dụng web Todo Django là khởi động lại máy chủ Django sử dụng lệnh sau:</p>
+<pre>$ python manage.py runserver</pre>
+<p>Tiếp theo, khởi chạy trình duyệt và điều hướng http://localhost:8000. Trang nhấn mạnh Hình 11.27 nên xuất hiện.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a2b453bc1be8d0b55b0da4e2fe523c463386d1f8" alt="Screenshot of Todo List with Description, Category, and Due Date sections as well as Add Task and Delete Tasks buttons." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.27 Khi máy chủ Django khởi động lại, trang này nên xuất hiện http://localhost:8000. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Để tạo danh sách todo, điền biểu mẫu và nhấp nút Add Task như hiển thị Hình 11.28.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/69bf90d4a1c3a2a91aa1481c330c7d2548a18e0c" alt="Screenshot of Todo List with Description, Category, Due Date sections; Add Task, Delete Tasks buttons; and Write an article on how to create a Django Web application next to a Work button." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.28 Hình này hiển thị Todo List nên xuất hiện thế nào sau sử dụng nút Add Task tạo danh sách todo. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Ngoài ra, mục todo cũng nên xem API đã tạo. Điều này nên xuất hiện như phác thảo Hình 11.29.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2be3be910ed606343cdda9572fefd37b084e016b" alt="Screenshot of Todo List viewable in API." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.29 Khi mục todo tạo, nó nên xem API. (hiển thị Django, thương hiệu đăng ký Django Software Foundation; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+</div>
+<div>
+<h2>11.3 WAD đáp ứng mẫu với Bootstrap/React và Node</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Tạo ứng dụng web Todo với Bootstrap, React và Node</li><li>Tạo mặt sau Node</li><li>Xây dựng bộ điều khiển</li><li>Thiết lập API REST</li><li>Tạo mặt trước React</li><li>Kết nối mặt trước React mặt sau Node</li></ul>
+<p>Mục trước, bạn tạo ứng dụng Todo đơn giản sử dụng Bootstrap và Django. Mục này, bạn sẽ tiếp tục sử dụng Bootstrap tạo ứng dụng Todo đơn giản khác. Nhưng thay vì làm việc Django, bạn sẽ sử dụng React và Node. React, hoặc React.js, là thư viện JavaScript phổ biến xây dựng giao diện người dùng. Node, hoặc Node.js, là môi trường thời gian chạy JavaScript cung cấp người dùng công cụ phát triển ứng dụng web, cũng như máy chủ, kịch bản và công cụ dòng lệnh.</p>
+<h3>Tạo ứng dụng web Todo với Bootstrap và React và Node</h3>
+<p>Khi tạo ứng dụng web Todo sử dụng React và Node, React phục vụ mặt trước, xử lý giao diện người dùng, cũng như lấy và đặt dữ liệu qua yêu cầu HTTP sử dụng Axios. Node phục vụ mặt sau, sử dụng API REST xây dựng ExpressJS và Mô hình hóa Dữ liệu Đối tượng MongooseJS (ODM) tương tác cơ sở dữ liệu MongoDB.</p>
+<h3>Điều kiện tiên quyết</h3>
+<p>Để xây dựng ứng dụng Todo sử dụng Bootstrap, React và Node, bạn sẽ cần thành phần phần mềm sau: React v17.0.2, Bootstrap v4.5.0, Node v14.17.5, ExpressJS v4.17.2, MongooseJS v6.1.9 và Axios v0.21.0. Để bắt đầu, tải xuống và cài đặt Node.</p>
+<h3>Tạo mặt sau Node</h3>
+<p>Vài bước cần xây dựng mặt sau ứng dụng Node yêu cầu ứng dụng Todo. Mục này sẽ giải thích mỗi bước này.</p>
+<h3>Liên kết học tập</h3>
+<p>Node là môi trường thời gian chạy JavaScript cung cấp người dùng công cụ phát triển ứng dụng web, cũng như máy chủ, kịch bản và công cụ dòng lệnh. Node, miễn phí, nguồn mở và đa nền tảng. Nó thiết kế phát triển ứng dụng mạng mở rộng, quản lý nhiều kết nối đồng thời. Không giống mô hình đồng thời không hiệu quả điển hình, Node, gọi lại kích hoạt mỗi kết nối, và Node ngủ trừ khi công việc cần thực hiện.</p>
+<h4>Tạo ứng dụng Node</h4>
+<p>Trước bạn có thể tạo mặt sau ứng dụng Todo, bạn nên tạo ứng dụng Node. Để thực hiện điều này, tạo thư mục nodebackend/ và điều hướng nó. Tiếp theo, chạy lệnh sau khởi tạo ứng dụng Node:</p>
+<pre>$ npm init</pre>
+<p>Sau chạy lệnh này, theo nhắc, nhấn mạnh Hình 11.30.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0e4cfa1f95556b9dc31048f8ff8291b536ea417a" alt="Screenshot of prompts for NodeJS." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.30 Nhắc này xuất hiện khi ứng dụng Node khởi tạo. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Sau khởi tạo ứng dụng Node hoàn thành, tệp package.json tạo, như hiển thị mã sau.</p>
+<pre>{
+  &quot;name&quot;: &quot;nodebackend&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;Todo Web application with Bootstrap, ReactJS and NodeJS&quot;,
+  &quot;main&quot;: &quot;server.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;test&quot;: &quot;echo \&quot;Error: no test specified\&quot; &amp;&amp; exit 1&quot;
+  },
+  &quot;keywords&quot;: [
+    &quot;bootstrap&quot;,
+    &quot;reactjs&quot;,
+    &quot;nodejs&quot;,
+    &quot;express&quot;,
+    &quot;mongodb&quot;,
+    &quot;rest&quot;,
+    &quot;api&quot;
+  ],
+  &quot;author&quot;: &quot;&quot;,
+  &quot;license&quot;: &quot;ISC&quot;,
+  &quot;dependencies&quot;: {
+    &quot;body-parser&quot;: &quot;^1.19.1&quot;,
+    &quot;cors&quot;: &quot;^2.8.5&quot;,
+    &quot;express&quot;: &quot;^4.17.2&quot;,
+    &quot;mongoose&quot;: &quot;^6.1.9&quot;
+  }
+}</pre>
+<h4>Thiết lập máy chủ web Express</h4>
+<p>Khi ứng dụng Node khởi tạo, bước tiếp theo là thiết lập máy chủ web Express. Để làm điều này, sử dụng lệnh sau cài đặt Express, Mongoose (Mongoose là thư viện MongoDB sử dụng tương tác MongoDB bằng tạo điều kiện mô hình hóa dữ liệu đối tượng), và gói phụ thuộc khác thư mục nodebackend/:</p>
+<pre>$ npm install express mongoose body-parser cors –save</pre>
+<p>Tiếp theo, tạo máy chủ web Express bằng đi thư mục nodebackend/, tạo tệp server.js, và thêm mã sau.</p>
+<pre>const express = require(&quot;express&quot;);
+const bodyParser = require(&quot;body-parser&quot;);
+const cors = require(&quot;cors&quot;);
+
+const app = express();
+
+var corsOptions = {
+  origin: &quot;http://localhost:8081&quot;
+};
+
+app.use(cors(corsOptions));
+
+// parse requests of content-type - application/json
+app.use(bodyParser.json());
+
+// parse requests of content-type - application/x-www-form-urlencoded
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// routes
+app.get(&quot;/&quot;, (req, res) =&gt; {
+  res.json({ message: &quot;Welcome to the Todo Web App.&quot; });
+});
+
+require(&quot;./routes/todo.routes.js&quot;)(app);
+
+// set port, listen for requests
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () =&gt; {
+  console.log(`Server is running on port ${PORT}.`);
+});</pre>
+<p>Khi bạn sử dụng mã nhập Express, bạn có thể xây dựng API REST. Gói body-parser sử dụng tạo và phân tích đối tượng yêu cầu. Gói cors sử dụng phục vụ phần mềm trung gian Express cho phép CORS. Máy chủ web Express sẽ chạy cổng 8080 cổng mặc định. Sử dụng lệnh sau khởi động máy chủ:</p>
+<pre>$ node server.js</pre>
+<p>Trình duyệt, điều hướng http://localhost:8080/. Trang sau hiển thị Hình 11.31 hiển thị.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/becdeba643cef521d5ec196be487f59c59a6866b" alt="Screenshot of start page of Express web server." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.31 Khi máy chủ web Express khởi động, trang này nên xuất hiện http://localhost:8080/. (hiển thị Node; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h4>Cấu hình cơ sở dữ liệu MongoDB và Mongoose</h4>
+<p>Sau máy chủ web Express tạo, bước tiếp theo là cấu hình cơ sở dữ liệu MongoDB và Mongoose. Để làm điều này, thư mục nodebackend/, tạo thư mục config/. Sau đó, thư mục config/, tạo tệp db.config.js và thêm mã sau. Điều này chỉ định URL kết nối cơ sở dữ liệu cơ sở dữ liệu MongoDB.</p>
+<pre>module.exports = {
+    url: &quot;mongodb://localhost:27017/todo_db&quot;
+  };</pre>
+<p>Khi URL kết nối MongoDB cấu hình, bước tiếp theo là thêm mã kết nối cơ sở dữ liệu sử dụng Mongoose. Để làm điều này, thư mục nodebackend/, tạo thư mục models/. Thư mục models/, tạo tệp index.js và thêm sau.</p>
+<pre>const dbConfig = require(&quot;../config/db.config.js&quot;);
+
+const mongoose = require(&quot;mongoose&quot;);
+mongoose.Promise = global.Promise;
+
+const db = {};
+db.mongoose = mongoose;
+db.url = dbConfig.url;
+db.todos = require(&quot;./todo.model.js&quot;)(mongoose);
+
+module.exports = db;</pre>
+<p>Tiếp theo, tệp nodebackend/server.js cần cập nhật cho phép máy chủ web Express thiết lập kết nối MongoDB. Mã điều này hiển thị đoạn sau.</p>
+<pre>const db = require(&quot;./models&quot;);
+db.mongoose.connect(db.url, {
+  useNewUrlParser: true
+}).then(() =&gt; {
+  console.log(&quot;Connected to the database successfully!&quot;)
+}).catch(err =&gt; {
+  console.log(&quot;Cannot connect to the database: &quot; , err);
+  process.exit();
+});</pre>
+<p>Khi mã kết nối cơ sở dữ liệu hoàn thành, bước tiếp theo là tạo mô hình Mongoose. Để làm điều này, thư mục nodebackend/models/, tạo tệp todo.model.js và thêm mã sau. Mã này định nghĩa lược đồ Mongoose mô hình todos, kết quả tạo bộ sưu tập todos cơ sở dữ liệu MongoDB.</p>
+<pre>module.exports = mongoose =&gt; {
+  var schema = mongoose.Schema({
+    title: {
+      type: String,
+      required: true,
+    },
+    content: {
+      type: String,
+      required: false,
+    },
+    created: {
+      type: String,
+      default: Date.now(),
+      required: true,
+    },
+    due_date: {
+      type: String,
+      required: true,
+    },
+    category: {
+      type: String,
+      required: true,
+    },
+  });
+
+  schema.method(&quot;toJSON&quot;, function() {
+    const { __v, _id, ...object } = this.toObject();
+    object.id = _id;
+    return object;
+  });
+  const Todos = mongoose.model(&quot;todos&quot;, schema);
+  return Todos;
+};</pre>
+<h3>Xây dựng bộ điều khiển</h3>
+<p>Bước tiếp theo là xây dựng bộ điều khiển. Bộ điều khiển chứa mã gọi hàm CRUD Mongoose tương tác cơ sở dữ liệu MongoDB. Để xây dựng bộ điều khiển, thư mục nodebackend/, tạo thư mục controllers/. Sau đó, thư mục controllers/, tạo tệp todo.controller.js và thêm mã như hiển thị. Mã triển khai hàm CRUD create, findAll, findOne, update, delete và deleteAll.</p>
+<pre>const  db = require(&quot;../models&quot;);
+const Todos = db.todos;
+
+// Create and Save a new Todo item
+exports.create = (req, res) =&gt; {
+  // Validate requred data
+  if (!req.body.title) {
+    res.status(400).send({ message: &quot;Title can not be empty!&quot; });
+    return;
+  }
+  if (!req.body.category) {
+    res.status(400).send({ message: &quot;Category can not be empty!&quot; });
+    return;
+  }
+  if (!req.body.due_date) {
+    res.status(400).send({ message: &quot;Due date can not be empty!&quot; });
+    return;
+  }
+
+  // Create a todo item
+  const todo = new Todos({
+    title: req.body.title,
+    content: req.body.content,
+    category: req.body.category,
+    due_date: req.body.due_date
+  });
+
+  // Save the todo item in the database
+  todo
+    .save(todo)
+    .then(data =&gt; {
+      res.send(data);
+    })
+    .catch(err =&gt; {
+      res.status(500).send({
+        message:
+          err.message || &quot;An error occurred while creating the todo item.&quot;
+      });
+    });
+};
+
+// Retrieve all todo items
+exports.findAll = (req, res) =&gt; {
+  const title = req.query.title;
+  var condition = title ? { title: { $regex: new RegExp(title), $options: &quot;i&quot; } } : {};
+
+  Todos.find(condition)
+    .then(data =&gt; {
+      res.send(data);
+    })
+    .catch(err =&gt; {
+      res.status(500).send({
+        message:
+          err.message || &quot;An error occurred while retrieving todo items.&quot;
+      });
+    });
+};
+
+// Retrieve a todo item by id
+exports.findOne = (req, res) =&gt; {
+  const id = req.params.id;
+
+  Todos.findById(id)
+    .then(data =&gt; {
+      if (!data)
+        res.status(404).send({ message: &quot;Error finding todo item with id &quot; + id });
+      else res.send(data);
+    })
+    .catch(err =&gt; {
+      res
+        .status(500)
+        .send({ message: &quot;Error retrieving todo item with id=&quot; + id });
+    });
+};
+
+// Update a todo item by id
+exports.update = (req, res) =&gt; {
+  if (!req.body) {
+    return res.status(400).send({
+      message: &quot;Specify a todo item to update. Todo item cannot be empty!&quot;
+    });
+  }
+
+  const id = req.params.id;
+
+  Todos.findByIdAndUpdate(id, req.body, { useFindAndModify: false })
+    .then(data =&gt; {
+        if (!data) {
+        res.status(404).send({
+            message: `Cannot update todo item with id=${id}. Todo item was not found!`
+        });
+        } else res.send({ message: &quot;The todo item was updated successfully.&quot; });
+    })
+    .catch(err =&gt; {
+        res.status(500).send({
+        message: &quot;Error updating todo item with id=&quot; + id
+        });
+    });
+};
+
+// Delete a todo item by id
+exports.delete = (req, res) =&gt; {
+  const id = req.params.id;
+
+  Todos.findByIdAndRemove(id, { useFindAndModify: false })
+    .then(data =&gt; {
+        if (!data) {
+            res.status(404).send({
+            message: `Cannot delete todo item with id=${id}. Todo item was not found!`
+            });
+        } else {
+            res.send({
+            message: &quot;The todo item was deleted successfully!&quot;
+            });
+        }
+        })
+        .catch(err =&gt; {
+        res.status(500).send({
+            message: &quot;Error deleting todo item with id=&quot; + id
+        });
+    });
+};
+
+// Delete all todo items from the database
+exports.deleteAll = (req, res) =&gt; {
+    Todos.deleteMany({})
+        .then(data =&gt; {
+        res.send({
+            message: `${data.deletedCount} All todo items were deleted successfully!`
+        });
+        })
+        .catch(err =&gt; {
+        res.status(500).send({
+            message:
+            err.message || &quot;An error occurred while deleting all todo items.&quot;
+        });
+        });
+};</pre>
+<h3>Thiết lập API REST</h3>
+<p>Khi bộ điều khiển xây dựng, bước tiếp theo là thiết lập API REST. Máy khách sẽ gửi yêu cầu HTTP (ví dụ GET, POST, PUT và DELETE) điểm cuối API REST xác định máy chủ sẽ quản lý yêu cầu này và cung cấp phản hồi thế nào. Để làm điều này, tuyến API REST đầu tiên định nghĩa. Thư mục nodebackend/, tạo thư mục routes/. Thư mục routes/, tạo tệp todo.routes.js và thêm mã sau. Mã này, tuyến yêu cầu truy cập hàm CRUD khai báo bộ điều khiển.</p>
+<pre>module .exports = app =&gt; {
+  const todos = require(&quot;../controllers/todo.controller.js&quot;);
+  var router = require(&quot;express&quot;).Router();
+
+  // Create a new todo item
+  router.post(&quot;/&quot;, todos.create);
+
+  // Retrieve all todo items
+  router.get(&quot;/&quot;, todos.findAll);
+
+  // Retrieve a todo item by id
+  router.get(&quot;/:id&quot;, todos.findOne);
+
+  // Update a todo item by id
+  router.put(&quot;/:id&quot;, todos.update);
+
+  // Delete a todo item by id
+  router.delete(&quot;/:id&quot;, todos.delete);
+
+  // Delete all todo items
+  router.delete(&quot;/&quot;, todos.deleteAll);
+
+  app.use(&quot;/api/todos&quot;, router);
+
+};</pre>
+<p>Bước tiếp theo là cập nhật nodebackend/server.js nhập tuyến hiển thị mã sau.</p>
+<pre>//  routes
+app.get(&quot;/&quot;, (req, res) =&gt; {
+  res.json({ message: &quot;Welcome to the Todo Web App.&quot; });
+});
+
+require(&quot;./routes/todo.routes.js&quot;)(app);
+
+// set port, listen for requests
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () =&gt; {
+  console.log(`Server is running on port ${PORT}.`);
+});</pre>
+<p>Bước tiếp theo là chạy máy chủ web Express kiểm tra hàm CRUD và tương tác cơ sở dữ liệu MongoDB. Để làm điều này, chạy lệnh sau:</p>
+<pre>$ node server.js</pre>
+<h3>Liên kết học tập</h3>
+<p>Là nền tảng API Postman có thể là giao diện lập trình hữu ích xây dựng và sử dụng API. Postman đơn giản hóa, làm dễ xây dựng API nhanh hơn. Với Postman, nhà phát triển cũng có thể kiểm tra và sửa đổi API đảm bảo chúng đáp ứng thông số.</p>
+<p>Để kiểm tra API REST, sử dụng Postman, là công cụ kiểm tra nền tảng API có thể sử dụng máy khách. Để thực hiện điều này, theo các bước này:</p>
+<ul><li>Cài đặt và khởi chạy Postman.</li><li>Chọn POST phương pháp yêu cầu.</li><li>Nhập URL http://localhost:8080/api/todos kiểm tra tạo mục todo.</li><li>Khung nhập dữ liệu, chọn “Body.”</li><li>Chọn “raw” và “JSON” định dạng dữ liệu.</li><li>Nhập đối tượng JSON đại diện mục todo tạo như hiển thị.</li><li>Nhấp Send.</li></ul>
+<p>Sau bạn theo các bước này, khung dưới nên nhận phản hồi trạng thái “200 OK” chỉ yêu cầu xử lý thành công. Thân mục todo tạo cũng sẽ hiển thị cùng trường id tạo. Bạn có thể sử dụng phương pháp này kiểm tra mọi hàm CRUD.</p>
+<h3>Tạo mặt trước React</h3>
+<p>Khi bạn hoàn thành các bước này và có mặt sau ứng dụng web Todo hoạt động, bước tiếp theo là triển khai mặt trước sử dụng React. Mục này sẽ phác thảo các bước thực hiện điều này.</p>
+<h3>Liên kết học tập</h3>
+<p>React là thư viện JavaScript phổ biến xây dựng giao diện người dùng. Nó dựa trên mảnh riêng biết thành phần, là hàm JavaScript. Thành phần React tạo sử dụng mã và đánh dấu, và khi tạo, thành phần React có thể kết hợp phát triển ứng dụng, màn hình và trang web. React cũng có khả năng thêm trang HTML, thay vì xây dựng toàn bộ trang sử dụng React.</p>
+<h4>Tạo ứng dụng React</h4>
+<p>Để tạo ứng dụng React, bước đầu tiên là chạy lệnh sau. Điều này nên thực hiện thư mục ngoài và riêng thư mục nodebackend/.</p>
+<pre>$ npx create-react-app reactfrontend</pre>
+<p>Khi bạn chạy lệnh, nó sẽ tạo tệp ứng dụng React thư mục reactfrontend/, hiển thị Hình 11.32.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/173a34cdebfaf1274f19f12473526b4f38a39e6d" alt="List of ReactJS application files in reactfrontend." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.32 Điều này hiển thị tệp ứng dụng React thư mục reactfrontend/. (hiển thị React Meta Open Source; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Bước tiếp theo là điều hướng thư mục reactfrontend/ và khởi chạy ứng dụng React xác nhận ứng dụng mặt trước React tạo thành công. Điểm này, ứng dụng này không kết nối mặt sau Node, vì vậy nó khởi chạy trang React mặc định. Chạy lệnh, sẽ tự động khởi chạy trang trình duyệt http://localhost:3000.</p>
+<pre>$ npm start</pre>
+<p>Bạn sẽ thấy sau, như minh họa Hình 11.33.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fc8814973b127ec0920a9c6f02b66bd3f72fbe39" alt="Screenshot of start page of ReactJS front-end application." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.33 Khi ứng dụng mặt trước React tạo thành công, trang này khởi chạy http://localhost:3000. (nguồn: React Meta Open Source)</figcaption></figure>
+<h4>Cài đặt Bootstrap và phụ thuộc khác</h4>
+<p>Bước tiếp theo là cài đặt gói bootstrap và reactstrap, cần sử dụng Bootstrap ứng dụng React. Để làm điều này, thư mục reactfrontend/, chạy lệnh sau:</p>
+<pre>$ npm install bootstrap@4.6.0 reactstrap@8.9.0 --legacy-peer-deps
+$ npm install react-bootstrap</pre>
+<p>Tiếp theo, nhập tệp CSS Bootstrap4 ứng dụng React. Để làm điều này, mở reactfrontend/src/index.js và thêm nhập Bootstrap sau.</p>
+<pre>import  React from &#x27;react&#x27;;
+import ReactDOM from &#x27;react-dom&#x27;;
+import &#x27;bootstrap/dist/css/bootstrap.css&#x27;;
+import &#x27;./index.css&#x27;;
+import App from &#x27;./App&#x27;;
+import reportWebVitals from &#x27;./reportWebVitals&#x27;;
+
+ReactDOM.render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;,
+  document.getElementById(&#x27;root&#x27;)
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();</pre>
+<h4>Tạo thành phần React</h4>
+<p>Bước tiếp theo là tạo thành phần React. Giao diện người dùng React hiển thị thành phần reactfrontend/src/App.js. Tệp reactfrontend/src/App.js tạo khi ứng dụng React tạo. Đây là thành phần chính ứng dụng React, và mọi thành phần khác thêm thành phần reactfrontend/src/App.js. Vài nhập thêm tệp reactfrontend/src/App.js, như hiển thị mã sau. Điều này bao gồm nhập App.css. Quy tắc CSS tùy chỉnh thêm reactfrontend/src/App.css.</p>
+<pre>//import logo from &#x27;./logo.svg&#x27;;
+import &#x27;./App.css&#x27;;
+import React, { Component } from &quot;react&quot;;
+import Modal from &quot;./components/Modal&quot;;
+import Nav from &quot;./components/NavComponent&quot;;
+import axios from &quot;axios&quot;;
+import { Button, Form, FormGroup, Label, Input } from &#x27;reactstrap&#x27;;</pre>
+<p>Để so sánh ứng dụng web Django 11.2 WAD đáp ứng mẫu với Bootstrap và Django, quy tắc CSS tùy chỉnh thêm tệp style.css thư mục static/, như mô tả Tạo mẫu.</p>
+<p>Tiếp theo, xem mã sau, hiển thị App là thành phần lớp mở rộng lớp Component React. Mọi dữ liệu trạng thái thêm biến this.state hàm tạo.</p>
+<pre>class  App extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      todoChecked: false,
+      todoList: [],
+      categories: [],
+      description: &quot;&quot;,
+      modal: false,
+      activeItem: {
+        title: &quot;&quot;,
+        description: &quot;&quot;,
+        completed: false,
+      },
+    };
+  }</pre>
+<p>Đoạn mã tiếp theo hiển thị mọi thành phần lớp phải bao gồm hàm render(). Hàm này trả thành phần xây dựng giao diện người dùng ứng dụng web Todo.</p>
+<pre>render () {
+    return(
+      &lt;main&gt;
+        &lt;Nav /&gt;
+        &lt;div className=&quot;container mt-5 pl-3&quot;&gt;
+          &lt;h1&gt;Todo List&lt;/h1&gt;
+          &lt;Form&gt;
+            &lt;div className=&quot;inputContainer&quot;&gt;
+                &lt;FormGroup&gt;
+                  &lt;Label htmlFor=&quot;description&quot;&gt;Description&lt;/Label&gt;
+                  &lt;Input type=&quot;text&quot; id=&quot;description&quot; name=&quot;description&quot;
+                      placeholder=&quot;Description&quot;
+                      value={this.state.description}
+                      /&gt;
+                &lt;/FormGroup&gt;
+            &lt;/div&gt;
+            &lt;div className=&quot;inputContainer half last&quot;&gt;
+                &lt;FormGroup&gt;
+                  &lt;Label htmlFor=&quot;category&quot;&gt;Category&lt;/Label&gt;
+                  &lt;Input id=&quot;category&quot; className=&quot;taskCategory&quot; type=&quot;select&quot; name=&quot;category_select&quot;
+                    value={this.state.contactType}
+                    &gt;
+                    &lt;option className=&quot;disabled&quot; value=&quot;&quot;&gt;Choose a category&lt;/option&gt;
+                    &lt;option&gt;Work&lt;/option&gt;
+                    &lt;option&gt;Personal&lt;/option&gt;
+                  &lt;/Input&gt;
+                &lt;/FormGroup&gt;
+            &lt;/div&gt;
+            &lt;div className=&quot;inputContainer half last right&quot;&gt;
+              &lt;FormGroup&gt;
+                  &lt;Label htmlFor=&quot;description&quot;&gt;Due Date&lt;/Label&gt;
+                  &lt;Input type=&quot;text&quot; id=&quot;description&quot; name=&quot;description&quot;
+                      placeholder=&quot;Due Date (mm/dd/yyyy)&quot;
+                      value={this.state.description}
+                      /&gt;
+                &lt;/FormGroup&gt;
+            &lt;/div&gt;
+            &lt;div className=&quot;row&quot;&gt;
+                &lt;Button
+                  className=&quot;taskAdd&quot;
+                  name=&quot;taskAdd&quot; type=&quot;submit&quot;
+                &gt;
+                  Edit
+                &lt;/Button&gt;
+                &lt;Button
+                  className=&quot;taskDelete ml-1&quot;
+                  name=&quot;taskDelete&quot;
+                  type=&quot;submit&quot;
+                  onclick=&quot;$(&#x27;input#sublist&#x27;).click();&quot;
+                &gt;
+                  Delete
+                &lt;/Button&gt;
+            &lt;/div&gt;
+          &lt;/Form&gt;
+          &lt;ul className=&quot;taskList&quot;&gt;{this.renderItems()}&lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/main&gt;
+    )
+  }</pre>
+<h3>Kết nối mặt trước React mặt sau Node</h3>
+<p>Bước cuối tạo ứng dụng web Todo là cấu hình ứng dụng React để nó có thể thực hiện yêu cầu điểm cuối API ứng dụng Node. Ứng dụng React sử dụng Axios lấy dữ liệu bằng thực hiện yêu cầu điểm cuối cho trước. Để cài đặt Axios, chạy lệnh sau thư mục reactfrontend/:</p>
+<pre>  $ npm install axios@0.21.1
+  </pre>
+<p>Tiếp theo, thêm proxy ứng dụng Node. Proxy sẽ giúp đường hầm yêu cầu API ứng dụng React http://localhost:8080 nơi ứng dụng Node sẽ nhận và xử lý yêu cầu. Để làm điều này, mở tệp reactfrontend/package.json và thêm proxy sau.</p>
+<pre>  { 
+    &quot;name&quot;: &quot;reactfrontend&quot;,
+    &quot;version&quot;: &quot;0.1.0&quot;,
+    &quot;private&quot;: true,
+    &quot;proxy&quot;: &quot;http://localhost:8080&quot;,
+    &quot;dependencies&quot;: {
+  </pre>
+<p>Bước tiếp theo là tạo dịch vụ mặt trước gửi yêu cầu HTTP mặt sau. Quy trình này sử dụng Axios và tương tự tuyến tạo phía mặt sau thế nào. Dịch vụ sẽ xuất hàm CRUD và phương pháp tìm tương tác cơ sở dữ liệu MongoDB. Để làm điều này, thư mục reactfrontend/, tạo thư mục services/. Sau đó, thư mục services/, tạo tệp TodoService.js và thêm mã sau.</p>
+<pre>import axios from &quot;axios&quot;;
+
+const getAll = () =&gt; {
+  return axios.get(&quot;/api/todos/&quot;);
+};
+
+const get = id =&gt; {
+  return axios.get(`/api/todos/${id}`);
+};
+
+const create = data =&gt; {
+  return axios.post(&quot;/api/todos&quot;, data);
+};
+
+const update = (id, data) =&gt; {
+  return axios.put(`/api/todos/${id}`, data);
+};
+
+const remove = id =&gt; {
+  return axios.delete(`/api/todos/${id}`);
+};
+
+const removeAll = () =&gt; {
+  return axios.delete(`/api/todos`);
+};
+
+export default {
+  getAll,
+  get,
+  create,
+  update,
+  remove,
+  removeAll
+};</pre>
+<p>Cuối cùng, hoàn thành bước này, cập nhật reactfrontend/App.js sau gọi dịch vụ.</p>
+<pre>handleSubmit = (item) =&gt; {
+  var data = {
+    id: item.id,
+    title: item.title,
+    content: item.content,
+    due_date: item.due_date,
+    category: item.category
+  };
+
+  TodoService.create(data)
+    .then((res) =&gt; this.refreshList())
+    .catch((err) =&gt; console.log(err));
+};
+handleUpdate = (item) =&gt; {
+  var data = {
+    id: item.id,
+    title: item.title,
+    content: item.content,
+    due_date: item.due_date,
+    category: item.category
+  };
+  TodoService.update(item.id, data)
+    .then((res) =&gt; this.refreshList())
+    .catch((err) =&gt; console.log(err));
+};
+handleDelete = (item) =&gt; {
+  TodoService.remove(item.id)
+    .then((res) =&gt; this.refreshList())
+    .catch((err) =&gt; console.log(err));
+};
+refreshList = () =&gt; {
+  TodoService.getAll()
+  .then((res) =&gt; this.setState({ todoList: res.data }))
+  .catch((err) =&gt; console.log(err));
+}</pre>
+<p>Khi điều này hoàn thành, chạy cả máy chủ web Express và ứng dụng React sử dụng lệnh sau:</p>
+<pre>$ node server.js
+$ npm start</pre>
+<p>Khi điều này thực hiện, sử dụng biểu mẫu hiển thị Hình 11.34 tạo mục todo mới.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7b1b6d2ae149c363702c9360f52d6a006382f742" alt="Screenshot of Todo List form to create items." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.34 Khi ứng dụng web Todo tạo sử dụng Bootstrap với React và Node, biểu mẫu này có thể sử dụng tạo mục todo. (hiển thị sử dụng Bootstrap, giấy phép MIT bản quyền 2018 Twitter, với React Meta Open Source và Node; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+</div>
+<div>
+<h2>11.4 WAD đáp ứng mẫu với Bootstrap/React và Django</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Cập nhật ứng dụng web Todo với Bootstrap, React và Django</li><li>Mở rộng mặt sau Django hỗ trợ mặt trước React</li><li>Kết nối mặt trước React mặt sau Django</li></ul>
+<p>Trước đó, bạn học cách xây dựng ứng dụng web Todo sử dụng Bootstrap và Django rồi sử dụng Bootstrap với React và Node. Mục này sẽ xem lại các bước yêu cầu cập nhật ứng dụng web Todo sử dụng Bootstrap với React và Django.</p>
+<h3>Cập nhật ứng dụng web Todo với Bootstrap, React và Django</h3>
+<p>Mục này, ứng dụng web Todo triển khai sẽ xây dựng ứng dụng Django bao phủ 11.2 WAD đáp ứng mẫu với Bootstrap và Django, cũng như ứng dụng React khám phá 11.3 WAD đáp ứng mẫu với Bootstrap/React và Node. Phiên bản ứng dụng web Todo này, React phục vụ mặt trước xử lý giao diện người dùng lấy và đặt dữ liệu qua yêu cầu HTTP. Django phục vụ mặt sau.</p>
+<h3>Điều kiện tiên quyết</h3>
+<p>Để xây dựng phiên bản ứng dụng Todo này, bạn cần Python v3.9.4, PIP v21.3.1, Django v4.0.1, Django REST Framework v3.13.1, Bootstrap v4.5.0, Django-cors-headers v3.11.0, React v17.0.2 và Axios v0.21.0. Để bắt đầu, hoàn thành các bước sau:</p>
+<ul><li>Kích hoạt venv sử dụng mục 11A.2: $ cd py394venv Windows: $ source ./Scripts/activate macOS: $ source ./bin/activate</li><li>Cài đặt môi trường lập trình cục bộ Django Cors Headers $ pip install django-cors-headers==3.11.0 ]</li></ul>
+<h3>Liên kết học tập</h3>
+<p>Khi sử dụng Django, tiêu đề Chia sẻ Tài nguyên Đa nguồn (CORS) có thể là công cụ giá trị cho phép ứng dụng Django chấp nhận yêu cầu trình duyệt đến nguồn khác. Với tiêu đề CORS, miền khác có thể truy cập tài nguyên của bạn, nhưng chỉ nếu cho phép. Khi sử dụng phù hợp, điều này làm CORS công cụ quan trọng tăng bảo mật trang web.</p>
+<h3>Mở rộng mặt sau Django hỗ trợ mặt trước React</h3>
+<p>Để tạo ứng dụng web Todo sử dụng React mặt trước mặt sau Django, dự án Django yêu cầu vài cấu hình. Mở TodoApp/settings.py và thêm ‘corsheaders’ INSTALLED_APPS mã sau.</p>
+<pre>INSTALLED _APPS = [
+    &#x27;django.contrib.admin&#x27;,
+    &#x27;django.contrib.auth&#x27;,
+    &#x27;django.contrib.contenttypes&#x27;,
+    &#x27;django.contrib.sessions&#x27;,
+    &#x27;django.contrib.messages&#x27;,
+    &#x27;django.contrib.staticfiles&#x27;,
+    &#x27;corsheaders&#x27;,
+    &#x27;rest_framework&#x27;,
+    &#x27;todo&#x27;,
+]</pre>
+<p>Bằng cấu hình dự án Django CORS, ứng dụng Django sẽ cho phép chấp nhận yêu cầu trình duyệt đến nguồn khác. Để thêm CORS, thêm phần mềm trung gian CORS MIDDLEWARE, như hiển thị mã sau.</p>
+<pre>MIDDLEWARE  = [
+    &#x27;django.middleware.security.SecurityMiddleware&#x27;,
+    &#x27;django.contrib.sessions.middleware.SessionMiddleware&#x27;,
+    &#x27;django.middleware.common.CommonMiddleware&#x27;,
+    &#x27;django.middleware.csrf.CsrfViewMiddleware&#x27;,
+    &#x27;django.contrib.auth.middleware.AuthenticationMiddleware&#x27;,
+    &#x27;django.contrib.messages.middleware.MessageMiddleware&#x27;,
+    &#x27;django.middleware.clickjacking.XFrameOptionsMiddleware&#x27;,
+    &#x27;corsheaders.middleware.CorsMiddleware&#x27;,
+]</pre>
+<p>Sau hoàn thành bước này, cuộn dưới tệp settings.py và thêm biến sau.</p>
+<pre># add CORS whitelist for localhost:3000 since the React frontend will be served on port 3000
+CORS_ORIGIN_WHITELIST = [
+    &#x27;http://localhost:3000&#x27;
+]</pre>
+<h3>Liên kết học tập</h3>
+<p>Axios là máy khách HTTP Node quản lý yêu cầu HTTP không đồng bộ. Axios miễn phí và nguồn mở, biện pháp bảo mật tích hợp. Axios sử dụng cú pháp sạch, hiệu quả quản lý lời hứa, và hoạt động tốt Node, cũng như môi trường trình duyệt. Truy cập trang này Axios tìm hiểu thêm.</p>
+<h3>Kết nối mặt trước React mặt sau Django</h3>
+<p>Tiếp theo, ứng dụng React phải cấu hình để nó có thể thực hiện yêu cầu điểm cuối API ứng dụng Django. Ứng dụng React sử dụng Axios lấy dữ liệu bằng thực hiện yêu cầu điểm cuối cho trước. Để cài đặt Axios, chạy lệnh sau thư mục reactfrontend/:</p>
+<pre>$ npm install axios@0.21.1</pre>
+<p>Tiếp theo, thêm proxy ứng dụng Django. Proxy sẽ giúp đường hầm yêu cầu API ứng dụng React http://localhost:8000, nơi ứng dụng Django sẽ nhận và xử lý yêu cầu. Để thêm proxy, mở tệp reactfrontend/package.json và thêm mã sau.</p>
+<pre>{ 
+  &quot;name&quot;: &quot;reactfrontend&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;private&quot;: true,
+  &quot;proxy&quot;: &quot;http://localhost:8080&quot;,
+  &quot;dependencies&quot;: {</pre>
+<p>Sau hoàn thành bước này, mở tệp reactfrontend/src/App.js và nhập Axios, như hiển thị mã sau.</p>
+<pre>import &#x27;./App.css&#x27;;
+import React, { Component } from &quot;react&quot;;
+import Modal from &quot;./components/Modal&quot;;
+import Nav from &quot;./components/NavComponent&quot;;
+import axios from &quot;axios&quot;;
+import { Button, Form, FormGroup, Label, Input } from &#x27;reactstrap&#x27;;</pre>
+<p>Để cập nhật tệp reactfrontend/src/App.js, thêm mã sau. Hàm handleSubmit() sẽ sử dụng Axios thực hiện yêu cầu điểm cuối API Django tạo và xóa mục todo.</p>
+<pre>handleSubmit = (item) =&gt; {
+  this.toggle();
+
+  if (item.id) {
+    axios
+      .put(`/api/todos/${item.id}/`, item)
+      .then((res) =&gt; this.refreshList());
+    return;
+  }
+  axios
+    .post(&quot;/api/todos/&quot;, item)
+    .then((res) =&gt; this.refreshList());
+};
+
+handleDelete = (item) =&gt; {
+  axios
+    .delete(`/api/todos/${item.id}/`)
+    .then((res) =&gt; this.refreshList());
+};</pre>
+<p>Khi các bước này hoàn thành, khởi động máy chủ Django rồi khởi động ứng dụng React, sử dụng lệnh sau, tương ứng.</p>
+<pre>$ python manage.py runserver
+$ npm start</pre>
+<p>Để truy cập API REST Django, điều hướng http://localhost:8000/api/. Điều này tương tự các bước hoàn thành 11.2 WAD đáp ứng mẫu với Bootstrap và Django. Nhấp đường dẫn API categories nhập hai danh mục, như thấy Hình 11.35.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/aba25fbc1faf0a2dcf1fcd2ce5206b973fc2cf51" alt="Screenshot of entry page to Django REST API." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.35 Sau điều hướng http://localhost:8000/api/ và theo hướng dẫn cung cấp, trang này sẽ xuất hiện cho phép truy cập API REST Django. (hiển thị React Meta Open Source; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Khi ứng dụng React khởi động, trang trình duyệt sẽ tự động khởi chạy điều hướng http://localhost:3000 và giao diện người dùng nên hiển thị. Hình 11.36 hiển thị trang tạo mục todo.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7ad9672f22339e3a88770ea0e63a385d3dc36287" alt="Screenshot of user interface page for ReactJS." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.36 Sau ứng dụng React khởi động, giao diện người dùng này sẽ xuất hiện. (hiển thị React Meta Open Source; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Điểm này, xem lại API REST Django. Hình 11.37 hiển thị mục todo nên truy cập qua đường dẫn API todos.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7c99fa0e73d166b712bef74e32397e1187ed132e" alt="Screenshot of page for creating a Todo List." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.37 Khi ứng dụng web Todo cập nhật sử dụng Bootstrap với Django và React, trang này nên xuất hiện cho phép người dùng tạo Todo List. (hiển thị sử dụng Bootstrap giấy phép MIT bản quyền 2018 Twitter; với Django, thương hiệu đăng ký Django Software Foundation; và React Meta Open Source; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+</div>
+<div>
+<h2>11.5 WAD gốc mẫu với React Native và Node hoặc Django</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Tạo ứng dụng di động gốc Todo với React Native hoặc Node</li><li>Tạo ứng dụng React Native và thành phần của nó</li><li>Kết nối ứng dụng gốc mặt trước ứng dụng Node mặt sau</li></ul>
+<p>Mục trước, bạn làm việc Bootstrap, Django, React và Node xây dựng phiên bản ứng dụng web Todo. Mục này, bạn sẽ học cách sử dụng React Native và Node phát triển ứng dụng Todo thiết bị di động. Bạn đã quen Node. Như React, React Native là khung JavaScript nguồn mở sử dụng xây dựng ứng dụng gốc thiết bị di động.</p>
+<h3>Liên kết học tập</h3>
+<p>React Native sử dụng thư viện JavaScript React cho phép phát triển gốc và xây dựng giao diện người dùng thiết bị di động. React Native có linh hoạt làm việc Xcode, là IDE nền tảng khác nhau. Phát hành Facebook (nay Meta) năm 2015, React Native trở nên ngày càng phổ biến nhà phát triển.</p>
+<h3>Tạo ứng dụng web Todo với React Native và Node</h3>
+<p>Ứng dụng này sử dụng React Native và Node triển khai ứng dụng di động Todo đơn giản. Ứng dụng này xây dựng trên ứng dụng React và Node thảo luận 11.3 WAD đáp ứng mẫu với Bootstrap/React và Node. Phiên bản ứng dụng này, React Native phục vụ mặt trước xử lý giao diện người dùng và lấy, đặt dữ liệu qua yêu cầu HTTP. Node phục vụ mặt sau sử dụng API xây dựng sử dụng Django REST Framework 11.2 WAD đáp ứng mẫu với Bootstrap và Django.</p>
+<h3>Điều kiện tiên quyết</h3>
+<p>Để xây dựng ứng dụng di động Todo sử dụng React Native và Node, bạn cần React Native v0.67, Node v14.17.5, ExpressJS v4.17.2, MongooseJS v6.1.9 và Axios v0.21.0. Ứng dụng Todo này sẽ chạy sử dụng trình giả lập Android và sẽ sử dụng Android Studio v2021.1.1.</p>
+<h3>Liên kết học tập</h3>
+<p>Xcode là IDE nền tảng Apple. Đối với Apple, React Native cung cấp nhà phát triển công cụ cần phát triển đa nền tảng tạo ứng dụng thân thiện người dùng thiết bị di động.</p>
+<ul><li>Để bắt đầu, tải xuống và cài đặt trình giả lập nền tảng dự định của bạn (iOS hoặc Android).</li><li>Nếu bạn lập kế hoạch chạy ứng dụng gốc thiết bị hoặc trình giả lập iOS, tải xuống và cài đặt Xcode, là IDE Apple cho phép phát triển ứng dụng nền tảng Apple.</li><li>Nếu bạn lập kế hoạch chạy ứng dụng gốc thiết bị hoặc trình giả lập Android, tải xuống và cài đặt Android Studio, cho phép phát triển ứng dụng hệ điều hành di động Android.</li><li>Hình 11.38 hiển thị cách thiết lập trình giả lập Android. Khởi chạy Android Studio. Điều hướng đầu, chọn Tools &gt; Device Manager. Nhấp Create device. Cửa sổ bật lên Select Hardware, chọn Pixel 5 và nhấp Next. Trang tiếp theo, chọn Pie Download. Nhấp liên kết Download có hình ảnh như hiển thị. Nhấp Next theo Finish.</li></ul>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d2ad1098ddcc95660b1670b5597bd6f9d6143677" alt="Screenshot of page to set up Android emulator." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.38 Điều này hiển thị cách thiết lập trình giả lập Android. (Android Studio là thương hiệu Google LLC.)</figcaption></figure>
+<p>Khi hình ảnh tạo, nó sẽ xuất hiện Device Manager. Tiếp theo, nhấp nút Start khởi chạy trình giả lập. Khi trình giả lập khởi chạy, nó sẽ bật, như hiển thị Hình 11.39.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/769ad74c48746c4584123ad09d8cab18bcb61768" alt="Screenshot of emulator showing a cell phone screen." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.39 Đây là trình giả lập sẽ xuất hiện thế nào sau khởi chạy. (Android Studio là thương hiệu Google LLC.)</figcaption></figure>
+<h3>Liên kết học tập</h3>
+<p>Xcode cũng tích hợp tốt Android Studio phát triển ứng dụng Android. Android Studio là IDE thiết bị Android.</p>
+<h3>Tạo ứng dụng React Native</h3>
+<p>Sau khởi chạy trình giả lập, tạo ứng dụng React Native bằng chạy lệnh sau thư mục ngoài và riêng thư mục nodebackend/. Hình 11.40 hiển thị tệp ứng dụng React Native thư mục reactnativefrontend/.</p>
+<pre>$ npx react-native init reactnativefrontend</pre>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f72baf5dc30884a3305a15fa2d21be0ebc1a6e63" alt="Screenshot of React Native application files in the reactnativefrontend/ directory." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.40 Khi ứng dụng React Native tạo, nó sẽ tạo tệp ứng dụng React Native thư mục reactnativefrontend/. (hiển thị React Native, giấy phép MIT; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Tiếp theo, điều hướng thư mục reactnativefrontend/ và khởi chạy ứng dụng React Native xác nhận ứng dụng mặt trước React Native tạo thành công. Điểm này, ứng dụng không kết nối mặt sau Node và sẽ khởi chạy bộ đóng gói Metro, đóng gói mã JavaScript triển khai thiết bị di động hoặc trình giả lập khi ứng dụng mặt trước React Native hoàn thành thành công. Khi điều này thực hiện, chạy lệnh. Hình 11.41 hiển thị trang thiết bị đầu cuối.</p>
+<pre>$ npx react-native start</pre>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1c57d14d3063d77e1606642eaaafdf4e9706c526" alt="Screenshot of react-native start command." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.41 Trang này sẽ xuất hiện khi lệnh react-native start chạy. (nguồn: React Native, giấy phép MIT)</figcaption></figure>
+<p>Bước tiếp theo là mở thiết bị đầu cuối khác, điều hướng thư mục reactnativefrontend/, và chạy lệnh sau. Điều này sẽ xây dựng mã mặt trước và triển khai nó trình giả lập, có thể mất vài phút.</p>
+<pre>$ npx react-native run-android</pre>
+<p>Khi ứng dụng xây dựng thành công, Hình 11.42 hiển thị điều nên xuất hiện thiết bị đầu cuối thứ hai.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fc6da8f86b134c8cf21ecce38414cbef8c65a0cc" alt="Screenshot of code." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.42 Mã này nên xuất hiện thiết bị đầu cuối thứ hai khi ứng dụng React Native xây dựng thành công. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Hình 11.43 hiển thị ứng dụng gốc nên xuất hiện trình giả lập thế nào.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0335605d4104d03d912de73b7d1e38c33ec9480a" alt="Welcome page for React Native in emulator." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.43 Khi ứng dụng React Native xây dựng thành công, đây là ứng dụng gốc nên xuất hiện trình giả lập thế nào. (Android Studio là thương hiệu Google LLC.)</figcaption></figure>
+<h3>Tạo thành phần ứng dụng React Native</h3>
+<p>Gói ứng dụng React Native sử dụng điều hướng và tính năng khác khác gói React sử dụng. Để cài đặt gói yêu cầu, thư mục reactnativefrontend/, chạy danh sách lệnh sau:</p>
+<pre>$ npm install @react-navigation/native@6.0.7
+$ npm install @react-navigation/native-stack@6.3.0
+$ npm install axios@0.25.0
+$ npm install moment@2.29.1
+$ npm install react-native-modal@13.0.0
+$ npm install react-native-safe-area-context@3.3.2
+$ npm install react-native-screens@3.10.2
+$ npm install react-native-snackbar@2.4.0
+$ npm install react-native-vector-icons@9.0.0</pre>
+<p>Bước đầu tiên là tạo thành phần Todo. Thư mục reactnativefrontend/, tạo thư mục src/Screens/. Thư mục src/Screens/, tạo tệp TodoList.js. Mã sau hiển thị nhập yêu cầu tạo thành phần màn hình.</p>
+<pre>import React, {useState, useEffect} from &#x27;react&#x27;;
+import {
+  View,
+  Text,
+  StyleSheet,
+  TextInput,
+  FlatList,
+  TouchableOpacity,
+  Dimensions,
+  StatusBar,
+  Alert,
+} from &#x27;react-native&#x27;;
+import axios from &#x27;axios&#x27;;
+import {COLORS} from &#x27;../utils/colors&#x27;;
+import MaterialIcon from &#x27;react-native-vector-icons/MaterialIcons&#x27;;
+import MaterialCommunityIcon from &#x27;react-native-vector-icons/MaterialCommunityIcons&#x27;;
+import Modal from &#x27;react-native-modal&#x27;;
+import Snackbar from &#x27;react-native-snackbar&#x27;;
+import {duration} from &#x27;moment&#x27;;</pre>
+<p>Khi điều này thực hiện, mã sau bao gồm hàm return() hiển thị thành phần màn hình.</p>
+<pre>return (
+  &lt;View style={styles.container}&gt;
+    &lt;StatusBar backgroundColor={COLORS.DARKALT} /&gt;
+    &lt;Text style={styles.heading}&gt;Welcome to Todo List App!&lt;/Text&gt;
+    &lt;Text style={styles.heading}&gt;Your Tasks&lt;/Text&gt;
+
+    {todos.length == 0 ? (
+      &lt;View style={styles.center}&gt;
+        &lt;MaterialCommunityIcon
+          name=&quot;note-multiple&quot;
+          size={90}
+          color={COLORS.LIGHTALT}
+        /&gt;
+        &lt;Text style={styles.noTasksText}&gt;No Tasks Added&lt;/Text&gt;
+      &lt;/View&gt;
+    ) : (
+      &lt;&gt;
+        &lt;View style={styles.todosContainer}&gt;
+          &lt;FlatList
+            data={todos}
+            renderItem={({item}) =&gt; (
+              &lt;View style={styles.todo}&gt;
+                &lt;Text
+                  style={item.complete ? styles.completedStyle : styles.text}&gt;
+                  {item.title}
+                &lt;/Text&gt;
+                &lt;TouchableOpacity
+                  style={styles.deleteTodo}
+                  onPress={() =&gt; deleteTodo(item._id)}&gt;
+                  &lt;Text style={{color: COLORS.WHITE}}&gt;X&lt;/Text&gt;
+                &lt;/TouchableOpacity&gt;
+              &lt;/View&gt;
+            )}
+          /&gt;
+        &lt;/View&gt;
+
+        &lt;TouchableOpacity
+          style={styles.addButton}
+          onPress={() =&gt; {
+            setModalActive(true);
+          }}&gt;
+          &lt;MaterialIcon name=&quot;add&quot; size={32} color={COLORS.LIGHT} /&gt;
+        &lt;/TouchableOpacity&gt;
+      &lt;/&gt;
+    )}
+
+    &lt;Modal
+      isVisible={modalActive}
+      animationIn={&#x27;slideInUp&#x27;}
+      animationOut={&#x27;slideInDown&#x27;}&gt;
+      &lt;View style={styles.modalView}&gt;
+        &lt;TouchableOpacity
+          style={styles.modalCloseBtn}
+          onPress={() =&gt; setModalActive(false)}&gt;
+          &lt;Text style={styles.modalCloseBtnText}&gt;X&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+        &lt;Text style={styles.addTaskHeading}&gt;Add Task&lt;/Text&gt;
+        &lt;TextInput
+          style={styles.taskInput}
+          placeholder=&quot;Enter task here..&quot;
+          onChangeText={text =&gt; setNewTodo(text)}
+          value={newTodo}
+        /&gt;
+        &lt;TouchableOpacity style={styles.createBtn} onPress={() =&gt; addTodo()}&gt;
+          &lt;Text style={styles.createBtnText}&gt;Create Task&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+      &lt;/View&gt;
+    &lt;/Modal&gt;
+  &lt;/View&gt;
+);</pre>
+<p>Mã sau tạo màn hình bật lên phương thức sử dụng tạo danh sách Todo.</p>
+<pre>&lt;Modal 
+  isVisible={modalActive}
+  animationIn={&#x27;slideInUp&#x27;}
+  animationOut={&#x27;slideInDown&#x27;}&gt;
+  &lt;View style={styles.modalView}&gt;
+    &lt;TouchableOpacity
+      style={styles.modalCloseBtn}
+      onPress={() =&gt; setModalActive(false)}&gt;
+      &lt;Text style={styles.modalCloseBtnText}&gt;X&lt;/Text&gt;
+    &lt;/TouchableOpacity&gt;
+    &lt;Text style={styles.addTaskHeading}&gt;Add Task&lt;/Text&gt;
+    &lt;TextInput
+      style={styles.taskInput}
+      placeholder=&quot;Enter task here..&quot;
+      onChangeText={text =&gt; setNewTodo(text)}
+      value={newTodo}
+    /&gt;
+   &lt;TouchableOpacity style={styles.createBtn} onPress={() =&gt; addTodo()}&gt;
+      &lt;Text style={styles.createBtnText}&gt;Create Task&lt;/Text&gt;
+    &lt;/TouchableOpacity&gt;
+  &lt;/View&gt;
+&lt;/Modal&gt;</pre>
+<p>Tiếp theo, cập nhật tệp reactnativefrontend/App.js, như hiển thị mã sau, hiển thị thành phần màn hình khai báo tệp TodoList.js.</p>
+<pre>import React from &#x27;react&#x27;;
+import {NavigationContainer} from &#x27;@react-navigation/native&#x27;;
+import {createNativeStackNavigator} from &#x27;@react-navigation/native-stack&#x27;;
+import TodoList from &#x27;./src/Screens/TodoList&#x27;;
+
+const Stack = createNativeStackNavigator();
+
+const App = () =&gt; {
+  return (
+    &lt;NavigationContainer&gt;
+      &lt;Stack.Navigator&gt;
+        &lt;Stack.Screen
+          name=&quot;TodoList&quot;
+          component={TodoList}
+          options={{headerShown: false}}
+        /&gt;
+      &lt;/Stack.Navigator&gt;
+    &lt;/NavigationContainer&gt;
+  );
+};
+export default App;</pre>
+<p>Khi điều này thực hiện, khởi chạy lại bộ đóng gói Metro và triển khai ứng dụng gốc bằng chạy lệnh sau:</p>
+<pre>$ npx react-native start
+$ npx react-native run-android</pre>
+<p>Tiếp theo, tạo mục Todo (Hình 11.44).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5b7e4180245484fbe4318bc4697bba4541907963" alt="Screenshot of page to create Todo items." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.44 Sau khởi chạy lại bộ đóng gói Metro và triển khai ứng dụng gốc, màn hình này cho phép người dùng tạo mục Todo. (Android studio là thương hiệu Google LLC.)</figcaption></figure>
+<p>Sau mục Todo tạo, nó nên xuất hiện màn hình chính như thấy Hình 11.45.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6980145809269ffd5a450d175646cdc68410db8f" alt="Screenshot of Welcome page for creating your Todo List App." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.45 Đây là mục Todo nên xuất hiện màn hình chính thế nào. (Android studio là thương hiệu Google LLC.)</figcaption></figure>
+<h3>Kết nối ứng dụng gốc mặt trước ứng dụng Node mặt sau</h3>
+<p>Bước tiếp theo là kết nối ứng dụng React Native mặt trước ứng dụng Node mặt sau. Để làm điều này, mở reactnativefrontend/src/Screens/Todolist.js. Thêm biến API_BASE và cấu hình địa chỉ IP máy tính cục bộ, chạy máy chủ web Express, như hiển thị mã sau.</p>
+<pre>import axios from &#x27;axios&#x27;;
+import {COLORS} from &#x27;../utils/colors&#x27;;
+import MaterialIcon from &#x27;react-native-vector-icons/MaterialIcons&#x27;;
+import MaterialCommunityIcon from &#x27;react-native-vector-icons/MaterialCommunityIcons&#x27;;
+import Modal from &#x27;react-native-modal&#x27;;
+import Snackbar from &#x27;react-native-snackbar&#x27;;
+import {duration} from &#x27;moment&#x27;;
+
+const width = Dimensions.get(&#x27;window&#x27;).width;
+
+const API_BASE = &#x27;http://192.168.1.183:8080&#x27;;</pre>
+<p>Tiếp theo, thêm gọi Axios tương tác API REST cung cấp qua máy chủ web Express tương tác cơ sở dữ liệu MongoDB.</p>
+<pre>const [todos, setTodos] = useState([]);
+  const [modalActive, setModalActive] = useState(false);
+  const [newTodo, setNewTodo] = useState(&#x27;&#x27;);
+
+  useEffect(() =&gt; {
+    GetTodos();
+  }, [todos]);
+
+  const GetTodos = () =&gt; {
+    axios
+      .get(`${API_BASE}/api/todos`)
+      .then(response =&gt; {
+        setTodos(response.data);
+      })
+      .catch(err =&gt; {
+        console.error(&#x27;Error: &#x27;, err);
+        Snackbar.show({
+          text: &#x27;&#x27; + err,
+          duration: Snackbar.LENGTH_LONG,
+          backgroundColor: &#x27;red&#x27;,
+          textColor: COLORS.WHITE,
+        });
+      });
+  };
+
+  const completeTodo = async id =&gt; {
+    const data = await axios.put(`${API_BASE}/api/todos/${id}`);
+
+    setTodos(todos =&gt;
+      todos.map(todo =&gt; {
+        if (todo._id === data._id) {
+          todo.complete = data.complete;
+        }
+
+        return todo;
+      }),
+    );
+  };
+
+  const deleteTodo = async id =&gt; {
+    const data = await axios.delete(`${API_BASE}/api/todos/${id}`);
+
+    setTodos(todos =&gt; todos.filter(todo =&gt; todo._id !== data._id));
+  };
+
+  const addTodo = async () =&gt; {
+    if (newTodo == &#x27;&#x27;) {
+      Alert.alert(&#x27;Error!&#x27;, &#x27;Please enter a task first!&#x27;);
+      return;
+    } else {
+      await axios
+        .post(`${API_BASE}/todo/new`, {
+          text: newTodo,
+        })
+        .then(function (response) {
+          const data = response.data;
+          setTodos([...todos, data]);
+          setModalActive(false);
+          setNewTodo(&#x27;&#x27;);
+        })
+        .catch(function (error) {
+          console.log(&#x27;Error: &#x27;, error);
+        });
+    }
+  };</pre>
+</div>
+<div>
+<h2>11.6 Ứng dụng Ethereum Blockchain Web 2.0/Web 3.0 mẫu</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>Xây dựng ứng dụng Web 3.0 chuỗi khối Ethereum kết hợp</li><li>Tạo ứng dụng React và cài đặt phụ thuộc</li><li>Tạo hợp đồng thông minh</li><li>Tạo thành phần React mặt trước</li><li>Thêm Web3 ứng dụng React</li><li>Cấu hình ứng dụng React giao tiếp hợp đồng thông minh</li></ul>
+<p>Đến nay, chương này đã khám phá cách phát triển ứng dụng web Todo, cũng như ứng dụng di động Todo, sử dụng Bootstrap, Django, React, React Native và Node. Mục cuối này, bạn sẽ học cách tạo ứng dụng Todo đơn giản sử dụng React với Web 3.0 cung cấp hợp đồng thông minh Ethereum chuỗi khối.</p>
+<h3>Tạo ứng dụng Web 3.0 chuỗi khối Ethereum Todo</h3>
+<p>Như bạn đã học, ứng dụng Todo có thể tạo sử dụng công cụ khác nhau. Mục này, bạn sẽ khám phá chuỗi khối Ethereum, tạo mạng ngang hàng bảo mật qua sử dụng hợp đồng thông minh, là thỏa thuận kỹ thuật số bảo mật cho phép người dùng giao dịch trực tiếp nhau qua chuỗi khối. Bạn sẽ sử dụng React tạo ứng dụng Web 3.0 chuỗi khối Ethereum Todo.</p>
+<h3>Liên kết học tập</h3>
+<p>Ganache là môi trường chuỗi khối Ethereum cá nhân cung cấp nhà phát triển phương tiện sử dụng chuỗi khối riêng phát triển và kiểm tra. Ganache có thể giả lập chuỗi khối Ethereum, và vì nó là chuỗi khối riêng, nó cho phép nhà phát triển kiểm soát quy trình phát triển và kiểm tra.</p>
+<h3>Điều kiện tiên quyết</h3>
+<p>Để xây dựng ứng dụng Web 3.0 chuỗi khối Ethereum Todo, bạn nên sử dụng React v17.0.2, Bootstrap v4.5.0, Node v14.17.5, Web 3.js v1.2.2, Truffle v5.0.2 và Solidity v0.8.11. Ngoài ra, Ganache sử dụng chuỗi khối cá nhân phát triển. Để bắt đầu, thực hiện sau:</p>
+<ul><li>Tải xuống và cài đặt Ganache. Khởi chạy Ganache và chọn lựa chọn Ethereum khởi động nhanh như thấy Hình 11.46.</li></ul>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f75b1e4227f169bca2bce0f69382e99c2cadfe62" alt="Screenshot of Ethereum option." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.46 Đây là lựa chọn Ethereum khởi động nhanh có sẵn sau cài đặt Ganache. (nguồn: Ganache, giấy phép MIT)</figcaption></figure>
+<ul><li>Bước tiếp theo là cài đặt tiện ích Chrome MetaMask. Cấu hình tài khoản MetaMask và đăng nhập.</li></ul>
+<h3>Tạo ứng dụng React</h3>
+<p>Trước chương này, bạn tạo ứng dụng React. Ứng dụng này, bạn cần tạo ứng dụng React mới.</p>
+<p>Để tạo ứng dụng React mới, chạy lệnh sau:</p>
+<pre>$ npx create-react-app ethreact</pre>
+<h4>Cài đặt Bootstrap, Web3 và phụ thuộc khác</h4>
+<p>Để sử dụng Bootstrap và Web3 ứng dụng React, gói tương ứng phải cài đặt. Để làm điều này, thư mục ethreact/, chạy lệnh sau:</p>
+<pre>  $ npm install bootstrap@4.6.0 reactstrap@8.9.0 --legacy-peer-deps
+  $ npm install react-bootstrap
+  $ npm install web3@1.2.2
+  </pre>
+<p>Tiếp theo, nhập tệp CSS Bootstrap ứng dụng React. Mở ethreact/src/index.js và thêm nhập Bootstrap sau.</p>
+<pre>import React from &#x27;react&#x27;;
+import ReactDOM from &#x27;react-dom&#x27;;
+import &#x27;bootstrap/dist/css/bootstrap.css&#x27;;
+import &#x27;./index.css&#x27;;
+import App from &#x27;./App&#x27;;
+import reportWebVitals from &#x27;./reportWebVitals&#x27;;
+
+ReactDOM.render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;,
+  document.getElementById(&#x27;root&#x27;)
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();</pre>
+<h3>Liên kết học tập</h3>
+<p>Truffle cung cấp bộ công cụ có thể sử dụng phát triển hợp đồng thông minh. Truffle cung cấp phát triển đầu cuối bao gồm khả năng phát triển, kiểm tra và triển khai hợp đồng thông minh, trong khi sử dụng Truffle quản lý luồng công việc.</p>
+<h3>Tạo hợp đồng thông minh</h3>
+<p>Để phát triển hợp đồng thông minh Ethereum, bạn sẽ sử dụng Truffle Framework, là bộ công cụ phổ biến sử dụng phát triển hợp đồng thông minh. Triển khai Truffle Framework sử dụng Solidity, là ngôn ngữ cấp cao, hướng đối tượng tập trung triển khai hợp đồng thông minh. Để sử dụng Truffle Framework, thư mục ethreact/, chạy lệnh cài đặt sau:</p>
+<pre>$ npm install -g truffle@5.0.2</pre>
+<p>Để thiết lập ứng dụng React sử dụng Truffle, thư mục ethreact/, chạy lệnh sau, có thể mất vài phút.</p>
+<pre>$ truffle init</pre>
+<p>Khi khởi tạo hoàn thành, thư mục contracts/ và tệp Migrations.sol sẽ tạo. Ngoài ra, tệp truffle-config.js sẽ tạo, như nhấn mạnh Hình 11.47.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4bb6c95ea54cc8317b6cff07ccd2223b832a52ed" alt="Screenshot of truffle-config.js file." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.47 Đây là tệp truffle-config.js. (hiển thị Truffle Truffle Security Co., giấy phép MIT; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Để tạo hợp đồng thông minh, thư mục ethreact/contracts/, tạo tệp TodoList.sol và thêm mã sau.</p>
+<pre>pragma solidity ^0.5.0;
+contract TodoList {
+  uint public taskCount = 0;
+
+  struct Task {
+    uint id;
+    string content;
+    bool completed;
+  }
+
+  mapping(uint =&gt; Task) public tasks;
+
+  event TaskCreated(
+    uint id,
+    string content,
+    bool completed
+  );
+
+  event TaskCompleted(
+    uint id,
+    bool completed
+  );
+
+  constructor () public {
+    createTask(&quot;Check out dappuniversity.com&quot;);
+  }
+
+  function createTask(string memory _content) public {
+    taskCount ++;
+    tasks[taskCount] = Task(taskCount, _content, false);
+    emit TaskCreated(taskCount, _content, false);
+  }
+  function toggleCompleted(uint _id) public {
+    Task memory _task = tasks[_id];
+    _task.completed = !_task.completed;
+    tasks[_id] = _task;
+    emit TaskCompleted(_id, _task.completed);
+  }
+
+}</pre>
+<p>Tiếp theo, biên dịch hợp đồng thông minh. Thư mục ethreact/, chạy lệnh sau:</p>
+<pre>  $ truffle compile
+  </pre>
+<p>Lệnh này nên cung cấp trạng thái xác nhận hợp đồng thông minh đã biên dịch thành công như thấy mã sau:</p>
+<pre>&gt; Compiled successfully using:
+  - solc: 0.5.16+commit.9c3226ce.Emscription.clang</pre>
+<p>Hình 11.48 hiển thị quy trình này sẽ tạo vài tệp thế nào, bao gồm hai tệp JSON thư mục build/contracts/ và tệp di chuyển thư mục migrations/.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ef749a701640415929dffd9a4a0a73112e99ee3d" alt="Screenshot of JSON and migration files." loading="lazy" style="max-width:100%;height:auto"/>
+  <figcaption>Hình 11.48 Đây là tệp JSON và di chuyển tạo khi hợp đồng thông minh biên dịch. (hiển thị sử dụng JSON; ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<p>Tệp TodoList.json thư mục build/contracts/ là tệp Giao diện Nhị phân Trừu tượng hợp đồng thông minh (ABI). Tệp này chứa sau:</p>
+<ul><li>mã byte biên dịch mã hợp đồng thông minh Solidity có thể chạy Máy ảo Ethereum (EVM)</li><li>đại diện JSON hợp đồng thông minh.</li></ul>
+<p>Tiếp theo, cấu hình ứng dụng React kết nối mạng chuỗi khối Ganache. Để làm điều này, mở tệp ethreact/truffle-config.js và bỏ chú thích hai mục hiển thị. Dưới “networks,” bật máy chủ và cổng kết nối mạng chuỗi khối Ganache. Đảm bảo máy chủ và cổng đồng bộ cài đặt sau Ganache.</p>
+<pre>development: {
+  host: &quot;127.0.0.1&quot;,     // Localhost (default: none)
+  port: 7545,            // Standard Ethereum port (default: none)
+  network_id: &quot;*&quot;,       // Any network (default: none)
+},</pre>
+<p>Tiếp theo, dưới “compilers,” bật trình tối ưu solc.</p>
+<pre>// Configure your compilers
+compilers: {
+  solc: {
+    // version: &quot;0.5.1&quot;,    // Fetch exact version from solc-bin (default: truffle&#x27;s version)
+    // docker: true,        // Use &quot;0.5.1&quot; you&#x27;ve installed locally with docker (default: false)
+    // settings: {          // See the solidity docs for advice about optimization and evmVersion
+     optimizer: {
+       enabled: true,
+       runs: 200
+     },
+    //  evmVersion: &quot;byzantium&quot;
+    // }
+  }
+},</pre>
+<p>Tiếp theo, tạo kịch bản di chuyển triển khai hợp đồng thông minh mạng chuỗi khối Ganache. Thư mục ethreact/migrations/, tạo tệp 2_deploy_contracts.js và thêm mã sau.</p>
+<pre>var TodoList = artifacts.require(&quot;./TodoList.sol&quot;);
+
+module.exports = function(deployer) {
+  deployer.deploy(TodoList);
+};</pre>
+<p>Bước tiếp theo là di chuyển hợp đồng. Thư mục ethreact/, chạy lệnh này.</p>
+<pre>$ truffle migrate</pre>
+<p>Hình 11.49 hiển thị hợp đồng sẽ di chuyển thế nào và cung cấp chi tiết giao dịch. Bạn nên ghi chú địa chỉ hợp đồng đầu ra vì nó sẽ thêm tệp config.js sau.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8d934edf5f08b4aa7d6ef7e8e2f81cd4b53afac6" alt="Screenshot of transaction details for migrating contract." loading="lazy" style="max-width:100%;height:auto"/>  
+  <figcaption>Hình 11.49 Đây là chi tiết giao dịch di chuyển hợp đồng. (ghi công: Copyright Rice University, OpenStax, giấy phép CC BY NC-SA 4.0)</figcaption></figure>
+<h3>Liên kết học tập</h3>
+<p>Solidity là ngôn ngữ cấp cao, hướng đối tượng sử dụng triển khai hợp đồng thông minh. Ảnh hưởng JavaScript, C++ và Python, Solidity tập trung Máy ảo Ethereum. Hợp đồng thông minh Solidity triển khai sử dụng mục đích như đấu giá mù, bỏ phiếu và gây quỹ cộng đồng. Truy cập trang này Solidity tìm hiểu thêm.</p>
+<h3>Tạo thành phần React mặt trước</h3>
+<p>Thành phần TodoList hiển thị giao diện người dùng ứng dụng Todo. Thư mục ethreact/src/, tạo thư mục components/. Thư mục components/, tạo tệp TodoList.js rồi tạo thành phần TodoList.</p>
+<pre>import React, { Component } from &#x27;react&#x27;
+
+class TodoList extends Component {
+
+  render() {
+    return (
+      &lt;div id=&quot;content&quot;&gt;
+        &lt;form onSubmit={(event) =&gt; {
+          event.preventDefault()
+          this.props.createTask(this.task.value)
+        }}&gt;
+          &lt;input
+            id=&quot;newTask&quot;
+            ref={(input) =&gt; {
+              this.task = input
+            }}
+            type=&quot;text&quot;
+            className=&quot;form-control&quot;
+            placeholder=&quot;Add task...&quot;
+            required /&gt;
+          &lt;input type=&quot;submit&quot; hidden={true} /&gt;
+        &lt;/form&gt;
+        &lt;ul id=&quot;taskList&quot; className=&quot;list-unstyled&quot;&gt;
+          { this.props.tasks.map((task, key) =&gt; {
+            return(
+              &lt;div className=&quot;taskTemplate&quot; className=&quot;checkbox&quot; key={key}&gt;
+                &lt;label&gt;
+                  &lt;input
+                  type=&quot;checkbox&quot;
+                  name={task.id}
+                  defaultChecked={task.completed}
+                  ref={(input) =&gt; {
+                    this.checkbox = input
+                  }}
+                  onClick={(event) =&gt; {
+                    this.props.toggleCompleted(this.checkbox.name) }}/&gt;
+                  &lt;span className=&quot;content&quot;&gt;{task.content}&lt;/span&gt;
+                &lt;/label&gt;
+              &lt;/div&gt;
+            )
+          })}
+        &lt;/ul&gt;
+        &lt;ul id=&quot;completedTaskList&quot; className=&quot;list-unstyled&quot;&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    );
+  }
+}
+export default TodoList;</pre>
+<p>Cập nhật ethreact/src/App.js nhập và hiển thị thành phần TodoList.</p>
+<pre>render() {
+  return (
+    &lt;div&gt;
+      &lt;nav className=&quot;navbar navbar-dark fixed-top bg-dark flex-md-nowrap p-0 shadow&quot;&gt;
+        &lt;a className=&quot;navbar-brand col-sm-3 col-md-2 mr-0&quot; href=&quot;#&quot;&gt;ToDo&lt;/a&gt;
+        &lt;ul className=&quot;navbar-nav px-3&quot;&gt;
+          &lt;li className=&quot;nav-item text-nowrap d-none d-sm-none d-sm-block&quot;&gt;
+            &lt;small&gt;&lt;a className=&quot;nav-link&quot; href=&quot;#&quot;&gt;&lt;span id=&quot;account&quot;&gt;&lt;/span&gt;&lt;/a&gt;&lt;/small&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+      &lt;div className=&quot;container-fluid&quot;&gt;
+        &lt;div className=&quot;row&quot;&gt;
+          &lt;main role=&quot;main&quot; className=&quot;col-lg-12 d-flex justify-content-center&quot;&gt;
+            { this.state.loading
+              ? &lt;div id=&quot;loader&quot; className=&quot;text-center&quot;&gt;&lt;p className=&quot;text-center&quot;&gt;Loading...&lt;/p&gt;&lt;/div&gt;
+              : &lt;TodoList
+                tasks={this.state.tasks}
+                createTask={this.createTask}
+                toggleCompleted={this.toggleCompleted} /&gt;
+            }
+          &lt;/main&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+<h3>Thêm Web3 ứng dụng React</h3>
+<p>Bước tiếp theo là thêm Web3 và cấu hình nó kết nối Ganache. Để làm điều này, mở ethreact/src/App.js, nhập gói Web3, và thêm mã hiển thị tại đây. Mã này, kết nối web3 khởi tạo cung cấp URL Ganache (http://localhost:8545). Điều này cho phép ứng dụng React kết nối chuỗi khối. Thông tin tài khoản chuỗi khối sau đó truy cập và thêm đối tượng trạng thái ứng dụng React. Thư mục ethreact/src/, tạo tệp getWeb3.js và thêm mã hiển thị. Mã này tạo đối tượng Web3 qua cách tiếp cận kết nối khác nhau phụ thuộc cách tiếp cận sử dụng (ví dụ loại trình duyệt DApp, sử dụng localhost).</p>
+<pre>import Web3 from &quot;web3&quot;;
+
+const getWeb3 = () =&gt;
+  new Promise((resolve, reject) =&gt; {
+    // Wait for loading completion to avoid race conditions with web3 injection timing.
+    window.addEventListener(&quot;load&quot;, async () =&gt; {
+      // Modern dapp browsers...
+      if (window.ethereum) {
+        const web3 = new Web3(window.ethereum);
+        try {
+          // Request account access if needed
+          await window.ethereum.enable();
+          // Accounts now exposed
+          resolve(web3);
+        } catch (error) {
+          reject(error);
+        }
+      }
+      // Legacy dapp browsers...
+      else if (window.web3) {
+        // Use Mist/MetaMask&#x27;s provider.
+        //const web3 = window.web3; // ORIG
+        const web3 = window.web3.currentProvider.enable()
+        console.log(&quot;Injected web3 detected.&quot;);
+        resolve(web3);
+      }
+      // Fallback to localhost; use dev console port by default...
+      else {
+        const provider = new Web3.providers.HttpProvider(
+          &quot;http://127.0.0.1:8545&quot;
+        );
+        const web3 = new Web3(provider);
+        console.log(&quot;No web3 instance injected, using Local web3.&quot;);
+        resolve(web3);
+      }
+    });
+  });
+
+export default getWeb3;</pre>
+<h3>Cấu hình ứng dụng React giao tiếp hợp đồng thông minh</h3>
+<p>Để làm nhiệm vụ hợp đồng thông minh có sẵn ứng dụng React, tạo tệp cấu hình, cùng địa chỉ hợp đồng và ABI. Để làm điều này, thư mục ethreact/src/, tạo tệp config.js. Sau đó, tạo hai biến: TODO_LIST_ADDRESS và TODO_LIST_ABI. Lấy địa chỉ hợp đồng cung cấp khi hợp đồng thông minh triển khai chuỗi khối và gán nó TODO_LIST_ADDRESS. Mở tệp ethreact/build/contracts/TodoList.json và sao chép chỉ phần ABI và gán nó TODO_LIST_ABI.</p>
+<pre>export const TODO_LIST_ADDRESS = &#x27;0x9A93A9951c1cAcF0Cecc320Fa6aD4e05d55a2d02&#x27;
+
+export const TODO_LIST_ABI = [
+  {
+    &quot;inputs&quot;: [],
+    &quot;payable&quot;: false,
+    &quot;stateMutability&quot;: &quot;nonpayable&quot;,
+    &quot;type&quot;: &quot;constructor&quot;
+  },
+  {
+    &quot;anonymous&quot;: false,
+    &quot;inputs&quot;: [
+      {
+        &quot;indexed&quot;: false,
+        &quot;internalType&quot;: &quot;uint256&quot;,
+        &quot;name&quot;: &quot;id&quot;,
+        &quot;type&quot;: &quot;uint256&quot;
+      },
+      {
+        &quot;indexed&quot;: false,
+        &quot;internalType&quot;: &quot;bool&quot;,
+        &quot;name&quot;: &quot;completed&quot;,
+        &quot;type&quot;: &quot;bool&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;TaskCompleted&quot;,
+    &quot;type&quot;: &quot;event&quot;
+  },
+  {
+    &quot;anonymous&quot;: false,
+    &quot;inputs&quot;: [
+      {
+        &quot;indexed&quot;: false,
+        &quot;internalType&quot;: &quot;uint256&quot;,
+        &quot;name&quot;: &quot;id&quot;,
+        &quot;type&quot;: &quot;uint256&quot;
+      },
+      {
+        &quot;indexed&quot;: false,
+        &quot;internalType&quot;: &quot;string&quot;,
+        &quot;name&quot;: &quot;content&quot;,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      {
+        &quot;indexed&quot;: false,
+        &quot;internalType&quot;: &quot;bool&quot;,
+        &quot;name&quot;: &quot;completed&quot;,
+        &quot;type&quot;: &quot;bool&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;TaskCreated&quot;,
+    &quot;type&quot;: &quot;event&quot;
+  },
+  {
+    &quot;constant&quot;: true,
+    &quot;inputs&quot;: [],
+    &quot;name&quot;: &quot;taskCount&quot;,
+    &quot;outputs&quot;: [
+      {
+        &quot;internalType&quot;: &quot;uint256&quot;,
+        &quot;name&quot;: &quot;&quot;,
+        &quot;type&quot;: &quot;uint256&quot;
+      }
+    ],
+    &quot;payable&quot;: false,
+    &quot;stateMutability&quot;: &quot;view&quot;,
+    &quot;type&quot;: &quot;function&quot;
+  },
+  {
+    &quot;constant&quot;: true,
+    &quot;inputs&quot;: [
+      {
+        &quot;internalType&quot;: &quot;uint256&quot;,
+        &quot;name&quot;: &quot;&quot;,
+        &quot;type&quot;: &quot;uint256&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;tasks&quot;,
+    &quot;outputs&quot;: [
+      {
+        &quot;internalType&quot;: &quot;uint256&quot;,
+        &quot;name&quot;: &quot;id&quot;,
+        &quot;type&quot;: &quot;uint256&quot;
+      },
+      {
+        &quot;internalType&quot;: &quot;string&quot;,
+        &quot;name&quot;: &quot;content&quot;,
+        &quot;type&quot;: &quot;string&quot;
+      },
+      {
+        &quot;internalType&quot;: &quot;bool&quot;,
+        &quot;name&quot;: &quot;completed&quot;,
+        &quot;type&quot;: &quot;bool&quot;
+      }
+    ],
+    &quot;payable&quot;: false,
+    &quot;stateMutability&quot;: &quot;view&quot;,
+    &quot;type&quot;: &quot;function&quot;
+  },
+  {
+    &quot;constant&quot;: false,
+    &quot;inputs&quot;: [
+      {
+        &quot;internalType&quot;: &quot;string&quot;,
+        &quot;name&quot;: &quot;_content&quot;,
+        &quot;type&quot;: &quot;string&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;createTask&quot;,
+    &quot;outputs&quot;: [],
+    &quot;payable&quot;: false,
+    &quot;stateMutability&quot;: &quot;nonpayable&quot;,
+    &quot;type&quot;: &quot;function&quot;
+  },
+  {
+    &quot;constant&quot;: false,
+    &quot;inputs&quot;: [
+      {
+        &quot;internalType&quot;: &quot;uint256&quot;,
+        &quot;name&quot;: &quot;_id&quot;,
+        &quot;type&quot;: &quot;uint256&quot;
+      }
+    ],
+    &quot;name&quot;: &quot;toggleCompleted&quot;,
+    &quot;outputs&quot;: [],
+    &quot;payable&quot;: false,
+    &quot;stateMutability&quot;: &quot;nonpayable&quot;,
+    &quot;type&quot;: &quot;function&quot;
+  }
+]</pre>
+<p>Tiếp theo, cập nhật ethreact/src/App.js. Nhập getWeb3.js và thêm mã sau phương pháp vòng đời componentDidMount(). Điều này sẽ kết nối mạng chuỗi khối và tải hợp đồng trước thành phần React hiển thị trình duyệt.</p>
+<pre>componentDidMount = async () =&gt; {
+  try {
+    // Get network provider and web3 instance.
+    const web3 = await getWeb3();
+
+    // Use web3 to get the user&#x27;s accounts.
+    const accounts = await web3.eth.getAccounts();
+
+    // Get the contract instance.
+    const networkId = await web3.eth.net.getId();
+    let deployedNetwork = TodoListABI.networks[networkId];
+    const todoListInstance = new web3.eth.Contract(
+      TODO_LIST_ABI,
+      deployedNetwork &amp;&amp; deployedNetwork.address
+    );
+
+    // Set web3, accounts, and contract to the state, and then proceed with an
+    // example of interacting with the contract&#x27;s methods.
+    this.setState({ web3, accounts, todoListContract: todoListInstance }, this.runExample);
+  } catch (error) {
+    // Catch any errors for any of the above operations.
+    alert(
+      &#x27;Failed to load web3, accounts, or contract. Check console for details.&#x27;,
+    );
+    console.error(error);
+  }
+};</pre>
+<p>Khởi chạy ứng dụng React bằng chạy lệnh sau:</p>
+<pre>$npm start</pre>
+<p>Khởi chạy trình duyệt tiện ích MetaMask cài đặt và điều hướng http://localhost:3000. Tạo nhiệm vụ.</p>
+</div>
+<div>
+<h3>Tóm tắt</h3>
+<h3>11.1 Kiến trúc ứng dụng web hiện đại</h3>
+<ul><li>Web xác định giai đoạn, mỗi biểu thị sử dụng chính của nó—Web 1.0 đọc nội dung, Web 2.0 liên quan tương tác xã hội, và Web 3.0 web mở, phi tập trung và tin cậy.</li><li>Kiến trúc web truyền thống hiển thị trang web máy chủ, mỗi yêu cầu máy khách kết quả trang HTML mới gửi máy chủ trình duyệt. Mẫu Model-View-Controller (MVC) thường sử dụng phát triển phía máy chủ.</li><li>Ứng dụng web đáp ứng hiển thị hiệu quả trình duyệt bất kể màn hình thiết bị hoặc hướng người dùng.</li><li>Ứng dụng một trang (SPA) tải một trang web trình duyệt, thao tác UI và lấy dữ liệu qua API. Điều này thường thực hiện JavaScript thực hiện gọi AJAX API REST.</li><li>Ứng dụng di động gốc thiết kế chạy thiết bị cụ thể. Chúng có lợi thế hiệu suất và truy cập dữ liệu và chức năng thiết bị nhưng chịu thiếu hỗ trợ đa nền tảng.</li><li>Web 3.0 là giai đoạn tiếp theo Web. Công nghệ sẽ cần hỗ trợ nó có khả năng sẽ bao gồm công nghệ sổ cái phân phối và AI.</li><li>Kiến trúc web tương lai có khả năng sẽ thấy kết hợp mô hình kiến trúc Web 2.0 và 3.0 hỗ trợ phi tập trung, mở, tin cậy, chi phí và hiệu suất hiệu quả. Cách tiếp cận kết hợp này giải quyết một số vấn đề trong khi không giải quyết đầy đủ mục tiêu Web 3.0.</li></ul>
+<h3>11.2 WAD đáp ứng mẫu với Bootstrap và Django</h3>
+<ul><li>Bootstrap là khung ứng dụng web đáp ứng nguồn mở, và Django là khung phát triển ứng dụng web dựa trên Python. Cả hai khung rất phổ biến do dễ sử dụng của chúng.</li><li>Để xây dựng ứng dụng Todo, bạn phải cài đặt Python, PIP, Django, Django REST Framework, Bootstrap và jQuery.</li><li>Các bước xây dựng ứng dụng Todo là cài đặt và thiết lập môi trường lập trình cục bộ Python 3, tải xuống và cài đặt Python 3.9.4, và thêm Python và thư mục con Scripts của nó dữ liệu môi trường đường dẫn của bạn.</li><li>Bước đầu tiên xây dựng ứng dụng web Django là tạo dự án Django.</li><li>Khi dự án Django hoàn thành và thiết lập thành công, bước tiếp theo là tạo ứng dụng Todo và đăng ký nó dự án Django.</li><li>Sau đăng ký và cài đặt ứng dụng web Todo, bước tiếp theo là tạo mô hình Category và TodoList.</li><li>Sau mô hình Category và TodoList tạo, bước tiếp theo là tạo bộ tuần tự hóa, View, bộ định tuyến, giao diện người dùng và mẫu.</li></ul>
+<h3>11.3 WAD đáp ứng mẫu với Bootstrap/React và Node</h3>
+<ul><li>React là thư viện JavaScript phổ biến xây dựng giao diện người dùng.</li><li>Node là môi trường thời gian chạy JavaScript cung cấp nhà phát triển công cụ phát triển ứng dụng web, cũng như máy chủ, kịch bản và công cụ dòng lệnh.</li><li>Khi tạo ứng dụng web Todo sử dụng React và Node, React phục vụ mặt trước, xử lý giao diện người dùng, cũng như lấy và đặt dữ liệu qua yêu cầu HTTP sử dụng Axios. Node phục vụ mặt sau, sử dụng API REST xây dựng ExpressJS và ODM MongooseJS tương tác cơ sở dữ liệu MongoDB.</li><li>Để xây dựng ứng dụng Todo sử dụng Bootstrap, React và Node, bạn cần React v17.0.2, Bootstrap v4.5.0, Node v14.17.5, ExpressJS v4.17.2, MongooseJS v6.1.9 và Axios v0.21.0.</li><li>Các bước tạo ứng dụng web Todo sử dụng Bootstrap, React và Node bao gồm:</li><li>tạo mặt sau Node</li><li>tạo ứng dụng Node</li><li>thiết lập máy chủ web Express</li><li>cấu hình cơ sở dữ liệu MongoDB và Mongoose</li><li>xây dựng bộ điều khiển</li><li>thiết lập API REST</li><li>tạo mặt trước React</li><li>tạo ứng dụng React</li><li>cài đặt Bootstrap và phụ thuộc khác</li><li>tạo thành phần React</li><li>kết nối mặt trước React mặt sau Node</li></ul>
+<h3>11.4 WAD đáp ứng mẫu với Bootstrap/React và Django</h3>
+<ul><li>Ứng dụng web Todo có thể cập nhật sử dụng Bootstrap với React và Django.</li><li>Phiên bản ứng dụng web Todo này, React phục vụ mặt trước xử lý giao diện người dùng lấy và đặt dữ liệu qua yêu cầu HTTP. Django phục vụ mặt sau.</li><li>Để xây dựng ứng dụng Todo sử dụng Bootstrap với React và Django, bạn cần Python v3.9.4, PIP v21.3.1, Django v4.0.1, Django REST Framework v3.13.1, Bootstrap v4.5.0, Django-cors-headers v3.11.0, React v17.0.2 và Axios v0.21.0.</li><li>Ứng dụng React sử dụng Axios lấy dữ liệu bằng thực hiện yêu cầu điểm cuối cho trước.</li><li>Proxy ứng dụng Django giúp đường hầm yêu cầu API ứng dụng React http://localhost:8000, nơi ứng dụng Django sẽ nhận và xử lý yêu cầu.</li></ul>
+<h3>11.5 WAD gốc mẫu với React Native và Node hoặc Django</h3>
+<ul><li>Ứng dụng Todo thiết bị di động có thể phát triển sử dụng React Native và Node.</li><li>React Native là khung JavaScript nguồn mở sử dụng xây dựng giao diện người dùng và ứng dụng gốc thiết bị di động.</li><li>Để xây dựng ứng dụng Todo thiết bị di động, React Native phục vụ mặt trước xử lý giao diện người dùng và lấy, đặt dữ liệu qua yêu cầu HTTP. Node phục vụ mặt sau sử dụng API xây dựng sử dụng Django REST Framework 11.2 WAD đáp ứng mẫu với Bootstrap và Django.</li><li>Xây dựng ứng dụng di động Todo sử dụng React Native và Node yêu cầu React Native v0.67, Node v14.17.5, ExpressJS v4.17.2, MongooseJS v6.1.9 và Axios v0.21.0.</li></ul>
+<h3>11.6 Ứng dụng Ethereum Blockchain Web 2.0/Web 3.0 mẫu</h3>
+<ul><li>Ứng dụng Todo đơn giản có thể tạo sử dụng React với Web 3.0 cung cấp hợp đồng thông minh Ethereum chuỗi khối.</li><li>Chuỗi khối Ethereum tạo mạng ngang hàng bảo mật qua sử dụng hợp đồng thông minh, là thỏa thuận kỹ thuật số bảo mật cho phép người dùng giao dịch trực tiếp nhau qua Web.</li><li>Xây dựng ứng dụng Web 3.0 chuỗi khối Ethereum Todo yêu cầu React v17.0.2, Bootstrap v4.5.0, Node v14.17.5, Web 3.js v1.2.2, Truffle v5.0.2, Solidity v0.8.11 và Ganache.</li><li>Truffle Framework, là bộ công cụ phổ biến phát triển hợp đồng thông minh, có thể sử dụng phát triển hợp đồng thông minh Ethereum.</li><li>Truffle Framework có thể triển khai sử dụng Solidity, là ngôn ngữ cấp cao, hướng đối tượng tập trung triển khai hợp đồng thông minh.</li></ul>
+</div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-computer-science/">English</a></nav></body></html>
