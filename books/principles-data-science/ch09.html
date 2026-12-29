@@ -1,0 +1,1870 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Principles of Data Science — Chapter 9 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Principles of Data Science — Chapter 9</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/principles-data-science/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 9 audio</h2><p>pds-ch09-9-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=11cNnPcGbJ-DRhZuQf23vK831bblak_A_"></audio><p>pds-ch09-9-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1qbPRIFkaM3B7L_t8GfG-x3xLBPl1PV_F"></audio><p>pds-ch09-9-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1-LG842QLViBTychHXlvocPkTMjeTwciZ"></audio><p>pds-ch09-9-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1xWFqHOL8JnCu_ykS7Xif6-bd30gKLYOX"></audio><p>pds-ch09-9-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1W5tGomYeIVhHUI8MIHiJEM_y-RSU5CnR"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+  <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/73b9f829cb481edb60d10747e7732a6be9f86c1d" alt="A trail in a forest with two individuals seated on three-wheeled mountain bikes using hand cycles. Two more individuals stand by a two-wheeled bike, with a measuring device attached to the wheel." loading="lazy" style="max-width:100%;height:auto"/></span>
+  
+  <figcaption>
+  <span>Figure </span>
+<span>9.1</span>
+
+
+
+  <span> </span>
+  <span>Data visualization techniques can involve collecting and analyzing geospatial data, such as measurements collected by the National Park Service during the High-Efficiency Trail Assessment Process (HETAP). (credit: modification of work "Trail Accessibility Assessments" by GlacierNPS/Flickr, Public Domain)</span>
+</figcaption></figure></div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>9.1</span>
+    <span> </span>
+    <span>Encoding Univariate Data</span>
+  
+</li>
+<li>
+  
+    <span>9.2</span>
+    <span> </span>
+    <span>Encoding Data That Change Over Time</span>
+  
+</li>
+<li>
+  
+    <span>9.3</span>
+    <span> </span>
+    <span>Graphing Probability Distributions</span>
+  
+</li>
+<li>
+  
+    <span>9.4</span>
+    <span> </span>
+    <span>Geospatial and Heatmap Data Visualization Using Python</span>
+  
+</li>
+<li>
+  
+    <span>9.5</span>
+    <span> </span>
+    <span>Multivariate and Network Data Visualization Using Python</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>Data visualization serves as an effective strategy for detecting patterns, trends, and relationships within complex datasets. By representing data graphically, analysts can deduce relationships, dependencies, and outlier behaviors that might otherwise remain hidden in the raw numbers or tables. This visual exploration not only aids in understanding the underlying structure of the data but also helps to detect trends and correlations and leads data scientists to more informed decision-making processes.</p><p>Data visualization can enhance communication and comprehension across diverse audiences, including decision-makers in organizations, clients, and fellow data scientists. Through intuitive charts, graphs, and interactive dashboards, complex insights can be conveyed in a clear, accessible, and interactive manner. Effective <span>data visualization</span> transforms raw data into easier-to-understand graphical representations, which then helps to facilitate and share insights into analytical conclusions. A data scientist can help generate data presentations for management teams or other decision-makers, and these visualizations serve as a tool to aid and support decision-making.</p><p>In addition, data visualizations are instrumental in examining models, evaluating hypotheses, and refining analytical methodologies. By visually inspecting model outputs, data scientists can assess the accuracy and robustness of predictive algorithms, identify areas for improvement, and iteratively refine and improve their models. Visualization techniques such as histogram, time series charts, heatmaps, scatterplots, and geospatial maps offer important insights into model performance and predictive ability, which allows data scientists to refine and improve models with the result of improved predictive accuracy and reliability. Data visualization is a key component of the data science lifecycle and is an important tool used by data scientists and researchers.</p><p>Throughout this text we have discussed the concept of data visualization and have used technology (primarily Python) to help generate appropriate visual output such as graphs, charts, and maps. In Descriptive Statistics: Statistical Measurements and Probability Distributions, we introduced graphs of probability distributions such as binomial and normal distributions. Then, in Inferential Statistics and Regression Analysis, we introduced and worked with scatterplots for bivariate data. In Time and Series Forecasting, methods to visualize time series data and trend curves were reviewed. In this chapter, we review some of the basic visualization tools and extend the discussion to more advanced techniques such as heatmaps and visualizing geospatial and three-dimensional data. Reporting Results will provide strategies for including data visualization in executive reports and executive summaries.</p><p>In this chapter, we will review the basic techniques for data visualization and provide more detail on creating line charts and trend curves, with and without Python. We also explore techniques such as geospatial and multivariate data analysis that can uncover hidden dependencies or hidden relationships that are critical to researchers, data scientists, and statisticians.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>9.1</span>
+<span> </span>
+<span>Encoding Univariate Data</span>
+</h2>
+    
+    <section><h3>Learning Outcomes</h3>
+    <p>By the end of this section, you should be able to:</p>
+    <ul>
+    <li><span>9.1.1</span>
+<span>Visualize data with properly labeled boxplots, histograms, and Pareto charts.</span>
+</li>
+    <li><span>9.1.2</span>
+<span>Use Python to generate various data visualizations for univariate data.</span>
+</li>
+    </ul>
+    </section>
+    
+    <p>We’ve seen that data may originate from surveys, experiments, polls, questionnaires, sensors, or other sources. Data may be represented as numeric values, such as age or salary, or as categories, such as hair color, political affiliation, etc. Once data is collected and organized, a data scientist is interested in creating various visualizations, graphs, and charts to facilitate communication and assist in detecting trends and patterns.</p>
+    
+    <p>Encoding text involves converting the text into a numerical representation for machine learning algorithms to process (see Data Cleaning and Preprocessing). <span>Univariate data</span> includes observations or measurements on a single characteristic or attribute, and the data need to be converted in a structured format that is suitable for analysis and visualization. <span>Bivariate data</span> refers to data collected on two (possibly related) variables such as “years of experience” and “salary.” The data visualization method chosen will depend on whether the data is univariate or bivariate, as discussed later in the chapter. For example, boxplots might be used to graph univariate data, whereas a scatterplot might be used to graph bivariate data.</p>
+    
+    <p>Univariate data can be visualized in many ways, including as bar graphs (or bar charts). <span>Bar graphs</span> present categorical data in a summarized form based on frequency or relative frequency. For example, a college administrator might be interested in creating a bar chart to show the geographic diversity of students enrolling in the college during a certain semester.</p>
+    
+    <p>In this section, we discuss three commonly used visualization methods—boxplots, histograms, and Pareto charts.</p>
+    
+    <section><h3>Boxplots</h3>
+    <p>A <span>boxplot</span> or <span>box-and-whisker plot</span> is a graph used to display a distribution of a dataset based on the <span>quartiles</span>, minimum, and maximum of the data. This is called the five-number summary, and thus a boxplot displays the minimum, <math><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation-xml><msub><mi>Q</mi><mn>1</mn></msub></annotation-xml></semantics></math> (first quartile), <span>median</span>, <math><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub></mrow><annotation-xml><msub><mi>Q</mi><mn>3</mn></msub></annotation-xml></semantics></math> (third quartile), and the maximum of a dataset. Note that a boxplot can be created using a horizontal format or vertical format. A boxplot can also be created with multiple plots, and this is helpful to compare two or more variables side by side. A boxplot is also useful to identify <span>outliers</span> and investigate skewness of a dataset.</p>
+    <p>For example, a human resources administrator might want to compare salaries for men versus women employees and thus create two side-by-side boxplots showing the distribution of men’s salaries vs. women’s salaries at the company. An example of a side-by-side boxplot created using Python appears in Using Python to Create Boxplots.</p>
+    <p>The steps needed to create a horizontal boxplot are given in the following list; keep in mind that typically we use a tool such as <span>Python</span> or <span>Excel</span> to create these boxplots. </p>
+    <ol>
+    <li>Create a horizontal scale that extends from the minimum to the maximum of the dataset.</li>
+    <li>Draw a rectangle above the numerical scale where the left side of the rectangle is placed at the first quartile of the dataset and the right side of the triangle is placed at the third quartile of the dataset.</li>
+    <li>Draw a vertical line within the rectangle located at the median.</li>
+    <li>Draw a whisker to the left extending from the rectangle to the location of the minimum. Also, draw a whisker to the right extending from the rectangle to the location of the maximum.</li>
+    <li>An optional step is to plot outliers on the boxplot either to the left of the left whisker or to the right of the right whisker. (See Descriptive Statistics: Statistical Measurements and Probability Distributions for a further explanation regarding identification of outliers). Typically, an outlier is plotted using an asterisk or other symbol on the boxplot. A boxplot that includes outliers is sometimes referred to as a <em>modified boxplot</em>.</li>
+    </ol>
+    <p>Note that boxplots can also be created in a vertical format; an example of a vertical boxplot created using Python is shown in Example 9.1.</p>
+    <p>Boxplots provide important information to the data scientist to assist with identifying the shape of the distribution for a dataset. After creating the boxplot, the researcher can visualize the distribution to identify its shape, whether there are outliers, and if any skewness is present.</p>
+    <p>The following guidelines may be useful in determining the shape of a distribution in a boxplot:</p>
+    <ul>
+    <li><strong>Variability:</strong> Recall that the length of the box represents the interquartile range, IQR. Both the IQR and the length of the whiskers can provide information about the spread and variability of the data. A narrower box and shorter whiskers indicate lower variability, while a wider box and longer whiskers indicate higher variability.</li>
+    <li><strong>Outliers:</strong> Boxplots can provide a visual representation of outliers in the data. Outliers are data points that can be plotted outside the whiskers of the boxplot. Identifying outliers can provide insights into the tails of the distribution and help determine whether the distribution is skewed.</li>
+    <li><strong>Skewness:</strong> Boxplots can help identify skewness in the distribution. Recall from Collecting and Preparing Data that skewness refers to the lack of symmetry in a distribution of data. If one whisker (either the left or right whisker) is longer than the other, it indicates skewness toward that side. For instance, if the left whisker is longer, the distribution may be left-skewed, whereas if the right whisker is longer, the distribution may be right-skewed.</li>
+    <li><strong>Symmetry:</strong> The symmetry of the distribution can be determined by examining the position of the median line (the line inside the rectangle). If the median line is closer to one end of the box, the distribution may be skewed in that direction. If the median line is positioned close to the center of the box, the distribution is likely symmetric.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Using Python to Create Boxplots</h3>
+    <p>To help with data visualization, Python includes many built-in graphing capabilities in a package called <a href="https://openstax.org/r/matplotlib1"><span><code><span>Matplotlib</span></code></span></a>, which we first introduced in Python Basics for Data Science.</p>
+    <p><code><span>Matplotlib</span></code> is a library containing a variety of plotting routines used for creating high-quality visualizations and graphs to generate visualizations and plots for data exploration, analysis, and presentation. <code><span>Matplotlib</span></code> contains functions such as <span><code><span>bar</span></code></span>, <span><code><span>plot</span></code></span>, <span><code><span>boxplot</span></code></span>, and <span><code><span>scatter</span></code></span> that can be used to generate bar charts, time series graphs, boxplots, and scatterplots, respectively. We’ve already seen how this package is used to generate a variety of visualizations, including scatterplots (in Inferential Statistics and Regression Analysis), time series graphs (in Time and Series Forecasting, and clustering results (in Decision-Making Using Machine Learning Basics). Here we’ll show how it can be used to create boxplots, histograms, and Pareto charts.</p>
+    <p>The following Python command will import this library and label this as <code><span>plt</span></code> in the Python code:</p>
+    <pre><span>import matplotlib.pyplot as plt</span></pre>
+    <div><header><h3>
+  <span>Import Command</span>
+</h3></header><section>
+<div>
+    <p>The import commands allow the user to create a shortened reference to the command, so in the preceding example, the shortened reference <code><span>plt</span></code> can be used to refer to the <span><code><span>Matplotlib</span></code></span> package.</p>
+    <p>Once the import command is executed, a boxplot can be created in Python using the following syntax:</p>
+    <pre>plt.boxplot([minimum, q1, median, q3, maximum], vert=<span>False</span>, labels = [‘specific label’], widths = <span>0.1</span>)</pre>
+    <p>The parameter <code><span>vert</span></code> controls whether the boxplot is to be displayed in vertical format or horizontal format.</p>
+    <p>The parameter <code><span>labels</span></code> specifies a label to be placed next to the boxplot.</p>
+    <p>The parameter <code><span>widths</span></code> specifies the width of the rectangle.</p>
+    </div></section></div>
+    <p>Consider a human resources manager who collects the following salary data for a sample of employees at a company (data in US dollars): </p>
+    <p>42000, 43500, 47900, 52375, 54000, 56125, 58350, 62429, 65000, 71325, 79428, 85984, 92000, 101860, 119432, 139450, 140000</p>
+    <p>The following is the <span>five-number summary</span> for this dataset and the corresponding boxplot showing the distribution of salaries at a company (refer to Descriptive Statistics: Statistical Measurements and Probability Distributions for details on how to calculate the median and quartiles of a dataset):</p>
+    <p>Five-number summary for salaries at a company:</p>
+    <div><math><semantics><mrow><mtable><mtr><mtd><mtext>Minimum Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>42000</mn></mtd></mtr><mtr><mtd><mtext>First Quartile Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>54000</mn></mtd></mtr><mtr><mtd><mtext>Median Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>65000</mn></mtd></mtr><mtr><mtd><mtext>Third Quartile Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>92000</mn></mtd></mtr><mtr><mtd><mtext>Maximum Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>140000</mn></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><mtext>Minimum Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>42000</mn></mtd></mtr><mtr><mtd><mtext>First Quartile Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>54000</mn></mtd></mtr><mtr><mtd><mtext>Median Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>65000</mn></mtd></mtr><mtr><mtd><mtext>Third Quartile Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>92000</mn></mtd></mtr><mtr><mtd><mtext>Maximum Salary</mtext></mtd><mtd><mo>=</mo></mtd><mtd><mo>$</mo><mn>140000</mn></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+    <p>The following Python code will generate the boxplot of salaries in a horizontal format.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span># import matplotlib </span>
+    
+    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>import</span> matplotlib.ticker <span>as</span> ticker 
+
+    <span># Given values for the five-number summary</span>
+    minimum = <span>42000</span>
+    q1 = <span>54000</span>
+    median = <span>65000</span>
+    q3 = <span>92000</span>
+    maximum = <span>140000</span>
+    <span># Define a function to format the ticks with commas as thousands separators</span>
+    <span><span>def</span> <span>format_ticks</span>(<span>value, tick_number</span>):</span>
+        <span>return</span> <span>f'<span>{value:,<span>.0</span>f}</span>'</span>
+    
+    <span># Create a boxplot using the given values</span>
+    plt.boxplot([[minimum, q1, median, q3, maximum]], vert=<span>False</span>, labels=[<span>'Salaries'</span>], widths=<span>0.1</span>)
+    
+    <span># Add labels and title</span>
+    plt.xlabel(<span>'Salaries of Employees at ABC Corporation'</span>)
+    plt.title(<span>'Boxplot Showing Distribution of Salaries ($)'</span>)
+    
+    <span># Apply the custom formatter to the x-axis</span>
+    plt.gca().xaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/872cc04d86f536a81cad265698e5259d672ce855" alt="Boxplot showing the distribution of salaries at ABC Corporation. The minimum salary is $40,000, the first quartile (Q1) is $54,000, the median is $65,000, the third quartile (Q3) is $92,000, and the maximum salary is $140,000." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>Notice in the boxplot above the left edge and right edge of the rectangle represent the first quartile and third quartile, respectively. Recall from Measurements of Position that the <span>interquartile range (IQR)</span> is calculated as the third quartile less the first quartile, and thus the IQR is represented by the width of the rectangle shown in the boxplot. In this example, the first quartile is $54,000 and the third quartile is $92,000, and the IQR is thus <math><semantics><mrow><mo>$</mo><mn>92,000</mn><mo>−</mo><mo>$</mo><mn>54,000</mn></mrow><annotation-xml><mo>$</mo><mn>92,000</mn><mo>−</mo><mo>$</mo><mn>54,000</mn></annotation-xml></semantics></math>, which is $38,000.The vertical line shown within the rectangle indicates the median, and in this example, the median salary is $65,000. Finally, the whisker on the left side of the boxplot indicates the minimum of the dataset and the whisker on the right side of the boxplot represents the maximum of the dataset. In this example, the minimum salary at the company is $42,000 and the maximum salary is $140,000.</p>
+    <p>Notice from the boxplot that the vertical line within the box is not centered within the rectangle; this indicates that the distribution is not symmetric. Also, notice that the whisker on the right side of the rectangle that extends from <math><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub></mrow><annotation-xml><msub><mi>Q</mi><mn>3</mn></msub></annotation-xml></semantics></math> to the maximum is longer than the whisker on the left side of the rectangle that extends from <math><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation-xml><msub><mi>Q</mi><mn>1</mn></msub></annotation-xml></semantics></math> to the minimum; this gives an indication of a skewed distribution (right-skew).</p>
+    <p>Example 9.1 provides an example of this, using the same Python command to generate a boxplot in a vertical format.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.1</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>Create Python code to generate a boxplot in a vertical format for ages of Major League baseball players based on the following dataset: <a href="https://openstax.org/r/socr">SOCR-small.csv</a>, provided in Table 9.1. (This dataset was initially introduced in What Are Data and Data Science?.)</p>
+    <div><table><colgroup><col/><col/><col/><col/><col/><col/></colgroup><thead>
+    <tr>
+    <th><strong>Name</strong></th>
+    <th><strong>Team</strong></th>
+    <th><strong>Position</strong></th>
+    <th><strong>Height (Inches)</strong></th>
+    <th><strong>Weight (Pounds)</strong></th>
+    <th><strong>Age (Years)</strong></th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>Paul_McAnulty</td>
+    <td>SD</td>
+    <td>Outfielder</td>
+    <td>70</td>
+    <td>220</td>
+    <td>26.01</td>
+    </tr>
+    <tr>
+    <td>Terrmel_Sledge</td>
+    <td>SD</td>
+    <td>Outfielder</td>
+    <td>72</td>
+    <td>185</td>
+    <td>29.95</td>
+    </tr>
+    <tr>
+    <td>Jack_Cust</td>
+    <td>SD</td>
+    <td>Outfielder</td>
+    <td>73</td>
+    <td>231</td>
+    <td>28.12</td>
+    </tr>
+    <tr>
+    <td>Jose_Cruz_Jr.</td>
+    <td>SD</td>
+    <td>Outfielder</td>
+    <td>72</td>
+    <td>210</td>
+    <td>32.87</td>
+    </tr>
+    <tr>
+    <td>Russell_Branyan</td>
+    <td>SD</td>
+    <td>Outfielder</td>
+    <td>75</td>
+    <td>195</td>
+    <td>31.2</td>
+    </tr>
+    <tr>
+    <td>Mike_Cameron</td>
+    <td>SD</td>
+    <td>Outfielder</td>
+    <td>74</td>
+    <td>200</td>
+    <td>34.14</td>
+    </tr>
+    <tr>
+    <td>Brian_Giles</td>
+    <td>SD</td>
+    <td>Outfielder</td>
+    <td>70</td>
+    <td>205</td>
+    <td>36.11</td>
+    </tr>
+    <tr>
+    <td>Mike_Thompson</td>
+    <td>SD</td>
+    <td>Pitcher</td>
+    <td>76</td>
+    <td>200</td>
+    <td>26.31</td>
+    </tr>
+    <tr>
+    <td>Clay_Hensley</td>
+    <td>SD</td>
+    <td>Pitcher</td>
+    <td>71</td>
+    <td>190</td>
+    <td>27.50</td>
+    </tr>
+    <tr>
+    <td>Chris_Young</td>
+    <td>SD</td>
+    <td>Pitcher</td>
+    <td>82</td>
+    <td>250</td>
+    <td>27.77</td>
+    </tr>
+    <tr>
+    <td>Greg_Maddux</td>
+    <td>SD</td>
+    <td>Pitcher</td>
+    <td>72</td>
+    <td>185</td>
+    <td>40.88</td>
+    </tr>
+    <tr>
+    <td>Jake_Peavy</td>
+    <td>SD</td>
+    <td>Pitcher</td>
+    <td>73</td>
+    <td>180</td>
+    <td>25.75</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>9.1</span>
+  <span> </span>
+  <span>Baseball Player Dataset (SOCR-small.csv)<span> </span><span><br/></span>
+    source: <a href="http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights">http://wiki.stat.ucla.edu/socr/index.php/SOCR_Data_MLB_HeightsWeights</a></span>
+</div>
+</div>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>Here is the Python code to generate a vertical boxplot for the ages of a sample of baseball players. (Note: In order to generate a boxplot using a vertical format, set the parameter <code><span>vert</span></code> to be TRUE.)</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    
+    <span># Sample data</span>
+    ages = [<span>26.01</span>, <span>29.95</span>, <span>28.12</span>, <span>32.87</span>, <span>31.2</span>, <span>34.14</span>, <span>36.11</span>, <span>26.31</span>, <span>27.5</span>, <span>27.77</span>, <span>40.88</span>, <span>25.75</span>]
+    
+    <span># Creating the boxplot</span>
+    plt.boxplot(ages, vert=<span>"TRUE"</span>)
+    
+    <span># Adding title and labels</span>
+    plt.title(<span>'Vertical Boxplot for Ages of Major League Baseball Players'</span>)
+    plt.ylabel(<span>'Ages'</span>)
+    
+    <span># Display the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c59775e2bb10c37147727bf6ed3e53f7591a8505" alt="A vertical boxplot labeled as showing ages of major league baseball players. The Y axis is 26 to 40. The plot shows a median age of 29, with most players falling between the ages of 28 and 32.The whisker running vertically from the top of the rectangle is longer than the whisker running vertically from the bottom of the rectangle, indicating a right-skewed distribution." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>Notice in the boxplot, the horizontal line representing the median is not centered within the rectangle, which indicates the distribution is not symmetric. Also, notice the whisker running vertically from the top of the rectangle is longer than the whisker running vertically from the bottom of the rectangle, and this gives an indication of a skewed distribution (right-skew).</p>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    <p>The following example illustrates the generation of a side-by-side boxplot using Python.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.2</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>A real estate agent would like to compare the distribution of home prices in San Francisco, California, versus San Jose, California. The agent collects data for a sample of recently sold homes as follows (housing prices are in U.S. $1000s).</p>
+    <p>San Francisco Housing Prices:</p>
+    <p>1250, 1050, 972, 1479, 1550, 1000, 1499, 1140, 1388, 1050, 1465</p>
+    <p>San Jose Housing Prices:</p>
+    <p>615, 712, 879, 992, 1125, 1300, 1305, 1322, 1498, 1510, 1623</p>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>The Python code in this example uses the <code><span>boxplot</span></code> routine, which is part of the <code><span>Matplotlib</span></code> library:</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>import</span> matplotlib.ticker <span>as</span> ticker
+    
+    <span># Housing prices for two cities (data in thousands)</span>
+    SanFran_prices = [<span>1250</span>, <span>1050</span>, <span>972</span>, <span>1479</span>, <span>1550</span>, <span>1000</span>, <span>1499</span>, <span>1140</span>, <span>1388</span>, <span>1050</span>, <span>1465</span>]
+    SanJose_prices = [<span>615</span>, <span>712</span>, <span>879</span>, <span>992</span>, <span>1125</span>, <span>1300</span>, <span>1305</span>, <span>1322</span>, <span>1498</span>, <span>1510</span>, <span>1623</span>]
+    
+    <span># Put data into an array</span>
+    home_prices = [SanFran_prices, SanJose_prices]
+    
+    <span># Create the figure and axis</span>
+    fig, ax = plt.subplots()
+    
+    <span># Create the boxplot using boxplot routine</span>
+    ax.boxplot(home_prices, labels=[<span>'San Francisco Home Prices'</span>, <span>'San Jose Home Prices'</span>])
+    
+    <span># Add titles and labels</span>
+    plt.title(<span>'Side-by-Side Boxplots Comparing Housing Prices for San Francisco and San Jose'</span>)
+    plt.ylabel(<span>'Home Prices (in Thousands)'</span>)
+    
+    <span># Define a function to format the ticks for the y-axis to include dollar signs</span>
+    <span><span>def</span> <span>format_ticks</span>(<span>value, tick_number</span>):</span>
+        <span>return</span> <span>f'$<span>{value:,<span>.0</span>f}</span>'</span>
+    
+    <span># Apply the custom formatter to the y-axis</span>
+    ax.yaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    ax.set_ylabel(<span>'Home Prices (in Thousands)'</span>)
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8287817b61bdd54d92c28cbb6b61ddeeccb99306" alt="Side-by-side boxplots comparing median home prices in San Francisco and San Jose. San Francisco home prices range from approximately $900,000 to $1,500,000 with a median price around $1,200,000. San Jose home prices range from approximately $600,000 to $1,600,000 with a median price around $1,300,000. San Jose has a wider price range with higher outliers." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>Notice in the boxplot for San Franscico housing prices, the distribution appears symmetric, and the median housing price appears to be approximately $1,250. The median home price for San Jose appears to be approximately $1,200. The boxplot for San Jose home prices indicates more dispersion as compared to the boxplot for San Francisco home prices.</p>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Histograms</h3>
+    <p>A <span>histogram</span> is a graphical representation of the distribution of numerical data. Histograms are particularly useful for displaying the distribution of continuous data; they provide the visualization of a frequency (or relative frequency) distribution table.</p>
+    <p>For example, Figure 9.2 displays the distribution of heights (in inches to the nearest half-inch) of 100 semiprofessional male soccer players. In this histogram, heights are plotted on the horizontal axis and relative frequency of occurrence is posted on the vertical axis. Notice the tallest bar in the histogram corresponds to heights between 65.95 and 67.95 inches.</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1e589e820dbbb0dd7e27b9cfb73eea0fe966bee5" alt="A histogram displaying the distribution of heights (in inches to the nearest half inch) of 100 male semiprofessional soccer players. The X axis is labeled heights and ranges from 59.95 to 75.95. The Y axis is labeled relative frequency and ranges from 0 to 0.4. The tallest bar (0.4) corresponds to heights between 65.95 and 67.95 inches." loading="lazy" style="max-width:100%;height:auto"/></span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>9.2</span>
+
+
+
+  <span> </span>
+  <span>Histogram Displaying the Distribution of Heights (in inches to the nearest half-inch) of 100 Male Semiprofessional Soccer Players</span>
+</figcaption></figure></div>
+    <p>Histograms are widely used in exploratory data analysis and descriptive statistics to gain insights into the distribution of numerical data, identify patterns, detect outliers, and make comparisons between different datasets.</p>
+    <p>A histogram is similar to a bar chart except that a histogram will not have any gaps between the bars whereas a bar chart typically has gaps between the bars. A histogram is constructed as a series of continuous intervals where the height of each bar represents a frequency or count of the number of data points falling within each interval. The vertical axis in a histogram is typically frequency (count) or relative frequency. and the horizontal axis is based on specific intervals for the data (called bins).</p>
+    <p>The range of values in the dataset is divided into intervals, also known as <span>bins</span>. These bins are usually of equal width and are created after an examination of the minimum and maximum of a dataset. There is no standard rule as to how many bins should be used, but a rule of thumb is to set up the number of bins to approximate the square root of the number of data points. For example, if there are 500 data values, then a researcher might decide to use approximately 22 bins to organize the data. Generally, the larger the dataset, the more bins are employed. A data scientist should experiment with different numbers of bins and then determine if the resulting histogram provides a reasonable visualization to represent the distribution of the variable.</p>
+    <p>The width of each bin can be determined using a simple formula based on the maximum and minimum of the dataset:</p>
+    <div><math><semantics><mrow><mtext>Width of Each Bin</mtext><mspace/><mo>=</mo><mfrac><mrow><mtext>max</mtext><mspace/><mo>−</mo><mtext>min</mtext></mrow><mtext>number of bins</mtext></mfrac></mrow><annotation-xml><mtext>Width of Each Bin</mtext><mspace/><mo>=</mo><mfrac><mrow><mtext>max</mtext><mspace/><mo>−</mo><mtext>min</mtext></mrow><mtext>number of bins</mtext></mfrac></annotation-xml></semantics></math></div>
+    <p>Like the boxplot, a histogram can provide a visual summary of the distribution of the data, including information about central tendency, spread, skewness, and presence of outliers.</p>
+    <p>The shape of a histogram can provide characteristics of the underlying data distribution. If the histogram shows the heights of bars where the tallest bar is in the center of the histogram and the bars decrease in height to the left and right of center, this is an indication of a bell-shaped distribution—also called a <span>normal distribution</span> (see Figure 9.3).</p>
+    <p>If the histogram shows taller bars on the left side or taller bars on the right side, this is indicative of a skewed distribution. Taller bars on the left side implies a longer tail on the right side of the histogram, which then indicates a <em>skewed right distribution</em>, whereas taller bars on the right side of the histogram implies a longer tail on the left side of the histogram, which then indicates a <em>skewed left distribution</em>.</p>
+    <p>Examples of skewed distributions are shown in Figure 9.4 and Figure 9.5.</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/215d18a42d7b09c01c28b139f58414e45f070fee" alt="A bell-shaped histogram with an X axis from 4 to 10 representing a normal distribution. The data is concentrated between 6 and 8 with the highest bar in the center at 7." loading="lazy" style="max-width:100%;height:auto"/></span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>9.3</span>
+
+
+
+  <span> </span>
+  <span>Bell-Shaped Histogram</span>
+</figcaption></figure></div>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6b54d05cdef42d1559b606c5bd4344f8ba304003" alt="A histogram showing a skewed left distribution. The X axis ranges from 4 to 8 and the highest bars are on the right side." loading="lazy" style="max-width:100%;height:auto"/></span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>9.4</span>
+
+
+
+  <span> </span>
+  <span>Skewed Left Histogram</span>
+</figcaption></figure></div>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ff3fafedb2a04e3a4747d61340615e52eb830299" alt="A histogram showing a skewed right distribution. The X axis ranges from 6 to 10 and the highest bars are on the left side." loading="lazy" style="max-width:100%;height:auto"/></span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>9.5</span>
+
+
+
+  <span> </span>
+  <span>Skewed Right Histogram</span>
+</figcaption></figure></div>
+    <div><header><h3>
+  <span>Exploring Further</span>
+</h3></header><section>
+<div><h4>
+  <span>Determining a Skewed or Symmetric Distribution with the Mean and Median</span>
+</h4>
+    <p>Another method to determine skewed versus bell-shaped (symmetric) distributions is through the use of the mean and median. In a symmetric distribution, we expect the mean and median to be approximately the same. In a right skewed distribution, the mean is typically greater than the median. In a left skewed distribution, the mean is typically less than the median. This <a href="https://openstax.org/r/briefedbydata">Briefed by Data website</a> provides animations and more detail on shapes of distributions, including examples of skewed distributions.</p>
+    </div></section></div>
+    <p>A histogram with multiple peaks is indicative of a bimodal or multimodal distribution—which indicates the possibility of subpopulations within the dataset.</p>
+    <p>A histogram showing bars that are all at the same approximate height is indicative of a uniform distribution, where the data points are evenly distributed across the range of values.</p>
+    <p>To create a histogram, follow these steps:</p>
+    <ol>
+    <li>Decide on the number of bins.</li>
+    <li>Calculate the width of each bin.</li>
+    <li>Set up a frequency distribution table with two columns: the first column shows the interval for each bin and the second column is the frequency for that interval, which is the count of the number of data values that fall within the given interval for each row in the table.</li>
+    <li>Create the histogram by plotting the bin intervals on the <em>x</em>-axis and creating bars whose heights are determined by the frequency for each row in the table.</li>
+    </ol>
+    </section>
+    
+    <section><h3>Using Python to Create Histograms</h3>
+    <p>Typically, histograms are generated using some form of technology. Python includes a function called <span><code><span>hist</span>()</code></span> as part of the <code><span>Matplotlib</span></code> library to generate histograms, as demonstrated in Example 9.3.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.3</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>A corporate manager is analyzing the following monthly sales data for 30 salespeople (with sales amounts in U.S. dollars):</p>
+    <p>4969, 4092, 2277, 4381, 3675, 6134, 4490, 6381, 6849, 3134, 7174, 2809, 6057, 7501, 4745, 3415, 2174, 4570, 5957, 5999, 3452, 3390, 3872, 4491, 4670, 5288, 5210, 5934, 6832, 4933</p>
+    <p>Generate a histogram using Python for this data and comment on the shape of the distribution.  Use 5 bins for the histogram.</p>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>The function <code><span>hist</span>()</code>, which is part of the <code><span>Matplotlib</span></code> library, can be used to generate the histogram.</p>
+    <p>The Python program uses the <span><code><span>plot.hist</span>()</code></span> function, and the data array is specified as well as the number of bins.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre> 
+    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>import</span> matplotlib.ticker <span>as</span> ticker
+    
+    <span># Define a function to format the ticks with commas as thousands separators</span>
+    <span><span>def</span> <span>format_ticks</span>(<span>value, tick_number</span>):</span>
+        <span>return</span> <span>f'<span>{value:,<span>.0</span>f}</span>'</span>
+    
+    
+    <span># Dataset of sales amounts</span>
+    sales = [<span>4969</span>, <span>4092</span>, <span>2277</span>, <span>4381</span>, <span>3675</span>, <span>6134</span>, <span>4490</span>, <span>6381</span>, <span>6849</span>, <span>3134</span>, <span>7174</span>, <span>2809</span>, <span>6057</span>, <span>7501</span>, <span>4745</span>, <span>3415</span>, <span>2174</span>, <span>4570</span>, <span>5957</span>, <span>5999</span>, <span>3452</span>, <span>3390</span>, <span>3872</span>, <span>4491</span>, <span>4670</span>, <span>5288</span>, <span>5210</span>, <span>5934</span>, <span>6832</span>, <span>4933</span>]
+    
+    <span># Create histogram</span>
+    <span># specify 5 bins to be used when creating the histogram</span>
+    plt.hist(sales, bins=<span>5</span>, color=<span>'blue'</span>, edgecolor=<span>'black'</span>)
+    
+    <span># Add labels and title</span>
+    plt.xlabel(<span>'Sales Amounts ($)'</span>)
+    plt.ylabel(<span>'Frequency'</span>)
+    plt.title(<span>'Histogram of Sales '</span>)
+    
+    <span># Display the histogram</span>
+    plt.show()
+    </pre> 
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a156753e37fa1c9d3dc780dd52a7329184da312b" alt="A bell-shaped histogram labeled histogram of sales. The X axis is labeled Sales Amounts ($) and ranges from 2,000 to 7,000. The Y axis is labeled Frequency and ranges from 0 to 10. There is a normal distribution with the highest bar in the center at 5,000." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>Notice that the shape of the histogram appears bell-shaped and symmetric, in that the tallest bar is in the center of the histogram and the bars decrease in height to the left and right of center.</p>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Pareto Charts</h3>
+    <p>A <span>Pareto chart</span> is a bar graph for categorical data where the taller bars are on the left side of the chart and the bars are placed in a descending height from the left side of the chart to the right side of the chart.</p>
+    <p>A Pareto chart is unique in that it combines both bar and line graphs to represent data in descending order of frequency or importance, along with the cumulative percentage of the total. The chart is named after Vilfredo <span>Pareto</span>, an Italian economist who identified the 80/20 rule, which states that roughly 80% of effects come from 20% of causes. This type of chart is commonly used in quality improvement efforts where a researcher would like to quickly identify the major contributors to a problem.</p>
+    <p>When creating a Pareto chart, two vertical scales are typically employed. The left vertical scale is based on frequency, whereas the right vertical scale is based on cumulative percentage. The left vertical scale corresponds to the bar graph and the bars are then oriented in descending order according to frequency, so the height of the bars will decrease from left to right. The right vertical scale is used to show cumulative frequency for the various categories and corresponds to the line chart on the graph. The <span>line chart</span> allows the reader to quickly determine which categories contribute significantly to the overall percentage. For example, the line chart makes it easier to determine which categories make up 80% of the cumulative frequency, as shown in Example 9.4.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.4</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>A manufacturing engineer is interested in analyzing a high defect level on a smartphone manufacturing line and collects the following defect data over a one-month period (see Table 9.2).</p>
+    <div><table><colgroup><col/><col/></colgroup><thead>
+    <tr>
+    <th><strong>Failure Category</strong></th>
+    <th><strong>Frequency (Number of Defects)</strong></th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>Cracked screen</td>
+    <td>1348</td>
+    </tr>
+    <tr>
+    <td>Power button nonfunctional</td>
+    <td>739</td>
+    </tr>
+    <tr>
+    <td>Scratches on case</td>
+    <td>1543</td>
+    </tr>
+    <tr>
+    <td>Does not charge</td>
+    <td>1410</td>
+    </tr>
+    <tr>
+    <td>Volume controls nonfunctional</td>
+    <td>595</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>9.2</span>
+  <span> </span>
+  <span>Smartphone Defect Data</span>
+</div>
+</div>
+    <p>Create a Pareto chart for these failure categories using Python.</p>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>We can use <a href="https://openstax.org/r/pydata1"><span>pandas</span></a> to create a DataFrame to store the failure categories and number of defects. Then we will calculate the cumulative frequency percentages for display on the Pareto chart.</p>
+    <p>The DataFrame is sorted in descending order of number of defects. The cumulative percentage is calculated using the Python <span><code><span>cusum</span>()</code></span> function.</p>
+    <p>The reference to <code><span>ax1</span></code> is the primary <em>y</em>-axis for frequency (i.e., left-hand <em>y</em>-axis). The reference to <code><span>ax2</span></code> is the <em>y</em>-axis, which will plot the cumulative frequency (right-hand <em>y</em>-axis). The reference to the <span><code><span>twinx</span></code></span> function is a method in matplotlib that allows the two <em>y</em>-axis scales to share the same <em>x</em>-axis.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> pandas <span>as</span> pd
+    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    
+    <span># Manufacturing data results for one-month time period</span>
+    data = {
+        <span>'Failure_Category'</span>: [<span>'Cracked Screen'</span>, <span>'Power Button'</span>, <span>'Scratches'</span>, <span>'Does Not Charge'</span>, <span>'Volume Controls'</span>],
+        <span>'Frequency'</span>: [<span>1348</span>, <span>739</span>, <span>1543</span>, <span>1410</span>, <span>595</span>]
+    }
+    
+    <span># Create a DataFrame from the data</span>
+    df = pd.DataFrame(data)
+    
+    <span># Sort the DataFrame in descending order based on the frequency</span>
+    df_sorted = df.sort_values(by=<span>'Frequency'</span>, ascending=<span>False</span>)
+    
+    <span># Calculate the cumulative percentage</span>
+    df_sorted[<span>'Cumulative Percentage'</span>] = (df_sorted[<span>'Frequency'</span>].cumsum() / df_sorted[<span>'Frequency'</span>].<span>sum</span>()) * <span>100</span>
+    
+    <span># Create the Pareto chart</span>
+    fig, ax1 = plt.subplots()
+    
+    <span># Plot the bars in descending order</span>
+    ax1.bar(df_sorted[<span>'Failure_Category'</span>], df_sorted[<span>'Frequency'</span>])
+    ax1.set_ylabel(<span>'Frequency'</span>)
+    
+    <span># Plot the cumulative frequency line chart</span>
+    ax2 = ax1.twinx()
+    ax2.plot(df_sorted[<span>'Failure_Category'</span>], df_sorted[<span>'Cumulative Percentage'</span>], color=<span>'blue'</span>, marker=<span>'o'</span>)
+    ax2.set_ylabel(<span>'Cumulative Percentage (%)'</span>)
+    
+    <span># Set x-axis labels</span>
+    ax1.set_xticklabels(df_sorted[<span>'Failure_Category'</span>], rotation=<span>45</span>, ha=<span>'right'</span>)
+    
+    <span># Title</span>
+    plt.title(<span>'Pareto Chart of Smartphone Manufacturing Defects'</span>)
+    
+    <span># Show the plot</span>
+    plt.show()	
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0c03e5c08d91f85b0f4018f5f7d43bcbd101dd38" alt="A pareto chart of smartphone manufacturing defects. The X axis has options for “Scratches,” “Does not charge,” “Cracked Screen,” “Power Button” and “Volume Controls.” The Y axis has frequency ranging from 0 to 1,600. A line chart overlays the bars, showing the cumulative percentage of defects. The chart reveals that these five defect types account for 100% of the recorded defects." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>Notice in the Pareto output chart that the leftmost three bars account for approximately 75% of the overall defect level, so a quality engineer can quickly determine that the three categories of “Scratches,” “Does Not Charge,” and “Cracked Screen” account for the majority of the defects and would then be the defects to focus on for quality improvement efforts.</p>
+    <p>According to the Pareto chart that is created, the three defect categories of “Scratches,” “Does Not Charge,” and “Cracked Screen” are major contributors to the defect level and should be investigated with higher priority. The two defect categories of “Power Button” and “Volume Controls” are not major contributors and should be investigated with lower priority.</p>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    </section>
+    
+    
+  </div>
+  
+
+<div><h2><span>9.2</span>
+<span> </span>
+<span>Encoding Data That Change Over Time</span>
+</h2>
+    
+    <section><h3>Learning Outcomes</h3>
+    <p>By the end of this section, you should be able to:</p>
+    <ul>
+    <li><span>9.2.1</span>
+<span>Create and interpret labeled graphs to visually identify trends in data over time.</span>
+</li>
+    <li><span>9.2.2</span>
+<span>Use Python to generate various data visualizations for time series data.</span>
+</li>
+    </ul>
+    </section>
+    
+    <p>Researchers are frequently interested in analyzing and interpreting data over time. Recall from Time and Series Forecasting that any set of data that consists of numerical measurements of the same variable collected and organized according to regular time intervals may be regarded as <em>time series </em>data. A time series graph allows data scientists to visually identify trends in data over time. For example, a college administrator is very interested in tracking enrollment data from semester to semester. A marketing manager is interested in tracking quarterly revenue for a business. An investor might be interested in tracking stock prices on a monthly basis.</p>
+    
+    <p>In many cases, a time series graph can reveal seasonal patterns to cycles, which is important information to help guide many business decisions, such as planning marketing campaigns or setting optimal inventory levels. Time series graphs also provide important data for forecasting methods, which attempts to predict future trends based on past data.</p>
+    
+    <p>Refer to Examples of Time Series Data for the basics of visualizing time series data in Excel and Python. The Trend Curve and Trend-Cycle Component explores visualization of a trend curve. Here we’ll explore line charts, trend curves, and the use of Python for time series data visualization in more detail.</p>
+    
+    <section><h3>Line Charts and Trend Curves</h3>
+    <p>A time series graph is used in many fields such as finance, health care, economics, etc. to visualize data measurements over time. To construct a time series graph, the horizontal axis is used to plot the time increments, and the vertical axis is used to plot the values of the variable that we are measuring, such as revenue, enrollment, inventory level, etc. By doing this, we make each point on the graph correspond to a point in time and a measured quantity. The points on the graph are typically connected by straight lines in the order in which they occur. Once the chart is created, a researcher can identify trends or patterns in the data to help guide decision-making.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.5</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>The following data plots the enrollment at a community college over an eight-year time period. Create a times series graph of the data and comment on any trends (Table 9.3).</p>
+    <div><table><colgroup><col/><col/></colgroup><thead>
+    <tr>
+    <th><strong>Year</strong></th>
+    <th><strong>Enrollment</strong></th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>1</td>
+    <td>8641</td>
+    </tr>
+    <tr>
+    <td>2</td>
+    <td>9105</td>
+    </tr>
+    <tr>
+    <td>3</td>
+    <td>9361</td>
+    </tr>
+    <tr>
+    <td>4</td>
+    <td>9895</td>
+    </tr>
+    <tr>
+    <td>5</td>
+    <td>9230</td>
+    </tr>
+    <tr>
+    <td>6</td>
+    <td>8734</td>
+    </tr>
+    <tr>
+    <td>7</td>
+    <td>8104</td>
+    </tr>
+    <tr>
+    <td>8</td>
+    <td>7743</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>9.3</span>
+  <span> </span>
+  <span>Community College Enrollment</span>
+</div>
+</div>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>To create a time series graph for this dataset, start off by creating the horizontal axis by plotting the time increments, from years 1 to 8. For the vertical axis, used a numeric scale extending from 4,000 to 12,000 since this covers the span of the numeric enrollment data.</p>
+    <p>Then for each row in the table, plot the corresponding <math><semantics><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow><annotation-xml><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></annotation-xml></semantics></math> point on the graph. By doing this, we make each point on the graph correspond to a point in time and a measured quantity. For example, the first row in the table shows the <math><semantics><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow><annotation-xml><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></annotation-xml></semantics></math> datapoint of (1, 8641). To plot this point, identify the location that corresponds to Year 1 on the horizontal axis and an enrollment value of 8641 on the vertical axis. At the intersection of the horizontal location and vertical location, plot a single point to represent this <math><semantics><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow><annotation-xml><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></annotation-xml></semantics></math> data value. Repeat this process for each row in the table. Since there are eight rows in the table, we expect to see eight points on the time series graph. Finally, the points on the graph are typically connected by straight lines in the order in which they occur (see the Python output from Example 9.6).</p>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Using Python for Times Series Data Visualization</h3>
+    <p>Data visualization is a very important part of data science, and Python has many built-in graphing capabilities through a package called <code><span>matplotlib</span></code>. To import this package into a Python program, use the command:</p>
+    <pre><span>import matplotlib.pyplot as plt</span></pre>
+    <p><code><span>Matplotlib</span></code> contains functions such as <code><span>plot</span></code> that can be used to generate time series graphs.</p>
+    <p>After defining the <math><semantics><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow><annotation-xml><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></annotation-xml></semantics></math> data to be graphed, the Python function <code><span>plt.plot</span>(<span>x, y</span>)</code> can be used to generate the time series chart.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.6</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>Use the <code><span>plot</span></code> function in Python to create a time series graph for the dataset shown in Example 9.5.</p>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>In the following Python code, note that the <code><span>plt.plot</span></code> with marker specifies that points should be plotted at the various <math><semantics><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow><annotation-xml><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></annotation-xml></semantics></math> points. In addition, <code><span>plt.ylim</span></code> specifies the range for the <em>y</em>-axis.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span># import the matplotlib library</span>
+    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>import</span> matplotlib.ticker <span>as</span> ticker
+    
+    <span># Define the x-data</span>
+    x = [<span>1</span>, <span>2</span>, <span>3</span>, <span>4</span>, <span>5</span>, <span>6</span>, <span>7</span>, <span>8</span>]
+    
+    <span># Define the y-data</span>
+    y = [<span>8641</span>, <span>9105</span>, <span>9361</span>, <span>9895</span>, <span>9230</span>, <span>8734</span>, <span>8104</span>, <span>7743</span>]
+    
+    <span># Use the plot function to generate a time series graph</span>
+    plt.plot(x, y, marker=<span>'o'</span>, linestyle=<span>'-'</span>)
+    
+    <span># Set the scale for the y-axis</span>
+    plt.ylim(<span>6000</span>, <span>11000</span>)  <span># This sets the y-axis range from 6000 to 11000</span>
+    
+    <span># Define a function to format the ticks with commas as thousands separators</span>
+    <span><span>def</span> <span>format_ticks</span>(<span>value, tick_number</span>):</span>
+        <span>return</span> <span>f'<span>{value:,<span>.0</span>f}</span>'</span>
+    
+    <span># Apply the custom formatter to the y-axis</span>
+    plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    
+    <span># Add labels to the x and y axes by using xlabel and ylabel functions</span>
+    plt.xlabel(<span>"Year"</span>)
+    plt.ylabel(<span>"Enrollment"</span>)
+    
+    <span># Add a title using the title function</span>
+    plt.title(<span>"Enrollment at a Community College"</span>)
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4a9fa9309e0f689f27356c23635cd86db750730b" alt="A line graph labeled enrollment at a community college. The X axis representing years ranges from 1 to 8 and the Y axis for enrollment ranges from 6,000 to 12,000. The line created by the 8 data points indicates that the enrollment started at about 8,600, gradually increased over years 1 to 4 to a peak of 9,800, then began to decrease from years 4 to 8 to a low around 7,700." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    <p>The graph indicates that the enrollment gradually increased over years 1 to 4 but then began to decrease from years 4 to 8.</p>
+    </div></section></div>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Guidelines for Creating Effective Visualizations</h3>
+    <p>You have likely come across poorly constructed graphs that are difficult to interpret or possibly misleading in some way. However, if you follow certain guidelines when creating your visualizations, you will be sure your visualizations are effective and represent the data fairly.</p>
+    <p>The first rule is to ensure your graph or chart is clear and easy to understand. You may be familiar with the type of data collected, but your audience may not be. Provide a title and label each axis, including units where appropriate. Provide a data source where appropriate. Use scales for the axes and avoid distortion (i.e., don’t intentionally adjust the scale to produce a desired effect in the graph).</p>
+    <p>The use of colors to differentiate data can be an important part of graphs and displays. Overall, the use of color can make the visualization more appealing and engaging for the viewer. However, there are some important things to keep in mind when using color. Be sure to apply color consistently to represent the same categories. Ensure that there is contrast between different colors to make them easily distinguishable. For example, if you used various shades of blue for the sectors in a pie chart, it might be difficult for the reader to distinguish among them.</p>
+    <p>Keep in mind that some viewers may be color-blind, so it’s a good rule of thumb to use color palettes that are accessible to color-blind individuals. The most basic rule for a color-blind palette is to avoid combining green and red.</p>
+    <div><header><h3>
+  <span>Exploring Further</span>
+</h3></header><section>
+<div><h4>
+  <span>Resources for Creating Color-Blind Palettes</span>
+</h4>
+    <ul>
+    <li>The Dataviz Best Practices blog includes tips on creating <a href="https://openstax.org/r/datylon">The Best Charts for Colorblind Viewers</a>.</li>
+    <li><a href="https://openstax.org/r/colorblindguide">10 Essential Guidelines for Colorblind Friendly Design</a> offers more information on types of color-blindness and ways to make your visual design accessible for and appealing to color-blind users.</li>
+    </ul>
+    </div></section></div>
+    <p>You should also be aware that colors can have different meanings in different cultures. Keep the number of colors used in your visual to a minimum. One rule of thumb is to limit the number of colors to three to five to avoid a color palette that is too confusing.</p>
+    <p>Create the graph with your audience in mind. If the graph is intended for a general audience, then the graph should be as simple as possible and easy to interpret, perhaps with pie charts or bar charts. Don’t include too many categories in your pie chart; if you have more than about five or six categories, you may want to consider a different type of chart. Consider combining categories where appropriate for simplicity. (Sometimes an “other” category can be used to combine categories with very few counts.) If the graph is intended for a more technical audience or for more complicated types of analyses, then a more detailed display such as a scatterplot with regression line and confidence bounds may be appropriate. (Visualizing data with scatterplots is covered in Multivariate and Network Data Visualization Using Python.)</p>
+    </section>
+    
+    <section><h3>Selecting the Best Type of Visualization</h3>
+    <p>When creating graphs and displays to visualize data, the data scientist must consider what type of graph will work best with the collected data and will best convey the message that the data reveals. This section provides some guidance on the optimal type of graph for different scenarios.</p>
+    <p>Before we discuss how to choose the best visualization, it is important to consider the type of data being presented. Recall that data can be divided into the broad categories of <em><span>qualitative data</span></em> (describes categories or groups) and <em><span>quantitative data</span></em> (numeric data) and that quantitative data is further classified as <em><span>discrete</span></em> (usually counts) and <em><span>continuous</span></em> (usually measurements that can take on any value within a range). You first need to be clear about the type of data being illustrated.</p>
+    <p>Then, carefully consider the goal of the visualization—that is, what are you trying to accomplish with the graph or display? What is your data telling you? How is it distributed, and what patterns or relationships do you want to highlight? You might be interested in comparing different groups of categories, or you may be interested in showing how data is distributed over some interval. Recall from the previous discussion of correlation and regression that we are often interested in showing correlations or relationships between quantitative variables. Table 9.4 offers some suggestions for picking the most appropriate graphing method based on your goals and type of data.</p>
+    <div><table><colgroup><col/><col/><col/></colgroup><thead>
+    <tr>
+    <th><strong>Goal of Visualization</strong></th>
+    <th><strong>Type of Data</strong></th>
+    <th><strong>Visualization Methods to Consider</strong></th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>Show a comparison of different groups or categories</td>
+    <td>Qualitative or Quantitative</td>
+    <td><ul>
+    <li>Bar charts are useful for comparing different groups of categories</li>
+    <li>Column chart</li>
+    </ul></td>
+    </tr>
+    <tr>
+    <td>Show correlations or relationships between quantitative variables</td>
+    <td>Quantitative</td>
+    <td><ul>
+    <li>Scatterplot</li>
+    <li>Time series graph</li>
+    <li>Heatmap</li>
+    </ul></td>
+    </tr>
+    <tr>
+    <td>Show how a whole is divided into parts</td>
+    <td>Quantitative</td>
+    <td><ul>
+    <li>Pie chart</li>
+    </ul></td>
+    </tr>
+    <tr>
+    <td>Show how data is distributed over some interval</td>
+    <td>Quantitative</td>
+    <td><ul>
+    <li>Histogram</li>
+    <li>Boxplot</li>
+    </ul></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>9.4</span>
+  <span> </span>
+  <span>Summary of Visualization Methods Based on Goals and Data</span>
+</div>
+</div>
+    </section>
+    
+    
+  </div>
+  
+
+<div><h2><span>9.3</span>
+<span> </span>
+<span>Graphing Probability Distributions</span>
+</h2>
+    
+    <section><h3>Learning Outcomes</h3>
+    <p>By the end of this section, you should be able to:</p>
+    <ul>
+    <li><span>9.3.1</span>
+<span>Create graphs to visualize the shape of various types of probability distributions.</span>
+</li>
+    <li><span>9.3.2</span>
+<span>Interpret probabilities as areas under probability distributions.</span>
+</li>
+    <li><span>9.3.3</span>
+<span>Use Python to generate various data visualizations for probability distributions</span>
+</li>
+    </ul>
+    </section>
+    
+    <p>We introduced probability distributions in Discrete and Continuous Probability Distributions. Recall that the binomial distribution and the Poisson distribution are examples of <em>discrete probability distributions</em>, and the normal distribution is an example of a <em>continuous probability distribution</em>. In addition, a <span>discrete random variable</span> is a random variable where there is only a finite or countable infinite number of values that the variable can take on. A <em>continuous random variable</em> is a random variable where there is an infinite number of values that the variable can take on.</p>
+    
+    <p>Very often, a data scientist or researcher is interested in graphing these probability distributions to visualize the shape of the distribution and gain insight into the behavior of the distribution for various values of the random variable. For continuous probability distributions, the area under the <span>probability density function (PDF)</span> is equivalent to probabilities associated with the normal probability distribution. Determining probabilities associated with probability distribution allows data scientists to measure and predict probabilities and to estimate the likelihood of achieving certain outcomes.These probabilities also form the basis for more advanced statistical analysis such as confidence interval determination and hypothesis testing.</p>
+    
+    <section><h3>Graphing the Binomial Distribution</h3>
+    <p>The <span>binomial distribution</span> is used in applications where there are two possible outcomes for each trial in an experiment and the two possible outcomes can be considered as success or failure.</p>
+    <p>The necessary requirements to identify a binomial experiment and apply the binomial distribution include the following:</p>
+    <ul>
+    <li>The experiment of interest is repeated for a fixed number of trials, and each trial is independent of other trials.</li>
+    <li>There are only two possible outcomes for each trial, which can be labeled as “success” or “failure.”</li>
+    <li>The probability of success remains the same for each trial of the experiment.</li>
+    <li>The random variable <em>x</em> counts the number of successes in the experiment. Notice that since <em>x</em> counts the number of successes, this implies that <em>x</em> is a discrete random variable.</li>
+    </ul>
+    <p>When working with a binomial experiment, it is useful to identify two specific parameters in a binomial experiment:</p>
+    <ol>
+    <li>The number of trials in the experiment. Label this as <em>n</em>.</li>
+    <li>The probability of success for each trial (which is a constant value). Label this as <em>p</em>.</li>
+    </ol>
+    <p>We then count the number of successes of interest as the value of the discrete random variable. Label this as <em>x</em>.</p>
+    <p>Discrete and Continuous Probability Distributions introduced the binomial probability formula used to calculate binomial probabilities. However, most data scientists and researchers use technology such as Python to calculate probabilities associated with both discrete and continuous probability distributions such as the binomial distribution and the normal distribution.</p>
+    <p>Python provides a number of built-in functions for calculating these probabilities as part of the <code><span>scipy.stats</span></code> library.</p>
+    <p>The function <code><span>binom</span>()</code> is the probability mass function used to calculate probabilities associated with the binomial distribution. The syntax for using this function is</p>
+    <pre><span>binom.pmf</span>(<span>x, n, p</span>)</pre>
+    <p>Where:</p>
+    <p><em>n</em> is the number of trials in the experiment,</p>
+    <p><em>p</em> is the probability of success,</p>
+    <p><em>x</em> is the number of successes in the experiment.</p>
+    <p>Data scientists are interested in graphing discrete distributions such as the binomial distribution to help to predict the probability of achieving a certain number of successes in a given number of trials with a specified probability of success. This also allows visualization of the shape of the binomial distribution as parameters such as <em>n</em> and <em>p</em> are varied. Changes to the value of the probability of success can affect the shape of the distribution, as shown in Example 9.7.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.7</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>Use the Python function <code><span>binom</span></code> to graph the binomial distribution for <math><semantics><mrow><mi>n</mi><mo>=</mo><mn>20</mn></mrow><annotation-xml><mi>n</mi><mo>=</mo><mn>20</mn></annotation-xml></semantics></math> and three different values of <math><semantics><mrow><mi>p</mi></mrow><annotation-xml><mi>p</mi></annotation-xml></semantics></math>, namely <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.10</mn><mo>,</mo><mn>0.50</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.10</mn><mo>,</mo><mn>0.50</mn></annotation-xml></semantics></math>, and <math><semantics><mrow><mn>0.85</mn></mrow><annotation-xml><mn>0.85</mn></annotation-xml></semantics></math>, and comment on the resulting shapes of the distributions.</p>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>To create a graph of the binomial distribution, we will import the <code><span>binom</span></code> function from the <code><span>scipy.stats</span></code> library. We will then use the <code><span>bar</span></code> function to create a bar chart of the binomial probabilities.</p>
+    <p>Here is the Python code and graph for <math><semantics><mrow><mi>n</mi><mo>=</mo><mn>20</mn></mrow><annotation-xml><mi>n</mi><mo>=</mo><mn>20</mn></annotation-xml></semantics></math> and <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.10</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.10</mn></annotation-xml></semantics></math>.</p>
+    <p>Note: To generate the plots for <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.5</mn></annotation-xml></semantics></math> and <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.85</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.85</mn></annotation-xml></semantics></math>, change the one line of Python code, <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.1</mn></annotation-xml></semantics></math>, as needed.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>import</span> numpy <span>as</span> np
+    <span>from</span> scipy.stats <span>import</span> binom
+    
+    <span># Define parameters for the binomial distribution where:</span>
+    <span># n is number of trials</span>
+    <span># p is the probability of success </span>
+    n = <span>20</span>   
+    p = <span>0.1</span>   
+    
+    <span># Generate values for x, which is the number of successes</span>
+    <span># Note that x can take on the value of zero since there can be</span>
+    <span># zero successes in a typical binomial experiment</span>
+    x = np.arange(<span>0</span>, n+<span>1</span>)
+    
+    <span># Calculate the probability mass function (PMF) for the binomial distribution</span>
+    probabilities = binom.pmf(x, n, p)
+    
+    <span># Plot the binomial distribution</span>
+    plt.bar(x, probabilities)
+    
+    <span># Add labels and title</span>
+    plt.xlabel(<span>'Number of Successes'</span>)
+    plt.ylabel(<span>'Probability'</span>)
+    plt.title(<span>'Binomial Distribution ($n = 20$, $p = 0.1$)'</span>)
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dd5746422f70ae19513f22acf856f841afc6070e" alt="A bar graph of the binomial distribution for n = 20, p = 0.1. The X axis is labeled number of successes and ranges from 0 to 20. The Y axis is labeled probability and ranges from 0.00 to 0.25. The graph is right skewed." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    <p>Here is the graph for <math><semantics><mrow><mi>n</mi><mo>=</mo><mn>20</mn></mrow><annotation-xml><mi>n</mi><mo>=</mo><mn>20</mn></annotation-xml></semantics></math> and <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.50</mn></annotation-xml></semantics></math>.</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6cbcfd2bcc7da3f9fad59d4e52f0ad27467718ca" alt="A bar graph of the binomial distribution for n = 20, p = 0.5. The X axis is labeled number of successes and ranges from 0 to 20. The Y axis is labeled probability and ranges from 0.00 to 0.175. The graph is bell shaped, representing a normal distribution." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    <p>Here is the graph for <math><semantics><mrow><mi>n</mi><mo>=</mo><mn>20</mn></mrow><annotation-xml><mi>n</mi><mo>=</mo><mn>20</mn></annotation-xml></semantics></math> and <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.85</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.85</mn></annotation-xml></semantics></math>.</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/515f0fb2691a30e370a77ace92f226fd675832e8" alt="A bar graph of the binomial distribution for n = 20, p = 0.85. The X axis is labeled number of successes and ranges from 0 to 20. The Y axis is labeled probability and ranges from 0.00 to 0.25. The graph is left skewed." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>Notice the impact of <em>p</em> on the shape of the graph: for <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.1</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.1</mn></annotation-xml></semantics></math>, the graph is right skewed, for <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.5</mn></annotation-xml></semantics></math>, the graph resembles a bell-shaped distribution, and for <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.85</mn></mrow><annotation-xml><mi>p</mi><mo>=</mo><mn>0.85</mn></annotation-xml></semantics></math>, the graph is left skewed.</p>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    <section><h4>Graphing the Poisson Distribution</h4>
+    <p>The <span>Poisson distribution</span> is used when counting the number of occurrences in a certain interval. The random variable then counts the number of occurrences in that interval.</p>
+    <p>The Poisson distribution is used in the types of situations where the interest is in a specific certain number of occurrences for a random variable in a certain interval such as time or area.</p>
+    <p>Recall from Discrete and Continuous Probability Distributions that the Poisson distribution is used where the following conditions are met:</p>
+    <ul>
+    <li>The experiment is based on counting the number of occurrences in a specific interval where the interval could represent time, area, volume, etc.</li>
+    <li>The number of occurrences in one specific interval is independent of the number of occurrences in a different interval.</li>
+    </ul>
+    <p>Notice that when we count the number of occurrences of a random variable <em>x</em> in a specific interval, this will represent a discrete random variable.</p>
+    <p>Similar to the <code><span>binom</span>()</code> function within the <code><span>scipy.stats</span></code> library, Python also provides the <code><span>poisson</span>()</code> function to calculate probabilities associated with the Poisson distribution.</p>
+    <p>The syntax for using this function is:</p>
+    <pre><span>poisson.pmf</span>(<span>x, mu</span>)</pre>
+    <p>Where:</p>
+    <p><em>mu</em> is the mean of the Poisson distribution (<em>mu</em> refers to the Greek letter <math><semantics><mrow><mi>μ</mi></mrow><annotation-xml><mi>μ</mi></annotation-xml></semantics></math>).</p>
+    <p><em>x</em> is the number of successes in the specific interval of interest.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.8</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>The Port of Miami is home to many cruise lines, and the port is typically heavily congested with arriving cruise ships. Delays are common since there are typically not enough ports to accept the number of arriving ships. A data scientist is interested in analyzing this situation and notices that on average, 3 ships arrive every hour at the port. Assume the arrival times are independent of one another.</p>
+    <p>Use the Python function <span><code><span>poisson</span></code></span> to graph the Poisson distribution for <math><semantics><mrow><mi>n</mi><mo>=</mo><mn>12</mn></mrow><annotation-xml><mi>n</mi><mo>=</mo><mn>12</mn></annotation-xml></semantics></math> hours and mean <math><semantics><mrow><mi>μ</mi></mrow><annotation-xml><mi>μ</mi></annotation-xml></semantics></math> of 3 ships per hour.</p>
+    <p>Based on the graph, come to a conclusion regarding the number of ships arriving per hour.</p>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>To create a graph of the Poisson distribution, we will import the <code><span>poisson</span></code> function from the <code><span>scipy.stats</span></code> library. We will then use the <span><code><span>bar</span></code></span> function to create a bar chart of the corresponding Poisson probabilities.</p>
+    <p>Here is the Python code and graph for <math><semantics><mrow><mi>n</mi><mo>=</mo><mn>12</mn></mrow><annotation-xml><mi>n</mi><mo>=</mo><mn>12</mn></annotation-xml></semantics></math> and mean (<math><semantics><mrow><mi>μ</mi></mrow><annotation-xml><mi>μ</mi></annotation-xml></semantics></math>) of 3.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>from</span> scipy.stats <span>import</span> poisson
+    
+    <span># Define the mean for the Poisson distribution </span>
+    <span># this is the average number of ships arriving per hour</span>
+    mu = <span>3</span>   
+    
+    <span># Generate x values (number of ships arriving per hour)</span>
+    x = np.arange(<span>0</span>, <span>12</span>)
+    
+    <span># Calculate the probability mass function (PMF) for the Poisson distribution</span>
+    probabilities = poisson.pmf(x, mu)
+    
+    <span># Plot the Poisson distribution</span>
+    plt.bar(x, probabilities)
+    
+    <span># Add labels and title</span>
+    plt.xlabel(<span>'Number of Occurrences'</span>)
+    plt.ylabel(<span>'Probability'</span>)
+    plt.title(<span>'Poisson Distribution ($\mu$ = 3)'</span>)
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/397bb23ff7d0f0e462857ec6cbf1fad43d61785a" alt="A bar graph of the Poisson distribution for a mean of 3. The X axis is labeled number of occurrences and ranges from 0 to 10. The Y axis is labeled probability and ranges from 0.00 to 0.20. The graph is right skewed." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>From the graph, there are lower probabilities for <math><semantics><mrow><mi>x</mi><mo>=</mo><mn>7</mn></mrow><annotation-xml><mi>x</mi><mo>=</mo><mn>7</mn></annotation-xml></semantics></math> and larger. So there is not much of a chance that 7 or more ships will arrive in a one-hour time period. The administrators for the Port of Miami should plan for 6 or fewer ships arriving per hour to cover the most likely scenarios.</p>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    </section>
+    <section><h4>Graphing the Normal Distribution</h4>
+    <p>The normal distribution discussed in Discrete and Continuous Probability Distributions is one of the more important distributions in data science and statistical analysis. This continuous distribution is especially important in statistical analysis in that many measurements in nature, science, engineering, medicine, and business follow a normal distribution. The normal distribution also forms the basis for more advanced statistical analysis such as confidence intervals and hypothesis testing discussed in Hypothesis Testing.</p>
+    <p>The normal distribution is bell-shaped and has two parameters: the mean, <math><semantics><mrow><mi>μ</mi></mrow><annotation-xml><mi>μ</mi></annotation-xml></semantics></math>, and the standard deviation, <math><semantics><mrow><mi>σ</mi></mrow><annotation-xml><mi>σ</mi></annotation-xml></semantics></math>. The mean represents the center of the distribution, and the standard deviation measures the spread or dispersion of the distribution. The variable <em>x</em> represents the realization or observed value of the random variable <em>X</em> that follows a normal distribution.</p>
+    <p>The graph of the normal curve is symmetric about the mean <math><semantics><mrow><mi>μ</mi></mrow><annotation-xml><mi>μ</mi></annotation-xml></semantics></math>. The shape of the graph of the normal distribution depends only on the mean and the standard deviation. Because the area under the curve must equal 1, a change in the standard deviation, <math><semantics><mrow><mi>σ</mi></mrow><annotation-xml><mi>σ</mi></annotation-xml></semantics></math>, causes a change in the shape of the normal curve; the curve becomes fatter and wider or skinnier and taller depending on the standard deviation <math><semantics><mrow><mi>μ</mi></mrow><annotation-xml><mi>μ</mi></annotation-xml></semantics></math>. A change in the mean <math><semantics><mrow><mi>σ</mi></mrow><annotation-xml><mi>σ</mi></annotation-xml></semantics></math> causes the graph to shift to the left or right. To determine probabilities associated with the normal distribution, we find specific areas under the graph of the normal curve within certain intervals of the random variable.</p>
+    <p>To generate a graph of the normal distribution, we can plot many points that fall on the normal curve according to the formal definition of the <span>probability density function (PDF)</span> of the normal distribution, as follows:</p>
+    <div><math><semantics><mrow><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><mo>√</mo><mn>2</mn><mi>π</mi></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow><annotation-xml><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><mo>√</mo><mn>2</mn><mi>π</mi></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></annotation-xml></semantics></math></div>
+    <p>Of course, this is a job left to Python, and the Python code to generate a graph of the normal distribution is shown in Example 9.9.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.9</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>A medical researcher is investigating blood pressure–lowering medications and wants to create a graph of systolic blood pressures. Assume that blood pressures follow a normal distribution with mean of 120 and standard deviation of 20. Use Python to create a graph of this normal distribution.</p>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>To create a graph of the normal distribution, we will plot a large number of data points (say 1,000 points), and the values of <em>x</em> will range from <math><semantics><mrow><mi>μ</mi><mo>+</mo><mn>3</mn><mi>σ</mi></mrow><annotation-xml><mi>μ</mi><mo>+</mo><mn>3</mn><mi>σ</mi></annotation-xml></semantics></math>  and <math><semantics><mrow><mi>μ</mi><mo>−</mo><mn>3</mn><mi>σ</mi></mrow><annotation-xml><mi>μ</mi><mo>−</mo><mn>3</mn><mi>σ</mi></annotation-xml></semantics></math>. Recall from the discussion in Discrete and Continuous Probability Distributions regarding the empirical rule that about 99.7% of the <em>x</em>-values lie between <math><semantics><mrow><mo>−</mo><mn>3</mn><mi>σ</mi></mrow><annotation-xml><mo>−</mo><mn>3</mn><mi>σ</mi></annotation-xml></semantics></math>  and <math><semantics><mrow><mo>+</mo><mn>3</mn><mi>σ</mi></mrow><annotation-xml><mo>+</mo><mn>3</mn><mi>σ</mi></annotation-xml></semantics></math> units from the mean <math><semantics><mrow><mi>μ</mi></mrow><annotation-xml><mi>μ</mi></annotation-xml></semantics></math><em> </em>(i.e., within three standard deviations of the mean). In Python, we can use the <code><span>np.linspace</span></code> function to create evenly spaced points between a lower bound and upper bound. Then we can use the <code><span>plot</span></code> function to plot the <math><semantics><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow><annotation-xml><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></annotation-xml></semantics></math> points corresponding to the normal density function. Note: We also need the <a href="https://openstax.org/r/numpy">numpy</a> library to calculate numerical functions such as square root.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> numpy <span>as</span> np
+    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>from</span> scipy.stats <span>import</span> norm
+    
+    <span># Define mean mu and standard deviation sigma for the normal distribution</span>
+    mu = <span>120</span>    
+    sigma = <span>20</span>   
+    
+    <span># Generate data points from the normal distribution</span>
+    
+    <span># Use np.linspace to generate 1,000 evenly spaced points </span>
+    <span># These points will extend from mu - 3sigma to mu+3sigma bounds</span>
+    x = np.linspace(mu - <span>3</span>*sigma, mu + <span>3</span>*sigma, <span>1000</span>)  
+    
+    <span># Calculate values of the normal density function using norm.pdf function</span>
+    y = norm.pdf(x,mu,sigma)
+    
+    <span># Plot the normal distribution</span>
+    plt.plot(x, y)
+    
+    <span># Add labels and title</span>
+    plt.xlabel(<span>'Blood Pressure'</span>)
+    plt.ylabel(<span>'Probability Density'</span>)
+    plt.title(<span>'Normal Distribution for Blood Pressure'</span>)
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/400e47763ac7cc80c061b9385ae6d4f059bd5761" alt="A line graph of the normal distribution for blood pressure. The X axis is labeled blood pressure and ranges from 60 to 180. The Y axis is labeled probability density and ranges from 0.0000 to 0.0200. The graph is bell shaped, representing a normal distribution with a peak of probability density 0.0200 at 120." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    </section>
+    </section>
+    
+    
+  </div>
+  
+
+<div><h2><span>9.4</span>
+<span> </span>
+<span>Geospatial and Heatmap Data Visualization Using Python</span>
+</h2>
+    
+    <section><h3>Learning Outcomes</h3>
+    <p>By the end of this section, you should be able to:</p>
+    <ul>
+    <li><span>9.4.1</span>
+<span>Describe the insights produced by spatial heatmaps based on geospatial data.</span>
+</li>
+    <li><span>9.4.2</span>
+<span>Discuss the common features of GIS mapping.</span>
+</li>
+    <li><span>9.4.3</span>
+<span>Use a GIS mapper to produce a visualization of geospatial data.</span>
+</li>
+    </ul>
+    </section>
+    
+    <p><span>Geospatial data</span> refers to data that describes the geographic location, shape, size, and other attributes relative to a location on the Earth's surface. Geospatial data can be captured, stored, manipulated, analyzed, and visualized using various technologies and tools.</p>
+    
+    <p>Geospatial data visualization using Python involves the representation and analysis of data that has a geographic component, such as latitude and longitude coordinates. Python offers several libraries and utilities for geospatial data visualization and analysis, including the <code><span>Pandas</span></code> library discussed in What Are Data and Data Science? <code><span>Pandas</span></code> is a Python library specialized for data manipulation and analysis. In a similar way, <code><span>Geopandas</span></code> extends the capabilities of <code><span>Pandas</span></code> to handle geospatial data. The <code><span>Geopandas</span></code> library provides the ability to read, write, analyze, and visualize geospatial data. <code><span>Geopandas</span></code> provides a GeoDataFrame object, which is similar to a <code><span>Pandas</span></code> DataFrame but includes geometry information for spatial operations.</p>
+    
+    <section><h3>Spatial and Grid Heatmaps</h3>
+    <p><span>Spatial heatmaps</span> are a data visualization method used to represent the density or intensity of data points within a geographical area using coloring and shading to represent densities of various attributes. These heatmaps provide a visual summary of the distribution and concentration of data points, highlighting areas of high and low density.</p>
+    <p>For example, a spatial heatmap of New York City might show crime rate information where higher crime rates in a certain location are represented by darker shades of red and lower crime rates are represented by lighter shades of red. The reader can quickly ascertain the differences in crime rates among various neighborhoods based on the shading in the heatmap.</p>
+    <p>Figure 9.6 provides an example of a heatmap showing differences in average temperature for January 2024 as compared to previous temperature data from 1991–2020 where the coloring scheme represents the differences (blue represents a reduction in temperature and red represents an increase in temperature).</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0e93cf66e69c460e9c8049a81223e1e4f70317d8" alt="A heatmap with a map of the US labeled January 2024. The legend shows differences from average temperature from -11 represented by blue to 11 represented by red. The northeast US is mostly red and the center of the country is mostly blue. The west coast is a mixture of the two." loading="lazy" style="max-width:100%;height:auto"/></span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>9.6</span>
+
+
+
+  <span> </span>
+  <span>Example of Heatmap Showing Differences from Average Temperature for January 2024 by Colors<span><br/></span>(data source: NOAA Climate.gov maps based on data from NOAA National Centers for Environmental Information. [NCEI] <a href="https://www.climate.gov/media/15930">https://www.climate.gov/media/15930</a>, accessed June 23, 2024.)</span>
+</figcaption></figure></div>
+    <p>Spatial heatmaps are generated by condensing the spatial coordinates of individual data points into a grid or a set of bins covering the geographic area of interest. The density of data points within each grid cell or bin is then calculated, and these density results are then mapped to specific colors using a color gradient map. Geographic areas with higher density values are assigned colors that represent higher intensity, while areas with lower density values are assigned colors that represent lower intensity. Finally, the colored grid cells can be overlaid on a map, and the result is a visual representation of the spatial distribution of data points.</p>
+    <p><span>Grid heatmaps</span> display colors in a two-dimensional array where the x-axis and <em>y</em>-axis represent two differing characteristics and the color coding for a certain cell is based on the combined characteristics for that cell. For example, in Figure 9.7, a matrix is created where the <em>x</em>-axis represents different local farmers and the<em> y-</em>axis represents harvest for various crops (in tons/year), and then each cell is coded based on the harvest value for that combination of farmer and specific crop. At a glance, the viewer can discern that the highest harvests appear to be for potatoes at BioGoods Ltd and for barley at Cornylee Corp. Note that in a grid heatmap, the grids are typically based on a fixed size since the intent is to detect clustering for the characteristics of interest. Also note that the color scheme used is where green and yellow shading represent higher harvest levels and blue and purple represent lower harvest levels.</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/490c9723ac2368c5914eff815e915358546fcb2f" alt="A grid heatmap labeled harvest of local farmers (in tons/year). The X axis has 7 farmer names and the Y axis has crops/vegetables. Crops include cucumber, tomato, lettuce, asparagus, potato, wheat, and barley. Color density is represented by yellow for the highest crops, then green, teal, blue, and purple in descending order." loading="lazy" style="max-width:100%;height:auto"/></span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>9.7</span>
+
+
+
+  <span> </span>
+  <span>Grid Heatmap Showing Color Density for Crop Harvest by Local Farmer and Type of Crop<span><br/></span>(source: created by author using Matplotlib by D. Hunter, "Matplotlib: A 2D Graphics Environment", Computing in Science &amp; Engineering, vol. 9, no. 3, pp. 90-95, 2007. DOI: <a href="https://zenodo.org/records/13308876">https://zenodo.org/records/13308876</a>)</span>
+</figcaption></figure></div>
+    <div><header><h3>
+  <span>Exploring Further</span>
+</h3></header><section>
+<div><h4>
+  <span>Interactive Heatmaps</span>
+</h4>
+    <p>Various interactive heatmaps are available that allow the user to preselect variables of interest and then view the corresponding geospatial map or heatmap. For example, see these interactive heatmaps utilizing crash and demographic data as well as traffic safety improvement activities in California:</p>
+    <p><a href="https://openstax.org/r/berkeley">https://catsip.berkeley.edu/resources/crash-data/crash-data-tools-and-resources</a></p>
+    <p><a href="https://openstax.org/r/safetyheatmap">https://safetyheatmap.berkeley.edu/map///</a></p>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Using Python to Generate Heatmaps</h3>
+    <p>There are several ways to generate heatmaps in Python. Two common methods include the following:</p>
+    <ul>
+    <li><code><span>imshow</span>()</code> function, which is part of <code><span>MatPlotlib</span></code> plotting library. The <code><span>imshow</span>()</code> function can easily display heatmaps such as the two-dimensional heatmap shown in Figure 9.7.</li>
+    <li><code><span>heatmap</span>()</code> function, which is part of the Seaborn library. Seaborn provides a high-level capability for statistical graphs.</li>
+    </ul>
+    <div><header><h3>
+  <span>Exploring Further</span>
+</h3></header><section>
+<div><h4>
+  <span>Seaborn</span>
+</h4>
+    <p>Seaborn includes a wide variety of functions for visualizing statistical relationships. This <a href="https://openstax.org/r/tutorial">user guide and tutorial</a> provides an excellent introduction to its uses.</p>
+    </div></section></div>
+    <p>In the next example, Python is used to create a heatmap based on a heatmap function called <code><span>sns.heatmap</span>()</code>, which is part of the Seaborn library. The example plots number of airline passengers for time-based data of month and year where month is plotted on the horizontal axis, year is plotted on the vertical axis, and the color coding of the heatmap represents the magnitude of the number of airline passengers.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.10</span>
+  <span> </span>
+</h3></header><section>
+<div>
+    <div><header/><section>
+    <div><h4>
+  <span>Problem</span>
+</h4>
+<div>
+    <p>Generate a heatmap of a dataset using the heatmap function that is part of the Seaborn library in Python.</p>
+    </div></div>
+    <details>
+        <summary/>
+        <section><h4>
+  <span>Solution</span>
+</h4>
+<div>
+    <p>As an example of generating a simple heatmap in Python using the heatmap function, we can make use of an existing dataset in the Seaborn library called “<a href="https://openstax.org/r/flights">flights</a>” that lists month, year, and number of passengers for historical airline data: <a href="https://openstax.org/r/mwaskom">Master Flights Seaborn Data</a>.</p>
+    <p>Note: Many such datasets are available at <a href="https://openstax.org/r/seaborn1">Data Depository for Seaborn Examples</a>.</p>
+    <p>Once the array is created, the function <span><code><span>sns.heatmap</span>()</code></span> can be used to generate the actual heatmap, which will color code the matrix based on the number of passengers. The <code><span>sns.heatmap</span></code> function also shows the color bar to provide the viewer with the scale of color gradient used in the heatmap.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> seaborn <span>as</span> sns
+    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    
+    <span># Load the dataset from seaborn library called flights</span>
+    heatmap_data = sns.load_dataset(<span>"flights"</span>)
+    
+    <span># Create an array with heatmap data from the flights dataset </span>
+    heatmap_data_array = heatmap_data.pivot(index=<span>"year"</span>, columns=<span>"month"</span>, values=<span>"passengers"</span>)
+    
+    <span># Create the heatmap</span>
+    sns.heatmap(heatmap_data_array, cmap = <span>'coolwarm'</span>) 
+    
+    <span># Set labels and title</span>
+    plt.xlabel(<span>'Month'</span>)
+    plt.ylabel(<span>'Year'</span>)
+    plt.title(<span>'Heatmap of Number of Passengers'</span>)
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/72fe5c244fff82e35037f7fd97ff07c9f8295295" alt="A heatmap of number of passengers with months (Jan through Dec) on the X axis and years (1960 through 1949) on the Y axis. A color key with blue (100) as the lowest and red (600) as the highest value runs along the right side of the graph. The highest values are clustered in July and August of 1959 and 1960." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>By examining the heatmap the viewer can conclude that the number of passengers has increased year to year, and that the summer months of July and August tend to have a higher number of passengers.</p>
+    </div>
+</section>
+      </details>
+    </section></div>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Introduction to Geospatial Information System (GIS) Mapping</h3>
+    <p><span>Geospatial Information System (GIS)</span> mapping is a tool for visualizing, analyzing, and interpreting spatial data that makes use of various types of geographical data, such as maps and satellite images. The goal is to allow the user to visualize patterns and trends based on geographic attributes.</p>
+    <p>It is likely that you have already come across a heatmap overlaid on a geographic map in a news article or website. Heatmaps such as these are often referred to as a <span>choropleth graph</span>, which refers to the graphing of data according to geographic boundaries such as states, counties, etc. A choropleth graph is created by overlaying a grid on a geographic map and then typically coloring the map based on density or some other measurement for a specific grid location on the map. Choropleth graphs are commonly used to plot data overlaid on geographic maps for economic data, population data, housing data, medical-related data, etc.</p>
+    <p>These graphs provide a very natural and intuitive way to visualize data for certain geographic regions and thus identify patterns, trends, and correlations. These types of maps also allow the user to identify clusters and outliers to assist in data interpretation.</p>
+    <p>For example, a medical researcher might be interested in visualizing and tracking the spread of a virus over time across various counties, or a job seeker might be interested in visualizing the density of specific job openings in various cities.</p>
+    <p>Here are some other applications where the use of GIS mapping provides visualizations and insights, trends, and correlations:</p>
+    <ul>
+    <li>Telecommunications services and coverage</li>
+    <li>Urban and transportation planning</li>
+    <li>Environmental management</li>
+    <li>Health care applications</li>
+    <li>Disaster assessment and recovery</li>
+    <li>Supply chain management</li>
+    </ul>
+    <div><header><h3>
+  <span>Exploring Further</span>
+</h3></header><section>
+<div><h4>
+  <span>Interactive COVID-19 Choropleth Graph</span>
+</h4>
+    <p>Figure 9.8 provides an example of a choropleth graph for COVID-19 cases overlaid on a map of the world. Notice how higher numbers of cases of COVID-19 correlate to darker color shading on the map. Click on the “play” button in this <a href="https://openstax.org/r/ourworldindata1">interactive time-lapse map</a> to see the change in time basis for the graph. Note that the time scale on the bottom of the graph can be used to show changes in data over time.</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/56ca71098d09e073e8c7241dcfef5b96eb78f538" alt="A choropleth graph showing confirmed cases of COVID-19 on a world map. The color key at the bottom ranges from 0 to 50,000 with the color getting darker red as values get higher. The US, Russia, and China show the highest cases." loading="lazy" style="max-width:100%;height:auto"/></span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>9.8</span>
+
+
+
+  <span> </span>
+  <span>Choropleth Graph Showing Cases of COVID-19<span><br/><br/></span>
+    (data source:<strong> </strong>Data from WHO COVID-19 Dashboard. Geneva: World Health Organization, 2020. Available online: <a href="https://data.who.int/dashboards/covid19/">https://data.who.int/dashboards/covid19/</a>" via OurWorldinData.org. Retrieved from: <a href="https://ourworldindata.org/grapher/weekly-covid-deaths">https://ourworldindata.org/grapher/weekly-covid-deaths</a> [Online Resource].)</span>
+</figcaption></figure></div>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Using Python for Geographic Mapping</h3>
+    <p>As mentioned earlier, Python provides a number of libraries and tools to facilitate the generation of geographic mapping. There are several steps involved in the process:</p>
+    <ol>
+    <li>Establish and collect geospatial data: The first step is to collect the geospatial data of interest. This type of data is readily available from a number of sources such as open data repositories, government agencies such as the Census Bureau, for example, etc. The data can be found in various formats such as shapefiles, GeoJSON files, etc. (a shapefile is a data format used for geospatial data that represents geographic data in a vector format).</li>
+    <li>Data processing: Once the data is collected, data processing or transformation may be needed, as discussed in Collecting and Preparing Data. For example, some form of coding might be needed to transform addresses into geographic coordinates such as latitude and longitude to facilitate the geographic mapping. Additional data processing might be needed to estimate or interpolate missing data to generate continuous temperature maps, for example.</li>
+    <li>Generate the map to visualize the geographic data using libraries such as <code><span>matplotlib</span></code> and <code><span>geopandas</span></code>. Various tools also provide interactivity to the map so that the user can zoom in, zoom out, rotate, or view data when hovering over a map feature.</li>
+    </ol>
+    <p>Python provides an excellent environment to allow the user to create, manipulate, and share geographic data to help visualize geospatial data and detect trends or arrive at conclusions based on the data analysis.</p>
+    </section>
+    
+    
+  </div>
+  
+
+<div><h2><span>9.5</span>
+<span> </span>
+<span>Multivariate and Network Data Visualization Using Python</span>
+</h2>
+    
+    <section><h3>Learning Outcomes</h3>
+    <p>By the end of this section, you should be able to:</p>
+    <ul>
+    <li><span>9.5.1</span>
+<span>Produce labeled scatterplots and scatterplots with variable density points, different colors, etc. to indicate additional information.</span>
+</li>
+    <li><span>9.5.2</span>
+<span>Create and interpret correlation heatmaps from multidimensional data.</span>
+</li>
+    <li><span>9.5.3</span>
+<span>Create and interpret graphs of three-dimensional data using a variety of methods.</span>
+</li>
+    </ul>
+    </section>
+    
+    <p>A data scientist or researcher is often interested in generating more advanced visual representations such as scatterplots, correlation maps, and three-dimensional (3D) representations of data. Visualizations or graphs produced in a 3D format are especially important to convey a realistic view of the world around us. For example, on a manufacturing line, a 3D visualization of a mechanical component can be much easier to interpret than a two-dimensional blueprint drawing. 3D graphs can offer insights and perspectives that might be hidden or unavailable in a two-dimensional view.</p>
+    
+    <p>3D visualizations are especially useful when mapping large datasets such as population density maps or global supply chain routes. In these situations, Python tools such as <code><span>geopandas</span></code> or 3D plotting routines available as part of <code><span>matplotlib</span></code> can be used to visualize relationships, patterns, and connections in large datasets.</p>
+    
+    <p>As we saw in Decision-Making Using Machine Learning Basics, data collection and analysis of very large datasets, or <em><span>big data</span>, </em>has become more common as businesses, government agencies, and other organizations collect huge volumes of data on a real-time basis. Some examples of big data include social media data, which generates very large datasets every second, including images, videos, posts, likes, shares, comments, etc. Data visualization for social media data might include <span>dashboards</span> to visualize trends and engagement on hot topics of the day (see more on these in Reporting Results), or geospatial maps to show the geographic distribution of users and associated demographics.</p>
+    
+    <p>In this section, we explore more advanced visualization techniques such as scatterplots with variable density points, correlation heatmaps, and three-dimensional type analysis.</p>
+    
+    <section><h3>Scatterplots, Revisited</h3>
+    <p>A <span>scatterplot</span> is a graphing method for bivariate data, which is paired data in which each value of one variable is paired with a value of a second variable, which plots <math><semantics><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow><annotation-xml><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></annotation-xml></semantics></math> data for two numeric quantities, and the goal is to determine if there is a correlation or dependency between the two quantities. Scatterplots were discussed extensively in Inferential Statistics and Regression Analysis as a key element in correlation and regression analysis. Recall that in a scatterplot, the independent, or explanatory, quantity is labeled as the <em>x</em>-variable, and the dependent, or response, quantity is labeled as the <em>y</em>-variable.</p>
+    <p>When generating scatterplots in Inferential Statistics and Regression Analysis, the <code><span>plt.scatter</span>()</code> function was used, which is part of the Python <code><span>matplotlib</span></code> library. In Correlation and Linear Regression Analysis, an example scatterplot was generated to plot revenue vs. advertising spend for a company.</p>
+    <p>The Python code for that example is reproduced as follows:</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>import</span> matplotlib.ticker <span>as</span> ticker
+    
+    <span># Define the x-data, which is the amount spent on advertising</span>
+    x = [<span>49</span>, <span>145</span>, <span>57</span>, <span>153</span>, <span>92</span>, <span>83</span>, <span>117</span>, <span>142</span>, <span>69</span>, <span>106</span>, <span>109</span>, <span>121</span>]
+    
+    <span># Define the y-data, which is revenue</span>
+    y = [<span>12210</span>, <span>17590</span>, <span>13215</span>, <span>19200</span>, <span>14600</span>, <span>14100</span>, <span>17100</span>, <span>18400</span>, <span>14100</span>, <span>15500</span>, <span>16300</span>, <span>17020</span>]
+    
+    <span># Use the scatter function to generate a time series graph</span>
+    plt.scatter(x, y)
+    
+    <span># Add a title using the title function</span>
+    plt.title(<span>"Revenue versus Advertising for a Company"</span>)
+    
+    <span># Add labels to the x and y axes by using xlabel and ylabel functions</span>
+    plt.xlabel(<span>"Advertising $000"</span>)
+    plt.ylabel(<span>"Revenue $000"</span>)
+    
+    <span># Define a function to format the ticks with commas as thousands separators</span>
+    <span><span>def</span> <span>format_ticks</span>(<span>value, tick_number</span>):</span>
+        <span>return</span> <span>f'<span>{value:,<span>.0</span>f}</span>'</span>
+    
+    <span># Apply the custom formatter to the y-axis</span>
+    plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/52628c105b7ff7a2689f03238d5224f2109d8276" alt="A scatterplot labeled revenue versus advertising for a company. The X axis is labeled Advertising $000 and ranges from 60 to 140. The Y axis is labeled Revenue $000 and ranges from 12,000 to 19,000. There are 12 data points showing an increase from left to right." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>We can augment this scatterplot by adding color to indicate the revenue level (<em>y</em>-value).</p>
+    <p>To do this, use the <em>c</em> parameter in the <code><span>plt.scatter</span></code> function to specify that the color of the points will be based on the <em>y</em>-value of the data point. The parameter <code><span>cmap</span></code> allows the user to specify the color palette to be used such as “hot,” coolwarm,” etc.</p>
+    <p>In addition, a color bar can be added to the scatterplot so the user can interpret the color scale.</p>
+    <p>Here is a revised Python code and scatterplot that includes the color enhancement for the data points:</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>import</span> matplotlib.ticker <span>as</span> ticker
+    
+    <span># Define the x-data, which is the amount spent on advertising</span>
+    x = [<span>49</span>, <span>145</span>, <span>57</span>, <span>153</span>, <span>92</span>, <span>83</span>, <span>117</span>, <span>142</span>, <span>69</span>, <span>106</span>, <span>109</span>, <span>121</span>]
+    
+    <span># Define the y-data, which is revenue</span>
+    y = [<span>12210</span>, <span>17590</span>, <span>13215</span>, <span>19200</span>, <span>14600</span>, <span>14100</span>, <span>17100</span>, <span>18400</span>, <span>14100</span>, <span>15500</span>, <span>16300</span>, <span>17020</span>]
+    
+    <span># Use the scatter function to generate a scatterplot</span>
+    <span># Specify that the color of the data point will be based on revenue (y)</span>
+    <span># Specify the 'coolwarm' color palette</span>
+    plt.scatter(x, y, c=y, cmap=<span>'coolwarm'</span>)
+    
+    <span># Plot a color bar so the user can interpret the color scale</span>
+    cbar = plt.colorbar()
+    
+    <span># Define a function to format the color bar ticks with commas as thousands separators</span>
+    <span><span>def</span> <span>format_colorbar_ticks</span>(<span>value, tick_number</span>):</span>
+        <span>return</span> <span>f'<span>{value:,<span>.0</span>f}</span>'</span>
+    
+    <span># Apply the custom formatter to the color bar ticks</span>
+    cbar.ax.yaxis.set_major_formatter(ticker.FuncFormatter(format_colorbar_ticks))
+    
+    <span># Add a title using the title function</span>
+    plt.title(<span>"Revenue versus Advertising for a Company"</span>)
+    
+    <span># Add labels to the x and y axes using xlabel and ylabel functions</span>
+    plt.xlabel(<span>"Advertising $000"</span>)
+    plt.ylabel(<span>"Revenue $000"</span>)
+    
+    <span># Define a function to format the y-axis ticks with commas as thousands separators</span>
+    <span><span>def</span> <span>format_ticks</span>(<span>value, tick_number</span>):</span>
+        <span>return</span> <span>f'<span>{value:,<span>.0</span>f}</span>'</span>
+    
+    <span># Apply the custom formatter to the y-axis</span>
+    plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dc261b73b48bd097bac3404ebdc115cb97785e92" alt="A scatterplot labeled revenue versus advertising for a company. The X axis is labeled Advertising $000 and ranges from 60 to 140. The Y axis is labeled Revenue $000 and ranges from 12,000 to 19,000. A color key with blue (13,000) as the lowest value and red (19,000) as the highest value runs along the right side of the graph. There are 12 data points showing an increase from left to right with the colors aligning with the key." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>A typical application for this capability is to plot the color of the datapoint on a scatterplot based on the value of a third variable. For example, a real estate professional may be interested in the correlation between home price, square footage of the home, and location in terms of distance in miles from the center of a city. The scatterplot can be created based on <math><semantics><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow><annotation-xml><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></annotation-xml></semantics></math> data, where <em>x</em> is the square footage of the home, <em>y</em> is the price of the home, and <em>z</em> is the distance from center of the city, represented by the color of the point.</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span># import the matplotlib library</span>
+    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    
+    <span># define the x-data, which is square footage of a home</span>
+    x = [<span>2100</span>, <span>2378</span>, <span>1983</span>, <span>1422</span>, <span>2764</span>, <span>1901</span>, <span>1198</span>, <span>1785</span>, <span>1556</span>, <span>2931</span>, <span>3071</span>, <span>1688</span>]
+    
+    <span># define the y-data, which is the corresponding home price in 000</span>
+    y = [<span>390</span>, <span>427</span>, <span>350</span>, <span>285</span>, <span>479</span>, <span>299</span>, <span>250</span>, <span>310</span>, <span>290</span>, <span>495</span>, <span>515</span>, <span>284</span>]
+    
+    <span># define the z-data, which is the corresponding distance from city center</span>
+    z = [<span>4.8</span>, <span>0.5</span>, <span>0.9</span>, <span>1.5</span>, <span>0.8</span>, <span>4.2</span>, <span>3.1</span>, <span>0.1</span>, <span>2.2</span>, <span>1.5</span>, <span>4.1</span>, <span>0.7</span>]
+    
+    <span># use the scatter function to generate a time series graph</span>
+    <span># specify that the color of the data point will be based on revenue (y)</span>
+    <span># specify the hot color palette</span>
+    plt.scatter(x, y, c = z, cmap=<span>'hot'</span>)
+    
+    <span># also plot a color bar so user can interpret the color scale</span>
+    plt.colorbar()
+    
+    <span># Add a title using the title function</span>
+    plt.title(<span>"Home Price versus Square Footage (Color = Miles from Center City)"</span>)
+    
+    <span># Add labels to the x and y axes by using xlabel and ylabel functions</span>
+    plt.xlabel(<span>"Square Footage"</span>)
+    plt.ylabel (<span>"Home Price $000"</span>)
+    
+    <span># Define a function to format the ticks with commas as thousands separators</span>
+    <span><span>def</span> <span>format_ticks</span>(<span>value, tick_number</span>):</span>
+        <span>return</span> <span>f'<span>{value:,<span>.0</span>f}</span>'</span>
+    
+    <span># Apply the custom formatter to the x-axis</span>
+    plt.gca().xaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e1b6a7a8e8f22688bfb195df581163137c8aeb92" alt="A scatterplot labeled home prices versus square footage (color = miles from city center). The X axis is labeled square footage and ranges from 1,250 to 3,000. The Y axis is labeled home price $000 and ranges from 250 to 500. A color key with red (1) as the lowest value and yellow (4) as the highest value runs along the right side of the graph representing miles from city center. There are 12 data points showing an increase from left to right with the colors aligning with the key." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Correlation Heatmaps</h3>
+    <p>Recall from Correlation and Linear Regression Analysis that <span>correlation analysis</span> is used to determine if one quantity is related to or correlates with another quantity. For example, you know that the value of a car is correlated with the age of the car where, in general, the older the car, the less its value. A numeric correlation coefficient (<em>r</em>) was calculated that provided information on both the strength and direction of the correlation.</p>
+    <p>The <em>value</em> of <em>r</em> gives us this information:</p>
+    <ul>
+    <li>The value of <em>r</em> is always between <math><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation-xml><mo>−</mo><mn>1</mn></annotation-xml></semantics></math> and   <math><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation-xml><mo>+</mo><mn>1</mn></annotation-xml></semantics></math>. The size of the correlation <em>r</em> indicates the strength of the linear relationship between the two variables. Values of <em>r</em> close to   <math><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation-xml><mo>−</mo><mn>1</mn></annotation-xml></semantics></math> or to <math><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation-xml><mo>+</mo><mn>1</mn></annotation-xml></semantics></math> indicate a stronger linear relationship. Values of <em>r</em> close to zero indicate weak correlation.</li>
+    </ul>
+    <p>The <em>sign</em> of <em>r</em> gives us this information:</p>
+    <ul>
+    <li>A positive value of <em>r</em> means that when <em>x</em> increases, <em>y</em> tends to increase, and when <em>x</em> decreases, <em>y</em> tends to decrease (<em>positive correlation</em>).</li>
+    <li>A negative value of <em>r</em> means that when <em>x</em> increases, <em>y</em> tends to decrease, and when <em>x</em> decreases, <em>y </em>tends to increase (<em>negative correlation</em>).</li>
+    </ul>
+    <p>Data scientists often collect data on more than two variables and then are interested in the various correlations between the variables. Of particular interest are those pairs of variables with stronger correlations. A convenient way to visualize this data is with a <span>correlation heatmap</span>,<strong> </strong>which assigns a color palette to the various values of the correlation coefficient for the two variables.</p>
+    <p>Python provides a mechanism to calculate a correlation matrix, which shows the value of <em>r</em> for each pair of variables in a dataset using the <code><span>corr</span>()</code>. This correlation matrix is typically used by researchers to identify those variables having stronger correlations. A correlation heatmap is a visual representation of the correlation matrix that implements color coding to visualize those variables with stronger correlations and those variables with weaker correlations.</p>
+    <p>Typically, darker colors are used to indicate variables with higher correlations and lighter colors are used to indicate variables with weaker correlations.</p>
+    <p>As an example of a correlation heatmap, we can use an available dataset from the Seaborn library related to car crash data found here at the <a href="https://openstax.org/r/seabornblob">car crashes dataset</a>; the fields in the dataset are shown in Table 9.5.</p>
+    <div><table><colgroup><col/><col/></colgroup><thead>
+    <tr>
+    <th><strong>Field Name</strong></th>
+    <th><strong>Field Description</strong></th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>abbrev</td>
+    <td>Abbreviation of the state name</td>
+    </tr>
+    <tr>
+    <td>total</td>
+    <td>Total number of car crashes reported in the state</td>
+    </tr>
+    <tr>
+    <td>speeding</td>
+    <td>Percentage of car crashes in which speeding was a contributing factor</td>
+    </tr>
+    <tr>
+    <td>alcohol</td>
+    <td>Percentage of car crashes in which alcohol was involved</td>
+    </tr>
+    <tr>
+    <td>not_distracted</td>
+    <td>Percentage of car crashes where the driver was not distracted</td>
+    </tr>
+    <tr>
+    <td>no_previous</td>
+    <td>Percentage of car crashes where the driver had no previous accidents</td>
+    </tr>
+    <tr>
+    <td>ins_premium</td>
+    <td>Insurance premium per insured vehicle</td>
+    </tr>
+    <tr>
+    <td>ins_losses</td>
+    <td>Insurance losses incurred per insured vehicle</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>9.5</span>
+  <span> </span>
+  <span>Fields and Descriptions for the “Car_Crashes” Dataset from the Seaborn Library</span>
+</div>
+</div>
+    <p>There are 50 records in the dataset (one record per state). The first five lines of the dataset appear in Table 9.6.</p>
+    <div><table><colgroup><col/><col/><col/><col/><col/><col/><col/><col/></colgroup><thead>
+    <tr>
+    <th><strong>total</strong></th>
+    <th><strong>speeding</strong></th>
+    <th><strong>alcohol</strong></th>
+    <th><strong>not_distracted</strong></th>
+    <th><strong>no_previous</strong></th>
+    <th><strong>ins_premium</strong></th>
+    <th><strong>ins_losses</strong></th>
+    <th><strong>abbrev</strong></th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>18.8</td>
+    <td>7.332</td>
+    <td>5.64</td>
+    <td>18.048</td>
+    <td>15.04</td>
+    <td>784.55</td>
+    <td>145.08</td>
+    <td>AL</td>
+    </tr>
+    <tr>
+    <td>18.1</td>
+    <td>7.421</td>
+    <td>4.525</td>
+    <td>16.29</td>
+    <td>17.014</td>
+    <td>1053.48</td>
+    <td>133.93</td>
+    <td>AK</td>
+    </tr>
+    <tr>
+    <td>18.6</td>
+    <td>6.51</td>
+    <td>5.208</td>
+    <td>15.624</td>
+    <td>17.856</td>
+    <td>899.47</td>
+    <td>110.35</td>
+    <td>AZ</td>
+    </tr>
+    <tr>
+    <td>22.4</td>
+    <td>4.032</td>
+    <td>5.824</td>
+    <td>21.056</td>
+    <td>21.28</td>
+    <td>827.34</td>
+    <td>142.39</td>
+    <td>AR</td>
+    </tr>
+    <tr>
+    <td>12</td>
+    <td>4.2</td>
+    <td>3.36</td>
+    <td>10.92</td>
+    <td>10.68</td>
+    <td>878.41</td>
+    <td>165.63</td>
+    <td>CA</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>9.6</span>
+  <span> </span>
+  <span>“Car_Crashes” Dataset Excerpt</span>
+</div>
+</div>
+    <p>The short Python program that follows can be used to generate a correlation heatmap for the variables in the dataset; it makes use of the <span><code><span>heatmap</span></code></span> function available in the <code><span>Seaborn</span></code> library (see also Decision-Making Using Machine Learning Basics).</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> seaborn <span>as</span> sns
+    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    
+    <span># Load the car_crashes dataset from seaborn library</span>
+    dataset = sns.load_dataset(<span>"car_crashes"</span>)
+    
+    <span># Select only numeric columns</span>
+    numeric_columns = dataset.select_dtypes(include=[<span>'number'</span>])
+    
+    <span># Calculate the correlation matrix</span>
+    correlation_matrix = numeric_columns.corr()
+    
+    <span># Generate the correlation heatmap using the Reds color palette</span>
+    sns.heatmap(correlation_matrix, cmap=<span>'Reds'</span>, annot=<span>True</span>, fmt=<span>".2f"</span>)
+    
+    <span># Add a Title to the plot</span>
+    plt.title(<span>'Correlation Heatmap for Variables in Car Crashes Dataset'</span>)
+    
+    <span># Show the plot</span>
+    plt.show()
+    </pre> 
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4b26735c49ab44b6035f31853f81031d03383a84" alt="Heatmap showing correlation between variables in a car crash dataset. The variables are total, speeding, alcohol, not distracted, no previous, insurance minimum, and insurance losses. A color key with pink (0.0) as the lowest value and dark red (1.0) as the highest value runs along the right side of the graph. The strongest positive correlations are observed between total crashes and speeding, alcohol use, and distraction." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <p>Notice in the correlation heatmap that dark-red coloring is visible on the diagonal from the upper left to the lower right corner of the matrix. This dark shading represents a correlation coefficient of 1.0 since any variable is considered to be perfectly correlated with itself.</p>
+    </section>
+    
+    <section><h3>Visualizing Three-Dimensional Data</h3>
+    <p>Let’s say you are taking an anatomy class, and an instructor attempts to verbally describe the human nervous system. Compare this to an interactive 3D model of the human nervous system, where a student can view the nervous system in three dimensions, rotate the 3D image, and view the nervous system from various angles and perspectives. Let’s say an auto mechanic needs to repair a transmission on a car and attempts to read the written technical service manual to understand how to start the repair. Compare this to an interactive 3D model of the car’s transmission where the mechanic can visualize the exact location for the repair and interact with the 3D model.</p>
+    <p>These examples show the advantages and power of three-dimensional perspectives. Visualizing three-dimensional data has many benefits such as spatial perception, depth perception, and an ability to better illustrate the clustering and patterns inherent in the dataset. <span>3D visualization</span> is also useful in simulation and modeling applications.</p>
+    <p>Three-dimensional visualization is also used as part of multiple linear regression analysis to view a scatterplot in three dimensions and view the corresponding regression plane (see Machine Learning in Regression Analysis).</p>
+    <p>Python includes several tools and libraries to facilitate 3D visualization and analysis; some tools allow for interactivity such as the ability to zoom in/zoom out, pan, and rotate three-dimensinoal images. Here are some Python modules that support 3D visualization:</p>
+    <ul>
+    <li><a href="https://openstax.org/r/matplotlib2"><span>Matplotlib</span></a> includes facilities for 3D visualization such as <span><code><span>mpl.toolkits.mplot3d</span></code></span>.</li>
+    <li><a href="https://openstax.org/r/plotly"><span>Plotly</span></a> is a library that includes 3D plotting capability, surface plots, and more.</li>
+    <li><a href="https://openstax.org/r/vtk"><span>VTK</span></a> is a library for 3D graphics and image processing (VTK stands for Visualization Toolkit).</li>
+    </ul>
+    <p>To illustrate an example of a 3D scatterplot in Python using <code><span>Matplotlib</span></code>, let’s generate Python code to plot the Seaborn “Iris” data, which can be downloaded from the <a href="https://openstax.org/r/mwaskom1">Seaborn repository</a>. (We used this dataset in What Are Data and Data Science? and Deep Learning and AI Basics as well.) The dataset contains 150 rows of data related to measurements for different varieties of iris flowers, but we will only be using a few rows (see Table 9.7).</p>
+    <div><table><colgroup><col/><col/><col/><col/><col/></colgroup><thead>
+    <tr>
+    <th><strong>Sepal Length</strong></th>
+    <th><strong>Sepal Width</strong></th>
+    <th><strong>Petal Length</strong></th>
+    <th><strong>Petal Width</strong></th>
+    <th><strong>Species of Iris</strong></th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>5.1</td>
+    <td>3.5</td>
+    <td>1.4</td>
+    <td>0.2</td>
+    <td>setosa</td>
+    </tr>
+    <tr>
+    <td>4.9</td>
+    <td>3.0</td>
+    <td>1.4</td>
+    <td>0.2</td>
+    <td>setosa</td>
+    </tr>
+    <tr>
+    <td>6.7</td>
+    <td>3.0</td>
+    <td>5.2</td>
+    <td>2.3</td>
+    <td>virginica</td>
+    </tr>
+    <tr>
+    <td>5.9</td>
+    <td>3.0</td>
+    <td>5.1</td>
+    <td>1.8</td>
+    <td>virginica</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>9.7</span>
+  <span> </span>
+  <span>“Iris” Dataset Excerpt</span>
+</div>
+</div>
+    <p>We will use the <span><code><span>mpl_toolkits.mplot3d</span>()</code></span> function to generate the three-dimensional scatterplot. First, we will read in the “iris” dataset from the <a href="https://openstax.org/r/seabornpydata">Seaborn library</a>. Next, the 3D scatterplot is created using the <span><code><span>fig.add.subplot</span>()</code></span> function. The <span><code><span>ax.scatter</span>()</code></span> function is then used to plot the data points.</p>
+    <p>Here is the Python code:</p>
+    <div><header><h3>
+  <span>Python Code</span>
+</h3></header><section>
+<div>
+    <pre>    <span>import</span> matplotlib.pyplot <span>as</span> plt
+    <span>from</span> mpl_toolkits.mplot3d <span>import</span> Axes3D
+    <span>import</span> seaborn <span>as</span> sns
+    <span>import</span> matplotlib.cm <span>as</span> cm
+    <span>import</span> matplotlib.colors <span>as</span> mcolors
+    <span>from</span> matplotlib.patches <span>import</span> Rectangle
+    
+    <span># Load the iris dataset from Seaborn data repository</span>
+    flower = sns.load_dataset(<span>'iris'</span>)
+    
+    <span># Create a blank figure with a white background</span>
+    fig = plt.figure(figsize=(<span>9</span>, <span>8</span>), facecolor=<span>'white'</span>)
+    
+    <span># Add a subplot to the figure</span>
+    ax = fig.add_subplot(<span>111</span>, projection=<span>'3d'</span>)
+    
+    <span># Set the background color of the axes to white</span>
+    ax.set_facecolor(<span>'white'</span>)
+    
+    <span># Plot data points</span>
+    scatter = ax.scatter(flower[<span>'sepal_length'</span>], flower[<span>'sepal_width'</span>], flower[<span>'petal_length'</span>], 
+                         c=flower[<span>'species'</span>].astype(<span>'category'</span>).cat.codes, cmap=<span>'viridis'</span>, marker=<span>'o'</span>)
+    
+    <span># Set labels and title</span>
+    ax.set_xlabel(<span>'Sepal Length (cm)'</span>)
+    ax.set_ylabel(<span>'Sepal Width (cm)'</span>)
+    ax.set_zlabel(<span>'Petal Length (cm)'</span>)
+    ax.set_title(<span>'3D Scatterplot of Iris Dataset by Species'</span>)
+    
+    <span># Map numerical codes to actual species names</span>
+    species_names = {<span>0</span>: <span>'setosa'</span>, <span>1</span>: <span>'versicolor'</span>, <span>2</span>: <span>'virginica'</span>}
+    
+    <span># Create a ScalarMappable object</span>
+    norm = plt.Normalize(flower[<span>'species'</span>].astype(<span>'category'</span>).cat.codes.<span>min</span>(), 
+                         flower[<span>'species'</span>].astype(<span>'category'</span>).cat.codes.<span>max</span>())
+    sm = plt.cm.ScalarMappable(cmap=<span>'viridis'</span>, norm=norm)
+    sm.set_array([])
+    
+    <span># Create the colorbar and adjust its spacing</span>
+    cbar = plt.colorbar(sm, ticks=[<span>0</span>, <span>1</span>, <span>2</span>], label=<span>'Species'</span>, fraction=<span>0.02</span>, pad=<span>0.1</span>)
+    
+    <span># Adjust colorbar position to increase space between colorbar and plot</span>
+    cbar.ax.tick_params(labelsize=<span>10</span>)  <span># Adjust the colorbar tick label size if needed</span>
+    
+    <span># Adjust figure layout to provide appropriate space around the plot</span>
+    fig.subplots_adjust(left=<span>0.1</span>, right=<span>0.85</span>, top=<span>0.9</span>, bottom=<span>0.1</span>)  <span># Adjust margins as needed</span>
+    
+    <span># Add legend</span>
+    ax.legend(handles=scatter.legend_elements()[<span>0</span>], 
+              labels=[species_names[name] <span>for</span> name <span>in</span> flower[<span>'species'</span>].astype(<span>'category'</span>).cat.codes.unique()], 
+              title=<span>'Species'</span>)
+    
+    plt.show()
+    </pre>
+    <p>The resulting output will look like this:</p>
+    <div><figure>
+    <span><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4450ea82e5a17d9127fa56d3d8faff4c53163b43" alt="A 3D scatter plot of the iris dataset by species showing the relationship between sepal length (cm), sepal width (cm), and petal length (cm) with a color gradient representing species setosa, versicolor, and virginica." loading="lazy" style="max-width:100%;height:auto"/></span>
+    </figure></div>
+    </div></section></div>
+    <div><header/><section><div>
+      <p>Datasets</p>
+    <p><em>Note: The primary datasets referenced in the chapter code may also be <a href="https://openstax.org/r/folders14a">downloaded here</a>.</em></p>
+    </div></section></div>
+    </section>
+    
+    
+    
+    
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/principles-data-science/">Tiếng Việt</a></nav></body></html>

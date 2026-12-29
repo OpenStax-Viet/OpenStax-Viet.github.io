@@ -1,0 +1,820 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên Lý Khoa Học Dữ Liệu — Chương 9 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nguyên Lý Khoa Học Dữ Liệu — Chương 9</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/principles-data-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 9</h2><p>pds-ch09-9-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1GQ-NHSfz0voRRRXXbvLB6EQXrqCGGiO8"></audio><p>pds-ch09-9-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1V3dhkkpaL3yaLe2LWY9s16-VWBBdohYp"></audio><p>pds-ch09-9-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=12BFj78oU8riwWD4igH202knGzfhXQBpa"></audio><p>pds-ch09-9-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=168tCU1zqI3clvd6pS3xU15J2kmuiMLUr"></audio><p>pds-ch09-9-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1007IOfckdZTLR1mMNt7Dh3K0RuTaT_-9"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/73b9f829cb481edb60d10747e7732a6be9f86c1d" alt="A trail in a forest with two individuals seated on three-wheeled mountain bikes using hand cycles. Two more individuals stand by a two-wheeled bike, with a measuring device attached to the wheel." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 9.1 Các kỹ thuật trực quan hóa dữ liệu có thể liên quan đến việc thu thập và phân tích dữ liệu không gian địa lý, chẳng hạn như các phép đo do Cục Công viên Quốc gia thu thập trong Quy trình Đánh giá Đường mòn Hiệu quả Cao (HETAP). (ghi công: sửa đổi từ tác phẩm &quot;Trail Accessibility Assessments&quot; của GlacierNPS/Flickr, Phạm vi công cộng)</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>9.1 Mã hóa dữ liệu đơn biến</li><li>9.2 Mã hóa dữ liệu thay đổi theo thời gian</li><li>9.3 Vẽ biểu đồ các phân phối xác suất</li><li>9.4 Trực quan hóa dữ liệu không gian địa lý và bản đồ nhiệt bằng Python</li><li>9.5 Trực quan hóa dữ liệu đa biến và mạng bằng Python</li></ul>
+<h2>Giới thiệu</h2>
+<p>Trực quan hóa dữ liệu đóng vai trò là một chiến lược hiệu quả để phát hiện các mẫu hình, xu hướng và mối quan hệ bên trong các tập dữ liệu phức tạp. Bằng cách biểu diễn dữ liệu bằng đồ họa, các nhà phân tích có thể suy ra các mối quan hệ, sự phụ thuộc và hành vi ngoại lệ mà nếu không có thể vẫn ẩn trong các con số hoặc bảng thô. Việc khám phá trực quan này không chỉ hỗ trợ hiểu cấu trúc cơ bản của dữ liệu mà còn giúp phát hiện các xu hướng và tương quan và dẫn các nhà khoa học dữ liệu đến các quy trình ra quyết định sáng suốt hơn.</p>
+<p>Trực quan hóa dữ liệu có thể tăng cường giao tiếp và sự hiểu biết trên nhiều đối tượng khác nhau, bao gồm những người ra quyết định trong các tổ chức, khách hàng và các nhà khoa học dữ liệu đồng nghiệp. Thông qua các biểu đồ, đồ thị trực quan và bảng điều khiển tương tác, các hiểu biết phức tạp có thể được truyền đạt theo cách rõ ràng, dễ tiếp cận và tương tác. Trực quan hóa dữ liệu hiệu quả biến đổi dữ liệu thô thành các biểu diễn đồ họa dễ hiểu hơn, điều này sau đó giúp tạo điều kiện và chia sẻ các hiểu biết về các kết luận phân tích. Một nhà khoa học dữ liệu có thể giúp tạo các bài trình bày dữ liệu cho các đội quản lý hoặc những người ra quyết định khác, và các trực quan hóa này đóng vai trò là công cụ hỗ trợ và nâng đỡ việc ra quyết định.</p>
+<p>Ngoài ra, các trực quan hóa dữ liệu là công cụ quan trọng trong việc kiểm tra các mô hình, đánh giá các giả thuyết và tinh chỉnh các phương pháp phân tích. Bằng cách kiểm tra trực quan các đầu ra của mô hình, các nhà khoa học dữ liệu có thể đánh giá độ chính xác và tính vững chắc của các thuật toán dự đoán, xác định các lĩnh vực cần cải thiện, và tinh chỉnh, cải thiện các mô hình của họ một cách lặp đi lặp lại. Các kỹ thuật trực quan hóa như biểu đồ tần suất, biểu đồ chuỗi thời gian, bản đồ nhiệt, biểu đồ phân tán và bản đồ không gian địa lý cung cấp các hiểu biết quan trọng về hiệu suất mô hình và khả năng dự đoán, điều này cho phép các nhà khoa học dữ liệu tinh chỉnh và cải thiện các mô hình với kết quả là độ chính xác dự đoán và độ tin cậy được cải thiện. Trực quan hóa dữ liệu là một thành phần then chốt của vòng đời khoa học dữ liệu và là một công cụ quan trọng được các nhà khoa học dữ liệu và nhà nghiên cứu sử dụng.</p>
+<p>Trong suốt văn bản này, chúng ta đã thảo luận khái niệm trực quan hóa dữ liệu và đã sử dụng công nghệ (chủ yếu là Python) để giúp tạo đầu ra trực quan phù hợp như đồ thị, biểu đồ và bản đồ. Trong Thống kê mô tả: Các đo lường thống kê và phân phối xác suất, chúng ta đã giới thiệu các đồ thị của các phân phối xác suất như phân phối nhị thức và phân phối chuẩn. Sau đó, trong Thống kê suy luận và phân tích hồi quy, chúng ta đã giới thiệu và làm việc với các biểu đồ phân tán cho dữ liệu hai biến. Trong Dự báo chuỗi thời gian, các phương pháp trực quan hóa dữ liệu chuỗi thời gian và các đường xu hướng đã được xem xét. Trong chương này, chúng ta xem xét một số công cụ trực quan hóa cơ bản và mở rộng thảo luận sang các kỹ thuật tiên tiến hơn như bản đồ nhiệt và trực quan hóa dữ liệu không gian địa lý và ba chiều. Báo cáo kết quả sẽ cung cấp các chiến lược để đưa trực quan hóa dữ liệu vào các báo cáo điều hành và tóm tắt điều hành.</p>
+<p>Trong chương này, chúng ta sẽ xem xét các kỹ thuật cơ bản cho trực quan hóa dữ liệu và cung cấp thêm chi tiết về việc tạo biểu đồ đường và các đường xu hướng, có và không có Python. Chúng ta cũng khám phá các kỹ thuật như phân tích dữ liệu không gian địa lý và đa biến có thể tiết lộ các sự phụ thuộc ẩn hoặc các mối quan hệ ẩn quan trọng đối với các nhà nghiên cứu, nhà khoa học dữ liệu và nhà thống kê.</p>
+</div>
+<div>
+<h2>9.1 Mã hóa dữ liệu đơn biến</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>9.1.1 Trực quan hóa dữ liệu với các biểu đồ hộp, biểu đồ tần suất và biểu đồ Pareto được ghi nhãn đúng.</li><li>9.1.2 Sử dụng Python để tạo nhiều trực quan hóa dữ liệu khác nhau cho dữ liệu đơn biến.</li></ul>
+<p>Chúng ta đã thấy dữ liệu có thể bắt nguồn từ các khảo sát, thí nghiệm, cuộc thăm dò, bảng câu hỏi, cảm biến hoặc các nguồn khác. Dữ liệu có thể được biểu diễn như các giá trị số, chẳng hạn như tuổi hoặc lương, hoặc như các danh mục, chẳng hạn như màu tóc, đảng phái chính trị, v.v. Khi dữ liệu được thu thập và tổ chức, một nhà khoa học dữ liệu quan tâm đến việc tạo nhiều trực quan hóa, đồ thị và biểu đồ khác nhau để tạo điều kiện giao tiếp và hỗ trợ phát hiện các xu hướng và mẫu hình.</p>
+<p>Mã hóa văn bản liên quan đến việc chuyển đổi văn bản thành một biểu diễn số cho các thuật toán học máy xử lý (xem Làm sạch và tiền xử lý dữ liệu). Dữ liệu đơn biến bao gồm các quan sát hoặc đo lường trên một đặc điểm hoặc thuộc tính duy nhất, và dữ liệu cần được chuyển đổi ở định dạng có cấu trúc phù hợp cho phân tích và trực quan hóa. Dữ liệu hai biến đề cập đến dữ liệu thu thập trên hai biến (có thể liên quan) chẳng hạn như “số năm kinh nghiệm” và “lương”. Phương pháp trực quan hóa dữ liệu được chọn sẽ phụ thuộc vào việc dữ liệu là đơn biến hay hai biến, như được thảo luận sau trong chương. Ví dụ, biểu đồ hộp có thể được sử dụng để vẽ đồ thị dữ liệu đơn biến, trong khi một biểu đồ phân tán có thể được sử dụng để vẽ đồ thị dữ liệu hai biến.</p>
+<p>Dữ liệu đơn biến có thể được trực quan hóa theo nhiều cách, bao gồm như các biểu đồ cột (hoặc biểu đồ thanh). Biểu đồ cột trình bày dữ liệu phân loại ở dạng tóm tắt dựa trên tần suất hoặc tần suất tương đối. Ví dụ, một quản trị viên trường đại học có thể quan tâm đến việc tạo một biểu đồ cột để cho thấy sự đa dạng địa lý của sinh viên nhập học vào trường trong một học kỳ nhất định.</p>
+<p>Trong mục này, chúng ta thảo luận ba phương pháp trực quan hóa thường được sử dụng — biểu đồ hộp, biểu đồ tần suất và biểu đồ Pareto.</p>
+<h3>Biểu đồ hộp</h3>
+<p>Một biểu đồ hộp hoặc biểu đồ hộp và râu là một đồ thị được sử dụng để hiển thị một phân phối của một tập dữ liệu dựa trên các tứ phân vị, giá trị tối thiểu và tối đa của dữ liệu. Điều này được gọi là tóm tắt năm số, và vì vậy một biểu đồ hộp hiển thị giá trị tối thiểu, Q1Q1 (tứ phân vị thứ nhất), trung vị, Q3Q3 (tứ phân vị thứ ba) và giá trị tối đa của một tập dữ liệu. Lưu ý rằng một biểu đồ hộp có thể được tạo bằng định dạng ngang hoặc định dạng dọc. Một biểu đồ hộp cũng có thể được tạo với nhiều biểu đồ, và điều này hữu ích để so sánh hai hoặc nhiều biến cạnh nhau. Một biểu đồ hộp cũng hữu ích để xác định các giá trị ngoại lệ và điều tra độ lệch của một tập dữ liệu.</p>
+<p>Ví dụ, một quản trị viên nhân sự có thể muốn so sánh lương cho nhân viên nam so với nhân viên nữ và vì vậy tạo hai biểu đồ hộp cạnh nhau cho thấy phân phối lương của nam so với lương của nữ tại công ty. Một ví dụ về biểu đồ hộp cạnh nhau được tạo bằng Python xuất hiện trong Sử dụng Python để tạo biểu đồ hộp.</p>
+<p>Các bước cần thiết để tạo một biểu đồ hộp ngang được đưa ra trong danh sách sau; hãy nhớ rằng thường chúng ta sử dụng một công cụ như Python hoặc Excel để tạo các biểu đồ hộp này.</p>
+<ul><li>Tạo một thang ngang kéo dài từ giá trị tối thiểu đến tối đa của tập dữ liệu.</li><li>Vẽ một hình chữ nhật trên thang số trong đó phía trái của hình chữ nhật được đặt tại tứ phân vị thứ nhất của tập dữ liệu và phía phải của tam giác được đặt tại tứ phân vị thứ ba của tập dữ liệu.</li><li>Vẽ một đường dọc bên trong hình chữ nhật nằm tại trung vị.</li><li>Vẽ một râu sang trái kéo dài từ hình chữ nhật đến vị trí của giá trị tối thiểu. Ngoài ra, vẽ một râu sang phải kéo dài từ hình chữ nhật đến vị trí của giá trị tối đa.</li><li>Một bước tùy chọn là vẽ các giá trị ngoại lệ trên biểu đồ hộp hoặc ở bên trái của râu trái hoặc bên phải của râu phải. (Xem Thống kê mô tả: Các đo lường thống kê và phân phối xác suất để có giải thích thêm liên quan đến việc xác định các giá trị ngoại lệ). Thường, một giá trị ngoại lệ được vẽ bằng một dấu sao hoặc ký hiệu khác trên biểu đồ hộp. Một biểu đồ hộp bao gồm các giá trị ngoại lệ đôi khi được gọi là một biểu đồ hộp đã sửa đổi.</li></ul>
+<p>Lưu ý rằng biểu đồ hộp cũng có thể được tạo ở định dạng dọc; một ví dụ về biểu đồ hộp dọc được tạo bằng Python được cho thấy trong Ví dụ 9.1.</p>
+<p>Biểu đồ hộp cung cấp thông tin quan trọng cho nhà khoa học dữ liệu để hỗ trợ xác định hình dạng của phân phối cho một tập dữ liệu. Sau khi tạo biểu đồ hộp, nhà nghiên cứu có thể trực quan hóa phân phối để xác định hình dạng của nó, liệu có các giá trị ngoại lệ hay không, và nếu bất kỳ độ lệch nào hiện diện.</p>
+<p>Các hướng dẫn sau có thể hữu ích trong việc xác định hình dạng của một phân phối trong một biểu đồ hộp:</p>
+<ul><li>Tính biến thiên: Nhớ lại rằng chiều dài của hộp biểu diễn khoảng tứ phân vị, IQR. Cả IQR và chiều dài của các râu có thể cung cấp thông tin về sự trải rộng và tính biến thiên của dữ liệu. Một hộp hẹp hơn và các râu ngắn hơn chỉ ra tính biến thiên thấp hơn, trong khi một hộp rộng hơn và các râu dài hơn chỉ ra tính biến thiên cao hơn.</li><li>Các giá trị ngoại lệ: Biểu đồ hộp có thể cung cấp một biểu diễn trực quan của các giá trị ngoại lệ trong dữ liệu. Các giá trị ngoại lệ là các điểm dữ liệu có thể được vẽ bên ngoài các râu của biểu đồ hộp. Xác định các giá trị ngoại lệ có thể cung cấp các hiểu biết về các đuôi của phân phối và giúp xác định liệu phân phối có lệch hay không.</li><li>Độ lệch: Biểu đồ hộp có thể giúp xác định độ lệch trong phân phối. Nhớ lại từ Thu thập và chuẩn bị dữ liệu rằng độ lệch đề cập đến sự thiếu đối xứng trong một phân phối dữ liệu. Nếu một râu (râu trái hoặc phải) dài hơn râu kia, nó chỉ ra độ lệch về phía đó. Ví dụ, nếu râu trái dài hơn, phân phối có thể lệch trái, trong khi nếu râu phải dài hơn, phân phối có thể lệch phải.</li><li>Tính đối xứng: Tính đối xứng của phân phối có thể được xác định bằng cách kiểm tra vị trí của đường trung vị (đường bên trong hình chữ nhật). Nếu đường trung vị gần một đầu của hộp hơn, phân phối có thể lệch theo hướng đó. Nếu đường trung vị được đặt gần trung tâm của hộp, phân phối có khả năng đối xứng.</li></ul>
+<h3>Sử dụng Python để tạo biểu đồ hộp</h3>
+<p>Để hỗ trợ trực quan hóa dữ liệu, Python bao gồm nhiều khả năng vẽ đồ thị tích hợp trong một gói gọi là Matplotlib, chúng ta lần đầu giới thiệu trong Kiến thức cơ bản Python cho khoa học dữ liệu.</p>
+<p>Matplotlib là một thư viện chứa nhiều thói quen vẽ khác nhau được sử dụng để tạo các trực quan hóa và đồ thị chất lượng cao để tạo các trực quan hóa và biểu đồ cho khám phá, phân tích và trình bày dữ liệu. Matplotlib chứa các hàm như bar, plot, boxplot và scatter có thể được sử dụng để tạo các biểu đồ cột, đồ thị chuỗi thời gian, biểu đồ hộp và biểu đồ phân tán, tương ứng. Chúng ta đã thấy gói này được sử dụng như thế nào để tạo nhiều trực quan hóa khác nhau, bao gồm các biểu đồ phân tán (trong Thống kê suy luận và phân tích hồi quy), các đồ thị chuỗi thời gian (trong Dự báo chuỗi thời gian, và các kết quả phân cụm (trong Ra quyết định bằng các kiến thức cơ bản về học máy). Ở đây chúng ta sẽ cho thấy cách nó có thể được sử dụng để tạo biểu đồ hộp, biểu đồ tần suất và biểu đồ Pareto.</p>
+<p>Lệnh Python sau sẽ nhập thư viện này và ghi nhãn nó là plt trong mã Python:</p>
+<pre>import matplotlib.pyplot as plt</pre>
+<h3>Lệnh nhập</h3>
+<p>Các lệnh nhập cho phép người dùng tạo một tham chiếu rút gọn đến lệnh, vì vậy trong ví dụ trước, tham chiếu rút gọn plt có thể được sử dụng để đề cập đến gói Matplotlib.</p>
+<p>Khi lệnh nhập được thực thi, một biểu đồ hộp có thể được tạo trong Python bằng cú pháp sau:</p>
+<pre>plt.boxplot([minimum, q1, median, q3, maximum], vert=False, labels = [‘specific label’], widths = 0.1)</pre>
+<p>Tham số vert kiểm soát liệu biểu đồ hộp được hiển thị ở định dạng dọc hay định dạng ngang.</p>
+<p>Tham số labels chỉ định một nhãn được đặt bên cạnh biểu đồ hộp.</p>
+<p>Tham số widths chỉ định chiều rộng của hình chữ nhật.</p>
+<p>Xét một quản lý nhân sự thu thập dữ liệu lương sau cho một mẫu nhân viên tại một công ty (dữ liệu theo đô la Hoa Kỳ):</p>
+<p>42000, 43500, 47900, 52375, 54000, 56125, 58350, 62429, 65000, 71325, 79428, 85984, 92000, 101860, 119432, 139450, 140000</p>
+<p>Sau đây là tóm tắt năm số cho tập dữ liệu này và biểu đồ hộp tương ứng cho thấy phân phối lương tại một công ty (tham khảo Thống kê mô tả: Các đo lường thống kê và phân phối xác suất để biết chi tiết về cách tính trung vị và các tứ phân vị của một tập dữ liệu):</p>
+<p>Tóm tắt năm số cho lương tại một công ty:</p>
+<p>Mã Python sau sẽ tạo biểu đồ hộp lương ở định dạng ngang.</p>
+<h3>Mã Python</h3>
+<pre>    # import matplotlib 
+    
+    import matplotlib.pyplot as plt
+    import matplotlib.ticker as ticker 
+
+    # Given values for the five-number summary
+    minimum = 42000
+    q1 = 54000
+    median = 65000
+    q3 = 92000
+    maximum = 140000
+    # Define a function to format the ticks with commas as thousands separators
+    def format_ticks(value, tick_number):
+        return f&#x27;{value:,.0f}&#x27;
+    
+    # Create a boxplot using the given values
+    plt.boxplot([[minimum, q1, median, q3, maximum]], vert=False, labels=[&#x27;Salaries&#x27;], widths=0.1)
+    
+    # Add labels and title
+    plt.xlabel(&#x27;Salaries of Employees at ABC Corporation&#x27;)
+    plt.title(&#x27;Boxplot Showing Distribution of Salaries ($)&#x27;)
+    
+    # Apply the custom formatter to the x-axis
+    plt.gca().xaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/872cc04d86f536a81cad265698e5259d672ce855" alt="Boxplot showing the distribution of salaries at ABC Corporation. The minimum salary is $40,000, the first quartile (Q1) is $54,000, the median is $65,000, the third quartile (Q3) is $92,000, and the maximum salary is $140,000." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý trong biểu đồ hộp trên cạnh trái và cạnh phải của hình chữ nhật biểu diễn tứ phân vị thứ nhất và tứ phân vị thứ ba, tương ứng. Nhớ lại từ Các đo lường vị trí rằng khoảng tứ phân vị (IQR) được tính là tứ phân vị thứ ba trừ tứ phân vị thứ nhất, và vì vậy IQR được biểu diễn bởi chiều rộng của hình chữ nhật được cho thấy trong biểu đồ hộp. Trong ví dụ này, tứ phân vị thứ nhất là $54,000 và tứ phân vị thứ ba là $92,000, và IQR vì vậy là $92,000−$54,000$92,000−$54,000, là $38,000.Đường dọc được cho thấy bên trong hình chữ nhật chỉ ra trung vị, và trong ví dụ này, lương trung vị là $65,000. Cuối cùng, râu ở phía trái của biểu đồ hộp chỉ ra giá trị tối thiểu của tập dữ liệu và râu ở phía phải của biểu đồ hộp biểu diễn giá trị tối đa của tập dữ liệu. Trong ví dụ này, lương tối thiểu tại công ty là $42,000 và lương tối đa là $140,000.</p>
+<p>Lưu ý từ biểu đồ hộp rằng đường dọc bên trong hộp không ở trung tâm bên trong hình chữ nhật; điều này chỉ ra phân phối không đối xứng. Ngoài ra, lưu ý rằng râu ở phía phải của hình chữ nhật kéo dài từ Q3Q3 đến giá trị tối đa dài hơn râu ở phía trái của hình chữ nhật kéo dài từ Q1Q1 đến giá trị tối thiểu; điều này đưa ra một chỉ báo về một phân phối lệch (lệch phải).</p>
+<p>Ví dụ 9.1 cung cấp một ví dụ về điều này, sử dụng cùng lệnh Python để tạo một biểu đồ hộp ở định dạng dọc.</p>
+<h3>Ví dụ 9.1</h3>
+<h4>Bài toán</h4>
+<p>Tạo mã Python để tạo một biểu đồ hộp ở định dạng dọc cho độ tuổi của các cầu thủ bóng chày Major League dựa trên tập dữ liệu sau: SOCR-small.csv, được cung cấp trong Bảng 9.1. (Tập dữ liệu này ban đầu được giới thiệu trong Dữ liệu và khoa học dữ liệu là gì?.)</p>
+<table><tr><td>Tên</td><td>Đội</td><td>Vị trí</td><td>Chiều cao (Inch)</td><td>Cân nặng (Pound)</td><td>Tuổi (Năm)</td></tr><tr><td>Paul_McAnulty</td><td>SD</td><td>Outfielder</td><td>70</td><td>220</td><td>26.01</td></tr><tr><td>Terrmel_Sledge</td><td>SD</td><td>Outfielder</td><td>72</td><td>185</td><td>29.95</td></tr><tr><td>Jack_Cust</td><td>SD</td><td>Outfielder</td><td>73</td><td>231</td><td>28.12</td></tr><tr><td>Jose_Cruz_Jr.</td><td>SD</td><td>Outfielder</td><td>72</td><td>210</td><td>32.87</td></tr><tr><td>Russell_Branyan</td><td>SD</td><td>Outfielder</td><td>75</td><td>195</td><td>31.2</td></tr><tr><td>Mike_Cameron</td><td>SD</td><td>Outfielder</td><td>74</td><td>200</td><td>34.14</td></tr><tr><td>Brian_Giles</td><td>SD</td><td>Outfielder</td><td>70</td><td>205</td><td>36.11</td></tr><tr><td>Mike_Thompson</td><td>SD</td><td>Pitcher</td><td>76</td><td>200</td><td>26.31</td></tr><tr><td>Clay_Hensley</td><td>SD</td><td>Pitcher</td><td>71</td><td>190</td><td>27.50</td></tr><tr><td>Chris_Young</td><td>SD</td><td>Pitcher</td><td>82</td><td>250</td><td>27.77</td></tr><tr><td>Greg_Maddux</td><td>SD</td><td>Pitcher</td><td>72</td><td>185</td><td>40.88</td></tr><tr><td>Jake_Peavy</td><td>SD</td><td>Pitcher</td><td>73</td><td>180</td><td>25.75</td></tr></table>
+<h4>Lời giải</h4>
+<p>Đây là mã Python để tạo một biểu đồ hộp dọc cho độ tuổi của một mẫu cầu thủ bóng chày. (Lưu ý: Để tạo một biểu đồ hộp bằng định dạng dọc, đặt tham số vert là TRUE.)</p>
+<h3>Mã Python</h3>
+<pre>    import matplotlib.pyplot as plt
+    
+    # Sample data
+    ages = [26.01, 29.95, 28.12, 32.87, 31.2, 34.14, 36.11, 26.31, 27.5, 27.77, 40.88, 25.75]
+    
+    # Creating the boxplot
+    plt.boxplot(ages, vert=&quot;TRUE&quot;)
+    
+    # Adding title and labels
+    plt.title(&#x27;Vertical Boxplot for Ages of Major League Baseball Players&#x27;)
+    plt.ylabel(&#x27;Ages&#x27;)
+    
+    # Display the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c59775e2bb10c37147727bf6ed3e53f7591a8505" alt="A vertical boxplot labeled as showing ages of major league baseball players. The Y axis is 26 to 40. The plot shows a median age of 29, with most players falling between the ages of 28 and 32.The whisker running vertically from the top of the rectangle is longer than the whisker running vertically from the bottom of the rectangle, indicating a right-skewed distribution." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý trong biểu đồ hộp, đường ngang biểu diễn trung vị không ở trung tâm bên trong hình chữ nhật, điều này chỉ ra phân phối không đối xứng. Ngoài ra, lưu ý râu chạy dọc từ đỉnh của hình chữ nhật dài hơn râu chạy dọc từ đáy của hình chữ nhật, và điều này đưa ra một chỉ báo về một phân phối lệch (lệch phải).</p>
+<p>Ví dụ sau minh họa việc tạo một biểu đồ hộp cạnh nhau bằng Python.</p>
+<h3>Ví dụ 9.2</h3>
+<h4>Bài toán</h4>
+<p>Một nhân viên bất động sản muốn so sánh phân phối giá nhà ở San Francisco, California, so với San Jose, California. Nhân viên thu thập dữ liệu cho một mẫu nhà bán gần đây như sau (giá nhà theo $1000 Hoa Kỳ).</p>
+<p>Giá nhà San Francisco:</p>
+<p>1250, 1050, 972, 1479, 1550, 1000, 1499, 1140, 1388, 1050, 1465</p>
+<p>Giá nhà San Jose:</p>
+<p>615, 712, 879, 992, 1125, 1300, 1305, 1322, 1498, 1510, 1623</p>
+<h4>Lời giải</h4>
+<p>Mã Python trong ví dụ này sử dụng thói quen boxplot, là một phần của thư viện Matplotlib:</p>
+<h3>Mã Python</h3>
+<pre>    import matplotlib.pyplot as plt
+    import matplotlib.ticker as ticker
+    
+    # Housing prices for two cities (data in thousands)
+    SanFran_prices = [1250, 1050, 972, 1479, 1550, 1000, 1499, 1140, 1388, 1050, 1465]
+    SanJose_prices = [615, 712, 879, 992, 1125, 1300, 1305, 1322, 1498, 1510, 1623]
+    
+    # Put data into an array
+    home_prices = [SanFran_prices, SanJose_prices]
+    
+    # Create the figure and axis
+    fig, ax = plt.subplots()
+    
+    # Create the boxplot using boxplot routine
+    ax.boxplot(home_prices, labels=[&#x27;San Francisco Home Prices&#x27;, &#x27;San Jose Home Prices&#x27;])
+    
+    # Add titles and labels
+    plt.title(&#x27;Side-by-Side Boxplots Comparing Housing Prices for San Francisco and San Jose&#x27;)
+    plt.ylabel(&#x27;Home Prices (in Thousands)&#x27;)
+    
+    # Define a function to format the ticks for the y-axis to include dollar signs
+    def format_ticks(value, tick_number):
+        return f&#x27;${value:,.0f}&#x27;
+    
+    # Apply the custom formatter to the y-axis
+    ax.yaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    ax.set_ylabel(&#x27;Home Prices (in Thousands)&#x27;)
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8287817b61bdd54d92c28cbb6b61ddeeccb99306" alt="Side-by-side boxplots comparing median home prices in San Francisco and San Jose. San Francisco home prices range from approximately $900,000 to $1,500,000 with a median price around $1,200,000. San Jose home prices range from approximately $600,000 to $1,600,000 with a median price around $1,300,000. San Jose has a wider price range with higher outliers." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý trong biểu đồ hộp cho giá nhà San Franscico, phân phối dường như đối xứng, và giá nhà trung vị dường như khoảng $1,250. Giá nhà trung vị cho San Jose dường như khoảng $1,200. Biểu đồ hộp cho giá nhà San Jose chỉ ra sự phân tán nhiều hơn so với biểu đồ hộp cho giá nhà San Francisco.</p>
+<h3>Biểu đồ tần suất</h3>
+<p>Một biểu đồ tần suất là một biểu diễn đồ họa của phân phối dữ liệu số. Biểu đồ tần suất đặc biệt hữu ích để hiển thị phân phối của dữ liệu liên tục; chúng cung cấp trực quan hóa của một bảng phân phối tần suất (hoặc tần suất tương đối).</p>
+<p>Ví dụ, Hình 9.2 hiển thị phân phối chiều cao (theo inch đến nửa inch gần nhất) của 100 cầu thủ bóng đá nam bán chuyên nghiệp. Trong biểu đồ tần suất này, chiều cao được vẽ trên trục ngang và tần suất tương đối xuất hiện được đăng trên trục dọc. Lưu ý cột cao nhất trong biểu đồ tần suất tương ứng với chiều cao giữa 65.95 và 67.95 inch.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1e589e820dbbb0dd7e27b9cfb73eea0fe966bee5" alt="A histogram displaying the distribution of heights (in inches to the nearest half inch) of 100 male semiprofessional soccer players. The X axis is labeled heights and ranges from 59.95 to 75.95. The Y axis is labeled relative frequency and ranges from 0 to 0.4. The tallest bar (0.4) corresponds to heights between 65.95 and 67.95 inches." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 9.2 Biểu đồ tần suất hiển thị phân phối chiều cao (theo inch đến nửa inch gần nhất) của 100 cầu thủ bóng đá nam bán chuyên nghiệp</figcaption></figure>
+<p>Biểu đồ tần suất được sử dụng rộng rãi trong phân tích dữ liệu khám phá và thống kê mô tả để thu được các hiểu biết về phân phối dữ liệu số, xác định các mẫu hình, phát hiện các giá trị ngoại lệ và thực hiện các so sánh giữa các tập dữ liệu khác nhau.</p>
+<p>Một biểu đồ tần suất tương tự một biểu đồ cột ngoại trừ một biểu đồ tần suất sẽ không có bất kỳ khoảng trống nào giữa các cột trong khi một biểu đồ cột thường có các khoảng trống giữa các cột. Một biểu đồ tần suất được xây dựng như một loạt các khoảng liên tục trong đó chiều cao của mỗi cột biểu diễn một tần suất hoặc số lượng các điểm dữ liệu rơi vào mỗi khoảng. Trục dọc trong một biểu đồ tần suất thường là tần suất (số lượng) hoặc tần suất tương đối. và trục ngang dựa trên các khoảng cụ thể cho dữ liệu (gọi là các ngăn).</p>
+<p>Phạm vi giá trị trong tập dữ liệu được chia thành các khoảng, còn được gọi là các ngăn. Các ngăn này thường có chiều rộng bằng nhau và được tạo sau khi kiểm tra giá trị tối thiểu và tối đa của một tập dữ liệu. Không có quy tắc tiêu chuẩn về số ngăn nên được sử dụng, nhưng một quy tắc kinh nghiệm là thiết lập số ngăn xấp xỉ căn bậc hai của số điểm dữ liệu. Ví dụ, nếu có 500 giá trị dữ liệu, thì một nhà nghiên cứu có thể quyết định sử dụng khoảng 22 ngăn để tổ chức dữ liệu. Nói chung, tập dữ liệu càng lớn, càng nhiều ngăn được sử dụng. Một nhà khoa học dữ liệu nên thử nghiệm với các số ngăn khác nhau và sau đó xác định liệu biểu đồ tần suất kết quả có cung cấp một trực quan hóa hợp lý để biểu diễn phân phối của biến hay không.</p>
+<p>Chiều rộng của mỗi ngăn có thể được xác định bằng một công thức đơn giản dựa trên giá trị tối đa và tối thiểu của tập dữ liệu:</p>
+<p>Giống biểu đồ hộp, một biểu đồ tần suất có thể cung cấp một tóm tắt trực quan về phân phối của dữ liệu, bao gồm thông tin về xu hướng trung tâm, sự trải rộng, độ lệch và sự hiện diện của các giá trị ngoại lệ.</p>
+<p>Hình dạng của một biểu đồ tần suất có thể cung cấp các đặc điểm của phân phối dữ liệu cơ bản. Nếu biểu đồ tần suất cho thấy chiều cao của các cột trong đó cột cao nhất ở trung tâm của biểu đồ tần suất và các cột giảm chiều cao sang trái và phải của trung tâm, đây là một chỉ báo về một phân phối hình chuông — còn gọi là một phân phối chuẩn (xem Hình 9.3).</p>
+<p>Nếu biểu đồ tần suất cho thấy các cột cao hơn ở phía trái hoặc các cột cao hơn ở phía phải, điều này chỉ ra một phân phối lệch. Các cột cao hơn ở phía trái ngụ ý một đuôi dài hơn ở phía phải của biểu đồ tần suất, điều này sau đó chỉ ra một phân phối lệch phải, trong khi các cột cao hơn ở phía phải của biểu đồ tần suất ngụ ý một đuôi dài hơn ở phía trái của biểu đồ tần suất, điều này sau đó chỉ ra một phân phối lệch trái.</p>
+<p>Các ví dụ về các phân phối lệch được cho thấy trong Hình 9.4 và Hình 9.5.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/215d18a42d7b09c01c28b139f58414e45f070fee" alt="A bell-shaped histogram with an X axis from 4 to 10 representing a normal distribution. The data is concentrated between 6 and 8 with the highest bar in the center at 7." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 9.3 Biểu đồ tần suất hình chuông</figcaption></figure>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6b54d05cdef42d1559b606c5bd4344f8ba304003" alt="A histogram showing a skewed left distribution. The X axis ranges from 4 to 8 and the highest bars are on the right side." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 9.4 Biểu đồ tần suất lệch trái</figcaption></figure>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ff3fafedb2a04e3a4747d61340615e52eb830299" alt="A histogram showing a skewed right distribution. The X axis ranges from 6 to 10 and the highest bars are on the left side." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 9.5 Biểu đồ tần suất lệch phải</figcaption></figure>
+<h3>Khám phá thêm</h3>
+<h4>Xác định một phân phối lệch hoặc đối xứng bằng trung bình và trung vị</h4>
+<p>Một phương pháp khác để xác định các phân phối lệch so với hình chuông (đối xứng) là thông qua việc sử dụng trung bình và trung vị. Trong một phân phối đối xứng, chúng ta kỳ vọng trung bình và trung vị xấp xỉ như nhau. Trong một phân phối lệch phải, trung bình thường lớn hơn trung vị. Trong một phân phối lệch trái, trung bình thường nhỏ hơn trung vị. Trang web Briefed by Data này cung cấp các hoạt hình và thêm chi tiết về các hình dạng phân phối, bao gồm các ví dụ về các phân phối lệch.</p>
+<p>Một biểu đồ tần suất với nhiều đỉnh chỉ ra một phân phối hai đỉnh hoặc nhiều đỉnh — điều này chỉ ra khả năng có các quần thể con bên trong tập dữ liệu.</p>
+<p>Một biểu đồ tần suất cho thấy các cột đều ở cùng chiều cao xấp xỉ chỉ ra một phân phối đồng đều, trong đó các điểm dữ liệu được phân phối đều trên phạm vi giá trị.</p>
+<p>Để tạo một biểu đồ tần suất, tuân theo các bước này:</p>
+<ul><li>Quyết định số ngăn.</li><li>Tính chiều rộng của mỗi ngăn.</li><li>Thiết lập một bảng phân phối tần suất với hai cột: cột đầu tiên cho thấy khoảng cho mỗi ngăn và cột thứ hai là tần suất cho khoảng đó, là số lượng giá trị dữ liệu rơi vào khoảng đã cho cho mỗi hàng trong bảng.</li><li>Tạo biểu đồ tần suất bằng cách vẽ các khoảng ngăn trên trục x và tạo các cột mà chiều cao của chúng được xác định bởi tần suất cho mỗi hàng trong bảng.</li></ul>
+<h3>Sử dụng Python để tạo biểu đồ tần suất</h3>
+<p>Thường, biểu đồ tần suất được tạo bằng một hình thức công nghệ nào đó. Python bao gồm một hàm gọi là hist() như một phần của thư viện Matplotlib để tạo biểu đồ tần suất, như được chứng minh trong Ví dụ 9.3.</p>
+<h3>Ví dụ 9.3</h3>
+<h4>Bài toán</h4>
+<p>Một quản lý doanh nghiệp đang phân tích dữ liệu bán hàng hàng tháng sau cho 30 nhân viên bán hàng (với số tiền bán hàng theo đô la Hoa Kỳ):</p>
+<p>4969, 4092, 2277, 4381, 3675, 6134, 4490, 6381, 6849, 3134, 7174, 2809, 6057, 7501, 4745, 3415, 2174, 4570, 5957, 5999, 3452, 3390, 3872, 4491, 4670, 5288, 5210, 5934, 6832, 4933</p>
+<p>Tạo một biểu đồ tần suất bằng Python cho dữ liệu này và bình luận về hình dạng của phân phối. Sử dụng 5 ngăn cho biểu đồ tần suất.</p>
+<h4>Lời giải</h4>
+<p>Hàm hist(), là một phần của thư viện Matplotlib, có thể được sử dụng để tạo biểu đồ tần suất.</p>
+<p>Chương trình Python sử dụng hàm plot.hist(), và mảng dữ liệu được chỉ định cũng như số ngăn.</p>
+<h3>Mã Python</h3>
+<pre> 
+    import matplotlib.pyplot as plt
+    import matplotlib.ticker as ticker
+    
+    # Define a function to format the ticks with commas as thousands separators
+    def format_ticks(value, tick_number):
+        return f&#x27;{value:,.0f}&#x27;
+    
+    
+    # Dataset of sales amounts
+    sales = [4969, 4092, 2277, 4381, 3675, 6134, 4490, 6381, 6849, 3134, 7174, 2809, 6057, 7501, 4745, 3415, 2174, 4570, 5957, 5999, 3452, 3390, 3872, 4491, 4670, 5288, 5210, 5934, 6832, 4933]
+    
+    # Create histogram
+    # specify 5 bins to be used when creating the histogram
+    plt.hist(sales, bins=5, color=&#x27;blue&#x27;, edgecolor=&#x27;black&#x27;)
+    
+    # Add labels and title
+    plt.xlabel(&#x27;Sales Amounts ($)&#x27;)
+    plt.ylabel(&#x27;Frequency&#x27;)
+    plt.title(&#x27;Histogram of Sales &#x27;)
+    
+    # Display the histogram
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a156753e37fa1c9d3dc780dd52a7329184da312b" alt="A bell-shaped histogram labeled histogram of sales. The X axis is labeled Sales Amounts ($) and ranges from 2,000 to 7,000. The Y axis is labeled Frequency and ranges from 0 to 10. There is a normal distribution with the highest bar in the center at 5,000." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý rằng hình dạng của biểu đồ tần suất dường như hình chuông và đối xứng, ở chỗ cột cao nhất ở trung tâm của biểu đồ tần suất và các cột giảm chiều cao sang trái và phải của trung tâm.</p>
+<h3>Biểu đồ Pareto</h3>
+<p>Một biểu đồ Pareto là một biểu đồ cột cho dữ liệu phân loại trong đó các cột cao hơn ở phía trái của biểu đồ và các cột được đặt theo chiều cao giảm dần từ phía trái của biểu đồ sang phía phải của biểu đồ.</p>
+<p>Một biểu đồ Pareto độc đáo ở chỗ nó kết hợp cả biểu đồ cột và đường để biểu diễn dữ liệu theo thứ tự giảm dần của tần suất hoặc tầm quan trọng, cùng với tỷ lệ phần trăm tích lũy của tổng số. Biểu đồ được đặt tên theo Vilfredo Pareto, một nhà kinh tế học người Ý đã xác định quy tắc 80/20, nêu rằng khoảng 80% tác động đến từ 20% nguyên nhân. Loại biểu đồ này thường được sử dụng trong các nỗ lực cải thiện chất lượng trong đó một nhà nghiên cứu muốn nhanh chóng xác định các đóng góp chính cho một vấn đề.</p>
+<p>Khi tạo một biểu đồ Pareto, hai thang dọc thường được sử dụng. Thang dọc trái dựa trên tần suất, trong khi thang dọc phải dựa trên tỷ lệ phần trăm tích lũy. Thang dọc trái tương ứng với biểu đồ cột và các cột sau đó được định hướng theo thứ tự giảm dần theo tần suất, vì vậy chiều cao của các cột sẽ giảm từ trái sang phải. Thang dọc phải được sử dụng để cho thấy tần suất tích lũy cho các danh mục khác nhau và tương ứng với biểu đồ đường trên đồ thị. Biểu đồ đường cho phép người đọc nhanh chóng xác định danh mục nào đóng góp đáng kể vào tỷ lệ phần trăm tổng thể. Ví dụ, biểu đồ đường làm cho việc xác định danh mục nào tạo thành 80% tần suất tích lũy dễ dàng hơn, như được cho thấy trong Ví dụ 9.4.</p>
+<h3>Ví dụ 9.4</h3>
+<h4>Bài toán</h4>
+<p>Một kỹ sư sản xuất quan tâm đến việc phân tích mức độ lỗi cao trên một dây chuyền sản xuất điện thoại thông minh và thu thập dữ liệu lỗi sau trong khoảng thời gian một tháng (xem Bảng 9.2).</p>
+<table><tr><td>Danh mục lỗi</td><td>Tần suất (Số lỗi)</td></tr><tr><td>Màn hình nứt</td><td>1348</td></tr><tr><td>Nút nguồn không hoạt động</td><td>739</td></tr><tr><td>Vết xước trên vỏ</td><td>1543</td></tr><tr><td>Không sạc</td><td>1410</td></tr><tr><td>Điều khiển âm lượng không hoạt động</td><td>595</td></tr></table>
+<p>Tạo một biểu đồ Pareto cho các danh mục lỗi này bằng Python.</p>
+<h4>Lời giải</h4>
+<p>Chúng ta có thể sử dụng pandas để tạo một DataFrame lưu trữ các danh mục lỗi và số lỗi. Sau đó chúng ta sẽ tính các tỷ lệ phần trăm tần suất tích lũy để hiển thị trên biểu đồ Pareto.</p>
+<p>DataFrame được sắp xếp theo thứ tự giảm dần của số lỗi. Tỷ lệ phần trăm tích lũy được tính bằng hàm cusum() của Python.</p>
+<p>Tham chiếu đến ax1 là trục y chính cho tần suất (tức là trục y bên trái). Tham chiếu đến ax2 là trục y, sẽ vẽ tần suất tích lũy (trục y bên phải). Tham chiếu đến hàm twinx là một phương pháp trong matplotlib cho phép hai thang trục y chia sẻ cùng trục x.</p>
+<h3>Mã Python</h3>
+<pre>    import pandas as pd
+    import matplotlib.pyplot as plt
+    
+    # Manufacturing data results for one-month time period
+    data = {
+        &#x27;Failure_Category&#x27;: [&#x27;Cracked Screen&#x27;, &#x27;Power Button&#x27;, &#x27;Scratches&#x27;, &#x27;Does Not Charge&#x27;, &#x27;Volume Controls&#x27;],
+        &#x27;Frequency&#x27;: [1348, 739, 1543, 1410, 595]
+    }
+    
+    # Create a DataFrame from the data
+    df = pd.DataFrame(data)
+    
+    # Sort the DataFrame in descending order based on the frequency
+    df_sorted = df.sort_values(by=&#x27;Frequency&#x27;, ascending=False)
+    
+    # Calculate the cumulative percentage
+    df_sorted[&#x27;Cumulative Percentage&#x27;] = (df_sorted[&#x27;Frequency&#x27;].cumsum() / df_sorted[&#x27;Frequency&#x27;].sum()) * 100
+    
+    # Create the Pareto chart
+    fig, ax1 = plt.subplots()
+    
+    # Plot the bars in descending order
+    ax1.bar(df_sorted[&#x27;Failure_Category&#x27;], df_sorted[&#x27;Frequency&#x27;])
+    ax1.set_ylabel(&#x27;Frequency&#x27;)
+    
+    # Plot the cumulative frequency line chart
+    ax2 = ax1.twinx()
+    ax2.plot(df_sorted[&#x27;Failure_Category&#x27;], df_sorted[&#x27;Cumulative Percentage&#x27;], color=&#x27;blue&#x27;, marker=&#x27;o&#x27;)
+    ax2.set_ylabel(&#x27;Cumulative Percentage (%)&#x27;)
+    
+    # Set x-axis labels
+    ax1.set_xticklabels(df_sorted[&#x27;Failure_Category&#x27;], rotation=45, ha=&#x27;right&#x27;)
+    
+    # Title
+    plt.title(&#x27;Pareto Chart of Smartphone Manufacturing Defects&#x27;)
+    
+    # Show the plot
+    plt.show()	
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0c03e5c08d91f85b0f4018f5f7d43bcbd101dd38" alt="A pareto chart of smartphone manufacturing defects. The X axis has options for &#xE2;&#x80;&#x9C;Scratches,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;Does not charge,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;Cracked Screen,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;Power Button&#xE2;&#x80;&#x9D; and &#xE2;&#x80;&#x9C;Volume Controls.&#xE2;&#x80;&#x9D; The Y axis has frequency ranging from 0 to 1,600. A line chart overlays the bars, showing the cumulative percentage of defects. The chart reveals that these five defect types account for 100% of the recorded defects." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý trong biểu đồ đầu ra Pareto rằng ba cột ở phía trái nhất chiếm khoảng 75% mức độ lỗi tổng thể, vì vậy một kỹ sư chất lượng có thể nhanh chóng xác định ba danh mục “Scratches”, “Does Not Charge” và “Cracked Screen” chiếm đa số các lỗi và sau đó sẽ là các lỗi cần tập trung cho các nỗ lực cải thiện chất lượng.</p>
+<p>Theo biểu đồ Pareto được tạo, ba danh mục lỗi “Scratches”, “Does Not Charge” và “Cracked Screen” là các đóng góp chính cho mức độ lỗi và nên được điều tra với ưu tiên cao hơn. Hai danh mục lỗi “Power Button” và “Volume Controls” không phải là các đóng góp chính và nên được điều tra với ưu tiên thấp hơn.</p>
+</div>
+<div>
+<h2>9.2 Mã hóa dữ liệu thay đổi theo thời gian</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>9.2.1 Tạo và diễn giải các đồ thị được ghi nhãn để xác định trực quan các xu hướng trong dữ liệu theo thời gian.</li><li>9.2.2 Sử dụng Python để tạo nhiều trực quan hóa dữ liệu khác nhau cho dữ liệu chuỗi thời gian.</li></ul>
+<p>Các nhà nghiên cứu thường quan tâm đến việc phân tích và diễn giải dữ liệu theo thời gian. Nhớ lại từ Dự báo chuỗi thời gian rằng bất kỳ tập dữ liệu nào gồm các đo lường số của cùng một biến được thu thập và tổ chức theo các khoảng thời gian đều đặn có thể được coi là dữ liệu chuỗi thời gian. Một đồ thị chuỗi thời gian cho phép các nhà khoa học dữ liệu xác định trực quan các xu hướng trong dữ liệu theo thời gian. Ví dụ, một quản trị viên trường đại học rất quan tâm đến việc theo dõi dữ liệu nhập học từ học kỳ này sang học kỳ khác. Một quản lý tiếp thị quan tâm đến việc theo dõi doanh thu hàng quý cho một doanh nghiệp. Một nhà đầu tư có thể quan tâm đến việc theo dõi giá cổ phiếu hàng tháng.</p>
+<p>Trong nhiều trường hợp, một đồ thị chuỗi thời gian có thể tiết lộ các mẫu hình mùa vụ đến các chu kỳ, là thông tin quan trọng để giúp hướng dẫn nhiều quyết định kinh doanh, chẳng hạn như lập kế hoạch các chiến dịch tiếp thị hoặc đặt mức tồn kho tối ưu. Các đồ thị chuỗi thời gian cũng cung cấp dữ liệu quan trọng cho các phương pháp dự báo, cố gắng dự đoán các xu hướng tương lai dựa trên dữ liệu quá khứ.</p>
+<p>Tham khảo Các ví dụ về dữ liệu chuỗi thời gian để biết các kiến thức cơ bản về trực quan hóa dữ liệu chuỗi thời gian trong Excel và Python. Đường xu hướng và thành phần xu hướng-chu kỳ khám phá trực quan hóa của một đường xu hướng. Ở đây chúng ta sẽ khám phá các biểu đồ đường, đường xu hướng và việc sử dụng Python cho trực quan hóa dữ liệu chuỗi thời gian chi tiết hơn.</p>
+<h3>Biểu đồ đường và đường xu hướng</h3>
+<p>Một đồ thị chuỗi thời gian được sử dụng trong nhiều lĩnh vực như tài chính, chăm sóc sức khỏe, kinh tế, v.v. để trực quan hóa các đo lường dữ liệu theo thời gian. Để xây dựng một đồ thị chuỗi thời gian, trục ngang được sử dụng để vẽ các gia số thời gian, và trục dọc được sử dụng để vẽ các giá trị của biến chúng ta đang đo, chẳng hạn như doanh thu, nhập học, mức tồn kho, v.v. Bằng cách làm điều này, chúng ta làm cho mỗi điểm trên đồ thị tương ứng với một điểm thời gian và một lượng đo được. Các điểm trên đồ thị thường được kết nối bằng các đường thẳng theo thứ tự chúng xảy ra. Khi biểu đồ được tạo, một nhà nghiên cứu có thể xác định các xu hướng hoặc mẫu hình trong dữ liệu để giúp hướng dẫn việc ra quyết định.</p>
+<h3>Ví dụ 9.5</h3>
+<h4>Bài toán</h4>
+<p>Dữ liệu sau vẽ đồ thị nhập học tại một trường cao đẳng cộng đồng trong khoảng thời gian tám năm. Tạo một đồ thị chuỗi thời gian của dữ liệu và bình luận về bất kỳ xu hướng nào (Bảng 9.3).</p>
+<table><tr><td>Năm</td><td>Nhập học</td></tr><tr><td>1</td><td>8641</td></tr><tr><td>2</td><td>9105</td></tr><tr><td>3</td><td>9361</td></tr><tr><td>4</td><td>9895</td></tr><tr><td>5</td><td>9230</td></tr><tr><td>6</td><td>8734</td></tr><tr><td>7</td><td>8104</td></tr><tr><td>8</td><td>7743</td></tr></table>
+<h4>Lời giải</h4>
+<p>Để tạo một đồ thị chuỗi thời gian cho tập dữ liệu này, bắt đầu bằng cách tạo trục ngang bằng cách vẽ các gia số thời gian, từ năm 1 đến 8. Đối với trục dọc, sử dụng một thang số kéo dài từ 4,000 đến 12,000 vì điều này bao quát khoảng dữ liệu nhập học số.</p>
+<p>Sau đó đối với mỗi hàng trong bảng, vẽ điểm (x,y)(x,y) tương ứng trên đồ thị. Bằng cách làm điều này, chúng ta làm cho mỗi điểm trên đồ thị tương ứng với một điểm thời gian và một lượng đo được. Ví dụ, hàng đầu tiên trong bảng cho thấy điểm dữ liệu (x,y)(x,y) của (1, 8641). Để vẽ điểm này, xác định vị trí tương ứng với Năm 1 trên trục ngang và một giá trị nhập học 8641 trên trục dọc. Tại giao điểm của vị trí ngang và vị trí dọc, vẽ một điểm duy nhất để biểu diễn giá trị dữ liệu (x,y)(x,y) này. Lặp lại quá trình này cho mỗi hàng trong bảng. Vì có tám hàng trong bảng, chúng ta kỳ vọng thấy tám điểm trên đồ thị chuỗi thời gian. Cuối cùng, các điểm trên đồ thị thường được kết nối bằng các đường thẳng theo thứ tự chúng xảy ra (xem đầu ra Python từ Ví dụ 9.6).</p>
+<h3>Sử dụng Python cho trực quan hóa dữ liệu chuỗi thời gian</h3>
+<p>Trực quan hóa dữ liệu là một phần rất quan trọng của khoa học dữ liệu, và Python có nhiều khả năng vẽ đồ thị tích hợp thông qua một gói gọi là matplotlib. Để nhập gói này vào một chương trình Python, sử dụng lệnh:</p>
+<pre>import matplotlib.pyplot as plt</pre>
+<p>Matplotlib chứa các hàm như plot có thể được sử dụng để tạo các đồ thị chuỗi thời gian.</p>
+<p>Sau khi định nghĩa dữ liệu (x,y)(x,y) sẽ được vẽ đồ thị, hàm Python plt.plot(x, y) có thể được sử dụng để tạo biểu đồ chuỗi thời gian.</p>
+<h3>Ví dụ 9.6</h3>
+<h4>Bài toán</h4>
+<p>Sử dụng hàm plot trong Python để tạo một đồ thị chuỗi thời gian cho tập dữ liệu được cho thấy trong Ví dụ 9.5.</p>
+<h4>Lời giải</h4>
+<p>Trong mã Python sau, lưu ý rằng plt.plot với marker chỉ định các điểm nên được vẽ tại các điểm (x,y)(x,y) khác nhau. Ngoài ra, plt.ylim chỉ định phạm vi cho trục y.</p>
+<h3>Mã Python</h3>
+<pre>    # import the matplotlib library
+    import matplotlib.pyplot as plt
+    import matplotlib.ticker as ticker
+    
+    # Define the x-data
+    x = [1, 2, 3, 4, 5, 6, 7, 8]
+    
+    # Define the y-data
+    y = [8641, 9105, 9361, 9895, 9230, 8734, 8104, 7743]
+    
+    # Use the plot function to generate a time series graph
+    plt.plot(x, y, marker=&#x27;o&#x27;, linestyle=&#x27;-&#x27;)
+    
+    # Set the scale for the y-axis
+    plt.ylim(6000, 11000)  # This sets the y-axis range from 6000 to 11000
+    
+    # Define a function to format the ticks with commas as thousands separators
+    def format_ticks(value, tick_number):
+        return f&#x27;{value:,.0f}&#x27;
+    
+    # Apply the custom formatter to the y-axis
+    plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    
+    # Add labels to the x and y axes by using xlabel and ylabel functions
+    plt.xlabel(&quot;Year&quot;)
+    plt.ylabel(&quot;Enrollment&quot;)
+    
+    # Add a title using the title function
+    plt.title(&quot;Enrollment at a Community College&quot;)
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4a9fa9309e0f689f27356c23635cd86db750730b" alt="A line graph labeled enrollment at a community college. The X axis representing years ranges from 1 to 8 and the Y axis for enrollment ranges from 6,000 to 12,000. The line created by the 8 data points indicates that the enrollment started at about 8,600, gradually increased over years 1 to 4 to a peak of 9,800, then began to decrease from years 4 to 8 to a low around 7,700." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Đồ thị chỉ ra rằng nhập học tăng dần trong các năm 1 đến 4 nhưng sau đó bắt đầu giảm từ các năm 4 đến 8.</p>
+<h3>Hướng dẫn tạo các trực quan hóa hiệu quả</h3>
+<p>Bạn có khả năng đã gặp các đồ thị được xây dựng kém khó diễn giải hoặc có thể gây hiểu lầm theo cách nào đó. Tuy nhiên, nếu bạn tuân theo một số hướng dẫn nhất định khi tạo các trực quan hóa của mình, bạn sẽ chắc chắn các trực quan hóa của bạn hiệu quả và biểu diễn dữ liệu công bằng.</p>
+<p>Quy tắc đầu tiên là đảm bảo đồ thị hoặc biểu đồ của bạn rõ ràng và dễ hiểu. Bạn có thể quen thuộc với loại dữ liệu thu thập, nhưng đối tượng của bạn có thể không. Cung cấp một tiêu đề và ghi nhãn mỗi trục, bao gồm các đơn vị khi thích hợp. Cung cấp một nguồn dữ liệu khi thích hợp. Sử dụng các thang đo cho các trục và tránh bóp méo (tức là đừng cố ý điều chỉnh thang đo để tạo một hiệu ứng mong muốn trong đồ thị).</p>
+<p>Việc sử dụng màu sắc để phân biệt dữ liệu có thể là một phần quan trọng của đồ thị và hiển thị. Nói chung, việc sử dụng màu sắc có thể làm cho trực quan hóa hấp dẫn và thu hút hơn đối với người xem. Tuy nhiên, có một số điều quan trọng cần ghi nhớ khi sử dụng màu sắc. Hãy chắc chắn áp dụng màu sắc nhất quán để biểu diễn cùng các danh mục. Đảm bảo có độ tương phản giữa các màu sắc khác nhau để làm cho chúng dễ phân biệt. Ví dụ, nếu bạn sử dụng nhiều sắc thái xanh dương khác nhau cho các phần trong một biểu đồ tròn, có thể khó cho người đọc phân biệt giữa chúng.</p>
+<p>Hãy nhớ rằng một số người xem có thể mù màu, vì vậy một quy tắc kinh nghiệm tốt là sử dụng các bảng màu có thể tiếp cận đối với các cá nhân mù màu. Quy tắc cơ bản nhất cho một bảng màu mù màu là tránh kết hợp xanh lá cây và đỏ.</p>
+<h3>Khám phá thêm</h3>
+<h4>Tài nguyên tạo các bảng màu mù màu</h4>
+<ul><li>Blog Dataviz Best Practices bao gồm các mẹo tạo Các biểu đồ tốt nhất cho người xem mù màu.</li><li>10 hướng dẫn thiết yếu cho thiết kế thân thiện với mù màu cung cấp thêm thông tin về các loại mù màu và các cách làm cho thiết kế trực quan của bạn có thể tiếp cận và hấp dẫn đối với người dùng mù màu.</li></ul>
+<p>Bạn cũng nên nhận thức rằng màu sắc có thể có ý nghĩa khác nhau trong các nền văn hóa khác nhau. Giữ số màu được sử dụng trong trực quan của bạn ở mức tối thiểu. Một quy tắc kinh nghiệm là giới hạn số màu từ ba đến năm để tránh một bảng màu quá gây nhầm lẫn.</p>
+<p>Tạo đồ thị với đối tượng của bạn trong tâm trí. Nếu đồ thị dành cho một đối tượng chung, thì đồ thị nên đơn giản nhất có thể và dễ diễn giải, có lẽ với các biểu đồ tròn hoặc biểu đồ cột. Đừng bao gồm quá nhiều danh mục trong biểu đồ tròn của bạn; nếu bạn có hơn khoảng năm hoặc sáu danh mục, bạn có thể muốn xem xét một loại biểu đồ khác. Xem xét kết hợp các danh mục khi thích hợp cho đơn giản. (Đôi khi một danh mục “khác” có thể được sử dụng để kết hợp các danh mục với rất ít số lượng.) Nếu đồ thị dành cho một đối tượng kỹ thuật hơn hoặc cho các loại phân tích phức tạp hơn, thì một hiển thị chi tiết hơn như một biểu đồ phân tán với đường hồi quy và các giới hạn tin cậy có thể thích hợp. (Trực quan hóa dữ liệu với các biểu đồ phân tán được bao quát trong Trực quan hóa dữ liệu đa biến và mạng bằng Python.)</p>
+<h3>Chọn loại trực quan hóa tốt nhất</h3>
+<p>Khi tạo đồ thị và hiển thị để trực quan hóa dữ liệu, nhà khoa học dữ liệu phải xem xét loại đồ thị nào sẽ hoạt động tốt nhất với dữ liệu thu thập và sẽ truyền đạt tốt nhất thông điệp dữ liệu tiết lộ. Mục này cung cấp một số hướng dẫn về loại đồ thị tối ưu cho các kịch bản khác nhau.</p>
+<p>Trước khi chúng ta thảo luận cách chọn trực quan hóa tốt nhất, quan trọng là xem xét loại dữ liệu đang được trình bày. Nhớ lại rằng dữ liệu có thể được chia thành các danh mục rộng của dữ liệu định tính (mô tả các danh mục hoặc nhóm) và dữ liệu định lượng (dữ liệu số) và dữ liệu định lượng được phân loại thêm là rời rạc (thường là số lượng) và liên tục (thường là các đo lường có thể nhận bất kỳ giá trị nào trong một phạm vi). Trước tiên bạn cần rõ ràng về loại dữ liệu đang được minh họa.</p>
+<p>Sau đó, xem xét cẩn thận mục tiêu của trực quan hóa — tức là bạn đang cố gắng đạt được điều gì với đồ thị hoặc hiển thị? Dữ liệu của bạn đang nói với bạn điều gì? Nó được phân phối như thế nào, và các mẫu hình hoặc mối quan hệ nào bạn muốn nêu bật? Bạn có thể quan tâm đến việc so sánh các nhóm danh mục khác nhau, hoặc bạn có thể quan tâm đến việc cho thấy dữ liệu được phân phối như thế nào trên một khoảng nào đó. Nhớ lại từ thảo luận trước về tương quan và hồi quy rằng chúng ta thường quan tâm đến việc cho thấy các tương quan hoặc mối quan hệ giữa các biến định lượng. Bảng 9.4 cung cấp một số gợi ý để chọn phương pháp vẽ đồ thị thích hợp nhất dựa trên mục tiêu và loại dữ liệu của bạn.</p>
+<table><tr><td>Mục tiêu trực quan hóa</td><td>Loại dữ liệu</td><td>Phương pháp trực quan hóa cần xem xét</td></tr><tr><td>Cho thấy một so sánh của các nhóm hoặc danh mục khác nhau</td><td>Định tính hoặc Định lượng</td><td>Biểu đồ cột hữu ích để so sánh các nhóm danh mục khác nhau Biểu đồ cột dọc</td></tr><tr><td>Cho thấy các tương quan hoặc mối quan hệ giữa các biến định lượng</td><td>Định lượng</td><td>Biểu đồ phân tán Đồ thị chuỗi thời gian Bản đồ nhiệt</td></tr><tr><td>Cho thấy cách một tổng thể được chia thành các phần</td><td>Định lượng</td><td>Biểu đồ tròn</td></tr><tr><td>Cho thấy cách dữ liệu được phân phối trên một khoảng nào đó</td><td>Định lượng</td><td>Biểu đồ tần suất Biểu đồ hộp</td></tr></table>
+</div>
+<div>
+<h2>9.3 Vẽ biểu đồ các phân phối xác suất</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>9.3.1 Tạo các đồ thị để trực quan hóa hình dạng của nhiều loại phân phối xác suất khác nhau.</li><li>9.3.2 Diễn giải các xác suất như các diện tích dưới các phân phối xác suất.</li><li>9.3.3 Sử dụng Python để tạo nhiều trực quan hóa dữ liệu khác nhau cho các phân phối xác suất</li></ul>
+<p>Chúng ta đã giới thiệu các phân phối xác suất trong Các phân phối xác suất rời rạc và liên tục. Nhớ lại rằng phân phối nhị thức và phân phối Poisson là các ví dụ về các phân phối xác suất rời rạc, và phân phối chuẩn là một ví dụ về một phân phối xác suất liên tục. Ngoài ra, một biến ngẫu nhiên rời rạc là một biến ngẫu nhiên trong đó chỉ có một số hữu hạn hoặc vô hạn đếm được các giá trị biến có thể nhận. Một biến ngẫu nhiên liên tục là một biến ngẫu nhiên trong đó có một số vô hạn các giá trị biến có thể nhận.</p>
+<p>Rất thường, một nhà khoa học dữ liệu hoặc nhà nghiên cứu quan tâm đến việc vẽ đồ thị các phân phối xác suất này để trực quan hóa hình dạng của phân phối và thu được hiểu biết về hành vi của phân phối đối với nhiều giá trị khác nhau của biến ngẫu nhiên. Đối với các phân phối xác suất liên tục, diện tích dưới hàm mật độ xác suất (PDF) tương đương với các xác suất liên quan đến phân phối xác suất chuẩn. Xác định các xác suất liên quan đến phân phối xác suất cho phép các nhà khoa học dữ liệu đo lường và dự đoán các xác suất và ước tính khả năng đạt được một số kết quả nhất định.Các xác suất này cũng tạo cơ sở cho phân tích thống kê tiên tiến hơn như xác định khoảng tin cậy và kiểm định giả thuyết.</p>
+<h3>Vẽ đồ thị phân phối nhị thức</h3>
+<p>Phân phối nhị thức được sử dụng trong các ứng dụng trong đó có hai kết quả có thể cho mỗi lần thử trong một thí nghiệm và hai kết quả có thể được coi là thành công hoặc thất bại.</p>
+<p>Các yêu cầu cần thiết để xác định một thí nghiệm nhị thức và áp dụng phân phối nhị thức bao gồm những điều sau:</p>
+<ul><li>Thí nghiệm quan tâm được lặp lại cho một số lần thử cố định, và mỗi lần thử độc lập với các lần thử khác.</li><li>Chỉ có hai kết quả có thể cho mỗi lần thử, có thể được ghi nhãn là “thành công” hoặc “thất bại”.</li><li>Xác suất thành công vẫn như cũ cho mỗi lần thử của thí nghiệm.</li><li>Biến ngẫu nhiên x đếm số thành công trong thí nghiệm. Lưu ý rằng vì x đếm số thành công, điều này ngụ ý x là một biến ngẫu nhiên rời rạc.</li></ul>
+<p>Khi làm việc với một thí nghiệm nhị thức, hữu ích để xác định hai tham số cụ thể trong một thí nghiệm nhị thức:</p>
+<ul><li>Số lần thử trong thí nghiệm. Ghi nhãn điều này là n.</li><li>Xác suất thành công cho mỗi lần thử (là một giá trị hằng số). Ghi nhãn điều này là p.</li></ul>
+<p>Sau đó chúng ta đếm số thành công quan tâm như giá trị của biến ngẫu nhiên rời rạc. Ghi nhãn điều này là x.</p>
+<p>Các phân phối xác suất rời rạc và liên tục đã giới thiệu công thức xác suất nhị thức được sử dụng để tính các xác suất nhị thức. Tuy nhiên, hầu hết các nhà khoa học dữ liệu và nhà nghiên cứu sử dụng công nghệ như Python để tính các xác suất liên quan đến cả phân phối xác suất rời rạc và liên tục như phân phối nhị thức và phân phối chuẩn.</p>
+<p>Python cung cấp một số hàm tích hợp để tính các xác suất này như một phần của thư viện scipy.stats.</p>
+<p>Hàm binom() là hàm khối xác suất được sử dụng để tính các xác suất liên quan đến phân phối nhị thức. Cú pháp sử dụng hàm này là</p>
+<pre>binom.pmf(x, n, p)</pre>
+<p>Trong đó:</p>
+<p>n là số lần thử trong thí nghiệm,</p>
+<p>p là xác suất thành công,</p>
+<p>x là số thành công trong thí nghiệm.</p>
+<p>Các nhà khoa học dữ liệu quan tâm đến việc vẽ đồ thị các phân phối rời rạc như phân phối nhị thức để giúp dự đoán xác suất đạt được một số thành công nhất định trong một số lần thử cho trước với một xác suất thành công xác định. Điều này cũng cho phép trực quan hóa hình dạng của phân phối nhị thức khi các tham số như n và p thay đổi. Các thay đổi đối với giá trị của xác suất thành công có thể ảnh hưởng đến hình dạng của phân phối, như được cho thấy trong Ví dụ 9.7.</p>
+<h3>Ví dụ 9.7</h3>
+<h4>Bài toán</h4>
+<p>Sử dụng hàm Python binom để vẽ đồ thị phân phối nhị thức cho n=20n=20 và ba giá trị khác nhau của pp, cụ thể là p=0.10,0.50p=0.10,0.50, và 0.850.85, và bình luận về các hình dạng kết quả của các phân phối.</p>
+<h4>Lời giải</h4>
+<p>Để tạo một đồ thị của phân phối nhị thức, chúng ta sẽ nhập hàm binom từ thư viện scipy.stats. Sau đó chúng ta sẽ sử dụng hàm bar để tạo một biểu đồ cột của các xác suất nhị thức.</p>
+<p>Đây là mã Python và đồ thị cho n=20n=20 và p=0.10p=0.10.</p>
+<p>Lưu ý: Để tạo các biểu đồ cho p=0.5p=0.5 và p=0.85p=0.85, thay đổi một dòng mã Python, p=0.1p=0.1, khi cần.</p>
+<h3>Mã Python</h3>
+<pre>    import matplotlib.pyplot as plt
+    import numpy as np
+    from scipy.stats import binom
+    
+    # Define parameters for the binomial distribution where:
+    # n is number of trials
+    # p is the probability of success 
+    n = 20   
+    p = 0.1   
+    
+    # Generate values for x, which is the number of successes
+    # Note that x can take on the value of zero since there can be
+    # zero successes in a typical binomial experiment
+    x = np.arange(0, n+1)
+    
+    # Calculate the probability mass function (PMF) for the binomial distribution
+    probabilities = binom.pmf(x, n, p)
+    
+    # Plot the binomial distribution
+    plt.bar(x, probabilities)
+    
+    # Add labels and title
+    plt.xlabel(&#x27;Number of Successes&#x27;)
+    plt.ylabel(&#x27;Probability&#x27;)
+    plt.title(&#x27;Binomial Distribution ($n = 20$, $p = 0.1$)&#x27;)
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dd5746422f70ae19513f22acf856f841afc6070e" alt="A bar graph of the binomial distribution for n = 20, p = 0.1. The X axis is labeled number of successes and ranges from 0 to 20. The Y axis is labeled probability and ranges from 0.00 to 0.25. The graph is right skewed." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Đây là đồ thị cho n=20n=20 và p=0.50p=0.50.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6cbcfd2bcc7da3f9fad59d4e52f0ad27467718ca" alt="A bar graph of the binomial distribution for n = 20, p = 0.5. The X axis is labeled number of successes and ranges from 0 to 20. The Y axis is labeled probability and ranges from 0.00 to 0.175. The graph is bell shaped, representing a normal distribution." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Đây là đồ thị cho n=20n=20 và p=0.85p=0.85.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/515f0fb2691a30e370a77ace92f226fd675832e8" alt="A bar graph of the binomial distribution for n = 20, p = 0.85. The X axis is labeled number of successes and ranges from 0 to 20. The Y axis is labeled probability and ranges from 0.00 to 0.25. The graph is left skewed." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý tác động của p đối với hình dạng của đồ thị: đối với p=0.1p=0.1, đồ thị lệch phải, đối với p=0.5p=0.5, đồ thị giống một phân phối hình chuông, và đối với p=0.85p=0.85, đồ thị lệch trái.</p>
+<h4>Vẽ đồ thị phân phối Poisson</h4>
+<p>Phân phối Poisson được sử dụng khi đếm số lần xuất hiện trong một khoảng nhất định. Biến ngẫu nhiên sau đó đếm số lần xuất hiện trong khoảng đó.</p>
+<p>Phân phối Poisson được sử dụng trong các loại tình huống trong đó sự quan tâm là một số lần xuất hiện cụ thể nhất định cho một biến ngẫu nhiên trong một khoảng nhất định như thời gian hoặc diện tích.</p>
+<p>Nhớ lại từ Các phân phối xác suất rời rạc và liên tục rằng phân phối Poisson được sử dụng trong đó các điều kiện sau được đáp ứng:</p>
+<ul><li>Thí nghiệm dựa trên việc đếm số lần xuất hiện trong một khoảng cụ thể trong đó khoảng có thể biểu diễn thời gian, diện tích, thể tích, v.v.</li><li>Số lần xuất hiện trong một khoảng cụ thể độc lập với số lần xuất hiện trong một khoảng khác.</li></ul>
+<p>Lưu ý rằng khi chúng ta đếm số lần xuất hiện của một biến ngẫu nhiên x trong một khoảng cụ thể, điều này sẽ biểu diễn một biến ngẫu nhiên rời rạc.</p>
+<p>Tương tự hàm binom() trong thư viện scipy.stats, Python cũng cung cấp hàm poisson() để tính các xác suất liên quan đến phân phối Poisson.</p>
+<p>Cú pháp sử dụng hàm này là:</p>
+<pre>poisson.pmf(x, mu)</pre>
+<p>Trong đó:</p>
+<p>mu là trung bình của phân phối Poisson (mu đề cập đến chữ cái Hy Lạp μμ).</p>
+<p>x là số thành công trong khoảng quan tâm cụ thể.</p>
+<h3>Ví dụ 9.8</h3>
+<h4>Bài toán</h4>
+<p>Cảng Miami là nhà của nhiều hãng tàu du lịch, và cảng thường bị tắc nghẽn nặng với các tàu du lịch đến. Sự chậm trễ phổ biến vì thường không có đủ cảng để chấp nhận số tàu đến. Một nhà khoa học dữ liệu quan tâm đến việc phân tích tình huống này và nhận thấy trung bình, 3 tàu đến mỗi giờ tại cảng. Giả sử thời gian đến độc lập với nhau.</p>
+<p>Sử dụng hàm Python poisson để vẽ đồ thị phân phối Poisson cho n=12n=12 giờ và trung bình μμ là 3 tàu mỗi giờ.</p>
+<p>Dựa trên đồ thị, đưa ra một kết luận liên quan đến số tàu đến mỗi giờ.</p>
+<h4>Lời giải</h4>
+<p>Để tạo một đồ thị của phân phối Poisson, chúng ta sẽ nhập hàm poisson từ thư viện scipy.stats. Sau đó chúng ta sẽ sử dụng hàm bar để tạo một biểu đồ cột của các xác suất Poisson tương ứng.</p>
+<p>Đây là mã Python và đồ thị cho n=12n=12 và trung bình (μμ) là 3.</p>
+<h3>Mã Python</h3>
+<pre>    import matplotlib.pyplot as plt
+    from scipy.stats import poisson
+    
+    # Define the mean for the Poisson distribution 
+    # this is the average number of ships arriving per hour
+    mu = 3   
+    
+    # Generate x values (number of ships arriving per hour)
+    x = np.arange(0, 12)
+    
+    # Calculate the probability mass function (PMF) for the Poisson distribution
+    probabilities = poisson.pmf(x, mu)
+    
+    # Plot the Poisson distribution
+    plt.bar(x, probabilities)
+    
+    # Add labels and title
+    plt.xlabel(&#x27;Number of Occurrences&#x27;)
+    plt.ylabel(&#x27;Probability&#x27;)
+    plt.title(&#x27;Poisson Distribution ($\mu$ = 3)&#x27;)
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/397bb23ff7d0f0e462857ec6cbf1fad43d61785a" alt="A bar graph of the Poisson distribution for a mean of 3. The X axis is labeled number of occurrences and ranges from 0 to 10. The Y axis is labeled probability and ranges from 0.00 to 0.20. The graph is right skewed." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Từ đồ thị, có các xác suất thấp hơn cho x=7x=7 và lớn hơn. Vì vậy không có nhiều khả năng 7 hoặc nhiều tàu hơn sẽ đến trong khoảng thời gian một giờ. Các quản trị viên cho Cảng Miami nên lập kế hoạch cho 6 hoặc ít tàu hơn đến mỗi giờ để bao quát các kịch bản có khả năng nhất.</p>
+<h4>Vẽ đồ thị phân phối chuẩn</h4>
+<p>Phân phối chuẩn được thảo luận trong Các phân phối xác suất rời rạc và liên tục là một trong những phân phối quan trọng hơn trong khoa học dữ liệu và phân tích thống kê. Phân phối liên tục này đặc biệt quan trọng trong phân tích thống kê ở chỗ nhiều đo lường trong tự nhiên, khoa học, kỹ thuật, y học và kinh doanh tuân theo một phân phối chuẩn. Phân phối chuẩn cũng tạo cơ sở cho phân tích thống kê tiên tiến hơn như khoảng tin cậy và kiểm định giả thuyết được thảo luận trong Kiểm định giả thuyết.</p>
+<p>Phân phối chuẩn hình chuông và có hai tham số: trung bình, μμ, và độ lệch chuẩn, σσ. Trung bình biểu diễn trung tâm của phân phối, và độ lệch chuẩn đo sự trải rộng hoặc phân tán của phân phối. Biến x biểu diễn sự hiện thực hóa hoặc giá trị quan sát của biến ngẫu nhiên X tuân theo một phân phối chuẩn.</p>
+<p>Đồ thị của đường cong chuẩn đối xứng quanh trung bình μμ. Hình dạng của đồ thị phân phối chuẩn chỉ phụ thuộc vào trung bình và độ lệch chuẩn. Vì diện tích dưới đường cong phải bằng 1, một thay đổi trong độ lệch chuẩn, σσ, gây ra một thay đổi trong hình dạng của đường cong chuẩn; đường cong trở nên béo và rộng hơn hoặc gầy và cao hơn tùy thuộc vào độ lệch chuẩn μμ. Một thay đổi trong trung bình σσ khiến đồ thị dịch chuyển sang trái hoặc phải. Để xác định các xác suất liên quan đến phân phối chuẩn, chúng ta tìm các diện tích cụ thể dưới đồ thị của đường cong chuẩn trong các khoảng nhất định của biến ngẫu nhiên.</p>
+<p>Để tạo một đồ thị của phân phối chuẩn, chúng ta có thể vẽ nhiều điểm rơi trên đường cong chuẩn theo định nghĩa chính thức của hàm mật độ xác suất (PDF) của phân phối chuẩn, như sau:</p>
+<p>Tất nhiên, đây là một công việc để cho Python, và mã Python để tạo một đồ thị của phân phối chuẩn được cho thấy trong Ví dụ 9.9.</p>
+<h3>Ví dụ 9.9</h3>
+<h4>Bài toán</h4>
+<p>Một nhà nghiên cứu y tế đang điều tra các thuốc hạ huyết áp và muốn tạo một đồ thị huyết áp tâm thu. Giả sử huyết áp tuân theo một phân phối chuẩn với trung bình 120 và độ lệch chuẩn 20. Sử dụng Python để tạo một đồ thị của phân phối chuẩn này.</p>
+<h4>Lời giải</h4>
+<p>Để tạo một đồ thị của phân phối chuẩn, chúng ta sẽ vẽ một số lượng lớn điểm dữ liệu (giả sử 1.000 điểm), và các giá trị của x sẽ dao động từ μ+3σμ+3σ và μ−3σμ−3σ. Nhớ lại từ thảo luận trong Các phân phối xác suất rời rạc và liên tục liên quan đến quy tắc thực nghiệm rằng khoảng 99,7% giá trị x nằm giữa −3σ−3σ và +3σ+3σ đơn vị từ trung bình μμ (tức là trong ba độ lệch chuẩn của trung bình). Trong Python, chúng ta có thể sử dụng hàm np.linspace để tạo các điểm cách đều giữa một giới hạn dưới và giới hạn trên. Sau đó chúng ta có thể sử dụng hàm plot để vẽ các điểm (x,y)(x,y) tương ứng với hàm mật độ chuẩn. Lưu ý: Chúng ta cũng cần thư viện numpy để tính các hàm số như căn bậc hai.</p>
+<h3>Mã Python</h3>
+<pre>    import numpy as np
+    import matplotlib.pyplot as plt
+    from scipy.stats import norm
+    
+    # Define mean mu and standard deviation sigma for the normal distribution
+    mu = 120    
+    sigma = 20   
+    
+    # Generate data points from the normal distribution
+    
+    # Use np.linspace to generate 1,000 evenly spaced points 
+    # These points will extend from mu - 3sigma to mu+3sigma bounds
+    x = np.linspace(mu - 3*sigma, mu + 3*sigma, 1000)  
+    
+    # Calculate values of the normal density function using norm.pdf function
+    y = norm.pdf(x,mu,sigma)
+    
+    # Plot the normal distribution
+    plt.plot(x, y)
+    
+    # Add labels and title
+    plt.xlabel(&#x27;Blood Pressure&#x27;)
+    plt.ylabel(&#x27;Probability Density&#x27;)
+    plt.title(&#x27;Normal Distribution for Blood Pressure&#x27;)
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/400e47763ac7cc80c061b9385ae6d4f059bd5761" alt="A line graph of the normal distribution for blood pressure. The X axis is labeled blood pressure and ranges from 60 to 180. The Y axis is labeled probability density and ranges from 0.0000 to 0.0200. The graph is bell shaped, representing a normal distribution with a peak of probability density 0.0200 at 120." loading="lazy" style="max-width:100%;height:auto"/></figure>
+</div>
+<div>
+<h2>9.4 Trực quan hóa dữ liệu không gian địa lý và bản đồ nhiệt bằng Python</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>9.4.1 Mô tả các hiểu biết do các bản đồ nhiệt không gian dựa trên dữ liệu không gian địa lý tạo ra.</li><li>9.4.2 Thảo luận các tính năng phổ biến của lập bản đồ GIS.</li><li>9.4.3 Sử dụng một trình lập bản đồ GIS để tạo một trực quan hóa dữ liệu không gian địa lý.</li></ul>
+<p>Dữ liệu không gian địa lý đề cập đến dữ liệu mô tả vị trí địa lý, hình dạng, kích thước và các thuộc tính khác tương đối với một vị trí trên bề mặt Trái Đất. Dữ liệu không gian địa lý có thể được nắm bắt, lưu trữ, thao tác, phân tích và trực quan hóa bằng nhiều công nghệ và công cụ khác nhau.</p>
+<p>Trực quan hóa dữ liệu không gian địa lý bằng Python liên quan đến biểu diễn và phân tích dữ liệu có một thành phần địa lý, chẳng hạn như tọa độ vĩ độ và kinh độ. Python cung cấp một số thư viện và tiện ích cho trực quan hóa và phân tích dữ liệu không gian địa lý, bao gồm thư viện Pandas được thảo luận trong Dữ liệu và khoa học dữ liệu là gì? Pandas là một thư viện Python chuyên cho thao tác và phân tích dữ liệu. Theo cách tương tự, Geopandas mở rộng khả năng của Pandas để xử lý dữ liệu không gian địa lý. Thư viện Geopandas cung cấp khả năng đọc, viết, phân tích và trực quan hóa dữ liệu không gian địa lý. Geopandas cung cấp một đối tượng GeoDataFrame, tương tự một Pandas DataFrame nhưng bao gồm thông tin hình học cho các phép toán không gian.</p>
+<h3>Bản đồ nhiệt không gian và lưới</h3>
+<p>Bản đồ nhiệt không gian là một phương pháp trực quan hóa dữ liệu được sử dụng để biểu diễn mật độ hoặc cường độ của các điểm dữ liệu trong một khu vực địa lý bằng tô màu và bóng để biểu diễn mật độ của nhiều thuộc tính khác nhau. Các bản đồ nhiệt này cung cấp một tóm tắt trực quan về phân phối và nồng độ của các điểm dữ liệu, nêu bật các khu vực mật độ cao và thấp.</p>
+<p>Ví dụ, một bản đồ nhiệt không gian của Thành phố New York có thể cho thấy thông tin tỷ lệ tội phạm trong đó tỷ lệ tội phạm cao hơn ở một vị trí nhất định được biểu diễn bằng các sắc thái đỏ đậm hơn và tỷ lệ tội phạm thấp hơn được biểu diễn bằng các sắc thái đỏ nhạt hơn. Người đọc có thể nhanh chóng xác định sự khác biệt trong tỷ lệ tội phạm giữa nhiều khu phố khác nhau dựa trên bóng trong bản đồ nhiệt.</p>
+<p>Hình 9.6 cung cấp một ví dụ về một bản đồ nhiệt cho thấy sự khác biệt trong nhiệt độ trung bình cho tháng 1 năm 2024 so với dữ liệu nhiệt độ trước đó từ 1991–2020 trong đó sơ đồ tô màu biểu diễn sự khác biệt (màu xanh dương biểu diễn sự giảm nhiệt độ và màu đỏ biểu diễn sự tăng nhiệt độ).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0e93cf66e69c460e9c8049a81223e1e4f70317d8" alt="A heatmap with a map of the US labeled January 2024. The legend shows differences from average temperature from -11 represented by blue to 11 represented by red. The northeast US is mostly red and the center of the country is mostly blue. The west coast is a mixture of the two." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 9.6 Ví dụ về bản đồ nhiệt cho thấy sự khác biệt từ nhiệt độ trung bình cho tháng 1 năm 2024 theo màu sắc(nguồn dữ liệu: bản đồ NOAA Climate.gov dựa trên dữ liệu từ NOAA National Centers for Environmental Information. [NCEI] https://www.climate.gov/media/15930, truy cập 23 tháng 6 năm 2024.)</figcaption></figure>
+<p>Bản đồ nhiệt không gian được tạo bằng cách cô đọng các tọa độ không gian của các điểm dữ liệu riêng lẻ thành một lưới hoặc một tập hợp các ngăn bao phủ khu vực địa lý quan tâm. Mật độ của các điểm dữ liệu trong mỗi ô lưới hoặc ngăn sau đó được tính, và các kết quả mật độ này sau đó được ánh xạ tới các màu cụ thể bằng một bản đồ gradient màu. Các khu vực địa lý với giá trị mật độ cao hơn được gán các màu biểu diễn cường độ cao hơn, trong khi các khu vực với giá trị mật độ thấp hơn được gán các màu biểu diễn cường độ thấp hơn. Cuối cùng, các ô lưới đã tô màu có thể được phủ lên một bản đồ, và kết quả là một biểu diễn trực quan về phân phối không gian của các điểm dữ liệu.</p>
+<p>Bản đồ nhiệt lưới hiển thị màu sắc trong một mảng hai chiều trong đó trục x và trục y biểu diễn hai đặc điểm khác nhau và mã hóa màu cho một ô nhất định dựa trên các đặc điểm kết hợp cho ô đó. Ví dụ, trong Hình 9.7, một ma trận được tạo trong đó trục x biểu diễn các nông dân địa phương khác nhau và trục y biểu diễn thu hoạch cho nhiều cây trồng khác nhau (theo tấn/năm), và sau đó mỗi ô được mã hóa dựa trên giá trị thu hoạch cho sự kết hợp đó của nông dân và cây trồng cụ thể. Thoáng nhìn, người xem có thể nhận ra thu hoạch cao nhất dường như là cho khoai tây tại BioGoods Ltd và cho lúa mạch tại Cornylee Corp. Lưu ý rằng trong một bản đồ nhiệt lưới, các lưới thường dựa trên một kích thước cố định vì ý định là phát hiện phân cụm cho các đặc điểm quan tâm. Cũng lưu ý sơ đồ màu được sử dụng là nơi bóng xanh lá cây và vàng biểu diễn mức thu hoạch cao hơn và màu xanh dương và tím biểu diễn mức thu hoạch thấp hơn.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/490c9723ac2368c5914eff815e915358546fcb2f" alt="A grid heatmap labeled harvest of local farmers (in tons/year). The X axis has 7 farmer names and the Y axis has crops/vegetables. Crops include cucumber, tomato, lettuce, asparagus, potato, wheat, and barley. Color density is represented by yellow for the highest crops, then green, teal, blue, and purple in descending order." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 9.7 Bản đồ nhiệt lưới cho thấy mật độ màu cho thu hoạch cây trồng theo nông dân địa phương và loại cây trồng(nguồn: do tác giả tạo bằng Matplotlib của D. Hunter, &quot;Matplotlib: A 2D Graphics Environment&quot;, Computing in Science &amp; Engineering, tập 9, số 3, trang 90-95, 2007. DOI: https://zenodo.org/records/13308876)</figcaption></figure>
+<h3>Khám phá thêm</h3>
+<h4>Bản đồ nhiệt tương tác</h4>
+<p>Nhiều bản đồ nhiệt tương tác khác nhau sẵn có cho phép người dùng chọn trước các biến quan tâm và sau đó xem bản đồ không gian địa lý hoặc bản đồ nhiệt tương ứng. Ví dụ, xem các bản đồ nhiệt tương tác này sử dụng dữ liệu tai nạn và nhân khẩu học cũng như các hoạt động cải thiện an toàn giao thông ở California:</p>
+<p>https://catsip.berkeley.edu/resources/crash-data/crash-data-tools-and-resources</p>
+<p>https://safetyheatmap.berkeley.edu/map///</p>
+<h3>Sử dụng Python để tạo bản đồ nhiệt</h3>
+<p>Có một số cách tạo bản đồ nhiệt trong Python. Hai phương pháp phổ biến bao gồm những điều sau:</p>
+<ul><li>Hàm imshow(), là một phần của thư viện vẽ MatPlotlib. Hàm imshow() có thể dễ dàng hiển thị các bản đồ nhiệt như bản đồ nhiệt hai chiều được cho thấy trong Hình 9.7.</li><li>Hàm heatmap(), là một phần của thư viện Seaborn. Seaborn cung cấp một khả năng cấp cao cho các đồ thị thống kê.</li></ul>
+<h3>Khám phá thêm</h3>
+<h4>Seaborn</h4>
+<p>Seaborn bao gồm nhiều hàm khác nhau để trực quan hóa các mối quan hệ thống kê. Hướng dẫn người dùng và bài hướng dẫn này cung cấp một giới thiệu tuyệt vời về các sử dụng của nó.</p>
+<p>Trong ví dụ tiếp theo, Python được sử dụng để tạo một bản đồ nhiệt dựa trên một hàm bản đồ nhiệt gọi là sns.heatmap(), là một phần của thư viện Seaborn. Ví dụ vẽ số hành khách hàng không cho dữ liệu dựa trên thời gian của tháng và năm trong đó tháng được vẽ trên trục ngang, năm được vẽ trên trục dọc, và mã hóa màu của bản đồ nhiệt biểu diễn độ lớn của số hành khách hàng không.</p>
+<h3>Ví dụ 9.10</h3>
+<h4>Bài toán</h4>
+<p>Tạo một bản đồ nhiệt của một tập dữ liệu bằng hàm heatmap là một phần của thư viện Seaborn trong Python.</p>
+<h4>Lời giải</h4>
+<p>Như một ví dụ về việc tạo một bản đồ nhiệt đơn giản trong Python bằng hàm heatmap, chúng ta có thể sử dụng một tập dữ liệu hiện có trong thư viện Seaborn gọi là “flights” liệt kê tháng, năm và số hành khách cho dữ liệu hàng không lịch sử: Master Flights Seaborn Data.</p>
+<p>Lưu ý: Nhiều tập dữ liệu như vậy sẵn có tại Data Depository for Seaborn Examples.</p>
+<p>Khi mảng được tạo, hàm sns.heatmap() có thể được sử dụng để tạo bản đồ nhiệt thực tế, sẽ mã hóa màu ma trận dựa trên số hành khách. Hàm sns.heatmap cũng cho thấy thanh màu để cung cấp cho người xem thang gradient màu được sử dụng trong bản đồ nhiệt.</p>
+<h3>Mã Python</h3>
+<pre>    import seaborn as sns
+    import matplotlib.pyplot as plt
+    
+    # Load the dataset from seaborn library called flights
+    heatmap_data = sns.load_dataset(&quot;flights&quot;)
+    
+    # Create an array with heatmap data from the flights dataset 
+    heatmap_data_array = heatmap_data.pivot(index=&quot;year&quot;, columns=&quot;month&quot;, values=&quot;passengers&quot;)
+    
+    # Create the heatmap
+    sns.heatmap(heatmap_data_array, cmap = &#x27;coolwarm&#x27;) 
+    
+    # Set labels and title
+    plt.xlabel(&#x27;Month&#x27;)
+    plt.ylabel(&#x27;Year&#x27;)
+    plt.title(&#x27;Heatmap of Number of Passengers&#x27;)
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/72fe5c244fff82e35037f7fd97ff07c9f8295295" alt="A heatmap of number of passengers with months (Jan through Dec) on the X axis and years (1960 through 1949) on the Y axis. A color key with blue (100) as the lowest and red (600) as the highest value runs along the right side of the graph. The highest values are clustered in July and August of 1959 and 1960." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Bằng cách kiểm tra bản đồ nhiệt người xem có thể kết luận số hành khách đã tăng năm này qua năm khác, và các tháng hè tháng 7 và tháng 8 có xu hướng có số hành khách cao hơn.</p>
+<h3>Giới thiệu lập bản đồ Hệ thống Thông tin Không gian Địa lý (GIS)</h3>
+<p>Lập bản đồ Hệ thống Thông tin Không gian Địa lý (GIS) là một công cụ để trực quan hóa, phân tích và diễn giải dữ liệu không gian sử dụng nhiều loại dữ liệu địa lý khác nhau, chẳng hạn như bản đồ và hình ảnh vệ tinh. Mục tiêu là cho phép người dùng trực quan hóa các mẫu hình và xu hướng dựa trên các thuộc tính địa lý.</p>
+<p>Có khả năng bạn đã gặp một bản đồ nhiệt phủ lên một bản đồ địa lý trong một bài báo tin tức hoặc trang web. Các bản đồ nhiệt như thế này thường được gọi là một đồ thị choropleth, đề cập đến việc vẽ đồ thị dữ liệu theo các ranh giới địa lý như tiểu bang, quận, v.v. Một đồ thị choropleth được tạo bằng cách phủ một lưới lên một bản đồ địa lý và sau đó thường tô màu bản đồ dựa trên mật độ hoặc một đo lường khác cho một vị trí lưới cụ thể trên bản đồ. Các đồ thị choropleth thường được sử dụng để vẽ dữ liệu phủ lên các bản đồ địa lý cho dữ liệu kinh tế, dữ liệu dân số, dữ liệu nhà ở, dữ liệu liên quan đến y tế, v.v.</p>
+<p>Các đồ thị này cung cấp một cách rất tự nhiên và trực quan để trực quan hóa dữ liệu cho một số vùng địa lý nhất định và vì vậy xác định các mẫu hình, xu hướng và tương quan. Các loại bản đồ này cũng cho phép người dùng xác định các cụm và giá trị ngoại lệ để hỗ trợ diễn giải dữ liệu.</p>
+<p>Ví dụ, một nhà nghiên cứu y tế có thể quan tâm đến việc trực quan hóa và theo dõi sự lây lan của một virus theo thời gian trên nhiều quận khác nhau, hoặc một người tìm việc có thể quan tâm đến việc trực quan hóa mật độ của các vị trí việc làm cụ thể ở nhiều thành phố khác nhau.</p>
+<p>Đây là một số ứng dụng khác trong đó việc sử dụng lập bản đồ GIS cung cấp các trực quan hóa và hiểu biết, xu hướng và tương quan:</p>
+<ul><li>Dịch vụ và vùng phủ viễn thông</li><li>Quy hoạch đô thị và giao thông</li><li>Quản lý môi trường</li><li>Ứng dụng chăm sóc sức khỏe</li><li>Đánh giá và phục hồi thảm họa</li><li>Quản lý chuỗi cung ứng</li></ul>
+<h3>Khám phá thêm</h3>
+<h4>Đồ thị choropleth COVID-19 tương tác</h4>
+<p>Hình 9.8 cung cấp một ví dụ về một đồ thị choropleth cho các trường hợp COVID-19 phủ lên một bản đồ thế giới. Lưu ý cách số trường hợp COVID-19 cao hơn tương quan với bóng màu đậm hơn trên bản đồ. Nhấp vào nút “play” trong bản đồ tua thời gian tương tác này để thấy sự thay đổi trong cơ sở thời gian cho đồ thị. Lưu ý rằng thang thời gian ở đáy đồ thị có thể được sử dụng để cho thấy các thay đổi trong dữ liệu theo thời gian.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/56ca71098d09e073e8c7241dcfef5b96eb78f538" alt="A choropleth graph showing confirmed cases of COVID-19 on a world map. The color key at the bottom ranges from 0 to 50,000 with the color getting darker red as values get higher. The US, Russia, and China show the highest cases." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 9.8 Đồ thị choropleth cho thấy các trường hợp COVID-19 (nguồn dữ liệu: Dữ liệu từ Bảng điều khiển COVID-19 của WHO. Geneva: Tổ chức Y tế Thế giới, 2020. Sẵn có trực tuyến: https://data.who.int/dashboards/covid19/&quot; qua OurWorldinData.org. Lấy từ: https://ourworldindata.org/grapher/weekly-covid-deaths [Tài nguyên trực tuyến].)</figcaption></figure>
+<h3>Sử dụng Python cho lập bản đồ địa lý</h3>
+<p>Như đã đề cập trước đó, Python cung cấp một số thư viện và công cụ để tạo điều kiện tạo lập bản đồ địa lý. Có một số bước liên quan đến quá trình:</p>
+<ul><li>Thiết lập và thu thập dữ liệu không gian địa lý: Bước đầu tiên là thu thập dữ liệu không gian địa lý quan tâm. Loại dữ liệu này sẵn có dễ dàng từ một số nguồn như các kho dữ liệu mở, các cơ quan chính phủ như Cục Điều tra Dân số, ví dụ, v.v. Dữ liệu có thể được tìm thấy ở nhiều định dạng khác nhau như shapefile, tệp GeoJSON, v.v. (một shapefile là một định dạng dữ liệu được sử dụng cho dữ liệu không gian địa lý biểu diễn dữ liệu địa lý ở định dạng vectơ).</li><li>Xử lý dữ liệu: Khi dữ liệu được thu thập, xử lý hoặc biến đổi dữ liệu có thể cần thiết, như được thảo luận trong Thu thập và chuẩn bị dữ liệu. Ví dụ, một hình thức mã hóa nào đó có thể cần thiết để biến đổi các địa chỉ thành các tọa độ địa lý như vĩ độ và kinh độ để tạo điều kiện lập bản đồ địa lý. Xử lý dữ liệu bổ sung có thể cần thiết để ước tính hoặc nội suy dữ liệu thiếu để tạo các bản đồ nhiệt độ liên tục, ví dụ.</li><li>Tạo bản đồ để trực quan hóa dữ liệu địa lý bằng các thư viện như matplotlib và geopandas. Nhiều công cụ khác nhau cũng cung cấp tính tương tác cho bản đồ để người dùng có thể phóng to, thu nhỏ, xoay hoặc xem dữ liệu khi di chuột qua một tính năng bản đồ.</li></ul>
+<p>Python cung cấp một môi trường tuyệt vời để cho phép người dùng tạo, thao tác và chia sẻ dữ liệu địa lý để giúp trực quan hóa dữ liệu không gian địa lý và phát hiện các xu hướng hoặc đưa ra các kết luận dựa trên phân tích dữ liệu.</p>
+</div>
+<div>
+<h2>9.5 Trực quan hóa dữ liệu đa biến và mạng bằng Python</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>9.5.1 Tạo các biểu đồ phân tán được ghi nhãn và biểu đồ phân tán với các điểm mật độ biến đổi, màu sắc khác nhau, v.v. để chỉ ra thông tin bổ sung.</li><li>9.5.2 Tạo và diễn giải các bản đồ nhiệt tương quan từ dữ liệu đa chiều.</li><li>9.5.3 Tạo và diễn giải các đồ thị dữ liệu ba chiều bằng nhiều phương pháp khác nhau.</li></ul>
+<p>Một nhà khoa học dữ liệu hoặc nhà nghiên cứu thường quan tâm đến việc tạo các biểu diễn trực quan tiên tiến hơn như biểu đồ phân tán, bản đồ tương quan và các biểu diễn ba chiều (3D) của dữ liệu. Các trực quan hóa hoặc đồ thị được tạo ở định dạng 3D đặc biệt quan trọng để truyền đạt một cái nhìn thực tế về thế giới xung quanh chúng ta. Ví dụ, trên một dây chuyền sản xuất, một trực quan hóa 3D của một thành phần cơ khí có thể dễ diễn giải hơn nhiều so với một bản vẽ thiết kế hai chiều. Các đồ thị 3D có thể cung cấp các hiểu biết và quan điểm có thể ẩn hoặc không sẵn có trong một cái nhìn hai chiều.</p>
+<p>Các trực quan hóa 3D đặc biệt hữu ích khi lập bản đồ các tập dữ liệu lớn như bản đồ mật độ dân số hoặc các tuyến chuỗi cung ứng toàn cầu. Trong các tình huống này, các công cụ Python như geopandas hoặc các thói quen vẽ 3D sẵn có như một phần của matplotlib có thể được sử dụng để trực quan hóa các mối quan hệ, mẫu hình và kết nối trong các tập dữ liệu lớn.</p>
+<p>Như chúng ta đã thấy trong Ra quyết định bằng các kiến thức cơ bản về học máy, thu thập và phân tích dữ liệu của các tập dữ liệu rất lớn, hay dữ liệu lớn, đã trở nên phổ biến hơn khi các doanh nghiệp, cơ quan chính phủ và các tổ chức khác thu thập khối lượng dữ liệu khổng lồ theo thời gian thực. Một số ví dụ về dữ liệu lớn bao gồm dữ liệu mạng xã hội, tạo các tập dữ liệu rất lớn mỗi giây, bao gồm hình ảnh, video, bài đăng, lượt thích, chia sẻ, bình luận, v.v. Trực quan hóa dữ liệu cho dữ liệu mạng xã hội có thể bao gồm các bảng điều khiển để trực quan hóa các xu hướng và tương tác về các chủ đề nóng của ngày (xem thêm về những điều này trong Báo cáo kết quả), hoặc các bản đồ không gian địa lý để cho thấy phân phối địa lý của người dùng và nhân khẩu học liên quan.</p>
+<p>Trong mục này, chúng ta khám phá các kỹ thuật trực quan hóa tiên tiến hơn như biểu đồ phân tán với các điểm mật độ biến đổi, bản đồ nhiệt tương quan và phân tích loại ba chiều.</p>
+<h3>Biểu đồ phân tán, xem lại</h3>
+<p>Một biểu đồ phân tán là một phương pháp vẽ đồ thị cho dữ liệu hai biến, là dữ liệu ghép cặp trong đó mỗi giá trị của một biến được ghép với một giá trị của biến thứ hai, vẽ dữ liệu (x,y)(x,y) cho hai lượng số, và mục tiêu là xác định liệu có một tương quan hoặc sự phụ thuộc giữa hai lượng hay không. Biểu đồ phân tán được thảo luận rộng rãi trong Thống kê suy luận và phân tích hồi quy như một yếu tố then chốt trong phân tích tương quan và hồi quy. Nhớ lại rằng trong một biểu đồ phân tán, lượng độc lập, hay giải thích, được ghi nhãn là biến x, và lượng phụ thuộc, hay đáp ứng, được ghi nhãn là biến y.</p>
+<p>Khi tạo các biểu đồ phân tán trong Thống kê suy luận và phân tích hồi quy, hàm plt.scatter() được sử dụng, là một phần của thư viện matplotlib Python. Trong Tương quan và phân tích hồi quy tuyến tính, một biểu đồ phân tán ví dụ được tạo để vẽ doanh thu so với chi tiêu quảng cáo cho một công ty.</p>
+<p>Mã Python cho ví dụ đó được sao chép như sau:</p>
+<h3>Mã Python</h3>
+<pre>    import matplotlib.pyplot as plt
+    import matplotlib.ticker as ticker
+    
+    # Define the x-data, which is the amount spent on advertising
+    x = [49, 145, 57, 153, 92, 83, 117, 142, 69, 106, 109, 121]
+    
+    # Define the y-data, which is revenue
+    y = [12210, 17590, 13215, 19200, 14600, 14100, 17100, 18400, 14100, 15500, 16300, 17020]
+    
+    # Use the scatter function to generate a time series graph
+    plt.scatter(x, y)
+    
+    # Add a title using the title function
+    plt.title(&quot;Revenue versus Advertising for a Company&quot;)
+    
+    # Add labels to the x and y axes by using xlabel and ylabel functions
+    plt.xlabel(&quot;Advertising $000&quot;)
+    plt.ylabel(&quot;Revenue $000&quot;)
+    
+    # Define a function to format the ticks with commas as thousands separators
+    def format_ticks(value, tick_number):
+        return f&#x27;{value:,.0f}&#x27;
+    
+    # Apply the custom formatter to the y-axis
+    plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/52628c105b7ff7a2689f03238d5224f2109d8276" alt="A scatterplot labeled revenue versus advertising for a company. The X axis is labeled Advertising $000 and ranges from 60 to 140. The Y axis is labeled Revenue $000 and ranges from 12,000 to 19,000. There are 12 data points showing an increase from left to right." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Chúng ta có thể tăng cường biểu đồ phân tán này bằng cách thêm màu sắc để chỉ ra mức doanh thu (giá trị y).</p>
+<p>Để làm điều này, sử dụng tham số c trong hàm plt.scatter để chỉ định màu của các điểm sẽ dựa trên giá trị y của điểm dữ liệu. Tham số cmap cho phép người dùng chỉ định bảng màu sẽ được sử dụng như “hot”, coolwarm”, v.v.</p>
+<p>Ngoài ra, một thanh màu có thể được thêm vào biểu đồ phân tán để người dùng có thể diễn giải thang màu.</p>
+<p>Đây là một mã Python và biểu đồ phân tán đã sửa đổi bao gồm tăng cường màu sắc cho các điểm dữ liệu:</p>
+<h3>Mã Python</h3>
+<pre>    import matplotlib.pyplot as plt
+    import matplotlib.ticker as ticker
+    
+    # Define the x-data, which is the amount spent on advertising
+    x = [49, 145, 57, 153, 92, 83, 117, 142, 69, 106, 109, 121]
+    
+    # Define the y-data, which is revenue
+    y = [12210, 17590, 13215, 19200, 14600, 14100, 17100, 18400, 14100, 15500, 16300, 17020]
+    
+    # Use the scatter function to generate a scatterplot
+    # Specify that the color of the data point will be based on revenue (y)
+    # Specify the &#x27;coolwarm&#x27; color palette
+    plt.scatter(x, y, c=y, cmap=&#x27;coolwarm&#x27;)
+    
+    # Plot a color bar so the user can interpret the color scale
+    cbar = plt.colorbar()
+    
+    # Define a function to format the color bar ticks with commas as thousands separators
+    def format_colorbar_ticks(value, tick_number):
+        return f&#x27;{value:,.0f}&#x27;
+    
+    # Apply the custom formatter to the color bar ticks
+    cbar.ax.yaxis.set_major_formatter(ticker.FuncFormatter(format_colorbar_ticks))
+    
+    # Add a title using the title function
+    plt.title(&quot;Revenue versus Advertising for a Company&quot;)
+    
+    # Add labels to the x and y axes using xlabel and ylabel functions
+    plt.xlabel(&quot;Advertising $000&quot;)
+    plt.ylabel(&quot;Revenue $000&quot;)
+    
+    # Define a function to format the y-axis ticks with commas as thousands separators
+    def format_ticks(value, tick_number):
+        return f&#x27;{value:,.0f}&#x27;
+    
+    # Apply the custom formatter to the y-axis
+    plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dc261b73b48bd097bac3404ebdc115cb97785e92" alt="A scatterplot labeled revenue versus advertising for a company. The X axis is labeled Advertising $000 and ranges from 60 to 140. The Y axis is labeled Revenue $000 and ranges from 12,000 to 19,000. A color key with blue (13,000) as the lowest value and red (19,000) as the highest value runs along the right side of the graph. There are 12 data points showing an increase from left to right with the colors aligning with the key." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Một ứng dụng điển hình cho khả năng này là vẽ màu của điểm dữ liệu trên một biểu đồ phân tán dựa trên giá trị của một biến thứ ba. Ví dụ, một chuyên gia bất động sản có thể quan tâm đến tương quan giữa giá nhà, diện tích của ngôi nhà và vị trí theo khoảng cách dặm từ trung tâm của một thành phố. Biểu đồ phân tán có thể được tạo dựa trên dữ liệu (x,y)(x,y), trong đó x là diện tích của ngôi nhà, y là giá của ngôi nhà, và z là khoảng cách từ trung tâm thành phố, được biểu diễn bởi màu của điểm.</p>
+<h3>Mã Python</h3>
+<pre>    # import the matplotlib library
+    import matplotlib.pyplot as plt
+    
+    # define the x-data, which is square footage of a home
+    x = [2100, 2378, 1983, 1422, 2764, 1901, 1198, 1785, 1556, 2931, 3071, 1688]
+    
+    # define the y-data, which is the corresponding home price in 000
+    y = [390, 427, 350, 285, 479, 299, 250, 310, 290, 495, 515, 284]
+    
+    # define the z-data, which is the corresponding distance from city center
+    z = [4.8, 0.5, 0.9, 1.5, 0.8, 4.2, 3.1, 0.1, 2.2, 1.5, 4.1, 0.7]
+    
+    # use the scatter function to generate a time series graph
+    # specify that the color of the data point will be based on revenue (y)
+    # specify the hot color palette
+    plt.scatter(x, y, c = z, cmap=&#x27;hot&#x27;)
+    
+    # also plot a color bar so user can interpret the color scale
+    plt.colorbar()
+    
+    # Add a title using the title function
+    plt.title(&quot;Home Price versus Square Footage (Color = Miles from Center City)&quot;)
+    
+    # Add labels to the x and y axes by using xlabel and ylabel functions
+    plt.xlabel(&quot;Square Footage&quot;)
+    plt.ylabel (&quot;Home Price $000&quot;)
+    
+    # Define a function to format the ticks with commas as thousands separators
+    def format_ticks(value, tick_number):
+        return f&#x27;{value:,.0f}&#x27;
+    
+    # Apply the custom formatter to the x-axis
+    plt.gca().xaxis.set_major_formatter(ticker.FuncFormatter(format_ticks))
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e1b6a7a8e8f22688bfb195df581163137c8aeb92" alt="A scatterplot labeled home prices versus square footage (color = miles from city center). The X axis is labeled square footage and ranges from 1,250 to 3,000. The Y axis is labeled home price $000 and ranges from 250 to 500. A color key with red (1) as the lowest value and yellow (4) as the highest value runs along the right side of the graph representing miles from city center. There are 12 data points showing an increase from left to right with the colors aligning with the key." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h3>Bản đồ nhiệt tương quan</h3>
+<p>Nhớ lại từ Tương quan và phân tích hồi quy tuyến tính rằng phân tích tương quan được sử dụng để xác định liệu một lượng có liên quan hoặc tương quan với một lượng khác hay không. Ví dụ, bạn biết giá trị của một chiếc xe tương quan với tuổi của xe trong đó, nói chung, xe càng cũ, giá trị của nó càng ít. Một hệ số tương quan số (r) được tính cung cấp thông tin về cả sức mạnh và hướng của tương quan.</p>
+<p>Giá trị của r cho chúng ta thông tin này:</p>
+<ul><li>Giá trị của r luôn giữa −1−1 và +1+1. Kích thước của tương quan r chỉ ra sức mạnh của mối quan hệ tuyến tính giữa hai biến. Các giá trị của r gần −1−1 hoặc +1+1 chỉ ra một mối quan hệ tuyến tính mạnh hơn. Các giá trị của r gần không chỉ ra tương quan yếu.</li></ul>
+<p>Dấu của r cho chúng ta thông tin này:</p>
+<ul><li>Một giá trị dương của r có nghĩa là khi x tăng, y có xu hướng tăng, và khi x giảm, y có xu hướng giảm (tương quan dương).</li><li>Một giá trị âm của r có nghĩa là khi x tăng, y có xu hướng giảm, và khi x giảm, y có xu hướng tăng (tương quan âm).</li></ul>
+<p>Các nhà khoa học dữ liệu thường thu thập dữ liệu trên nhiều hơn hai biến và sau đó quan tâm đến các tương quan khác nhau giữa các biến. Đặc biệt quan tâm là các cặp biến với các tương quan mạnh hơn. Một cách thuận tiện để trực quan hóa dữ liệu này là với một bản đồ nhiệt tương quan, gán một bảng màu cho các giá trị khác nhau của hệ số tương quan cho hai biến.</p>
+<p>Python cung cấp một cơ chế để tính một ma trận tương quan, cho thấy giá trị của r cho mỗi cặp biến trong một tập dữ liệu bằng corr(). Ma trận tương quan này thường được các nhà nghiên cứu sử dụng để xác định các biến có các tương quan mạnh hơn. Một bản đồ nhiệt tương quan là một biểu diễn trực quan của ma trận tương quan triển khai mã hóa màu để trực quan hóa các biến với các tương quan mạnh hơn và các biến với các tương quan yếu hơn.</p>
+<p>Thường, các màu đậm hơn được sử dụng để chỉ ra các biến với các tương quan cao hơn và các màu nhạt hơn được sử dụng để chỉ ra các biến với các tương quan yếu hơn.</p>
+<p>Như một ví dụ về một bản đồ nhiệt tương quan, chúng ta có thể sử dụng một tập dữ liệu sẵn có từ thư viện Seaborn liên quan đến dữ liệu tai nạn xe hơi được tìm thấy tại đây tại tập dữ liệu tai nạn xe hơi; các trường trong tập dữ liệu được cho thấy trong Bảng 9.5.</p>
+<table><tr><td>Tên trường</td><td>Mô tả trường</td></tr><tr><td>abbrev</td><td>Viết tắt của tên tiểu bang</td></tr><tr><td>total</td><td>Tổng số tai nạn xe hơi được báo cáo trong tiểu bang</td></tr><tr><td>speeding</td><td>Tỷ lệ phần trăm tai nạn xe hơi trong đó vượt tốc độ là một yếu tố đóng góp</td></tr><tr><td>alcohol</td><td>Tỷ lệ phần trăm tai nạn xe hơi trong đó rượu liên quan</td></tr><tr><td>not_distracted</td><td>Tỷ lệ phần trăm tai nạn xe hơi nơi tài xế không bị phân tâm</td></tr><tr><td>no_previous</td><td>Tỷ lệ phần trăm tai nạn xe hơi nơi tài xế không có tai nạn trước đó</td></tr><tr><td>ins_premium</td><td>Phí bảo hiểm mỗi phương tiện được bảo hiểm</td></tr><tr><td>ins_losses</td><td>Tổn thất bảo hiểm phát sinh mỗi phương tiện được bảo hiểm</td></tr></table>
+<p>Có 50 bản ghi trong tập dữ liệu (một bản ghi mỗi tiểu bang). Năm dòng đầu tiên của tập dữ liệu xuất hiện trong Bảng 9.6.</p>
+<table><tr><td>total</td><td>speeding</td><td>alcohol</td><td>not_distracted</td><td>no_previous</td><td>ins_premium</td><td>ins_losses</td><td>abbrev</td></tr><tr><td>18.8</td><td>7.332</td><td>5.64</td><td>18.048</td><td>15.04</td><td>784.55</td><td>145.08</td><td>AL</td></tr><tr><td>18.1</td><td>7.421</td><td>4.525</td><td>16.29</td><td>17.014</td><td>1053.48</td><td>133.93</td><td>AK</td></tr><tr><td>18.6</td><td>6.51</td><td>5.208</td><td>15.624</td><td>17.856</td><td>899.47</td><td>110.35</td><td>AZ</td></tr><tr><td>22.4</td><td>4.032</td><td>5.824</td><td>21.056</td><td>21.28</td><td>827.34</td><td>142.39</td><td>AR</td></tr><tr><td>12</td><td>4.2</td><td>3.36</td><td>10.92</td><td>10.68</td><td>878.41</td><td>165.63</td><td>CA</td></tr></table>
+<p>Chương trình Python ngắn sau có thể được sử dụng để tạo một bản đồ nhiệt tương quan cho các biến trong tập dữ liệu; nó sử dụng hàm heatmap sẵn có trong thư viện Seaborn (xem thêm Ra quyết định bằng các kiến thức cơ bản về học máy).</p>
+<h3>Mã Python</h3>
+<pre>    import seaborn as sns
+    import matplotlib.pyplot as plt
+    
+    # Load the car_crashes dataset from seaborn library
+    dataset = sns.load_dataset(&quot;car_crashes&quot;)
+    
+    # Select only numeric columns
+    numeric_columns = dataset.select_dtypes(include=[&#x27;number&#x27;])
+    
+    # Calculate the correlation matrix
+    correlation_matrix = numeric_columns.corr()
+    
+    # Generate the correlation heatmap using the Reds color palette
+    sns.heatmap(correlation_matrix, cmap=&#x27;Reds&#x27;, annot=True, fmt=&quot;.2f&quot;)
+    
+    # Add a Title to the plot
+    plt.title(&#x27;Correlation Heatmap for Variables in Car Crashes Dataset&#x27;)
+    
+    # Show the plot
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4b26735c49ab44b6035f31853f81031d03383a84" alt="Heatmap showing correlation between variables in a car crash dataset. The variables are total, speeding, alcohol, not distracted, no previous, insurance minimum, and insurance losses. A color key with pink (0.0) as the lowest value and dark red (1.0) as the highest value runs along the right side of the graph. The strongest positive correlations are observed between total crashes and speeding, alcohol use, and distraction." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý trong bản đồ nhiệt tương quan rằng tô màu đỏ đậm hiển thị trên đường chéo từ góc trên trái đến góc dưới phải của ma trận. Bóng đậm này biểu diễn một hệ số tương quan 1.0 vì bất kỳ biến nào cũng được coi là tương quan hoàn hảo với chính nó.</p>
+<h3>Trực quan hóa dữ liệu ba chiều</h3>
+<p>Giả sử bạn đang học một lớp giải phẫu, và một giảng viên cố gắng mô tả bằng lời hệ thần kinh của con người. So sánh điều này với một mô hình 3D tương tác của hệ thần kinh con người, trong đó một học sinh có thể xem hệ thần kinh trong ba chiều, xoay hình ảnh 3D và xem hệ thần kinh từ nhiều góc và quan điểm khác nhau. Giả sử một thợ máy ô tô cần sửa một hộp số trên một chiếc xe và cố gắng đọc sổ tay dịch vụ kỹ thuật viết để hiểu cách bắt đầu sửa chữa. So sánh điều này với một mô hình 3D tương tác của hộp số xe trong đó thợ máy có thể trực quan hóa vị trí chính xác để sửa chữa và tương tác với mô hình 3D.</p>
+<p>Các ví dụ này cho thấy các lợi thế và sức mạnh của các quan điểm ba chiều. Trực quan hóa dữ liệu ba chiều có nhiều lợi ích như tri giác không gian, tri giác độ sâu và khả năng minh họa tốt hơn phân cụm và các mẫu hình vốn có trong tập dữ liệu. Trực quan hóa 3D cũng hữu ích trong các ứng dụng mô phỏng và mô hình hóa.</p>
+<p>Trực quan hóa ba chiều cũng được sử dụng như một phần của phân tích hồi quy tuyến tính đa biến để xem một biểu đồ phân tán trong ba chiều và xem mặt phẳng hồi quy tương ứng (xem Học máy trong phân tích hồi quy).</p>
+<p>Python bao gồm một số công cụ và thư viện để tạo điều kiện trực quan hóa và phân tích 3D; một số công cụ cho phép tính tương tác như khả năng phóng to/thu nhỏ, lia và xoay các hình ảnh ba chiều. Đây là một số mô-đun Python hỗ trợ trực quan hóa 3D:</p>
+<ul><li>Matplotlib bao gồm các tiện ích cho trực quan hóa 3D như mpl.toolkits.mplot3d.</li><li>Plotly là một thư viện bao gồm khả năng vẽ 3D, biểu đồ bề mặt và nhiều hơn nữa.</li><li>VTK là một thư viện cho đồ họa 3D và xử lý hình ảnh (VTK là viết tắt của Visualization Toolkit).</li></ul>
+<p>Để minh họa một ví dụ về một biểu đồ phân tán 3D trong Python bằng Matplotlib, hãy tạo mã Python để vẽ dữ liệu “Iris” của Seaborn, có thể được tải xuống từ kho Seaborn. (Chúng ta đã sử dụng tập dữ liệu này trong Dữ liệu và khoa học dữ liệu là gì? và Các kiến thức cơ bản về học sâu và trí tuệ nhân tạo cũng vậy.) Tập dữ liệu chứa 150 hàng dữ liệu liên quan đến các đo lường cho các giống hoa iris khác nhau, nhưng chúng ta sẽ chỉ sử dụng một vài hàng (xem Bảng 9.7).</p>
+<table><tr><td>Chiều dài đài hoa</td><td>Chiều rộng đài hoa</td><td>Chiều dài cánh hoa</td><td>Chiều rộng cánh hoa</td><td>Loài Iris</td></tr><tr><td>5.1</td><td>3.5</td><td>1.4</td><td>0.2</td><td>setosa</td></tr><tr><td>4.9</td><td>3.0</td><td>1.4</td><td>0.2</td><td>setosa</td></tr><tr><td>6.7</td><td>3.0</td><td>5.2</td><td>2.3</td><td>virginica</td></tr><tr><td>5.9</td><td>3.0</td><td>5.1</td><td>1.8</td><td>virginica</td></tr></table>
+<p>Chúng ta sẽ sử dụng hàm mpl_toolkits.mplot3d() để tạo biểu đồ phân tán ba chiều. Trước tiên, chúng ta sẽ đọc tập dữ liệu “iris” từ thư viện Seaborn. Tiếp theo, biểu đồ phân tán 3D được tạo bằng hàm fig.add.subplot(). Hàm ax.scatter() sau đó được sử dụng để vẽ các điểm dữ liệu.</p>
+<p>Đây là mã Python:</p>
+<h3>Mã Python</h3>
+<pre>    import matplotlib.pyplot as plt
+    from mpl_toolkits.mplot3d import Axes3D
+    import seaborn as sns
+    import matplotlib.cm as cm
+    import matplotlib.colors as mcolors
+    from matplotlib.patches import Rectangle
+    
+    # Load the iris dataset from Seaborn data repository
+    flower = sns.load_dataset(&#x27;iris&#x27;)
+    
+    # Create a blank figure with a white background
+    fig = plt.figure(figsize=(9, 8), facecolor=&#x27;white&#x27;)
+    
+    # Add a subplot to the figure
+    ax = fig.add_subplot(111, projection=&#x27;3d&#x27;)
+    
+    # Set the background color of the axes to white
+    ax.set_facecolor(&#x27;white&#x27;)
+    
+    # Plot data points
+    scatter = ax.scatter(flower[&#x27;sepal_length&#x27;], flower[&#x27;sepal_width&#x27;], flower[&#x27;petal_length&#x27;], 
+                         c=flower[&#x27;species&#x27;].astype(&#x27;category&#x27;).cat.codes, cmap=&#x27;viridis&#x27;, marker=&#x27;o&#x27;)
+    
+    # Set labels and title
+    ax.set_xlabel(&#x27;Sepal Length (cm)&#x27;)
+    ax.set_ylabel(&#x27;Sepal Width (cm)&#x27;)
+    ax.set_zlabel(&#x27;Petal Length (cm)&#x27;)
+    ax.set_title(&#x27;3D Scatterplot of Iris Dataset by Species&#x27;)
+    
+    # Map numerical codes to actual species names
+    species_names = {0: &#x27;setosa&#x27;, 1: &#x27;versicolor&#x27;, 2: &#x27;virginica&#x27;}
+    
+    # Create a ScalarMappable object
+    norm = plt.Normalize(flower[&#x27;species&#x27;].astype(&#x27;category&#x27;).cat.codes.min(), 
+                         flower[&#x27;species&#x27;].astype(&#x27;category&#x27;).cat.codes.max())
+    sm = plt.cm.ScalarMappable(cmap=&#x27;viridis&#x27;, norm=norm)
+    sm.set_array([])
+    
+    # Create the colorbar and adjust its spacing
+    cbar = plt.colorbar(sm, ticks=[0, 1, 2], label=&#x27;Species&#x27;, fraction=0.02, pad=0.1)
+    
+    # Adjust colorbar position to increase space between colorbar and plot
+    cbar.ax.tick_params(labelsize=10)  # Adjust the colorbar tick label size if needed
+    
+    # Adjust figure layout to provide appropriate space around the plot
+    fig.subplots_adjust(left=0.1, right=0.85, top=0.9, bottom=0.1)  # Adjust margins as needed
+    
+    # Add legend
+    ax.legend(handles=scatter.legend_elements()[0], 
+              labels=[species_names[name] for name in flower[&#x27;species&#x27;].astype(&#x27;category&#x27;).cat.codes.unique()], 
+              title=&#x27;Species&#x27;)
+    
+    plt.show()
+    </pre>
+<p>Đầu ra kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4450ea82e5a17d9127fa56d3d8faff4c53163b43" alt="A 3D scatter plot of the iris dataset by species showing the relationship between sepal length (cm), sepal width (cm), and petal length (cm) with a color gradient representing species setosa, versicolor, and virginica." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Tập dữ liệu</p>
+<p>Lưu ý: Các tập dữ liệu chính được tham chiếu trong mã chương cũng có thể được tải xuống tại đây.</p>
+</div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/principles-data-science/">English</a></nav></body></html>
