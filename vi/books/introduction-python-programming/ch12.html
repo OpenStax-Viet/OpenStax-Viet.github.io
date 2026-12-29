@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 12 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 12</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 12</h2><p>py-ch12-12-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ebSOj1sMLrCcBqHgizaQ10b0HcP_EeoQ"></audio><p>py-ch12-12-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1SQO57eXDan4BswUphnTH467_Jz92w3Gt"></audio><p>py-ch12-12-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1b5NEQqmPqs_OM5bnuB11xglLNQ_tiU5k"></audio><p>py-ch12-12-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1p111TNN-f54BAVMmxcMq6k3HBIJLkRxs"></audio><p>py-ch12-12-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1zisXI8rFWF4YZLnn1ik23kQjw9I6L0xx"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/125a4bed97369e3007fa9790f3360786d94a53fd" alt="Photo of a seashell showing recursive spiral pattern." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 12.1 ghi công: sửa đổi từ tác phẩm &quot;Rings from the Ocean&quot; của Sue Corbisez/Flickr, CC BY 2.0</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>12.1 Cơ bản đệ quy</li><li>12.2 Đệ quy toán đơn giản</li><li>12.3 Đệ quy với chuỗi và danh sách</li><li>12.4 Thêm đệ quy toán</li><li>12.5 Dùng đệ quy giải quyết vấn đề</li><li>12.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Đệ quy là kỹ thuật lập trình mạnh mẽ viết giải pháp ngắn gọn. Đệ quy đơn giản hóa chương trình bằng gọi phiên bản nhỏ hơn vấn đề cho trước dùng tạo giải pháp cho vấn đề tổng thể.</p>
+<p>Trong lập trình nâng cao, một số chương trình khó viết không dùng đệ quy. Vì vậy đệ quy cũng là phong cách lập trình cho phép chúng ta đơn giản hóa chương trình.</p>
+<p>Đệ quy cho phép đoạn mã, hàm, gọi cùng đoạn mã, cùng hàm, với tham số khác nhau.</p>
+</div>
+<div>
+<h2>12.1 Cơ bản đệ quy</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Mô tả khái niệm đệ quy.</li><li>Chứng minh đệ quy dùng giải pháp đơn giản xây dựng giải pháp tốt hơn như thế nào.</li></ul>
+<h3>Đệ quy</h3>
+<p>Đệ quy là kỹ thuật giải quyết vấn đề dùng giải pháp cho phiên bản đơn giản hơn vấn đề giải quyết vấn đề lớn hơn. Đến lượt, cùng kỹ thuật có thể áp dụng cho phiên bản đơn giản hơn.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ba Tháp</h4>
+<p>3 tháp; chương 12, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ba Tháp và đệ quy</h4>
+<ul><li>Di chuyển vòng nhỏ đến tháp giữa, di chuyển vòng lớn hơn đến tháp đích, và di chuyển vòng nhỏ đến tháp đích.</li><li>Di chuyển hai vòng từ tháp nguồn đến tháp đích.</li><li>Không thể giải quyết với đệ quy.</li><li>Di chuyển ba vòng từ tháp nguồn đến tháp đích.</li><li>Di chuyển hai vòng đến tháp giữa, sau đó di chuyển vòng lớn nhất đến tháp đích, và cuối cùng, di chuyển hai vòng đến tháp đích.</li><li>Không thể giải quyết với đệ quy.</li><li>1</li><li>2</li><li>0</li></ul>
+<h3>Đệ quy tìm giải pháp hoàn chỉnh</h3>
+<p>Quá trình đệ quy tiếp tục đến khi vấn đề đủ nhỏ, tại điểm giải pháp biết hoặc dễ tìm thấy. Giải pháp lớn hơn sau đó có thể xây dựng hệ thống bằng liên tiếp xây dựng giải pháp ngày càng lớn hơn đến khi vấn đề hoàn chỉnh giải quyết.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Giải quyết Ba Tháp</h4>
+<p>Giải quyết 3 tháp; chương 12, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Giải quyết Ba Tháp</h4>
+<ul><li>1</li><li>2</li><li>3</li><li>3</li><li>4</li><li>7</li><li>15</li><li>7</li><li>3</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Vấn đề di chuyển hai vòng giải quyết dùng đệ quy như thế nào?</li><li>Vấn đề di chuyển ba vòng giải quyết dùng đệ quy như thế nào?</li><li>Giải pháp hai vòng dùng bao nhiêu lần với ba vòng?</li><li>Tổng bao nhiêu bước giải quyết hai vòng?</li><li>Tổng bao nhiêu bước giải quyết ba vòng?</li><li>Tổng bao nhiêu bước giải quyết bốn vòng?</li></ul></div>
+<div>
+<h2>12.2 Đệ quy toán đơn giản</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định trường hợp đệ quy và trường hợp cơ sở trong thuật toán đệ quy.</li><li>Chứng minh cách tính giải pháp đệ quy cho hàm giai thừa.</li></ul>
+<h3>Tính giai thừa</h3>
+<p>Giai thừa số nguyên dương định nghĩa là tích số nguyên và số nguyên dương nhỏ hơn số nguyên.</p>
+<p>Ví dụ: 5! = 5 * 4 * 3 * 2 * 1</p>
+<p>Viết làm phương trình chung cho số nguyên dương n: n! = n * (n - 1) * (n - 2) * . . . * 1</p>
+<p>Công thức trên cho giai thừa n dẫn đến công thức đệ quy: n! = n * (n - 1)!</p>
+<p>Vì vậy, giai thừa n phụ thuộc giá trị giai thừa tại n - 1. Giai thừa n có thể tìm bằng lặp lại giai thừa n - 1 đến khi (n - 1)! = 1! (chúng ta biết 1! = 1). Kết quả này có thể dùng xây dựng giải pháp tổng thể như thấy trong hoạt ảnh dưới đây.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tìm giai thừa 5</h4>
+<p>Tìm giai thừa 12.3.1; chương 12, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Nhận biết đệ quy</h4>
+<p>Thuật toán sau đây có thể viết đệ quy không?</p>
+<h3>Định nghĩa hàm đệ quy</h3>
+<p>Thuật toán đệ quy viết trong Python làm hàm. Trong hàm đệ quy hành động khác nhau thực hiện theo giá trị tham số đầu vào. Phần quan trọng hàm đệ quy là hàm phải gọi chính nó.</p>
+<p>Giá trị đệ quy áp dụng gọi là trường hợp đệ quy. Trong trường hợp đệ quy, hàm gọi chính nó với phần nhỏ hơn tham số đầu vào. Ví dụ: Trong hàm đệ quy factorial(), tham số ban đầu là số nguyên n. Trong trường hợp đệ quy hàm, đối số truyền cho factorial() là n - 1, nhỏ hơn n.</p>
+<p>Giá trị n giải pháp biết gọi là trường hợp cơ sở. Trường hợp cơ sở dừng đệ quy. Thuật toán đệ quy phải bao gồm trường hợp cơ sở; nếu không, thuật toán có thể dẫn đến tính toán vô hạn.</p>
+<p>Để tính giai thừa, hàm đệ quy, factorial() định nghĩa với tham số đầu vào số nguyên, n. Khi n &gt; 1, trường hợp đệ quy áp dụng. factorial() gọi chính nó với đối số nhỏ hơn, n - 1. Khi n == 1, giải pháp biết vì 1! là 1; do đó, n == 1 là trường hợp cơ sở.</p>
+<p>Lưu ý: 0! định nghĩa là 1; do đó, n == 0 là trường hợp cơ sở thứ hai cho factorial(). Khi n &lt; 1, lỗi trả về.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Giai thừa dùng đệ quy</h4>
+<p>Giai thừa dùng đệ quy; chương 12, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lập trình đệ quy</h4>
+<p>Cho câu hỏi dưới đây, hàm rec_fact() là hàm đệ quy khác tính giai thừa. Kết quả mỗi định nghĩa rec_fact() là gì nếu n = 17 là tham số đầu vào ban đầu?</p>
+<pre>def rec_fact(n):
+  return n * rec_fact(n - 1)</pre>
+<ul><li>355687428096000</li><li>0</li><li>không kết quả / tính toán vô hạn</li></ul>
+<pre>def rec_fact(n):
+  if n &lt; 0:
+    print(&quot;error&quot;)
+  elif n == 0:
+    return n
+  else:
+    return n * rec_fact(n - 1)</pre>
+<ul><li>355687428096000</li><li>0</li><li>không kết quả / tính toán vô hạn</li></ul>
+<pre>def rec_fact(n):
+  if n &lt; 0:
+    print(&quot;error&quot;)
+  elif n == 0:
+    return 1
+  else:
+    return n * rec_fact(n - 1)</pre>
+<ul><li>355687428096000</li><li>0</li><li>không kết quả / tính toán vô hạn</li></ul>
+<pre>def rec_fact(n):
+  if n &lt; 0:
+    return -1
+  else:
+    return n * rec_fact(n - 1)</pre>
+<ul><li>355687428096000</li><li>0</li><li>không kết quả / tính toán vô hạn</li></ul>
+<h3>Thử đi</h3>
+<h4>Tổng đệ quy</h4>
+<p>Viết chương trình dùng hàm đệ quy tính tổng số từ 0 đến số nguyên dương người dùng chỉ định n.</p>
+<h3>Thử đi</h3>
+<h4>Chữ số</h4>
+<p>Viết chương trình tính tổng chữ số số nguyên dương dùng đệ quy.</p>
+<p>Ví dụ: Tổng chữ số 6721 là 16.</p>
+<p>Gợi ý: Có 10 trường hợp cơ sở, có thể kiểm tra dễ dàng với điều kiện đúng đắn thích hợp.</p>
+</div>
+<div>
+<h2>12.3 Đệ quy với chuỗi và danh sách</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Chứng minh dùng đệ quy giải quyết vấn đề chuỗi.</li><li>Chứng minh dùng đệ quy giải quyết vấn đề danh sách.</li><li>Dùng hàm danh sách count() tích hợp sẵn.</li></ul>
+<h3>Đệ quy với chuỗi</h3>
+<p>Từ viết giống xuôi và ngược gọi là palindrome. Ví dụ: racecar.</p>
+<p>Đệ quy có thể dùng xác định từ cho trước có phải palindrome không.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Xác định palindrome</h4>
+<p>Xác định palindrome; chương 12, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Đệ quy với chuỗi</h4>
+<p>Tham chiếu hoạt ảnh trên.</p>
+<ul><li>madamm</li><li>madaM</li><li>madame</li><li>Chỉ palindrome số chữ cái lẻ nhận biết đúng.</li><li>Không gì. Hàm sẽ làm việc giống nhau.</li><li>Hàm sẽ không nhận biết palindrome nào.</li><li>Không gì. Hàm sẽ làm việc giống nhau: chữ cái đầu tiên và cuối cùng loại bỏ.</li><li>Một số từ, như &quot;madamm&quot;, nhận biết sai là palindrome.</li></ul>
+<h3>Đệ quy với danh sách</h3>
+<p>Hoạt ảnh dưới đây trình bày cách đệ quy kiểm tra hai danh sách có chứa cùng mục nhưng thứ tự khác không.</p>
+<p>Hàm count() trả về số lượng mục trong danh sách khớp mục cho trước, và trả về 0 nếu không. Ví dụ: Cho list_num = [1, 3, 3, 4], list_num.count(3) trả về 2.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Kiểm tra hoán vị danh sách</h4>
+<p>Kiểm tra hoán vị danh sách; chương 12, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Hoán vị danh sách</h4>
+<p>Tham chiếu hoạt ảnh trên. permu_check() sẽ trả về gì cho mỗi cặp danh sách dưới đây?</p>
+<pre>list_num = [1, 7, 99, 2]
+other_list = [99, 7, 1, 2]</pre>
+<ul><li>True</li><li>False</li></ul>
+<pre>list_num = [22, 9, 15, 17, 15]
+other_list = [17, 9, 22, 22, 15]</pre>
+<ul><li>True</li><li>False</li></ul>
+<pre>honors_list = [&quot;Bo&quot;, &quot;Joe&quot;, &quot;Sandy&quot;]
+first_names_of_team_1 = [&quot;Sandy&quot;, &quot;Bo&quot;, &quot;Joe&quot;]</pre>
+<ul><li>True</li><li>False</li></ul>
+<pre>this_list = [1, 2, [3], [4], 5]
+that_list = [[3], 1, 5, [4], 2]</pre>
+<ul><li>True</li><li>False</li></ul>
+<pre>list_1 = [1, 2, 3]
+list_2 = [1, 2, 3]</pre>
+<ul><li>True</li><li>False</li></ul>
+<h3>Thử đi</h3>
+<h4>Loại bỏ trùng lặp</h4>
+<p>Viết hàm rem_dup() đệ quy loại bỏ trùng lặp khỏi danh sách.</p>
+<p>Ví dụ: Danh sách [5, 5, 2, 1, 3, 1, 6] nên dẫn đến danh sách đầu ra [5, 2, 1, 3, 6].</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Điều nào sau đây palindrome() nhận biết là palindrome?</li><li>Nếu kiểm tra chữ cái đầu tiên và cuối cùng bỏ qua, điều gì xảy ra?</li><li>Nếu chỉ chữ cái đầu tiên loại bỏ, điều gì xảy ra?</li></ul></div>
+<div>
+<h2>12.4 Thêm đệ quy toán</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Định nghĩa hàm đệ quy tạo số Fibonacci.</li></ul>
+<h3>Dãy Fibonacci dùng đệ quy</h3>
+<p>Dãy Fibonacci là dãy trong đó mỗi số trong dãy là tổng hai số trước trong dãy. Hai số đầu tiên là 0 và 1. Vì vậy, bắt đầu từ 0 và 1, số thứ ba là 0 + 1 = 1, và số tiếp theo là 1 + 1 = 2. Dãy số là 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... .</p>
+<p>Đệ quy có thể dùng tính số Fibonacci thứ n. Trường hợp cơ sở là 0 và 1. Sau đó, số thứ n cho bằng cộng số thứ (n - 1) và (n - 2). Vì vậy, fib(n) = fib(n - 1) + fib(n - 2), là định nghĩa đệ quy kết thúc trường hợp cơ sở f(0) = 0, và f(1) = 1.</p>
+<p>Cho đệ quy gọi nhiều hàm trong trường hợp đệ quy, theo dõi đệ quy tiến hành như thế nào hữu ích. Cấu trúc dùng theo dõi lời gọi thực hiện bởi hàm đệ quy gọi là cây đệ quy. Hoạt ảnh dưới đây theo dõi cây đệ quy cho lời gọi hàm đệ quy tính số Fibonacci cho n = 5.</p>
+<h3>Ví dụ 12.1</h3>
+<h4>Tìm số Fibonacci thứ n</h4>
+<p>Đệ quy hàm Fibonacci phức tạp hơn với giá trị tại n phụ thuộc hai lời gọi hàm với giá trị nhỏ hơn.</p>
+<pre>    &quot;&quot;&quot; Recursive Fibonacci function &quot;&quot;&quot;
+
+    def fib(n):
+      # Base case
+      if n == 0 or n == 1:
+        return n
+      # Recursive case
+      elif n &gt; 1:
+        return fib(n - 1) + fib(n - 2)
+      # Error case
+      else:
+        print(&quot;Fibonacci numbers begin at 0.&quot;)
+        return
+
+    # Test code
+    print(fib(7))</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    13</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Hàm Fibonacci đệ quy</h4>
+<p>Hàm Fibonacci đệ quy; chương 12, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Số Fibonacci</h4>
+<ul><li>13</li><li>21</li><li>34</li><li>2</li><li>5</li><li>8</li><li>cây</li><li>cây đệ quy</li><li>cây lặp</li></ul>
+<h3>Ước chung lớn nhất (GCD)</h3>
+<p>Ước chung lớn nhất (GCD) hai số nguyên dương là số nguyên là ước cho cả hai số nguyên. Ví dụ: GCD 6 và 9 là 3 vì 3 x 2 = 6, và 3 x 3 = 9.</p>
+<p>GCD tìm dễ dùng phương pháp Euclid. Phương pháp Euclid đệ quy trừ số nguyên nhỏ hơn khỏi số nguyên lớn hơn đến khi trường hợp cơ sở số nguyên bằng nhau đạt được. Ước chung lớn nhất là giá trị số nguyên khi trường hợp cơ sở đạt được.</p>
+<h3>Ví dụ 12.2</h3>
+<h4>Tìm GCD</h4>
+<pre>    &quot;&quot;&quot; Find GCD using recursive implementation of Euclid&#x27;s method &quot;&quot;&quot;
+
+    def gcd(a, b):
+      if a == b: # Base case
+        return a
+      elif a &lt; b: # Recursive case
+        return gcd(a, b - a)
+      else:
+        return gcd(a - b, a)
+
+    # Test code
+    print(gcd(24, 30))</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    6</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>GCD</h4>
+<ul><li>15</li><li>20</li><li>5</li><li>4</li><li>1</li><li>24</li><li>13</li><li>1</li><li>23</li><li>1</li><li>8</li><li>13</li></ul>
+<h3>Thử đi</h3>
+<h4>Lũy thừa đệ quy</h4>
+<p>Viết hàm power() đệ quy, sao cho cho số nguyên x và số nguyên dương y, power(x, y) trả về x nâng lên y.</p>
+<p>Ví dụ: power(3, 4) trả về 81.</p>
+<h3>Thử đi</h3>
+<h4>Lũy thừa đệ quy (với bất kỳ lũy thừa số nguyên nào)</h4>
+<p>Viết hàm rec_pow() đệ quy sao cho cho hai số nguyên, x và y, nó trả về x nâng lên y.</p>
+<p>(Lưu ý: đây là mở rộng vấn đề trên nhưng giờ làm việc cho bất kỳ giá trị số nguyên y nào, dương hoặc âm. Hàm đệ quy nên thay đổi như thế nào đối phó giá trị âm y?)</p>
+<p>Ví dụ: rec_pow(2, -4) trả về 0.0625.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bao nhiêu lời gọi trường hợp cơ sở thực hiện kết quả gọi fib(5)?</li><li>Số Fibonacci thứ bảy là gì?</li><li>Cấu trúc theo dõi lời gọi đệ quy gọi là gì?</li><li>GCD 15 và 35 là gì?</li><li>Bao nhiêu lời gọi đệ quy thực hiện với gcd(24, 30)?</li><li>GCD 13 và 23 là gì?</li><li>Bao nhiêu lời gọi đệ quy thực hiện với gcd(13, 23)?</li></ul></div>
+<div>
+<h2>12.5 Dùng đệ quy giải quyết vấn đề</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Dùng đệ quy tìm kiếm danh sách hiệu quả.</li><li>Chứng minh giải pháp cho vấn đề Ba Tháp.</li></ul>
+<h3>Tìm kiếm nhị phân</h3>
+<p>Tìm kiếm danh sách sắp xếp thường bao gồm nhìn mỗi mục. Nếu mục tìm kiếm không tìm thấy, tìm kiếm có thể mất thời gian dài.</p>
+<p>Tìm kiếm nhị phân là thuật toán đệ quy dùng tìm kiếm danh sách sắp xếp hiệu quả. Trong mỗi bước đệ quy, khoảng nửa mục loại bỏ không phải khớp tiềm năng, vì vậy tìm kiếm tiến hành nhanh hơn nhiều.</p>
+<p>Tìm kiếm nhị phân bắt đầu kiểm tra phần tử giữa danh sách. Nếu khóa tìm kiếm tìm thấy, thuật toán trả về vị trí khớp (trường hợp cơ sở). Nếu không, tìm kiếm lặp lại trên khoảng nửa danh sách. Nếu khóa lớn hơn phần tử giữa, khóa phải ở nửa phải, và ngược lại. Quá trình tiếp tục kiểm tra phần tử giữa nửa còn lại danh sách.</p>
+<h3>Ví dụ 12.3</h3>
+<h4>Tìm kiếm nhị phân</h4>
+<pre>    &quot;&quot;&quot; Binary Search &quot;&quot;&quot;
+
+    def binary_search(search_list, low, high, key):
+
+      # Check base case
+      if high &gt; low:
+        mid = (high + low) // 2
+    
+        # If element is present at the middle itself (base case)
+        if search_list[mid] == key:
+          return mid
+
+        # Recursive case: check which subarray must be checked
+        # Right subarray
+        elif key &gt; search_list[mid]:
+          return binary_search(search_list, mid + 1, high, key)
+
+        # Left subarray
+        else:
+          return binary_search(search_list, low, mid - 1, key)
+
+      else:
+        # Key not found (other base case)
+        return &quot;Not found&quot;
+
+    # Test list
+    in_list = [1, 3, 13, 16, 19, 22, 27, 32, 48, 66, 78, 99, 111, 122]
+
+    # Call binary search function
+    print(binary_search(in_list, 0, len(in_list)-1, 48)) # Key exists at index 8
+
+    print(binary_search(in_list, 0, len(in_list)-1, 86)) # Key does not exist</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    8
+    Not found</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Tìm kiếm nhị phân</h4>
+<p>Tìm kiếm nhị phân; chương 12, video 8</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tìm kiếm nhị phân</h4>
+<ul><li>[5, 2, 7, 1, 8]</li><li>[9, 8, 7, 6, 5]</li><li>[4, 5, 6, 7, 8]</li><li>5</li><li>6</li><li>11</li><li>3</li><li>4</li><li>8</li><li>4</li><li>14</li></ul>
+<h3>Giải quyết Ba Tháp</h3>
+<p>Như thảo luận mục trước, vấn đề Ba Tháp có thể giải quyết dùng đệ quy. Giải pháp phụ thuộc gọi giải pháp cho vấn đề nhỏ hơn tiếp theo hai lần. Như trình bày ví dụ mã dưới đây, giải pháp đệ quy có thể giải quyết vấn đề cho bất kỳ số vòng nào.</p>
+<h3>Ví dụ 12.4</h3>
+<h4>Giải quyết N tháp</h4>
+<p>Giải pháp Ba Tháp đơn giản với đệ quy. Trong mã dưới đây, vòng đánh số từ trên xuống. Vòng nhỏ nhất là 1, vòng tiếp theo là 2, và khi giải quyết ba vòng, vòng dưới cùng là 3.</p>
+<pre>    &quot;&quot;&quot; Solving the towers problem recursively &quot;&quot;&quot;
+
+    def three_towers(N, source_tower, dest_tower, temp_tower):
+        # Base case: simply move the single(bottom) ring from source to destination tower
+        if N==1:
+            print(&quot;Move ring 1 from tower&quot;, source_tower, &quot;to tower&quot;, dest_tower)
+            return # Exit when the base case is reached
+
+        # Recursive case
+        # Call the smaller version of the problem:
+        # to move the N-1 stack to the middle tower
+        three_towers(N-1, source_tower, temp_tower, dest_tower)
+
+        # Move the N ring to the destination tower
+        print(&quot;Move ring&quot;, N, &quot;from tower&quot;, source_tower, &quot;to tower&quot;, dest_tower)
+
+        # Call the smaller version of the problem:
+        # to now move the N-1 stack from the middle tower
+        # to the destination
+        three_towers(N-1, temp_tower, dest_tower, source_tower)
+
+    # Test code
+    print(&quot;Solution for 3 rings:&quot;)
+    three_towers(3, &#x27;t1&#x27;, &#x27;t3&#x27;, &#x27;t2&#x27;) # t1, t2, t3 are the towers</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    Solution for 3 rings:
+    Move ring 1 from tower t1 to tower t3
+    Move ring 2 from tower t1 to tower t2
+    Move ring 1 from tower t3 to tower t2
+    Move ring 3 from tower t1 to tower t3
+    Move ring 1 from tower t2 to tower t1
+    Move ring 2 from tower t2 to tower t3
+    Move ring 1 from tower t1 to tower t3</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Giải quyết Ba Tháp</h4>
+<ul><li>7</li><li>15</li><li>phức tạp hơn</li><li>ít phức tạp hơn</li></ul>
+<h3>Thử đi</h3>
+<h4>Kết hợp đồng xu</h4>
+<p>Viết hàm đệ quy print_H_T() tạo mọi kết hợp có thể mặt ngửa (&quot;H&quot;) và mặt sấp (&quot;T&quot;) cho số lần tung đồng xu cho trước.</p>
+<p>Ví dụ: Cho ba đồng xu, chương trình nên in đầu ra trình bày dưới đây.</p>
+<pre>    HHH
+    HHT
+    HTH
+    HTT
+    THH
+    THT
+    TTH
+    TTT</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Danh sách nào có thể tìm kiếm với thuật toán tìm kiếm nhị phân?</li><li>Bao nhiêu lời gọi hàm binary_search() xảy ra trong hoạt ảnh?</li><li>Bao nhiêu lời gọi hàm binary_search() xảy ra trong ví dụ mã khi tìm kiếm 86?</li><li>Cho bốn vòng, tổng bao nhiêu dòng in bởi three_towers()?</li><li>Giải pháp lặp vấn đề Ba Tháp sẽ phức tạp hơn hay ít phức tạp hơn?</li></ul></div>
+<div>
+<h2>12.6 Tóm tắt chương</h2>
+<p>Điểm nổi bật chương này bao gồm:</p>
+<ul><li>Mô tả khái niệm đệ quy.</li><li>Chứng minh đệ quy dùng giải pháp đơn giản hơn xây dựng giải pháp lớn hơn như thế nào.</li><li>Xác định trường hợp đệ quy và trường hợp cơ sở trong thuật toán đệ quy.</li><li>Chứng minh cách tính giải pháp đệ quy cho hàm giai thừa.</li><li>Chứng minh dùng đệ quy giải quyết vấn đề chuỗi.</li><li>Chứng minh dùng đệ quy giải quyết vấn đề danh sách.</li><li>Dùng hàm danh sách count() tích hợp sẵn.</li><li>Định nghĩa hàm đệ quy tạo số Fibonacci.</li><li>Dùng đệ quy tìm kiếm danh sách hiệu quả.</li><li>Chứng minh giải pháp cho vấn đề Ba Tháp.</li></ul>
+<p>Tại điểm này, bạn nên có thể giải quyết các vấn đề khác nhau dùng đệ quy hiệu quả.</p>
+<table><tr><td>Hàm</td><td>Mô tả</td></tr><tr><td>count(element)</td><td>Trả về số lần phần tử tồn tại trên danh sách mà hàm count() được gọi trên đó.</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 12.1 Tham chiếu chương 12.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

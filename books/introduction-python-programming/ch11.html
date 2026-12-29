@@ -1,0 +1,1947 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 11 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 11</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 11 audio</h2><p>py-ch11-11-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1goKQpV9MOLu1w0bDweX6Mrt8XL6J1Mdy"></audio><p>py-ch11-11-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=10ajaf_0p432Odgn1IEgpM5cd6S6mZT6Y"></audio><p>py-ch11-11-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Fk3Dcjk8hRXsEmM0QFzAJj5sj20mQ6Ol"></audio><p>py-ch11-11-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1TQ1uuN3_ztWRll6_3EKSYVn53rtA-YzD"></audio><p>py-ch11-11-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1IomVWB6BPGitD0m2KIbcMaOg2QTSawbo"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/123ae8e53f6fcb71b2aabecfc38a14758ac1f6ad" alt="a photograph of apples in different colors, separated into different baskets" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>11.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Fresh, bright apples newly picked", by Colorado State University Extension/Flickr, Public Domain</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>11.1</span>
+    <span> </span>
+    <span>Object-oriented programming basics</span>
+  
+</li>
+<li>
+  
+    <span>11.2</span>
+    <span> </span>
+    <span>Classes and instances</span>
+  
+</li>
+<li>
+  
+    <span>11.3</span>
+    <span> </span>
+    <span>Instance methods</span>
+  
+</li>
+<li>
+  
+    <span>11.4</span>
+    <span> </span>
+    <span>Overloading operators</span>
+  
+</li>
+<li>
+  
+    <span>11.5</span>
+    <span> </span>
+    <span>Using modules with classes</span>
+  
+</li>
+<li>
+  
+    <span>11.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>A programmer can model real-world entities as objects for better program design and organization. A class defines a type of object with attributes and methods. Many instances of a class type can be created to represent multiple objects in a program.</p><p>Classes promote reusability. Classes add benefits like data abstraction and encapsulation, which organize code for better usability and extensibility.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>11.1</span>
+<span> </span>
+<span>Object-oriented programming basics</span>
+</h2>
+
+<section><h3>Learning objectives</h3>
+<p>By the end of this section you should be able to</p>
+<ul>
+<li>Describe the paradigm of object-oriented programming (OOP).</li>
+<li>Describe the concepts of encapsulation and abstraction as they relate to OOP, and identify the value of each concept.</li>
+</ul>
+</section>
+    
+    <section><h3>Grouping into objects</h3>
+    <p><span>Object-oriented programming</span> (OOP) is a style of programming that groups related fields, or data members, and procedures into objects. Real-world entities are modeled as individual objects that interact with each other. Ex: A social media account can follow other accounts, and accounts can send messages to each other. An account can be modeled as an object in a program.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using objects to model social media</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/model-social-media">Using objects to model social media; ch 11, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>OOP</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above. Which is a field in Ellis's 12/18/23 post?</div>
+  <ol>
+            <li>
+                <div>Ellis's followers list</div>
+                
+            </li>
+            <li>
+                <div>Ellis's username</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What does an object typically model in object-oriented programming?</div>
+  <ol>
+            <li>
+                <div>program code</div>
+                
+            </li>
+            <li>
+                <div>real-world entity</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Encapsulation</h3>
+    <p><span>Encapsulation</span> is a key concept in OOP that involves wrapping data and procedures that operate on that data into a single unit. Access to the unit's data is restricted to prevent other units from directly modifying the data. Ex: A ticket website manages all transactions for a concert, keeping track of tickets sold and tickets still available to avoid accidental overbooking.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Encapsulating concert ticket information</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/encapsulating-info">Encapsulating concert ticket information; ch 11, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Encapsulation</span>
+</h4>
+    <div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above. Suppose the venue has to be changed due to inclement weather. How should a programmer change the website object to allow changes to the <code>Venue</code> field?</div>
+  <ol>
+            <li>
+                <div>Add a procedure to change the field.</div>
+                
+            </li>
+            <li>
+                <div>Allow users direct access to the field.</div>
+                
+            </li>
+            <li>
+                <div>No valid way to allow changes to the field.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a benefit of encapsulation when developing complex programs?</div>
+  <ol>
+            <li>
+                <div>All objects can easily access and modify each other's data.</div>
+                
+            </li>
+            <li>
+                <div>Each object's data is restricted for intentional access.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Abstraction</h3>
+    <p><span>Abstraction</span> is a key concept in OOP in which a unit's inner workings are hidden from users and other units that don't need to know the inner workings. Ex: A driver doesn't usually need to know their car engine's exact, numerical temperature. So the car has a gauge to display whether the engine temperature is within an appropriate range.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Abstracting data in a countdown calculator</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/abstracting-data">Abstracting data in a countdown calculator; ch 11, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Abstraction</span>
+</h4>
+    <div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the car example in the paragraph above. Suppose the designer decided to remove the engine temperature indicator. Would this be a good use of abstraction?</div>
+  <ol>
+            <li>
+                <div>yes</div>
+                
+            </li>
+            <li>
+                <div>no</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a benefit of abstraction?</div>
+  <ol>
+            <li>
+                <div>improved view of information</div>
+                
+            </li>
+            <li>
+                <div>high visibility of information</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+  </div>
+  
+
+<div><h2><span>11.2</span>
+<span> </span>
+<span>Classes and instances</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Create a class with instance attributes, class attributes, and the <code>__init__()</code> method.</li>
+    <li>Use a class definition to create class instances to represent objects.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Classes and instances</h3>
+    <p>In the previous section, a real-world entity, like a person's social media profile, was modeled as a single object. How could a programmer develop a software system that manages millions of profiles? A blueprint that defines the fields and procedures of a profile would be crucial.</p>
+    <p>In a Python program, a <span>class</span> defines a type of object with attributes (fields) and methods (procedures). A class is a blueprint for creating objects. Individual objects created of the class type are called <span>instances</span>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Representing a coffee order with a class</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/representing-with-class">Representing a coffee order with a class; ch 11, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Classes and instances</span>
+</h4>
+    <p>Consider the example below:</p>
+    <pre>    <span><span>class</span> <span>Cat</span>:</span>
+      <span><span>def</span> <span>__init__</span>(<span>self</span>):</span>
+        self.name = <span>'Kitty'</span>
+        self.breed = <span>'domestic short hair'</span>
+        self.age = <span>1</span>
+      <span><span>def</span> <span>print_info</span>(<span>self</span>):</span>
+        print(self.name, <span>'is a '</span>, self.age, <span>'yr old'</span>, self.breed)
+    
+    pet_1 = Cat()
+    pet_2 = Cat()</pre>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the name of the class?</div>
+  <ol>
+            <li>
+                <div><code>Cat</code></div>
+                
+            </li>
+            <li>
+                <div><code><span><span>class</span> <span>Cat</span></span></code></div>
+                
+            </li>
+            <li>
+                <div><code>self</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is an instance of the <code>Cat</code> class?</div>
+  <ol>
+            <li>
+                <div><code>__init__</code></div>
+                
+            </li>
+            <li>
+                <div><code>name</code></div>
+                
+            </li>
+            <li>
+                <div><code>pet_1</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is an attribute?</div>
+  <ol>
+            <li>
+                <div><code>breed</code></div>
+                
+            </li>
+            <li>
+                <div><code>pet_2</code></div>
+                
+            </li>
+            <li>
+                <div><code>print_info</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose the programmer wanted to change the class to represent a pet cat. Which is the appropriate name that follows PEP 8 recommendations?</div>
+  <ol>
+            <li>
+                <div><code>petcat</code></div>
+                
+            </li>
+            <li>
+                <div><code>pet_cat</code></div>
+                
+            </li>
+            <li>
+                <div><code>PetCat</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Creating instances with __init__()</h3>
+    <p><code>___init___()</code> is a special method that is called every time a new instance of a class is created. <span>self</span> refers to the instance of a class and is used in class methods to access the specific instance that called the method. <code>__init__()</code> uses <code>self</code> to define and initialize the instance's attributes.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating multiple coffee orders and changing attributes</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/creating-changing-attributes">Creating multiple coffee orders and changing attributes; ch 11, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>instances and __init__()</span>
+</h4>
+    <p>Consider the example below:</p>
+    <table><tbody><tr><td><div>1</div></td><td><span><span>class</span> <span>Rectangle</span>:</span></td></tr><tr><td><div>2</div></td><td>      <span><span>def</span> <span>__init__</span>(<span>self</span>):</span></td></tr><tr><td><div>3</div></td><td>        self.length = <span>1</span></td></tr><tr><td><div>4</div></td><td>        self.width = <span>1</span></td></tr><tr><td><div>5</div></td><td>      <span><span>def</span> <span>area</span>(<span>self</span>):</span></td></tr><tr><td><div>6</div></td><td>        <span>return</span> self.length * self.width</td></tr><tr><td><div>7</div></td><td>    </td></tr><tr><td><div>8</div></td><td>    room_1 = Rectangle()</td></tr><tr><td><div>9</div></td><td>    room_1.length = <span>10</span></td></tr><tr><td><div>10</div></td><td>    room_1.width = <span>15</span></td></tr><tr><td><div>11</div></td><td>    print(<span>"Room 1's area:"</span>, room_1.area())</td></tr><tr><td><div>12</div></td><td>    room_3 = Rectangle()</td></tr><tr><td><div>13</div></td><td>    room_3.length = <span>12</span></td></tr><tr><td><div>14</div></td><td>    room_3.width = <span>14</span></td></tr><tr><td><div>15</div></td><td>    print(<span>"Room 3's area:"</span>, room_3.area())</td></tr></tbody></table>
+    <div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>How many times is <code>__init__()</code> called?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>When line 11 executes, execution flow moves to line 5. What does <code>self</code> represent on line 5?</div>
+  <ol>
+            <li>
+                <div>the area of <code>room_1</code></div>
+                
+            </li>
+            <li>
+                <div>the instance <code>room_1</code></div>
+                
+            </li>
+            <li>
+                <div>the <code>Rectangle</code> class</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Which line initializes the instance attribute length?</div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>6</div>
+                
+            </li>
+            <li>
+                <div>9</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose line 2 is changed to <code><span><span>def</span> <span>__init__</span>():</span></code>. What would <code>room_1<span>'s</span></code> attributes be initialized to?</div>
+  <ol>
+            <li>
+                <div><code>length = <span>0</span></code>, <code>width = <span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>length = <span>1</span></code>, <code>width = <span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Instance attributes vs. class attributes</h3>
+    <p>The attributes shown so far have been instance attributes. An <span>instance attribute</span> is a variable that is unique to each instance of a class and is accessed using the format <code>instance_name.attribute_name</code>. Another type of attribute, a <span>class attribute</span>, belongs to the class and is shared by all class instances. Class attributes are accessed using the format <code>class_name.attribute_name</code>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using class attributes for shared coffee order information</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/using-class-attributes">Using class attributes for shared coffee order information; ch 11, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Instances and class attributes</span>
+</h4>
+    <p>Consider the example above.</p>
+    <div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Which is an instance attribute?</div>
+  <ol>
+            <li>
+                <div><code>loc</code></div>
+                
+            </li>
+            <li>
+                <div><code>order_id</code></div>
+                
+            </li>
+            <li>
+                <div><code>order_3</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>10<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose the line <code>order_1.cup_size = <span>8</span></code> is added before <code>order_3.print_order()</code>. What is the new output?</div>
+  <ol>
+            <li>
+                <div><code>Cafe Coffee Order <span>3</span> : <span>8</span> oz</code></div>
+                
+            </li>
+            <li>
+                <div><code>Cafe Coffee Order <span>3</span> : <span>16</span> oz</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>11<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose the line <code>CoffeeOrder.loc = <span>'Caffeine Cafe'</span></code> is added before <code>order_3.print_order()</code>. What is the new output?</div>
+  <ol>
+            <li>
+                <div><code>Caffeine Cafe Order <span>3</span> : <span>16</span> oz</code></div>
+                
+            </li>
+            <li>
+                <div><code>Cafe Coffee Order <span>3</span> : <span>16</span> oz</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>12<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose the line <code>self.cls_id = <span>5</span></code> is added to the end of <code>__init__()</code>'s definition. What is the new output?</div>
+  <ol>
+            <li>
+                <div><code>Cafe Coffee Order <span>5</span> : <span>16</span> oz</code></div>
+                
+            </li>
+            <li>
+                <div><code>Cafe Coffee Order <span>3</span> : <span>16</span> oz</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating a class for an airline's flight tickets</span>
+</h4>
+    <p>Write a class, <code>FlightTicket</code>, as described below. Default values follow the attributes. Then create a flight ticket and assign each instance attribute with values read from input.</p>
+    <p>Instance attributes:</p>
+    <ul>
+    <li>flight_num: 1</li>
+    <li>airport: JFK</li>
+    <li>gate: T1-1</li>
+    <li>time: 8:00</li>
+    <li>seat: 1A</li>
+    <li>passenger: unknown</li>
+    </ul>
+    <p>Class attributes:</p>
+    <ul>
+    <li>airline: Oceanic Airlines</li>
+    <li>airline_code: OA</li>
+    </ul>
+    <p>Method:</p>
+    <ul>
+    <li><code>__init__()</code>: initializes the instance attributes</li>
+    <li><code>print_info()</code>: prints ticket information (provided in template)</li>
+    </ul>
+    <p>Given input:</p>
+    <pre>    2121
+    KEF
+    D22B
+    11:45
+    12B
+    Jules Laurent</pre>
+    <p>The output is:</p>
+    <pre>    Passenger Jules Laurent departs on flight # 2121 at 11:45 from KEF D22B in seat 12B</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/11-2-classes-and-instances">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch11/CodeRunner_11_03_01_Creating-a-class-for-an-airline_s-flight-tickets.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating a class for fantasy books</span>
+</h4>
+    <p>Write a class, <code>Book</code>, as described below. Then create two instances and assign each instance attribute with values read from input.</p>
+    <p>Instance attributes:</p>
+    <ul>
+    <li>title: ''</li>
+    <li>author: ''</li>
+    <li>year: 0</li>
+    <li>pages: 0</li>
+    </ul>
+    <p>Class attribute:</p>
+    <ul>
+    <li>imprint: Fantasy Tomes</li>
+    </ul>
+    <p>Method:</p>
+    <ul>
+    <li><code>__init__()</code>: initializes the instance attributes</li>
+    <li><code>print_info()</code>: prints book information (provided in template)</li>
+    </ul>
+    <p>Given input:</p>
+    <pre>    Lord of the Bracelets
+    Blake R. R. Brown
+    1999
+    423
+    A Match of Thrones
+    Terry R. R. Thomas
+    2020
+    761</pre>
+    <p>The output is:</p>
+    <pre>    Lord of the Bracelets by Blake R. R. Brown published by Fantasy Tomes
+    in 1999 with 423 pages
+    A Match of Thrones by Terry R. R. Thomas published by Fantasy Tomes
+    in 2020 with 761 pages</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/11-2-classes-and-instances">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch11/CodeRunner_11_03_02_Creating-a-class-for-fantasy-books.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>11.3</span>
+<span> </span>
+<span>Instance methods</span>
+</h2>
+  
+  <section><h3>Learning objectives</h3>
+  <p>By the end of this section you should be able to</p>
+  <ul>
+  <li>Create and implement <code>__init__()</code> with multiple parameters including default parameter values.</li>
+  <li>Describe what information an instance method has access to and can modify.</li>
+  </ul>
+  </section>
+  
+  <section><h3>More about __init__()</h3>
+  <p>In Python, <code>__init__()</code> is the special method that creates instances. <code>__init__()</code> must have the calling instance, <code>self</code>, as the first parameter and can have any number of other parameters with or without default parameter values.</p>
+  <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating patient vital signs instances</span>
+</h4>
+  <p><a href="https://www.openstax.org/r/creating-instances">Creating patient vital signs instances; ch 11, video 7</a></p>
+  </div></section></div>
+  <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Defining and using __init__() with parameters</span>
+</h4>
+  <p>Consider the example above.</p>
+  <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose the programmer wanted to make blood pressure a required parameter in <code>__init__()</code>. Which is the correct <code>__init__()</code> method header?</div>
+  <ol>
+            <li>
+                <div><code><span><span>def</span> <span>__init__</span>(<span>p_id, bp, self, tmp=-<span>1.0</span>, hr=-<span>1</span>, rr=-<span>1</span></span>):</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span><span>def</span> <span>__init__</span>(<span>self, p_id, bp, tmp=-<span>1.0</span>, hr=-<span>1</span>, rr=-<span>1</span></span>):</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span><span>def</span> <span>__init__</span>(<span>self, p_id, bp=[-<span>1</span>,-<span>1</span>], tmp=-<span>1.0</span>, hr=-<span>1</span>, rr=-<span>1</span></span>):</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a correct call to <code>__init__()</code> to create an instance with <code>p_id=<span>5241</span></code>?</div>
+  <ol>
+            <li>
+                <div><code>patient_10 = Vitals(self, <span>5241</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>patient_10 = Vitals(<span>5241</span>)</code></div>
+                
+            </li>
+            <li>
+                <div>both</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose another <code>__init__()</code> definition is added after the first with the header as follows:
+<pre><span><span>def</span> <span>__init__</span>(<span>self, p_id, bp, tmp, hr, rr</span>)</span></pre>
+What is the impact on the program?</div>
+  <ol>
+            <li>
+                <div>no change.</div>
+                
+            </li>
+            <li>
+                <div>Second <code>__init__()</code> definition produces an error.</div>
+                
+            </li>
+            <li>
+                <div>First two <code>__init__()</code> calls produce an error.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+  </section>
+  
+  <section><h3>Instance methods</h3>
+  <p>An <span>instance method</span> is used to access and modify instance attributes as well as class attributes. All methods shown so far, and most methods defined in a class definition, are instance methods.</p>
+  <div><header><h3>
+  <span>Example </span>
+  <span>11.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Instance methods are often used to get and set instance information</h4>
+  <pre>  <span><span>class</span> <span>ProductionCar</span>:</span>
+    <span><span>def</span> <span>__init__</span>(<span>self, make, model, year, max_mph = <span>0.0</span></span>):</span>
+      self.make = make
+      self.model = model
+      self.year = year
+      self.max_mph = max_mph
+
+    <span><span>def</span> <span>max_kmh</span>(<span>self</span>):</span>
+      <span>return</span> self.max_mph * <span>1.609344</span>
+
+    <span><span>def</span> <span>update_max</span>(<span>self, speed</span>):</span>
+      self.max_mph = speed
+
+  car_1 = ProductionCar(<span>'McLaren'</span>, <span>'Speedtail'</span>, <span>2020</span>) <span># car_1.max_mph is 0.0</span>
+  car_1.update_max(<span>250.0</span>) <span># car_1.max_mph is 250.0</span>
+  print(car_1.make, car_1.model, <span>'reaches'</span>, car_1.max_mph, <span>'mph ('</span>,
+    car_1.max_kmh(), <span>'km/h)'</span>) <span># Prints McLaren Speedtail reaches 250.0 mph (402.336 km/h)</span>
+  </pre>
+  </div></section></div>
+  <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>CoffeeOrder instance methods</span>
+</h4>
+  <p>Consider the example below:</p>
+  <pre>  <span><span>class</span> <span>CoffeeOrder</span>:</span>
+    loc = <span>'Cafe Coffee'</span>
+    cls_id = <span>1</span>
+
+    <span><span>def</span> <span>__init__</span>(<span>self, size=<span>16</span>, milk=<span>False</span>, sugar=<span>False</span></span>):</span>
+      self.order_id = CoffeeOrder.cls_id
+      self.cup_size = size
+      self.with_milk = milk
+      self.with_sugar = sugar
+      CoffeeOrder.cls_id += <span>1</span>
+
+    <span><span>def</span> <span>change</span>(<span>self, milk, sugar</span>):</span>
+      self.with_milk = milk
+      self.with_sugar = sugar
+
+    <span><span>def</span> <span>print_order</span>(<span>self</span>):</span>
+      print(CoffeeOrder.loc,<span>'Order'</span>, self.order_id, <span>':'</span>, self.cup_size, <span>'oz'</span>)
+      <span>if</span> self.with_milk:
+        print(<span>'\twith milk'</span>)
+      <span>if</span> self.with_sugar:
+        print(<span>'\twith sugar'</span>)
+  
+  order_1 = CoffeeOrder(<span>8</span>)
+  order_2 = CoffeeOrder(<span>8</span>, <span>True</span>, <span>False</span>)
+  order_1.change(<span>False</span>, <span>True</span>)
+  </pre>
+  <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What does <code>order_1</code> represent at the end of the program?</div>
+  <ol>
+            <li>
+                <div>8 oz coffee</div>
+                
+            </li>
+            <li>
+                <div>8 oz coffee with milk</div>
+                
+            </li>
+            <li>
+                <div>8 oz coffee with sugar</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Why is <code>change()</code> an instance method?</div>
+  <ol>
+            <li>
+                <div>can change attributes</div>
+                
+            </li>
+            <li>
+                <div>has multiple parameters</div>
+                
+            </li>
+            <li>
+                <div>can change an instance</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Can <code>print_order()</code> be unindented?</div>
+  <ol>
+            <li>
+                <div>yes</div>
+                
+            </li>
+            <li>
+                <div>no</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+  </section>
+  
+  
+  
+  <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating a class for vending machines</span>
+</h4>
+  <p>Write a class, <code>VendingMachine</code>, as described below. Default values follow the attributes. Ex: <code>count<span>'</span></code>s default value is <code><span>0</span></code>. Create a vending machine using a value read from input and call instance methods.</p>
+  <p>Instance attributes:</p>
+  <ul>
+  <li>count: 0</li>
+  <li>max: 0</li>
+  </ul>
+  <p>Methods:</p>
+  <ul>
+  <li><code>__init__(num)</code>: initializes count and max with <code>num</code> parameter</li>
+  <li><code>refill()</code>: assigns <code>count</code> with <code><span>max</span><span>'</span></code>s value and prints <code><span>"Refilled"</span></code></li>
+  <li><code>sell(order)</code>: assigns <code>count</code> with the value of <code>count</code> minus <code>order</code> and prints <code><span>"Sold: [order]"</span></code></li>
+  <li><code>print_stock()</code>: prints <code><span>"Current stock: [count]"</span></code></li>
+  </ul>
+  <p>Given input:</p>
+  <pre>  <span>100</span>
+  <span>25</span>
+  </pre>
+  <p>The output is:</p>
+  <pre>  Current stock: <span>100</span>
+  Sold: <span>25</span>
+  Current stock: <span>75</span>
+  Refilled
+  Current stock: <span>100</span>
+  </pre>
+  <div>
+  <div><a href="http://openstax.org/books/introduction-python-programming/pages/11-3-instance-methods">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch11/CodeRunner_11_04_03_Creating-a-class-for-vending-machines.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+  </div>
+  </div></section></div>
+  
+  
+  </div>
+  
+
+<div><h2><span>11.4</span>
+<span> </span>
+<span>Overloading operators</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify magic methods and describe their purpose.</li>
+    <li>Develop overloaded arithmetic and comparison operators for user-defined classes.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Magic methods and customizing</h3>
+    <p><span>Magic methods</span> are special methods that perform actions for users, typically out of view of users. Magic methods are also called dunder methods, since the methods must start and end with double underscores (__). Ex: <code>__init__()</code> is a magic method used alongside <code>__new__()</code> to create a new instance and initialize attributes with a simple line like <code>eng = Engineer()</code>. A programmer can explicitly define a magic method in a user-defined class to customize the method's behavior.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Customizing __str__() in a user-defined class, Engineer</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/customizing-str-user-defined-class">Customizing _str_() in a user-defined class, Engineer; ch 11, video 8</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Magic methods</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is a magic method?</div>
+  <ol>
+            <li>
+                <div><code>add()</code></div>
+                
+            </li>
+            <li>
+                <div><code>_add_()</code></div>
+                
+            </li>
+            <li>
+                <div><code>__add__()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Why are magic methods special?</div>
+  <ol>
+            <li>
+                <div>can't be called by the user</div>
+                
+            </li>
+            <li>
+                <div>perform internal actions</div>
+                
+            </li>
+            <li>
+                <div>have fixed definitions</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above, and identify the magic method(s) in the updated program.</div>
+  <ol>
+            <li>
+                <div><code>__init__()</code></div>
+                
+            </li>
+            <li>
+                <div><code>__str__()</code></div>
+                
+            </li>
+            <li>
+                <div><code>__init__()</code>, <code>__str__()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Overloading arithmetic operators</h3>
+    <p><span>Operator overloading</span> refers to customizing the function of a built-in operator. Arithmetic operators are commonly overloaded to allow for easy changes to instances of user-defined classes.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Overloading __add__() for a user-defined class, Account</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/overloading-add-user-defined-class">Overloading _add_() for a user-defined class, Account; ch 11, video 9</a></p>
+    </div></section></div>
+    <div><table><thead>
+    <tr>
+    <th>Arithmetic operator (Operation)</th>
+    <th>Magic method</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>+ (Addition)</td>
+    <td><pre>__add__(self, other)</pre></td>
+    </tr>
+    <tr>
+    <td>- (Subtraction)</td>
+    <td><pre>__sub__(self, other)</pre></td>
+    </tr>
+    <tr>
+    <td>* (Multiplication)</td>
+    <td><pre>__mul__(self, other)</pre></td>
+    </tr>
+    <tr>
+    <td>/ (Division)</td>
+    <td><pre>__truediv__(self, other)</pre></td>
+    </tr>
+    <tr>
+    <td>% (Modulo)</td>
+    <td><pre>__mod__(self, other)</pre></td>
+    </tr>
+    <tr>
+    <td>** (Power)</td>
+    <td><pre>__pow__(self, other)</pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>11.1</span>
+  <span> </span>
+<span>Arithmetic operators and magic methods.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Arithmetic operator overloading</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>A programmer explicitly defining the modulo operator for their user-defined class is ___________ the operator.</div>
+  <ol>
+            <li>
+                <div>overloading</div>
+                
+            </li>
+            <li>
+                <div>rewriting</div>
+                
+            </li>
+            <li>
+                <div>implementing</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Given the code below, which argument maps to the parameter <code>other</code> in the call to <code>Account.__add__()</code>?
+<pre>acct_a = Account(<span>"Ashe"</span>, <span>6492</span>)
+acct_b = Account(<span>"Bevins"</span>, <span>5210</span>)
+
+acct_ab = acct_a + acct_b
+</pre></div>
+  <ol>
+            <li>
+                <div><code>acct_a</code></div>
+                
+            </li>
+            <li>
+                <div><code>acct_b</code></div>
+                
+            </li>
+            <li>
+                <div><code>acct_ab</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which <code>__sub__()</code> definition overloads the - operator for the code below to work?
+<pre><span><span>class</span> <span>Pair</span>:</span>
+  <span><span>def</span> <span>__init__</span>(<span>self, x=<span>0</span>, y=<span>0</span></span>):</span>
+    self.x = x
+    self.y = y
+  <span># Define __sub__()</span>
+
+p1 = Pair(<span>10</span>, <span>2</span>)
+p2 = Pair(<span>8</span>, <span>4</span>)
+p3 = p1 - p2
+print(p3.x, p3.y)
+</pre></div>
+  <ol>
+            <li>
+                <div><pre>  <span><span>def</span> <span>__sub__</span>(<span>self</span>):</span>
+    <span>return</span> Pair(self.x - other.x, self.y - other.y)
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>  <span><span>def</span> <span>__sub__</span>(<span>self, other</span>):</span>
+    <span>return</span> self.x - other.x, self.y - other.y
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>  <span><span>def</span> <span>__sub__</span>(<span>self, other</span>):</span>
+    <span>return</span> Pair(self.x - other.x, self.y - other.y)
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Overloading comparison operators</h3>
+    <p>Comparison operators can also be overloaded like arithmetic operators.</p>
+<div><table><thead>
+<tr>
+<th>Comparison operator (Operation)</th>
+<th>Magic method</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>&lt; (Less than)</td>
+<td><pre>__lt__(self, other)</pre></td>
+</tr>
+<tr>
+<td>&gt; (Greater than)</td>
+<td><pre>__gt__(self, other)</pre></td>
+</tr>
+<tr>
+<td>&lt;= (Less than or equal to)</td>
+<td><pre>__le__(self, other)</pre></td>
+</tr>
+<tr>
+<td>&gt;= (Greater than or equal to)</td>
+<td><pre>__ge__(self, other)</pre></td>
+</tr>
+<tr>
+<td>== (Equal)</td>
+<td><pre>__eq__(self, other)</pre></td>
+</tr>
+<tr>
+<td>!= (Not equal)</td>
+<td><pre>__ne__(self, other)</pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>11.2</span>
+  <span> </span>
+<span>Comparison operators and magic methods.</span>
+
+  <span> </span>
+</div>
+</div>
+<div><header><h3>
+  <span>Example </span>
+  <span>11.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Overloading comparison operators for the Account class</h4>
+<div><table><thead>
+<tr>
+<th>Code</th>
+<th>Output</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre><span><span>class</span> <span>Account</span>:</span>
+  <span><span>def</span> <span>__init__</span>(<span>self, name=<span>""</span>, amount=<span>0</span></span>):</span>
+    self.name = name
+    self.amount = amount
+
+  <span><span>def</span> <span>__str__</span>(<span>self</span>):</span>
+    <span>return</span> <span>f"<span>{self.name}</span>: $<span>{self.amount}</span>"</span>
+
+  <span><span>def</span> <span>__lt__</span>(<span>self, other</span>):</span>
+    <span>return</span> self.amount &lt; other.amount
+
+  <span><span>def</span> <span>__gt__</span>(<span>self, other</span>):</span>
+    <span>return</span> self.amount &gt; other.amount
+
+  <span><span>def</span> <span>__eq__</span>(<span>self, other</span>):</span>
+    <span>return</span> self.amount == other.amount
+
+acct_a = Account(<span>"Ashe"</span>, <span>6492</span>)
+acct_b = Account(<span>"Bevins"</span>, <span>5210</span>)
+
+print(acct_a &lt; acct_b)
+print(acct_a &gt; acct_b)
+acct_a.amount = <span>5210</span>
+print(acct_a == acct_b)</pre>
+</td>
+<td>
+  <pre><span>False</span></pre><span><br/></span>
+  <pre><span>True</span></pre><span><br/></span>
+  <pre><span>True</span></pre>
+</td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>11.3</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+</div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Comparison operator overloading</span>
+</h4>
+    <p>Consider the example above.</p>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>How many operators are overloaded?</div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Which code appropriately overloads the &lt;= operator?</div>
+  <ol>
+            <li>
+                <div><pre>  <span><span>def</span> <span>__le__</span>(<span>other</span>):</span>
+    <span>return</span> self.amount &lt;= other.amount
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>  <span><span>def</span> <span>__le__</span>(<span>self, other</span>):</span>
+    <span>return</span> self.amount &lt;= other.amount
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>  <span><span>def</span> <span>__le__</span>(<span>self, other</span>):</span>
+    <span>return</span> other.amount &lt;= self.amount
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Which type of value does <code>__gt__()</code> return?</div>
+  <ol>
+            <li>
+                <div>account instance</div>
+                
+            </li>
+            <li>
+                <div>Boolean</div>
+                
+            </li>
+            <li>
+                <div>integer</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Combining exercise logs</span>
+</h4>
+    <p>The <code>ExerciseLog</code> class has two instance attributes: <code>e_type</code>, the type of exercise, and <code>duration</code>, the time spent exercising.</p>
+    <p>Overload the + operator to combine two <code>ExerciseLogs</code> such that:</p>
+    <ul>
+    <li>If the exercise types are different, combine them with <code><span>" and "</span></code> in between. Else, use the same type and don't duplicate.</li>
+    <li>Add durations together.</li>
+    </ul>
+    <p>Given input:</p>
+    <pre>    walk
+    5
+    run
+    30</pre>
+    <p>The output is:</p>
+    <pre>    walk and run: 35 minutes</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/11-4-overloading-operators">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch11/CodeRunner_11_05_04_Combining-exercise-logs.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Expanding the Account class</span>
+</h4>
+    <p>Using <code><span>isinstance</span>()</code> allows the programmer to define different behaviors depending on an object's type. The first parameter is the object, and the second parameter is the type or class. Ex: <code><span>isinstance</span>(my_var, <span>int</span>)</code> returns <code><span>True</span></code> if <code>my_var</code> is an integer.</p>
+    <p>Expand the existing <code>Account</code> example so that the addition operator can also be used to add an integer value to an <code>Account<span>'</span></code>s amount attribute.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/11-4-overloading-operators">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch11/CodeRunner_11_05_05_Expanding-the-Account-class.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>11.5</span>
+<span> </span>
+<span>Using modules with classes</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Construct an import statement that selectively imports classes.</li>
+    <li>Create an alias to import a module.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Importing classes from modules</h3>
+    <p>Import statements, as discussed in the Modules chapter, allow code from other files, including classes, to be imported into a program. Accessing an imported class depends on whether the whole module is imported or only selected parts.</p>
+    <p>Multiple classes can be grouped in a module. For good organization, classes should be grouped in a module only if the grouping enables module reuse, as a key benefit of modules is reusability.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Importing classes from files</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/importing-classes">Importing classes from files; ch 11, video 10</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Importing classes</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above. How many classes are imported in the second <i>main.py</i>?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which line imports only the <code>Level</code> class from character?</div>
+  <ol>
+            <li>
+                <div><code><span>import</span> Level <span>from</span> character</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>from</span> character <span>import</span> Level</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>import</span> Level</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>How many classes can be in a module?</div>
+  <ol>
+            <li>
+                <div>none</div>
+                
+            </li>
+            <li>
+                <div>only 1</div>
+                
+            </li>
+            <li>
+                <div>any number</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using aliases</h3>
+    <p><span>Aliasing</span> allows the programmer to use an alternative name for imported items. Ex: <code><span>import</span> triangle <span>as</span> tri</code> allows the program to refer to the triangle module as tri. Aliasing is useful to avoid name collisions but should be used carefully to avoid confusion.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>11.3</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Using aliasing to import character</h4>
+    
+    <p><em>character.py</em></p>
+    <pre>    <span><span>class</span> <span>Level</span>:</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, level=<span>1</span></span>):</span>
+        self.level = level
+        ...
+      <span><span>def</span> <span>level_up</span>(<span>self</span>):</span>
+        ...
+    <span><span>class</span> <span>XP</span>:</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, XP=<span>0</span></span>):</span>
+        self.XP = XP
+        ...
+      <span><span>def</span> <span>add_xp</span>(<span>self, num</span>):</span>
+        ...</pre>
+    <p><em>main.py</em></p>
+    <pre>    <span>import</span> character <span>as</span> c
+    
+    bard_level = c.Level(<span>1</span>)
+    bard_XP = c.XP(<span>0</span>)
+    bard_XP.add_xp(<span>300</span>)
+    bard_level.level_up()
+    ...</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using an alias</span>
+</h4>
+    <p>Consider the example above. Suppose a program imports the character module using <code><span>import</span> character <span>as</span> game_char</code>.</p>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>How would the program create a <code>Level</code> instance?</div>
+  <ol>
+            <li>
+                <div><code>rogue_level = character.Level()</code></div>
+                
+            </li>
+            <li>
+                <div><code>rogue_level = game_char.Level()</code></div>
+                
+            </li>
+            <li>
+                <div><code>rogue_level = character.game_char.Level()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which code creates a name collision?</div>
+  <ol>
+            <li>
+                <div><code>character = <span>'Ranger'</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Game_char = <span>'Ranger'</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>game_char = <span>'Ranger'</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Missing import statement</span>
+</h4>
+    <p>Add the missing import statement to the top of the file. Do not make any changes to the rest of the code. In the end, the program should run without errors.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/11-5-using-modules-with-classes">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch11/CodeRunner_11_06_06_Missing-import-statement.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Missing class import statement</span>
+</h4>
+    <p>Add the missing class import statement to the top of the file. Import only a class, not a full module. Do not make any changes to the rest of the code. In the end, the program should run without errors.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/11-5-using-modules-with-classes">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch11/CodeRunner_11_06_07_Missing-class-import-statement.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>11.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <section><h3><!-- no-selfclose --></h3>
+    <p>Highlights from this chapter include:</p>
+    <ul>
+    <li>Object-oriented programming involves grouping related fields and procedures into objects using data abstraction and encapsulation.</li>
+    <li>Classes define a type of object with attributes and methods.</li>
+    <li>Instances of a class type represent objects and are created using <code>__init__()</code>.</li>
+    <li>Attributes may belong to the instance (unique for each instance) or the class (shared by all instances).</li>
+    <li>Instance methods have the first parameter <code>self</code> to access the specific instance.</li>
+    <li>Python uses magic methods to perform "under-the-hood" actions for users. Magic methods always start and end with double underscores.</li>
+    <li>Python allows overloading of existing operators for user-defined classes.</li>
+    <li>Classes can be imported from modules by name or can be renamed using aliases.</li>
+    </ul>
+    <p>At this point, you should be able to write classes that have instance attributes, class attributes, and methods, and import classes from modules. You should also be able to overload operators when defining a class.</p>
+<div><table><thead>
+<tr>
+<th>Construct</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Class definition</td>
+<td><pre><span><span>class</span> <span>ClassName</span>:</span>
+  <span>"""Docstring"""</span>
+</pre></td>
+</tr>
+<tr>
+<td><pre>__init__()</pre></td>
+<td><pre><span><span>class</span> <span>ClassName</span>:</span>
+  <span><span>def</span> <span>__init__</span>(<span>self</span>):</span>
+    <span># Initialize attributes</span></pre></td>
+</tr>
+<tr>
+<td>Attributes</td>
+<td><pre><span><span>class</span> <span>ClassName</span>:</span>
+  class_attr_1 = [value]
+  class_attr_2 = [value]
+
+  <span><span>def</span> <span>__init__</span>(<span>self</span>):</span>
+    instance_attr_1 = [value]
+    instance_attr_2 = [value]
+    instance_attr_3 = [value]</pre></td>
+</tr>
+<tr>
+<td>Methods (instance)</td>
+<td><pre><span><span>class</span> <span>ClassName</span>:</span>
+
+  <span><span>def</span> <span>__init__</span>(<span>self</span>):</span>
+    instance_attr_1 = [value]
+    instance_attr_2 = [value]
+    instance_attr_3 = [value]
+
+  <span><span>def</span> <span>method_1</span>(<span>self, val1, val2</span>):</span>
+    <span># Access/change attributes</span>
+
+  <span><span>def</span> <span>method_2</span>(<span>self</span>):</span>
+    <span># Access/change attributes</span></pre></td>
+</tr>
+<tr>
+<td>Instances</td>
+<td><pre>instance_1 = ClassName()
+instance_1.instance_attr_1 = [new value]
+instance_2 = ClassName()
+instance_2.method_2()</pre></td>
+</tr>
+<tr>
+<td>Overloaded multiplication operator</td>
+<td><pre><span><span>class</span> <span>ClassName</span>:</span>
+  <span># Other methods</span>
+
+  <span><span>def</span> <span>__mul__</span>(<span>self, other</span>):</span>
+    <span>return</span> ClassName(self.instance_attr_3 * other.instance_attr_3)</pre></td>
+</tr>
+<tr>
+<td>Import class from module with alias</td>
+<td><pre><span>from</span> class_module <span>import</span> ClassName <span>as</span> ClassAlias</pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>11.4</span>
+  <span> </span>
+<span>Chapter 11 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

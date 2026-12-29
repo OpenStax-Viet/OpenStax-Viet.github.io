@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 11 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 11</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 11</h2><p>py-ch11-11-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ajX_OAUFclRZhwzHNQ-hx5GhJ02KZMM_"></audio><p>py-ch11-11-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ZKqxGTpaSRJl6CxKMQR9_Nmiv_VJpSqx"></audio><p>py-ch11-11-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1oyUzxH-sHLCI5fwV3kNT9PYKddHSTDw2"></audio><p>py-ch11-11-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=194l86VSb1SyCavPpfDPRBf8ksS1zLRFu"></audio><p>py-ch11-11-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Atopj4KeRGcor-sQbtNWHpX6fBR2NmoT"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/123ae8e53f6fcb71b2aabecfc38a14758ac1f6ad" alt="a photograph of apples in different colors, separated into different baskets" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 11.1 ghi công: sửa đổi từ tác phẩm &quot;Fresh, bright apples newly picked&quot; của Colorado State University Extension/Flickr, Phạm vi công cộng</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>11.1 Cơ bản lập trình hướng đối tượng</li><li>11.2 Lớp và thể hiện</li><li>11.3 Phương thức thể hiện</li><li>11.4 Nạp chồng toán tử</li><li>11.5 Dùng mô-đun với lớp</li><li>11.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Lập trình viên có thể mô hình thực thể thế giới thực làm đối tượng để thiết kế và tổ chức chương trình tốt hơn. Lớp định nghĩa loại đối tượng với thuộc tính và phương thức. Nhiều thể hiện của loại lớp có thể tạo biểu diễn nhiều đối tượng trong chương trình.</p>
+<p>Lớp thúc đẩy tái sử dụng. Lớp thêm lợi ích như trừu tượng dữ liệu và đóng gói, tổ chức mã để khả năng sử dụng và mở rộng tốt hơn.</p>
+</div>
+<div>
+<h2>11.1 Cơ bản lập trình hướng đối tượng</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Mô tả mô hình lập trình hướng đối tượng (OOP).</li><li>Mô tả khái niệm đóng gói và trừu tượng liên quan đến OOP, và xác định giá trị mỗi khái niệm.</li></ul>
+<h3>Nhóm thành đối tượng</h3>
+<p>Lập trình hướng đối tượng (OOP) là phong cách lập trình nhóm trường liên quan, hoặc thành viên dữ liệu, và thủ tục thành đối tượng. Thực thể thế giới thực mô hình làm đối tượng riêng tương tác với nhau. Ví dụ: Tài khoản mạng xã hội có thể theo dõi tài khoản khác, và tài khoản có thể gửi tin nhắn cho nhau. Tài khoản có thể mô hình làm đối tượng trong chương trình.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Dùng đối tượng mô hình mạng xã hội</h4>
+<p>Dùng đối tượng mô hình mạng xã hội; chương 11, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>OOP</h4>
+<ul><li>Danh sách người theo dõi của Ellis</li><li>Tên người dùng của Ellis</li><li>mã chương trình</li><li>thực thể thế giới thực</li></ul>
+<h3>Đóng gói</h3>
+<p>Đóng gói là khái niệm chính trong OOP bao gồm bao bọc dữ liệu và thủ tục vận hành trên dữ liệu đó thành đơn vị duy nhất. Truy cập dữ liệu đơn vị hạn chế ngăn đơn vị khác trực tiếp sửa đổi dữ liệu. Ví dụ: Trang web vé quản lý mọi giao dịch cho buổi hòa nhạc, theo dõi vé đã bán và vé vẫn có sẵn tránh đặt quá chỗ vô tình.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Đóng gói thông tin vé hòa nhạc</h4>
+<p>Đóng gói thông tin vé hòa nhạc; chương 11, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Đóng gói</h4>
+<ul><li>Thêm thủ tục thay đổi trường.</li><li>Cho phép người dùng truy cập trực tiếp trường.</li><li>Không cách hợp lệ nào cho phép thay đổi trường.</li><li>Mọi đối tượng dễ truy cập và sửa đổi dữ liệu của nhau.</li><li>Dữ liệu mỗi đối tượng hạn chế cho truy cập có chủ ý.</li></ul>
+<h3>Trừu tượng</h3>
+<p>Trừu tượng là khái niệm chính trong OOP trong đó hoạt động bên trong đơn vị ẩn khỏi người dùng và đơn vị khác không cần biết hoạt động bên trong. Ví dụ: Người lái thường không cần biết nhiệt độ số chính xác động cơ xe. Vì vậy xe có đồng hồ hiển thị nhiệt độ động cơ có trong phạm vi thích hợp không.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Trừu tượng dữ liệu trong máy tính đếm ngược</h4>
+<p>Trừu tượng dữ liệu trong máy tính đếm ngược; chương 11, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Trừu tượng</h4>
+<ul><li>có</li><li>không</li><li>chế độ xem thông tin cải thiện</li><li>khả năng hiển thị thông tin cao</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Trường nào trong bài đăng 12/18/23 của Ellis?</li><li>Đối tượng thường mô hình gì trong lập trình hướng đối tượng?</li><li>Lập trình viên nên thay đổi đối tượng trang web như thế nào cho phép thay đổi trường Venue?</li><li>Lợi ích đóng gói khi phát triển chương trình phức tạp là gì?</li><li>Đây có phải dùng trừu tượng tốt không?</li><li>Lợi ích trừu tượng là gì?</li></ul></div>
+<div>
+<h2>11.2 Lớp và thể hiện</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Tạo lớp với thuộc tính thể hiện, thuộc tính lớp và phương thức __init__().</li><li>Dùng định nghĩa lớp tạo thể hiện lớp biểu diễn đối tượng.</li></ul>
+<h3>Lớp và thể hiện</h3>
+<p>Trong mục trước, thực thể thế giới thực, như hồ sơ mạng xã hội của người, mô hình làm đối tượng duy nhất. Lập trình viên làm thế nào phát triển hệ thống phần mềm quản lý hàng triệu hồ sơ? Bản thiết kế định nghĩa trường và thủ tục hồ sơ sẽ quan trọng.</p>
+<p>Trong chương trình Python, lớp định nghĩa loại đối tượng với thuộc tính (trường) và phương thức (thủ tục). Lớp là bản thiết kế tạo đối tượng. Đối tượng riêng tạo của loại lớp gọi là thể hiện.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Biểu diễn đơn cà phê với lớp</h4>
+<p>Biểu diễn đơn cà phê với lớp; chương 11, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lớp và thể hiện</h4>
+<p>Xét ví dụ dưới đây:</p>
+<pre>    class Cat:
+      def __init__(self):
+        self.name = &#x27;Kitty&#x27;
+        self.breed = &#x27;domestic short hair&#x27;
+        self.age = 1
+      def print_info(self):
+        print(self.name, &#x27;is a &#x27;, self.age, &#x27;yr old&#x27;, self.breed)
+    
+    pet_1 = Cat()
+    pet_2 = Cat()</pre>
+<ul><li>Cat</li><li>class Cat</li><li>self</li><li>__init__</li><li>name</li><li>pet_1</li><li>breed</li><li>pet_2</li><li>print_info</li><li>petcat</li><li>pet_cat</li><li>PetCat</li></ul>
+<h3>Tạo thể hiện với __init__()</h3>
+<p>___init___() là phương thức đặc biệt gọi mỗi lần thể hiện mới của lớp tạo ra. self tham chiếu thể hiện lớp và dùng trong phương thức lớp truy cập thể hiện cụ thể gọi phương thức. __init__() dùng self định nghĩa và khởi tạo thuộc tính thể hiện.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tạo nhiều đơn cà phê và thay đổi thuộc tính</h4>
+<p>Tạo nhiều đơn cà phê và thay đổi thuộc tính; chương 11, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>thể hiện và __init__()</h4>
+<p>Xét ví dụ dưới đây:</p>
+<table><tr><td>1</td><td>class Rectangle:</td></tr><tr><td>2</td><td>def __init__(self):</td></tr><tr><td>3</td><td>self.length = 1</td></tr><tr><td>4</td><td>self.width = 1</td></tr><tr><td>5</td><td>def area(self):</td></tr><tr><td>6</td><td>return self.length * self.width</td></tr><tr><td>7</td><td></td></tr><tr><td>8</td><td>room_1 = Rectangle()</td></tr><tr><td>9</td><td>room_1.length = 10</td></tr><tr><td>10</td><td>room_1.width = 15</td></tr><tr><td>11</td><td>print(&quot;Room 1&#x27;s area:&quot;, room_1.area())</td></tr><tr><td>12</td><td>room_3 = Rectangle()</td></tr><tr><td>13</td><td>room_3.length = 12</td></tr><tr><td>14</td><td>room_3.width = 14</td></tr><tr><td>15</td><td>print(&quot;Room 3&#x27;s area:&quot;, room_3.area())</td></tr></table>
+<ul><li>1</li><li>2</li><li>3</li><li>diện tích của room_1</li><li>thể hiện room_1</li><li>lớp Rectangle</li><li>3</li><li>6</li><li>9</li><li>length = 0, width = 0</li><li>length = 1, width = 1</li><li>Lỗi</li></ul>
+<h3>Thuộc tính thể hiện so với thuộc tính lớp</h3>
+<p>Thuộc tính trình bày đến nay là thuộc tính thể hiện. Thuộc tính thể hiện là biến duy nhất cho mỗi thể hiện lớp và truy cập dùng định dạng instance_name.attribute_name. Loại thuộc tính khác, thuộc tính lớp, thuộc về lớp và chia sẻ bởi mọi thể hiện lớp. Thuộc tính lớp truy cập dùng định dạng class_name.attribute_name.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Dùng thuộc tính lớp cho thông tin đơn cà phê chia sẻ</h4>
+<p>Dùng thuộc tính lớp cho thông tin đơn cà phê chia sẻ; chương 11, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Thể hiện và thuộc tính lớp</h4>
+<p>Xét ví dụ trên.</p>
+<ul><li>loc</li><li>order_id</li><li>order_3</li><li>Cafe Coffee Order 3 : 8 oz</li><li>Cafe Coffee Order 3 : 16 oz</li><li>Lỗi</li><li>Caffeine Cafe Order 3 : 16 oz</li><li>Cafe Coffee Order 3 : 16 oz</li><li>Lỗi</li><li>Cafe Coffee Order 5 : 16 oz</li><li>Cafe Coffee Order 3 : 16 oz</li><li>Lỗi</li></ul>
+<h3>Thử đi</h3>
+<h4>Tạo lớp cho vé chuyến bay hãng hàng không</h4>
+<p>Viết lớp, FlightTicket, như mô tả dưới đây. Giá trị mặc định theo sau thuộc tính. Sau đó tạo vé chuyến bay và gán mỗi thuộc tính thể hiện với giá trị đọc từ đầu vào.</p>
+<p>Thuộc tính thể hiện:</p>
+<ul><li>flight_num: 1</li><li>airport: JFK</li><li>gate: T1-1</li><li>time: 8:00</li><li>seat: 1A</li><li>passenger: unknown</li></ul>
+<p>Thuộc tính lớp:</p>
+<ul><li>airline: Oceanic Airlines</li><li>airline_code: OA</li></ul>
+<p>Phương thức:</p>
+<ul><li>__init__(): khởi tạo thuộc tính thể hiện</li><li>print_info(): in thông tin vé (cung cấp trong mẫu)</li></ul>
+<p>Đầu vào cho trước:</p>
+<pre>    2121
+    KEF
+    D22B
+    11:45
+    12B
+    Jules Laurent</pre>
+<p>Đầu ra là:</p>
+<pre>    Passenger Jules Laurent departs on flight # 2121 at 11:45 from KEF D22B in seat 12B</pre>
+<h3>Thử đi</h3>
+<h4>Tạo lớp cho sách giả tưởng</h4>
+<p>Viết lớp, Book, như mô tả dưới đây. Sau đó tạo hai thể hiện và gán mỗi thuộc tính thể hiện với giá trị đọc từ đầu vào.</p>
+<p>Thuộc tính thể hiện:</p>
+<ul><li>title: &#x27;&#x27;</li><li>author: &#x27;&#x27;</li><li>year: 0</li><li>pages: 0</li></ul>
+<p>Thuộc tính lớp:</p>
+<ul><li>imprint: Fantasy Tomes</li></ul>
+<p>Phương thức:</p>
+<ul><li>__init__(): khởi tạo thuộc tính thể hiện</li><li>print_info(): in thông tin sách (cung cấp trong mẫu)</li></ul>
+<p>Đầu vào cho trước:</p>
+<pre>    Lord of the Bracelets
+    Blake R. R. Brown
+    1999
+    423
+    A Match of Thrones
+    Terry R. R. Thomas
+    2020
+    761</pre>
+<p>Đầu ra là:</p>
+<pre>    Lord of the Bracelets by Blake R. R. Brown published by Fantasy Tomes
+    in 1999 with 423 pages
+    A Match of Thrones by Terry R. R. Thomas published by Fantasy Tomes
+    in 2020 with 761 pages</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Tên lớp là gì?</li><li>Điều nào sau đây là thể hiện lớp Cat?</li><li>Điều nào sau đây là thuộc tính?</li><li>Tên thích hợp nào theo khuyến nghị PEP 8?</li><li>__init__() gọi bao nhiêu lần?</li><li>self biểu diễn gì trên dòng 5?</li><li>Dòng nào khởi tạo thuộc tính thể hiện length?</li><li>Thuộc tính room_1 khởi tạo thành gì?</li><li>Thuộc tính thể hiện nào?</li><li>Đầu ra mới là gì?</li><li>Đầu ra mới là gì?</li><li>Đầu ra mới là gì?</li></ul></div>
+<div>
+<h2>11.3 Phương thức thể hiện</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Tạo và triển khai __init__() với nhiều tham số bao gồm giá trị tham số mặc định.</li><li>Mô tả thông tin phương thức thể hiện có quyền truy cập và có thể sửa đổi.</li></ul>
+<h3>Thêm về __init__()</h3>
+<p>Trong Python, __init__() là phương thức đặc biệt tạo thể hiện. __init__() phải có thể hiện gọi, self, làm tham số đầu tiên và có thể có bất kỳ số tham số khác với hoặc không giá trị tham số mặc định.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tạo thể hiện dấu hiệu sinh tồn bệnh nhân</h4>
+<p>Tạo thể hiện dấu hiệu sinh tồn bệnh nhân; chương 11, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Định nghĩa và dùng __init__() với tham số</h4>
+<p>Xét ví dụ trên.</p>
+<ul><li>def __init__(p_id, bp, self, tmp=-1.0, hr=-1, rr=-1):</li><li>def __init__(self, p_id, bp, tmp=-1.0, hr=-1, rr=-1):</li><li>def __init__(self, p_id, bp=[-1,-1], tmp=-1.0, hr=-1, rr=-1):</li><li>patient_10 = Vitals(self, 5241)</li><li>patient_10 = Vitals(5241)</li><li>cả hai</li></ul>
+<pre>def __init__(self, p_id, bp, tmp, hr, rr)</pre>
+<ul><li>không thay đổi.</li><li>Định nghĩa __init__() thứ hai tạo lỗi.</li><li>Hai lời gọi __init__() đầu tiên tạo lỗi.</li></ul>
+<h3>Phương thức thể hiện</h3>
+<p>Phương thức thể hiện dùng truy cập và sửa đổi thuộc tính thể hiện cũng như thuộc tính lớp. Mọi phương thức trình bày đến nay, và hầu hết phương thức định nghĩa trong định nghĩa lớp, là phương thức thể hiện.</p>
+<h3>Ví dụ 11.1</h3>
+<h4>Phương thức thể hiện thường dùng lấy và đặt thông tin thể hiện</h4>
+<pre>  class ProductionCar:
+    def __init__(self, make, model, year, max_mph = 0.0):
+      self.make = make
+      self.model = model
+      self.year = year
+      self.max_mph = max_mph
+
+    def max_kmh(self):
+      return self.max_mph * 1.609344
+
+    def update_max(self, speed):
+      self.max_mph = speed
+
+  car_1 = ProductionCar(&#x27;McLaren&#x27;, &#x27;Speedtail&#x27;, 2020) # car_1.max_mph is 0.0
+  car_1.update_max(250.0) # car_1.max_mph is 250.0
+  print(car_1.make, car_1.model, &#x27;reaches&#x27;, car_1.max_mph, &#x27;mph (&#x27;,
+    car_1.max_kmh(), &#x27;km/h)&#x27;) # Prints McLaren Speedtail reaches 250.0 mph (402.336 km/h)
+  </pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Phương thức thể hiện CoffeeOrder</h4>
+<p>Xét ví dụ dưới đây:</p>
+<pre>  class CoffeeOrder:
+    loc = &#x27;Cafe Coffee&#x27;
+    cls_id = 1
+
+    def __init__(self, size=16, milk=False, sugar=False):
+      self.order_id = CoffeeOrder.cls_id
+      self.cup_size = size
+      self.with_milk = milk
+      self.with_sugar = sugar
+      CoffeeOrder.cls_id += 1
+
+    def change(self, milk, sugar):
+      self.with_milk = milk
+      self.with_sugar = sugar
+
+    def print_order(self):
+      print(CoffeeOrder.loc,&#x27;Order&#x27;, self.order_id, &#x27;:&#x27;, self.cup_size, &#x27;oz&#x27;)
+      if self.with_milk:
+        print(&#x27;\twith milk&#x27;)
+      if self.with_sugar:
+        print(&#x27;\twith sugar&#x27;)
+  
+  order_1 = CoffeeOrder(8)
+  order_2 = CoffeeOrder(8, True, False)
+  order_1.change(False, True)
+  </pre>
+<ul><li>cà phê 8 oz</li><li>cà phê 8 oz với sữa</li><li>cà phê 8 oz với đường</li><li>có thể thay đổi thuộc tính</li><li>có nhiều tham số</li><li>có thể thay đổi thể hiện</li><li>có</li><li>không</li></ul>
+<h3>Thử đi</h3>
+<h4>Tạo lớp cho máy bán hàng tự động</h4>
+<p>Viết lớp, VendingMachine, như mô tả dưới đây. Giá trị mặc định theo sau thuộc tính. Ví dụ: giá trị mặc định của count là 0. Tạo máy bán hàng tự động dùng giá trị đọc từ đầu vào và gọi phương thức thể hiện.</p>
+<p>Thuộc tính thể hiện:</p>
+<ul><li>count: 0</li><li>max: 0</li></ul>
+<p>Phương thức:</p>
+<ul><li>__init__(num): khởi tạo count và max với tham số num</li><li>refill(): gán count với giá trị của max và in &quot;Refilled&quot;</li><li>sell(order): gán count với giá trị count trừ order và in &quot;Sold: [order]&quot;</li><li>print_stock(): in &quot;Current stock: [count]&quot;</li></ul>
+<p>Đầu vào cho trước:</p>
+<pre>  100
+  25
+  </pre>
+<p>Đầu ra là:</p>
+<pre>  Current stock: 100
+  Sold: 25
+  Current stock: 75
+  Refilled
+  Current stock: 100
+  </pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Tiêu đề phương thức __init__() đúng nào?</li><li>Lời gọi __init__() đúng nào tạo thể hiện với p_id=5241?</li><li>Giả sử định nghĩa __init__() khác thêm sau đầu tiên với tiêu đề như sau: def __init__(self, p_id, bp, tmp, hr, rr) Tác động chương trình là gì?</li><li>order_1 biểu diễn gì cuối chương trình?</li><li>Vì sao change() là phương thức thể hiện?</li><li>print_order() có thể bỏ thụt lề không?</li></ul></div>
+<div>
+<h2>11.4 Nạp chồng toán tử</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xác định phương thức ma thuật và mô tả mục đích của chúng.</li><li>Phát triển toán tử số học và so sánh nạp chồng cho lớp do người dùng định nghĩa.</li></ul>
+<h3>Phương thức ma thuật và tùy chỉnh</h3>
+<p>Phương thức ma thuật là phương thức đặc biệt thực hiện hành động cho người dùng, thường ngoài tầm nhìn người dùng. Phương thức ma thuật cũng gọi là phương thức dunder, vì phương thức phải bắt đầu và kết thúc bằng dấu gạch dưới kép (__). Ví dụ: __init__() là phương thức ma thuật dùng cùng __new__() tạo thể hiện mới và khởi tạo thuộc tính với dòng đơn giản như eng = Engineer(). Lập trình viên có thể rõ ràng định nghĩa phương thức ma thuật trong lớp do người dùng định nghĩa tùy chỉnh hành vi phương thức.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tùy chỉnh __str__() trong lớp do người dùng định nghĩa, Engineer</h4>
+<p>Tùy chỉnh _str_() trong lớp do người dùng định nghĩa, Engineer; chương 11, video 8</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Phương thức ma thuật</h4>
+<ul><li>add()</li><li>_add_()</li><li>__add__()</li><li>không thể gọi bởi người dùng</li><li>thực hiện hành động nội bộ</li><li>có định nghĩa cố định</li><li>__init__()</li><li>__str__()</li><li>__init__(), __str__()</li></ul>
+<h3>Nạp chồng toán tử số học</h3>
+<p>Nạp chồng toán tử tham chiếu tùy chỉnh hàm toán tử tích hợp sẵn. Toán tử số học thường nạp chồng cho phép thay đổi dễ thể hiện lớp do người dùng định nghĩa.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Nạp chồng __add__() cho lớp do người dùng định nghĩa, Account</h4>
+<p>Nạp chồng _add_() cho lớp do người dùng định nghĩa, Account; chương 11, video 9</p>
+<table><tr><td>Toán tử số học (Phép toán)</td><td>Phương thức ma thuật</td></tr><tr><td>+ (Cộng)</td><td>__add__(self, other)</td></tr><tr><td>- (Trừ)</td><td>__sub__(self, other)</td></tr><tr><td>* (Nhân)</td><td>__mul__(self, other)</td></tr><tr><td>/ (Chia)</td><td>__truediv__(self, other)</td></tr><tr><td>% (Mô-đun)</td><td>__mod__(self, other)</td></tr><tr><td>** (Lũy thừa)</td><td>__pow__(self, other)</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Nạp chồng toán tử số học</h4>
+<ul><li>nạp chồng</li><li>viết lại</li><li>triển khai</li></ul>
+<pre>acct_a = Account(&quot;Ashe&quot;, 6492)
+acct_b = Account(&quot;Bevins&quot;, 5210)
+
+acct_ab = acct_a + acct_b</pre>
+<ul><li>acct_a</li><li>acct_b</li><li>acct_ab</li></ul>
+<pre>class Pair:
+  def __init__(self, x=0, y=0):
+    self.x = x
+    self.y = y
+  # Define __sub__()
+
+p1 = Pair(10, 2)
+p2 = Pair(8, 4)
+p3 = p1 - p2
+print(p3.x, p3.y)</pre>
+<ul><li>def __sub__(self): return Pair(self.x - other.x, self.y - other.y)</li><li>def __sub__(self, other): return self.x - other.x, self.y - other.y</li><li>def __sub__(self, other): return Pair(self.x - other.x, self.y - other.y)</li></ul>
+<h3>Nạp chồng toán tử so sánh</h3>
+<p>Toán tử so sánh cũng có thể nạp chồng như toán tử số học.</p>
+<table><tr><td>Toán tử so sánh (Phép toán)</td><td>Phương thức ma thuật</td></tr><tr><td>&lt; (Nhỏ hơn)</td><td>__lt__(self, other)</td></tr><tr><td>&gt; (Lớn hơn)</td><td>__gt__(self, other)</td></tr><tr><td>&lt;= (Nhỏ hơn hoặc bằng)</td><td>__le__(self, other)</td></tr><tr><td>&gt;= (Lớn hơn hoặc bằng)</td><td>__ge__(self, other)</td></tr><tr><td>== (Bằng)</td><td>__eq__(self, other)</td></tr><tr><td>!= (Không bằng)</td><td>__ne__(self, other)</td></tr></table>
+<h3>Ví dụ 11.2</h3>
+<h4>Nạp chồng toán tử so sánh cho lớp Account</h4>
+<table><tr><td>Mã</td><td>Đầu ra</td></tr><tr><td>class Account: def __init__(self, name=&quot;&quot;, amount=0): self.name = name self.amount = amount def __str__(self): return f&quot;{self.name}: ${self.amount}&quot; def __lt__(self, other): return self.amount &lt; other.amount def __gt__(self, other): return self.amount &gt; other.amount def __eq__(self, other): return self.amount == other.amount acct_a = Account(&quot;Ashe&quot;, 6492) acct_b = Account(&quot;Bevins&quot;, 5210) print(acct_a &lt; acct_b) print(acct_a &gt; acct_b) acct_a.amount = 5210 print(acct_a == acct_b)</td><td>False True True</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Nạp chồng toán tử so sánh</h4>
+<p>Xét ví dụ trên.</p>
+<ul><li>3</li><li>4</li><li>5</li><li>def __le__(other): return self.amount &lt;= other.amount</li><li>def __le__(self, other): return self.amount &lt;= other.amount</li><li>def __le__(self, other): return other.amount &lt;= self.amount</li><li>thể hiện account</li><li>Boolean</li><li>số nguyên</li></ul>
+<h3>Thử đi</h3>
+<h4>Kết hợp nhật ký bài tập</h4>
+<p>Lớp ExerciseLog có hai thuộc tính thể hiện: e_type, loại bài tập, và duration, thời gian dành tập luyện.</p>
+<p>Nạp chồng toán tử + kết hợp hai ExerciseLog sao cho:</p>
+<ul><li>Nếu loại bài tập khác nhau, kết hợp chúng với &quot; and &quot; ở giữa. Nếu không, dùng cùng loại và không trùng lặp.</li><li>Cộng thời lượng với nhau.</li></ul>
+<p>Đầu vào cho trước:</p>
+<pre>    walk
+    5
+    run
+    30</pre>
+<p>Đầu ra là:</p>
+<pre>    walk and run: 35 minutes</pre>
+<h3>Thử đi</h3>
+<h4>Mở rộng lớp Account</h4>
+<p>Dùng isinstance() cho phép lập trình viên định nghĩa hành vi khác nhau tùy thuộc kiểu đối tượng. Tham số đầu tiên là đối tượng, và tham số thứ hai là kiểu hoặc lớp. Ví dụ: isinstance(my_var, int) trả về True nếu my_var là số nguyên.</p>
+<p>Mở rộng ví dụ Account hiện có để toán tử cộng cũng có thể dùng cộng giá trị số nguyên vào thuộc tính amount của Account.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Điều nào sau đây là phương thức ma thuật?</li><li>Vì sao phương thức ma thuật đặc biệt?</li><li>Toán tử + nạp chồng như thế nào?</li><li>Định nghĩa __sub__() nào nạp chồng toán tử - cho mã dưới đây làm việc?</li><li>Bao nhiêu toán tử nạp chồng?</li><li>Mã nào thích hợp nạp chồng toán tử &lt;=?</li><li>Loại giá trị nào __gt__() trả về?</li><li>Bảng 11.1 Toán tử số học và phương thức ma thuật.</li><li>Bảng 11.2 Toán tử so sánh và phương thức ma thuật.</li><li>Bảng 11.3 Khái niệm trong thực hành Nạp chồng toán tử so sánh Xét ví dụ trên.</li></ul></div>
+<div>
+<h2>11.5 Dùng mô-đun với lớp</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Xây dựng câu lệnh nhập chọn lọc nhập lớp.</li><li>Tạo bí danh nhập mô-đun.</li></ul>
+<h3>Nhập lớp từ mô-đun</h3>
+<p>Câu lệnh nhập, như thảo luận trong chương Mô-đun, cho phép mã từ tệp khác, bao gồm lớp, nhập vào chương trình. Truy cập lớp nhập phụ thuộc toàn bộ mô-đun nhập hay chỉ phần chọn lọc.</p>
+<p>Nhiều lớp có thể nhóm trong mô-đun. Để tổ chức tốt, lớp nên nhóm trong mô-đun chỉ nếu nhóm cho phép tái sử dụng mô-đun, vì lợi ích chính mô-đun là khả năng tái sử dụng.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Nhập lớp từ tệp</h4>
+<p>Nhập lớp từ tệp; chương 11, video 10</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Nhập lớp</h4>
+<ul><li>1</li><li>2</li><li>3</li><li>import Level from character</li><li>from character import Level</li><li>import Level</li><li>không có</li><li>chỉ 1</li><li>bất kỳ số nào</li></ul>
+<h3>Dùng bí danh</h3>
+<p>Đặt bí danh cho phép lập trình viên dùng tên thay thế cho mục nhập. Ví dụ: import triangle as tri cho phép chương trình tham chiếu mô-đun triangle là tri. Đặt bí danh hữu ích tránh xung đột tên nhưng nên dùng cẩn thận tránh nhầm lẫn.</p>
+<h3>Ví dụ 11.3</h3>
+<h4>Dùng đặt bí danh nhập character</h4>
+<p>character.py</p>
+<pre>    class Level:
+      def __init__(self, level=1):
+        self.level = level
+        ...
+      def level_up(self):
+        ...
+    class XP:
+      def __init__(self, XP=0):
+        self.XP = XP
+        ...
+      def add_xp(self, num):
+        ...</pre>
+<p>main.py</p>
+<pre>    import character as c
+    
+    bard_level = c.Level(1)
+    bard_XP = c.XP(0)
+    bard_XP.add_xp(300)
+    bard_level.level_up()
+    ...</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng bí danh</h4>
+<p>Xét ví dụ trên. Giả sử chương trình nhập mô-đun character dùng import character as game_char.</p>
+<ul><li>rogue_level = character.Level()</li><li>rogue_level = game_char.Level()</li><li>rogue_level = character.game_char.Level()</li><li>character = &#x27;Ranger&#x27;</li><li>Game_char = &#x27;Ranger&#x27;</li><li>game_char = &#x27;Ranger&#x27;</li></ul>
+<h3>Thử đi</h3>
+<h4>Câu lệnh nhập thiếu</h4>
+<p>Thêm câu lệnh nhập thiếu vào đầu tệp. Không thực hiện thay đổi phần còn lại mã. Cuối cùng, chương trình nên chạy không lỗi.</p>
+<h3>Thử đi</h3>
+<h4>Câu lệnh nhập lớp thiếu</h4>
+<p>Thêm câu lệnh nhập lớp thiếu vào đầu tệp. Chỉ nhập lớp, không toàn bộ mô-đun. Không thực hiện thay đổi phần còn lại mã. Cuối cùng, chương trình nên chạy không lỗi.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Dòng nào chỉ nhập lớp Level từ character?</li><li>Bao nhiêu lớp có thể trong mô-đun?</li><li>Chương trình sẽ tạo thể hiện Level như thế nào?</li><li>Mã nào tạo xung đột tên?</li></ul></div>
+<div>
+<h2>11.6 Tóm tắt chương</h2>
+<p>Điểm nổi bật chương này bao gồm:</p>
+<ul><li>Lập trình hướng đối tượng bao gồm nhóm trường và thủ tục liên quan thành đối tượng dùng trừu tượng dữ liệu và đóng gói.</li><li>Lớp định nghĩa loại đối tượng với thuộc tính và phương thức.</li><li>Thể hiện loại lớp biểu diễn đối tượng và tạo dùng __init__().</li><li>Thuộc tính có thể thuộc thể hiện (duy nhất cho mỗi thể hiện) hoặc lớp (chia sẻ bởi mọi thể hiện).</li><li>Phương thức thể hiện có tham số đầu tiên self truy cập thể hiện cụ thể.</li><li>Python dùng phương thức ma thuật thực hiện hành động &quot;dưới mui xe&quot; cho người dùng. Phương thức ma thuật luôn bắt đầu và kết thúc dấu gạch dưới kép.</li><li>Python cho phép nạp chồng toán tử hiện có cho lớp do người dùng định nghĩa.</li><li>Lớp có thể nhập từ mô-đun theo tên hoặc có thể đổi tên dùng bí danh.</li></ul>
+<p>Tại điểm này, bạn nên có thể viết lớp có thuộc tính thể hiện, thuộc tính lớp và phương thức, và nhập lớp từ mô-đun. Bạn cũng nên có thể nạp chồng toán tử khi định nghĩa lớp.</p>
+<table><tr><td>Cấu trúc</td><td>Mô tả</td></tr><tr><td>Định nghĩa lớp</td><td>class ClassName: &quot;&quot;&quot;Docstring&quot;&quot;&quot;</td></tr><tr><td>__init__()</td><td>class ClassName: def __init__(self): # Khởi tạo thuộc tính</td></tr><tr><td>Thuộc tính</td><td>class ClassName: class_attr_1 = [value] class_attr_2 = [value] def __init__(self): instance_attr_1 = [value] instance_attr_2 = [value] instance_attr_3 = [value]</td></tr><tr><td>Phương thức (thể hiện)</td><td>class ClassName: def __init__(self): instance_attr_1 = [value] instance_attr_2 = [value] instance_attr_3 = [value] def method_1(self, val1, val2): # Truy cập/thay đổi thuộc tính def method_2(self): # Truy cập/thay đổi thuộc tính</td></tr><tr><td>Thể hiện</td><td>instance_1 = ClassName() instance_1.instance_attr_1 = [new value] instance_2 = ClassName() instance_2.method_2()</td></tr><tr><td>Toán tử nhân nạp chồng</td><td>class ClassName: # Phương thức khác def __mul__(self, other): return ClassName(self.instance_attr_3 * other.instance_attr_3)</td></tr><tr><td>Nhập lớp từ mô-đun với bí danh</td><td>from class_module import ClassName as ClassAlias</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 11.4 Tham chiếu chương 11.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

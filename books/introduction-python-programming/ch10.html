@@ -1,0 +1,1948 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 10 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 10</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 10 audio</h2><p>py-ch10-10-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1rHGKLSqsSjMc4KRCdU1UGTDfsm0n2gBt"></audio><p>py-ch10-10-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1QArtv-o_QctFt-2BUgKcL2IM46uH_Hol"></audio><p>py-ch10-10-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18JOA-At7WsNA-7bkKO2E4d_au7ssoPqH"></audio><p>py-ch10-10-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1cJe5d7qCIREjzalHtUDhh6qnRFqdipZ9"></audio><p>py-ch10-10-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1afoOOo0UB6tEpxkomOAmXuUqWTOxjKih"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/222d10d5d9a42237378ee751ce7718fb9a142d7f" alt="An image of a dictionary." loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>10.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Dictionary", by Caleb Roenigk/Flickr, CC BY 2.0</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>10.1</span>
+    <span> </span>
+    <span>Dictionary basics</span>
+  
+</li>
+<li>
+  
+    <span>10.2</span>
+    <span> </span>
+    <span>Dictionary creation</span>
+  
+</li>
+<li>
+  
+    <span>10.3</span>
+    <span> </span>
+    <span>Dictionary operations</span>
+  
+</li>
+<li>
+  
+    <span>10.4</span>
+    <span> </span>
+    <span>Conditionals and looping in dictionaries</span>
+  
+</li>
+<li>
+  
+    <span>10.5</span>
+    <span> </span>
+    <span>Nested dictionaries and dictionary comprehension</span>
+  
+</li>
+<li>
+  
+    <span>10.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>A Python <span>dictionary</span> is a data type for storing the data in a key-value pair format. In this chapter, the dictionary data type is introduced. This chapter also introduces ways to use dictionaries, including looping over dictionary items and performing conditional statements on a dictionary.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>10.1</span>
+<span> </span>
+<span>Dictionary basics</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Describe the structure of a dictionary object.</li>
+    <li>Use <code><span>type</span>()</code> to identify the type of a dictionary object.</li>
+    <li>Explain why a dictionary object does not have duplicate key values.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Dictionaries</h3>
+    <p>A <span>dictionary</span> in Python is a container object including key-value pairs. An example of a <span>key-value</span> item is a word in an English dictionary with its corresponding definition.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Dictionaries</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/dictionaries">Dictionaries; ch 10, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Dictionary basics</span>
+</h4>
+    <p>Given the dictionary object <code>days = {<span>"Sunday"</span>: <span>1</span>, <span>"Monday"</span>: <span>2</span>, <span>"Tuesday"</span>: <span>3</span>}</code>, answer the following questions.</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What are the keys in the <code>days</code> dictionary object?</div>
+  <ol>
+            <li>
+                <div><code><span>"Sunday"</span>, <span>"Monday"</span>, <span>"Tuesday"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span>, <span>2</span>, <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>0</span>, <span>1</span>, <span>2</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What are the values in the <code>days</code> dictionary object?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span>, <span>1</span>, <span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span>, <span>2</span>, <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"Sunday"</span>, <span>"Monday"</span>, <span>"Tuesday"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value associated with key <code><span>"Sunday"</span></code>?</div>
+  <ol>
+            <li>
+                <div><code><span>"Sunday"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Dictionary type and properties</h3>
+    <p>The <span>dict</span> type implements a dictionary in Python. Since a dictionary object is used to look up values using keys, a dictionary object cannot hold duplicate key values.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Dictionary properties</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/dictionary-properties">Dictionary properties; ch 10, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Dictionary type and properties</span>
+</h4>
+    <p>Given the dictionary object <code>encoding = {<span>"a"</span>: <span>97</span>, <span>"b"</span>: <span>98</span>, <span>"A"</span>: <span>65</span>, <span>"B"</span>: <span>66</span>}</code>, answer the following questions.</p>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What does <code><span>type</span>(encoding)</code> return?</div>
+  <ol>
+            <li>
+                <div><code>dictionary</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>dict</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>str</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>The <code>encoding</code> dictionary contains duplicate keys since it has both <code><span>"a"</span></code> and <code><span>"A"</span></code> as keys.</div>
+  <ol>
+            <li>
+                <div>true</div>
+                
+            </li>
+            <li>
+                <div>false</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>A dictionary can have duplicate values.</div>
+  <ol>
+            <li>
+                <div>true</div>
+                
+            </li>
+            <li>
+                <div>false</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+  
+    
+  
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Investigate variable types</span>
+</h4>
+    <p>Given the variables in the code below, examine the variables' types.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-1-dictionary-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_02_01_Investigate-variable-types.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>10.2</span>
+<span> </span>
+<span>Dictionary creation</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Create a dictionary object with given key/value pairs.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Dictionary creation</h3>
+    <p>Two methods exist for creating an empty dictionary:
+    </p><ul>
+    <li>Using curly braces <code>{}</code>. Ex: <code>dict_1 = {}</code>.</li>
+    <li>Using the <code><span>dict</span>()</code> function. Ex: <code>dict_2 = <span>dict</span>()</code>.</li>
+    </ul>
+    <p>A dictionary object can also be created with initial key-value pairs enclosed in curly braces. Ex: <code>my_dict = {<span>"pizza"</span>: <span>2</span>, <span>"pasta"</span>: <span>3</span>, <span>"drink"</span>: <span>4</span>}</code> creates a dictionary object <code>my_dict</code>. A key and associated value are separated by a colon, and key-value pairs are separated by commas.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating a dictionary object</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/creating-dictionary-object">Creating a dictionary object; ch 10, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating dictionary exercises</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct syntax to create an empty dictionary in Python?</div>
+  <ol>
+            <li>
+                <div><code>my_dict = ()</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_dict = {}</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_dict = []</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct syntax to create a dictionary with one item <code><span>"one"</span>: <span>1</span></code>?</div>
+  <ol>
+            <li>
+                <div><code>my_dict = (<span>"one"</span>: <span>1</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_dict = (<span>"one"</span>, <span>1</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_dict = {<span>"one"</span>: <span>1</span>}</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div><p>How many items does the <code>my_dict</code> object contain?</p>
+<code>my_dict = {<span>"a"</span>: <span>1</span>, <span>"b"</span>: <span>2</span>} </code>
+</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>dict() for dictionary creation</h3>
+    <p>A dictionary object can be created with initial key-value pairs using the <code><span>dict</span>()</code> function.</p>
+    <ul>
+    <li>Creating a dictionary from a list of tuples.
+    <code>
+    my_list = [(<span>"apple"</span>, <span>2</span>), (<span>"banana"</span>, <span>3</span>), (<span>"orange"</span>, <span>4</span>)]
+    my_dict = <span>dict</span>(my_list)</code></li>
+    <li>Creating a dictionary using keyword arguments.
+    <code>
+    my_dict = <span>dict</span>(apple=<span>2</span>, banana=<span>3</span>, orange=<span>4</span>)</code></li>
+    <li>Creating a dictionary from another dictionary.
+    <code>
+    old_dict = {<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}
+    new_dict = <span>dict</span>(old_dict)</code></li>
+    </ul>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>dict() for dictionary initialization</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/dict-initialization">dict()for dictionary initialization; ch 10, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>dict() function for dictionary creation</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct syntax to create a dictionary with initial values in Python?</div>
+  <ol>
+            <li>
+                <div><code>my_dict = [key1:value1, key2:value2]</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_dict = <span>dict</span>(key1=value1, key2=value2)</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_dict = {key1=value1, key2=value2}</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>my_dict = <span>dict</span>({<span>"a"</span>: <span>1</span>})
+print(my_dict)</pre></div>
+  <ol>
+            <li>
+                <div><pre>{<span>"a"</span>: <span>1</span>}</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>&lt;class, 'dict'&gt;</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>"a"</span>
+<span>1</span></pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which option creates a dictionary with two key-value pairs, <code><span>"a"</span>: <span>"A"</span></code> and <code><span>"b"</span>: <span>"B"</span></code>?</div>
+  <ol>
+            <li>
+                <div><code><span>dict</span>(a: A, b: B)</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>dict</span>([(<span>"a"</span>, <span>"A"</span>), (<span>"b"</span>, <span>"B"</span>)])</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>dict</span>({<span>"a"</span> = <span>"A"</span>, <span>"b"</span> = <span>"B"</span>})</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Personal information dictionary</span>
+</h4>
+    <p>Create a dictionary, <code>my_info</code>, with three key-value pairs. The keys should be <code><span>"first name"</span></code>, <code><span>"last name"</span></code>, and <code><span>"age"</span></code> with the values being corresponding information about yourself. Then, print <code>my_info</code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-2-dictionary-creation">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_03_02_Personal-information-dictionary.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>10.3</span>
+<span> </span>
+<span>Dictionary operations</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Recognize that a dictionary object is mutable.</li>
+    <li>Evaluate dictionary items, keys, and values.</li>
+    <li>Demonstrate the ability to access, evaluate, and modify dictionary items.</li>
+    <li>Modify a dictionary by adding items.</li>
+    <li>Modify a dictionary by removing items.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Accessing dictionary items</h3>
+    <p>In Python, values associated with keys in a dictionary can be accessed using the keys as indexes. Here are two ways to access dictionary items in Python:
+    </p><ul>
+    <li>Square bracket notation: Square brackets <code>[]</code> with the key inside access the value associated with that key. If the key is not found, an exception will be thrown.</li>
+    <li><code>get()</code> method: The <code>get()</code> method is called with the key as an argument to access the value associated with that key. If the key is not found, the method returns <code><span>None</span></code> by default, or a default value specified as the second argument.</li>
+    </ul>
+    <p>Ex: In the code below, a dictionary object <code>my_dict</code> is initialized with items <code>{<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}</code>. The square bracket notation and <code>get()</code> method are used to access values associated with the keys <code><span>"banana"</span></code> and <code><span>"apple"</span></code>, respectively. When accessing the dictionary to obtain the key <code><span>"pineapple"</span></code>, <code>-<span>1</span></code> is returned since the key does not exist in the dictionary.</p>
+    <pre>    my_dict = {<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}
+    print(my_dict[<span>"banana"</span>]) <span># Prints: 3</span>
+    print(my_dict.get(<span>"apple"</span>)) <span># Prints: 2</span>
+    print(my_dict.get(<span>"pineapple"</span>, -<span>1</span>)) <span># Prints: -1</span></pre>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Accessing dictionary items</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/accessing-dictionary">Accessing dictionary items; ch 10, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Dictionary items</span>
+</h4>
+    <p>Given the dictionary <code>members = {<span>"Jaya"</span>: <span>"Student"</span>, <span>"John"</span>: <span>"TA"</span>, <span>"Ksenia"</span>: <span>"Staff"</span>}</code>, answer the following questions.</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>members[<span>"Jaya"</span>]</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>None</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"Student"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>members.get(<span>"jaya"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>None</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"Student"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>members.get(<span>"jaya"</span>, <span>"does not exist"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>"Student"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"does not exist"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>None</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Obtaining dictionary keys and values</h3>
+    <p>Dictionary keys, values, and both keys and values can be obtained using <code>keys()</code>, <code>values()</code>, and <code>items()</code> function calls, respectively. The return type of <code>keys()</code>, <code>values()</code>, and <code>items()</code> are <code>dict_keys</code>, <code>dict_values</code>, and <code>dict_items</code>, which can be converted to a <code><span>list</span></code> object using the list constructor <code><span>list</span>()</code>.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>10.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>String template formatting for course enrollment requests</h4>
+    <p>A dictionary object with items <code>{<span>"a"</span>: <span>97</span>, <span>"b"</span>: <span>98</span>, <span>"c"</span>: <span>99</span>}</code> is created. Functions <code>keys()</code>, <code>values()</code>, and <code>items()</code> are called to obtain keys, values, and items in the dictionary, respectively. <code><span>list</span>()</code> is also used to convert the output to a <code><span>list</span></code> object.</p>
+    <pre>    dictionary_object = {<span>"a"</span>: <span>97</span>, <span>"b"</span>: <span>98</span>, <span>"c"</span>: <span>99</span>}
+
+    print(dictionary_object.keys())
+    print(<span>list</span>(dictionary_object.keys()))
+    print(dictionary_object.values())
+    print(dictionary_object.items())</pre>
+    <p>The above code's output is:</p>
+    <pre>    dict_keys([<span>"a"</span>, <span>"b"</span>, <span>"c"</span>])
+    [<span>"a"</span>, <span>"b"</span>, <span>"c"</span>]
+    dict_values([<span>97</span>, <span>98</span>, <span>99</span>])
+    dict_items([(<span>"a"</span>, <span>97</span>), (<span>"b"</span>, <span>98</span>), (<span>"c"</span>, <span>99</span>)])</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Dictionary keys and values</span>
+</h4>
+    <p>Given the dictionary <code>numbers = {<span>"one"</span>: <span>1</span>, <span>"two"</span>: <span>2</span>, <span>"three"</span>: <span>3</span>}</code>, answer the following questions.</p>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output type of <code>numbers.keys()</code>?</div>
+  <ol>
+            <li>
+                <div><code>dict_keys</code></div>
+                
+            </li>
+            <li>
+                <div><code>dict_values</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>list</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(numbers.values())</code>?</div>
+  <ol>
+            <li>
+                <div><code>[<span>1</span>, <span>2</span>, <span>3</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>dict_keys([<span>1</span>, <span>2</span>, <span>3</span>])</code></div>
+                
+            </li>
+            <li>
+                <div><code>dict_values([<span>1</span>, <span>2</span>, <span>3</span>])</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>list</span>(numbers.keys()))</code>?</div>
+  <ol>
+            <li>
+                <div><code>[<span>"three"</span>, <span>"two"</span>, <span>"one"</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>"one"</span>, <span>"two"</span>, <span>"three"</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>dict_keys([<span>"one"</span>, <span>"two"</span>, <span>"three"</span>])</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Dictionary mutability</h3>
+    <p>In Python, a dictionary is a mutable data type, which means that a dictionary's content can be modified after creation. Dictionary items can be added, updated, or deleted from a dictionary after a dictionary object is created.</p>
+    <p>To add an item to a dictionary, either the square bracket notation or <code>update()</code> function can be used.</p>
+    <ul>
+    <li>Square bracket notation: When using square brackets to create a new key object and assign a value to the key, the new key-value pair will be added to the dictionary.
+    <code>
+    my_dict = {<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}
+    my_dict[<span>"pineapple"</span>] = <span>1</span>
+    print(my_dict) <span># Prints: {"apple": 2, "banana": 3, "orange": 4, "pineapple": 1}</span></code></li>
+    <li><code>update()</code> method: the <code>update()</code> method can be called with additional key-value pairs to update the dictionary content.
+    <code>
+    my_dict = {<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}
+    my_dict.update({<span>"pineapple"</span>: <span>1</span>, <span>"cherry"</span>: <span>0</span>})
+    print(my_dict) <span># Prints: {"apple": 2, "banana": 3, "orange": 4, "pineapple": 1, "cherry": 0}</span></code></li>
+    </ul>
+    <p>To modify a dictionary item, the two approaches above can be used on an existing dictionary key along with the updated value. Ex:</p>
+    <ul>
+    <li>Square bracket notation:
+    <code>
+    my_dict = {<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}
+    my_dict[<span>"apple"</span>] = <span>1</span>
+    print(my_dict) <span># Prints: {"apple": 1, "banana": 3, "orange": 4}</span></code></li>
+    <li><code>update()</code> method:
+    <code>
+    my_dict = {<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}
+    my_dict.update({<span>"apple"</span>: <span>1</span>})
+    print(my_dict) <span># Prints: {"apple": 1, "banana": 3, "orange": 4}</span></code></li>
+    </ul>
+    <p>Items can be deleted from a dictionary using the <code><span>del</span></code> keyword or the <code>pop()</code> method.</p>
+    <ul>
+    <li><code><span>del</span></code> keyword:
+    <code>
+    my_dict = {<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}
+    <span>del</span> my_dict[<span>"orange"</span>]
+    print(my_dict) <span># Prints: {"apple": 2, "banana": 3}</span></code></li>
+    <li><code>pop()</code> method:
+    <code>
+    my_dict = {<span>"apple"</span>: <span>2</span>, <span>"banana"</span>: <span>3</span>, <span>"orange"</span>: <span>4</span>}
+    deleted_value = my_dict.pop(<span>"banana"</span>)
+    print(deleted_value) <span># Prints: 3</span>
+    print(my_dict) <span># Output: {"apple": 2, "orange": 4}</span></code></li>
+    </ul>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Modifying dictionary items</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/modifying-dictionary">Modifying dictionary items; ch 10, video 7</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Modifying a dictionary</span>
+</h4>
+    <p>Given the dictionary <code>food = {<span>"Coconut soup"</span>: <span>"$15"</span>, <span>"Butter Chicken"</span>: <span>"$18"</span>, <span>"Kabob"</span>: <span>"$20"</span>}</code>, answer the following questions.</p>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Which option modifies the value for the key <code><span>"Coconut soup"</span></code> to <code><span>"$11"</span></code> while keeping other items the same?</div>
+  <ol>
+            <li>
+                <div><code>food = {<span>""</span>Coconut soup<span>": "</span>$<span>15</span><span>""</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>food[<span>"Coconut soup"</span>] = <span>11</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>food[<span>"Coconut soup"</span>] = <span>"$11"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Which option removes the item <code><span>"Butter Chicken"</span>: <span>"$18"</span></code> from the <code>food</code> dictionary?</div>
+  <ol>
+            <li>
+                <div><code>food.remove(<span>"Butter Chicken"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>del</span> food[<span>"Butter Chicken"</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>del</span> food.<span>del</span>(<span>"Butter Chicken"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>What is the content of the <code>food</code> dictionary after calling <code>food.update({<span>"Kabob"</span>: <span>"$22"</span>, <span>"Sushi"</span>: <span>"$16"</span>})</code>?</div>
+  <ol>
+            <li>
+                <div><code>{<span>"Coconut soup"</span>: <span>"$15"</span>, <span>"Butter Chicken"</span>: <span>"$18"</span>, <span>"Kabob"</span>: <span>"$22"</span>, <span>"Sushi"</span>: <span>"$16"</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{<span>"Coconut soup"</span>: <span>"$15"</span>, <span>"Butter Chicken"</span>: <span>"$18"</span>, <span>"Kabob"</span>: <span>"$20"</span>, <span>"Sushi"</span>: <span>"$16"</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{ <span>"Sushi"</span>: <span>"$16"</span>, <span>"Coconut soup"</span>: <span>"$15"</span>, <span>"Butter Chicken"</span>: <span>"$18"</span>, <span>"Kabob"</span>: <span>"$20"</span>}</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Create a dictionary of cars step-by-step</span>
+</h4>
+    <p>Follow the steps below to create a dictionary of <code>cars</code> and modify it step-by-step.</p>
+    <ol>
+    <li>Create an empty dictionary.</li>
+    <li>Add a key-value pair of <code><span>"Mustang"</span>: <span>10</span></code>.</li>
+    <li>Add another key-value pair of <code><span>"Volt"</span>: <span>3</span></code>.</li>
+    <li>Print the dictionary.</li>
+    <li>Modify the value associated with key <code><span>"Mustang"</span></code> to be equal to <code><span>2</span></code>.</li>
+    <li>Delete key <code><span>"Volt"</span></code> and the associated value.</li>
+    <li>Print the dictionary content.</li>
+    </ol>
+    <pre>    Prints {"Mustang": 2}</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-3-dictionary-operations">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_04_03_Create-a-dictionary-of-cars-step-by-step.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>The number of unique characters</span>
+</h4>
+    <p>Given a string value, calculate and print the number of unique characters using a dictionary.</p>
+    <pre>    Input:
+    string_value = <span>"This is a string"</span></pre>
+    <pre>    Prints 10</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-3-dictionary-operations">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_04_04_The-number-of-unique-characters.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>10.4</span>
+<span> </span>
+<span>Conditionals and looping in dictionaries</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Write a conditional statement to check for a key/value.</li>
+    <li>Write a <code><span>for</span></code> loop to iterate over elements of a dictionary.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Conditionals for dictionary</h3>
+    <p>Conditional statements can be used with dictionaries to check if certain keys, values, or dictionary items exist in the dictionary or if a value satisfies a particular condition.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>10.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Templates and examples of a conditional statement on a dictionary</h4>
+<div><table><thead>
+<tr>
+<th>dict.items()</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre><span># (key, value) in dictionary.items()</span>
+
+movies = {<span>"The godfather"</span>: <span>1974</span>, <span>"Interstellar"</span>: <span>2014</span>}
+
+print((<span>"Interstellar"</span>, <span>2014</span>) <span>in</span> movies.items())
+</pre>
+</td>
+</tr>
+<tr>
+<td><p><code><span>True</span></code></p></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.1</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+  
+
+<div><table><thead>
+<tr>
+<th>Conditionals on values or keys</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre><span># dictionary[key] operand test_value</span>
+
+movies = {<span>"The godfather"</span>: <span>1974</span>, <span>"Interstellar"</span>: <span>2014</span>}
+
+print(movies[<span>"The godfather"</span>] &lt; <span>2000</span>)
+</pre>
+</td>
+</tr>
+<tr>
+<td><p><code><span>True</span></code></p></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.2</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+
+
+<div><table><thead>
+<tr>
+<th>dict.keys()</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre><span># key in dictionary.keys()</span>
+
+movies = {<span>"The godfather"</span>: <span>1974</span>, <span>"Interstellar"</span>: <span>2014</span>}
+
+print(<span>"Interstellar"</span> <span>in</span> movies.keys())
+</pre>
+</td>
+</tr>
+<tr>
+<td><p><code><span>True</span></code></p></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.3</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+
+<div><table><thead>
+<tr>
+<th>dict.values()</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre><span># value in dictionary.values()</span>
+
+movies = {<span>"The godfather"</span>: <span>1974</span>, <span>"Interstellar"</span>: <span>2014</span>}
+
+print(<span>2014</span> <span>in</span> movies.values())
+</pre>
+</td>
+</tr>
+<tr>
+<td><p><code><span>True</span></code></p></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.4</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+  
+</div></section></div>
+
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Conditionals on dictionaries</span>
+</h4>
+    <p>Given the dictionary <code>fruit_count = {<span>"apple"</span>: <span>2</span>, <span>"orange"</span>: <span>5</span>, <span>"pomegranate"</span>: <span>1</span>}</code>, answer the following questions.</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>"apple"</span></code> in <code>fruit_count.keys()</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>(<span>"orange"</span>, <span>5</span>)</code> in <code>fruit_count.items()</code>?</div>
+  <ol>
+            <li>
+                <div><code>SyntaxError</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which conditional statement checks if the value associated with the key <code><span>"pomegranate"</span></code> is greater than <code><span>0</span></code>?</div>
+  <ol>
+            <li>
+                <div><code>fruit_count(<span>"pomegranate"</span>) &gt; <span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>fruit_count[<span>"pomegranate"</span>] &gt; <span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>fruit_count.get(<span>"pomegranate"</span> &gt; <span>0</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Looping on a dictionary</h3>
+    <p>Looping over a Python dictionary is a way to iterate through key-value pairs in the dictionary. Looping in a dictionary can be done by iterating over keys or items. When looping using keys, keys are obtained using the <code>keys()</code> function and are passed to the loop variable one at a time. When looping over items using the <code>items()</code> function, both the key and value for each item are passed to the loop variable.</p>
+    <div><header><h3>
+  <span>A for loop over a dictionary retrieves each key in the dictionary</span>
+</h3></header><section>
+<div>
+    <pre>    <span>for</span> key <span>in</span> dictionary: <span># Loop expression</span>
+      <span># Statements to execute in the loop</span>
+
+    <span># Statements to execute after the loop</span></pre>
+    </div></section></div>
+
+    <div><header><h3>
+  <span>Example </span>
+  <span>10.3</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Iterating over a dictionary</h4>
+<div><table><thead>
+<tr>
+<th>dict.items()</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre>zip_codes = {<span>"Berkeley"</span>: <span>94709</span>, <span>"Santa Cruz"</span>: <span>95064</span>, <span>"Mountain View"</span>: <span>94030</span>}
+
+<span>for</span> key, value <span>in</span> zip_codes.items():
+  print(key, value)
+</pre>
+</td>
+</tr>
+<tr>
+<td><pre>    
+Berkeley <span>94709</span>
+Santa Cruz <span>95064</span>
+Mountain View <span>94030</span></pre>
+</td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.5</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+
+<div><table><thead>
+<tr>
+<th>dict.keys()</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre>zip_codes = {<span>"Berkeley"</span>: <span>94709</span>, <span>"Santa Cruz"</span>: <span>95064</span>, <span>"Mountain View"</span>: <span>94030</span>}
+
+<span>for</span> key <span>in</span> zip_codes.keys():
+  print(key)
+</pre>
+</td>
+</tr>
+<tr>
+<td>
+<pre>Berkeley
+Santa Cruz
+Mountain View
+</pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.6</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+
+<div><table><thead>
+<tr>
+<th>dict.values()</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre>zip_codes = {<span>"Berkeley"</span>: <span>94709</span>, <span>"Santa Cruz"</span>: <span>95064</span>, <span>"Mountain View"</span>: <span>94030</span>}
+
+<span>for</span> value <span>in</span> zip_codes.values():
+  print(value)
+</pre>
+          
+</td>
+</tr>
+<tr>
+<td>
+<pre><span>94709</span>
+<span>95064</span>
+<span>94030</span>
+</pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.7</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+
+      
+    </div></section></div>
+
+
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Loops on dictionaries</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which method is used to loop over the values in a Python dictionary?</div>
+  <ol>
+            <li>
+                <div><code>keys()</code></div>
+                
+            </li>
+            <li>
+                <div><code>values()</code></div>
+                
+            </li>
+            <li>
+                <div><code>items()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>fruit_count = {<span>"apple"</span>: <span>2</span>, <span>"orange"</span>: <span>5</span>, <span>"banana"</span>: <span>1</span>}
+<span>for</span> key <span>in</span> fruit_count.keys():
+  print(key, end = <span>" "</span>)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>apple orange banana </code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span> <span>5</span> <span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>(<span>"apple"</span>, <span>2</span>) (<span>"orange"</span>, <span>5</span>) (<span>"banana"</span>, <span>1</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>fruit_count = {<span>"apple"</span>: <span>2</span>, <span>"orange"</span>: <span>5</span>, <span>"banana"</span>: <span>1</span>}
+<span>for</span> value <span>in</span> fruit_count.values():
+  print(value * <span>2</span>, end = <span>" "</span>)</pre></div>
+  <ol>
+            <li>
+                <div><code>apple orange banana</code>
+</div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span> <span>5</span> <span>1</span></code>
+</div>
+                
+            </li>
+            <li>
+                <div><code><span>4</span> <span>10</span> <span>2</span></code>
+
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+  
+    
+  
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Character count in a string</span>
+</h4>
+    <p>Given a string value, calculate and print the number of occurrences of all characters using a dictionary.</p>
+    <pre>    Input:
+    string_value = <span>"This is a string"</span></pre>
+    <pre>    Prints {<span>"T"</span>: <span>1</span>, <span>"h"</span>: <span>1</span>, <span>"i"</span>: <span>3</span>, <span>"s"</span>: <span>3</span>, <span>" "</span>: <span>3</span>, <span>"a"</span>: <span>1</span>, <span>"t"</span>: <span>1</span>, <span>"r"</span>: <span>1</span>, <span>"n"</span>: <span>1</span>, 
+    <span>"g"</span>: <span>1</span>}</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-4-conditionals-and-looping-in-dictionaries">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_05_05_Character-count-in-a-string.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Calculate the total number of fruits</span>
+</h4>
+    <p>Given a <code>fruit_count</code> dictionary that contains information about fruits and the count of each fruit, calculate the total number of fruits across all fruit types.</p>
+    <pre>    Input:
+    fruit_count = {<span>"banana"</span>: <span>2</span>, <span>"orange"</span>: <span>5</span>, <span>"peach"</span>: <span>5</span>}</pre>
+    <pre>    Prints 12</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-4-conditionals-and-looping-in-dictionaries">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_05_06_Calculate-the-total-number-of-fruits.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>10.5</span>
+<span> </span>
+<span>Nested dictionaries and dictionary comprehension</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Explain the structure of nested dictionaries.</li>
+    <li>Use dictionary comprehension to create a dictionary object.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Nested dictionaries</h3>
+    <p>As described before, Python dictionaries are a type of data structure that allows for storing data in key-value pairs. <span>Nested dictionaries</span> are dictionaries that are stored as values within another dictionary. Ex: An organizational chart with keys being different departments and values being dictionaries of employees in a given department. For storing employee information in a department, a dictionary can be used with keys being employee IDs and values being employee names. The tables below outline the structure of such nested dictionaries and how nested values can be accessed.</p>
+    
+<div><header><h3>
+  <span>Example </span>
+  <span>10.4</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Defining nested dictionaries and accessing elements</h4>
+<div><table><thead>
+<tr>
+<th>Defining nested dictionaries</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre>company_org_chart = {
+  <span>"Marketing"</span>: {
+    <span>"ID234"</span>: <span>"Jane Smith"</span>
+  },
+  <span>"Sales"</span>: {
+    <span>"ID123"</span>: <span>"Bob Johnson"</span>,
+    <span>"ID122"</span>: <span>"David Lee"</span>
+  },
+  <span>"Engineering"</span>: {
+    <span>"ID303"</span>: <span>"Radhika Potlapally"</span>,
+    <span>"ID321"</span>: <span>"Maryam Samimi"</span>
+  }
+}
+</pre>
+</td>
+</tr>
+     
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.8</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+
+<div><table><thead>
+<tr>
+<th>Accessing nested dictionary items</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>
+<pre>print(company_org_chart[<span>"Sales"</span>][<span>"ID122"</span>])
+print(company_org_chart[<span>"Engineering"</span>][<span>"ID321"</span>])
+</pre>
+<pre>David Lee
+Maryam Samimi</pre>
+</td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.9</span>
+  <span> </span>
+  <span> </span>
+</div>
+</div>
+</div></section></div>
+    
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Nested dictionary structure</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is a nested dictionary in Python?</div>
+  <ol>
+            <li>
+                <div>A dictionary that contains only integers as keys and values.</div>
+                
+            </li>
+            <li>
+                <div>A dictionary that contains another dictionary as a value.</div>
+                
+            </li>
+            <li>
+                <div>A dictionary that contains only strings as keys and values.</div>
+                
+            </li>
+            <li>
+                <div>A dictionary that contains only lists as keys and values.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>How <span>can</span> a value be accessed in a nested dictionary in Python?</div>
+  <ol>
+            <li>
+                <div>by using the key of the outer dictionary</div>
+                
+            </li>
+            <li>
+                <div>by using the key of the inner dictionary</div>
+                
+            </li>
+            <li>
+                <div>By using both the keys of the outer and inner dictionaries</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the syntax for creating a nested dictionary in Python?</div>
+  <ol>
+            <li>
+                <div><code>{key: value}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{key1: {key2: value}}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{key: {value: key2}}</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Dictionary comprehension</h3>
+    <p><span>Dictionary comprehension</span> is a concise and efficient way to create a dictionary in Python. With dictionary comprehension, elements of an iterable object are transformed into key-value pairs. The syntax of dictionary comprehension is similar to list comprehension, but instead of using square brackets, curly braces are used to define a dictionary.</p>
+    <p>Here is a general syntax for dictionary comprehension:</p>
+    <div><header><h3>
+  <span>Syntax for dictionary comprehension</span>
+</h3></header><section>
+<div>
+    <pre>    {key_expression: value_expression <span>for</span> element <span>in</span> iterable}</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Squares of numbers</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/squares-of-numbers">Squares of numbers; ch 10, video 8</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Dictionary comprehension</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>numbers = [<span>1</span>, <span>2</span>, <span>3</span>, <span>4</span>, <span>5</span>]
+my_dict = {x: x**<span>2</span> <span>for</span> x <span>in</span> numbers <span>if</span> x % <span>2</span> == <span>0</span>}
+print(my_dict)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>{<span>1</span>: <span>1</span>, <span>3</span>: <span>9</span>, <span>5</span>: <span>25</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{<span>2</span>: <span>4</span>, <span>4</span>: <span>16</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{<span>1</span>: <span>2</span>, <span>2</span>: <span>4</span>, <span>3</span>: <span>6</span>, <span>4</span>: <span>8</span>, <span>5</span>: <span>10</span>}</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following dictionary comprehension?
+<pre>names = [<span>"Alice "</span>, <span>"Bob "</span>, <span>"Charlie "</span>]
+name_lengths = {name: <span>len</span>(name) <span>for</span> name <span>in</span> names}
+print(name_lengths)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>{ <span>"Alice "</span>: <span>5</span>, <span>"Bob "</span>: <span>3</span>, <span>"Charlie "</span>: <span>7</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{<span>5</span>: <span>"Alice "</span>, <span>3</span>: <span>"Bob "</span>, <span>7</span>: <span>"Charlie "</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{ <span>"A "</span>: <span>5</span>, <span>"B "</span>: <span>3</span>, <span>"C "</span>: <span>7</span>}</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div><p>What is the output of the following dictionary comprehension?</p>
+<pre>my_dict = {i: i**<span>2</span> <span>for</span> i <span>in</span> <span>range</span>(<span>4</span>)}
+print(my_dict)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>{<span>0</span>: <span>0</span>, <span>1</span>: <span>1</span>, <span>2</span>: <span>4</span>, <span>3</span>: <span>9</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{<span>0</span>: <span>0</span>, <span>1</span>: <span>1</span>, <span>2</span>: <span>4</span>}</code></div>
+                
+            </li>
+            <li>
+                <div><code>{<span>1</span>: <span>1</span>, <span>2</span>: <span>4</span>, <span>3</span>: <span>9</span>}</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+  
+    
+  
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Product prices</span>
+</h4>
+    <p>Suppose you have a dictionary of product prices, where the keys are product names and the values are their respective prices in dollars. Write a Python program that uses dictionary comprehension to create a new dictionary that has the same keys as the original dictionary, but the values are the prices in euros. Assume that the exchange rate is 1 dollar = 0.85 euros.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-5-nested-dictionaries-and-dictionary-comprehension">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_06_07_Product-prices.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Restructuring the company data</span>
+</h4>
+    <p>Suppose you have a dictionary that contains information about employees at a company. Each employee is identified by an ID number, and their information includes their name, department, and salary. You want to create a nested dictionary that groups employees by department so that you can easily see the names and salaries of all employees in each department. Write a Python program that when given a dictionary, <code>employees</code>, outputs a nested dictionary, <code>dept_employees</code>, which groups employees by department.</p>
+    <pre>    Input:
+    employees = {
+      <span>1001</span>: {<span>"name"</span>: <span>"Alice"</span>, <span>"department"</span>: <span>"Engineering"</span>, <span>"salary"</span>: <span>75000</span>},
+      <span>1002</span>: {<span>"name"</span>: <span>"Bob"</span>, <span>"department"</span>: <span>"Sales"</span>, <span>"salary"</span>: <span>50000</span>},
+      <span>1003</span>: {<span>"name"</span>: <span>"Charlie"</span>, <span>"department"</span>: <span>"Engineering"</span>, <span>"salary"</span>: <span>80000</span>},
+      <span>1004</span>: {<span>"name"</span>: <span>"Dave"</span>, <span>"department"</span>: <span>"Marketing"</span>, <span>"salary"</span>: <span>60000</span>},
+      <span>1005</span>: {<span>"name"</span>: <span>"Eve"</span>, <span>"department"</span>: <span>"Sales"</span>, <span>"salary"</span>: <span>55000</span>}
+    }</pre>
+    <pre>    Resulting dictionary:
+    
+    {
+    <span>"Engineering"</span>: {<span>1001</span>: {<span>"name"</span>: <span>"Alice"</span>, <span>"salary"</span>: <span>75000</span>}, <span>1003</span>: {<span>"name"</span>: 
+    <span>"Charlie"</span>, <span>"salary"</span>: <span>80000</span>}},
+    <span>"Sales"</span>: {<span>1002</span>: {<span>"name"</span>: <span>"Bob"</span>, <span>"salary"</span>: <span>50000</span>}, <span>1005</span>: {<span>"name"</span>: <span>"Eve"</span>, 
+    <span>"salary"</span>: <span>55000</span>}},
+    <span>"Marketing"</span>: {<span>1004</span>: {<span>"name"</span>: <span>"Dave"</span>, <span>"salary"</span>: <span>60000</span>}}
+    }</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-5-nested-dictionaries-and-dictionary-comprehension">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_06_08_Restructuring-the-company-data.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>10.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <p>Highlights from this chapter include:</p>
+    
+    <ul>
+    <li>A dictionary in Python is a container object including key-value pairs.</li>
+    <li>The <code><span>dict</span></code> type implements a dictionary in Python.</li>
+    <li>A dictionary cannot have duplicate keys. </li>
+    <li>A dictionary is a mutable object but keys in the dictionary must be immutable objects.</li>
+    <li>A dictionary can be created using curly braces or the <code><span>dict</span>()</code> method.</li>
+    <li>Values in the dictionary can be obtained through square bracket notation or the <code>get()</code> method.</li>
+    <li>Dictionary items, keys, and values can be obtained using <code>items()</code>, <code>keys()</code>, and <code>values()</code> methods, respectively.</li>
+    <li>Existing items can be modified or new items can be added to a dictionary using square brackets notation or the <code>update()</code> method.</li>
+    <li>Items can be removed from a dictionary using the <code><span>del</span></code> keyword or the <code>pop()</code> method.</li>
+    <li>Conditional statements can be used with a dictionary to check if the dictionary contains specific keys, values, or key-value pairs.</li>
+    <li>Looping on a dictionary can be done by iterating over keys, values, or items.</li>
+    <li>Nested dictionaries are dictionaries that are stored as values within another dictionary.</li>
+    <li>With dictionary comprehension, elements of an iterable object are transformed into key-value pairs.</li>
+    </ul>
+    
+    <p>At this point, you should be able to use dictionaries in your programs. The programming practice below ties together most topics presented in the chapter.</p>
+
+<div><table><thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Dictionary creation using curly braces</td>
+<td><pre>my_dict = {key1:value1, key2:value2}
+</pre></td>
+</tr>
+<tr>
+<td><p>Dictionary creation using the <code><span>dict</span>()</code> method</p></td>
+<td><pre><span># Using a list</span>
+my_list = [(key1, value1), (key2, value2)]
+my_dict = <span>dict</span>(my_list)
+
+<span># Using keyword arguments</span>
+my_dict = <span>dict</span>(key1=value1, key2=value2)
+
+<span># From another dictionary</span>
+old_dict = {key1: value1, key2: value2}
+new_dict = <span>dict</span>(old_dict)
+</pre></td>
+</tr>
+<tr>
+<td>Accessing dictionary items</td>
+<td><pre>my_dict = {key1: value1, key2: value2}
+
+<span># Accessing item using square bracket notation</span>
+my_dict[key1]
+
+<span># Accessing item through get() method</span>
+my_dict.get(key1)
+</pre></td>
+</tr>
+<tr>
+<td>Accessing all dictionary items</td>
+<td><pre>my_dict.items()
+</pre></td>
+</tr>
+<tr>
+<td>Accessing all dictionary keys</td>
+<td><pre>my_dict.keys()
+</pre></td>
+</tr>
+<tr>
+<td>Accessing all dictionary values</td>
+<td><pre>my_dict.values()
+</pre></td>
+</tr>
+<tr>
+<td>Adding a new key-value pair or updating an existing key-value pair</td>
+<td><pre>my_dict = {key1: value1, key2: value2}
+
+<span># Updating an item using square bracket notation</span>
+my_dict[key1] = new_value
+<span># Adding a new key-value pair using square bracket notation</span>
+my_dict[key3] = value3
+
+<span># Updating an item using update() method</span>
+my_dict.update({key1: new_value})
+<span># Adding a new key-value pair using update() method</span>
+my_dict.update({key3: value3})
+</pre></td>
+</tr>
+<tr>
+<td>Deleting a key-value pair from a dictionary</td>
+<td><pre>my_dict = {key1: value1, key2: value2}
+
+<span># Using del keyword</span>
+<span>del</span> my_dict[key1]
+
+<span># Using pop() method</span>
+deleted_value = my_dict.pop(key1)
+</pre></td>
+</tr>
+<tr>
+<td>Iterating over a dictionary</td>
+<td><pre><span>for</span> key <span>in</span> dictionary: <span># Loop expression</span>
+  <span># Statements to execute in the loop</span>
+
+<span>#Statements to execute after the loop</span>
+</pre></td>
+</tr>
+<tr>
+<td>Nested dictionaries</td>
+<td><pre>{
+key_1:{key11:value11, key12:value12},
+key_2:{key21:value21, key22:value22}
+}
+</pre></td>
+</tr>
+<tr>
+<td>Dictionary comprehension</td>
+<td><pre>{key_expression: value_expression <span>for</span> element <span>in</span> iterable}
+</pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>10.10</span>
+  <span> </span>
+<span>Chapter 10 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Even and odd values</span>
+</h4>
+    <p>Given a list, create a dictionary with two keys, <code><span>"even"</span></code> and <code><span>"odd"</span></code>. The values associated with each key must be the list of corresponding even and odd values in the given list.</p>
+    <pre>    Input:
+    input_list = [<span>3</span>, <span>5</span>, <span>6</span>, <span>1</span>]</pre>
+    <pre>    Prints {"even": [6], "odd":[3, 5, 1]}</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/10-6-chapter-summary">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch10/CodeRunner_10_07_09_Even-and-odd-values.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

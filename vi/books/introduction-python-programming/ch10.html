@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 10 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 10</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 10</h2><p>py-ch10-10-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1z7qMWNfycvdX_Xs3lP-ot0-OaGONHrh4"></audio><p>py-ch10-10-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=122qt_W48t2NfC-of2DPtcQjlwAqqaKYi"></audio><p>py-ch10-10-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1F29wsd1LDtyf053oPKYVcb8QkyKGPjFt"></audio><p>py-ch10-10-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1342OLVnBwot8Sr1K7bW-3cRgdraeaRB4"></audio><p>py-ch10-10-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1MQf44bQiLmKaGdXVzQjP70HVZcSEDG4j"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/222d10d5d9a42237378ee751ce7718fb9a142d7f" alt="An image of a dictionary." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 10.1 ghi công: sửa đổi từ tác phẩm &quot;Dictionary&quot; của Caleb Roenigk/Flickr, CC BY 2.0</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>10.1 Cơ bản về từ điển</li><li>10.2 Tạo từ điển</li><li>10.3 Phép toán từ điển</li><li>10.4 Điều kiện và vòng lặp trong từ điển</li><li>10.5 Từ điển lồng nhau và hiểu từ điển</li><li>10.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Từ điển Python là kiểu dữ liệu để lưu trữ dữ liệu theo định dạng cặp khóa-giá trị. Trong chương này, kiểu dữ liệu từ điển được giới thiệu. Chương này cũng giới thiệu cách sử dụng từ điển, bao gồm lặp qua các mục từ điển và thực hiện câu lệnh điều kiện trên từ điển.</p>
+</div>
+<div>
+<h2>10.1 Cơ bản về từ điển</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Mô tả cấu trúc của đối tượng từ điển.</li><li>Dùng type() xác định kiểu của đối tượng từ điển.</li><li>Giải thích vì sao đối tượng từ điển không có giá trị khóa trùng lặp.</li></ul>
+<h3>Từ điển</h3>
+<p>Từ điển trong Python là đối tượng chứa bao gồm các cặp khóa-giá trị. Ví dụ mục khóa-giá trị là từ trong từ điển tiếng Anh với định nghĩa tương ứng của nó.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Từ điển</h4>
+<p>Từ điển; chương 10, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Cơ bản về từ điển</h4>
+<p>Cho đối tượng từ điển days = {&quot;Sunday&quot;: 1, &quot;Monday&quot;: 2, &quot;Tuesday&quot;: 3}, trả lời các câu hỏi sau đây.</p>
+<ul><li>&quot;Sunday&quot;, &quot;Monday&quot;, &quot;Tuesday&quot;</li><li>1, 2, 3</li><li>0, 1, 2</li><li>0, 1, 2</li><li>1, 2, 3</li><li>&quot;Sunday&quot;, &quot;Monday&quot;, &quot;Tuesday&quot;</li><li>&quot;Sunday&quot;</li><li>1</li><li>0</li></ul>
+<h3>Kiểu và thuộc tính từ điển</h3>
+<p>Kiểu dict triển khai từ điển trong Python. Vì đối tượng từ điển được dùng tra cứu giá trị dùng khóa, đối tượng từ điển không thể giữ giá trị khóa trùng lặp.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Thuộc tính từ điển</h4>
+<p>Thuộc tính từ điển; chương 10, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Kiểu và thuộc tính từ điển</h4>
+<p>Cho đối tượng từ điển encoding = {&quot;a&quot;: 97, &quot;b&quot;: 98, &quot;A&quot;: 65, &quot;B&quot;: 66}, trả lời các câu hỏi sau đây.</p>
+<ul><li>từ điển</li><li>dict</li><li>str</li><li>đúng</li><li>sai</li><li>đúng</li><li>sai</li></ul>
+<h3>Thử đi</h3>
+<h4>Điều tra kiểu biến</h4>
+<p>Cho các biến trong mã dưới đây, xem xét kiểu của các biến.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Khóa trong đối tượng từ điển days là gì?</li><li>Giá trị trong đối tượng từ điển days là gì?</li><li>Giá trị liên kết với khóa &quot;Sunday&quot; là gì?</li><li>type(encoding) trả về gì?</li></ul></div>
+<div>
+<h2>10.2 Tạo từ điển</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Tạo đối tượng từ điển với cặp khóa/giá trị cho trước.</li></ul>
+<h3>Tạo từ điển</h3>
+<p>Hai phương pháp tồn tại để tạo từ điển rỗng:</p>
+<ul><li>Dùng dấu ngoặc nhọn {}. Ví dụ: dict_1 = {}.</li><li>Dùng hàm dict(). Ví dụ: dict_2 = dict().</li></ul>
+<p>Đối tượng từ điển cũng có thể tạo với cặp khóa-giá trị ban đầu bao quanh trong dấu ngoặc nhọn. Ví dụ: my_dict = {&quot;pizza&quot;: 2, &quot;pasta&quot;: 3, &quot;drink&quot;: 4} tạo đối tượng từ điển my_dict. Khóa và giá trị liên kết tách bằng dấu hai chấm, và cặp khóa-giá trị tách bằng dấu phẩy.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tạo đối tượng từ điển</h4>
+<p>Tạo đối tượng từ điển; chương 10, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Bài tập tạo từ điển</h4>
+<ul><li>my_dict = ()</li><li>my_dict = {}</li><li>my_dict = []</li><li>my_dict = (&quot;one&quot;: 1)</li><li>my_dict = (&quot;one&quot;, 1)</li><li>my_dict = {&quot;one&quot;: 1}</li></ul>
+<p>Đối tượng my_dict chứa bao nhiêu mục?</p>
+<ul><li>1</li><li>2</li><li>4</li></ul>
+<h3>dict() để tạo từ điển</h3>
+<p>Đối tượng từ điển có thể tạo với cặp khóa-giá trị ban đầu dùng hàm dict().</p>
+<ul><li>Tạo từ điển từ danh sách bộ. my_list = [(&quot;apple&quot;, 2), (&quot;banana&quot;, 3), (&quot;orange&quot;, 4)] my_dict = dict(my_list)</li><li>Tạo từ điển dùng đối số từ khóa. my_dict = dict(apple=2, banana=3, orange=4)</li><li>Tạo từ điển từ từ điển khác. old_dict = {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4} new_dict = dict(old_dict)</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>dict() để khởi tạo từ điển</h4>
+<p>dict() để khởi tạo từ điển; chương 10, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Hàm dict() để tạo từ điển</h4>
+<ul><li>my_dict = [key1:value1, key2:value2]</li><li>my_dict = dict(key1=value1, key2=value2)</li><li>my_dict = {key1=value1, key2=value2}</li></ul>
+<pre>my_dict = dict({&quot;a&quot;: 1})
+print(my_dict)</pre>
+<ul><li>{&quot;a&quot;: 1}</li><li>&lt;class, &#x27;dict&#x27;&gt;</li><li>&quot;a&quot; 1</li><li>dict(a: A, b: B)</li><li>dict([(&quot;a&quot;, &quot;A&quot;), (&quot;b&quot;, &quot;B&quot;)])</li><li>dict({&quot;a&quot; = &quot;A&quot;, &quot;b&quot; = &quot;B&quot;})</li></ul>
+<h3>Thử đi</h3>
+<h4>Từ điển thông tin cá nhân</h4>
+<p>Tạo từ điển, my_info, với ba cặp khóa-giá trị. Khóa nên là &quot;first name&quot;, &quot;last name&quot; và &quot;age&quot; với giá trị là thông tin tương ứng về chính bạn. Sau đó, in my_info.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Cú pháp đúng tạo từ điển rỗng trong Python là gì?</li><li>Cú pháp đúng tạo từ điển với một mục &quot;one&quot;: 1 là gì?</li><li>Cú pháp đúng tạo từ điển với giá trị ban đầu trong Python là gì?</li><li>Đầu ra mã sau đây là gì?</li><li>Lựa chọn nào tạo từ điển với hai cặp khóa-giá trị, &quot;a&quot;: &quot;A&quot; và &quot;b&quot;: &quot;B&quot;?</li></ul></div>
+<div>
+<h2>10.3 Phép toán từ điển</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Nhận ra đối tượng từ điển có thể thay đổi được.</li><li>Đánh giá mục, khóa và giá trị từ điển.</li><li>Chứng minh khả năng truy cập, đánh giá và sửa đổi mục từ điển.</li><li>Sửa đổi từ điển bằng thêm mục.</li><li>Sửa đổi từ điển bằng loại bỏ mục.</li></ul>
+<h3>Truy cập mục từ điển</h3>
+<p>Trong Python, giá trị liên kết với khóa trong từ điển có thể truy cập dùng khóa làm chỉ mục. Đây là hai cách truy cập mục từ điển trong Python:</p>
+<ul><li>Ký hiệu dấu ngoặc vuông: Dấu ngoặc vuông [] với khóa bên trong truy cập giá trị liên kết với khóa đó. Nếu khóa không tìm thấy, ngoại lệ sẽ ném ra.</li><li>Phương thức get(): Phương thức get() gọi với khóa làm đối số để truy cập giá trị liên kết với khóa đó. Nếu khóa không tìm thấy, phương thức trả về None theo mặc định, hoặc giá trị mặc định chỉ định làm đối số thứ hai.</li></ul>
+<p>Ví dụ: Trong mã dưới đây, đối tượng từ điển my_dict khởi tạo với mục {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4}. Ký hiệu dấu ngoặc vuông và phương thức get() dùng truy cập giá trị liên kết với khóa &quot;banana&quot; và &quot;apple&quot;, tương ứng. Khi truy cập từ điển lấy khóa &quot;pineapple&quot;, -1 trả về vì khóa không tồn tại trong từ điển.</p>
+<pre>    my_dict = {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4}
+    print(my_dict[&quot;banana&quot;]) # Prints: 3
+    print(my_dict.get(&quot;apple&quot;)) # Prints: 2
+    print(my_dict.get(&quot;pineapple&quot;, -1)) # Prints: -1</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Truy cập mục từ điển</h4>
+<p>Truy cập mục từ điển; chương 10, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mục từ điển</h4>
+<p>Cho từ điển members = {&quot;Jaya&quot;: &quot;Student&quot;, &quot;John&quot;: &quot;TA&quot;, &quot;Ksenia&quot;: &quot;Staff&quot;}, trả lời các câu hỏi sau đây.</p>
+<ul><li>0</li><li>None</li><li>&quot;Student&quot;</li><li>0</li><li>None</li><li>&quot;Student&quot;</li><li>&quot;Student&quot;</li><li>&quot;không tồn tại&quot;</li><li>None</li></ul>
+<h3>Lấy khóa và giá trị từ điển</h3>
+<p>Khóa, giá trị và cả khóa và giá trị từ điển có thể lấy dùng lời gọi hàm keys(), values() và items(), tương ứng. Kiểu trả về của keys(), values() và items() là dict_keys, dict_values và dict_items, có thể chuyển đổi thành đối tượng danh sách dùng hàm dựng danh sách list().</p>
+<h3>Ví dụ 10.1</h3>
+<h4>Định dạng mẫu chuỗi cho yêu cầu đăng ký khóa học</h4>
+<p>Đối tượng từ điển với mục {&quot;a&quot;: 97, &quot;b&quot;: 98, &quot;c&quot;: 99} được tạo. Hàm keys(), values() và items() gọi lấy khóa, giá trị và mục trong từ điển, tương ứng. list() cũng dùng chuyển đổi đầu ra thành đối tượng danh sách.</p>
+<pre>    dictionary_object = {&quot;a&quot;: 97, &quot;b&quot;: 98, &quot;c&quot;: 99}
+
+    print(dictionary_object.keys())
+    print(list(dictionary_object.keys()))
+    print(dictionary_object.values())
+    print(dictionary_object.items())</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    dict_keys([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])
+    [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+    dict_values([97, 98, 99])
+    dict_items([(&quot;a&quot;, 97), (&quot;b&quot;, 98), (&quot;c&quot;, 99)])</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Khóa và giá trị từ điển</h4>
+<p>Cho từ điển numbers = {&quot;one&quot;: 1, &quot;two&quot;: 2, &quot;three&quot;: 3}, trả lời các câu hỏi sau đây.</p>
+<ul><li>dict_keys</li><li>dict_values</li><li>list</li><li>[1, 2, 3]</li><li>dict_keys([1, 2, 3])</li><li>dict_values([1, 2, 3])</li><li>[&quot;three&quot;, &quot;two&quot;, &quot;one&quot;]</li><li>[&quot;one&quot;, &quot;two&quot;, &quot;three&quot;]</li><li>dict_keys([&quot;one&quot;, &quot;two&quot;, &quot;three&quot;])</li></ul>
+<h3>Tính có thể thay đổi của từ điển</h3>
+<p>Trong Python, từ điển là kiểu dữ liệu có thể thay đổi, nghĩa là nội dung từ điển có thể sửa đổi sau khi tạo. Mục từ điển có thể thêm, cập nhật hoặc xóa khỏi từ điển sau khi đối tượng từ điển tạo ra.</p>
+<p>Để thêm mục vào từ điển, ký hiệu dấu ngoặc vuông hoặc hàm update() có thể dùng.</p>
+<ul><li>Ký hiệu dấu ngoặc vuông: Khi dùng dấu ngoặc vuông tạo đối tượng khóa mới và gán giá trị cho khóa, cặp khóa-giá trị mới sẽ thêm vào từ điển. my_dict = {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4} my_dict[&quot;pineapple&quot;] = 1 print(my_dict) # In: {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4, &quot;pineapple&quot;: 1}</li><li>Phương thức update(): phương thức update() có thể gọi với cặp khóa-giá trị bổ sung cập nhật nội dung từ điển. my_dict = {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4} my_dict.update({&quot;pineapple&quot;: 1, &quot;cherry&quot;: 0}) print(my_dict) # In: {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4, &quot;pineapple&quot;: 1, &quot;cherry&quot;: 0}</li></ul>
+<p>Để sửa đổi mục từ điển, hai cách trên có thể dùng trên khóa từ điển hiện có cùng với giá trị cập nhật. Ví dụ:</p>
+<ul><li>Ký hiệu dấu ngoặc vuông: my_dict = {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4} my_dict[&quot;apple&quot;] = 1 print(my_dict) # In: {&quot;apple&quot;: 1, &quot;banana&quot;: 3, &quot;orange&quot;: 4}</li><li>Phương thức update(): my_dict = {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4} my_dict.update({&quot;apple&quot;: 1}) print(my_dict) # In: {&quot;apple&quot;: 1, &quot;banana&quot;: 3, &quot;orange&quot;: 4}</li></ul>
+<p>Mục có thể xóa khỏi từ điển dùng từ khóa del hoặc phương thức pop().</p>
+<ul><li>Từ khóa del: my_dict = {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4} del my_dict[&quot;orange&quot;] print(my_dict) # In: {&quot;apple&quot;: 2, &quot;banana&quot;: 3}</li><li>Phương thức pop(): my_dict = {&quot;apple&quot;: 2, &quot;banana&quot;: 3, &quot;orange&quot;: 4} deleted_value = my_dict.pop(&quot;banana&quot;) print(deleted_value) # In: 3 print(my_dict) # Đầu ra: {&quot;apple&quot;: 2, &quot;orange&quot;: 4}</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Sửa đổi mục từ điển</h4>
+<p>Sửa đổi mục từ điển; chương 10, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sửa đổi từ điển</h4>
+<p>Cho từ điển food = {&quot;Coconut soup&quot;: &quot;$15&quot;, &quot;Butter Chicken&quot;: &quot;$18&quot;, &quot;Kabob&quot;: &quot;$20&quot;}, trả lời các câu hỏi sau đây.</p>
+<ul><li>food = {&quot;&quot;Coconut soup&quot;: &quot;$15&quot;&quot;}</li><li>food[&quot;Coconut soup&quot;] = 11</li><li>food[&quot;Coconut soup&quot;] = &quot;$11&quot;</li><li>food.remove(&quot;Butter Chicken&quot;)</li><li>del food[&quot;Butter Chicken&quot;]</li><li>del food.del(&quot;Butter Chicken&quot;)</li><li>{&quot;Coconut soup&quot;: &quot;$15&quot;, &quot;Butter Chicken&quot;: &quot;$18&quot;, &quot;Kabob&quot;: &quot;$22&quot;, &quot;Sushi&quot;: &quot;$16&quot;}</li><li>{&quot;Coconut soup&quot;: &quot;$15&quot;, &quot;Butter Chicken&quot;: &quot;$18&quot;, &quot;Kabob&quot;: &quot;$20&quot;, &quot;Sushi&quot;: &quot;$16&quot;}</li><li>{ &quot;Sushi&quot;: &quot;$16&quot;, &quot;Coconut soup&quot;: &quot;$15&quot;, &quot;Butter Chicken&quot;: &quot;$18&quot;, &quot;Kabob&quot;: &quot;$20&quot;}</li></ul>
+<h3>Thử đi</h3>
+<h4>Tạo từ điển xe từng bước</h4>
+<p>Làm theo bước dưới đây tạo từ điển xe và sửa đổi nó từng bước.</p>
+<ul><li>Tạo từ điển rỗng.</li><li>Thêm cặp khóa-giá trị &quot;Mustang&quot;: 10.</li><li>Thêm cặp khóa-giá trị khác &quot;Volt&quot;: 3.</li><li>In từ điển.</li><li>Sửa đổi giá trị liên kết với khóa &quot;Mustang&quot; bằng 2.</li><li>Xóa khóa &quot;Volt&quot; và giá trị liên kết.</li><li>In nội dung từ điển.</li></ul>
+<pre>    Prints {&quot;Mustang&quot;: 2}</pre>
+<h3>Thử đi</h3>
+<h4>Số ký tự duy nhất</h4>
+<p>Cho giá trị chuỗi, tính và in số ký tự duy nhất dùng từ điển.</p>
+<pre>    Input:
+    string_value = &quot;This is a string&quot;</pre>
+<pre>    Prints 10</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đầu ra của members[&quot;Jaya&quot;] là gì?</li><li>Đầu ra của members.get(&quot;jaya&quot;) là gì?</li><li>Đầu ra của members.get(&quot;jaya&quot;, &quot;does not exist&quot;) là gì?</li><li>Loại trả về của numbers.keys() là gì?</li><li>list(numbers.values()) là gì?</li><li>list(numbers.keys()) là gì?</li><li>Lựa chọn nào sửa đổi giá trị khóa &quot;Coconut soup&quot; thành &quot;$11&quot; trong khi giữ mục khác giống nhau?</li><li>Lựa chọn nào loại bỏ mục &quot;Butter Chicken&quot;: &quot;$18&quot; khỏi từ điển food?</li><li>Đầu ra sau food.update({&quot;Kabob&quot;: &quot;$22&quot;, &quot;Sushi&quot;: &quot;$16&quot;}) là gì?</li></ul></div>
+<div>
+<h2>10.4 Điều kiện và vòng lặp trong từ điển</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Viết câu lệnh điều kiện kiểm tra khóa/giá trị.</li><li>Viết vòng lặp for lặp qua phần tử của từ điển.</li></ul>
+<h3>Điều kiện cho từ điển</h3>
+<p>Câu lệnh điều kiện có thể dùng với từ điển kiểm tra khóa, giá trị hoặc mục từ điển nhất định có tồn tại trong từ điển không hoặc giá trị có thỏa mãn điều kiện cụ thể không.</p>
+<h3>Ví dụ 10.2</h3>
+<h4>Mẫu và ví dụ câu lệnh điều kiện trên từ điển</h4>
+<table><tr><td>dict.items()</td></tr><tr><td># (khóa, giá trị) trong dictionary.items() movies = {&quot;The godfather&quot;: 1974, &quot;Interstellar&quot;: 2014} print((&quot;Interstellar&quot;, 2014) in movies.items())</td></tr><tr><td>True</td></tr></table>
+<table><tr><td>Điều kiện trên giá trị hoặc khóa</td></tr><tr><td># dictionary[key] toán hạng test_value movies = {&quot;The godfather&quot;: 1974, &quot;Interstellar&quot;: 2014} print(movies[&quot;The godfather&quot;] &lt; 2000)</td></tr><tr><td>True</td></tr></table>
+<table><tr><td>dict.keys()</td></tr><tr><td># khóa trong dictionary.keys() movies = {&quot;The godfather&quot;: 1974, &quot;Interstellar&quot;: 2014} print(&quot;Interstellar&quot; in movies.keys())</td></tr><tr><td>True</td></tr></table>
+<table><tr><td>dict.values()</td></tr><tr><td># giá trị trong dictionary.values() movies = {&quot;The godfather&quot;: 1974, &quot;Interstellar&quot;: 2014} print(2014 in movies.values())</td></tr><tr><td>True</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Điều kiện trên từ điển</h4>
+<p>Cho từ điển fruit_count = {&quot;apple&quot;: 2, &quot;orange&quot;: 5, &quot;pomegranate&quot;: 1}, trả lời các câu hỏi sau đây.</p>
+<ul><li>True</li><li>False</li><li>SyntaxError</li><li>True</li><li>False</li><li>fruit_count(&quot;pomegranate&quot;) &gt; 0</li><li>fruit_count[&quot;pomegranate&quot;] &gt; 0</li><li>fruit_count.get(&quot;pomegranate&quot; &gt; 0)</li></ul>
+<h3>Lặp trên từ điển</h3>
+<p>Lặp qua từ điển Python là cách lặp qua cặp khóa-giá trị trong từ điển. Lặp trong từ điển có thể thực hiện bằng lặp qua khóa hoặc mục. Khi lặp dùng khóa, khóa lấy dùng hàm keys() và truyền cho biến vòng lặp từng cái một. Khi lặp qua mục dùng hàm items(), cả khóa và giá trị cho mỗi mục truyền cho biến vòng lặp.</p>
+<h3>Vòng lặp for qua từ điển lấy mỗi khóa trong từ điển</h3>
+<pre>    for key in dictionary: # Loop expression
+      # Statements to execute in the loop
+
+    # Statements to execute after the loop</pre>
+<h3>Ví dụ 10.3</h3>
+<h4>Lặp qua từ điển</h4>
+<table><tr><td>dict.items()</td></tr><tr><td>zip_codes = {&quot;Berkeley&quot;: 94709, &quot;Santa Cruz&quot;: 95064, &quot;Mountain View&quot;: 94030} for key, value in zip_codes.items(): print(key, value)</td></tr><tr><td>Berkeley 94709 Santa Cruz 95064 Mountain View 94030</td></tr></table>
+<table><tr><td>dict.keys()</td></tr><tr><td>zip_codes = {&quot;Berkeley&quot;: 94709, &quot;Santa Cruz&quot;: 95064, &quot;Mountain View&quot;: 94030} for key in zip_codes.keys(): print(key)</td></tr><tr><td>Berkeley Santa Cruz Mountain View</td></tr></table>
+<table><tr><td>dict.values()</td></tr><tr><td>zip_codes = {&quot;Berkeley&quot;: 94709, &quot;Santa Cruz&quot;: 95064, &quot;Mountain View&quot;: 94030} for value in zip_codes.values(): print(value)</td></tr><tr><td>94709 95064 94030</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Vòng lặp trên từ điển</h4>
+<ul><li>keys()</li><li>values()</li><li>items()</li></ul>
+<pre>fruit_count = {&quot;apple&quot;: 2, &quot;orange&quot;: 5, &quot;banana&quot;: 1}
+for key in fruit_count.keys():
+  print(key, end = &quot; &quot;)</pre>
+<ul><li>apple orange banana</li><li>2 5 1</li><li>(&quot;apple&quot;, 2) (&quot;orange&quot;, 5) (&quot;banana&quot;, 1)</li></ul>
+<pre>fruit_count = {&quot;apple&quot;: 2, &quot;orange&quot;: 5, &quot;banana&quot;: 1}
+for value in fruit_count.values():
+  print(value * 2, end = &quot; &quot;)</pre>
+<ul><li>apple orange banana</li><li>2 5 1</li><li>4 10 2</li></ul>
+<h3>Thử đi</h3>
+<h4>Đếm ký tự trong chuỗi</h4>
+<p>Cho giá trị chuỗi, tính và in số lần xuất hiện của mọi ký tự dùng từ điển.</p>
+<pre>    Input:
+    string_value = &quot;This is a string&quot;</pre>
+<pre>    Prints {&quot;T&quot;: 1, &quot;h&quot;: 1, &quot;i&quot;: 3, &quot;s&quot;: 3, &quot; &quot;: 3, &quot;a&quot;: 1, &quot;t&quot;: 1, &quot;r&quot;: 1, &quot;n&quot;: 1, 
+    &quot;g&quot;: 1}</pre>
+<h3>Thử đi</h3>
+<h4>Tính tổng số trái cây</h4>
+<p>Cho từ điển fruit_count chứa thông tin về trái cây và số lượng mỗi trái cây, tính tổng số trái cây trên mọi loại trái cây.</p>
+<pre>    Input:
+    fruit_count = {&quot;banana&quot;: 2, &quot;orange&quot;: 5, &quot;peach&quot;: 5}</pre>
+<pre>    Prints 12</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đầu ra của (&quot;apple&quot; in fruit_count) là gì?</li><li>Đầu ra của (2 in fruit_count.values()) là gì?</li><li>Câu lệnh điều kiện nào kiểm tra giá trị liên kết với khóa &quot;pomegranate&quot; lớn hơn 0?</li><li>Phương thức nào dùng lặp qua giá trị trong từ điển Python?</li><li>Đầu ra mã sau đây là gì?</li><li>Đầu ra mã sau đây là gì?</li><li>Bảng 10.2 dict.items().</li><li>Bảng 10.3 dict.keys().</li><li>Bảng 10.5 dict.items().</li><li>Bảng 10.6 dict.keys().</li><li>Bảng 10.7 Khái niệm trong thực hành Vòng lặp trên từ điển 4.</li></ul></div>
+<div>
+<h2>10.5 Từ điển lồng nhau và hiểu từ điển</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Giải thích cấu trúc từ điển lồng nhau.</li><li>Dùng hiểu từ điển tạo đối tượng từ điển.</li></ul>
+<h3>Từ điển lồng nhau</h3>
+<p>Như mô tả trước, từ điển Python là loại cấu trúc dữ liệu cho phép lưu trữ dữ liệu trong cặp khóa-giá trị. Từ điển lồng nhau là từ điển lưu trữ làm giá trị trong từ điển khác. Ví dụ: Sơ đồ tổ chức với khóa là phòng ban khác nhau và giá trị là từ điển nhân viên trong phòng ban cho trước. Để lưu trữ thông tin nhân viên trong phòng ban, từ điển có thể dùng với khóa là mã nhân viên và giá trị là tên nhân viên. Bảng dưới đây phác thảo cấu trúc từ điển lồng nhau như vậy và cách giá trị lồng nhau có thể truy cập.</p>
+<h3>Ví dụ 10.4</h3>
+<h4>Định nghĩa từ điển lồng nhau và truy cập phần tử</h4>
+<table><tr><td>Định nghĩa từ điển lồng nhau</td></tr><tr><td>company_org_chart = { &quot;Marketing&quot;: { &quot;ID234&quot;: &quot;Jane Smith&quot; }, &quot;Sales&quot;: { &quot;ID123&quot;: &quot;Bob Johnson&quot;, &quot;ID122&quot;: &quot;David Lee&quot; }, &quot;Engineering&quot;: { &quot;ID303&quot;: &quot;Radhika Potlapally&quot;, &quot;ID321&quot;: &quot;Maryam Samimi&quot; } }</td></tr></table>
+<table><tr><td>Truy cập mục từ điển lồng nhau</td></tr><tr><td>print(company_org_chart[&quot;Sales&quot;][&quot;ID122&quot;]) print(company_org_chart[&quot;Engineering&quot;][&quot;ID321&quot;]) David Lee Maryam Samimi</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Cấu trúc từ điển lồng nhau</h4>
+<ul><li>Từ điển chỉ chứa số nguyên làm khóa và giá trị.</li><li>Từ điển chứa từ điển khác làm giá trị.</li><li>Từ điển chỉ chứa chuỗi làm khóa và giá trị.</li><li>Từ điển chỉ chứa danh sách làm khóa và giá trị.</li><li>bằng dùng khóa của từ điển ngoài</li><li>bằng dùng khóa của từ điển trong</li><li>Bằng dùng cả khóa của từ điển ngoài và trong</li><li>{key: value}</li><li>{key1: {key2: value}}</li><li>{key: {value: key2}}</li></ul>
+<h3>Hiểu từ điển</h3>
+<p>Hiểu từ điển là cách ngắn gọn và hiệu quả tạo từ điển trong Python. Với hiểu từ điển, phần tử đối tượng lặp được chuyển đổi thành cặp khóa-giá trị. Cú pháp hiểu từ điển tương tự hiểu danh sách, nhưng thay vì dùng dấu ngoặc vuông, dấu ngoặc nhọn dùng định nghĩa từ điển.</p>
+<p>Đây là cú pháp chung cho hiểu từ điển:</p>
+<h3>Cú pháp hiểu từ điển</h3>
+<pre>    {key_expression: value_expression for element in iterable}</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Bình phương số</h4>
+<p>Bình phương số; chương 10, video 8</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Hiểu từ điển</h4>
+<pre>numbers = [1, 2, 3, 4, 5]
+my_dict = {x: x**2 for x in numbers if x % 2 == 0}
+print(my_dict)</pre>
+<ul><li>{1: 1, 3: 9, 5: 25}</li><li>{2: 4, 4: 16}</li><li>{1: 2, 2: 4, 3: 6, 4: 8, 5: 10}</li></ul>
+<pre>names = [&quot;Alice &quot;, &quot;Bob &quot;, &quot;Charlie &quot;]
+name_lengths = {name: len(name) for name in names}
+print(name_lengths)</pre>
+<ul><li>{ &quot;Alice &quot;: 5, &quot;Bob &quot;: 3, &quot;Charlie &quot;: 7}</li><li>{5: &quot;Alice &quot;, 3: &quot;Bob &quot;, 7: &quot;Charlie &quot;}</li><li>{ &quot;A &quot;: 5, &quot;B &quot;: 3, &quot;C &quot;: 7}</li></ul>
+<p>Đầu ra hiểu từ điển sau đây là gì?</p>
+<pre>my_dict = {i: i**2 for i in range(4)}
+print(my_dict)</pre>
+<ul><li>{0: 0, 1: 1, 2: 4, 3: 9}</li><li>{0: 0, 1: 1, 2: 4}</li><li>{1: 1, 2: 4, 3: 9}</li></ul>
+<h3>Thử đi</h3>
+<h4>Giá sản phẩm</h4>
+<p>Giả sử bạn có từ điển giá sản phẩm, trong đó khóa là tên sản phẩm và giá trị là giá tương ứng bằng đô la. Viết chương trình Python dùng hiểu từ điển tạo từ điển mới có cùng khóa như từ điển gốc, nhưng giá trị là giá bằng euro. Giả sử tỷ giá hối đoái là 1 đô la = 0,85 euro.</p>
+<h3>Thử đi</h3>
+<h4>Tái cấu trúc dữ liệu công ty</h4>
+<p>Giả sử bạn có từ điển chứa thông tin về nhân viên tại công ty. Mỗi nhân viên xác định bằng số mã, và thông tin của họ bao gồm tên, phòng ban và lương. Bạn muốn tạo từ điển lồng nhau nhóm nhân viên theo phòng ban để bạn dễ thấy tên và lương mọi nhân viên trong mỗi phòng ban. Viết chương trình Python khi cho từ điển, employees, xuất từ điển lồng nhau, dept_employees, nhóm nhân viên theo phòng ban.</p>
+<pre>    Input:
+    employees = {
+      1001: {&quot;name&quot;: &quot;Alice&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;salary&quot;: 75000},
+      1002: {&quot;name&quot;: &quot;Bob&quot;, &quot;department&quot;: &quot;Sales&quot;, &quot;salary&quot;: 50000},
+      1003: {&quot;name&quot;: &quot;Charlie&quot;, &quot;department&quot;: &quot;Engineering&quot;, &quot;salary&quot;: 80000},
+      1004: {&quot;name&quot;: &quot;Dave&quot;, &quot;department&quot;: &quot;Marketing&quot;, &quot;salary&quot;: 60000},
+      1005: {&quot;name&quot;: &quot;Eve&quot;, &quot;department&quot;: &quot;Sales&quot;, &quot;salary&quot;: 55000}
+    }</pre>
+<pre>    Resulting dictionary:
+    
+    {
+    &quot;Engineering&quot;: {1001: {&quot;name&quot;: &quot;Alice&quot;, &quot;salary&quot;: 75000}, 1003: {&quot;name&quot;: 
+    &quot;Charlie&quot;, &quot;salary&quot;: 80000}},
+    &quot;Sales&quot;: {1002: {&quot;name&quot;: &quot;Bob&quot;, &quot;salary&quot;: 50000}, 1005: {&quot;name&quot;: &quot;Eve&quot;, 
+    &quot;salary&quot;: 55000}},
+    &quot;Marketing&quot;: {1004: {&quot;name&quot;: &quot;Dave&quot;, &quot;salary&quot;: 60000}}
+    }</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Từ điển lồng nhau trong Python là gì?</li><li>Giá trị có thể truy cập trong từ điển lồng nhau trong Python như thế nào?</li><li>Cú pháp tạo từ điển lồng nhau trong Python là gì?</li><li>Đầu ra mã sau đây là gì?</li><li>Đầu ra mã sau đây là gì?</li><li>Bảng 10.9 Khái niệm trong thực hành Cấu trúc từ điển lồng nhau 1.</li></ul></div>
+<div>
+<h2>10.6 Tóm tắt chương</h2>
+<p>Điểm nổi bật chương này bao gồm:</p>
+<ul><li>Từ điển trong Python là đối tượng chứa bao gồm cặp khóa-giá trị.</li><li>Kiểu dict triển khai từ điển trong Python.</li><li>Từ điển không thể có khóa trùng lặp.</li><li>Từ điển là đối tượng có thể thay đổi nhưng khóa trong từ điển phải là đối tượng bất biến.</li><li>Từ điển có thể tạo dùng dấu ngoặc nhọn hoặc phương thức dict().</li><li>Giá trị trong từ điển có thể lấy qua ký hiệu dấu ngoặc vuông hoặc phương thức get().</li><li>Mục, khóa và giá trị từ điển có thể lấy dùng phương thức items(), keys() và values(), tương ứng.</li><li>Mục hiện có có thể sửa đổi hoặc mục mới có thể thêm vào từ điển dùng ký hiệu dấu ngoặc vuông hoặc phương thức update().</li><li>Mục có thể loại bỏ khỏi từ điển dùng từ khóa del hoặc phương thức pop().</li><li>Câu lệnh điều kiện có thể dùng với từ điển kiểm tra từ điển có chứa khóa, giá trị hoặc cặp khóa-giá trị cụ thể không.</li><li>Lặp trên từ điển có thể thực hiện bằng lặp qua khóa, giá trị hoặc mục.</li><li>Từ điển lồng nhau là từ điển lưu trữ làm giá trị trong từ điển khác.</li><li>Với hiểu từ điển, phần tử đối tượng lặp được chuyển đổi thành cặp khóa-giá trị.</li></ul>
+<p>Tại điểm này, bạn nên có thể dùng từ điển trong chương trình. Thực hành lập trình dưới đây gắn kết hầu hết chủ đề trình bày trong chương.</p>
+<table><tr><td>Khái niệm</td><td>Mô tả</td></tr><tr><td>Tạo từ điển dùng dấu ngoặc nhọn</td><td>my_dict = {key1:value1, key2:value2}</td></tr><tr><td>Tạo từ điển dùng phương thức dict()</td><td># Dùng danh sách my_list = [(key1, value1), (key2, value2)] my_dict = dict(my_list) # Dùng đối số từ khóa my_dict = dict(key1=value1, key2=value2) # Từ từ điển khác old_dict = {key1: value1, key2: value2} new_dict = dict(old_dict)</td></tr><tr><td>Truy cập mục từ điển</td><td>my_dict = {key1: value1, key2: value2} # Truy cập mục dùng ký hiệu dấu ngoặc vuông my_dict[key1] # Truy cập mục qua phương thức get() my_dict.get(key1)</td></tr><tr><td>Truy cập mọi mục từ điển</td><td>my_dict.items()</td></tr><tr><td>Truy cập mọi khóa từ điển</td><td>my_dict.keys()</td></tr><tr><td>Truy cập mọi giá trị từ điển</td><td>my_dict.values()</td></tr><tr><td>Thêm cặp khóa-giá trị mới hoặc cập nhật cặp khóa-giá trị hiện có</td><td>my_dict = {key1: value1, key2: value2} # Cập nhật mục dùng ký hiệu dấu ngoặc vuông my_dict[key1] = new_value # Thêm cặp khóa-giá trị mới dùng ký hiệu dấu ngoặc vuông my_dict[key3] = value3 # Cập nhật mục dùng phương thức update() my_dict.update({key1: new_value}) # Thêm cặp khóa-giá trị mới dùng phương thức update() my_dict.update({key3: value3})</td></tr><tr><td>Xóa cặp khóa-giá trị khỏi từ điển</td><td>my_dict = {key1: value1, key2: value2} # Dùng từ khóa del del my_dict[key1] # Dùng phương thức pop() deleted_value = my_dict.pop(key1)</td></tr><tr><td>Lặp qua từ điển</td><td>for key in dictionary: # Biểu thức vòng lặp # Câu lệnh thực thi trong vòng lặp #Câu lệnh thực thi sau vòng lặp</td></tr><tr><td>Từ điển lồng nhau</td><td>{ key_1:{key11:value11, key12:value12}, key_2:{key21:value21, key22:value22} }</td></tr><tr><td>Hiểu từ điển</td><td>{key_expression: value_expression for element in iterable}</td></tr></table>
+<h3>Thử đi</h3>
+<h4>Giá trị chẵn và lẻ</h4>
+<p>Cho danh sách, tạo từ điển với hai khóa, &quot;even&quot; và &quot;odd&quot;. Giá trị liên kết với mỗi khóa phải là danh sách giá trị chẵn và lẻ tương ứng trong danh sách cho trước.</p>
+<pre>    Input:
+    input_list = [3, 5, 6, 1]</pre>
+<pre>    Prints {&quot;even&quot;: [6], &quot;odd&quot;:[3, 5, 1]}</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 10.10 Tham chiếu chương 10.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

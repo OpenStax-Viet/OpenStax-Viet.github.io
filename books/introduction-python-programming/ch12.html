@@ -1,0 +1,1558 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 12 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 12</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 12 audio</h2><p>py-ch12-12-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1hIhWrGM1YtsKHS9ee_gWtN_z01YIhYnJ"></audio><p>py-ch12-12-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1JJASY7UWx_SVOSqLwb-KSrVOONT0hDzI"></audio><p>py-ch12-12-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1P_SzDmOioWPrQfgbwShF_j9ALG7VtegZ"></audio><p>py-ch12-12-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1AjAi9t8gZj8C0KmZzPOD1CyHKTUnYxHn"></audio><p>py-ch12-12-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1JH1YIPg2K_feJERtAbS-Ns9lvu89ZDKX"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/125a4bed97369e3007fa9790f3360786d94a53fd" alt="Photo of a seashell showing recursive spiral pattern." loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>12.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Rings from the Ocean", by Sue Corbisez/Flickr, CC BY 2.0</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>12.1</span>
+    <span> </span>
+    <span>Recursion basics</span>
+  
+</li>
+<li>
+  
+    <span>12.2</span>
+    <span> </span>
+    <span>Simple math recursion</span>
+  
+</li>
+<li>
+  
+    <span>12.3</span>
+    <span> </span>
+    <span>Recursion with strings and lists</span>
+  
+</li>
+<li>
+  
+    <span>12.4</span>
+    <span> </span>
+    <span>More math recursion</span>
+  
+</li>
+<li>
+  
+    <span>12.5</span>
+    <span> </span>
+    <span>Using recursion to solve problems</span>
+  
+</li>
+<li>
+  
+    <span>12.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>Recursion is a powerful programming technique to write solutions compactly. Recursion simplifies programs by calling smaller versions of a given problem that are used to generate the solution to the overall problem.</p><p>In advanced programming, some programs are difficult to write without the use of recursion. So recursion is also a style of programming that enables us to simplify programs.</p><p>Recursion enables a piece of code, a function, to call the same piece of code, the same function, with different parameters.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>12.1</span>
+<span> </span>
+<span>Recursion basics</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Describe the concept of recursion.</li>
+    <li>Demonstrate how recursion uses simple solutions to build a better solution.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Recursion</h3>
+    <p><span>Recursion</span> is a problem solving technique that uses the solution to a simpler version of the problem to solve the bigger problem. In turn, the same technique can be applied to the simpler version.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Three Towers</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/towers">3 towers; ch 12, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Three Towers and recursion</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>How is the problem of moving two rings solved using recursion?</div>
+  <ol>
+            <li>
+                <div>Move the small ring to the middle tower, move the bigger ring to the target tower, and move the small ring to the target tower.</div>
+                
+            </li>
+            <li>
+                <div>Move two rings from the source tower to the target tower.</div>
+                
+            </li>
+            <li>
+                <div>Cannot be solved with recursion.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>How is the problem of moving three rings solved using recursion?</div>
+  <ol>
+            <li>
+                <div>Move three rings from the source tower to the target tower.</div>
+                
+            </li>
+            <li>
+                <div>Move two rings to the middle tower, then move the biggest ring to the target tower, and finally, move two rings to the target tower.</div>
+                
+            </li>
+            <li>
+                <div>Cannot be solved with recursion.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>How many times is the two-ring solution used with three rings?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>0</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Recursion to find a complete solution</h3>
+    <p>The recursion process continues until the problem is small enough, at which point the solution is known or can easily be found. The larger solution can then be built systematically by successively building ever larger solutions until the complete problem is solved.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Solving Three Towers</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/solving-3-towers">Solving 3 towers; ch 12, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Solving Three Towers</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>How many total steps does it take to solve two rings?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>How many total steps does it take to solve three rings?</div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>7</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>How many total steps does it take to solve four rings?</div>
+  <ol>
+            <li>
+                <div>15</div>
+                
+            </li>
+            <li>
+                <div>7</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+  </div>
+  
+
+<div><h2><span>12.2</span>
+<span> </span>
+<span>Simple math recursion</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify a recursive case and a base case in a recursive algorithm.</li>
+    <li>Demonstrate how to compute a recursive solution for the factorial function.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Calculating a factorial</h3>
+    <p>The factorial of a positive integer is defined as the product of the integer and the positive integers less than the integer.</p>
+    <p>Ex: <code><span>5</span>! = <span>5</span> * <span>4</span> * <span>3</span> * <span>2</span> * <span>1</span></code></p>
+    <p>Written as a general equation for a positive integer <code>n:</code> <code> n! = n * (n - <span>1</span>) * (n - <span>2</span>) * . . . * <span>1</span></code></p>
+    <p>The above formula for the factorial of <code>n</code> results in a recursive formula:
+    <code>n! = n * (n - <span>1</span>)!</code></p>
+    <p>Thus, the factorial of <code>n</code> depends upon the value of the factorial at <code>n - <span>1</span></code>. The factorial of <code>n</code> can be found by repeating the factorial of <code>n - <span>1</span></code> until <code>(n - <span>1</span>)! = <span>1</span>!</code> (we know that <code><span>1</span>! = <span>1</span></code>). This result can be used to build the overall solution as seen in the animation below.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Finding the factorial of 5</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/finding-factorial">Finding the factorial of 12.3.1; ch 12, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Recognizing recursion</span>
+</h4>
+    <p>Can the following algorithms be written recursively?</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>The summation of <code><span>1</span> + <span>2</span> + <span>3</span> + . . . + (n - <span>1</span>) + n</code> where <code>n</code> is a positive integer.</div>
+  
+</div>
+
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Listing the odd numbers greater than 0 and less than a given number <code>n</code>.</div>
+  
+</div>
+
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Listing the primary numbers (prime numbers) greater than 3.</div>
+  
+</div>
+
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Listing the Fibonacci sequence of numbers.</div>
+  
+</div>
+
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Defining a recursive function</h3>
+    <p>Recursive algorithms are written in Python as functions. In a recursive function different actions are performed according to the input parameter value. A critical part of a recursive function is that the function must call itself.</p>
+    <p>A value for which the recursion applies is called the <span>recursive case</span>. In the recursive case, the function calls itself with a smaller portion of the input parameter. Ex: In the recursive function <code>factorial()</code>, the initial parameter is an integer <code>n</code>. In the function's recursive case, the argument passed to <code>factorial()</code> is <code>n - <span>1</span></code>, which is smaller than <code>n</code>.</p>
+    <p>A value of <code>n</code> for which the solution is known is called the <span>base case</span>. The base case stops the recursion. A recursive algorithm must include a base case; otherwise, the algorithm may result in an infinite computation.</p>
+    <p>To calculate a factorial, a recursive function, <code>factorial()</code> is defined with an integer input parameter, <code>n</code>. When <code>n &gt; <span>1</span></code>, the recursive case applies. The <code>factorial()</code> calls itself with a smaller argument, <code>n - <span>1</span></code>. When <code>n == <span>1</span></code>, the solution is known because <code><span>1</span>!</code> is <code><span>1</span></code>; therefore, <code>n == <span>1</span></code> is a base case.</p>
+    <p>Note: <code><span>0</span>!</code> is defined to be <code><span>1</span></code>; therefore, <code>n == <span>0</span></code> is a second base case for <code>factorial()</code>. When <code>n &lt; <span>1</span></code>, an error is returned.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Factorial using recursion</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/factorial-recursion">Factorial using recursion; ch 12, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Programming recursion</span>
+</h4>
+    <p>For the questions below, the function <code>rec_fact()</code> is another recursive function that calculates a factorial. What is the result of each definition of <code>rec_fact()</code> if <code>n = <span>17</span></code> is the initial input parameter?</p>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre><span><span>def</span> <span>rec_fact</span>(<span>n</span>):</span>
+  <span>return</span> n * rec_fact(n - <span>1</span>)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>355687428096000</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div>no result / infinite computation</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre><span><span>def</span> <span>rec_fact</span>(<span>n</span>):</span>
+  <span>if</span> n &lt; <span>0</span>:
+    print(<span>"error"</span>)
+  <span>elif</span> n == <span>0</span>:
+    <span>return</span> n
+  <span>else</span>:
+    <span>return</span> n * rec_fact(n - <span>1</span>)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>355687428096000</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div>no result / infinite computation</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre><span><span>def</span> <span>rec_fact</span>(<span>n</span>):</span>
+  <span>if</span> n &lt; <span>0</span>:
+    print(<span>"error"</span>)
+  <span>elif</span> n == <span>0</span>:
+    <span>return</span> <span>1</span>
+  <span>else</span>:
+    <span>return</span> n * rec_fact(n - <span>1</span>)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>355687428096000</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div>no result / infinite computation</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre><span><span>def</span> <span>rec_fact</span>(<span>n</span>):</span>
+  <span>if</span> n &lt; <span>0</span>:
+    <span>return</span> -<span>1</span>
+  <span>else</span>:
+    <span>return</span> n * rec_fact(n - <span>1</span>)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>355687428096000</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div>no result / infinite computation</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Recursive summation</span>
+</h4>
+    <p>Write a program that uses a recursive function to calculate the summation of numbers from 0 to a user specified positive integer <code>n</code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/12-2-simple-math-recursion">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch12/CodeRunner_12_03_01_Recursive-summation.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Digits</span>
+</h4>
+    <p>Write a program that computes the sum of the digits of a positive integer using recursion.</p>
+    <p>Ex: The sum of the digits of 6721 is 16.</p>
+    <p>Hint: There are 10 base cases, which can be checked easily with the right condition.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/12-2-simple-math-recursion">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch12/CodeRunner_12_03_02_Digits.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>12.3</span>
+<span> </span>
+<span>Recursion with strings and lists</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Demonstrate the use of recursion to solve a string problem.</li>
+    <li>Demonstrate the use of recursion to solve a list problem.</li>
+    <li>Use the built-in <code>count()</code> list function.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Recursion with strings</h3>
+    <p>A word that is spelled the same forward and backward is called a palindrome. Ex: racecar.</p>
+    <p>Recursion can be used to identify whether a given word is a palindrome.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Identifying a palindrome</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/identifying-palindrome">Identifying a palindrome; ch 12, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Recursion with strings</span>
+</h4>
+    <p>Refer to the animation above.</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following does <code>palindrome()</code> recognize as a palindrome?</div>
+  <ol>
+            <li>
+                <div><code>madamm</code></div>
+                
+            </li>
+            <li>
+                <div><code>madaM</code></div>
+                
+            </li>
+            <li>
+                <div><code>madame</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What would happen if the condition on line 4 of <code>palindrome()</code> is changed to <code><span>if</span> <span>len</span>(word) == <span>1</span>:</code></div>
+  <ol>
+            <li>
+                <div>Only palindromes with an odd number of letters would be recognized correctly.</div>
+                
+            </li>
+            <li>
+                <div>Nothing. The function would work the same.</div>
+                
+            </li>
+            <li>
+                <div>The function would not recognize any palindromes.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What would happen if the condition in line 8 <code>palindrome()</code> is changed to <code>if palindrome(word.strip(word[0]))</code>.</div>
+  <ol>
+            <li>
+                <div>Nothing. The function would work the same: the first and last letter would be removed.</div>
+                
+            </li>
+            <li>
+                <div>Some words, such as <code><span>"madamm"</span></code>, would be incorrectly recognized as a palindrome.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Recursion with lists</h3>
+    <p>The animation below shows a recursive way to check whether two lists contain the same items but in different order.</p>
+    <p>The <code>count()</code> function returns a count of the number of items in a list that match the given item, and returns <code><span>0</span></code> otherwise. Ex: For <code>list_num = [<span>1</span>, <span>3</span>, <span>3</span>, <span>4</span>]</code>, <code>list_num.count(<span>3</span>)</code> returns <code><span>2</span></code>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Checking list permutations</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/checking-list-permutations">Checking list permutations; ch 12, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>List permutations</span>
+</h4>
+    <p>Refer to the above animation. What would <code>permu_check()</code> return for each pair of lists below?</p>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>list_num = [<span>1</span>, <span>7</span>, <span>99</span>, <span>2</span>]
+other_list = [<span>99</span>, <span>7</span>, <span>1</span>, <span>2</span>]</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>list_num = [<span>22</span>, <span>9</span>, <span>15</span>, <span>17</span>, <span>15</span>]
+other_list = [<span>17</span>, <span>9</span>, <span>22</span>, <span>22</span>, <span>15</span>]</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>honors_list = [<span>"Bo"</span>, <span>"Joe"</span>, <span>"Sandy"</span>]
+first_names_of_team_1 = [<span>"Sandy"</span>, <span>"Bo"</span>, <span>"Joe"</span>]</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>this_list = [<span>1</span>, <span>2</span>, [<span>3</span>], [<span>4</span>], <span>5</span>]
+that_list = [[<span>3</span>], <span>1</span>, <span>5</span>, [<span>4</span>], <span>2</span>]</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>list_1 = [<span>1</span>, <span>2</span>, <span>3</span>]
+list_2 = [<span>1</span>, <span>2</span>, <span>3</span>]</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Remove duplicates</span>
+</h4>
+    <p>Write a recursive <code>rem_dup()</code> function that removes duplicates from a list.</p>
+    <p>Ex: List <code>[<span>5</span>, <span>5</span>, <span>2</span>, <span>1</span>, <span>3</span>, <span>1</span>, <span>6</span>]</code> should result in an output list <code>[<span>5</span>, <span>2</span>, <span>1</span>, <span>3</span>, <span>6</span>]</code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/12-3-recursion-with-strings-and-lists">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch12/CodeRunner_12_04_03_Remove-duplicates.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>12.4</span>
+<span> </span>
+<span>More math recursion</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Define a recursive function to generate Fibonacci numbers.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Fibonacci sequence using recursion</h3>
+    <p>The Fibonacci sequence is a sequence in which each number in the sequence is the sum of the previous two numbers in the sequence. The first two numbers are 0 and 1. Thus, starting from 0 and 1, the third number is 0 + 1 = 1, and the next number is 1 + 1 = 2. The sequence of numbers is 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ... .</p>
+    <p>Recursion can be used to calculate the nth Fibonacci number. The base cases are 0 and 1. Thereafter, the nth number is given by adding the (n - 1)th and (n - 2)th number. Thus, <code>fib(n) = fib(n - <span>1</span>) + fib(n - <span>2</span>)</code>, which is a recursive definition ending with base cases <code>f(<span>0</span>) = <span>0</span></code>, and <code>f(<span>1</span>) = <span>1</span></code>.</p>
+    <p>For a recursion that calls multiple functions in the recursive case, tracing how the recursion proceeds is useful. A structure used to trace the calls made by a recursive function is called a <span>recursion tree</span>. The animation below traces the recursion tree for a call to a recursive function to calculate the Fibonacci number for <code>n = <span>5</span></code>.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>12.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Finding the nth Fibonacci number</h4>
+    <p>The Fibonacci function recursion is more complex with the value at <code>n</code> depending on two function calls with smaller values.</p>
+    <pre>    <span>""" Recursive Fibonacci function """</span>
+
+    <span><span>def</span> <span>fib</span>(<span>n</span>):</span>
+      <span># Base case</span>
+      <span>if</span> n == <span>0</span> <span>or</span> n == <span>1</span>:
+        <span>return</span> n
+      <span># Recursive case</span>
+      <span>elif</span> n &gt; <span>1</span>:
+        <span>return</span> fib(n - <span>1</span>) + fib(n - <span>2</span>)
+      <span># Error case</span>
+      <span>else</span>:
+        print(<span>"Fibonacci numbers begin at 0."</span>)
+        <span>return</span>
+
+    <span># Test code</span>
+    print(fib(<span>7</span>))</pre>
+    <p>The above code's output is:</p>
+    <pre>    13</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Recursive Fibonacci function</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/recursive-Fibonacci-function">Recursive Fibonacci function; ch 12, video 7</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Fibonacci numbers</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div><code>fib(<span>9</span>)</code> results in _____.</div>
+  <ol>
+            <li>
+                <div><code><span>13</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>21</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>34</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>How many calls to the base cases are made as a result of calling <code>fib(<span>5</span>)</code>?</div>
+  <ol>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            <li>
+                <div>8</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>A structure tracing the function calls made as a result of a complex recursive function call is called a _____.</div>
+  <ol>
+            <li>
+                <div>tree</div>
+                
+            </li>
+            <li>
+                <div>recursion tree</div>
+                
+            </li>
+            <li>
+                <div>iteration tree</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Greatest common divisor (GCD)</h3>
+    <p>The greatest common divisor (GCD) of two positive integers is an integer that is a divisor for both integers. Ex: The GCD of 6 and 9 is 3 because 3 x 2 = 6, and 3 x 3 = 9.</p>
+    <p>The GCD is found easily using Euclid's method. Euclid's method recursively subtracts the smaller integer from the larger integer until a base case with equal integers is reached. The greatest common divisor is the integer value when the base case is reached.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>12.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Finding the GCD</h4>
+    <pre>    <span>""" Find GCD using recursive implementation of Euclid's method """</span>
+
+    <span><span>def</span> <span>gcd</span>(<span>a, b</span>):</span>
+      <span>if</span> a == b: <span># Base case</span>
+        <span>return</span> a
+      <span>elif</span> a &lt; b: <span># Recursive case</span>
+        <span>return</span> gcd(a, b - a)
+      <span>else</span>:
+        <span>return</span> gcd(a - b, a)
+
+    <span># Test code</span>
+    print(gcd(<span>24</span>, <span>30</span>))</pre>
+    <p>The above code's output is:</p>
+    <pre>    6</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>GCD</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the GCD of 15 and 35?</div>
+  <ol>
+            <li>
+                <div>15</div>
+                
+            </li>
+            <li>
+                <div>20</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>How many recursive calls are made with <code>gcd(<span>24</span>, <span>30</span>)</code>?</div>
+  <ol>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>24</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the GCD of 13 and 23?</div>
+  <ol>
+            <li>
+                <div>13</div>
+                
+            </li>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>23</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>How many recursive calls are made with <code>gcd(<span>13</span>, <span>23</span>)</code>?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>8</div>
+                
+            </li>
+            <li>
+                <div>13</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Recursive power</span>
+</h4>
+    <p>Write a recursive <code>power()</code> function, such that given an integer <code>x</code> and a positive integer <code>y</code>, <code>power(x, y)</code> returns <code>x</code> raised to <code>y</code>.</p>
+    <p>Ex: <code>power(<span>3</span>, <span>4</span>)</code> returns <code><span>81</span></code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/12-4-more-math-recursion">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch12/CodeRunner_12_05_04_Recursive-power.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Recursive power (with any integer power)</span>
+</h4>
+    <p>Write a <code>recursive rec_pow()</code> function such that given two integers, <code>x</code> and <code>y</code>, it returns <code>x</code> raised to <code>y</code>.</p>
+    <p>(Note: this is an extension of the above problem but now works for any integer value of <code>y</code>, positive or negative. How should the recursive function change to deal with a negative value of <code>y</code>?)</p>
+    <p>Ex: <code>rec_pow(<span>2</span>, -<span>4</span>)</code> returns <code><span>0.0625</span></code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/12-4-more-math-recursion">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch12/CodeRunner_12_05_05_Recursive-power-(with-any-integer-power).html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>12.5</span>
+<span> </span>
+<span>Using recursion to solve problems</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use recursion to efficiently search a list.</li>
+    <li>Demonstrate a solution to the Three Towers problem.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Binary search</h3>
+    <p>Searching a sorted list usually involves looking at each item. If the item being searched is not found, then the search can take a long time.</p>
+    <p>A binary search is a recursive algorithm used to efficiently search sorted lists. In each recursive step, about half the items are discarded as not being potential matches, so the search proceeds much faster.</p>
+    <p>A binary search begins by checking the middle element of the list. If the search key is found, the algorithm returns the matching location (base case). Otherwise, the search is repeated on approximately half the list. If the key is greater than the middle element, then the key must be on the right half, and vice versa. The process continues by checking the middle element of the remaining half of the list.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>12.3</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Binary search</h4>
+    <pre>    <span>""" Binary Search """</span>
+
+    <span><span>def</span> <span>binary_search</span>(<span>search_list, low, high, key</span>):</span>
+
+      <span># Check base case</span>
+      <span>if</span> high &gt; low:
+        mid = (high + low) // <span>2</span>
+    
+        <span># If element is present at the middle itself (base case)</span>
+        <span>if</span> search_list[mid] == key:
+          <span>return</span> mid
+
+        <span># Recursive case: check which subarray must be checked</span>
+        <span># Right subarray</span>
+        <span>elif</span> key &gt; search_list[mid]:
+          <span>return</span> binary_search(search_list, mid + <span>1</span>, high, key)
+
+        <span># Left subarray</span>
+        <span>else</span>:
+          <span>return</span> binary_search(search_list, low, mid - <span>1</span>, key)
+
+      <span>else</span>:
+        <span># Key not found (other base case)</span>
+        <span>return</span> <span>"Not found"</span>
+
+    <span># Test list</span>
+    in_list = [<span>1</span>, <span>3</span>, <span>13</span>, <span>16</span>, <span>19</span>, <span>22</span>, <span>27</span>, <span>32</span>, <span>48</span>, <span>66</span>, <span>78</span>, <span>99</span>, <span>111</span>, <span>122</span>]
+
+    <span># Call binary search function</span>
+    print(binary_search(in_list, <span>0</span>, <span>len</span>(in_list)-<span>1</span>, <span>48</span>)) <span># Key exists at index 8</span>
+
+    print(binary_search(in_list, <span>0</span>, <span>len</span>(in_list)-<span>1</span>, <span>86</span>)) <span># Key does not exist</span></pre>
+    <p>The above code's output is:</p>
+    <pre>    8
+    Not found</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Binary search</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/binary-search">Binary search; ch 12, video 8</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Binary search</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which list can be searched with the binary search algorithm?</div>
+  <ol>
+            <li>
+                <div><code>[<span>5</span>, <span>2</span>, <span>7</span>, <span>1</span>, <span>8</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>9</span>, <span>8</span>, <span>7</span>, <span>6</span>, <span>5</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>4</span>, <span>5</span>, <span>6</span>, <span>7</span>, <span>8</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>If the <code>binary_search()</code> function is called with <code>low = <span>4</span></code>, and <code>high = <span>7</span></code>, <code>mid</code> computes to _____.</div>
+  <ol>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>6</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>11</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>How many calls to the <code>binary_search()</code> function occur in the animation?</div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>8</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>How many calls to the <code>binary_search()</code> function occur in the code example when searching <code><span>86</span></code>?</div>
+  <ol>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>14</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Solving Three Towers</h3>
+    <p>As discussed in an earlier section, the Three Towers problem can be solved using recursion. The solution depends on calling the solution to the next smaller problem twice. As shown in the code example below, the recursive solution can solve the problem for any number of rings.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>12.4</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Solving N towers</h4>
+    <p>The solution to Three Towers is simple with recursion. In the code below, rings are numbered from the top down. The smallest ring is 1, the next ring is 2, and when solving for three rings, the bottom ring is 3.</p>
+    <pre>    <span>""" Solving the towers problem recursively """</span>
+
+    <span><span>def</span> <span>three_towers</span>(<span>N, source_tower, dest_tower, temp_tower</span>):</span>
+        <span># Base case: simply move the single(bottom) ring from source to destination tower</span>
+        <span>if</span> N==<span>1</span>:
+            print(<span>"Move ring 1 from tower"</span>, source_tower, <span>"to tower"</span>, dest_tower)
+            <span>return</span> <span># Exit when the base case is reached</span>
+
+        <span># Recursive case</span>
+        <span># Call the smaller version of the problem:</span>
+        <span># to move the N-1 stack to the middle tower</span>
+        three_towers(N-<span>1</span>, source_tower, temp_tower, dest_tower)
+
+        <span># Move the N ring to the destination tower</span>
+        print(<span>"Move ring"</span>, N, <span>"from tower"</span>, source_tower, <span>"to tower"</span>, dest_tower)
+
+        <span># Call the smaller version of the problem:</span>
+        <span># to now move the N-1 stack from the middle tower</span>
+        <span># to the destination</span>
+        three_towers(N-<span>1</span>, temp_tower, dest_tower, source_tower)
+
+    <span># Test code</span>
+    print(<span>"Solution for 3 rings:"</span>)
+    three_towers(<span>3</span>, <span>'t1'</span>, <span>'t3'</span>, <span>'t2'</span>) <span># t1, t2, t3 are the towers</span></pre>
+    <p>The above code's output is:</p>
+    <pre>    Solution for 3 rings:
+    Move ring 1 from tower t1 to tower t3
+    Move ring 2 from tower t1 to tower t2
+    Move ring 1 from tower t3 to tower t2
+    Move ring 3 from tower t1 to tower t3
+    Move ring 1 from tower t2 to tower t1
+    Move ring 2 from tower t2 to tower t3
+    Move ring 1 from tower t1 to tower t3</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Solving Three Towers</span>
+</h4>
+    <div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>For four rings, how many total lines will be printed by <code>three_towers()</code>?</div>
+  <ol>
+            <li>
+                <div>7</div>
+                
+            </li>
+            <li>
+                <div>15</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Would an iterative solution to the Three Towers problem be more complex or less complex?</div>
+  <ol>
+            <li>
+                <div>more complex</div>
+                
+            </li>
+            <li>
+                <div>less complex</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Coin combinations</span>
+</h4>
+    <p>Write a recursive function <code>print_H_T()</code> that produces all possible combinations of heads (<code><span>"H"</span></code>) and tails (<code><span>"T"</span></code>) for a given number of coin tosses.</p>
+    <p>Ex: For three coins, the program should print the output shown below.</p>
+    <pre>    HHH
+    HHT
+    HTH
+    HTT
+    THH
+    THT
+    TTH
+    TTT</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/12-5-using-recursion-to-solve-problems">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch12/CodeRunner_12_06_06_Coin-combinations.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <!-- <note class="practice-program" id="note-00005">
+    <title>Generate random coin toss</title>
+    <para id="para-00017">Write a recursive function combi_H_T() that given a certain number of coin tosses generates a sequence of heads ('H') and tails ('T') generated at random.</para>
+    <para id="para-00018">Ex: For 5 coin tosses the program may print the output shown below.</para>
+    <code>
+    HTTTH</code>
+    <media alt="generate_random_coin_toss_program">
+    <iframe width="660" height="371.4" src="../../media/interactive//coderunner/ch12/CodeRunner_12_06_07_Generate-random-coin-toss.html"></iframe>
+    </media>
+    </note>-->
+    
+    
+  </div>
+  
+
+<div><h2><span>12.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <section><h3><!-- no-selfclose --></h3>
+    <p>Highlights from this chapter include:</p>
+    <ul>
+    <li>Describe the concept of recursion.</li>
+    <li>Demonstrate how recursion uses simpler solutions to build a bigger solution.</li>
+    <li>Identify a recursive case and a base case in a recursive algorithm.</li>
+    <li>Demonstrate how to compute a recursive solution for the factorial function.</li>
+    <li>Demonstrate the use of recursion to solve a string problem.</li>
+    <li>Demonstrate the use of recursion to solve a list problem.</li>
+    <li>Use the built-in <code>count()</code> list function.</li>
+    <li>Define a recursive function to generate Fibonacci numbers.</li>
+    <li>Use recursion to efficiently search a list.</li>
+    <li>Demonstrate a solution to the Three Towers problem.</li>
+    </ul>
+    <p>At this point, you should be able to solve problems using recursion.</p>
+    <div><table><thead>
+    <tr>
+    <th>Function</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code>count(element)</code></p></td>
+    <td><p>Returns the number of times the element exists on the list on which the <code>count()</code> function is called.</p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>12.1</span>
+  <span> </span>
+<span>Chapter 12 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+    </section>
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>
