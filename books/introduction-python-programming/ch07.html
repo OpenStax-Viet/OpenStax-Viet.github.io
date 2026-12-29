@@ -1,0 +1,1949 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 7 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 7</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 7 audio</h2><p>py-ch07-7-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1AX7AK0RxWsCrCMCmdYrIyhVQC3aWRdmG"></audio><p>py-ch07-7-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1S3Vj0YRDQnitbpLswYSjTIWu3ca4Dl8g"></audio><p>py-ch07-7-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1sz4FjyiFhHsBtU2WKU5D1_XIK6tKYjqX"></audio><p>py-ch07-7-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1uOEmWE3R0Z5qL2OR0S_NAjdBdzQO2-Pp"></audio><p>py-ch07-7-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=16HHhfLpGAe75OWCbM8Y-8gujZMM9cjD0"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0e315175225376efc73df2e7356695054f1aa6b7" alt="Landscape photograph of mountains with colors ranging from orange to pink to purple" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>7.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Lone Pine Sunset", by Romain Guy/Flickr, Public Domain</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>7.1</span>
+    <span> </span>
+    <span>Module basics</span>
+  
+</li>
+<li>
+  
+    <span>7.2</span>
+    <span> </span>
+    <span>Importing names</span>
+  
+</li>
+<li>
+  
+    <span>7.3</span>
+    <span> </span>
+    <span>Top-level code</span>
+  
+</li>
+<li>
+  
+    <span>7.4</span>
+    <span> </span>
+    <span>The help function</span>
+  
+</li>
+<li>
+  
+    <span>7.5</span>
+    <span> </span>
+    <span>Finding modules</span>
+  
+</li>
+<li>
+  
+    <span>7.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>As programs get longer and more complex, organizing the code into modules is helpful. This chapter shows how to define, import, and find new modules. Python's <a href="https://openstax.org/r/100pythlibrary">standard library</a> provides over 200 <a href="https://openstax.org/r/100200modules">built-in modules</a>. Hundreds of thousands of <a href="https://openstax.org/r/100pypi">other modules</a> are available online.</p><p>A <span>module</span> is a <em>.py</em> file containing function definitions and other statements. The module's name is the file's name without the <em>.py</em> extension at the end. Ex: The following code, written in a file named <em>greetings.py</em>, defines a module named <code>greetings</code>.</p><pre>    <span>"""Functions that print standard greetings."""</span>
+
+    <span><span>def</span> <span>hello</span>():</span>
+      print(<span>"Hello!"</span>)
+    
+    <span><span>def</span> <span>bye</span>():</span>
+      print(<span>"Goodbye!"</span>)</pre><p>Technically, every program in this book is a module. But not every module is designed to run like a program. Running <em>greetings.py</em> as a program would accomplish very little. Two functions would be defined, but the functions would never be called. These functions are intended to be called in other modules.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>7.1</span>
+<span> </span>
+<span>Module basics</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Write a module that consists only of function definitions.</li>
+    <li>Import the module and use the functions in a program.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Defining a module</h3>
+    <p>Modules are defined by putting code in a <em>.py</em> file. The <code>area</code> module below is in a file named area.py. This module provides functions for calculating area.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>7.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>The area module</h4>
+    <pre>    <span>"""Functions to calculate the area of geometric shapes."""</span>
+
+    <span>import</span> math
+
+    <span># 2D shapes</span>
+
+    <span><span>def</span> <span>square</span>(<span>side</span>):</span>
+        <span>"""Gets the area of a square."""</span>
+        <span>return</span> side**<span>2</span>
+
+    <span><span>def</span> <span>rectangle</span>(<span>length, width</span>):</span>
+        <span>"""Gets the area of a rectangle."""</span>
+        <span>return</span> length * width
+
+    <span><span>def</span> <span>triangle</span>(<span>base, height</span>):</span>
+        <span>"""Gets the area of a triangle."""</span>
+        <span>return</span> <span>0.5</span> * base * height
+
+    <span><span>def</span> <span>trapezoid</span>(<span>base1, base2, height</span>):</span>
+        <span>"""Gets the area of a trapezoid."""</span>
+        <span>return</span> <span>0.5</span> * (base1 + base2) * height
+
+    <span><span>def</span> <span>circle</span>(<span>radius</span>):</span>
+        <span>"""Gets the area of a circle."""</span>
+        <span>return</span> math.pi * radius**<span>2</span>
+
+    <span><span>def</span> <span>ellipse</span>(<span>major, minor</span>):</span>
+        <span>"""Gets the area of an ellipse."""</span>
+        <span>return</span> math.pi * major * minor
+
+    <span># 3D shapes</span>
+
+    <span><span>def</span> <span>cube</span>(<span>side</span>):</span>
+        <span>"""Gets the surface area of a cube."""</span>
+        <span>return</span> <span>6</span> * side**<span>2</span>
+
+    <span><span>def</span> <span>cylinder</span>(<span>radius, height</span>):</span>
+        <span>"""Gets the surface area of a cylinder."""</span>
+        <span>return</span> <span>2</span> * math.pi * radius * (radius + height)
+
+    <span><span>def</span> <span>cone</span>(<span>radius, height</span>):</span>
+        <span>"""Gets the surface area of a cone."""</span>
+        <span>return</span> math.pi * radius * (radius + math.hypot(height, radius))
+
+    <span><span>def</span> <span>sphere</span>(<span>radius</span>):</span>
+        <span>"""Gets the surface area of a sphere."""</span>
+        <span>return</span> <span>4</span> * math.pi * radius**<span>2</span></pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Defining a module</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>How many functions are defined in the <code>area</code> module?</div>
+  <ol>
+            <li>
+                <div>6</div>
+                
+            </li>
+            <li>
+                <div>10</div>
+                
+            </li>
+            <li>
+                <div>49</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the result of running <i>area.py</i> as a program?</div>
+  <ol>
+            <li>
+                <div>Functions would be defined and ready to be called.</div>
+                
+            </li>
+            <li>
+                <div>Nothing; the module has no statements to be run.</div>
+                
+            </li>
+            <li>
+                <div><code>SyntaxError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the return value of <code>cube(<span>5</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>60</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>125</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>150</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Importing a module</h3>
+    <p>The module defined in <em>area.py</em> can be used in other programs. When importing the <code>area</code> module, the suffix .py is removed:</p>
+    <pre>    <span>import</span> area
+    
+    print(<span>"Area of a basketball court:"</span>, area.rectangle(<span>94</span>, <span>50</span>))
+    print(<span>"Area of a circus ring:"</span>, area.circle(<span>21</span>))</pre>
+    <p>The output is:</p>
+    <pre>    Area of a basketball court: 4700
+    Area of a circus ring: 1385.4423602330987</pre>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Importing area in a Python shell</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/importing-area">Importing area; ch 7, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Importing a module</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What statement would import a module from a file named <i>secret.py</i>?</div>
+  <ol>
+            <li>
+                <div><code><span>import</span> secret</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>import</span> secret.py</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>import</span> <span>"secret.py"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What code would return the area of a circle with a radius of 3 meters?</div>
+  <ol>
+            <li>
+                <div><code>circle(<span>3</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>area.circle(<span>3</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>circle.area(<span>3</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>A programmer would like to write a function that calculates the area of a hexagon.
+Where should the function be written?
+</div>
+  <ol>
+            <li>
+                <div>the main program</div>
+                
+            </li>
+            <li>
+                <div>the area module</div>
+                
+            </li>
+            <li>
+                <div>the secret module</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Conversion module</span>
+</h4>
+    <p>Write a module that defines the following functions:</p>
+    <ol>
+    <li><code>cel2fah(c)</code> –<span><br/></span>
+    Converts a temperature in Celsius to Fahrenheit.<span><br/></span>
+    The formula is <code><span>9</span>/<span>5</span> * c + <span>32</span></code>.</li>
+    <li><code>fah2cel(f)</code> –<span><br/></span>
+    Converts a temperature in Fahrenheit to Celsius.<span><br/></span>
+    The formula is <code><span>5</span>/<span>9</span> * (f - <span>32</span>)</code>.</li>
+    <li><code>km2mi(km)</code> –<span><br/></span>
+    Converts a distance in kilometers to miles.<span><br/></span>
+    The formula is <code>km / <span>1.60934</span></code>.</li>
+    <li><code>mi2km(mi)</code> –<span><br/></span>
+    Converts a distance in miles to kilometers.<span><br/></span>
+    The formula is <code>mi * <span>1.60934</span></code>.</li>
+    </ol>
+    <p>Each function should include a docstring as the first line. A docstring for the module has been provided for you.</p>
+    <p>The module should not do anything except define functions. When you click the "Run" button, the module should run without error. No output should be displayed.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/7-1-module-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch7/CodeRunner_07_02_01_Conversion-module.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>European vacation</span>
+</h4>
+    <p>Write a program that uses the <code>conversion</code> module from the previous exercise to complete a short story. The program's output should match the following example (input in bold):</p>
+    <pre>    How fast were you driving? <strong>180</strong>
+    Woah, that's like 112 mph!
+    What was the temperature? <strong>35</strong>
+    That's 95 degrees Fahrenheit!</pre>
+    <p>Notice this exercise requires two files:</p>
+    <ol>
+    <li><em>european.py</em>, the main program. Input and output statements are provided as a starting point. Edit the lines with TODO comments to use the conversion module.</li>
+    <li><em>conversion.py</em>, the other module. Copy and paste your code from the previous exercise. Import this module in <em>european.py</em> after the docstring.</li>
+    </ol>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/7-1-module-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch7/CodeRunner_07_02_02_European-vacation.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>7.2</span>
+<span> </span>
+<span>Importing names</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Import functions from a module using the <code><span>from</span></code> keyword.</li>
+    <li>Explain how to avoid a name collision when importing a module.</li>
+    </ul>
+    </section>
+    
+    <section><h3>The from keyword</h3>
+    <p>Specific functions in a module can be imported using the <code><span>from</span></code> keyword:</p>
+    <pre>    <span>from</span> area <span>import</span> triangle, cylinder</pre>
+    <p>These functions can be called directly, without referring to the module:</p>
+    <pre>    print(triangle(<span>1</span>, <span>2</span>))
+    print(cylinder(<span>3</span>, <span>4</span>))</pre>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+    <p>As shown below, the <code><span>from</span></code> keyword can lead to confusing names.</p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Importing functions</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/importing-functions">Importing functions; ch 7, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>The from keyword</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which import statement would be needed before running <code>print(sqrt(<span>25</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>from</span> math <span>import</span> sqrt</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>import</span> sqrt <span>from</span> math</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>import</span> math</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>How many variables are defined by the statement <code><span>from</span> math <span>import</span> sin, cos, tan</code>?</div>
+  <ol>
+            <li>
+                <div>0</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What error would occur if attempting to call a function that was not imported?</div>
+  <ol>
+            <li>
+                <div><code>ImportError</code></div>
+                
+            </li>
+            <li>
+                <div><code>NameError</code></div>
+                
+            </li>
+            <li>
+                <div><code>SyntaxError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Name collisions</h3>
+    <p>Modules written by different programmers might use the same name for a function. A <span>name collision</span> occurs when a function is defined multiple times. If a function is defined more than once, the most recent definition is used:</p>
+    <pre>    <span>from</span> area <span>import</span> cube
+
+    <span><span>def</span> <span>cube</span>(<span>x</span>):</span>    <span># Name collision (replaces the imported function)</span>
+      <span>return</span> x ** <span>3</span>
+    
+    print(cube(<span>2</span>)) <span># Calls the local cube() function, not area.cube()</span></pre>
+    <p>A programmer might not realize the <code>cube</code> function is defined twice because no error occurs when running the program. Name collisions are not considered errors and often lead to unexpected behavior.</p>
+    <p>Care should be taken to avoid name collisions. Selecting specific functions from a module to import reduces the memory footprint; however, importing a complete module can help to avoid collisions because a <em>module.name</em> format would be used. This is a tradeoff the programmer must consider.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Module and function names</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/module-function-names">Module and function names; ch 7, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Name collisions</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>A program begins with <code><span>from</span> area <span>import</span> square, circle</code>.
+What code causes a name collision?
+</div>
+  <ol>
+            <li>
+                <div><pre><span><span>def</span> <span>area</span>(<span>phone</span>):</span>
+  <span>"""Gets the area code of a phone number."""</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span><span>def</span> <span>circle</span>(<span>x, y, size</span>):</span>
+  <span>"""Draws a circle centered at (x, y)."""</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span><span>def</span> <span>is_square</span>(<span>length, width</span>):</span>
+  <span>"""Returns True if length and width are equal."""</span>
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>A program begins with <code><span>import</span> area</code>.
+What code causes a name collision?
+</div>
+  <ol>
+            <li>
+                <div><pre>area = <span>51</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>import</span> cylinder <span>from</span> volume
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span><span>def</span> <span>cube</span>(<span>size</span>):</span>
+  <span>"""Generates a "size X size" rubik's cube."""</span>
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Which line will cause an error?
+<table><tbody><tr><td><div>1</div></td><td><span><span>def</span> <span>hello</span>():</span></td></tr><tr><td><div>2</div></td><td>  print(<span>"Hello!"</span>)</td></tr><tr><td><div>3</div></td><td> </td></tr><tr><td><div>4</div></td><td><span><span>def</span> <span>hello</span>(<span>name</span>):</span></td></tr><tr><td><div>5</div></td><td>  print(<span>"Hello,"</span>, name)</td></tr><tr><td><div>6</div></td><td> </td></tr><tr><td><div>7</div></td><td>hello()</td></tr><tr><td><div>8</div></td><td>hello(<span>"Chris"</span>)</td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>line 4</div>
+                
+            </li>
+            <li>
+                <div>line 7</div>
+                
+            </li>
+            <li>
+                <div>line 8</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+    <p>If a name is defined, imported, or assigned multiple times, Python uses the most recent definition. Other languages allow multiple functions to have the same name if the parameters are different. This feature, known as <strong>function overloading</strong>, is not part of the Python language.</p>
+    </div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Missing imports</span>
+</h4>
+    <p>Add the missing import statements to the top of the file. Do not make any changes to the rest of the code. In the end, the program should run without errors.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/7-2-importing-names">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch7/CodeRunner_07_03_03_Missing-imports.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Party favors</span>
+</h4>
+    <p>The following program does not run correctly because of name collisions. Fix the program by modifying import statements, function calls, and variable assignments. The output should be:</p>
+    <pre>    Bouncy ball area: 13
+    Bouncy ball volume: 4
+    Cone hat area: 227
+    Cone hat volume: 209</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/7-2-importing-names">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch7/CodeRunner_07_03_04_Party-favors.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>7.3</span>
+<span> </span>
+<span>Top-level code</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify code that will run as a side effect of importing.</li>
+    <li>Explain the purpose of <code><span>if</span> __name__ == <span>"__main__"</span></code>.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Side effects</h3>
+    <p>Modules define functions and constants to be used in other programs. When importing a module, <em>all</em> code in the module is run from top to bottom. If a module is not designed carefully, unintended code might run as a side effect. The unintended code is generally at the top level, outside of function definitions.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Sphere test code</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/sphere-test">Sphere test code; ch 7, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Side effects</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which line would cause a side effect when imported?
+<table><tbody><tr><td><div>1</div></td><td><span>import</span> math</td></tr><tr><td><div>2</div></td><td> </td></tr><tr><td><div>3</div></td><td>print(<span>"Defining sphere function"</span>)</td></tr><tr><td><div>4</div></td><td> </td></tr><tr><td><div>5</div></td><td><span><span>def</span> <span>sphere</span>(<span>radius</span>):</span></td></tr><tr><td><div>6</div></td><td>  <span>"""Gets the volume of a sphere."""</span></td></tr><tr><td><div>7</div></td><td>  <span>return</span> <span>4</span>/<span>3</span> * math.pi * radius**<span>3</span></td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>line 1</div>
+                
+            </li>
+            <li>
+                <div>line 3</div>
+                
+            </li>
+            <li>
+                <div>line 5</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>The following <i>volume.py</i> module causes a side effect.
+<pre><span>import</span> math
+
+<span><span>def</span> <span>sphere</span>(<span>radius</span>):</span>
+  <span>"""Gets the volume of a sphere."""</span>
+  <span>return</span> <span>4</span>/<span>3</span> * math.pi * radius**<span>3</span>
+
+<span>for</span> r <span>in</span> <span>range</span>(<span>10000000</span>):
+  volume = sphere(r)
+</pre></div>
+  <ol>
+            <li>
+                <div>true</div>
+                
+            </li>
+            <li>
+                <div>false</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>The following <i>greeting.py</i> module causes a side effect.
+<pre>name = <span>input</span>(<span>"What is your name? "</span>)
+print(<span>f"Nice to meet you, <span>{name}</span>!"</span>)
+live = <span>input</span>(<span>"Where do you live? "</span>)
+print(<span>f"<span>{live}</span> is a great place."</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div>true</div>
+                
+            </li>
+            <li>
+                <div>false</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using __name__</h3>
+    <p>Python modules often include the statement <code><span>if</span> __name__ == <span>"__main__"</span></code> to prevent side effects. This statement is true when the module is run as a program and false when the module is imported.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>The main module</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/main-module">The main module; ch 7, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using __name__</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output when <b>running</b> the following <i>test.py</i> module?
+<pre><span>import</span> math
+
+print(math.__name__)
+print(__name__)
+</pre></div>
+  <ol>
+            <li>
+                <div><pre>&gt;math
+test
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>__main__
+test
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>math
+__main__
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output when <b>importing</b> the following <i>test.py</i> module?
+<pre><span>import</span> math
+
+print(math.__name__)
+print(__name__)
+</pre></div>
+  <ol>
+            <li>
+                <div><pre>math
+test
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>__main__
+test
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>math
+__main__
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What line is useful for preventing side effects when importing?</div>
+  <ol>
+            <li>
+                <div><code><span>if</span> __name__ == <span>"main"</span>:</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>if</span> __name__ == __main__:</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>if</span> __name__ == <span>"__main__"</span>:</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+    <p>Variables that begin and end with double underscores have special meaning in Python. Double underscores are informally called "dunder" or "magic" variables. Other examples include <code>__doc__</code> (the module's docstring) and <code>__file__</code> (the module's filename).</p>
+    </div></section></div>
+    </section>
+
+    
+
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Side effects</span>
+</h4>
+    <p>This exercise is a continuation of the "Missing imports" exercise. Previously, you added missing import statements to the top of the program. Now, modify the program to prevent side effects when importing the program as a module:</p>
+    <ol>
+    <li>Add <code><span>if</span> __name__ == <span>"__main__"</span></code> at the end.</li>
+    <li>Move all test code under that <code><span>if</span></code> statement.</li>
+    </ol>
+    <p>The program should run without errors and produce the same output as before.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/7-3-top-level-code">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch7/CodeRunner_07_04_05_Side-effects.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Conversion test</span>
+</h4>
+    <p>This exercise is a continuation of the "Conversion module" exercise. Previously, you wrote the functions <code>cel2fah</code>, <code>fah2cel</code>, <code>km2mi</code>, and <code>mi2km</code>. Write test code at the end of <em>conversion.py</em> (the original file) for each of these functions. The test code must not run as a side effect when <code>conversion</code> is imported by other programs. When running <em>conversion.py</em> as the main program, the test output should be:</p>
+    <pre>    <span>0</span> C <span>is</span> <span>32</span> F
+    <span>5</span> C <span>is</span> <span>41</span> F
+    <span>10</span> C <span>is</span> <span>50</span> F
+    <span>15</span> C <span>is</span> <span>59</span> F
+    <span>20</span> C <span>is</span> <span>68</span> F
+
+    <span>20</span> F <span>is</span> -<span>7</span> C
+    <span>25</span> F <span>is</span> -<span>4</span> C
+    <span>30</span> F <span>is</span> -<span>1</span> C
+    <span>35</span> F <span>is</span> <span>2</span> C
+    <span>40</span> F <span>is</span> <span>4</span> C
+    
+    <span>1</span> km <span>is</span> <span>0.6</span> mi
+    <span>2</span> km <span>is</span> <span>1.2</span> mi
+    <span>3</span> km <span>is</span> <span>1.9</span> mi
+    <span>4</span> km <span>is</span> <span>2.5</span> mi
+    <span>5</span> km <span>is</span> <span>3.1</span> mi
+    
+    <span>5</span> mi <span>is</span> <span>8.0</span> km
+    <span>6</span> mi <span>is</span> <span>9.7</span> km
+    <span>7</span> mi <span>is</span> <span>11.3</span> km
+    <span>8</span> mi <span>is</span> <span>12.9</span> km
+    <span>9</span> mi <span>is</span> <span>14.5</span> km</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/7-3-top-level-code">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch7/CodeRunner_07_04_06_Conversion-test.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>7.4</span>
+<span> </span>
+<span>The help function</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use the <code><span>help</span>()</code> function to explore a module's contents.</li>
+    <li>Identify portions of code included in the documentation.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Colors on websites</h3>
+    <p>This section introduces an example module for working with <a href="https://openstax.org/r/100htmlcolors">HTML colors</a>. HyperText Markup Language (HTML) is used to design websites and graphical applications. Web browsers like Chrome and Safari read HTML and display the corresponding contents. Ex: The HTML code <code>&lt;p style="color: Red"&gt;Look out!&lt;/p&gt;</code> represents a paragraph with red text.</p>
+    <p>HTML defines 140 standard <a href="https://openstax.org/r/100colornames">color names</a>. Additional colors can be specified using a hexadecimal format: <code><span>#RRGGBB</span></code>. The digits RR, GG, and BB represent the red, green, and blue components of the color. Ex: <code><span>#DC143C</span></code> is 220 red + 20 green + 60 blue, which is the color <code>Crimson</code>.</p>
+    <p>Red, green, and blue values range from 0 to 255 (or 00 to FF in hexadecimal). Lower values specify darker colors, and higher values specify lighter colors. Ex: <code><span>#008000</span></code> is the color <code>Green</code>, and <code><span>#00FF00</span></code> is the color <code>Lime</code>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>HTML color codes</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/HTML-color-codes">HTML color codes; ch 7, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>HTML color codes</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What color is <code><span>#000080</span></code>?</div>
+  <ol>
+            <li>
+                <div>maroon red</div>
+                
+            </li>
+            <li>
+                <div>navy blue</div>
+                
+            </li>
+            <li>
+                <div>olive green</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is 255 in hexadecimal?</div>
+  <ol>
+            <li>
+                <div>00</div>
+                
+            </li>
+            <li>
+                <div>80</div>
+                
+            </li>
+            <li>
+                <div>FF</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which color is lighter?</div>
+  <ol>
+            <li>
+                <div><code><span>#FFA500 (orange)</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>#008000 (green)</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Example colors module</h3>
+    <p>A module for working with HTML color codes would be helpful to graphic designers and web developers. The following Python code is in a file named <em>colors.py</em>.</p>
+    <ul>
+    <li>Line 1 is the docstring for the module.</li>
+    <li>Lines 3–16 assign variables for frequently used colors.</li>
+    <li>Lines 18–24 define a function to be used <em>within</em> the module.</li>
+    <li>Lines 26–45 define functions to be used in other modules.</li>
+    </ul>
+    <p>Note: The <code>tohex()</code> and <code>torgb()</code> functions use Python features (string formatting and slicing) described later in the book. For now, the documentation and comments are more important than the implementation details.</p>
+    <pre>    <span>"""Functions for working with color names and hex/rgb values."""</span>
+
+    <span># Primary colors</span>
+    RED = <span>"#FF0000"</span>
+    YELLOW = <span>"#FFFF00"</span>
+    BLUE = <span>"#0000FF"</span>
+
+    <span># Secondary colors</span>
+    ORANGE = <span>"#FFA500"</span>
+    GREEN = <span>"#008000"</span>
+    VIOLET = <span>"#EE82EE"</span>
+
+    <span># Neutral colors</span>
+    BLACK = <span>"#000000"</span>
+    GRAY = <span>"#808080"</span>
+    WHITE = <span>"#FFFFFF"</span>
+
+    <span><span>def</span> <span>_tohex</span>(<span>value</span>):</span>
+      <span>"""Converts an integer to an 8-bit (2-digit) hexadecimal string."""</span>
+      <span>if</span> value &lt;= <span>0</span>:
+        <span>return</span> <span>"00"</span>
+      <span>if</span> value &gt;= <span>255</span>:
+        <span>return</span> <span>"FF"</span>
+      <span>return</span> <span>format</span>(value, <span>"02X"</span>)
+
+    <span><span>def</span> <span>tohex</span>(<span>r, g, b</span>):</span>
+      <span>"""Formats red, green, and blue integers as a color in hexadecimal."""</span>
+      <span>return</span> <span>"#"</span> + _tohex(r) + _tohex(g) + _tohex(b)
+
+    <span><span>def</span> <span>torgb</span>(<span>color</span>):</span>
+      <span>"""Converts a color in hexadecimal to red, green, and blue integers."""</span>
+      r = <span>int</span>(color[<span>1</span>:<span>3</span>], <span>16</span>) <span># First 2 digits</span>
+      g = <span>int</span>(color[<span>3</span>:<span>5</span>], <span>16</span>) <span># Middle 2 digits</span>
+      b = <span>int</span>(color[<span>5</span>:<span>7</span>], <span>16</span>) <span># Last 2 digits</span>
+      <span>return</span> r, g, b
+
+    <span><span>def</span> <span>lighten</span>(<span>color</span>):</span>
+      <span>"""Increases the red, green, and blue values of a color by 32 each."""</span>
+      r, g, b = torgb(color)
+      <span>return</span> tohex(r+<span>32</span>, g+<span>32</span>, b+<span>32</span>)
+
+    <span><span>def</span> <span>darken</span>(<span>color</span>):</span>
+      <span>"""Decreases the red, green, and blue values of a color by 32 each."""</span>
+      r, g, b = torgb(color)
+      <span>return</span> tohex(r-<span>32</span>, g-<span>32</span>, b-<span>32</span>)</pre>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>The colors module</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What are the components of the color YELLOW?</div>
+  <ol>
+            <li>
+                <div>red=0, green=255, blue=255</div>
+                
+            </li>
+            <li>
+                <div>red=255, green=255, blue=0</div>
+                
+            </li>
+            <li>
+                <div>red=255, green=0, blue=255</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What code would return a darker shade of blue?</div>
+  <ol>
+            <li>
+                <div><code>darken(BLUE)</code></div>
+                
+            </li>
+            <li>
+                <div><code>colors.darken(BLUE)</code></div>
+                
+            </li>
+            <li>
+                <div><code>colors.darken(colors.BLUE)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What symbol indicates that a function is not intended to be called by other modules?</div>
+  <ol>
+            <li>
+                <div>underscore (<code>_</code>)</div>
+                
+            </li>
+            <li>
+                <div>number sign (<code><span>#</span></code>)</div>
+                
+            </li>
+            <li>
+                <div>colon (<code>:</code>)</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Module documentation</h3>
+    <p>The built-in <code><span>help</span>()</code> function provides a summary of a module's functions and data. Calling <code><span>help</span>(module_name)</code> in a shell is a convenient way to learn about a module.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>7.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Output of help(colors) in a shell</h4>
+    <p>The documentation below is automatically generated from the docstrings in <em>colors.py</em>.</p>
+    <pre><strong>help(colors)</strong>
+
+    Help on module colors:
+
+    NAME
+      colors - Functions for working with color names and hex/rgb values.
+
+    FUNCTIONS
+      darken(color)
+        Decreases the red, green, and blue values of a color by 32 each.
+
+      lighten(color)
+        Increases the red, green, and blue values of a color by 32 each.
+
+      tohex(r, g, b)
+        Formats red, green, and blue integers as a color in hexadecimal.
+
+      torgb(color)
+        Converts a color in hexadecimal to red, green, and blue integers.
+
+    DATA
+      BLACK = '#000000'
+      BLUE = '#0000FF'
+      GRAY = '#808080'
+      GREEN = '#008000'
+      ORANGE = '#FFA500'
+      RED = '#FF0000'
+      VIOLET = '#EE82EE'
+      WHITE = '#FFFFFF'
+      YELLOW = '#FFFF00'
+
+    FILE
+      /home/student/Desktop/colors.py
+    &gt;&gt;&gt; <span>help</span>(colors)
+
+    Help on module colors:
+
+    NAME
+      colors - Functions <span>for</span> working <span>with</span> color names <span>and</span> <span>hex</span>/rgb values.
+
+    FUNCTIONS
+      darken(color)
+        Decreases the red, green, <span>and</span> blue values of a color by <span>32</span> each.
+
+      lighten(color)
+        Increases the red, green, <span>and</span> blue values of a color by <span>32</span> each.
+
+      tohex(r, g, b)
+        Formats red, green, <span>and</span> blue integers <span>as</span> a color <span>in</span> hexadecimal.
+
+      torgb(color)
+        Converts a color <span>in</span> hexadecimal to red, green, <span>and</span> blue integers.
+
+    DATA
+      BLACK = <span>'#000000'</span>
+      BLUE = <span>'#0000FF'</span>
+      GRAY = <span>'#808080'</span>
+      GREEN = <span>'#008000'</span>
+      ORANGE = <span>'#FFA500'</span>
+      RED = <span>'#FF0000'</span>
+      VIOLET = <span>'#EE82EE'</span>
+      WHITE = <span>'#FFFFFF'</span>
+      YELLOW = <span>'#FFFF00'</span>
+
+    FILE
+      /home/student/Desktop/colors.py</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>The help() function</span>
+</h4>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>The documentation includes comments from the source code.</div>
+  <ol>
+            <li>
+                <div>true</div>
+                
+            </li>
+            <li>
+                <div>false</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>In what order are the functions listed in the documentation?</div>
+  <ol>
+            <li>
+                <div>alphabetical order</div>
+                
+            </li>
+            <li>
+                <div>definition order</div>
+                
+            </li>
+            <li>
+                <div>random order</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Which function defined in <i>colors.py</i> is not included in the documentation?</div>
+  <ol>
+            <li>
+                <div><code>_tohex</code></div>
+                
+            </li>
+            <li>
+                <div><code>tohex</code></div>
+                
+            </li>
+            <li>
+                <div><code>torgb</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Help on modules</span>
+</h4>
+    <p>The <code>random</code> and <code>statistics</code> modules are useful for running scientific experiments. You can become familiar with these two modules by skimming their documentation.</p>
+    <p>Open a Python shell on your computer, or use the one at <a href="https://openstax.org/r/100pythonshell">python.org/shell</a>. Type the following lines, one at a time, into the shell.</p>
+    <ul>
+    <li><code><span>import</span> random</code></li>
+    <li><code><span>help</span>(random)</code></li>
+    <li><code><span>import</span> statistics</code></li>
+    <li><code><span>help</span>(statistics)</code></li>
+    </ul>
+    <p>Many shell environments, including the one on python.org, display the output of <code><span>help</span>()</code> one page at a time. Use the navigation keys on the keyboard (up/down arrows, page up/down, home/end) to read the documentation. When you are finished reading, press the Q key ("quit") to return to the Python shell.</p>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Help on functions</span>
+</h4>
+    <p>The <code><span>help</span>()</code> function can be called on specific functions in a module. Open a Python shell on your computer, or use the one at <a href="https://openstax.org/r/100pythonshell">python.org/shell</a>. Type the following lines, one at a time, into the shell.</p>
+    <ul>
+    <li><code><span>import</span> random</code></li>
+    <li><code><span>help</span>(random.randint)</code></li>
+    <li><code><span>help</span>(random.choice)</code></li>
+    <li><code><span>import</span> statistics</code></li>
+    <li><code><span>help</span>(statistics.median)</code></li>
+    <li><code><span>help</span>(statistics.mode)</code></li>
+    </ul>
+    <p>Remember to use the navigation keys on the keyboard, and press the Q key ("quit") to return to the Python shell.</p>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>7.5</span>
+<span> </span>
+<span>Finding modules</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Explain differences between the standard library and PyPI.</li>
+    <li>Search python.org and pypi.org for modules of interest.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Built-in modules</h3>
+    <p>The <span>Python Standard Library</span> is a collection of built-in functions and modules that support common programming tasks. Ex: The <code>math</code> module provides functions like <code>sqrt()</code> and constants like <code>pi</code>. Python's official documentation includes a <a href="https://openstax.org/r/100pythlibrary">library reference</a> and a <a href="https://openstax.org/r/100200modules">module index</a> for becoming familiar with the standard library.</p>
+    <p>For decades, Python has maintained a "<a href="https://openstax.org/r/100batteries">batteries included</a>" philosophy. This philosophy means that the standard library should come with everything most programmers need. In fact, the standard library includes over 200 built-in modules!</p>
+    <div><table><thead>
+    <tr>
+    <th>Module</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code>calendar</code></p></td>
+    <td>General calendar-related functions.</td>
+    </tr>
+    <tr>
+    <td><p><code>datetime</code></p></td>
+    <td>Basic date and time types and functions.</td>
+    </tr>
+    <tr>
+    <td><p><code>email</code></p></td>
+    <td>Generate and process email messages.</td>
+    </tr>
+    <tr>
+    <td><p><code>math</code></p></td>
+    <td>Mathematical functions and constants.</td>
+    </tr>
+    <tr>
+    <td><p><code>os</code></p></td>
+    <td>Interact with the operating system.</td>
+    </tr>
+    <tr>
+    <td><p><code>random</code></p></td>
+    <td>Generate pseudo-random numbers.</td>
+    </tr>
+    <tr>
+    <td><p><code>statistics</code></p></td>
+    <td>Mathematical statistics functions.</td>
+    </tr>
+    <tr>
+    <td><p><code>sys</code></p></td>
+    <td>System-specific parameters and functions.</td>
+    </tr>
+    <tr>
+    <td><p><code>turtle</code></p></td>
+    <td>Educational framework for simple graphics.</td>
+    </tr>
+    <tr>
+    <td><p><code>zipfile</code></p></td>
+    <td>Read and write ZIP-format archive files.</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>7.1</span>
+  <span> </span>
+<span>Example built-in modules in the standard library.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Built-in modules</span>
+</h4>
+    <p>Use the library reference, module index, and documentation links above to answer the questions.</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which page provides a list of built-in modules sorted by category?</div>
+  <ol>
+            <li>
+                <div>library reference</div>
+                
+            </li>
+            <li>
+                <div>module index</div>
+                
+            </li>
+            <li>
+                <div>PEP 2</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code>calendar.SUNDAY?</code></div>
+  <ol>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>6</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>7</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which built-in module enables the development of graphical user interfaces?</div>
+  <ol>
+            <li>
+                <div><code>tkinter</code></div>
+                
+            </li>
+            <li>
+                <div><code>turtle</code></div>
+                
+            </li>
+            <li>
+                <div><code>webbrowser</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Third-party modules</h3>
+    <p>The <span>Python Package Index</span> (PyPI), available at <a href="https://openstax.org/r/100pypi">pypi.org</a>, is the official third-party software library for Python. The abbreviation "PyPI" is pronounced like <em>pie pea eye</em> (in contrast to <a href="https://openstax.org/r/100pypy">PyPy</a>, a different project).</p>
+    <p>PyPI allows anyone to develop and share modules with the Python community. Module authors include individuals, large companies, and non-profit organizations. PyPI helps programmers install modules and receive updates.</p>
+    <p>Most software available on PyPI is free and open source. PyPI is supported by the <a href="https://openstax.org/r/100foundation">Python Software Foundation</a> and is maintained by an independent group of developers.</p>
+    <div><table><thead>
+    <tr>
+    <th>Module</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code>arrow</code></p></td>
+    <td>Convert and format dates, times, and timestamps.</td>
+    </tr>
+    <tr>
+    <td><p><code>BeautifulSoup</code></p></td>
+    <td>Extract data from HTML and XML documents.</td>
+    </tr>
+    <tr>
+    <td><p><code>bokeh</code></p></td>
+    <td>Interactive plots and applications in the browser.</td>
+    </tr>
+    <tr>
+    <td><p><code>matplotlib</code></p></td>
+    <td>Static, animated, and interactive visualizations.</td>
+    </tr>
+    <tr>
+    <td><p><code>moviepy</code></p></td>
+    <td>Video editing, compositing, and processing.</td>
+    </tr>
+    <tr>
+    <td><p><code>nltk</code></p></td>
+    <td>Natural language toolkit for human languages.</td>
+    </tr>
+    <tr>
+    <td><p><code>numpy</code></p></td>
+    <td>Fundamental package for numerical computing.</td>
+    </tr>
+    <tr>
+    <td><p><code>pandas</code></p></td>
+    <td>Data analysis, time series, and statistics library.</td>
+    </tr>
+    <tr>
+    <td><p><code>pillow</code></p></td>
+    <td>Image processing for jpg, png, and other formats.</td>
+    </tr>
+    <tr>
+    <td><p><code>pytest</code></p></td>
+    <td>Full-featured testing tool and unit test framework.</td>
+    </tr>
+    <tr>
+    <td><p><code>requests</code></p></td>
+    <td>Elegant HTTP library for connecting to web servers.</td>
+    </tr>
+    <tr>
+    <td><p><code>scikit-learn</code></p></td>
+    <td>Simple, efficient tools for predictive data analysis.</td>
+    </tr>
+    <tr>
+    <td><p><code>scipy</code></p></td>
+    <td>Fundamental algorithms for scientific computing.</td>
+    </tr>
+    <tr>
+    <td><p><code>scrapy</code></p></td>
+    <td>Crawl websites and scrape data from web pages.</td>
+    </tr>
+    <tr>
+    <td><p><code>tensorflow</code></p></td>
+    <td>End-to-end machine learning platform for everyone.</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>7.2</span>
+  <span> </span>
+<span>Example third-party modules available from PyPI.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Third-party modules</span>
+</h4>
+    <p>Use pypi.org and the links in the table above to answer the questions.</p>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which modules can be used to edit pictures and videos?</div>
+  <ol>
+            <li>
+                <div><code>BeautifulSoup</code> and <code>Scrapy</code></div>
+                
+            </li>
+            <li>
+                <div><code>Bokeh</code> and <code>Matplotlib</code></div>
+                
+            </li>
+            <li>
+                <div><code>MoviePy</code> and <code>Pillow</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which third-party module is a replacement for the built-in <code>datetime</code> module?</div>
+  <ol>
+            <li>
+                <div><code>arrow</code></div>
+                
+            </li>
+            <li>
+                <div><code>calendar</code></div>
+                
+            </li>
+            <li>
+                <div><code>time</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Search for the webcolors module on PyPI. What function provided by webcolors looks up the color name for a hex code?</div>
+  <ol>
+            <li>
+                <div><code>hex_to_name</code></div>
+                
+            </li>
+            <li>
+                <div><code>name_to_hex</code></div>
+                
+            </li>
+            <li>
+                <div><code>normalize_hex</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+    <p>Programming blogs often highlight PyPI modules to demonstrate the usefulness of Python. The following examples provide more background information about the modules listed above.</p>
+    <ul>
+    <li><a href="https://openstax.org/r/100simplelearn">Top 20 Python Libraries for Data Science for 2023</a></li>
+    <li><a href="https://openstax.org/r/100library2022">24 Best Python Libraries You Should Check in 2022</a></li>
+    <li><a href="https://openstax.org/r/100packages2021">Most Popular Python Packages in 2021</a></li>
+    </ul>
+    </div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Happy birthday</span>
+</h4>
+    <p>Module documentation pages often include examples to help programmers become familiar with the module. For this exercise, refer to the following examples from the <code>datetime</code> module documentation:</p>
+    <ul>
+    <li><a href="https://openstax.org/r/100dateexamples">Examples of Usage: date</a></li>
+    <li><a href="https://openstax.org/r/100timedeltaex">Examples of Usage: timedelta</a></li>
+    </ul>
+    <p>Write a program that creates a <code>date</code> object representing your birthday. Then get a <code>date</code> object representing today's date (the date the program is run). Calculate the difference between the two dates, and output the results in the following format:</p>
+    <pre>    Your birth date: 2005-03-14
+    Today's date is: 2023-06-01
+
+    You were born 6653 days ago
+    (that is 574819200 seconds)
+
+    You are about 18 years old</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/7-5-finding-modules">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch7/CodeRunner_07_06_07_Happy-birthday.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>More exact age</span>
+</h4>
+    <p>The <code>datetime</code> module does not provide a built-in way to display a person's exact age. Ex: The following program calculates an exact age (in years and days) using floor division and modulo. The output is: <code>You are 15 years and 4 days old</code>.</p>
+    <pre>    from datetime import date
+
+    birth = date(2005, 3, 14)
+    today = date(2020, 3, 14) # 15 years later
+    delta = today - birth
+    
+    years = delta.days // 365
+    days = delta.days % 365
+    print("You are", years, "years and", days, "days old")</pre>
+    <p>Notice how leap years are included in the calculation. February 29th occurs four times between <code>birth</code> and <code>today</code>. Therefore, the user is not only 15 years old, but 15 years and 4 days old.</p>
+    <p>Many commonly used modules from PyPI, including <code>arrow</code>, are installed in the Python shell at <a href="https://openstax.org/r/100pythonshell">python.org/shell</a>. Open the Python shell and type the following lines:</p>
+    <pre>    <span>import</span> arrow
+    birth = arrow.get(<span>2005</span>, <span>3</span>, <span>14</span>)
+    birth.humanize()</pre>
+    <p>Refer to the <a href="https://openstax.org/r/100humanize">humanize()</a> examples from the <code>arrow</code> module documentation. In the Python shell, figure out how to display the number of years and days since <code>birth</code> using <em>one line of code</em>. Then display the number of years, months, and days since <code>birth</code>. Finally, use the <code>print()</code> function to output the results in this format: <code>You are <span>18</span> years <span>4</span> months <span>and</span> <span>7</span> days old</code>.</p>
+    <p>As time permits, experiment with other functions provided by the <code>arrow</code> module.</p>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>7.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <p>Highlights from this chapter include:</p>
+    
+    <ul>
+    <li>Programs can be organized into multiple <em>.py</em> files (modules). The <code><span>import</span></code> keyword allows a program to use functions defined in another <em>.py</em> file.</li>
+    <li>The <code><span>from</span></code> keyword can be used to import specific functions from a module. However, programs should avoid importing (or defining) multiple functions with the same name.</li>
+    <li>Modules often include the line <code><span>if</span> __name__ == <span>"__main__"</span></code> to prevent code from running as a side effect when the module is imported by other programs.</li>
+    <li>When working in a shell, the <code><span>help</span>()</code> function can be used to look up the documentation for a module. The documentation is generated from the docstrings.</li>
+    <li>Python comes with over 200 built-in modules and hundreds of thousands of third-party modules. Programmers can search for modules on <a href="https://openstax.org/r/100docstrings">docs.python.org</a> and <a href="https://openstax.org/r/100pypi">pypi.org</a>.</li>
+    </ul>
+    
+    <div><table><thead>
+    <tr>
+    <th>Statement</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code><span>import</span> module</code></p></td>
+    <td>Imports a module for use in another program.</td>
+    </tr>
+    <tr>
+    <td><p><code><span>from</span> module <span>import</span> function</code></p></td>
+    <td>Imports a specific function from a module.</td>
+    </tr>
+    <tr>
+    <td><p><code><span>if</span> __name__ == <span>"__main__"</span>:</code></p></td>
+    <td>A line of code found at the end of many modules. This statement indicates what code to run if the module is executed as a program (in other words, what code <em>not</em> to run if this module is imported by another program).</td>
+    </tr>
+    <tr>
+    <td><p><code><span>help</span>(module_name)</code></p></td>
+    <td>Shows the documentation for the given module. The documentation includes the module's docstring, followed by a list of functions defined in the module, followed by a list of global variables assigned in the module, followed by the module's file name.</td>
+    </tr>
+    <tr>
+    <td><p><code><span>help</span>(function_name)</code></p></td>
+    <td>Shows the docstring for the given function.</td>
+    </tr>
+    <tr>
+    <td><p><code>date(<span>2023</span>, <span>2</span>, <span>14</span>)</code></p></td>
+    <td><p>Creates a <code>date</code> object representing February 14, 2023.<span><br/></span>
+    Requires: <code><span>from</span> datetime <span>import</span> date</code>.</p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>7.3</span>
+  <span> </span>
+<span>Chapter 7 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

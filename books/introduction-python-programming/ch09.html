@@ -1,0 +1,1961 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 9 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 9</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 9 audio</h2><p>py-ch09-9-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1z2reZFN4_OkpgjRFh_74Z3VdwmJqY7zY"></audio><p>py-ch09-9-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1b5rJaje3dveFE6uY8SvSpQfIYv55PY39"></audio><p>py-ch09-9-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1DXlASpihxUEN-g8cDL6mLAdx5rN2AEwD"></audio><p>py-ch09-9-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=11_ZpWc0RXER1g1K0qdfarSiOzAcjwL6H"></audio><p>py-ch09-9-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1hs2eWpP0MzVIYilP8C9EykUVfEKhaCQ5"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4ff46b3dcfb4af3404eca414a49ceee99539e641" alt="A photo of a notepad and a pen. The notepad says &quot;Budget&quot; across the top, with a numbered list below…" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+  <figcaption>
+  <span>Figure </span>
+<span>9.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Budget and Bills" by Alabama Extension/Flickr, Public Domain</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>9.1</span>
+    <span> </span>
+    <span>Modifying and iterating lists</span>
+  
+</li>
+<li>
+  
+    <span>9.2</span>
+    <span> </span>
+    <span>Sorting and reversing lists</span>
+  
+</li>
+<li>
+  
+    <span>9.3</span>
+    <span> </span>
+    <span>Common list operations</span>
+  
+</li>
+<li>
+  
+    <span>9.4</span>
+    <span> </span>
+    <span>Nested lists</span>
+  
+</li>
+<li>
+  
+    <span>9.5</span>
+    <span> </span>
+    <span>List comprehensions</span>
+  
+</li>
+<li>
+  
+    <span>9.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>Programmers often work on collections of data. Lists are a useful way of collecting data elements. Python lists are extremely flexible, and, unlike strings, a list's contents can be changed.</p><p>The Objects chapter introduced lists. This chapter explores operations that can be performed on lists.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>9.1</span>
+<span> </span>
+<span>Modifying and iterating lists</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Modify a list using <code>append()</code>, <code>remove()</code>, and <code>pop()</code> list operations.</li>
+    <li>Search a list using a <code><span>for</span></code> loop.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Using list operations to modify a list</h3>
+    <p>An <code>append()</code> operation is used to add an element to the end of a list. In programming, <span>append</span> means add to the end. A <code>remove()</code> operation removes the specified element from a list. A <code>pop()</code> operation removes the last item of a list.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Simple operations to modify a list</h4>
+    <p>The code below demonstrates simple operations for modifying a list.</p>
+    <p>Line 8 shows the <code>append()</code> operation, line 12 shows the <code>remove()</code> operation, and line 17 shows the <code>pop()</code> operation. Since the <code>pop()</code> operation removes the last element, no parameter is needed.</p>
+    <table><tbody><tr><td><div>1</div></td><td><span>"""Operations for adding and removing elements from a list."""</span></td></tr><tr><td><div>2</div></td><td> </td></tr><tr><td><div>3</div></td><td>    <span># Create a list of students working on a project</span></td></tr><tr><td><div>4</div></td><td>    student_list = [<span>"Jamie"</span>, <span>"Vicky"</span>, <span>"DeShawn"</span>, <span>"Tae"</span>]</td></tr><tr><td><div>5</div></td><td>    print(student_list)</td></tr><tr><td><div>6</div></td><td> </td></tr><tr><td><div>7</div></td><td>    <span># Another student joins the project. The student must be added to the list.</span></td></tr><tr><td><div>8</div></td><td>    student_list.append(<span>"Ming"</span>)</td></tr><tr><td><div>9</div></td><td>    print(student_list)</td></tr><tr><td><div>10</div></td><td> </td></tr><tr><td><div>11</div></td><td>    <span># "Jamie" withdraws from the project. Jamie must be removed from the list.</span></td></tr><tr><td><div>12</div></td><td>    student_list.remove(<span>"Jamie"</span>)</td></tr><tr><td><div>13</div></td><td>    print(student_list)</td></tr><tr><td><div>14</div></td><td>    </td></tr><tr><td><div>15</div></td><td>    <span># Suppose "Ming" had to be removed from the list. </span></td></tr><tr><td><div>16</div></td><td>    <span># A pop() operation can be used since Ming is last in the list.</span></td></tr><tr><td><div>17</div></td><td>    student_list.pop()</td></tr><tr><td><div>18</div></td><td>    print(student_list)</td></tr></tbody></table>
+    <p>The above code's output is:</p>
+    <pre>    ['Jamie', 'Vicky', 'DeShawn', 'Tae']
+    ['Jamie', 'Vicky', 'DeShawn', 'Tae', 'Ming']
+    ['Vicky', 'DeShawn', 'Tae', 'Ming']
+    ['Vicky', 'DeShawn', 'Tae']</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Modifying lists</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which operation can be used to add an element to the end of a list?</div>
+  <ol>
+            <li>
+                <div><code>add()</code></div>
+                
+            </li>
+            <li>
+                <div><code>append()</code></div>
+                
+            </li>
+            <li>
+                <div><code>pop()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct syntax to remove the element <code><span>23</span></code> from a list called <code>number_list</code>?</div>
+  <ol>
+            <li>
+                <div><code>remove()</code></div>
+                
+            </li>
+            <li>
+                <div><code>number_list.remove()</code></div>
+                
+            </li>
+            <li>
+                <div><code>number_list.remove(<span>23</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which operation can be used to remove an element from the end of a list?</div>
+  <ol>
+            <li>
+                <div>only <code>pop()</code></div>
+                
+            </li>
+            <li>
+                <div>only <code>remove()</code></div>
+                
+            </li>
+            <li>
+                <div>either <code>pop()</code> or <code>remove()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Iterating lists</h3>
+    <p>An iterative for loop can be used to iterate through a list. Alternatively, lists can be iterated using list indexes with a counting for loop. The animation below shows both ways of iterating a list.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using len() to get the length of a list</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/len-function">Using len() to get the length of a list; ch 9, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Iterating lists</span>
+</h4>
+    <p>For the following questions, consider the list:</p>
+    <pre>my_list = [<span>2</span>, <span>3</span>, <span>5</span>, <span>7</span>, <span>9</span>]</pre>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>How many times will the following <code><span>for</span></code> loop execute?
+<br/>
+<code><span>for</span> element <span>in</span> my_list: </code></div>
+  <ol>
+            <li>
+                <div>5</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the final value of <code>i</code> for the following counting <code><span>for</span></code> loop?
+<br/>
+<code><span>for</span> i <span>in</span> <span>range</span>(<span>0</span>, <span>len</span>(my_list)):</code></div>
+  <ol>
+            <li>
+                <div><code><span>9</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the code below?
+<pre><span>for</span> i <span>in</span> <span>range</span>(<span>0</span>, <span>len</span>(my_list), <span>2</span>):
+  print(my_list[i], end=<span>' '</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>2</span> <span>5</span> <span>9</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span> <span>3</span> <span>5</span> <span>7</span> <span>9</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span></code><br/>
+<code><span>5</span></code><br/>
+<code><span>9</span></code>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Sports list</span>
+</h4>
+    <p>Create a list of sports played on a college campus. The sports to be included are baseball, football, tennis, and table tennis.</p>
+    <p>Next, add volleyball to the list.</p>
+    <p>Next, remove <code><span>"football"</span></code> from the list and add <code><span>"soccer"</span></code> to the list.</p>
+    <p>Show the list contents after each modification.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/9-1-modifying-and-iterating-lists">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch9/CodeRunner_09_02_01_Sports-list.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Simple Searching</span>
+</h4>
+    <p>Write a program that prints <code><span>"found!"</span></code> if <code><span>"soccer"</span></code> is found in the given list.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/9-1-modifying-and-iterating-lists">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch9/CodeRunner_09_02_02_Simple-Searching.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <!-- <note class="practice-program" id="note-00006">
+    <title>More complex searching</title>
+    <para id="para-00019">Write a program that counts the number of times 23 is found in the list and prints each index where 23 was found. Your output should look as shown below.</para>
+    <code>
+    3 instances of 23 found at: [2, 7, 12]</code>
+    <media alt="more_complex_searching_program">
+    <iframe width="660" height="371.4" src="../../media/interactive//coderunner/ch9/CodeRunner_09_02_03_More-complex-searching.html"></iframe>
+    </media>
+    </note>-->
+    
+    
+  </div>
+  
+
+<div><h2><span>9.2</span>
+<span> </span>
+<span>Sorting and reversing lists</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Understand the concept of sorting.</li>
+    <li>Use built-in <code>sort()</code> and <code>reverse()</code> methods.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Sorting</h3>
+    <p>Ordering elements in a sequence is often useful. <span>Sorting</span> is the task of arranging elements in a sequence in ascending or descending order.</p>
+    <p>Sorting can work on numerical or non-numerical data. When ordering text, dictionary order is used. Ex: "bat" comes before "cat" because "b" comes before "c".</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Sorting</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/sorting">Sorting; ch 9, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Sorting</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the last element of the following list if it is sorted in descending order?
+<br/>
+<code>[<span>12</span>, <span>3</span>, <span>19</span>, <span>25</span>, <span>16</span>, -<span>3</span>, <span>5</span>]</code></div>
+  <ol>
+            <li>
+                <div><code><span>25</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>-<span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Arrange the following list in ascending order.
+<br/>
+<code>[<span>"cat"</span>, <span>"bat"</span>, <span>"dog"</span>, <span>"coyote"</span>, <span>"wolf"</span>]</code></div>
+  <ol>
+            <li>
+                <div><code>[<span>"bat"</span>, <span>"cat"</span>, <span>"coyote"</span>, <span>"dog"</span>, <span>"wolf"</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>"wolf"</span>, <span>"coyote"</span>, <span>"dog"</span>, <span>"cat"</span>, <span>"bat"</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>How are the words <code><span>"flask"</span></code> and <code><span>"flash"</span></code> related in Python?</div>
+  <ol>
+            <li>
+                <div><code><span>"flask"</span> &lt; <span>"flash"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"flask"</span> == <span>"flash"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"flask"</span> &gt; <span>"flash"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using <pre>sort()</pre> and <pre>reverse()</pre></h3>
+    <p>Python provides methods for arranging elements in a list.
+    </p><ul>
+    <li>The <code>sort()</code> method arranges the elements of a list in ascending order. For strings, ASCII values are used and uppercase characters come before lowercase characters, leading to unexpected results. Ex: <code><span>"A"</span></code> is ordered before <code><span>"a"</span></code> in ascending order but so is <code><span>"G"</span></code>; thus, <code><span>"Gail"</span></code> comes before <code><span>"apple"</span></code>.</li>
+    <li>The <code>reverse()</code> method reverses the elements in a list.</li>
+    </ul>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Sorting and reversing lists</h4>
+    <pre>    <span># Setup a list of numbers</span>
+    num_list = [<span>38</span>, <span>92</span>, <span>23</span>, <span>16</span>]
+    print(num_list)
+
+    <span># Sort the list</span>
+    num_list.sort()
+    print(num_list)
+
+    <span># Setup a list of words</span>
+    dance_list = [<span>"Stepping"</span>, <span>"Ballet"</span>, <span>"Salsa"</span>, <span>"Kathak"</span>, <span>"Hopak"</span>, <span>"Flamenco"</span>, <span>"Dabke"</span>]
+
+    <span># Reverse the list</span>
+    dance_list.reverse()
+    print(dance_list)
+
+    <span># Sort the list</span>
+    dance_list.sort()
+    print(dance_list)</pre>
+    <p>The above code's output is:</p>
+    <pre>    [38, 92, 23, 16]
+    [16, 23, 38, 92]
+    ["Dabke", "Flamenco", "Hopak", "Kathak", "Salsa", "Ballet", "Stepping"]
+    ["Ballet", "Dabke", "Flamenco", "Hopak", "Kathak", "Salsa", "Stepping"]</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>sort() and reverse() methods</span>
+</h4>
+    <p>Use the following list for the questions below.</p>
+    <pre>board_games = [<span>"go"</span>, <span>"chess"</span>, <span>"scrabble"</span>, <span>"checkers"</span>]</pre>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct way to sort the list <code>board_games</code> in ascending order?</div>
+  <ol>
+            <li>
+                <div><code>sort(board_games)</code></div>
+                
+            </li>
+            <li>
+                <div><code>board_games.sort()</code></div>
+                
+            </li>
+            <li>
+                <div><code>board_games.sort(<span>'ascending'</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct way to reverse the list <code>board_games</code>?</div>
+  <ol>
+            <li>
+                <div><code>board_games.reverse()</code></div>
+                
+            </li>
+            <li>
+                <div><code>reverse(board_games)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the last element of <code>board_games</code> after the <code>reverse()</code> method has been applied?</div>
+  <ol>
+            <li>
+                <div><code><span>'go'</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>'checkers'</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>'scrabble'</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Sorting and reversing</span>
+</h4>
+    <p>Complete the program below to arrange and print the numbers in ascending and descending order.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/9-2-sorting-and-reversing-lists">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch9/CodeRunner_09_03_04_Sorting-and-reversing.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>9.3</span>
+<span> </span>
+<span>Common list operations</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use built-in functions <code><span>max</span>()</code>, <code><span>min</span>()</code>, and <code><span>sum</span>()</code>.</li>
+    <li>Demonstrate how to copy a list.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Using built-in operations</h3>
+    <p>The <code><span>max</span>()</code> function called on a list returns the largest element in the list. The <code><span>min</span>()</code> function called on a list returns the smallest element in the list. The <code><span>max</span>()</code> and <code><span>min</span>()</code> functions work for lists as long as elements within the list are comparable.</p>
+    <p>The <code><span>sum</span>()</code> function called on a list of numbers returns the sum of all elements in the list.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.3</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Common list operations</h4>
+    <pre>    <span>"""Common list operations."""</span>
+
+    <span># Set up a list of number</span>
+    snum_list = [<span>28</span>, <span>92</span>, <span>17</span>, <span>3</span>, -<span>5</span>, <span>999</span>, <span>1</span>]
+
+    <span># Set up a list of words</span>
+    city_list = [<span>"New York"</span>, <span>"Missoula"</span>, <span>"Chicago"</span>, <span>"Bozeman"</span>, 
+    <span>"Birmingham"</span>, <span>"Austin"</span>, <span>"Sacramento"</span>]
+
+    <span># Usage of the max() funtion</span>
+    print(<span>max</span>(num_list))
+
+    <span># max() function works for strings as well</span>
+    print(<span>max</span>(city_list))
+    
+    <span># Usage of the min() funtion which also works for strings</span>
+    print(<span>min</span>(num_list))
+
+    print(<span>min</span>(city_list))
+
+    <span># sum() only works for a list of numbers</span>
+    print(<span>sum</span>(num_list))</pre>
+    <p>The above code's output is:</p>
+    <pre>    999
+    Sacramento
+    -5
+    Austin
+    1135</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>List operations</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct way to get the minimum of a list named <code>nums_list</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>min</span>(nums_list)</code></div>
+                
+            </li>
+            <li>
+                <div><code>nums_list.<span>min</span>()</code></div>
+                
+            </li>
+            <li>
+                <div><code>minimum(nums_list)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the minimum of the following list?
+<br/>
+<code>[<span>"Lollapalooza"</span>, <span>"Coachella"</span>, <span>"Newport Jazz festival"</span>, <span>"Hardly Strictly Bluegrass"</span>, <span>"Austin City Limits"</span>]</code></div>
+  <ol>
+            <li>
+                <div><code>Coachella</code></div>
+                
+            </li>
+            <li>
+                <div><code>Austin City Limits</code></div>
+                
+            </li>
+            <li>
+                <div>The minimum doesn't exist.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What value does the function call return?
+<br/>
+<code><span>sum</span>([<span>1.2</span>, <span>2.1</span>, <span>3.2</span>, <span>5.9</span>])</code></div>
+  <ol>
+            <li>
+                <div><code><span>sum</span>()</code> only works for integers.</div>
+                
+            </li>
+            <li>
+                <div><code><span>11</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>12.4</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Copying a list</h3>
+    <p>The <code>copy()</code> method is used to create a copy of a list.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Copying a list</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/copying-list">Copying a list; ch 9, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Copying a list</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>my_list = [<span>1</span>, <span>2</span>, <span>3</span>]
+list2 = my_list
+list2[<span>0</span>] = <span>13</span>
+print(<span>sum</span>(my_list))</pre></div>
+  <ol>
+            <li>
+                <div><code><span>6</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>13</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>18</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>my_list = [<span>1</span>, <span>2</span>, <span>3</span>]
+list2 = my_list.copy()
+list2[<span>0</span>] = <span>13</span>
+print(<span>max</span>(my_list))</pre></div>
+  <ol>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>13</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>18</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>my_list = [<span>"Cat"</span>, <span>"Dog"</span>, <span>"Hamster"</span>]
+list2 = my_list
+list2[<span>2</span>] = <span>"Pigeon"</span>
+print(<span>sum</span>(my_list))</pre></div>
+  <ol>
+            <li>
+                <div><code>CatDogPigeon</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Copy</span>
+</h4>
+    <p>Make a copy of <code>word_list</code> called wisdom. Sort the list called wisdom. Create a sentence using the words in each list and print those sentences (no need to add periods at the end of the sentences).</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/9-3-common-list-operations">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch9/CodeRunner_09_04_05_Copy.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>9.4</span>
+<span> </span>
+<span>Nested lists</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Demonstrate the use of a list-of-lists to structure data.</li>
+    <li>Demonstrate individual element addressing using multi-dimensional indexing.</li>
+    <li>Use nested loops to iterate a list-of-lists.</li>
+    </ul>
+    </section>
+    
+    <section><h3>List-of-lists</h3>
+    <p>Lists can be made of any type of element. A list element can also be a list. Ex: <code>[<span>2</span>, [<span>3</span>, <span>5</span>], <span>17</span>]</code> is a valid list with the list <code>[<span>3</span>, <span>5</span>]</code> being the element at index 1.</p>
+    <p>When a list is an element inside a larger list, it is called a <span>nested list</span>. Nested lists are useful for expressing multidimensional data. When each of the elements of a larger list is a smaller list, the larger list is called a <span>list-of-lists</span>.</p>
+    <p>Ex: A table can be stored as a two-dimensional list-of-lists, where each row of data is a list in the list-of-lists.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>List-of-lists</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/list-of-lists">List-of-lists; ch 9, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Lists</span>
+</h4>
+    <p>For each of the questions below, consider the following matrix:</p><span><br/></span>
+    <div><math><semantics><mrow>
+    <mrow>
+    <mtext>mat A</mtext><mo>=</mo><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+    <mn>7</mn>
+    </mtd>
+    <mtd>
+    <mn>4</mn>
+    </mtd>
+    <mtd>
+    <mn>5</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>3</mn>
+    </mtd>
+    <mtd>
+    <mn>9</mn>
+    </mtd>
+    <mtd>
+    <mn>6</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>1</mn>
+    </mtd>
+    <mtd>
+    <mn>2</mn>
+    </mtd>
+    <mtd>
+    <mn>8</mn>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced></mrow>
+    </mrow><annotation-xml><mrow>
+    <mtext>mat A</mtext><mo>=</mo><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+    <mn>7</mn>
+    </mtd>
+    <mtd>
+    <mn>4</mn>
+    </mtd>
+    <mtd>
+    <mn>5</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>3</mn>
+    </mtd>
+    <mtd>
+    <mn>9</mn>
+    </mtd>
+    <mtd>
+    <mn>6</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>1</mn>
+    </mtd>
+    <mtd>
+    <mn>2</mn>
+    </mtd>
+    <mtd>
+    <mn>8</mn>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced></mrow></annotation-xml></semantics></math>
+    </div>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the correct way to represent <code>matA</code> in Python?</div>
+  <ol>
+            <li>
+                <div><pre>[[<span>7</span>, <span>4</span>, <span>5</span>], [<span>3</span>, <span>9</span>, <span>6</span>], [<span>1</span>, <span>2</span>, <span>8</span>]]</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>[<span>7</span>, <span>4</span>, <span>5</span>
+<span>3</span>, <span>9</span>, <span>6</span>
+<span>1</span>, <span>2</span>, <span>8</span>]</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>[[<span>7</span>, <span>3</span>, <span>1</span>], [<span>4</span>, <span>9</span>, <span>2</span>], [<span>1</span>, <span>2</span>, <span>8</span>]</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the correct index for the number <code><span>6</span></code> in the above list?</div>
+  <ol>
+            <li>
+                <div><code>[<span>5</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>2</span>][<span>1</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>1</span>][<span>2</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the result of the following code:
+<pre>  print(matA[<span>0</span>])</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>7</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>7</span>, <span>4</span>, <span>5</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using nested loops to iterate nested lists</h3>
+    <p>A nested loop structure can be used to iterate a list-of-lists. For a two-dimensional list-of-lists, an outer <code><span>for</span></code> loop can be used for rows, and an inner <code><span>for</span></code> loop can be used for columns.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.4</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Iterating a list-of-lists</h4>
+    <p>The code below demonstrates how to iterate a list-of-lists.</p>
+    <p>The outer loop on line 9 goes element by element for the larger list. Each element in the larger list is a list. The inner loop on line 10 iterates through each element in each nested list.</p>
+    <table><tbody><tr><td><div>1</div></td><td><span>"""Iterating a list-of-lists."""</span></td></tr><tr><td><div>2</div></td><td> </td></tr><tr><td><div>3</div></td><td>    <span># Create a list of numbers</span></td></tr><tr><td><div>4</div></td><td>    list1 = [[<span>1</span>, <span>2</span>, <span>3</span>],</td></tr><tr><td><div>5</div></td><td>            [<span>1</span>, <span>4</span>, <span>9</span>],</td></tr><tr><td><div>6</div></td><td>            [<span>1</span>, <span>8</span>, <span>27</span>]]</td></tr><tr><td><div>7</div></td><td>    </td></tr><tr><td><div>8</div></td><td>    <span># Iterating the list-of-lists</span></td></tr><tr><td><div>9</div></td><td>    <span>for</span> row <span>in</span> list1:</td></tr><tr><td><div>10</div></td><td>      <span>for</span> num <span>in</span> row:</td></tr><tr><td><div>11</div></td><td>        print(num, end=<span>" "</span>)</td></tr><tr><td><div>12</div></td><td>      print()</td></tr></tbody></table>
+    <p>The above code's output is:</p>
+    <pre>    1 2 3
+    1 4 9
+    1 8 27</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Iterating a list-of-lists</span>
+</h4>
+    <p>For each question below, consider the following list:</p>
+    <pre>my_list = [[<span>7</span>, <span>4</span>, <span>5</span>, <span>12</span>],
+          [<span>24</span>, <span>3</span>, <span>9</span>, <span>16</span>],
+          [<span>12</span>, <span>8</span>, <span>91</span>, -<span>5</span>]]</pre>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which code prints each number in <code>my_list</code> starting from <code><span>7</span></code>, then <code><span>4</span></code>, and so on ending with <code>-<span>5</span></code>?</div>
+  <ol>
+            <li>
+                <div><pre><span>for</span> row <span>in</span> my_list:
+  <span>for</span> elem <span>in</span> row:
+    print(elem)
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>for</span> elem <span>in</span> my_list:
+    print(elem)
+</pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>The <code><span>range</span>()</code> function can also be used to iterate a list-of-lists. Which code prints each number in <code>my_list</code> starting from <code><span>7</span></code>, then <code><span>4</span></code>, and so on, ending with <code>-<span>5</span></code>, using counting <code><span>for</span></code> loops?</div>
+  <ol>
+            <li>
+                <div><pre><span>for</span> column_index <span>in</span> <span>range</span>(<span>0</span>, <span>len</span>(my_list[<span>0</span>])):
+  <span>for</span> row_index <span>in</span> <span>range</span> (<span>0</span>, <span>len</span>(my_list)):
+    print(my_list[row_index][column_index])
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>for</span> row_index <span>in</span> <span>range</span>(<span>0</span>, <span>len</span>(my_list)):
+  <span>for</span> column_index <span>in</span> <span>range</span> (<span>0</span>, <span>len</span>(my_list)):
+    print(my_list[row_index][column_index])
+  print()
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>for</span> row_index <span>in</span> <span>range</span>(<span>0</span>, <span>len</span>(my_list)):
+  <span>for</span> column_index <span>in</span> <span>range</span> (<span>0</span>, <span>len</span>(my_list[<span>0</span>])):
+    print(my_list[row_index][column_index])
+</pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Matrix multiplication</span>
+</h4>
+    <p>Write a program that calculates the matrix multiplication product of the matrices matW and matZ below and prints the result. The expected result is shown.</p>
+    <div>
+    <math><semantics><mrow>
+    <mrow>
+    <mtext>mat W</mtext><mo>=</mo><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+    <mrow>
+    <mn>13</mn></mrow>
+    </mtd>
+    <mtd>
+    <mn>4</mn>
+    </mtd>
+    <mtd>
+    <mn>5</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>2</mn>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mo>−</mo><mn>9</mn></mrow>
+    </mtd>
+    <mtd>
+    <mn>7</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>7</mn>
+    </mtd>
+    <mtd>
+    <mn>3</mn>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>19</mn></mrow>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced><mtext>mat Z</mtext><mo>=</mo><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+    <mn>2</mn>
+    </mtd>
+    <mtd>
+    <mn>1</mn>
+    </mtd>
+    <mtd>
+    <mn>5</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>3</mn>
+    </mtd>
+    <mtd>
+    <mn>7</mn>
+    </mtd>
+    <mtd>
+    <mn>9</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mrow>
+    <mo>−</mo><mn>1</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>13</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>19</mn></mrow>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced></mrow>
+    </mrow><annotation-xml><mrow>
+    <mtext>mat W</mtext><mo>=</mo><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+    <mrow>
+    <mn>13</mn></mrow>
+    </mtd>
+    <mtd>
+    <mn>4</mn>
+    </mtd>
+    <mtd>
+    <mn>5</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>2</mn>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mo>−</mo><mn>9</mn></mrow>
+    </mtd>
+    <mtd>
+    <mn>7</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>7</mn>
+    </mtd>
+    <mtd>
+    <mn>3</mn>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>19</mn></mrow>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced><mtext>mat Z</mtext><mo>=</mo><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+    <mn>2</mn>
+    </mtd>
+    <mtd>
+    <mn>1</mn>
+    </mtd>
+    <mtd>
+    <mn>5</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>3</mn>
+    </mtd>
+    <mtd>
+    <mn>7</mn>
+    </mtd>
+    <mtd>
+    <mn>9</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mrow>
+    <mo>−</mo><mn>1</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>13</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>19</mn></mrow>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced></mrow></annotation-xml></semantics></math>
+    </div>
+    <div>
+    <math><semantics><mrow>
+    <mrow>
+    <mtext>result</mtext><mo>=</mo><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+    <mrow>
+    <mn>33</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>106</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>196</mn></mrow>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mrow>
+    <mo>−</mo><mn>30</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>30</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>62</mn></mrow>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>4</mn>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>275</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>423</mn></mrow>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced></mrow>
+    </mrow><annotation-xml><mrow>
+    <mtext>result</mtext><mo>=</mo><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+    <mrow>
+    <mn>33</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>106</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>196</mn></mrow>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mrow>
+    <mo>−</mo><mn>30</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>30</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>62</mn></mrow>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mn>4</mn>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>275</mn></mrow>
+    </mtd>
+    <mtd>
+    <mrow>
+    <mn>423</mn></mrow>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced></mrow></annotation-xml></semantics></math>
+    </div><span><br/></span>
+    <p>In the result matrix, each element is calculated according to the position of the element. The result at position <code>[i][j]</code> is calculated using row <code>i</code> from the first matrix, W, and column <code>j</code> from the second matrix, Z.</p>
+    <p>Ex:</p>
+    <p><code>result[<span>1</span>][<span>2</span>]</code> = (row 1 in W) times (column 2 in Z)</p>
+    <div>
+    <math><semantics><mrow>
+    <mrow>
+    <mtext>result</mtext><mo>[</mo><mtext>1</mtext><mo>]</mo><mo>[</mo><mtext>2</mtext><mo>]</mo><mspace/><mo>=</mo><mspace/><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+      <mn>2</mn>
+    </mtd>
+    <mtd>
+    <mrow>
+      <mn>-9</mn></mrow>
+    </mtd>
+    <mtd>
+      <mn>7</mn>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced><mspace/><mo>*</mo><mspace/><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+      <mn>5</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+      <mn>9</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mrow>
+      <mn>19</mn></mrow>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced></mrow>
+    </mrow><annotation-xml><mrow>
+    <mtext>result</mtext><mo>[</mo><mtext>1</mtext><mo>]</mo><mo>[</mo><mtext>2</mtext><mo>]</mo><mspace/><mo>=</mo><mspace/><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+      <mn>2</mn>
+    </mtd>
+    <mtd>
+    <mrow>
+      <mn>-9</mn></mrow>
+    </mtd>
+    <mtd>
+      <mn>7</mn>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced><mspace/><mo>*</mo><mspace/><mfenced>
+    <mrow>
+    <mtable>
+    <mtr>
+    <mtd>
+      <mn>5</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+      <mn>9</mn>
+    </mtd>
+    </mtr>
+    <mtr>
+    <mtd>
+    <mrow>
+      <mn>19</mn></mrow>
+    </mtd>
+    </mtr>
+    </mtable></mrow>
+    </mfenced></mrow></annotation-xml></semantics></math>
+    </div>
+    <span><br/></span><span><br/></span>
+    <!--<equation id="eq-00005">
+      <m:math>
+      <m:mrow>
+      <m:mtext>result</m:mtext><m:mo stretchy="false">[</m:mo><m:mtext>1</m:mtext><m:mo stretchy="false">]</m:mo><m:mo stretchy="false">[</m:mo><m:mtext>2</m:mtext><m:mo stretchy="false">]</m:mo><m:mtext>=2*5+</m:mtext><m:mo stretchy="false">(</m:mo><m:mtext>-9</m:mtext><m:mo stretchy="false">)</m:mo><m:mtext>*9+7*19=10-81+133=62</m:mtext></m:mrow>
+      </m:math>
+      </equation>-->
+    <div>
+    <math><semantics><mrow>
+    <mrow>
+    <mtext>result</mtext><mo>[</mo><mn>1</mn><mo>]</mo><mo>[</mo><mn>2</mn><mo>]</mo><mo>=</mo><mn>2</mn><mo>*</mo><mn>5</mn><mo>+</mo><mo>(</mo><mn>-9</mn><mo>)</mo><mo>*</mo><mn>9</mn><mo>+</mo><mn>7</mn><mo>*</mo><mn>19</mn><mo>=</mo><mn>10</mn><mo>-</mo><mn>81</mn><mo>+</mo><mn>133</mn><mo>=</mo><mn>62</mn></mrow>
+    </mrow><annotation-xml><mrow>
+    <mtext>result</mtext><mo>[</mo><mn>1</mn><mo>]</mo><mo>[</mo><mn>2</mn><mo>]</mo><mo>=</mo><mn>2</mn><mo>*</mo><mn>5</mn><mo>+</mo><mo>(</mo><mn>-9</mn><mo>)</mo><mo>*</mo><mn>9</mn><mo>+</mo><mn>7</mn><mo>*</mo><mn>19</mn><mo>=</mo><mn>10</mn><mo>-</mo><mn>81</mn><mo>+</mo><mn>133</mn><mo>=</mo><mn>62</mn></mrow></annotation-xml></semantics></math>
+    </div>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/9-4-nested-lists">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch9/CodeRunner_09_05_06_Matrix-multiplication.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>9.5</span>
+<span> </span>
+<span>List comprehensions</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify the different components of a list comprehension statement.</li>
+    <li>Implement filtering using list comprehension.</li>
+    </ul>
+    </section>
+    
+    <section><h3>List comprehensions</h3>
+    <p>A <span>list comprehension</span> is a Python statement to compactly create a new list using a pattern.</p>
+    <p>The general form of a list comprehension statement is shown below.</p>
+    <p><code>list_name = [expression <span>for</span> loop_variable <span>in</span> iterable]</code></p>
+    <p><code>list_name</code> refers to the name of a new list, which can be anything, and the <code><span>for</span></code> is the <code><span>for</span></code> loop keyword. An expression defines what will become part of the new list. <code>loop_variable</code> is an iterator, and <code>iterable</code> is an object that can be iterated, such as a list or string.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.5</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Creating a new list with a list comprehension</h4>
+    <p>A list comprehension shown below in the second code has the same effect as the regular <code><span>for</span></code> loop shown in the first code. The resultant list is <code>[<span>0</span>, <span>1</span>, <span>4</span>, <span>9</span>, <span>16</span>, <span>25</span>, <span>36</span>, <span>49</span>, <span>64</span>, <span>81</span>]</code> in both cases.</p>
+    <p>Creating a list of squares using a <code><span>for</span></code> loop.</p>
+    <pre>    <span># Create an empty List.</span>
+    squares_list = []
+
+    <span># Add items to a list, as squares of numbers starting at 0 and ending at 9.</span>
+    <span>for</span> i <span>in</span> <span>range</span>(<span>10</span>):
+      squares_list.append(i*i)</pre>
+    <p>Creating a list of squares using the list comprehension.</p>
+    <pre>    square_list = [i*i <span>for</span> i <span>in</span> <span>range</span>(<span>10</span>)]</pre>
+    <p>The expression <code>i*i</code> is applied for each value of the <code>loop_variable</code> <code>i</code>.</p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Example </span>
+  <span>9.6</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>A Dr. Seuss poem</h4>
+    <p>A list comprehension can be used to create a list based on another list. In line 6, the <code><span>for</span></code> loop is written on the list <code>poem_lines</code>.</p>
+    <table><tbody><tr><td><div>1</div></td><td><span># Create a list of words</span></td></tr><tr><td><div>2</div></td><td>    words_list = [<span>"one"</span>, <span>"two"</span>, <span>"red"</span>, <span>"blue"</span>]</td></tr><tr><td><div>3</div></td><td>    </td></tr><tr><td><div>4</div></td><td>    <span># Use a list comprehension to create a new list called poem_lines</span></td></tr><tr><td><div>5</div></td><td>    <span># Inserting the word "fish" attached to each word in words_list</span></td></tr><tr><td><div>6</div></td><td>    poem_lines = [w + <span>" fish"</span> <span>for</span> w <span>in</span> words_list]</td></tr><tr><td><div>7</div></td><td>    <span>for</span> line <span>in</span> poem_lines:</td></tr><tr><td><div>8</div></td><td>      print(line)</td></tr></tbody></table>
+    <p>The above code's output is:</p>
+    <pre>    one fish
+    two fish
+    red fish
+    blue fish</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>List comprehensions</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>The component of a list comprehension defining an element of the new list is the _____.</div>
+  <ol>
+            <li>
+                <div>expression</div>
+                
+            </li>
+            <li>
+                <div>loop_variable</div>
+                
+            </li>
+            <li>
+                <div>container</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the contents of <code>b_list</code> after executing the code below?
+<pre>a_list = [<span>1</span>, <span>2</span>, <span>3</span>, <span>4</span>, <span>5</span>]
+b_list = [i+<span>2</span> <span>for</span> i <span>in</span> a_list]</pre></div>
+  <ol>
+            <li>
+                <div><code>[<span>1</span>, <span>2</span>, <span>3</span>, <span>4</span>, <span>5</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>0</span>, <span>1</span>, <span>2</span>, <span>3</span>, <span>4</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>3</span>, <span>4</span>, <span>5</span>, <span>6</span>, <span>7</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What does <code>new_list</code> contain after executing the statement below?
+<pre>new_list = [i//<span>3</span> <span>for</span> i <span>in</span> <span>range</span>(<span>1</span>, <span>15</span>, <span>3</span>)]</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>[<span>0.3333333333333333</span>, <span>1.3333333333333333</span>, <span>2.3333333333333335</span>, <span>3.3333333333333335</span>, <span>4.333333333333333</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>0</span>, <span>1</span>, <span>2</span>, <span>3</span>, <span>4</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>1</span>, <span>2</span>, <span>3</span>, <span>4</span>, <span>5</span>, <span>6</span>, <span>7</span>, <span>8</span>, <span>9</span>, <span>10</span>, <span>11</span>, <span>12</span>, <span>13</span>, <span>14</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Filtering using list comprehensions</h3>
+    <p>List comprehensions can be used to filter items from a given list. A <em>condition</em> is added to the list comprehension.</p>
+    <p><code>list_name = [expression <span>for</span> loop_variable <span>in</span> container <span>if</span> condition]</code></p>
+    <p>In a filter list comprehension, an element is added into <code>list_name</code> only if the condition is met.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Filtering a list</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/filtering-list">Filtering a list; ch 9, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Filtering using list comprehensions</span>
+</h4>
+    <p>For each code using list comprehension, select the correct resultant list in <code>new_list</code>.</p>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>my_list = [<span>21</span>, -<span>1</span>, <span>50</span>, -<span>9</span>, <span>300</span>, -<span>50</span>, <span>2</span>]
+
+new_list = [m <span>for</span> m <span>in</span> my_list <span>if</span> m &lt; <span>0</span>]
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>[<span>21</span>, <span>50</span>, <span>300</span>, <span>2</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>21</span>, -<span>1</span>, <span>50</span>, -<span>9</span>, <span>300</span>, -<span>50</span>, <span>2</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[-<span>1</span>, -<span>9</span>, -<span>50</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>my_string = <span>"This is a home."</span>
+
+new_list = [i <span>for</span> i <span>in</span> my_string <span>if</span> i <span>in</span> <span>'aeiou'</span>]
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>[i, i, a, o, e]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>'i'</span>, <span>'i'</span><span>', '</span>a<span>', '</span>o<span>', '</span>e<span>']</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div><pre>new_list = [r <span>for</span> r <span>in</span> <span>range</span> (<span>0</span>, <span>21</span>, <span>2</span>) <span>if</span> r%<span>2</span> != <span>0</span>]
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>[]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>21</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>1</span>, <span>3</span>, <span>5</span>, <span>7</span>, <span>9</span>, <span>11</span>, <span>13</span>, <span>15</span>, <span>17</span>, <span>19</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Selecting five-letter words</span>
+</h4>
+    <p>Write a program that creates a list of only five-letter words from the given list and prints the new list.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/9-5-list-comprehensions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch9/CodeRunner_09_06_07_Selecting-5-letter-words.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Books starting with "A"</span>
+</h4>
+    <p>Write a program that selects words that begin with an "A" in the given list. Make sure the new list is then sorted in dictionary order. Finally, print the new sorted list.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/9-5-list-comprehensions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch9/CodeRunner_09_06_08_Books-starting-with-_A_.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>9.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <section>
+    <p>Highlights from this chapter include:</p>
+    <ul>
+    <li>Lists are mutable and can be easily modified by using <code>append()</code>, <code>remove()</code>, and <code>pop()</code> operations.</li>
+    <li>Lists are iterable and can be iterated using an iterator or element indexes.</li>
+    <li>The <code>sort()</code> operation arranges the elements of a list in ascending order if all elements of the list are of the same type.</li>
+    <li>The <code>reverse()</code> operation reverses a list.</li>
+    <li>The <code>copy()</code> method is used to create a copy of a list.</li>
+    <li>Lists have built-in functions for finding the maximum, minimum, and summation of a list for lists with only numeric values.</li>
+    <li>Lists can be nested to represent multidimensional data.</li>
+    <li>A list comprehension is a compact way of creating a new list, which can be used to filter items from an existing list.</li>
+    </ul>
+    <p>At this point, you should be able to write programs using lists.</p>
+    <div><table><thead>
+    <tr>
+    <th>Function</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code>append(element)</code></p></td>
+    <td>Adds the specified element to the end of a list.</td>
+    </tr>
+    <tr>
+    <td><p><code>remove(element)</code></p></td>
+    <td>Removes the specified element from the list if the element exists.</td>
+    </tr>
+    <tr>
+    <td><p><code>pop()</code></p></td>
+    <td>Removes the last element of a list.</td>
+    </tr>
+    <tr>
+    <td><p><code><span>max</span>(<span>list</span>)</code></p></td>
+    <td>Returns the maximum element of the list specified.</td>
+    </tr>
+    <tr>
+    <td><p><code><span>min</span>(<span>list</span>)</code></p></td>
+    <td>Returns the maximum element of the list specified.</td>
+    </tr>
+    <tr>
+    <td><p><code><span>sum</span>(<span>list</span>)</code></p></td>
+    <td>Returns the summation of a list composed of numbers.</td>
+    </tr>
+    <tr>
+    <td><p><code>sort()</code></p></td>
+    <td>Sorts a list on which the method is called in ascending order.</td>
+    </tr>
+    <tr>
+    <td><p><code>reverse()</code></p></td>
+    <td>Reverses the order of elements in a list.</td>
+    </tr>
+    <tr>
+    <td><p><code>copy()</code></p></td>
+    <td>Makes a complete copy of a list.</td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>9.1</span>
+  <span> </span>
+<span>Chapter 9 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+    </section>
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 7 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 7</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 7</h2><p>py-ch07-7-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Ri3AimvfRGsukZm40BKmTEVY-OxMzbbb"></audio><p>py-ch07-7-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1QyStSHb9YwoYLbAjY0S2V-vz3cxcpn3A"></audio><p>py-ch07-7-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1NWT8zBnXB9u3cTJ82sqBDPyihsDXsWFC"></audio><p>py-ch07-7-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1vFnT5e1JHpMPsaM_MMO9uMIeQiir89SP"></audio><p>py-ch07-7-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1_Oqy4716G_WoK95IH5kSIHnUnmFEq2Rc"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0e315175225376efc73df2e7356695054f1aa6b7" alt="Landscape photograph of mountains with colors ranging from orange to pink to purple" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 7.1 ghi công: sửa đổi từ tác phẩm &quot;Lone Pine Sunset&quot;, của Romain Guy/Flickr, Phạm vi công cộng</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>7.1 Cơ bản về mô-đun</li><li>7.2 Nhập tên</li><li>7.3 Mã cấp cao nhất</li><li>7.4 Hàm help</li><li>7.5 Tìm mô-đun</li><li>7.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Khi chương trình dài hơn và phức tạp hơn, tổ chức mã thành mô-đun là hữu ích. Chương này trình bày cách định nghĩa, nhập và tìm mô-đun mới. Thư viện chuẩn của Python cung cấp hơn 200 mô-đun tích hợp sẵn. Hàng trăm nghìn mô-đun khác có sẵn trực tuyến.</p>
+<p>Mô-đun là tệp .py chứa định nghĩa hàm và câu lệnh khác. Tên mô-đun là tên tệp không có phần mở rộng .py ở cuối. Ví dụ: Mã sau, viết trong tệp tên greetings.py, định nghĩa mô-đun tên greetings.</p>
+<pre>    &quot;&quot;&quot;Functions that print standard greetings.&quot;&quot;&quot;
+
+    def hello():
+      print(&quot;Hello!&quot;)
+    
+    def bye():
+      print(&quot;Goodbye!&quot;)</pre>
+<p>Về mặt kỹ thuật, mọi chương trình trong sách này là mô-đun. Nhưng không phải mọi mô-đun đều thiết kế để chạy như chương trình. Chạy greetings.py như chương trình sẽ đạt rất ít. Hai hàm sẽ được định nghĩa, nhưng hàm sẽ không bao giờ được gọi. Các hàm này dự định được gọi trong mô-đun khác.</p>
+</div>
+<div>
+<h2>7.1 Cơ bản về mô-đun</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Viết mô-đun chỉ gồm định nghĩa hàm.</li><li>Nhập mô-đun và dùng hàm trong chương trình.</li></ul>
+<h3>Định nghĩa mô-đun</h3>
+<p>Mô-đun được định nghĩa bằng cách đặt mã trong tệp .py. Mô-đun area dưới đây nằm trong tệp tên area.py. Mô-đun này cung cấp hàm tính diện tích.</p>
+<h3>Ví dụ 7.1</h3>
+<h4>Mô-đun area</h4>
+<pre>    &quot;&quot;&quot;Functions to calculate the area of geometric shapes.&quot;&quot;&quot;
+
+    import math
+
+    # 2D shapes
+
+    def square(side):
+        &quot;&quot;&quot;Gets the area of a square.&quot;&quot;&quot;
+        return side**2
+
+    def rectangle(length, width):
+        &quot;&quot;&quot;Gets the area of a rectangle.&quot;&quot;&quot;
+        return length * width
+
+    def triangle(base, height):
+        &quot;&quot;&quot;Gets the area of a triangle.&quot;&quot;&quot;
+        return 0.5 * base * height
+
+    def trapezoid(base1, base2, height):
+        &quot;&quot;&quot;Gets the area of a trapezoid.&quot;&quot;&quot;
+        return 0.5 * (base1 + base2) * height
+
+    def circle(radius):
+        &quot;&quot;&quot;Gets the area of a circle.&quot;&quot;&quot;
+        return math.pi * radius**2
+
+    def ellipse(major, minor):
+        &quot;&quot;&quot;Gets the area of an ellipse.&quot;&quot;&quot;
+        return math.pi * major * minor
+
+    # 3D shapes
+
+    def cube(side):
+        &quot;&quot;&quot;Gets the surface area of a cube.&quot;&quot;&quot;
+        return 6 * side**2
+
+    def cylinder(radius, height):
+        &quot;&quot;&quot;Gets the surface area of a cylinder.&quot;&quot;&quot;
+        return 2 * math.pi * radius * (radius + height)
+
+    def cone(radius, height):
+        &quot;&quot;&quot;Gets the surface area of a cone.&quot;&quot;&quot;
+        return math.pi * radius * (radius + math.hypot(height, radius))
+
+    def sphere(radius):
+        &quot;&quot;&quot;Gets the surface area of a sphere.&quot;&quot;&quot;
+        return 4 * math.pi * radius**2</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Định nghĩa mô-đun</h4>
+<ul><li>6</li><li>10</li><li>49</li><li>Hàm sẽ được định nghĩa và sẵn sàng được gọi.</li><li>Không có gì; mô-đun không có câu lệnh để chạy.</li><li>SyntaxError</li><li>60</li><li>125</li><li>150</li></ul>
+<h3>Nhập mô-đun</h3>
+<p>Mô-đun định nghĩa trong area.py có thể dùng trong chương trình khác. Khi nhập mô-đun area, hậu tố .py được loại bỏ:</p>
+<pre>    import area
+    
+    print(&quot;Area of a basketball court:&quot;, area.rectangle(94, 50))
+    print(&quot;Area of a circus ring:&quot;, area.circle(21))</pre>
+<p>Đầu ra là:</p>
+<pre>    Area of a basketball court: 4700
+    Area of a circus ring: 1385.4423602330987</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Nhập area trong vỏ Python</h4>
+<p>Nhập area; chương 7, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Nhập mô-đun</h4>
+<ul><li>import secret</li><li>import secret.py</li><li>import &quot;secret.py&quot;</li><li>circle(3)</li><li>area.circle(3)</li><li>circle.area(3)</li><li>chương trình chính</li><li>mô-đun area</li><li>mô-đun secret</li></ul>
+<h3>Thử đi</h3>
+<h4>Mô-đun chuyển đổi</h4>
+<p>Viết mô-đun định nghĩa các hàm sau:</p>
+<ul><li>cel2fah(c) – Chuyển đổi nhiệt độ từ độ C sang độ F. Công thức là 9/5 * c + 32.</li><li>fah2cel(f) – Chuyển đổi nhiệt độ từ độ F sang độ C. Công thức là 5/9 * (f - 32).</li><li>km2mi(km) – Chuyển đổi khoảng cách từ kilômét sang dặm. Công thức là km / 1.60934.</li><li>mi2km(mi) – Chuyển đổi khoảng cách từ dặm sang kilômét. Công thức là mi * 1.60934.</li></ul>
+<p>Mỗi hàm nên bao gồm docstring làm dòng đầu tiên. Docstring cho mô-đun đã được cung cấp cho bạn.</p>
+<p>Mô-đun không nên làm gì ngoại trừ định nghĩa hàm. Khi bạn nhấp nút &quot;Run&quot;, mô-đun nên chạy không lỗi. Không đầu ra nào nên hiển thị.</p>
+<h3>Thử đi</h3>
+<h4>Kỳ nghỉ châu Âu</h4>
+<p>Viết chương trình dùng mô-đun chuyển đổi từ bài tập trước để hoàn thành câu chuyện ngắn. Đầu ra chương trình nên khớp ví dụ sau (đầu vào in đậm):</p>
+<pre>    How fast were you driving? 180
+    Woah, that&#x27;s like 112 mph!
+    What was the temperature? 35
+    That&#x27;s 95 degrees Fahrenheit!</pre>
+<p>Chú ý bài tập này yêu cầu hai tệp:</p>
+<ul><li>european.py, chương trình chính. Câu lệnh đầu vào và đầu ra được cung cấp làm điểm bắt đầu. Sửa dòng có chú thích TODO để dùng mô-đun chuyển đổi.</li><li>conversion.py, mô-đun kia. Sao chép và dán mã từ bài tập trước. Nhập mô-đun này trong european.py sau docstring.</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bao nhiêu hàm định nghĩa trong mô-đun area?</li><li>Kết quả chạy area.py như chương trình sẽ là gì?</li><li>Giá trị trả về của cube(5) là gì?</li><li>Câu lệnh nào sẽ nhập mô-đun từ tệp tên secret.py?</li><li>Mã nào sẽ trả về diện tích hình tròn bán kính 3 mét?</li><li>Lập trình viên muốn viết hàm tính diện tích hình lục giác. Hàm nên viết ở đâu?</li></ul></div>
+<div>
+<h2>7.2 Nhập tên</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Nhập hàm từ mô-đun bằng từ khóa from.</li><li>Giải thích cách tránh xung đột tên khi nhập mô-đun.</li></ul>
+<h3>Từ khóa from</h3>
+<p>Hàm cụ thể trong mô-đun có thể nhập bằng từ khóa from:</p>
+<pre>    from area import triangle, cylinder</pre>
+<p>Các hàm này có thể gọi trực tiếp, không cần tham chiếu mô-đun:</p>
+<pre>    print(triangle(1, 2))
+    print(cylinder(3, 4))</pre>
+<h3>Khám phá thêm</h3>
+<p>Như trình bày dưới đây, từ khóa from có thể dẫn đến tên gây nhầm lẫn.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Nhập hàm</h4>
+<p>Nhập hàm; chương 7, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Từ khóa from</h4>
+<ul><li>from math import sqrt</li><li>import sqrt from math</li><li>import math</li><li>0</li><li>3</li><li>4</li><li>ImportError</li><li>NameError</li><li>SyntaxError</li></ul>
+<h3>Xung đột tên</h3>
+<p>Mô-đun viết bởi lập trình viên khác nhau có thể dùng cùng tên cho hàm. Xung đột tên xảy ra khi hàm được định nghĩa nhiều lần. Nếu hàm được định nghĩa hơn một lần, định nghĩa gần nhất được dùng:</p>
+<pre>    from area import cube
+
+    def cube(x):    # Name collision (replaces the imported function)
+      return x ** 3
+    
+    print(cube(2)) # Calls the local cube() function, not area.cube()</pre>
+<p>Lập trình viên có thể không nhận ra hàm cube được định nghĩa hai lần vì không lỗi nào xảy ra khi chạy chương trình. Xung đột tên không được coi là lỗi và thường dẫn đến hành vi không mong đợi.</p>
+<p>Cần cẩn thận tránh xung đột tên. Chọn hàm cụ thể từ mô-đun để nhập giảm dấu vết bộ nhớ; tuy nhiên, nhập mô-đun hoàn chỉnh có thể giúp tránh xung đột vì định dạng module.name sẽ được dùng. Đây là đánh đổi lập trình viên phải cân nhắc.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tên mô-đun và hàm</h4>
+<p>Tên mô-đun và hàm; chương 7, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Xung đột tên</h4>
+<ul><li>def area(phone): &quot;&quot;&quot;Lấy mã vùng của số điện thoại.&quot;&quot;&quot;</li><li>def circle(x, y, size): &quot;&quot;&quot;Vẽ hình tròn tâm tại (x, y).&quot;&quot;&quot;</li><li>def is_square(length, width): &quot;&quot;&quot;Trả về True nếu chiều dài và chiều rộng bằng nhau.&quot;&quot;&quot;</li><li>area = 51</li><li>import cylinder from volume</li><li>def cube(size): &quot;&quot;&quot;Tạo khối rubik \&quot;size X size\&quot;.&quot;&quot;&quot;</li></ul>
+<table><tr><td>1</td><td>def hello():</td></tr><tr><td>2</td><td>print(&quot;Hello!&quot;)</td></tr><tr><td>3</td><td></td></tr><tr><td>4</td><td>def hello(name):</td></tr><tr><td>5</td><td>print(&quot;Hello,&quot;, name)</td></tr><tr><td>6</td><td></td></tr><tr><td>7</td><td>hello()</td></tr><tr><td>8</td><td>hello(&quot;Chris&quot;)</td></tr></table>
+<ul><li>dòng 4</li><li>dòng 7</li><li>dòng 8</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Nếu tên được định nghĩa, nhập hoặc gán nhiều lần, Python dùng định nghĩa gần nhất. Ngôn ngữ khác cho phép nhiều hàm có cùng tên nếu tham số khác nhau. Tính năng này, gọi là nạp chồng hàm, không phải phần của ngôn ngữ Python.</p>
+<h3>Thử đi</h3>
+<h4>Nhập còn thiếu</h4>
+<p>Thêm câu lệnh nhập còn thiếu vào đầu tệp. Không thay đổi phần còn lại của mã. Cuối cùng, chương trình nên chạy không lỗi.</p>
+<h3>Thử đi</h3>
+<h4>Quà tặng bữa tiệc</h4>
+<p>Chương trình sau không chạy đúng vì xung đột tên. Sửa chương trình bằng cách sửa câu lệnh nhập, lời gọi hàm và phép gán biến. Đầu ra nên là:</p>
+<pre>    Bouncy ball area: 13
+    Bouncy ball volume: 4
+    Cone hat area: 227
+    Cone hat volume: 209</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Câu lệnh nhập nào cần trước khi chạy print(sqrt(25))?</li><li>Bao nhiêu biến định nghĩa bởi câu lệnh from math import sin, cos, tan?</li><li>Lỗi nào xảy ra nếu cố gọi hàm không được nhập?</li><li>Chương trình bắt đầu với from area import square, circle. Mã nào gây xung đột tên?</li><li>Chương trình bắt đầu với import area. Mã nào gây xung đột tên?</li><li>Dòng nào sẽ gây lỗi?</li></ul></div>
+<div>
+<h2>7.3 Mã cấp cao nhất</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Nhận diện mã sẽ chạy như tác dụng phụ của việc nhập.</li><li>Giải thích mục đích của if __name__ == &quot;__main__&quot;.</li></ul>
+<h3>Tác dụng phụ</h3>
+<p>Mô-đun định nghĩa hàm và hằng số để dùng trong chương trình khác. Khi nhập mô-đun, mọi mã trong mô-đun chạy từ trên xuống dưới. Nếu mô-đun không thiết kế cẩn thận, mã không dự định có thể chạy như tác dụng phụ. Mã không dự định thường ở cấp cao nhất, bên ngoài định nghĩa hàm.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Mã kiểm tra hình cầu</h4>
+<p>Mã kiểm tra hình cầu; chương 7, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tác dụng phụ</h4>
+<table><tr><td>1</td><td>import math</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td>print(&quot;Defining sphere function&quot;)</td></tr><tr><td>4</td><td></td></tr><tr><td>5</td><td>def sphere(radius):</td></tr><tr><td>6</td><td>&quot;&quot;&quot;Gets the volume of a sphere.&quot;&quot;&quot;</td></tr><tr><td>7</td><td>return 4/3 * math.pi * radius**3</td></tr></table>
+<ul><li>dòng 1</li><li>dòng 3</li><li>dòng 5</li></ul>
+<pre>import math
+
+def sphere(radius):
+  &quot;&quot;&quot;Gets the volume of a sphere.&quot;&quot;&quot;
+  return 4/3 * math.pi * radius**3
+
+for r in range(10000000):
+  volume = sphere(r)</pre>
+<ul><li>đúng</li><li>sai</li></ul>
+<pre>name = input(&quot;What is your name? &quot;)
+print(f&quot;Nice to meet you, {name}!&quot;)
+live = input(&quot;Where do you live? &quot;)
+print(f&quot;{live} is a great place.&quot;)</pre>
+<ul><li>đúng</li><li>sai</li></ul>
+<h3>Dùng __name__</h3>
+<p>Mô-đun Python thường bao gồm câu lệnh if __name__ == &quot;__main__&quot; để ngăn tác dụng phụ. Câu lệnh này đúng khi mô-đun chạy như chương trình và sai khi mô-đun được nhập.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Mô-đun chính</h4>
+<p>Mô-đun chính; chương 7, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng __name__</h4>
+<pre>import math
+
+print(math.__name__)
+print(__name__)</pre>
+<ul><li>&gt;math test</li><li>__main__ test</li><li>math __main__</li></ul>
+<pre>import math
+
+print(math.__name__)
+print(__name__)</pre>
+<ul><li>math test</li><li>__main__ test</li><li>math __main__</li><li>if __name__ == &quot;main&quot;:</li><li>if __name__ == __main__:</li><li>if __name__ == &quot;__main__&quot;:</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Biến bắt đầu và kết thúc bằng dấu gạch dưới kép có ý nghĩa đặc biệt trong Python. Dấu gạch dưới kép được gọi không chính thức là biến &quot;dunder&quot; hoặc &quot;ma thuật&quot;. Ví dụ khác bao gồm __doc__ (docstring của mô-đun) và __file__ (tên tệp của mô-đun).</p>
+<h3>Thử đi</h3>
+<h4>Tác dụng phụ</h4>
+<p>Bài tập này là tiếp nối bài tập &quot;Nhập còn thiếu&quot;. Trước đây, bạn thêm câu lệnh nhập còn thiếu vào đầu chương trình. Bây giờ, sửa chương trình để ngăn tác dụng phụ khi nhập chương trình như mô-đun:</p>
+<ul><li>Thêm if __name__ == &quot;__main__&quot; ở cuối.</li><li>Di chuyển mọi mã kiểm tra dưới câu lệnh if đó.</li></ul>
+<p>Chương trình nên chạy không lỗi và tạo cùng đầu ra như trước.</p>
+<h3>Thử đi</h3>
+<h4>Kiểm tra chuyển đổi</h4>
+<p>Bài tập này là tiếp nối bài tập &quot;Mô-đun chuyển đổi&quot;. Trước đây, bạn viết hàm cel2fah, fah2cel, km2mi và mi2km. Viết mã kiểm tra ở cuối conversion.py (tệp gốc) cho mỗi hàm này. Mã kiểm tra không được chạy như tác dụng phụ khi conversion được nhập bởi chương trình khác. Khi chạy conversion.py như chương trình chính, đầu ra kiểm tra nên là:</p>
+<pre>    0 C is 32 F
+    5 C is 41 F
+    10 C is 50 F
+    15 C is 59 F
+    20 C is 68 F
+
+    20 F is -7 C
+    25 F is -4 C
+    30 F is -1 C
+    35 F is 2 C
+    40 F is 4 C
+    
+    1 km is 0.6 mi
+    2 km is 1.2 mi
+    3 km is 1.9 mi
+    4 km is 2.5 mi
+    5 km is 3.1 mi
+    
+    5 mi is 8.0 km
+    6 mi is 9.7 km
+    7 mi is 11.3 km
+    8 mi is 12.9 km
+    9 mi is 14.5 km</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Dòng nào sẽ gây tác dụng phụ khi nhập?</li><li>Mô-đun greeting.py sau gây tác dụng phụ.</li><li>Đầu ra khi chạy mô-đun test.py sau là gì?</li><li>Đầu ra khi nhập mô-đun test.py sau là gì?</li><li>Dòng nào hữu ích ngăn tác dụng phụ khi nhập?</li></ul></div>
+<div>
+<h2>7.4 Hàm help</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Dùng hàm help() để khám phá nội dung mô-đun.</li><li>Nhận diện phần mã bao gồm trong tài liệu.</li></ul>
+<h3>Màu trên trang web</h3>
+<p>Mục này giới thiệu mô-đun ví dụ làm việc với màu HTML. HyperText Markup Language (HTML) dùng để thiết kế trang web và ứng dụng đồ họa. Trình duyệt web như Chrome và Safari đọc HTML và hiển thị nội dung tương ứng. Ví dụ: Mã HTML &lt;p style=&quot;color: Red&quot;&gt;Look out!&lt;/p&gt; biểu diễn đoạn văn với văn bản đỏ.</p>
+<p>HTML định nghĩa 140 tên màu chuẩn. Màu bổ sung có thể chỉ định bằng định dạng thập lục phân: #RRGGBB. Chữ số RR, GG và BB biểu diễn thành phần đỏ, xanh lá và xanh dương của màu. Ví dụ: #DC143C là 220 đỏ + 20 xanh lá + 60 xanh dương, là màu Crimson.</p>
+<p>Giá trị đỏ, xanh lá và xanh dương dao động từ 0 đến 255 (hoặc 00 đến FF trong thập lục phân). Giá trị thấp hơn chỉ định màu tối hơn, và giá trị cao hơn chỉ định màu sáng hơn. Ví dụ: #008000 là màu Green, và #00FF00 là màu Lime.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Mã màu HTML</h4>
+<p>Mã màu HTML; chương 7, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mã màu HTML</h4>
+<ul><li>đỏ maroon</li><li>xanh navy</li><li>xanh ô liu</li><li>00</li><li>80</li><li>FF</li><li>#FFA500 (cam)</li><li>#008000 (xanh lá)</li></ul>
+<h3>Mô-đun màu ví dụ</h3>
+<p>Mô-đun làm việc với mã màu HTML sẽ hữu ích cho nhà thiết kế đồ họa và nhà phát triển web. Mã Python sau nằm trong tệp tên colors.py.</p>
+<ul><li>Dòng 1 là docstring cho mô-đun.</li><li>Dòng 3–16 gán biến cho màu thường dùng.</li><li>Dòng 18–24 định nghĩa hàm dùng bên trong mô-đun.</li><li>Dòng 26–45 định nghĩa hàm dùng trong mô-đun khác.</li></ul>
+<p>Lưu ý: Hàm tohex() và torgb() dùng tính năng Python (định dạng chuỗi và cắt chuỗi) mô tả sau trong sách. Hiện tại, tài liệu và chú thích quan trọng hơn chi tiết triển khai.</p>
+<pre>    &quot;&quot;&quot;Functions for working with color names and hex/rgb values.&quot;&quot;&quot;
+
+    # Primary colors
+    RED = &quot;#FF0000&quot;
+    YELLOW = &quot;#FFFF00&quot;
+    BLUE = &quot;#0000FF&quot;
+
+    # Secondary colors
+    ORANGE = &quot;#FFA500&quot;
+    GREEN = &quot;#008000&quot;
+    VIOLET = &quot;#EE82EE&quot;
+
+    # Neutral colors
+    BLACK = &quot;#000000&quot;
+    GRAY = &quot;#808080&quot;
+    WHITE = &quot;#FFFFFF&quot;
+
+    def _tohex(value):
+      &quot;&quot;&quot;Converts an integer to an 8-bit (2-digit) hexadecimal string.&quot;&quot;&quot;
+      if value &lt;= 0:
+        return &quot;00&quot;
+      if value &gt;= 255:
+        return &quot;FF&quot;
+      return format(value, &quot;02X&quot;)
+
+    def tohex(r, g, b):
+      &quot;&quot;&quot;Formats red, green, and blue integers as a color in hexadecimal.&quot;&quot;&quot;
+      return &quot;#&quot; + _tohex(r) + _tohex(g) + _tohex(b)
+
+    def torgb(color):
+      &quot;&quot;&quot;Converts a color in hexadecimal to red, green, and blue integers.&quot;&quot;&quot;
+      r = int(color[1:3], 16) # First 2 digits
+      g = int(color[3:5], 16) # Middle 2 digits
+      b = int(color[5:7], 16) # Last 2 digits
+      return r, g, b
+
+    def lighten(color):
+      &quot;&quot;&quot;Increases the red, green, and blue values of a color by 32 each.&quot;&quot;&quot;
+      r, g, b = torgb(color)
+      return tohex(r+32, g+32, b+32)
+
+    def darken(color):
+      &quot;&quot;&quot;Decreases the red, green, and blue values of a color by 32 each.&quot;&quot;&quot;
+      r, g, b = torgb(color)
+      return tohex(r-32, g-32, b-32)</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mô-đun colors</h4>
+<ul><li>đỏ=0, xanh lá=255, xanh dương=255</li><li>đỏ=255, xanh lá=255, xanh dương=0</li><li>đỏ=255, xanh lá=0, xanh dương=255</li><li>darken(BLUE)</li><li>colors.darken(BLUE)</li><li>colors.darken(colors.BLUE)</li><li>dấu gạch dưới (_)</li><li>dấu thăng (#)</li><li>dấu hai chấm (:)</li></ul>
+<h3>Tài liệu mô-đun</h3>
+<p>Hàm help() tích hợp sẵn cung cấp tóm tắt hàm và dữ liệu của mô-đun. Gọi help(module_name) trong vỏ là cách thuận tiện học về mô-đun.</p>
+<h3>Ví dụ 7.2</h3>
+<h4>Đầu ra của help(colors) trong vỏ</h4>
+<p>Tài liệu dưới đây tự động tạo từ docstring trong colors.py.</p>
+<pre>help(colors)
+
+    Help on module colors:
+
+    NAME
+      colors - Functions for working with color names and hex/rgb values.
+
+    FUNCTIONS
+      darken(color)
+        Decreases the red, green, and blue values of a color by 32 each.
+
+      lighten(color)
+        Increases the red, green, and blue values of a color by 32 each.
+
+      tohex(r, g, b)
+        Formats red, green, and blue integers as a color in hexadecimal.
+
+      torgb(color)
+        Converts a color in hexadecimal to red, green, and blue integers.
+
+    DATA
+      BLACK = &#x27;#000000&#x27;
+      BLUE = &#x27;#0000FF&#x27;
+      GRAY = &#x27;#808080&#x27;
+      GREEN = &#x27;#008000&#x27;
+      ORANGE = &#x27;#FFA500&#x27;
+      RED = &#x27;#FF0000&#x27;
+      VIOLET = &#x27;#EE82EE&#x27;
+      WHITE = &#x27;#FFFFFF&#x27;
+      YELLOW = &#x27;#FFFF00&#x27;
+
+    FILE
+      /home/student/Desktop/colors.py
+    &gt;&gt;&gt; help(colors)
+
+    Help on module colors:
+
+    NAME
+      colors - Functions for working with color names and hex/rgb values.
+
+    FUNCTIONS
+      darken(color)
+        Decreases the red, green, and blue values of a color by 32 each.
+
+      lighten(color)
+        Increases the red, green, and blue values of a color by 32 each.
+
+      tohex(r, g, b)
+        Formats red, green, and blue integers as a color in hexadecimal.
+
+      torgb(color)
+        Converts a color in hexadecimal to red, green, and blue integers.
+
+    DATA
+      BLACK = &#x27;#000000&#x27;
+      BLUE = &#x27;#0000FF&#x27;
+      GRAY = &#x27;#808080&#x27;
+      GREEN = &#x27;#008000&#x27;
+      ORANGE = &#x27;#FFA500&#x27;
+      RED = &#x27;#FF0000&#x27;
+      VIOLET = &#x27;#EE82EE&#x27;
+      WHITE = &#x27;#FFFFFF&#x27;
+      YELLOW = &#x27;#FFFF00&#x27;
+
+    FILE
+      /home/student/Desktop/colors.py</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Hàm help()</h4>
+<ul><li>đúng</li><li>sai</li><li>thứ tự bảng chữ cái</li><li>thứ tự định nghĩa</li><li>thứ tự ngẫu nhiên</li><li>_tohex</li><li>tohex</li><li>torgb</li></ul>
+<h3>Thử đi</h3>
+<h4>Trợ giúp về mô-đun</h4>
+<p>Mô-đun random và statistics hữu ích chạy thí nghiệm khoa học. Bạn có thể làm quen hai mô-đun này bằng cách đọc lướt tài liệu của chúng.</p>
+<p>Mở vỏ Python trên máy tính, hoặc dùng vỏ tại python.org/shell. Gõ các dòng sau, từng dòng một, vào vỏ.</p>
+<ul><li>import random</li><li>help(random)</li><li>import statistics</li><li>help(statistics)</li></ul>
+<p>Nhiều môi trường vỏ, bao gồm môi trường trên python.org, hiển thị đầu ra của help() từng trang một. Dùng phím điều hướng trên bàn phím (mũi tên lên/xuống, page up/down, home/end) để đọc tài liệu. Khi đọc xong, nhấn phím Q (&quot;quit&quot;) để trở lại vỏ Python.</p>
+<h3>Thử đi</h3>
+<h4>Trợ giúp về hàm</h4>
+<p>Hàm help() có thể gọi trên hàm cụ thể trong mô-đun. Mở vỏ Python trên máy tính, hoặc dùng vỏ tại python.org/shell. Gõ các dòng sau, từng dòng một, vào vỏ.</p>
+<ul><li>import random</li><li>help(random.randint)</li><li>help(random.choice)</li><li>import statistics</li><li>help(statistics.median)</li><li>help(statistics.mode)</li></ul>
+<p>Nhớ dùng phím điều hướng trên bàn phím, và nhấn phím Q (&quot;quit&quot;) để trở lại vỏ Python.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Màu nào là #000080?</li><li>255 trong thập lục phân là gì?</li><li>Màu nào sáng hơn?</li><li>Thành phần màu YELLOW là gì?</li><li>Mã nào sẽ trả về sắc xanh dương tối hơn?</li><li>Ký hiệu nào chỉ định hàm không dự định gọi bởi mô-đun khác?</li><li>Hàm liệt kê trong tài liệu theo thứ tự nào?</li><li>Hàm nào định nghĩa trong colors.py không bao gồm trong tài liệu?</li></ul></div>
+<div>
+<h2>7.5 Tìm mô-đun</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Giải thích khác biệt giữa thư viện chuẩn và PyPI.</li><li>Tìm kiếm python.org và pypi.org mô-đun quan tâm.</li></ul>
+<h3>Mô-đun tích hợp sẵn</h3>
+<p>Thư viện Chuẩn Python là tập hợp hàm và mô-đun tích hợp sẵn hỗ trợ nhiệm vụ lập trình phổ biến. Ví dụ: Mô-đun math cung cấp hàm như sqrt() và hằng số như pi. Tài liệu chính thức của Python bao gồm tham chiếu thư viện và chỉ mục mô-đun để làm quen thư viện chuẩn.</p>
+<p>Trong nhiều thập kỷ, Python duy trì triết lý &quot;pin kèm theo&quot;. Triết lý này nghĩa là thư viện chuẩn nên đi kèm mọi thứ hầu hết lập trình viên cần. Thực tế, thư viện chuẩn bao gồm hơn 200 mô-đun tích hợp sẵn!</p>
+<table><tr><td>Mô-đun</td><td>Mô tả</td></tr><tr><td>calendar</td><td>Hàm liên quan lịch nói chung.</td></tr><tr><td>datetime</td><td>Kiểu và hàm ngày giờ cơ bản.</td></tr><tr><td>email</td><td>Tạo và xử lý thư điện tử.</td></tr><tr><td>math</td><td>Hàm và hằng số toán học.</td></tr><tr><td>os</td><td>Tương tác với hệ điều hành.</td></tr><tr><td>random</td><td>Tạo số giả ngẫu nhiên.</td></tr><tr><td>statistics</td><td>Hàm thống kê toán học.</td></tr><tr><td>sys</td><td>Tham số và hàm đặc thù hệ thống.</td></tr><tr><td>turtle</td><td>Khung giáo dục cho đồ họa đơn giản.</td></tr><tr><td>zipfile</td><td>Đọc và viết tệp lưu trữ định dạng ZIP.</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mô-đun tích hợp sẵn</h4>
+<p>Dùng tham chiếu thư viện, chỉ mục mô-đun và liên kết tài liệu trên để trả lời câu hỏi.</p>
+<ul><li>tham chiếu thư viện</li><li>chỉ mục mô-đun</li><li>PEP 2</li><li>1</li><li>6</li><li>7</li><li>tkinter</li><li>turtle</li><li>webbrowser</li></ul>
+<h3>Mô-đun bên thứ ba</h3>
+<p>Chỉ mục Gói Python (PyPI), có tại pypi.org, là thư viện phần mềm bên thứ ba chính thức cho Python. Chữ viết tắt &quot;PyPI&quot; phát âm như pie pea eye (trái ngược PyPy, dự án khác).</p>
+<p>PyPI cho phép bất kỳ ai phát triển và chia sẻ mô-đun với cộng đồng Python. Tác giả mô-đun bao gồm cá nhân, công ty lớn và tổ chức phi lợi nhuận. PyPI giúp lập trình viên cài đặt mô-đun và nhận cập nhật.</p>
+<p>Hầu hết phần mềm có trên PyPI miễn phí và mã nguồn mở. PyPI được hỗ trợ bởi Tổ chức Phần mềm Python và duy trì bởi nhóm nhà phát triển độc lập.</p>
+<table><tr><td>Mô-đun</td><td>Mô tả</td></tr><tr><td>arrow</td><td>Chuyển đổi và định dạng ngày, giờ và dấu thời gian.</td></tr><tr><td>BeautifulSoup</td><td>Trích xuất dữ liệu từ tài liệu HTML và XML.</td></tr><tr><td>bokeh</td><td>Đồ thị và ứng dụng tương tác trong trình duyệt.</td></tr><tr><td>matplotlib</td><td>Hình ảnh trực quan tĩnh, động và tương tác.</td></tr><tr><td>moviepy</td><td>Biên tập, ghép và xử lý video.</td></tr><tr><td>nltk</td><td>Bộ công cụ ngôn ngữ tự nhiên cho ngôn ngữ con người.</td></tr><tr><td>numpy</td><td>Gói nền tảng cho tính toán số.</td></tr><tr><td>pandas</td><td>Thư viện phân tích dữ liệu, chuỗi thời gian và thống kê.</td></tr><tr><td>pillow</td><td>Xử lý hình ảnh cho jpg, png và định dạng khác.</td></tr><tr><td>pytest</td><td>Công cụ kiểm tra đầy đủ tính năng và khung kiểm tra đơn vị.</td></tr><tr><td>requests</td><td>Thư viện HTTP thanh lịch kết nối máy chủ web.</td></tr><tr><td>scikit-learn</td><td>Công cụ đơn giản, hiệu quả cho phân tích dữ liệu dự đoán.</td></tr><tr><td>scipy</td><td>Thuật toán nền tảng cho tính toán khoa học.</td></tr><tr><td>scrapy</td><td>Thu thập trang web và cạo dữ liệu từ trang web.</td></tr><tr><td>tensorflow</td><td>Nền tảng học máy đầu-cuối cho mọi người.</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mô-đun bên thứ ba</h4>
+<p>Dùng pypi.org và liên kết trong bảng trên để trả lời câu hỏi.</p>
+<ul><li>BeautifulSoup và Scrapy</li><li>Bokeh và Matplotlib</li><li>MoviePy và Pillow</li><li>arrow</li><li>calendar</li><li>time</li><li>hex_to_name</li><li>name_to_hex</li><li>normalize_hex</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Blog lập trình thường nêu bật mô-đun PyPI để trình bày tính hữu ích của Python. Ví dụ sau cung cấp thêm thông tin nền về mô-đun liệt kê trên.</p>
+<ul><li>20 Thư viện Python Hàng đầu cho Khoa học Dữ liệu năm 2023</li><li>24 Thư viện Python Tốt nhất Bạn Nên Kiểm tra năm 2022</li><li>Gói Python Phổ biến nhất năm 2021</li></ul>
+<h3>Thử đi</h3>
+<h4>Chúc mừng sinh nhật</h4>
+<p>Trang tài liệu mô-đun thường bao gồm ví dụ giúp lập trình viên làm quen mô-đun. Cho bài tập này, tham khảo ví dụ sau từ tài liệu mô-đun datetime:</p>
+<ul><li>Ví dụ Sử dụng: date</li><li>Ví dụ Sử dụng: timedelta</li></ul>
+<p>Viết chương trình tạo đối tượng ngày biểu diễn sinh nhật của bạn. Sau đó lấy đối tượng ngày biểu diễn ngày hôm nay (ngày chương trình chạy). Tính khác biệt giữa hai ngày, và xuất kết quả theo định dạng sau:</p>
+<pre>    Your birth date: 2005-03-14
+    Today&#x27;s date is: 2023-06-01
+
+    You were born 6653 days ago
+    (that is 574819200 seconds)
+
+    You are about 18 years old</pre>
+<h3>Thử đi</h3>
+<h4>Tuổi chính xác hơn</h4>
+<p>Mô-đun datetime không cung cấp cách tích hợp sẵn hiển thị tuổi chính xác của người. Ví dụ: Chương trình sau tính tuổi chính xác (theo năm và ngày) dùng phép chia sàn và mô-đun. Đầu ra là: Bạn 15 tuổi và 4 ngày.</p>
+<pre>    from datetime import date
+
+    birth = date(2005, 3, 14)
+    today = date(2020, 3, 14) # 15 years later
+    delta = today - birth
+    
+    years = delta.days // 365
+    days = delta.days % 365
+    print(&quot;You are&quot;, years, &quot;years and&quot;, days, &quot;days old&quot;)</pre>
+<p>Chú ý năm nhuận bao gồm trong tính toán. Ngày 29 tháng Hai xảy ra bốn lần giữa sinh nhật và hôm nay. Do đó, người dùng không chỉ 15 tuổi, mà 15 tuổi và 4 ngày.</p>
+<p>Nhiều mô-đun thường dùng từ PyPI, bao gồm arrow, được cài đặt trong vỏ Python tại python.org/shell. Mở vỏ Python và gõ các dòng sau:</p>
+<pre>    import arrow
+    birth = arrow.get(2005, 3, 14)
+    birth.humanize()</pre>
+<p>Tham khảo ví dụ humanize() từ tài liệu mô-đun arrow. Trong vỏ Python, tìm cách hiển thị số năm và ngày từ khi sinh dùng một dòng mã. Sau đó hiển thị số năm, tháng và ngày từ khi sinh. Cuối cùng, dùng hàm print() xuất kết quả theo định dạng này: Bạn 18 tuổi 4 tháng và 7 ngày.</p>
+<p>Khi thời gian cho phép, thử nghiệm hàm khác cung cấp bởi mô-đun arrow.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Trang nào cung cấp danh sách mô-đun tích hợp sẵn sắp xếp theo danh mục?</li><li>Giá trị calendar.SUNDAY là gì?</li><li>Mô-đun tích hợp sẵn nào cho phép phát triển giao diện người dùng đồ họa?</li><li>Mô-đun nào có thể dùng sửa ảnh và video?</li><li>Mô-đun bên thứ ba nào thay thế mô-đun datetime tích hợp sẵn?</li><li>Tìm mô-đun webcolors trên PyPI. Hàm nào webcolors cung cấp tra cứu tên màu cho mã hex?</li></ul></div>
+<div>
+<h2>7.6 Tóm tắt chương</h2>
+<p>Điểm nổi bật từ chương này bao gồm:</p>
+<ul><li>Chương trình có thể tổ chức thành nhiều tệp .py (mô-đun). Từ khóa import cho phép chương trình dùng hàm định nghĩa trong tệp .py khác.</li><li>Từ khóa from có thể dùng nhập hàm cụ thể từ mô-đun. Tuy nhiên, chương trình nên tránh nhập (hoặc định nghĩa) nhiều hàm cùng tên.</li><li>Mô-đun thường bao gồm dòng if __name__ == &quot;__main__&quot; để ngăn mã chạy như tác dụng phụ khi mô-đun được nhập bởi chương trình khác.</li><li>Khi làm việc trong vỏ, hàm help() có thể dùng tra cứu tài liệu cho mô-đun. Tài liệu tạo từ docstring.</li><li>Python đi kèm hơn 200 mô-đun tích hợp sẵn và hàng trăm nghìn mô-đun bên thứ ba. Lập trình viên có thể tìm mô-đun trên docs.python.org và pypi.org.</li></ul>
+<table><tr><td>Câu lệnh</td><td>Mô tả</td></tr><tr><td>import module</td><td>Nhập mô-đun để dùng trong chương trình khác.</td></tr><tr><td>from module import function</td><td>Nhập hàm cụ thể từ mô-đun.</td></tr><tr><td>if __name__ == &quot;__main__&quot;:</td><td>Dòng mã tìm thấy ở cuối nhiều mô-đun. Câu lệnh này chỉ định mã nào chạy nếu mô-đun thực thi như chương trình (nói cách khác, mã nào không chạy nếu mô-đun này được nhập bởi chương trình khác).</td></tr><tr><td>help(module_name)</td><td>Trình bày tài liệu cho mô-đun cho trước. Tài liệu bao gồm docstring của mô-đun, tiếp theo danh sách hàm định nghĩa trong mô-đun, tiếp theo danh sách biến toàn cục gán trong mô-đun, tiếp theo tên tệp của mô-đun.</td></tr><tr><td>help(function_name)</td><td>Trình bày docstring cho hàm cho trước.</td></tr><tr><td>date(2023, 2, 14)</td><td>Tạo đối tượng ngày biểu diễn 14 tháng Hai, 2023. Yêu cầu: from datetime import date.</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng tham chiếu chương 7.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

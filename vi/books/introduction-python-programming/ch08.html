@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 8 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 8</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 8</h2><p>py-ch08-8-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1vEV6_jHdNC5PmuF7X__fp3dHXQ7Mpl4h"></audio><p>py-ch08-8-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1YJt4yclW8Cdd8eAMqZ5YUjdAX9BwFmyt"></audio><p>py-ch08-8-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18GydVUNRNfkpjmB8n2Aw2c7W4QGWf8Si"></audio><p>py-ch08-8-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1kstAp5OR6fIridrAHyn0E9lSDLXQdWEM"></audio><p>py-ch08-8-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1N36jM18a_jmpEq5Ud-p194syw5oFXFRG"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5d912b63cc00e3da9a6f6423e948f86f26132c33" alt="An image tiles held together with string, with characters written on tiles, reading &quot;Illuminate&quot;" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 8.1 ghi công: sửa đổi từ tác phẩm &quot;Project 366 #65: 050316 A Night On The Tiles&quot;, của Pete/Flickr, CC BY 2.0</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>8.1 Phép toán chuỗi</li><li>8.2 Cắt chuỗi</li><li>8.3 Tìm kiếm/kiểm tra chuỗi</li><li>8.4 Định dạng chuỗi</li><li>8.5 Tách/nối chuỗi</li><li>8.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Chuỗi là dãy ký tự. Python cung cấp phương thức hữu ích xử lý giá trị chuỗi. Trong chương này, phương thức chuỗi sẽ được trình bày bao gồm so sánh giá trị chuỗi, cắt chuỗi, tìm kiếm, kiểm tra, định dạng và sửa đổi.</p>
+</div>
+<div>
+<h2>8.1 Phép toán chuỗi</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>So sánh chuỗi bằng toán tử logic và thành viên.</li><li>Dùng phương thức chuỗi lower() và upper() chuyển đổi giá trị chuỗi thành ký tự thường và hoa.</li></ul>
+<h3>So sánh chuỗi</h3>
+<p>Giá trị chuỗi có thể so sánh bằng toán tử logic (&lt;, &lt;=, &gt;, &gt;=, ==, !=) và toán tử thành viên (in và not in). Khi so sánh hai giá trị chuỗi, ký tự khớp trong hai giá trị chuỗi được so sánh tuần tự cho đến khi đạt quyết định. Để so sánh hai ký tự, giá trị ASCII dùng áp dụng toán tử logic.</p>
+<table><tr><td>Toán tử</td><td>Mô tả</td><td>Ví dụ</td><td>Đầu ra</td><td>Giải thích</td></tr><tr><td>&gt; hoặc &gt;=</td><td>Kiểm tra giá trị chuỗi đầu tiên có lớn hơn (hoặc lớn hơn hoặc bằng) giá trị chuỗi thứ hai không.</td><td>&quot;c&quot; &gt; &quot;d&quot;</td><td>False</td><td>Khi so sánh toán hạng &quot;c&quot; với toán hạng &quot;d&quot;, giá trị ASCII cho &quot;c&quot; nhỏ hơn giá trị ASCII cho &quot;d&quot;. Do đó, &quot;c&quot; &lt; &quot;d&quot;. Biểu thức &quot;c&quot; &gt; &quot;d&quot; đánh giá thành False.</td></tr><tr><td>&lt; hoặc &lt;=</td><td>Kiểm tra giá trị chuỗi đầu tiên có nhỏ hơn (hoặc nhỏ hơn hoặc bằng) giá trị chuỗi thứ hai không.</td><td>&quot;ab&quot; &lt; &quot;ac&quot;</td><td>True</td><td>Khi so sánh toán hạng &quot;ab&quot; với toán hạng &quot;ac&quot;, ký tự đầu tiên giống nhau, nhưng ký tự thứ hai của &quot;ab&quot; nhỏ hơn ký tự thứ hai trong &quot;ac&quot; và như vậy &quot;ab&quot; &lt; &quot;ac&quot;.</td></tr><tr><td>==</td><td>Kiểm tra hai giá trị chuỗi có bằng nhau không.</td><td>&quot;aa&quot; == &quot;aa&quot;</td><td>True</td><td>Vì mọi ký tự trong toán hạng đầu tiên và toán hạng thứ hai giống nhau, hai giá trị chuỗi bằng nhau.</td></tr><tr><td>!=</td><td>Kiểm tra hai giá trị chuỗi có không bằng nhau không.</td><td>&quot;a&quot; != &quot;b&quot;</td><td>True</td><td>Hai toán hạng chứa giá trị chuỗi khác nhau (&quot;a&quot; so với &quot;b&quot;), và kết quả kiểm tra hai giá trị có không giống nhau đánh giá thành True.</td></tr><tr><td>in</td><td>Kiểm tra toán hạng thứ hai có chứa toán hạng đầu tiên không.</td><td>&quot;a&quot; in &quot;bc&quot;</td><td>False</td><td>Vì chuỗi &quot;bc&quot; không chứa chuỗi &quot;a&quot;, đầu ra của &quot;a&quot; in &quot;bc&quot; đánh giá thành False.</td></tr><tr><td>not in</td><td>Kiểm tra toán hạng thứ hai có không chứa toán hạng đầu tiên không.</td><td>&quot;a&quot; not in &quot;bc&quot;</td><td>True</td><td>Vì chuỗi &quot;bc&quot; không chứa chuỗi &quot;a&quot;, đầu ra của &quot;a&quot; not in &quot;bc&quot; đánh giá thành True.</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng toán tử logic và thành viên so sánh giá trị chuỗi</h4>
+<ul><li>True</li><li>False</li><li>True</li><li>False</li><li>không xác định</li><li>True</li><li>False</li></ul>
+<h3>lower() và upper()</h3>
+<p>Python có nhiều phương thức hữu ích sửa đổi chuỗi, hai trong số đó là phương thức lower() và upper(). Phương thức lower() trả về ký tự chữ cái chuyển đổi thành chữ thường, và phương thức upper() trả về ký tự chữ cái chuyển đổi thành chữ hoa. Cả phương thức lower() và upper() không sửa đổi chuỗi.</p>
+<h3>Ví dụ 8.1</h3>
+<h4>Chuyển đổi ký tự trong chuỗi</h4>
+<p>Trong ví dụ dưới đây, phương thức chuỗi lower() và upper() được gọi trên biến chuỗi x để chuyển đổi mọi ký tự thành chữ thường và chữ hoa, tương ứng.</p>
+<pre>    x = &quot;Apples&quot;
+
+    # The lower() method converts a string to all lowercase characters
+    print(x.lower())
+
+    # The upper() method converts a string to all uppercase characters
+    print(x.upper())</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    apples
+    APPLES</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng lower() và upper()</h4>
+<ul><li>abba</li><li>ABBA</li><li>abbA</li><li>abba</li><li>ABBA</li><li>ABbA</li><li>aBBA</li><li>True</li><li>False</li></ul>
+<h3>Thử đi</h3>
+<h4>Số ký tự trong chuỗi</h4>
+<p>Biến chuỗi, s_input, được định nghĩa. Dùng lower() và upper() chuyển đổi chuỗi thành chữ thường và chữ hoa, và in kết quả trong đầu ra. Ngoài ra, in số ký tự trong chuỗi, bao gồm ký tự khoảng trắng.</p>
+<h3>Thử đi</h3>
+<h4>Ký tự của tôi là gì?</h4>
+<p>Cho chuỗi, s_input, là đối tượng chuỗi một ký tự, nếu ký tự nằm giữa &quot;a&quot; và &quot;t&quot; hoặc &quot;A&quot; và &quot;T&quot;, in True. Ngược lại, in False. Gợi ý: Bạn có thể chuyển đổi s_input thành chữ thường và kiểm tra s_input có nằm giữa &quot;a&quot; và &quot;t&quot; không.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đầu ra của (&quot;aaa&quot; &lt; &quot;aab&quot;) là gì?</li><li>Đầu ra của (&quot;aa&quot; &lt; &quot;a&quot;) là gì?</li><li>Đầu ra của (&quot;aples&quot; in &quot;apples&quot;) là gì?</li><li>Đầu ra của &quot;aBbA&quot;.lower() là gì?</li><li>Đầu ra của &quot;aBbA&quot;.upper() là gì?</li><li>Đầu ra của (&quot;a&quot;.upper() == &quot;A&quot;) là gì?</li></ul></div>
+<div>
+<h2>8.2 Cắt chuỗi</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Dùng lập chỉ mục chuỗi truy cập ký tự trong chuỗi.</li><li>Dùng cắt chuỗi lấy chuỗi con từ chuỗi.</li><li>Nhận diện đặc tính bất biến của chuỗi.</li></ul>
+<h3>Lập chỉ mục chuỗi</h3>
+<p>Chuỗi là loại dãy. Chuỗi tạo thành từ dãy ký tự lập chỉ mục từ trái sang phải, bắt đầu tại 0. Cho biến chuỗi s, ký tự trái nhất lập chỉ mục 0 và ký tự phải nhất lập chỉ mục len(s) - 1. Ví dụ: Độ dài chuỗi &quot;Cloud&quot; là 5, vì vậy chỉ mục cuối là 4.</p>
+<p>Lập chỉ mục âm cũng có thể dùng tham chiếu ký tự từ phải sang trái bắt đầu tại -1. Cho biến chuỗi s, ký tự trái nhất lập chỉ mục -len(s) và ký tự phải nhất lập chỉ mục -1. Ví dụ: Độ dài chuỗi &quot;flower&quot; là 6, vì vậy chỉ mục ký tự đầu tiên với lập chỉ mục âm là -6.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Lập chỉ mục chuỗi</h4>
+<p>Lập chỉ mục chuỗi; chương 8, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Truy cập ký tự trong chuỗi dùng lập chỉ mục</h4>
+<ul><li>&quot;h&quot;</li><li>&quot;e&quot;</li><li>&quot;o&quot;</li><li>&quot;e&quot;</li><li>&quot;u&quot;</li><li>&quot;l&quot;</li></ul>
+<pre>word = &quot;chance&quot;
+print(word[-1] == word[5])</pre>
+<ul><li>True</li><li>False</li></ul>
+<h3>Cắt chuỗi</h3>
+<p>Cắt chuỗi dùng khi lập trình viên phải truy cập dãy ký tự. Ở đây, toán tử cắt chuỗi có thể dùng. Khi [a:b] dùng với tên biến chuỗi, dãy ký tự bắt đầu từ chỉ mục a (bao gồm) đến chỉ mục b (không bao gồm) được trả về. Cả a và b tùy chọn. Nếu a hoặc b không cung cấp, giá trị mặc định là 0 và len(string), tương ứng.</p>
+<h3>Ví dụ 8.2</h3>
+<h4>Lấy phút</h4>
+<p>Xét giá trị thời gian cho dưới dạng &quot;hh:mm&quot; với &quot;hh&quot; biểu diễn giờ và &quot;mm&quot; biểu diễn phút. Để truy xuất chỉ phần phút của chuỗi, mã sau có thể dùng:</p>
+<pre>    time_string = &quot;13:46&quot;
+    minutes = time_string[3:5]
+    print(minutes)</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    46</pre>
+<h3>Ví dụ 8.3</h3>
+<h4>Lấy giờ</h4>
+<p>Xét giá trị thời gian cho dưới dạng &quot;hh:mm&quot; với &quot;hh&quot; biểu diễn giờ và &quot;mm&quot; biểu diễn phút. Để truy xuất chỉ phần giờ của chuỗi, mã sau có thể dùng:</p>
+<pre>    time_string = &quot;14:50&quot;
+    hour = time_string[:2]
+    print(hour)</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    14</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lấy chuỗi con dùng cắt chuỗi</h4>
+<pre>a_string = &quot;Hello world&quot;
+print(a_string[2:4])</pre>
+<ul><li>&quot;el&quot;</li><li>&quot;ll&quot;</li><li>&quot;llo&quot;</li></ul>
+<pre>location = &quot;classroom&quot;
+print(location[-3:-1])</pre>
+<ul><li>&quot;ro&quot;</li><li>&quot;oo&quot;</li><li>&quot;oom&quot;</li></ul>
+<pre>greeting = &quot;hi Leila&quot;
+name = greeting[3:]</pre>
+<ul><li>&quot; Leila&quot;</li><li>&quot;Leila&quot;</li><li>&quot;ila&quot;</li></ul>
+<h3>Tính bất biến chuỗi</h3>
+<p>Đối tượng chuỗi bất biến nghĩa là đối tượng chuỗi không thể sửa đổi hoặc thay đổi một khi tạo. Một khi đối tượng chuỗi tạo, nội dung chuỗi không thể thay đổi bằng cách sửa đổi trực tiếp ký tự hoặc phần tử riêng lẻ bên trong chuỗi. Thay vào đó, để thay đổi chuỗi, đối tượng chuỗi mới với thay đổi mong muốn được tạo, để chuỗi gốc không thay đổi.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Chuỗi bất biến</h4>
+<p>Chuỗi bất biến; chương 8, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sửa đổi nội dung chuỗi</h4>
+<ul><li>x = &quot;string&quot; x[0] = &quot;*&quot;</li><li>x = &quot;string&quot; x = &quot;*&quot; + x[1:]</li><li>x = &quot;string&quot; x = &quot;*&quot; + x</li></ul>
+<pre>string_variable = &quot;example&quot;
+string_variable[-1] = &quot;&quot;</pre>
+<ul><li>TypeError</li><li>IndexError</li><li>NameError</li></ul>
+<pre>str = &quot;morning&quot;
+str = str[1]
+print(str)</pre>
+<ul><li>TypeError</li><li>m</li><li>o</li></ul>
+<h3>Thử đi</h3>
+<h4>Thay đổi thông điệp chào</h4>
+<p>Cho chuỗi &quot;Hello my fellow classmates&quot; chứa thông điệp chào, in từ đầu tiên bằng cách lấy đầu chuỗi đến (và bao gồm) ký tự thứ 5. Thay đổi từ đầu tiên trong chuỗi thành &quot;Hi&quot; thay vì &quot;hello&quot; và in thông điệp chào lại.</p>
+<h3>Thử đi</h3>
+<h4>Sửa chuỗi tại vị trí chỉ định</h4>
+<p>Cho biến chuỗi, string_variable, và danh sách chỉ mục, loại bỏ ký tự tại chỉ mục chỉ định và in chuỗi kết quả.</p>
+<pre>    Input:
+    string_variable = &quot;great&quot;
+    indices = [0, 1]</pre>
+<pre>    Prints: 
+    eat</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Ký tự nào tại chỉ mục 1 trong chuỗi &quot;hello&quot;?</li><li>Ký tự tại chỉ mục -2 trong chuỗi &quot;Blue&quot; là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Cách đúng thay thế ký tự đầu tiên trong chuỗi thành ký tự &quot;*&quot; trong chuỗi mới là gì?</li><li>Loại lỗi nào kết quả từ mã sau?</li><li>Đầu ra mã sau là gì?</li></ul></div>
+<div>
+<h2>8.3 Tìm kiếm/kiểm tra chuỗi</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Dùng toán tử in nhận diện chuỗi cho trước có chứa chuỗi con không.</li><li>Gọi phương thức count() đếm số chuỗi con trong chuỗi cho trước.</li><li>Tìm kiếm chuỗi để tìm chuỗi con dùng phương thức find().</li><li>Dùng phương thức index() tìm chỉ mục lần xuất hiện đầu tiên của chuỗi con trong chuỗi cho trước.</li><li>Viết vòng lặp for trên chuỗi dùng toán tử in.</li></ul>
+<h3>Toán tử in</h3>
+<p>Toán tử Boolean in có thể dùng kiểm tra chuỗi có chứa chuỗi khác không. in trả về True nếu chuỗi đầu tiên tồn tại trong chuỗi thứ hai, False ngược lại.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Cụm từ có gì?</h4>
+<p>Cụm từ là gì?; chương 8, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng toán tử in tìm chuỗi con</h4>
+<ul><li>2</li><li>False</li><li>True</li><li>1</li><li>True</li><li>False</li><li>True</li><li>False</li></ul>
+<h3>Vòng lặp for dùng toán tử in</h3>
+<p>Toán tử in có thể dùng lặp qua ký tự trong chuỗi dùng vòng lặp for. Trong mỗi lần lặp vòng lặp for, một ký tự được đọc và sẽ là biến vòng lặp cho lần lặp đó.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>vòng lặp for dùng toán tử in</h4>
+<p>Vòng lặp for dùng toán tử in; chương 8, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng toán tử in bên trong vòng lặp for</h4>
+<pre>for c in &quot;string&quot;:
+  print(c, end = &quot;&quot;)</pre>
+<ul><li>string</li><li>s t r i n g</li><li>s t r i n g</li></ul>
+<pre>count = 0
+for c in &quot;abca&quot;:
+  if c == &quot;a&quot;:
+    count += 1
+print(count)</pre>
+<ul><li>0</li><li>1</li><li>2</li></ul>
+<pre>word = &quot;cab&quot;
+for i in word:
+  if i == &quot;a&quot;:
+    print(&quot;A&quot;, end = &quot;&quot;)
+  if i == &quot;b&quot;:
+    print(&quot;B&quot;, end = &quot;&quot;)
+  if i == &quot;c&quot;:
+    print(&quot;C&quot;, end = &quot;&quot;) </pre>
+<ul><li>cab</li><li>abc</li><li>CAB</li><li>ABC</li></ul>
+<h3>count()</h3>
+<p>Phương thức count() đếm số lần xuất hiện của chuỗi con trong chuỗi cho trước. Nếu chuỗi con cho trước không tồn tại trong chuỗi cho trước, giá trị 0 được trả về.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Đếm số lần xuất hiện của chuỗi con</h4>
+<p>Đếm số lần xuất hiện của chuỗi con; chương 8, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng count() đếm số chuỗi con</h4>
+<ul><li>True</li><li>1</li><li>3</li><li>0</li><li>-1</li><li>False</li><li>1</li><li>2</li><li>3</li></ul>
+<h3>find()</h3>
+<p>Phương thức find() trả về chỉ mục lần xuất hiện đầu tiên của chuỗi con trong chuỗi cho trước. Nếu chuỗi con không tồn tại trong chuỗi cho trước, giá trị -1 được trả về.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tìm chỉ mục đầu tiên của chuỗi con</h4>
+<p>Tìm chỉ mục đầu tiên của chuỗi con; chương 8, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng find() định vị chuỗi con</h4>
+<ul><li>1</li><li>3</li><li>5</li><li>0</li><li>-1</li><li>ValueError</li><li>-1</li><li>0</li><li>ValueError</li></ul>
+<h3>index()</h3>
+<p>Phương thức index() thực hiện tương tự phương thức find() trong đó phương thức trả về chỉ mục lần xuất hiện đầu tiên của chuỗi con trong chuỗi cho trước. Phương thức index() giả định chuỗi con tồn tại trong chuỗi cho trước; ngược lại, ném ValueError.</p>
+<h3>Ví dụ 8.4</h3>
+<h4>Lấy phần phút của thời gian</h4>
+<p>Xét giá trị thời gian cho như phần của chuỗi dùng định dạng &quot;hh:mm&quot; với &quot;hh&quot; biểu diễn giờ và &quot;mm&quot; biểu diễn phút. Để truy xuất chỉ phần phút của chuỗi, mã sau có thể dùng:</p>
+<pre>    time_string = &quot;The time is 12:50&quot;
+    index = time_string.index(&quot;:&quot;)
+    print(time_string[index+1:index+3])</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    50</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng index() định vị chuỗi con</h4>
+<ul><li>3</li><li>4</li><li>-3</li><li>3</li><li>4</li><li>ValueError</li></ul>
+<pre>sentence = &quot;This is a sentence&quot;
+index = sentence.index(&quot; &quot;)
+print(sentence[:index])</pre>
+<ul><li>&quot;This&quot;</li><li>&quot;This &quot;</li><li>&quot;sentence&quot;</li></ul>
+<h3>Thử đi</h3>
+<h4>Tìm mọi khoảng trắng</h4>
+<p>Viết chương trình, cho chuỗi, đếm số ký tự khoảng trắng trong chuỗi. Ngoài ra, in chuỗi cho trước với mọi khoảng trắng loại bỏ.</p>
+<pre>    Input: &quot;This is great&quot;</pre>
+<pre>    Prints:
+    2
+    Thisisgreat</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đầu ra của (&quot;a&quot; in &quot;an umbrella&quot;) là gì?</li><li>Đầu ra của (&quot;ab&quot; in &quot;arbitrary&quot;) là gì?</li><li>Đầu ra của (&quot;&quot; in &quot;string&quot;) là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra của (&quot;aaa&quot;.count(&quot;a&quot;)) là gì?</li><li>Đầu ra của (&quot;weather&quot;.count(&quot;b&quot;)) là gì?</li><li>Đầu ra của (&quot;aaa&quot;.count(&quot;aa&quot;)) là gì?</li><li>Đầu ra của &quot;banana&quot;.find(&quot;a&quot;) là gì?</li><li>Đầu ra của &quot;banana&quot;.find(&quot;c&quot;) là gì?</li><li>Đầu ra của &quot;b&quot;.find(&quot;banana&quot;) là gì?</li><li>Đầu ra của &quot;school&quot;.index(&quot;o&quot;) là gì?</li><li>Đầu ra của &quot;school&quot;.index(&quot;ooo&quot;) là gì?</li><li>Đầu ra mã sau là gì?</li></ul></div>
+<div>
+<h2>8.4 Định dạng chuỗi</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Định dạng mẫu chuỗi dùng đối số đầu vào.</li><li>Dùng format() tạo định dạng số dựa trên mẫu cho trước.</li></ul>
+<h3>Đặc tả định dạng chuỗi</h3>
+<p>Python cung cấp cú pháp thay thế chuỗi định dạng chuỗi với đối số đầu vào. Định dạng chuỗi bao gồm chỉ định quy tắc mẫu chuỗi và sửa đổi chuỗi theo đặc tả định dạng. Ví dụ định dạng chuỗi bao gồm dùng mẫu xây dựng giá trị chuỗi khác nhau và chỉ định quy tắc sửa đổi cho độ dài và căn chỉnh chuỗi.</p>
+<h3>Định dạng chuỗi với trường thay thế</h3>
+<p>Trường thay thế dùng định nghĩa mẫu tạo nhiều giá trị chuỗi tuân thủ định dạng cho trước. Ví dụ dưới đây trình bày hai giá trị chuỗi dùng cùng mẫu đưa yêu cầu đến cá nhân khác nhau học khóa học khác nhau.</p>
+<h3>Ví dụ 8.5</h3>
+<h4>Giá trị chuỗi từ cùng mẫu</h4>
+<pre>    Dear John, I&#x27;d like to take a programming course with Prof. Potter.
+
+    Dear Kishwar, I&#x27;d like to take a math course with Prof. Robinson.</pre>
+<p>Trong ví dụ trên, trường thay thế là 1) tên cá nhân yêu cầu được đưa đến, 2) tiêu đề khóa học, và 3) tên giảng viên. Để tạo mẫu, trường thay thế có thể thêm với {} trình bày chỗ giữ cho đầu vào người dùng. Phương thức format() dùng truyền đầu vào cho trường thay thế trong mẫu chuỗi.</p>
+<h3>Ví dụ 8.6</h3>
+<h4>Định dạng mẫu chuỗi cho yêu cầu đăng ký khóa học</h4>
+<p>Mẫu chuỗi với trường thay thế định nghĩa dưới đây tạo giá trị chuỗi với đối số đầu vào khác nhau. Phương thức format() dùng truyền đầu vào đến mẫu theo cùng thứ tự.</p>
+<pre>    s = &quot;Dear {}, I&#x27;d like to take a {} course with Prof. {}.&quot;
+
+    print(s)
+    print(s.format(&quot;John&quot;, &quot;programming&quot;, &quot;Potter&quot;))
+    print(s.format(&quot;Kishwar&quot;, &quot;math&quot;, &quot;Robinson&quot;))</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    Dear {}, I&#x27;d like to take a {} course with Prof. {}.
+    Dear John, I&#x27;d like to take a programming course with Prof. Potter.
+    Dear Kishwar, I&#x27;d like to take a math course with Prof. Robinson.</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mẫu chuỗi và định dạng</h4>
+<ul><li>Ana</li><li>Hello Ana</li><li>Hello Ana!</li><li>One1</li><li>One:1</li><li>1:One</li><li>one</li><li>two</li><li>onetwothree</li></ul>
+<h3>Trường thay thế có tên</h3>
+<p>Trường thay thế có thể gắn nhãn, gọi là trường thay thế có tên, để dễ truy cập và đọc mã. Ví dụ dưới đây minh họa cách trường thay thế có tên có thể dùng trong mẫu chuỗi.</p>
+<h3>Ví dụ 8.7</h3>
+<h4>Mẫu thời tiết mùa dùng trường thay thế có tên</h4>
+<p>Đối số thay thế có tên là cách thuận tiện gán thẻ tên cho trường thay thế và truyền giá trị liên quan trường thay thế dùng tên tương ứng (thay vì truyền giá trị theo thứ tự).</p>
+<pre>    s = &quot;Weather in {season} is {temperature}.&quot;
+
+    print(s)
+    print(s.format(season = &quot;summer&quot;, temperature = &quot;hot&quot;))
+    print(s.format(season = &quot;winter&quot;, temperature = &quot;cold&quot;))</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    Weather in {season} is {temperature}.
+    Weather in summer is hot.
+    Weather in winter is cold.</pre>
+<h3>Dùng nhiều lần đối số có tên</h3>
+<p>Vì trường thay thế có tên tham chiếu dùng khóa tên, trường thay thế có tên có thể xuất hiện và dùng hơn một lần trong mẫu. Ngoài ra, thứ tự vị trí không cần thiết khi trường thay thế có tên dùng.</p>
+<pre>    s = &quot;Weather in {season} is {temperature}; very very {temperature}.&quot;
+
+    print(s)
+    print(s.format(season = &quot;summer&quot;, temperature = &quot;hot&quot;))
+    print(s.format(temperature = &quot;cold&quot;, season = &quot;winter&quot;))</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    Weather in {season} is {temperature}; very very {temperature}.
+    Weather in summer is hot; very very hot.
+    Weather in winter is cold; very very cold.</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ví dụ trường thay thế có tên</h4>
+<ul><li>Hey name!</li><li>Hey Bengio</li><li>Hey Bengio!</li><li>Hey name!</li><li>KeyError</li><li>Hey Bengio!</li></ul>
+<pre>greeting = &quot;Hi&quot;
+name = &quot;Jess&quot;
+print(&quot;{greeting} {name}&quot;.format(greeting = greeting, name = name))</pre>
+<ul><li>greeting name</li><li>Hi Jess</li><li>Jess Hi</li></ul>
+<h3>Trường thay thế đánh số</h3>
+<p>Phương thức format() chuỗi của Python có thể dùng thứ tự vị trí khớp đối số đánh số. Trường thay thế dùng thứ tự vị trí của đối số gọi là trường thay thế đánh số. Lập chỉ mục đối số bắt đầu từ 0. Ví dụ: print(&quot;{1}{0}&quot;.format(&quot;Home&quot;, &quot;Welcome&quot;)) xuất giá trị chuỗi &quot;Welcome Home&quot; như đối số đầu tiên. &quot;Home&quot; tại chỉ mục 0, và đối số thứ hai, &quot;Welcome&quot;, tại chỉ mục 1. Thay thế các đối số này theo thứ tự &quot;{1}{0}&quot; tạo chuỗi &quot;Welcome Home&quot;.</p>
+<p>Trường thay thế đánh số có thể dùng giá trị đối số cho nhiều trường thay thế bằng cách dùng cùng chỉ mục đối số. Ví dụ dưới đây minh họa cách đối số dùng cho hơn một trường thay thế đánh số.</p>
+<h3>Ví dụ 8.8</h3>
+<h4>Trường thay thế đánh số xây dựng cụm từ</h4>
+<p>Trường thay thế đánh số dùng trong ví dụ này xây dựng cụm từ như &quot;very very cold&quot; hoặc &quot;very hot&quot;.</p>
+<pre>    template1 = &quot;{0} {0} {1}&quot;
+    template2 = &quot;{0} {1}&quot;
+
+    print(template1.format(&quot;very&quot;, &quot;cold&quot;))
+    print(template2.format(&quot;very&quot;, &quot;hot&quot;))</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    very very cold
+    very hot</pre>
+<h3>Định dạng độ dài và căn chỉnh chuỗi</h3>
+<p>Định dạng độ dài chuỗi có thể cần chuẩn hóa kiểu đầu ra khi nhiều giá trị chuỗi cùng ngữ cảnh đang tạo và in. Ví dụ dưới đây trình bày trường hợp dùng định dạng chuỗi in bảng với cột độ dài tối thiểu và căn chỉnh cụ thể.</p>
+<h3>Ví dụ 8.9</h3>
+<h4>Bảng định dạng danh sách lớp</h4>
+<p>Bảng định dạng danh sách lớp</p>
+<pre>    Student Name              Major          Grade
+    ----------------------------------------------
+    Manoj Sara          Computer Science        A-
+    Gabriel Wang     Electrical Engineering      A
+    Alex Narayanan       Social Sciences        A+</pre>
+<p>Trong ví dụ trên, bảng định dạng thành ba cột. Cột đầu tiên chiếm 15 ký tự và căn trái. Cột thứ hai dùng 25 ký tự và căn giữa, và cột cuối dùng hai ký tự và căn phải. Điều khiển đặc tả định dạng căn chỉnh và độ dài dùng tạo bảng định dạng.</p>
+<p>Độ rộng trường trong đặc tả định dạng chuỗi dùng chỉ định độ dài tối thiểu chuỗi cho trước. Nếu chuỗi ngắn hơn độ dài tối thiểu cho trước, chuỗi sẽ đệm ký tự khoảng trắng. Độ rộng trường bao gồm trong trường đặc tả định dạng dùng số nguyên sau dấu hai chấm. Ví dụ: {name:15} chỉ định độ dài tối thiểu giá trị chuỗi truyền đến trường name là 15.</p>
+<p>Vì độ rộng trường có thể dùng chỉ định độ dài tối thiểu chuỗi, chuỗi có thể đệm ký tự khoảng trắng từ phải, trái hoặc cả hai để căn trái, căn phải và căn giữa, tương ứng. Loại căn chỉnh chuỗi chỉ định dùng ký tự &lt;, &gt; hoặc ^ sau dấu hai chấm khi độ dài trường chỉ định. Ví dụ: {name:^20} chỉ định trường thay thế có tên với độ dài tối thiểu 20 ký tự căn giữa.</p>
+<table><tr><td>Loại Căn chỉnh</td><td>Ký hiệu</td><td>Ví dụ</td><td>Đầu ra</td></tr><tr><td>Căn trái</td><td>&lt;</td><td>template = &quot;{hex:&lt;7}{name:&lt;10}&quot; print(template.format(hex = &quot;#FF0000&quot;, name = &quot;Red&quot;)) print(template.format(hex = &quot;#00FF00&quot;, name = &quot;green&quot;))</td><td>#FF0000Red #00FF00green</td></tr><tr><td>Căn phải</td><td>&gt;</td><td>template = &quot;{hex:&gt;7}{name:&gt;10}&quot; print(template.format(hex = &quot;#FF0000&quot;, name = &quot;Red&quot;)) print(template.format(hex = &quot;#00FF00&quot;, name = &quot;green&quot;))</td><td>#FF0000 Red #00FF00 green</td></tr><tr><td>Căn giữa</td><td>^</td><td>template = &quot;{hex:^7}{name:^10}&quot; print(template.format(hex = &quot;#FF0000&quot;, name = &quot;Red&quot;)) print(template.format(hex = &quot;#00FF00&quot;, name = &quot;green&quot;))</td><td>#FF0000 Red #00FF00 green</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Chỉ định độ rộng trường và căn chỉnh</h4>
+<pre>template = &quot;{name:12}&quot;
+formatted_name = template.format(name = &quot;Alice&quot;)
+print(len(formatted_name))</pre>
+<ul><li>5</li><li>12</li><li>&quot;Alice&quot;</li></ul>
+<pre>template = &quot;{greeting:&gt;6}&quot;
+formatted_greeting = template.format(greeting = &quot;Hello&quot;)
+print(formatted_greeting[0])</pre>
+<ul><li>H</li><li>&quot; Hello&quot;</li><li>Ký tự khoảng trắng</li></ul>
+<pre>template = &quot;{:5}&quot;
+print(template.format(&quot;123456789&quot;))</pre>
+<ul><li>56789</li><li>123456</li><li>123456789</li></ul>
+<h3>Định dạng số</h3>
+<p>Phương thức format() có thể dùng định dạng giá trị số. Giá trị số có thể đệm có độ dài tối thiểu, độ chính xác và ký tự dấu cho trước. Cú pháp sửa đổi giá trị số theo cấu trúc {[index]:[width][.precision][type]}. Trong cú pháp cho trước,</p>
+<ul><li>Trường index tham chiếu chỉ mục đối số.</li><li>Trường width tham chiếu độ dài tối thiểu chuỗi.</li><li>Trường precision tham chiếu độ chính xác dấu phẩy động số cho trước.</li><li>Trường type trình bày loại đầu vào truyền đến phương thức format(). Đầu vào dấu phẩy động và thập phân nhận diện bởi &quot;f&quot; và &quot;d&quot;, tương ứng. Giá trị chuỗi cũng nhận diện bởi &quot;s&quot;.</li></ul>
+<p>Bảng dưới đây tóm tắt tùy chọn định dạng sửa đổi giá trị số.</p>
+<table><tr><td>Ví dụ</td><td>Đầu ra</td><td>Giải thích</td></tr><tr><td>print(&quot;{:.7f}&quot;.format(0.9795))</td><td>0.9795000</td><td>Đặc tả định dạng .7 trình bày đầu ra phải có bảy vị trí thập phân. Đặc tả f là định danh định dạng dấu phẩy động.</td></tr><tr><td>print(&quot;{:.3f}&quot;.format(12))</td><td>12.000</td><td>Đặc tả định dạng .3 trình bày đầu ra phải có ba vị trí thập phân. Đặc tả f là định danh định dạng dấu phẩy động.</td></tr><tr><td>print(&quot;{:+.2f}&quot;.format(4))</td><td>+4.00</td><td>Đặc tả định dạng .2 trình bày đầu ra phải có hai vị trí thập phân. Đặc tả f là định danh định dạng dấu phẩy động. Dấu + trước đặc tả độ chính xác thêm ký tự dấu vào đầu ra.</td></tr><tr><td>print(&quot;{:0&gt;5d}&quot;.format(5))</td><td>00005</td><td>Đặc tả định dạng 0&gt;5 định nghĩa trường độ rộng là 5, và do đó đầu ra phải có độ dài tối thiểu 5. Và, nếu số có ít hơn năm chữ số, số phải đệm 0 từ phía trái. Đặc tả d là định danh định dạng số thập phân.</td></tr><tr><td>print(&quot;{:.3s}&quot;.format(&quot;12.50&quot;))</td><td>12.</td><td>Đặc tả định dạng .3 trình bày đầu ra sẽ có ba ký tự. Đặc tả s là định danh định dạng chuỗi.</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ví dụ định dạng giá trị số</h4>
+<ul><li>3.141592</li><li>3.1</li><li>3.142</li><li>113</li><li>311</li><li>3.000</li><li>123</li><li>+123</li><li>:+123</li></ul>
+<h3>Thử đi</h3>
+<h4>Định dạng danh sách số</h4>
+<p>Cho danh sách số (dấu phẩy động hoặc số nguyên), in số với độ chính xác hai vị trí thập phân và ít nhất sáu ký tự.</p>
+<pre>    Input: [12.5, 2]</pre>
+<pre>    Prints: 012.50
+    
+    002:00</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đầu ra của print(&quot;Hello {}!&quot;.format(&quot;Ana&quot;)) là gì?</li><li>Đầu ra của print(&quot;{}:{}&quot;.format(&quot;One&quot;, &quot;1&quot;)) là gì?</li><li>Đầu ra của print(&quot;{}&quot;.format(&quot;one&quot;, &quot;two&quot;, &quot;three&quot;)) là gì?</li><li>Đầu ra của print(&quot;Hey {name}!&quot;.format(name = &quot;Bengio&quot;)) là gì?</li><li>Đầu ra của print(&quot;Hey {name}!&quot;.format(&quot;Bengio&quot;)) là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra của print(&#x27;{0:.3f}&#x27;.format(3.141592)) là gì?</li><li>Đầu ra của print(&#x27;{:1&gt;3d}&#x27;.format(3)) là gì?</li><li>Đầu ra của print(&#x27;{:+d}&#x27;.format(123)) là gì?</li></ul></div>
+<div>
+<h2>8.5 Tách/nối chuỗi</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Dùng phương thức split() tách chuỗi thành chuỗi con.</li><li>Kết hợp đối tượng trong danh sách thành chuỗi dùng phương thức join().</li></ul>
+<h3>split()</h3>
+<p>Chuỗi trong Python có thể phá thành chuỗi con cho dấu phân cách. Dấu phân cách cũng gọi là dấu tách. Phương thức split(), khi áp dụng chuỗi, tách chuỗi thành chuỗi con bằng cách dùng đối số cho trước làm dấu phân cách. Ví dụ: &quot;1-2&quot;.split(&#x27;-&#x27;) trả về danh sách chuỗi con [&quot;1&quot;, &quot;2&quot;]. Khi không đối số nào cho phương thức split(), ký tự khoảng trắng dùng làm dấu phân cách. Ví dụ: &quot;1\t2\n3 4&quot;.split() trả về [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;].</p>
+<h3>Điểm kiểm tra</h3>
+<h4>split() phá chuỗi thành thẻ</h4>
+<p>split() phá chuỗi thành thẻ; chương 8, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ví dụ dấu phân cách chuỗi và phương thức split()</h4>
+<ul><li>[&quot;1&quot;, &quot;*&quot;, &quot;2&quot;, &quot;*&quot;, &quot;3&quot;, &quot;*&quot;]</li><li>[&quot;1&quot;, &quot;2&#x27;, &quot;3&quot;]</li><li>[1, 2, 3]</li><li>[&quot;a year includes 12 months&quot;]</li><li>[&quot;a&quot;, &quot;year&quot;, &quot;includes&quot;, 12, &quot;months&quot;]</li><li>[&quot;a&quot;, &quot;year&quot;, &quot;includes&quot;, &quot;12&quot;, &quot;months&quot;]</li></ul>
+<pre>s = &quot;&quot;&quot;This
+is a
+test&quot;&quot;&quot;
+
+out = s.split()
+print(out)</pre>
+<ul><li>Lỗi</li><li>[&#x27;This&#x27;, &#x27;is&#x27;, &#x27;a&#x27;, &#x27;test&#x27;]</li><li>&gt;[&#x27;This&#x27;, &#x27;is a&#x27;, &#x27;test&#x27;]</li></ul>
+<h3>join()</h3>
+<p>Phương thức join() là nghịch đảo phương thức split(): danh sách giá trị chuỗi nối cùng nhau tạo một chuỗi đầu ra. Khi nối phần tử chuỗi trong danh sách, dấu phân cách thêm giữa phần tử. Ví dụ: &#x27;,&#x27;.join([&quot;this&quot;, &quot;is&quot;, &quot;great&quot;]) trả về &quot;this,is,great&quot;.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>join() kết hợp thẻ thành một chuỗi</h4>
+<p>join() kết hợp thẻ thành một chuỗi; chương 8, video 8</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Áp dụng phương thức join() trên danh sách giá trị chuỗi</h4>
+<pre>elements = [&#x27;A&#x27;, &#x27;beautiful&#x27;, &#x27;day&#x27;, &#x27;for&#x27;, &#x27;learning&#x27;]
+
+print(&quot;,&quot;.join(elements))</pre>
+<ul><li>&#x27;A beautiful day for learning&#x27;</li><li>[&#x27;A, beautiful, day, for, learning&#x27;]</li><li>&#x27;A,beautiful,day,for,learning&#x27;</li><li>2</li><li>5</li><li>8</li></ul>
+<pre>s = [&quot;1&quot;, &quot;2&quot;]
+out = &quot;&quot;.join(s)</pre>
+<ul><li>12</li><li>&quot;12&quot;</li><li>&quot;1 2&quot;</li></ul>
+<h3>Thử đi</h3>
+<h4>Từ duy nhất và phân cách dấu phẩy</h4>
+<p>Viết chương trình chấp nhận dãy từ phân cách dấu phẩy làm đầu vào, và in từ trong dòng riêng. Ví dụ: Cho chuỗi &quot;happy,smiling,face&quot;, đầu ra sẽ là:</p>
+<pre>    happy
+    smiling
+    face</pre>
+<h3>Thử đi</h3>
+<h4>Đơn hàng bữa trưa</h4>
+<p>Dùng phương thức join() lặp lại đơn hàng người dùng tại nhà hàng, phân cách dấu phẩy. Người dùng sẽ nhập mỗi món ăn trên dòng riêng. Khi đặt hàng xong, người dùng sẽ nhập dòng trống. Đầu ra phụ thuộc số món người dùng đặt:</p>
+<ul><li>Nếu người dùng không nhập gì, chương trình xuất: Bạn đặt không gì.</li><li>Nếu người dùng nhập một món (Ví dụ: trứng), chương trình xuất: Bạn đặt trứng.</li><li>Nếu người dùng nhập hai món (Ví dụ: trứng, giăm bông), chương trình xuất: Bạn đặt trứng và giăm bông.</li><li>Nếu người dùng nhập ba món trở lên (Ví dụ: trứng, giăm bông, bánh mì nướng), chương trình xuất: Bạn đặt trứng, giăm bông, và bánh mì nướng.</li></ul>
+<p>Trong trường hợp chung với ba món trở lên, mỗi món nên phân cách dấu phẩy và khoảng trắng. Từ &quot;và&quot; nên thêm trước món cuối cùng.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đầu ra của print(&quot;1*2*3*&quot;.split(&#x27;*&#x27;)) là gì?</li><li>Đầu ra của print(&quot;a year includes 12 months&quot;.split()) là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Độ dài chuỗi &quot;sss&quot;.join([&quot;1&quot;,&quot;2&quot;]) là gì?</li><li>Giá trị lưu trong biến out là gì?</li></ul></div>
+<div>
+<h2>8.6 Tóm tắt chương</h2>
+<p>Điểm nổi bật từ chương này bao gồm:</p>
+<ul><li>Chuỗi là dãy ký tự.</li><li>Toán tử logic có thể dùng so sánh hai giá trị chuỗi. So sánh chuỗi thực hiện bằng cách so sánh giá trị ASCII tương ứng ký tự theo thứ tự xuất hiện trong chuỗi.</li><li>Lập chỉ mục chuỗi dùng truy cập ký tự hoặc dãy ký tự trong chuỗi.</li><li>Đối tượng chuỗi bất biến.</li><li>Ghép chuỗi.</li></ul>
+<p>Tại điểm này, bạn nên có thể viết chương trình xử lý giá trị chuỗi.</p>
+<table><tr><td>Phương thức</td><td>Mô tả</td></tr><tr><td>len()</td><td>Trả về độ dài chuỗi.</td></tr><tr><td>upper()</td><td>Trả về ký tự hoa.</td></tr><tr><td>lower()</td><td>Trả về ký tự thường.</td></tr><tr><td>count()</td><td>Trả về số chuỗi con cho trước trong chuỗi.</td></tr><tr><td>find()</td><td>Trả về chỉ mục lần xuất hiện đầu tiên chuỗi con cho trước trong chuỗi. Nếu chuỗi con không tồn tại trong chuỗi, -1 được trả về.</td></tr><tr><td>index()</td><td>Trả về chỉ mục lần xuất hiện đầu tiên chuỗi con cho trước trong chuỗi. Nếu chuỗi con không tồn tại trong chuỗi, ValueError được trả về.</td></tr><tr><td>format()</td><td>Dùng tạo chuỗi với mẫu chỉ định dùng đối số.</td></tr><tr><td>join()</td><td>Lấy danh sách giá trị chuỗi và kết hợp giá trị chuỗi thành một chuỗi bằng cách đặt dấu tách cho trước giữa giá trị.</td></tr><tr><td>split()</td><td>Tách chuỗi thành thẻ dựa trên chuỗi tách cho trước. Nếu không chuỗi tách nào cung cấp, ký tự khoảng trắng dùng làm dấu tách.</td></tr><tr><td>Toán tử</td><td>Mô tả</td></tr><tr><td>in</td><td>Kiểm tra chuỗi con có tồn tại trong chuỗi không.</td></tr><tr><td>toán tử in trong vòng lặp for</td><td>for character in string: # thân vòng lặp</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng tham chiếu chương 8.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 9 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 9</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 9</h2><p>py-ch09-9-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1QVVnlbJxUrjmiiz1de4cySNQs032xKDR"></audio><p>py-ch09-9-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1UZ7366BBqkMlr2a63i7xTN8o0trCZsVB"></audio><p>py-ch09-9-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18UCeQabGHIGOLZDhmJf8k5-_RjfzCLgI"></audio><p>py-ch09-9-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1PQC9oQIhwzxaDHuCfwwDpviVmfxSXIZ3"></audio><p>py-ch09-9-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1KN1rAjwHoZTpd7UeQ5oyxoN_SJY3Xsj2"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4ff46b3dcfb4af3404eca414a49ceee99539e641" alt="A photo of a notepad and a pen. The notepad says &quot;Budget&quot; across the top, with a numbered list below&#xE2;&#x80;&#xA6;" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 9.1 ghi công: sửa đổi từ tác phẩm &quot;Budget and Bills&quot; của Alabama Extension/Flickr, Phạm vi công cộng</figcaption></figure>
+<h2>Dàn ý chương</h2>
+<ul><li>9.1 Sửa đổi và lặp danh sách</li><li>9.2 Sắp xếp và đảo ngược danh sách</li><li>9.3 Phép toán danh sách phổ biến</li><li>9.4 Danh sách lồng nhau</li><li>9.5 Hiểu danh sách</li><li>9.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Lập trình viên thường làm việc trên tập hợp dữ liệu. Danh sách là cách hữu ích thu thập phần tử dữ liệu. Danh sách Python cực kỳ linh hoạt, và, không giống chuỗi, nội dung danh sách có thể thay đổi.</p>
+<p>Chương Đối tượng giới thiệu danh sách. Chương này khám phá phép toán có thể thực hiện trên danh sách.</p>
+</div>
+<div>
+<h2>9.1 Sửa đổi và lặp danh sách</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Sửa đổi danh sách dùng phép toán danh sách append(), remove() và pop().</li><li>Tìm kiếm danh sách dùng vòng lặp for.</li></ul>
+<h3>Dùng phép toán danh sách sửa đổi danh sách</h3>
+<p>Phép toán append() dùng thêm phần tử vào cuối danh sách. Trong lập trình, append nghĩa là thêm vào cuối. Phép toán remove() loại bỏ phần tử chỉ định khỏi danh sách. Phép toán pop() loại bỏ mục cuối cùng danh sách.</p>
+<h3>Ví dụ 9.1</h3>
+<h4>Phép toán đơn giản sửa đổi danh sách</h4>
+<p>Mã dưới đây trình bày phép toán đơn giản sửa đổi danh sách.</p>
+<p>Dòng 8 trình bày phép toán append(), dòng 12 trình bày phép toán remove(), và dòng 17 trình bày phép toán pop(). Vì phép toán pop() loại bỏ phần tử cuối cùng, không tham số nào cần thiết.</p>
+<table><tr><td>1</td><td>&quot;&quot;&quot;Operations for adding and removing elements from a list.&quot;&quot;&quot;</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td># Create a list of students working on a project</td></tr><tr><td>4</td><td>student_list = [&quot;Jamie&quot;, &quot;Vicky&quot;, &quot;DeShawn&quot;, &quot;Tae&quot;]</td></tr><tr><td>5</td><td>print(student_list)</td></tr><tr><td>6</td><td></td></tr><tr><td>7</td><td># Another student joins the project. The student must be added to the list.</td></tr><tr><td>8</td><td>student_list.append(&quot;Ming&quot;)</td></tr><tr><td>9</td><td>print(student_list)</td></tr><tr><td>10</td><td></td></tr><tr><td>11</td><td># &quot;Jamie&quot; withdraws from the project. Jamie must be removed from the list.</td></tr><tr><td>12</td><td>student_list.remove(&quot;Jamie&quot;)</td></tr><tr><td>13</td><td>print(student_list)</td></tr><tr><td>14</td><td></td></tr><tr><td>15</td><td># Suppose &quot;Ming&quot; had to be removed from the list.</td></tr><tr><td>16</td><td># A pop() operation can be used since Ming is last in the list.</td></tr><tr><td>17</td><td>student_list.pop()</td></tr><tr><td>18</td><td>print(student_list)</td></tr></table>
+<p>Đầu ra mã trên là:</p>
+<pre>    [&#x27;Jamie&#x27;, &#x27;Vicky&#x27;, &#x27;DeShawn&#x27;, &#x27;Tae&#x27;]
+    [&#x27;Jamie&#x27;, &#x27;Vicky&#x27;, &#x27;DeShawn&#x27;, &#x27;Tae&#x27;, &#x27;Ming&#x27;]
+    [&#x27;Vicky&#x27;, &#x27;DeShawn&#x27;, &#x27;Tae&#x27;, &#x27;Ming&#x27;]
+    [&#x27;Vicky&#x27;, &#x27;DeShawn&#x27;, &#x27;Tae&#x27;]</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sửa đổi danh sách</h4>
+<ul><li>add()</li><li>append()</li><li>pop()</li><li>remove()</li><li>number_list.remove()</li><li>number_list.remove(23)</li><li>chỉ pop()</li><li>chỉ remove()</li><li>pop() hoặc remove()</li></ul>
+<h3>Lặp danh sách</h3>
+<p>Vòng lặp for lặp lại có thể dùng lặp qua danh sách. Ngoài ra, danh sách có thể lặp dùng chỉ mục danh sách với vòng lặp for đếm. Hoạt ảnh dưới đây trình bày cả hai cách lặp danh sách.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Dùng len() lấy độ dài danh sách</h4>
+<p>Dùng len() lấy độ dài danh sách; chương 9, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lặp danh sách</h4>
+<p>Cho câu hỏi sau, xét danh sách:</p>
+<pre>my_list = [2, 3, 5, 7, 9]</pre>
+<ul><li>5</li><li>4</li><li>9</li><li>4</li><li>5</li></ul>
+<pre>for i in range(0, len(my_list), 2):
+  print(my_list[i], end=&#x27; &#x27;)</pre>
+<ul><li>2 5 9</li><li>2 3 5 7 9</li><li>2 5 9</li></ul>
+<h3>Thử đi</h3>
+<h4>Danh sách thể thao</h4>
+<p>Tạo danh sách thể thao chơi trong khuôn viên đại học. Thể thao bao gồm bóng chày, bóng bầu dục, quần vợt và bóng bàn.</p>
+<p>Tiếp theo, thêm bóng chuyền vào danh sách.</p>
+<p>Tiếp theo, loại bỏ &quot;football&quot; khỏi danh sách và thêm &quot;soccer&quot; vào danh sách.</p>
+<p>Trình bày nội dung danh sách sau mỗi sửa đổi.</p>
+<h3>Thử đi</h3>
+<h4>Tìm kiếm đơn giản</h4>
+<p>Viết chương trình in &quot;found!&quot; nếu &quot;soccer&quot; tìm thấy trong danh sách cho trước.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Phép toán nào có thể dùng thêm phần tử vào cuối danh sách?</li><li>Cú pháp đúng loại bỏ phần tử 23 khỏi danh sách tên number_list là gì?</li><li>Phép toán nào có thể dùng loại bỏ phần tử khỏi cuối danh sách?</li><li>Vòng lặp for sau sẽ thực thi bao nhiêu lần?</li><li>Giá trị cuối cùng của i cho vòng lặp for đếm sau là gì?</li><li>Đầu ra mã dưới đây là gì?</li></ul></div>
+<div>
+<h2>9.2 Sắp xếp và đảo ngược danh sách</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Hiểu khái niệm sắp xếp.</li><li>Dùng phương thức sort() và reverse() tích hợp sẵn.</li></ul>
+<h3>Sắp xếp</h3>
+<p>Sắp xếp thứ tự phần tử trong dãy thường hữu ích. Sắp xếp là nhiệm vụ sắp xếp phần tử trong dãy theo thứ tự tăng dần hoặc giảm dần.</p>
+<p>Sắp xếp có thể làm việc trên dữ liệu số hoặc không số. Khi sắp xếp thứ tự văn bản, thứ tự từ điển dùng. Ví dụ: &quot;bat&quot; đến trước &quot;cat&quot; vì &quot;b&quot; đến trước &quot;c&quot;.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Sắp xếp</h4>
+<p>Sắp xếp; chương 9, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sắp xếp</h4>
+<ul><li>25</li><li>-3</li><li>5</li><li>[&quot;bat&quot;, &quot;cat&quot;, &quot;coyote&quot;, &quot;dog&quot;, &quot;wolf&quot;]</li><li>[&quot;wolf&quot;, &quot;coyote&quot;, &quot;dog&quot;, &quot;cat&quot;, &quot;bat&quot;]</li><li>&quot;flask&quot; &lt; &quot;flash&quot;</li><li>&quot;flask&quot; == &quot;flash&quot;</li><li>&quot;flask&quot; &gt; &quot;flash&quot;</li></ul>
+<h3>Dùng sort() và reverse()</h3>
+<p>Python cung cấp phương thức sắp xếp phần tử trong danh sách.</p>
+<ul><li>Phương thức sort() sắp xếp phần tử danh sách theo thứ tự tăng dần. Cho chuỗi, giá trị ASCII dùng và ký tự hoa đến trước ký tự thường, dẫn đến kết quả không mong đợi. Ví dụ: &quot;A&quot; sắp xếp trước &quot;a&quot; theo thứ tự tăng dần nhưng &quot;G&quot; cũng vậy; do đó, &quot;Gail&quot; đến trước &quot;apple&quot;.</li><li>Phương thức reverse() đảo ngược phần tử trong danh sách.</li></ul>
+<h3>Ví dụ 9.2</h3>
+<h4>Sắp xếp và đảo ngược danh sách</h4>
+<pre>    # Setup a list of numbers
+    num_list = [38, 92, 23, 16]
+    print(num_list)
+
+    # Sort the list
+    num_list.sort()
+    print(num_list)
+
+    # Setup a list of words
+    dance_list = [&quot;Stepping&quot;, &quot;Ballet&quot;, &quot;Salsa&quot;, &quot;Kathak&quot;, &quot;Hopak&quot;, &quot;Flamenco&quot;, &quot;Dabke&quot;]
+
+    # Reverse the list
+    dance_list.reverse()
+    print(dance_list)
+
+    # Sort the list
+    dance_list.sort()
+    print(dance_list)</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    [38, 92, 23, 16]
+    [16, 23, 38, 92]
+    [&quot;Dabke&quot;, &quot;Flamenco&quot;, &quot;Hopak&quot;, &quot;Kathak&quot;, &quot;Salsa&quot;, &quot;Ballet&quot;, &quot;Stepping&quot;]
+    [&quot;Ballet&quot;, &quot;Dabke&quot;, &quot;Flamenco&quot;, &quot;Hopak&quot;, &quot;Kathak&quot;, &quot;Salsa&quot;, &quot;Stepping&quot;]</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Phương thức sort() và reverse()</h4>
+<p>Dùng danh sách sau cho câu hỏi dưới đây.</p>
+<pre>board_games = [&quot;go&quot;, &quot;chess&quot;, &quot;scrabble&quot;, &quot;checkers&quot;]</pre>
+<ul><li>sort(board_games)</li><li>board_games.sort()</li><li>board_games.sort(&#x27;ascending&#x27;)</li><li>board_games.reverse()</li><li>reverse(board_games)</li><li>&#x27;go&#x27;</li><li>&#x27;checkers&#x27;</li><li>&#x27;scrabble&#x27;</li></ul>
+<h3>Thử đi</h3>
+<h4>Sắp xếp và đảo ngược</h4>
+<p>Hoàn thành chương trình dưới đây sắp xếp và in số theo thứ tự tăng dần và giảm dần.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Phần tử cuối cùng danh sách sau sẽ là gì nếu sắp xếp thứ tự giảm dần?</li><li>Từ &quot;flask&quot; và &quot;flash&quot; liên quan như thế nào trong Python?</li><li>Cách đúng sắp xếp danh sách board_games thứ tự tăng dần là gì?</li><li>Cách đúng đảo ngược danh sách board_games là gì?</li><li>Phần tử cuối cùng của board_games sau phương thức reverse() áp dụng sẽ là gì?</li></ul></div>
+<div>
+<h2>9.3 Phép toán danh sách phổ biến</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Dùng hàm tích hợp sẵn max(), min() và sum().</li><li>Trình bày cách sao chép danh sách.</li></ul>
+<h3>Dùng phép toán tích hợp sẵn</h3>
+<p>Hàm max() gọi trên danh sách trả về phần tử lớn nhất trong danh sách. Hàm min() gọi trên danh sách trả về phần tử nhỏ nhất trong danh sách. Hàm max() và min() làm việc cho danh sách miễn phần tử bên trong danh sách so sánh được.</p>
+<p>Hàm sum() gọi trên danh sách số trả về tổng mọi phần tử trong danh sách.</p>
+<h3>Ví dụ 9.3</h3>
+<h4>Phép toán danh sách phổ biến</h4>
+<pre>    &quot;&quot;&quot;Common list operations.&quot;&quot;&quot;
+
+    # Set up a list of number
+    snum_list = [28, 92, 17, 3, -5, 999, 1]
+
+    # Set up a list of words
+    city_list = [&quot;New York&quot;, &quot;Missoula&quot;, &quot;Chicago&quot;, &quot;Bozeman&quot;, 
+    &quot;Birmingham&quot;, &quot;Austin&quot;, &quot;Sacramento&quot;]
+
+    # Usage of the max() funtion
+    print(max(num_list))
+
+    # max() function works for strings as well
+    print(max(city_list))
+    
+    # Usage of the min() funtion which also works for strings
+    print(min(num_list))
+
+    print(min(city_list))
+
+    # sum() only works for a list of numbers
+    print(sum(num_list))</pre>
+<p>Đầu ra mã trên là:</p>
+<pre>    999
+    Sacramento
+    -5
+    Austin
+    1135</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Phép toán danh sách</h4>
+<ul><li>min(nums_list)</li><li>nums_list.min()</li><li>minimum(nums_list)</li><li>Coachella</li><li>Austin City Limits</li><li>Giá trị tối thiểu không tồn tại.</li><li>sum() chỉ làm việc cho số nguyên.</li><li>11</li><li>12.4</li></ul>
+<h3>Sao chép danh sách</h3>
+<p>Phương thức copy() dùng tạo bản sao danh sách.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Sao chép danh sách</h4>
+<p>Sao chép danh sách; chương 9, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sao chép danh sách</h4>
+<pre>my_list = [1, 2, 3]
+list2 = my_list
+list2[0] = 13
+print(sum(my_list))</pre>
+<ul><li>6</li><li>13</li><li>18</li></ul>
+<pre>my_list = [1, 2, 3]
+list2 = my_list.copy()
+list2[0] = 13
+print(max(my_list))</pre>
+<ul><li>3</li><li>13</li><li>18</li></ul>
+<pre>my_list = [&quot;Cat&quot;, &quot;Dog&quot;, &quot;Hamster&quot;]
+list2 = my_list
+list2[2] = &quot;Pigeon&quot;
+print(sum(my_list))</pre>
+<ul><li>CatDogPigeon</li><li>Lỗi</li></ul>
+<h3>Thử đi</h3>
+<h4>Sao chép</h4>
+<p>Tạo bản sao word_list gọi là wisdom. Sắp xếp danh sách gọi là wisdom. Tạo câu dùng từ trong mỗi danh sách và in các câu đó (không cần thêm dấu chấm ở cuối câu).</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Cách đúng lấy giá trị tối thiểu danh sách tên nums_list là gì?</li><li>Giá trị tối thiểu danh sách sau là gì?</li><li>Lời gọi hàm trả về giá trị nào? sum([1.2, 2.1, 3.2, 5.9])</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li></ul></div>
+<div>
+<h2>9.4 Danh sách lồng nhau</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Trình bày dùng danh sách của danh sách cấu trúc dữ liệu.</li><li>Trình bày địa chỉ phần tử riêng lẻ dùng lập chỉ mục đa chiều.</li><li>Dùng vòng lặp lồng nhau lặp danh sách của danh sách.</li></ul>
+<h3>Danh sách của danh sách</h3>
+<p>Danh sách có thể tạo từ bất kỳ loại phần tử nào. Phần tử danh sách cũng có thể là danh sách. Ví dụ: [2, [3, 5], 17] là danh sách hợp lệ với danh sách [3, 5] là phần tử tại chỉ mục 1.</p>
+<p>Khi danh sách là phần tử bên trong danh sách lớn hơn, nó gọi là danh sách lồng nhau. Danh sách lồng nhau hữu ích biểu diễn dữ liệu đa chiều. Khi mỗi phần tử danh sách lớn hơn là danh sách nhỏ hơn, danh sách lớn hơn gọi là danh sách của danh sách.</p>
+<p>Ví dụ: Bảng có thể lưu như danh sách của danh sách hai chiều, trong đó mỗi hàng dữ liệu là danh sách trong danh sách của danh sách.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Danh sách của danh sách</h4>
+<p>Danh sách của danh sách; chương 9, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Danh sách</h4>
+<p>Cho mỗi câu hỏi dưới đây, xét ma trận sau:</p>
+<ul><li>[[7, 4, 5], [3, 9, 6], [1, 2, 8]]</li><li>[7, 4, 5 3, 9, 6 1, 2, 8]</li><li>[[7, 3, 1], [4, 9, 2], [1, 2, 8]</li><li>[5]</li><li>[2][1]</li><li>[1][2]</li></ul>
+<pre>  print(matA[0])</pre>
+<ul><li>Lỗi</li><li>7</li><li>[7, 4, 5]</li></ul>
+<h3>Dùng vòng lặp lồng nhau lặp danh sách lồng nhau</h3>
+<p>Cấu trúc vòng lặp lồng nhau có thể dùng lặp danh sách của danh sách. Cho danh sách của danh sách hai chiều, vòng lặp for ngoài có thể dùng cho hàng, và vòng lặp for trong có thể dùng cho cột.</p>
+<h3>Ví dụ 9.4</h3>
+<h4>Lặp danh sách của danh sách</h4>
+<p>Mã dưới đây trình bày cách lặp danh sách của danh sách.</p>
+<p>Vòng lặp ngoài trên dòng 9 đi từng phần tử cho danh sách lớn hơn. Mỗi phần tử trong danh sách lớn hơn là danh sách. Vòng lặp trong trên dòng 10 lặp qua mỗi phần tử trong mỗi danh sách lồng nhau.</p>
+<table><tr><td>1</td><td>&quot;&quot;&quot;Iterating a list-of-lists.&quot;&quot;&quot;</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td># Create a list of numbers</td></tr><tr><td>4</td><td>list1 = [[1, 2, 3],</td></tr><tr><td>5</td><td>[1, 4, 9],</td></tr><tr><td>6</td><td>[1, 8, 27]]</td></tr><tr><td>7</td><td></td></tr><tr><td>8</td><td># Iterating the list-of-lists</td></tr><tr><td>9</td><td>for row in list1:</td></tr><tr><td>10</td><td>for num in row:</td></tr><tr><td>11</td><td>print(num, end=&quot; &quot;)</td></tr><tr><td>12</td><td>print()</td></tr></table>
+<p>Đầu ra mã trên là:</p>
+<pre>    1 2 3
+    1 4 9
+    1 8 27</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lặp danh sách của danh sách</h4>
+<p>Cho mỗi câu hỏi dưới đây, xét danh sách sau:</p>
+<pre>my_list = [[7, 4, 5, 12],
+          [24, 3, 9, 16],
+          [12, 8, 91, -5]]</pre>
+<ul><li>for row in my_list: for elem in row: print(elem)</li><li>for elem in my_list: print(elem)</li><li>for column_index in range(0, len(my_list[0])): for row_index in range (0, len(my_list)): print(my_list[row_index][column_index])</li><li>for row_index in range(0, len(my_list)): for column_index in range (0, len(my_list)): print(my_list[row_index][column_index]) print()</li><li>for row_index in range(0, len(my_list)): for column_index in range (0, len(my_list[0])): print(my_list[row_index][column_index])</li></ul>
+<h3>Thử đi</h3>
+<h4>Nhân ma trận</h4>
+<p>Viết chương trình tính tích nhân ma trận của ma trận matW và matZ dưới đây và in kết quả. Kết quả mong đợi trình bày.</p>
+<p>Trong ma trận kết quả, mỗi phần tử tính theo vị trí phần tử. Kết quả tại vị trí [i][j] tính dùng hàng i từ ma trận đầu tiên, W, và cột j từ ma trận thứ hai, Z.</p>
+<p>Ví dụ:</p>
+<p>result[1][2] = (hàng 1 trong W) nhân (cột 2 trong Z)</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Cách đúng biểu diễn matA trong Python sẽ là gì?</li><li>Chỉ mục đúng cho số 6 trong danh sách trên sẽ là gì?</li><li>Mã nào in mỗi số trong my_list bắt đầu từ 7, rồi 4, và cứ thế kết thúc -5?</li><li>Hàm range() cũng có thể dùng lặp danh sách của danh sách. Mã nào in mỗi số trong my_list bắt đầu từ 7, rồi 4, và cứ thế, kết thúc -5, dùng vòng lặp for đếm?</li></ul></div>
+<div>
+<h2>9.5 Hiểu danh sách</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Cuối mục này bạn sẽ có thể</p>
+<ul><li>Nhận diện thành phần khác nhau câu lệnh hiểu danh sách.</li><li>Triển khai lọc dùng hiểu danh sách.</li></ul>
+<h3>Hiểu danh sách</h3>
+<p>Hiểu danh sách là câu lệnh Python tạo gọn danh sách mới dùng mẫu.</p>
+<p>Dạng chung câu lệnh hiểu danh sách trình bày dưới đây.</p>
+<p>list_name = [expression for loop_variable in iterable]</p>
+<p>list_name tham chiếu tên danh sách mới, có thể bất cứ gì, và for là từ khóa vòng lặp for. Biểu thức định nghĩa cái sẽ thành phần danh sách mới. loop_variable là bộ lặp, và iterable là đối tượng có thể lặp, như danh sách hoặc chuỗi.</p>
+<h3>Ví dụ 9.5</h3>
+<h4>Tạo danh sách mới với hiểu danh sách</h4>
+<p>Hiểu danh sách trình bày dưới đây trong mã thứ hai có cùng hiệu quả vòng lặp for thường trình bày trong mã đầu tiên. Danh sách kết quả là [0, 1, 4, 9, 16, 25, 36, 49, 64, 81] trong cả hai trường hợp.</p>
+<p>Tạo danh sách bình phương dùng vòng lặp for.</p>
+<pre>    # Create an empty List.
+    squares_list = []
+
+    # Add items to a list, as squares of numbers starting at 0 and ending at 9.
+    for i in range(10):
+      squares_list.append(i*i)</pre>
+<p>Tạo danh sách bình phương dùng hiểu danh sách.</p>
+<pre>    square_list = [i*i for i in range(10)]</pre>
+<p>Biểu thức i*i áp dụng cho mỗi giá trị loop_variable i.</p>
+<h3>Ví dụ 9.6</h3>
+<h4>Bài thơ Dr. Seuss</h4>
+<p>Hiểu danh sách có thể dùng tạo danh sách dựa trên danh sách khác. Trong dòng 6, vòng lặp for viết trên danh sách poem_lines.</p>
+<table><tr><td>1</td><td># Create a list of words</td></tr><tr><td>2</td><td>words_list = [&quot;one&quot;, &quot;two&quot;, &quot;red&quot;, &quot;blue&quot;]</td></tr><tr><td>3</td><td></td></tr><tr><td>4</td><td># Use a list comprehension to create a new list called poem_lines</td></tr><tr><td>5</td><td># Inserting the word &quot;fish&quot; attached to each word in words_list</td></tr><tr><td>6</td><td>poem_lines = [w + &quot; fish&quot; for w in words_list]</td></tr><tr><td>7</td><td>for line in poem_lines:</td></tr><tr><td>8</td><td>print(line)</td></tr></table>
+<p>Đầu ra mã trên là:</p>
+<pre>    one fish
+    two fish
+    red fish
+    blue fish</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Hiểu danh sách</h4>
+<ul><li>biểu thức</li><li>loop_variable</li><li>container</li></ul>
+<pre>a_list = [1, 2, 3, 4, 5]
+b_list = [i+2 for i in a_list]</pre>
+<ul><li>[1, 2, 3, 4, 5]</li><li>[0, 1, 2, 3, 4]</li><li>[3, 4, 5, 6, 7]</li></ul>
+<pre>new_list = [i//3 for i in range(1, 15, 3)]</pre>
+<ul><li>[0.3333333333333333, 1.3333333333333333, 2.3333333333333335, 3.3333333333333335, 4.333333333333333]</li><li>[0, 1, 2, 3, 4]</li><li>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]</li></ul>
+<h3>Lọc dùng hiểu danh sách</h3>
+<p>Hiểu danh sách có thể dùng lọc mục từ danh sách cho trước. Điều kiện thêm vào hiểu danh sách.</p>
+<p>list_name = [expression for loop_variable in container if condition]</p>
+<p>Trong hiểu danh sách lọc, phần tử thêm vào list_name chỉ nếu điều kiện thỏa mãn.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Lọc danh sách</h4>
+<p>Lọc danh sách; chương 9, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lọc dùng hiểu danh sách</h4>
+<p>Cho mỗi mã dùng hiểu danh sách, chọn danh sách kết quả đúng trong new_list.</p>
+<pre>my_list = [21, -1, 50, -9, 300, -50, 2]
+
+new_list = [m for m in my_list if m &lt; 0]</pre>
+<ul><li>[21, 50, 300, 2]</li><li>[21, -1, 50, -9, 300, -50, 2]</li><li>[-1, -9, -50]</li></ul>
+<pre>my_string = &quot;This is a home.&quot;
+
+new_list = [i for i in my_string if i in &#x27;aeiou&#x27;]</pre>
+<ul><li>[i, i, a, o, e]</li><li>[&#x27;i&#x27;, &#x27;i&#x27;&#x27;, &#x27;a&#x27;, &#x27;o&#x27;, &#x27;e&#x27;]</li><li>Lỗi</li></ul>
+<pre>new_list = [r for r in range (0, 21, 2) if r%2 != 0]</pre>
+<ul><li>[]</li><li>[21]</li><li>[1, 3, 5, 7, 9, 11, 13, 15, 17, 19]</li></ul>
+<h3>Thử đi</h3>
+<h4>Chọn từ năm chữ cái</h4>
+<p>Viết chương trình tạo danh sách chỉ từ năm chữ cái từ danh sách cho trước và in danh sách mới.</p>
+<h3>Thử đi</h3>
+<h4>Sách bắt đầu bằng &quot;A&quot;</h4>
+<p>Viết chương trình chọn từ bắt đầu bằng &quot;A&quot; trong danh sách cho trước. Đảm bảo danh sách mới sau đó sắp xếp theo thứ tự từ điển. Cuối cùng, in danh sách mới sắp xếp.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Nội dung b_list sau thực thi mã dưới đây sẽ là gì?</li><li>new_list chứa gì sau thực thi câu lệnh dưới đây?</li></ul></div>
+<div>
+<h2>9.6 Tóm tắt chương</h2>
+<p>Điểm nổi bật từ chương này bao gồm:</p>
+<ul><li>Danh sách khả biến và có thể sửa đổi dễ dàng dùng phép toán append(), remove() và pop().</li><li>Danh sách lặp được và có thể lặp dùng bộ lặp hoặc chỉ mục phần tử.</li><li>Phép toán sort() sắp xếp phần tử danh sách theo thứ tự tăng dần nếu mọi phần tử danh sách cùng loại.</li><li>Phép toán reverse() đảo ngược danh sách.</li><li>Phương thức copy() dùng tạo bản sao danh sách.</li><li>Danh sách có hàm tích hợp sẵn tìm giá trị tối đa, tối thiểu và tổng danh sách cho danh sách chỉ giá trị số.</li><li>Danh sách có thể lồng nhau biểu diễn dữ liệu đa chiều.</li><li>Hiểu danh sách là cách gọn tạo danh sách mới, có thể dùng lọc mục từ danh sách hiện có.</li></ul>
+<p>Tại điểm này, bạn nên có thể viết chương trình dùng danh sách.</p>
+<table><tr><td>Hàm</td><td>Mô tả</td></tr><tr><td>append(element)</td><td>Thêm phần tử chỉ định vào cuối danh sách.</td></tr><tr><td>remove(element)</td><td>Loại bỏ phần tử chỉ định khỏi danh sách nếu phần tử tồn tại.</td></tr><tr><td>pop()</td><td>Loại bỏ phần tử cuối cùng danh sách.</td></tr><tr><td>max(list)</td><td>Trả về phần tử tối đa danh sách chỉ định.</td></tr><tr><td>min(list)</td><td>Trả về phần tử tối đa danh sách chỉ định.</td></tr><tr><td>sum(list)</td><td>Trả về tổng danh sách gồm số.</td></tr><tr><td>sort()</td><td>Sắp xếp danh sách phương thức gọi theo thứ tự tăng dần.</td></tr><tr><td>reverse()</td><td>Đảo ngược thứ tự phần tử trong danh sách.</td></tr><tr><td>copy()</td><td>Tạo bản sao hoàn chỉnh danh sách.</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng tham chiếu chương 9.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

@@ -1,0 +1,2330 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 8 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 8</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 8 audio</h2><p>py-ch08-8-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1_RXa9tZbE4VlP3BXO6aq8dxH94RA85FS"></audio><p>py-ch08-8-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=12b0ERG_Uq7QBtV7CRUiEeqExbmw-t-cO"></audio><p>py-ch08-8-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Q9R8xav-yBJ9iPTI9uy8b5gVii6fv5XN"></audio><p>py-ch08-8-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1LfXUajGuO-o6jAI1LgNRJcVDEjLYu14n"></audio><p>py-ch08-8-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Nwj1r0OBF8KYY3wiRrzPRCKs8eMaOdYx"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5d912b63cc00e3da9a6f6423e948f86f26132c33" alt="An image tiles held together with string, with characters written on tiles, reading &quot;Illuminate&quot;" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>8.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Project 366 #65: 050316 A Night On The Tiles", by Pete/Flickr, CC BY 2.0</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>8.1</span>
+    <span> </span>
+    <span>String operations</span>
+  
+</li>
+<li>
+  
+    <span>8.2</span>
+    <span> </span>
+    <span>String slicing</span>
+  
+</li>
+<li>
+  
+    <span>8.3</span>
+    <span> </span>
+    <span>Searching/testing strings</span>
+  
+</li>
+<li>
+  
+    <span>8.4</span>
+    <span> </span>
+    <span>String formatting</span>
+  
+</li>
+<li>
+  
+    <span>8.5</span>
+    <span> </span>
+    <span>Splitting/joining strings</span>
+  
+</li>
+<li>
+  
+    <span>8.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>A <span>string</span> is a sequence of characters. Python provides useful methods for processing string values. In this chapter, string methods will be demonstrated including comparing string values, string slicing, searching, testing, formatting, and modifying.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>8.1</span>
+<span> </span>
+<span>String operations</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Compare strings using logical and membership operators.</li>
+    <li>Use <code>lower()</code> and <code>upper()</code> string methods to convert string values to lowercase and uppercase characters.</li>
+    </ul>
+    </section>
+    
+    <section><h3>String comparison</h3>
+    <p>String values can be compared using logical operators (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) and membership operators (<code><span>in</span></code> and <code><span>not</span> <span>in</span></code>). When comparing two string values, the matching characters in two string values are compared sequentially until a decision is reached. For comparing two characters, ASCII values are used to apply logical operators.</p>
+    <div><table><thead>
+    <tr>
+    <th>Operator</th>
+    <th>Description</th>
+    <th>Example</th>
+    <th>Output</th>
+    <th>Explanation</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code>&gt;</code> or <code>&gt;=</code></p></td>
+    <td>Checks whether the first string value is greater than (or greater than or equal to) the second string value.</td>
+    <td><p><code><span>"c"</span> &gt; <span>"d"</span></code></p></td>
+    <td><p><code><span>False</span></code></p></td>
+    <td><p>When comparing <code><span>"c"</span></code> operand to <code><span>"d"</span></code> operand, the ASCII value for <code><span>"c"</span></code> is smaller than the ASCII value for <code><span>"d"</span></code>. Therefore, <code><span>"c"</span> &lt; <span>"d"</span></code>. The expression <code><span>"c"</span> &gt; <span>"d"</span></code> evaluates to False.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>&lt;</code> or <code>&lt;=</code></p></td>
+    <td>Checks whether the first string value is less than (or less than or equal to) the second string value.</td>
+    <td><p><code><span>"ab"</span> &lt; <span>"ac"</span></code></p></td>
+    <td><p><code><span>True</span></code></p></td>
+    <td><p>When comparing <code><span>"ab"</span></code> operand to <code><span>"ac"</span></code> operand, the first characters are the same, but the second character of <code><span>"ab"</span></code> is less than the second character in <code><span>"ac"</span></code> and as such <code><span>"ab"</span> &lt; <span>"ac"</span></code>.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>==</code></p></td>
+    <td>Checks whether two string values are equal.</td>
+    <td><p><code><span>"aa"</span> == <span>"aa"</span></code></p></td>
+    <td><p><code><span>True</span></code></p></td>
+    <td>Since all characters in the first operand and the second operand are the same, the two string values are equal.</td>
+    </tr>
+    <tr>
+    <td><p><code>!=</code></p></td>
+    <td>Checks whether two string values are not equal.</td>
+    <td><p><code><span>"a"</span> != <span>"b"</span></code></p></td>
+    <td><p><code><span>True</span></code></p></td>
+    <td><p>The two operands contain different string values (<code><span>"a"</span></code> vs. <code><span>"b"</span></code>), and the result of checking whether the two are not the same evaluates to True.</p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>in</span></code></p></td>
+    <td>Checks whether the second operand contains the first operand.</td>
+    <td><p><code><span>"a"</span> <span>in</span> <span>"bc"</span></code></p></td>
+    <td><p><code><span>False</span></code></p></td>
+    <td><p>Since string <code><span>"bc"</span></code> does not contain string <code><span>"a"</span></code>, the output of <code><span>"a"</span> <span>in</span> <span>"bc"</span></code> evaluates to False.</p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>not</span> <span>in</span></code></p></td>
+    <td>Checks whether the second operand does not contain the first operand.</td>
+    <td><p><code><span>"a"</span> <span>not</span> <span>in</span> <span>"bc"</span></code></p></td>
+    <td><p><code><span>True</span></code></p></td>
+    <td><p>Since string <code><span>"bc"</span></code> does not contain string <code><span>"a"</span></code>, the output of <code><span>"a"</span> <span>not</span> <span>in</span> <span>"bc"</span></code> evaluates to True.</p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>8.1</span>
+  <span> </span>
+<span>Comparing string values.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using logical and membership operators to compare string values</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>"aaa"</span> &lt; <span>"aab"</span></code>)?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>"aa"</span> &lt; <span>"a"</span></code>)?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>"aples"</span> <span>in</span> <span>"apples"</span></code>)?</div>
+  <ol>
+            <li>
+                <div><code>undefined</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>lower() and upper()</h3>
+    <p>Python has many useful methods for modifying strings, two of which are <code>lower()</code> and <code>upper()</code> methods. The <span>lower()</span> method returns the converted alphabetical characters to lowercase, and the <span>upper()</span> method returns the converted alphabetical characters to uppercase. Both the <code>lower()</code> and <code>upper()</code> methods do <em>not</em> modify the string.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Converting characters in a string</h4>
+    <p>In the example below, the <code>lower()</code> and <code>upper()</code> string methods are called on the string variable <code>x</code> to convert all characters to lowercase and uppercase, respectively.</p>
+    <pre>    x = <span>"Apples"</span>
+
+    <span># The lower() method converts a string to all lowercase characters</span>
+    print(x.lower())
+
+    <span># The upper() method converts a string to all uppercase characters</span>
+    print(x.upper())</pre>
+    <p>The above code's output is:</p>
+    <pre>    apples
+    APPLES</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using lower() and upper()</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>"aBbA"</span>.lower()</code>?</div>
+  <ol>
+            <li>
+                <div><code>abba</code></div>
+                
+            </li>
+            <li>
+                <div><code>ABBA</code></div>
+                
+            </li>
+            <li>
+                <div><code>abbA</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>"aBbA"</span>.upper()</code>?</div>
+  <ol>
+            <li>
+                <div><code>abba</code></div>
+                
+            </li>
+            <li>
+                <div><code>ABBA</code></div>
+                
+            </li>
+            <li>
+                <div><code>ABbA</code></div>
+                
+            </li>
+            <li>
+                <div><code>aBBA</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>"a"</span>.upper() == <span>"A"</span></code>)?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Number of characters in the string</span>
+</h4>
+    <p>A string variable, <code>s_input</code>, is defined. Use <code>lower()</code> and <code>upper()</code> to convert the string to lowercase and uppercase, and print the results in the output. Also, print the number of characters in the string, including space characters.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/8-1-string-operations">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch8/CodeRunner_08_02_01_Number-of-characters-in-the-string.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>What is my character?</span>
+</h4>
+    <p>Given the string, <code>s_input</code>, which is a one-character string object, if the character is between <code><span>"a"</span></code> and <code><span>"t"</span></code> or <code><span>"A"</span></code> and <code><span>"T"</span></code>, print <code><span>True</span></code>. Otherwise, print <code><span>False</span></code>.<span><br/></span>
+    Hint: You can convert <code>s_input</code> to lowercase and check if <code>s_input</code> is between <code><span>"a"</span></code> and <code><span>"t"</span></code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/8-1-string-operations">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch8/CodeRunner_08_02_02_What-is-my-character_.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>8.2</span>
+<span> </span>
+<span>String slicing</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use string indexing to access characters in the string.</li>
+    <li>Use string slicing to get a substring from a string.</li>
+    <li>Identify immutability characteristics of strings.</li>
+    </ul>
+    </section>
+    
+    <section><h3>String indexing</h3>
+    <p>A string is a type of sequence. A string is made up of a sequence of characters indexed from left to right, starting at 0. For a string variable <code>s</code>, the left-most character is indexed 0 and the right-most character is indexed <code><span>len</span>(s) - <span>1</span></code>. Ex: The length of the string <code><span>"Cloud"</span></code> is 5, so the last index is 4.</p>
+    <p>Negative indexing can also be used to refer to characters from right to left starting at -1. For a string variable <code>s</code>, the left-most character is indexed <code>-<span>len</span>(s)</code> and the right-most character is indexed -1. Ex: The length of the string <code><span>"flower"</span></code> is 6, so the index of the first character with negative indexing is -6.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>String indexing</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/string-indexing">String indexing; ch 8, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Accessing characters in a string using indexing</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which character is at index 1 in the string <code><span>"hello"</span></code>?</div>
+  <ol>
+            <li>
+                <div><code><span>"h"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"e"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"o"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the character at index -2 in the string <code><span>"Blue"</span></code>?</div>
+  <ol>
+            <li>
+                <div><code><span>"e"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"u"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"l"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>word = "chance"
+print(word[-1] == word[5])
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>String slicing</h3>
+    <p><span>String slicing</span> is used when a programmer must get access to a sequence of characters. Here, a string slicing operator can be used. When <code>[a:b]</code> is used with the name of a string variable, a sequence of characters starting from index <code>a</code> (inclusive) up to index <code>b</code> (exclusive) is returned. Both <code>a</code> and <code>b</code> are optional. If <code>a</code> or <code>b</code> are not provided, the default values are 0 and <code><span>len</span>(string)</code>, respectively.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Getting the minutes</h4>
+    <p>Consider a time value is given as <code><span>"hh:mm"</span></code> with <code><span>"hh"</span></code> representing the hour and <code><span>"mm"</span></code> representing the minutes. To retrieve only the string's minutes portion, the following code can be used:</p>
+    <pre>    time_string = <span>"13:46"</span>
+    minutes = time_string[<span>3</span>:<span>5</span>]
+    print(minutes)</pre>
+    <p>The above code's output is:</p>
+    <pre>    46</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.3</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Getting the hour</h4>
+    <p>Consider a time value is given as <code><span>"hh:mm"</span></code> with <code><span>"hh"</span></code> representing the hour and <code><span>"mm"</span></code> representing the minutes. To retrieve only the string's hour portion, the following code can be used:</p>
+    <pre>    time_string = <span>"14:50"</span>
+    hour = time_string[:<span>2</span>]
+    print(hour)</pre>
+    <p>The above code's output is:</p>
+    <pre>    14</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Getting a substring using string slicing</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>a_string = <span>"Hello world"</span>
+print(a_string[<span>2</span>:<span>4</span>])
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>"el"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"ll"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"llo"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>location = <span>"classroom"</span>
+print(location[-<span>3</span>:-<span>1</span>])
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>"ro"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"oo"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"oom"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>greeting = <span>"hi Leila"</span>
+name = greeting[<span>3</span>:]
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>" Leila"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"Leila"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"ila"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>String immutability</h3>
+    <p>String objects are <span>immutable</span> meaning that string objects cannot be modified or changed once created. Once a string object is created, the string's contents cannot be altered by directly modifying individual characters or elements within the string. Instead, to make changes to a string, a new string object with the desired changes is created, leaving the original string unchanged.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Strings are immutable</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/strings-are-immutable">Strings are immutable; ch 8, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Modifying string content</span>
+</h4>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct way of replacing the first character in a string to character "*" in a new string?</div>
+  <ol>
+            <li>
+                <div><pre>x = <span>"string"</span>
+x[<span>0</span>] = <span>"*"</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>x = <span>"string"</span>
+x = <span>"*"</span> + x[<span>1</span>:]
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>x = <span>"string"</span>
+x = <span>"*"</span> + x
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>What type of error will result from the following code?
+<pre>string_variable = <span>"example"</span>
+string_variable[-<span>1</span>] = <span>""</span>
+</pre></div>
+  <ol>
+            <li>
+                <div><code>TypeError</code></div>
+                
+            </li>
+            <li>
+                <div><code>IndexError</code></div>
+                
+            </li>
+            <li>
+                <div><code>NameError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre><span>str</span> = <span>"morning"</span>
+<span>str</span> = <span>str</span>[<span>1</span>]
+print(<span>str</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>TypeError</code></div>
+                
+            </li>
+            <li>
+                <div><code>m</code></div>
+                
+            </li>
+            <li>
+                <div><code>o</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Changing the greeting message</span>
+</h4>
+    <p>Given the string <code>"Hello my fellow
+       classmates"</code> containing a greeting message, print the first word by getting the beginning of the string up to (and including) the 5th character. Change the first word in the string to <code><span>"Hi"</span></code> instead of <code><span>"hello"</span></code> and print the greeting message again.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/8-2-string-slicing">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch8/CodeRunner_08_03_03_Changing-the-greeting-message.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Editing the string at specified locations</span>
+</h4>
+    <p>Given a string variable, <code>string_variable</code>, and a list of indexes, remove characters at the specified indexes and print the resulting string.</p>
+    <pre>    Input:
+    string_variable = <span>"great"</span>
+    indices = [<span>0</span>, <span>1</span>]</pre>
+    <pre>    Prints: 
+    eat</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/8-2-string-slicing">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch8/CodeRunner_08_03_04_Editing-the-string-at-specified-locations.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>8.3</span>
+<span> </span>
+<span>Searching/testing strings</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use the <code><span>in</span></code> operator to identify whether a given string contains a substring.</li>
+    <li>Call the <code>count()</code> method to count the number of substrings in a given string.</li>
+    <li>Search a string to find a substring using the <code>find()</code> method.</li>
+    <li>Use the <code>index()</code> method to find the index of the first occurrence of a substring in a given string.</li>
+    <li>Write a for loop on strings using in operator.</li>
+    </ul>
+    </section>
+    
+    <section><h3>in operator</h3>
+    <p>The <span>in</span> Boolean operator can be used to check if a string contains another string. <code><span>in</span></code> returns <code><span>True</span></code> if the first string exists in the second string, <code><span>False</span></code> otherwise.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>What is in the phrase?</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/what-in-phrase">What is the phrase?; ch 8, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using in operator to find substrings</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>"a"</span> <span>in</span> <span>"an umbrella"</span></code>)? </div>
+  <ol>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>"ab"</span> <span>in</span> <span>"arbitrary"</span></code>)?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>""</span> <span>in</span> <span>"string"</span></code>)?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>For loop using in operator</h3>
+    <p>The <code><span>in</span></code> operator can be used to iterate over characters in a string using a <code><span>for</span></code> loop. In each <code><span>for</span></code> loop iteration, one character is read and will be the loop variable for that iteration.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>for loop using in operator</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/for-loop-in-operator">For loop using in operator; ch 8, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using in operator within for loop</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre><span>for</span> c <span>in</span> <span>"string"</span>:
+  print(c, end = <span>""</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><pre>string</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>s
+t
+r
+i
+n
+g</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>s t r i n g</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>count = <span>0</span>
+<span>for</span> c <span>in</span> <span>"abca"</span>:
+  <span>if</span> c == <span>"a"</span>:
+    count += <span>1</span>
+print(count)</pre></div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>word = <span>"cab"</span>
+<span>for</span> i <span>in</span> word:
+  <span>if</span> i == <span>"a"</span>:
+    print(<span>"A"</span>, end = <span>""</span>)
+  <span>if</span> i == <span>"b"</span>:
+    print(<span>"B"</span>, end = <span>""</span>)
+  <span>if</span> i == <span>"c"</span>:
+    print(<span>"C"</span>, end = <span>""</span>) </pre></div>
+  <ol>
+            <li>
+                <div><code>cab</code></div>
+                
+            </li>
+            <li>
+                <div><code>abc</code></div>
+                
+            </li>
+            <li>
+                <div><code>CAB</code></div>
+                
+            </li>
+            <li>
+                <div><code>ABC</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>count()</h3>
+    <p>The <span>count()</span> method counts the number of occurrences of a substring in a given string. If the given substring does not exist in the given string, the value <code><span>0</span></code> is returned.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Counting the number of occurrences of a substring</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/counting-substrings">Counting the number of occurrences of a substring; ch 8, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using count() to count the number of substrings</span>
+</h4>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code>aaa<span>".count("</span>a<span>")</span></code>)?</div>
+  <ol>
+            <li>
+                <div><code><span>True</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>"weather"</span>.count(<span>"b"</span>)</code>)?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>-<span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>False</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of (<code><span>"aaa"</span>.count(<span>"aa"</span>)</code>)?</div>
+  <ol>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>find()</h3>
+    <p>The <span>find()</span> method returns the index of the first occurrence of a substring in a given string. If the substring does not exist in the given string, the value of <code>-<span>1</span></code> is returned.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Finding the first index of a substring</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/finding-substring-index">Finding the first index of a substring; ch 8, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using find() to locate a substring</span>
+</h4>
+    <div>
+    <div>10<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>"banana"</span>.find(<span>"a"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>11<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>"banana"</span>.find(<span>"c"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>-<span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>12<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>"b"</span>.find(<span>"banana"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code>-<span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>index()</h3>
+    <p>The <span>index()</span> method performs similarly to the <code>find()</code> method in which the method returns the index of the first occurrence of a substring in a given string. The <code>index()</code> method assumes that the substring exists in the given string; otherwise, throws a <code>ValueError</code>.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.4</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Getting the time's minute portion</h4>
+    <p>Consider a time value is given as part of a string using the format of <code><span>"hh:mm"</span></code> with <code><span>"hh"</span></code> representing the hour and <code><span>"mm"</span></code> representing the minutes. To retrieve only the string's minute portion, the following code can be used:</p>
+    <pre>    time_string = <span>"The time is 12:50"</span>
+    index = time_string.index(<span>":"</span>)
+    print(time_string[index+<span>1</span>:index+<span>3</span>])</pre>
+    <p>The above code's output is:</p>
+    <pre>    50</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using index() to locate a substring</span>
+</h4>
+    <div>
+    <div>13<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>"school"</span>.index(<span>"o"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>-<span>3</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>14<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code><span>"school"</span>.index(<span>"ooo"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>15<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>sentence = <span>"This is a sentence"</span>
+index = sentence.index(<span>" "</span>)
+print(sentence[:index])
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>"This"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"This "</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"sentence"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Finding all spaces</span>
+</h4>
+    <p>Write a program that, given a string, counts the number of space characters in the string. Also, print the given string with all spaces removed.</p>
+    <pre>    Input: "This is great"</pre>
+    <pre>    Prints:
+    2
+    Thisisgreat</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/8-3-searching-testing-strings">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch8/CodeRunner_08_04_05_Finding-all-spaces.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>8.4</span>
+<span> </span>
+<span>String formatting</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Format a string template using input arguments.</li>
+    <li>Use <code><span>format</span>()</code> to generate numerical formats based on a given template.</li>
+    </ul>
+    </section>
+    
+    <section><h3>String format specification</h3>
+    <p>Python provides string substitutions syntax for formatting strings with input arguments. <span>Formatting string</span> includes specifying string pattern rules and modifying the string according to the formatting specification. Examples of formatting strings include using patterns for building different string values and specifying modification rules for the string's length and alignment.</p>
+    </section>
+    
+    <section><h3>String formatting with replacement fields</h3>
+    <p><span>Replacement fields</span> are used to define a pattern for creating multiple string values that comply with a given format. The example below shows two string values that use the same template for making requests to different individuals for taking different courses.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.5</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>String values from the same template</h4>
+    <pre>    Dear John, I'd like to take a programming course with Prof. Potter.
+
+    Dear Kishwar, I'd like to take a math course with Prof. Robinson.</pre>
+    </div></section></div>
+
+    <p>In the example above, replacement fields are 1) the name of the individual the request is being made to, 2) title of the course, and 3) the name of the instructor. To create a template, replacement fields can be added with <code>{}</code> to show a placeholder for user input. The <span>format()</span> method is used to pass inputs for replacement fields in a string template.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.6</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>String template formatting for course enrollment requests</h4>
+    <p>A string template with replacement fields is defined below to create string values with different input arguments. The <code><span>format</span>()</code> method is used to pass inputs to the template in the same order.</p>
+    <pre>    s = <span>"Dear {}, I'd like to take a {} course with Prof. {}."</span>
+
+    print(s)
+    print(s.<span>format</span>(<span>"John"</span>, <span>"programming"</span>, <span>"Potter"</span>))
+    print(s.<span>format</span>(<span>"Kishwar"</span>, <span>"math"</span>, <span>"Robinson"</span>))</pre>
+    <p>The above code's output is:</p>
+    <pre>    Dear {}, I'd like to take a {} course with Prof. {}.
+    Dear John, I'd like to take a programming course with Prof. Potter.
+    Dear Kishwar, I'd like to take a math course with Prof. Robinson.</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>String template and formatting</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>"Hello {}!"</span>.<span>format</span>(<span>"Ana"</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code>Ana</code></div>
+                
+            </li>
+            <li>
+                <div><code>Hello Ana</code></div>
+                
+            </li>
+            <li>
+                <div><code>Hello Ana!</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>"{}:{}"</span>.<span>format</span>(<span>"One"</span>, <span>"1"</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code>One1</code></div>
+                
+            </li>
+            <li>
+                <div><code>One:<span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span>:One</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>"{}"</span>.<span>format</span>(<span>"one"</span>, <span>"two"</span>, <span>"three"</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code>one</code></div>
+                
+            </li>
+            <li>
+                <div><code>two</code></div>
+                
+            </li>
+            <li>
+                <div><code>onetwothree</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Named replacement fields</h3>
+    <p>Replacement fields can be tagged with a label, called <span>named replacement fields</span>, for ease of access and code readability. The example below illustrates how named replacement fields can be used in string templates.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.7</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Season weather template using named replacement fields</h4>
+    <p>A named replacement argument is a convenient way of assigning name tags to replacement fields and passing values associated with replacement fields using corresponding names (instead of passing values in order).</p>
+    <pre>    s = <span>"Weather in {season} is {temperature}."</span>
+
+    print(s)
+    print(s.<span>format</span>(season = <span>"summer"</span>, temperature = <span>"hot"</span>))
+    print(s.<span>format</span>(season = <span>"winter"</span>, temperature = <span>"cold"</span>))</pre>
+    <p>The above code's output is:</p>
+    <pre>    Weather in {season} is {temperature}.
+    Weather in summer is hot.
+    Weather in winter is cold.</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Multiple use of a named argument</span>
+</h3></header><section>
+<div>
+    <p>Since named replacement fields are referred to using a name key, a named replacement field can appear and be used more than once in the template. Also, positional ordering is not necessary when named replacement fields are used.</p>
+    <pre>    s = <span>"Weather in {season} is {temperature}; very very {temperature}."</span>
+
+    print(s)
+    print(s.<span>format</span>(season = <span>"summer"</span>, temperature = <span>"hot"</span>))
+    print(s.<span>format</span>(temperature = <span>"cold"</span>, season = <span>"winter"</span>))</pre>
+    <p>The above code's output is:</p>
+    <pre>    Weather in {season} is {temperature}; very very {temperature}.
+    Weather in summer is hot; very very hot.
+    Weather in winter is cold; very very cold.</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Named replacement field examples</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>"Hey {name}!"</span>.<span>format</span>(name = <span>"Bengio"</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code>Hey name!</code></div>
+                
+            </li>
+            <li>
+                <div><code>Hey Bengio</code></div>
+                
+            </li>
+            <li>
+                <div><code>Hey Bengio!</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>"Hey {name}!"</span>.<span>format</span>(<span>"Bengio"</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code>Hey name!</code></div>
+                
+            </li>
+            <li>
+                <div><code>KeyError</code></div>
+                
+            </li>
+            <li>
+                <div><code>Hey Bengio!</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>greeting = <span>"Hi"</span>
+name = <span>"Jess"</span>
+print(<span>"{greeting} {name}"</span>.<span>format</span>(greeting = greeting, name = name))
+</pre></div>
+  <ol>
+            <li>
+                <div><code>greeting name</code></div>
+                
+            </li>
+            <li>
+                <div><code>Hi Jess</code></div>
+                
+            </li>
+            <li>
+                <div><code>Jess Hi</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Numbered replacement fields</h3>
+    <p>Python's string <code><span>format</span>()</code> method can use positional ordering to match the numbered arguments. The replacement fields that use the positional ordering of arguments are called <span>numbered replacement fields</span>. The indexing of the arguments starts from 0. Ex: <code>print(<span>"{1}{0}"</span>.<span>format</span>(<span>"Home"</span>, <span>"Welcome"</span>))</code> outputs the string value <code><span>"Welcome Home"</span></code> as the first argument. <code><span>"Home"</span></code> is at index 0, and the second argument, <code><span>"Welcome"</span></code>, is at index 1. Replacing these arguments in the order of <code><span>"{1}{0}"</span></code> creates the string <code><span>"Welcome Home"</span></code>.</p>
+    <p>Numbered replacement fields can use argument's values for multiple replacement fields by using the same argument index. The example below illustrates how an argument is used for more than one numbered replacement field.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.8</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Numbered replacement field to build a phrase</h4>
+    <p>Numbered replacement fields are used in this example to build phrases like <code><span>"very very cold"</span></code> or <code><span>"very hot"</span></code>.</p>
+    <pre>    template1 = <span>"{0} {0} {1}"</span>
+    template2 = <span>"{0} {1}"</span>
+
+    print(template1.<span>format</span>(<span>"very"</span>, <span>"cold"</span>))
+    print(template2.<span>format</span>(<span>"very"</span>, <span>"hot"</span>))</pre>
+    <p>The above code's output is:</p>
+    <pre>    very very cold
+    very hot</pre>
+    </div></section></div>
+    </section>
+    
+    <section><h3>String length and alignment formatting</h3>
+    <p>Formatting the string length may be needed for standardizing the output style when multiple string values of the same context are being created and printed. The example below shows a use case of string formatting in printing a table with minimum-length columns and specific alignment.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>8.9</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>A formatted table of a class roster</h4>
+    <p>A formatted table of a class roster</p>
+    <pre>    Student Name              Major          Grade
+    ----------------------------------------------
+    Manoj Sara          Computer Science        A-
+    Gabriel Wang     Electrical Engineering      A
+    Alex Narayanan       Social Sciences        A+</pre>
+    </div></section></div>
+
+    <p>In the example above, the table is formatted into three columns. The first column takes up 15 characters and is left-aligned. The second column uses 25 characters and is center-aligned, and the last column uses two characters and is right aligned. Alignment and length format specifications controls are used to create the formatted table.</p>
+    <p>The field width in string format specification is used to specify the minimum length of the given string. If the string is shorter than the given minimum length, the string will be padded by space characters. A <span>field width</span> is included in the format specification field using an integer after a colon. Ex: <code>{name:<span>15</span>}</code> specifies that the minimum length of the string values that are passed to the <code>name</code> field is 15.</p>
+    <p>Since the field width can be used to specify the minimum length of a string, the string can be padded with space characters from right, left, or both to be left-aligned, right-aligned, and centered, respectively. The <span>string alignment type</span> is specified using <code>&lt;</code>, <code>&gt;</code>, or <code>^</code>characters after the colon when field length is specified. Ex: <code>{name:^<span>20</span>}</code> specifies a named replacement field with the minimum length of 20 characters that is center-aligned.</p>
+    <div><table><thead>
+    <tr>
+    <th>Alignment Type</th>
+    <th>Symbol</th>
+    <th>Example</th>
+    <th>Output</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>Left-aligned</td>
+    <td><p><code>&lt;</code></p></td>
+    <td><p><code>
+    template = <span>"{hex:&lt;7}{name:&lt;10}"</span>
+    print(template.<span>format</span>(<span>hex</span> = <span>"#FF0000"</span>, name = <span>"Red"</span>))
+    print(template.<span>format</span>(<span>hex</span> = <span>"#00FF00"</span>, name = <span>"green"</span>))</code></p>
+    </td>
+    <td><p><code>
+    #FF0000Red
+    #00FF00green</code></p></td>
+    </tr>
+    <tr>
+    <td>Right-aligned</td>
+    <td><p><code>&gt;</code></p></td>
+    <td><p><code>
+    template = <span>"{hex:&gt;7}{name:&gt;10}"</span>
+    print(template.<span>format</span>(<span>hex</span> = <span>"#FF0000"</span>, name = <span>"Red"</span>))
+    print(template.<span>format</span>(<span>hex</span> = <span>"#00FF00"</span>, name = <span>"green"</span>))</code></p></td>
+    <td><p><code>
+    #FF0000          Red
+    #00FF00        green</code></p></td>
+    </tr>
+    <tr>
+    <td>Centered</td>
+    <td>^</td>
+    <td><p><code>
+    template = <span>"{hex:^7}{name:^10}"</span>
+    print(template.<span>format</span>(<span>hex</span> = <span>"#FF0000"</span>, name = <span>"Red"</span>))
+    print(template.<span>format</span>(<span>hex</span> = <span>"#00FF00"</span>, name = <span>"green"</span>))</code></p></td>
+    <td><p><code>
+    #FF0000   Red
+    #00FF00  green</code></p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>8.2</span>
+  <span> </span>
+<span>String alignment formatting.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Specifying field width and alignment</span>
+</h4>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>template = <span>"{name:12}"</span>
+formatted_name = template.<span>format</span>(name = <span>"Alice"</span>)
+print(<span>len</span>(formatted_name))
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>12</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"Alice"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>template = <span>"{greeting:&gt;6}"</span>
+formatted_greeting = template.<span>format</span>(greeting = <span>"Hello"</span>)
+print(formatted_greeting[<span>0</span>])
+</pre></div>
+  <ol>
+            <li>
+                <div><code>H</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>" Hello"</span></code></div>
+                
+            </li>
+            <li>
+                <div>Space character</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>template = <span>"{:5}"</span>
+print(template.<span>format</span>(<span>"123456789"</span>))
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>56789</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>123456</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>123456789</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Formatting numbers</h3>
+    <p>The <code><span>format</span>()</code> method can be used to format numerical values. Numerical values can be padded to have a given minimum length, precision, and sign character. The syntax for modifying numeric values follows the <code>{[index]:[width][.precision][<span>type</span>]}</code> structure. In the given syntax,</p>
+    <ul>
+    <li>The <code>index</code> field refers to the index of the argument.</li>
+    <li>The <code>width</code> field refers to the minimum length of the string.</li>
+    <li>The <code>precision</code> field refers to the floating-point precision of the given number.</li>
+    <li>The <code><span>type</span></code> field shows the type of the input that is passed to the <code><span>format</span>()</code> method. Floating-point and decimal inputs are identified by <code><span>"f"</span></code> and <code><span>"d"</span></code>, respectively. String values are also identified by <code><span>"s"</span></code>.</li>
+    </ul>
+    <p>The table below summarizes formatting options for modifying numeric values.</p>
+    <div><table><thead>
+    <tr>
+    <th>Example</th>
+    <th>Output</th>
+    <th>Explanation</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code>print(<span>"{:.7f}"</span>.<span>format</span>(<span>0.9795</span>))</code></p></td>
+    <td><p><code><span>0.9795000</span></code></p></td>
+    <td><p>The format specification <code><span>.7</span></code> shows the output must have seven decimal places. The <code>f</code> specification is an identifier of floating-point formatting.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>print(<span>"{:.3f}"</span>.<span>format</span>(<span>12</span>))</code></p></td>
+    <td><p><code><span>12.000</span></code></p></td>
+    <td><p>The format specification <code><span>.3</span></code> shows the output must have three decimal places. The <code>f</code> specification is an identifier of floating-point formatting.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>print(<span>"{:+.2f}"</span>.<span>format</span>(<span>4</span>))</code></p></td>
+    <td><p><code>+<span>4.00</span></code></p></td>
+    <td><p>The format specification <code><span>.2</span></code> shows the output must have two decimal places. The <code>f</code> specification is an identifier of floating-point formatting. The <code>+</code> sign before the precision specification adds a sign character to the output.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>print(<span>"{:0&gt;5d}"</span>.<span>format</span>(<span>5</span>))</code></p></td>
+    <td><p><code>00005</code></p></td>
+    <td><p>The format specification <code><span>0</span>&gt;<span>5</span></code> defines the width field as 5, and thus the output must have a minimum length of 5. And, if the number has fewer than five digits, the number must be padded with 0's from the left side. The <code>d</code> specification is an identifier of a decimal number formatting.</p></td>
+    </tr>
+    <tr>
+    <td><p><code>print(<span>"{:.3s}"</span>.<span>format</span>(<span>"12.50"</span>))</code></p></td>
+    <td><p><code><span>12.</span></code></p></td>
+    <td><p>The format specification <code><span>.3</span></code> shows the output will have three characters. The <code>s</code> specification is an identifier of string formatting.</p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>8.3</span>
+  <span> </span>
+<span>Numerical formatting options.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Numeric value formatting examples</span>
+</h4>
+    <div>
+    <div>10<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>'{0:.3f}'</span>.<span>format</span>(<span>3.141592</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>3.141592</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3.1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3.142</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>11<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>'{:1&gt;3d}'</span>.<span>format</span>(<span>3</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>113</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>311</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3.000</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>12<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>'{:+d}'</span>.<span>format</span>(<span>123</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>123</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>+<span>123</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>:+<span>123</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Formatting a list of numbers</span>
+</h4>
+    <p>Given a list of numbers (floating-point or integer), print numbers with two decimal place precision and at least six characters.</p>
+    <pre>    Input: [12.5, 2]</pre>
+    <pre>    Prints: 012.50
+    
+    002:00</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/8-4-string-formatting">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch8/CodeRunner_08_05_06_Formatting-a-list-of-numbers.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>8.5</span>
+<span> </span>
+<span>Splitting/joining strings</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use the <code>split()</code> method to split a string into substrings.</li>
+    <li>Combine objects in a list into a string using <code>join()</code> method.</li>
+    </ul>
+    </section>
+    
+    <section><h3>split()</h3>
+    <p>A string in Python can be broken into substrings given a <span>delimiter</span>. A delimiter is also referred to as a separator. The <span>split()</span> method, when applied to a string, splits the string into substrings by using the given argument as a delimiter. Ex: <code><span>"1-2"</span>.split(<span>'-'</span>)</code> returns a list of substrings <code>[<span>"1"</span>, <span>"2"</span>]</code>. When no arguments are given to the <code>split()</code> method, blank space characters are used as delimiters. Ex: <code><span>"1\t2\n3 4"</span>.split()</code> returns <code>[<span>"1"</span>, <span>"2"</span>, <span>"3"</span>, <span>"4"</span>]</code>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>split() for breaking down the string into tokens</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/split-function">split() for breaking down the string into tokens; ch 8, video 7</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Examples of string delimiters and split() method</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>"1*2*3*"</span>.split(<span>'*'</span>))</code>?</div>
+  <ol>
+            <li>
+                <div><code>[<span>"1"</span>, <span>"*"</span>, <span>"2"</span>, <span>"*"</span>, <span>"3"</span>, <span>"*"</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>"1"</span>, <span>"2', "</span><span>3</span><span>"]</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>1</span>, <span>2</span>, <span>3</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(<span>"a year includes 12 months"</span>.split())</code>?</div>
+  <ol>
+            <li>
+                <div><code>[<span>"a year includes 12 months"</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>"a"</span>, <span>"year"</span>, <span>"includes"</span>, <span>12</span>, <span>"months"</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>"a"</span>, <span>"year"</span>, <span>"includes"</span>, <span>"12"</span>, <span>"months"</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>s = <span>"""This
+is a
+test"""</span>
+
+out = s.split()
+print(out)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>'This'</span>, <span>'is'</span>, <span>'a'</span>, <span>'test'</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>&gt;[<span>'This'</span>, <span>'is a'</span>, <span>'test'</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>join()</h3>
+    <p>The <span>join()</span> method is the inverse of the <code>split()</code> method: a list of string values are concatenated together to form one output string. When joining string elements in the list, the delimiter is added in-between elements. Ex: <code><span>','</span>.join([<span>"this"</span>, <span>"is"</span>, <span>"great"</span>])</code> returns <code><span>"this,is,great"</span></code>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>join() for combining tokens into one string</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/join-function">join() for combing tokens into one string; ch 8, video 8</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Applying join() method on list of string values</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>elements = [<span>'A'</span>, <span>'beautiful'</span>, <span>'day'</span>, <span>'for'</span>, <span>'learning'</span>]
+
+print(<span>","</span>.join(elements))
+</pre></div>
+  <ol>
+            <li>
+                <div><code><span>'A beautiful day for learning'</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>[<span>'A, beautiful, day, for, learning'</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>'A,beautiful,day,for,learning'</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the length of the string <code><span>"sss"</span>.join([<span>"1"</span>,<span>"2"</span>])</code>?</div>
+  <ol>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            <li>
+                <div>8</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value stored in the variable <code>out</code>?
+<pre>s = [<span>"1"</span>, <span>"2"</span>]
+out = <span>""</span>.join(s)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span>12</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"12"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"1 2"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Unique and comma-separated words</span>
+</h4>
+    <p>Write a program that accepts a comma-separated sequence of words as input, and prints words in separate lines. Ex: Given the string <code><span>"happy,smiling,face"</span></code>, the output would be:</p>
+    <pre>    happy
+    smiling
+    face</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/8-5-splitting-joining-strings">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch8/CodeRunner_08_06_07_Unique-and-comma-separated-words.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Lunch order</span>
+</h4>
+    <p>Use the <code>join()</code> method to repeat back a user's order at a restaurant, separated by commas. The user will input each food item on a separate line. When finished ordering, the user will enter a blank line. The output depends on how many items the user orders:</p>
+    <ul>
+    <li>If the user inputs nothing, the program outputs:<span><br/></span>
+    <code>You ordered nothing</code>.</li>
+    <li>If the user inputs one item (Ex: eggs), the program outputs:<span><br/></span>
+    <code>You ordered eggs</code>.</li>
+    <li>If the user inputs two items (Ex: eggs, ham), the program outputs:<span><br/></span>
+    <code>You ordered eggs <span>and</span> ham</code>.</li>
+    <li>If the user inputs three or more items (Ex: eggs, ham, toast), the program outputs:<span><br/></span>
+    <code>You ordered eggs, ham, <span>and</span> toast</code>.</li>
+    </ul>
+    <p>In the general case with three or more items, each item should be separated by a comma and a space. The word "and" should be added before the last item.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/8-5-splitting-joining-strings">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch8/CodeRunner_08_06_08_Lunch-order.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>8.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <p>Highlights from this chapter include:</p>
+    
+    <ul>
+    <li>A string is a sequence of characters.</li>
+    <li>Logical operators can be used to compare two string values. String comparison is done by comparing corresponding ASCII values of characters in the order of appearance in the string.</li>
+    <li>String indexing is used to access a character or a sequence of characters in the string.</li>
+    <li>String objects are immutable.</li>
+    <li>String splicing.</li>
+    </ul>
+    
+    <p>At this point, you should be able to write programs dealing with string values.</p>
+    
+    <div><table><thead>
+    <tr>
+    <th>Method</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code><span>len</span>()</code></p></td>
+    <td>Returns the string length.</td>
+    </tr>
+    <tr>
+    <td><p><code>upper()</code></p></td>
+    <td>Returns uppercase characters.</td>
+    </tr>
+    <tr>
+    <td><p><code>lower()</code></p></td>
+    <td>Returns lowercase characters.</td>
+    </tr>
+    <tr>
+    <td><p><code>count()</code></p></td>
+    <td>Returns the number of a given substring in a string.</td>
+    </tr>
+    <tr>
+    <td><p><code>find()</code></p></td>
+    <td>Returns the index of the first occurrence of a given substring in a string. If the substring does not exist in the string, -1 is returned.</td>
+    </tr>
+    <tr>
+    <td><p><code>index()</code></p></td>
+    <td><p>Returns the index of the first occurrence of a given substring in a string. If the substring does not exist in the string, a <code>ValueError</code> is returned.</p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>format</span>()</code></p></td>
+    <td>Used to create strings with specified patterns using arguments.</td>
+    </tr>
+    <tr>
+    <td><p><code>join()</code></p></td>
+    <td>Takes a list of string values and combines string values into one string by placing a given separator between values.</td>
+    </tr>
+    <tr>
+    <td><p><code>split()</code></p></td>
+    <td>Separates a string into tokens based on a given separator string. If no separator string is provided, blank space characters are used as separators.</td>
+    </tr>
+    <tr>
+    <td><strong>Operator</strong></td>
+    <td><strong>Description</strong></td>
+    </tr>
+    <tr>
+    <td><p><code><span>in</span></code></p></td>
+    <td>Checks if a substring exists in a string.</td>
+    </tr>
+    <tr>
+    <td><p><code><span>in</span></code> operator in a <code><span>for</span></code> loop</p></td>
+    <td><pre>    <span>for</span> character <span>in</span> string:
+      <span># loop body</span></pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>8.4</span>
+  <span> </span>
+<span>Chapter 8 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>
