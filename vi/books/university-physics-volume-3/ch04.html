@@ -1,0 +1,692 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vật Lý Đại Học Tập 3 — Chương 4: Nhiễu xạ</title><style>body{font-family:Georgia,serif;max-width:860px;margin:0 auto;padding:1rem;line-height:1.65;color:#1c2420;background:#faf7ef}header.site{background:#123524;color:#f3efe4;padding:1rem;border-radius:12px}.card{background:#fff;border:1px solid #ddd6c4;border-radius:12px;padding:1.2rem;margin:1rem 0}img{max-width:100%;height:auto}figcaption{font-size:.92em;color:#444}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.4rem .6rem}audio{width:100%}</style><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Vật Lý Đại Học Tập 3 — Chương 4: Nhiễu xạ</h1></header><main><section class="card"><h2>Sách nói chương 4</h2><audio controls preload="none" src="https://archive.org/download/openstax-university-physics-volume-3-ch04-audio/university-physics-volume-3-ch04-vi.mp3"></audio></section><section class="card"><h2>PDF</h2><p><a href="https://archive.org/download/openstax-university-physics-volume-3-ch04-audio/university-physics-volume-3-ch04-vi.pdf">PDF tiếng Việt Chương 4</a> · <a href="https://archive.org/download/bioworld-openstax-university-physics-volume-3-en/university-physics-volume-3_-_WEB.pdf">PDF tiếng Anh chính thức (toàn bộ sách)</a></p><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_530d811a-3df9-4913-9c8b-5844eae74384"><div id="CNX_UPhysics_37_00_CO"><figure>
+<span id="fs-id1172101664290">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6c904dccc5105d9864554e7deca37594487aa0a9" alt="Hình loạt vòng tròn đồng tâm đỏ nền đen, tâm điểm đỏ sáng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.1 Viên bi thép được chiếu sáng bằng laser không tạo bóng tròn sắc nét. Thay vào đó, loạt vân nhiễu xạ và điểm sáng trung tâm được quan sát. Được gọi là điểm Poisson, hiệu ứng đầu tiên được dự đoán bởi Augustin-Jean Fresnel (1788–1827) như hệ quả của nhiễu xạ sóng ánh sáng. Dựa trên nguyên lý quang học tia, Siméon-Denis Poisson (1781–1840) lập luận chống lại dự đoán của Fresnel. (ghi công: sửa đổi từ tác phẩm của Harvard Natural Science Lecture Demonstrations)</figcaption></figure></div>
+
+
+
+
+
+
+
+
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>4.1 Nhiễu xạ khe đơn</li>
+<li>4.2 Cường độ trong nhiễu xạ khe đơn</li>
+<li>4.3 Nhiễu xạ khe đôi</li>
+<li>4.4 Cách tử nhiễu xạ</li>
+<li>4.5 Khẩu độ tròn và độ phân giải</li>
+<li>4.6 Nhiễu xạ tia X</li>
+<li>4.7 Toàn ảnh</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_530d811a-3df9-4913-9c8b-5844eae74384_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1172101971428">Hãy tưởng tượng cho chùm ánh sáng đơn sắc qua lỗ mở hẹp — khe chỉ rộng hơn bước sóng ánh sáng một chút. Thay vì bóng đơn giản của khe trên màn hình, bạn sẽ thấy mẫu giao thoa xuất hiện, mặc dù chỉ có một khe.</p><p id="fs-id1172101884903">Trong chương về giao thoa, ta thấy bạn cần hai nguồn sóng để giao thoa xảy ra. Làm sao có thể có mẫu giao thoa khi ta chỉ có một khe? Trong Bản chất của ánh sáng, ta học rằng, do nguyên lý Huygens, ta có thể tưởng tượng mặt sóng tương đương vô số nguồn sóng điểm. Như vậy, sóng từ khe có thể hành xử không như một sóng mà như vô số nguồn điểm. Các sóng này có thể giao thoa với nhau, dẫn đến mẫu giao thoa mà không cần khe thứ hai. Hiện tượng này được gọi là nhiễu xạ.</p><p id="fs-id1172099385015">Cách nhìn khác là nhận ra khe có độ rộng nhỏ nhưng hữu hạn. Trong chương trước, ta ngầm coi khe là vật có vị trí nhưng không kích thước. Độ rộng của khe được coi không đáng kể. Khi khe có độ rộng hữu hạn, mỗi điểm dọc lỗ mở có thể coi là nguồn sáng điểm — nền tảng của nguyên lý Huygens. Vì dụng cụ quang học thế giới thực phải có khẩu độ hữu hạn (nếu không, không ánh sáng có thể vào), nhiễu xạ đóng vai trò chính trong cách ta diễn giải đầu ra của các dụng cụ quang học này. Ví dụ, nhiễu xạ đặt giới hạn lên khả năng phân giải ảnh hoặc vật của ta. Đây là vấn đề ta sẽ nghiên cứu về sau trong chương này.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_1a55c568-6776-4976-8a4a-77b9e6aa56d6"><h2 id="page_1a55c568-6776-4976-8a4a-77b9e6aa56d6_titlecreatedbycookbook">4.1 Nhiễu xạ khe đơn</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích hiện tượng nhiễu xạ và điều kiện quan sát nó</li>
+<li>Mô tả nhiễu xạ qua khe đơn</li></ul></section></div>
+
+<p id="fs-id1172100577395">Sau khi đi qua khẩu độ hẹp (lỗ mở), sóng truyền theo hướng cụ thể có xu hướng lan ra. Ví dụ, sóng âm vào phòng qua cửa mở có thể nghe ngay cả khi người nghe ở phần phòng mà hình học truyền tia quy định chỉ nên có im lặng. Tương tự, sóng biển đi qua lỗ mở trong đê chắn sóng có thể lan khắp vịnh bên trong. (Hình 4.2). Sự lan ra và bẻ cong của sóng âm và sóng biển là hai ví dụ của nhiễu xạ, là sự bẻ cong của sóng quanh cạnh lỗ mở hoặc chướng ngại vật — hiện tượng thể hiện bởi mọi loại sóng.</p>
+
+<div id="CNX_UPhysics_37_01_oceanwaves"><figure>
+<span id="fs-id1172100972730">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/539df2a9d607509c7cf0c1ede402a71a10c9cbd8" alt="Ảnh góc nhìn trên đê chắn sóng gần bãi biển, lỗ mở đê cho sóng vào." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.2 Do nhiễu xạ sóng, sóng biển vào qua lỗ mở trong đê chắn sóng có thể lan khắp vịnh. (ghi công: sửa đổi dữ liệu bản đồ từ Google Earth)</figcaption></figure></div>
+
+<p id="fs-id1172100562728">Nhiễu xạ sóng âm rõ ràng với ta vì bước sóng trong vùng nghe được xấp xỉ cùng kích thước với vật chúng gặp, điều kiện phải thỏa mãn nếu hiệu ứng nhiễu xạ quan sát dễ dàng. Vì bước sóng ánh sáng nhìn thấy từ khoảng 390 đến 770 nm, hầu hết vật không nhiễu xạ ánh sáng đáng kể. Tuy nhiên, tình huống xảy ra trong đó khẩu độ đủ nhỏ để nhiễu xạ ánh sáng quan sát được. Ví dụ, nếu bạn đặt ngón giữa và ngón trỏ gần nhau và nhìn qua lỗ mở vào bóng đèn, bạn có thể thấy mẫu nhiễu xạ khá rõ, gồm đường sáng và tối chạy song song ngón tay của bạn.</p>
+
+<section id="fs-id1172100730300"><h3>Nhiễu xạ qua khe đơn</h3>
+<p id="fs-id1172100623996">Ánh sáng đi qua khe đơn tạo mẫu nhiễu xạ hơi khác mẫu tạo bởi khe đôi hoặc cách tử nhiễu xạ, ta thảo luận trong chương về giao thoa. Hình 4.3 cho thấy mẫu nhiễu xạ khe đơn. Lưu ý cực đại trung tâm lớn hơn cực đại hai phía và cường độ giảm nhanh hai phía. Ngược lại, cách tử nhiễu xạ (Cách tử nhiễu xạ) tạo đường cách đều mờ chậm hai phía trung tâm.</p>
+<div id="CNX_UPhysics_37_01_Stripe"><figure>
+<span id="fs-id1172098318768">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0a74fef3bece7c6a938010d29331b5bda7921b58" alt="Hình a đường thẳng đứng trái khe độ dài a, sóng thẳng đứng phải đỉnh cao tâm tương ứng khe, suy giảm trên dưới, mũi tên đỉnh trung tâm hướng khe ghi nhãn cường độ. Hình b dải đường sáng tối ngang, đường trung tâm tương ứng khe sáng nhất." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.3 Mẫu nhiễu xạ khe đơn. (a) Ánh sáng đơn sắc đi qua khe đơn có cực đại trung tâm và nhiều cực đại nhỏ hơn mờ hơn hai phía. Cực đại trung tâm cao gấp sáu lần thể hiện. (b) Sơ đồ cho thấy cực đại trung tâm sáng, và cực đại mờ hơn mỏng hơn hai phía.</figcaption></figure></div>
+<p id="fs-id1172100937990">Phân tích nhiễu xạ khe đơn được minh họa trong Hình 4.4. Ở đây, ánh sáng tới khe, chiếu sáng nó đều và cùng pha trên độ rộng của nó. Sau đó ta xét ánh sáng truyền tiếp từ các phần khác nhau của cùng khe. Theo nguyên lý Huygens, mỗi phần mặt sóng trong khe phát sóng con, như ta thảo luận trong Bản chất của ánh sáng. Chúng giống tia bắt đầu cùng pha và hướng mọi hướng. (Mỗi tia vuông góc mặt sóng của sóng con.) Giả thiết màn hình rất xa so với kích thước khe, tia hướng tới đích chung gần song song. Khi chúng truyền thẳng phía trước, như trong phần (a) của hình, chúng vẫn cùng pha, và ta quan sát cực đại trung tâm. Tuy nhiên, khi tia truyền góc θ so với hướng ban đầu của chùm, mỗi tia truyền khoảng cách khác nhau tới vị trí chung, và chúng có thể đến cùng pha hoặc ngược pha. Trong phần (b), tia từ đáy truyền khoảng cách một bước sóng λ xa hơn tia từ đỉnh. Như vậy, tia từ tâm truyền khoảng cách λ/2 ít hơn tia tại cạnh đáy khe, đến ngược pha, và giao thoa triệt tiêu. Tia từ hơi trên tâm và tia từ hơi trên đáy cũng triệt tiêu nhau. Thực tế, mỗi tia từ khe giao thoa triệt tiêu với tia khác. Nói cách khác, triệt tiêu từng cặp mọi tia dẫn đến cực tiểu tối cường độ tại góc này. Do đối xứng, cực tiểu khác xảy ra tại cùng góc bên phải hướng tới (về phía đáy hình) của ánh sáng.</p>
+<div id="CNX_UPhysics_37_01_Angle"><figure>
+<span id="fs-id1172100565573">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4e035c6e57cad82fa16e5fd80b50ffcd84624ce1" alt="Hình a tia ngang trái phải qua khe thẳng đứng độ dài a, theta bằng không sáng. Hình b tia qua khe góc theta ngang, sin theta lambda trên a tối, đường đứt nét vuông góc tia chạm đỉnh khe khoảng cách vuông góc đáy lambda tâm lambda trên 2. Hình c tia góc theta, sin theta 3 lambda trên 2a sáng, khoảng cách 3 lambda trên 2. Hình d sin theta 2 lambda trên a tối, khoảng cách 2 lambda." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.4 Ánh sáng đi qua khe đơn bị nhiễu xạ mọi hướng và có thể giao thoa tăng cường hoặc triệt tiêu, phụ thuộc góc. Sự khác biệt độ dài đường đi cho tia từ hai phía khe thấy là a sin θ. Cực tiểu xảy ra khi độ dài đường đi này đúng bội số nguyên của bước sóng. Cực đại ngoài cực đại trung tâm được tìm tại góc hơi nhỏ hơn nửa đường giữa cực tiểu, như thảo luận trong Cường độ trong nhiễu xạ khe đơn.</figcaption></figure></div>
+<p id="fs-id1172100600310">Tại góc lớn hơn thể hiện trong phần (c), độ dài đường đi khác nhau 3λ/2 cho tia từ đỉnh và đáy khe. Một tia truyền khoảng cách λ khác tia từ đáy và đến cùng pha, giao thoa tăng cường. Hai tia, mỗi tia từ hơi trên hai tia đó, cũng cộng tăng cường. Hầu hết tia từ khe có tia khác giao thoa tăng cường, tăng cường độ. Vì không mọi tia giao thoa tăng cường cho tình huống này, cực đại cường độ không đúng tại góc này, và không cường như cực đại trung tâm. Cuối cùng, trong phần (d), góc thể hiện đủ lớn để tạo cực tiểu thứ hai. Như thấy trong hình, sự khác biệt độ dài đường đi cho tia từ hai phía khe là a sin θ, và ta thấy cực tiểu triệt tiêu thu được khi khoảng cách này là bội số nguyên của bước sóng.</p>
+<p id="fs-id1172100626746">Như vậy, để thu được giao thoa triệt tiêu cho khe đơn,</p>
+<div id="fs-id1172098377468"><header/><section>
+<div id="fs-id1172098449014"><p>asinθ=mλ,cho m=±1,±2,±3,...(triệt tiêu),</p><div>
+  <p>4.1</p></div>
+</div>
+</section></div>
+<p id="fs-id1172100727190">trong đó a là độ rộng khe, λ là bước sóng ánh sáng, θ là góc so với hướng ban đầu của ánh sáng, và m là bậc của cực tiểu. Hình 4.5 cho thấy đồ thị cường độ cho giao thoa khe đơn, và rõ ràng cực đại hai phía cực đại trung tâm kém cường hơn nhiều và không rộng bằng. Hiệu ứng này được khám phá trong Nhiễu xạ khe đôi.</p>
+<div id="CNX_UPhysics_37_01_Peak"><figure>
+<span id="fs-id1172100645927">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/60e8d7629c0fc4bd775bd2f7559d7b722d2b32a1" alt="Hình đồ thị cường độ so sin theta, cực đại sin theta 0, đỉnh sóng nhỏ hai phía sin theta trừ 2 lambda a, trừ lambda a, lambda a, 2 lambda a." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.5 Đồ thị cường độ nhiễu xạ khe đơn cho thấy cực đại trung tâm rộng hơn và cường hơn nhiều cực đại hai phía. Thực tế, cực đại trung tâm cao gấp sáu lần thể hiện ở đây.</figcaption></figure></div>
+<div id="fs-id1172100758754"><header><h3>Ví dụ 4.1</h3></header><section>
+<div>
+<p id="fs-id1172100932152"/><h4>Tính nhiễu xạ khe đơn</h4><p>Ánh sáng nhìn thấy bước sóng 550 nm rơi lên khe đơn và tạo cực tiểu nhiễu xạ thứ hai tại góc 45.0° so với hướng tới của ánh sáng, như trong Hình 4.6. (a) Độ rộng khe là bao nhiêu? (b) Cực tiểu thứ nhất tạo tại góc nào?</p><div id="CNX_UPhysics_37_01_Screen"><figure>
+<span id="fs-id1172100729441">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f73faf6360cdcbe2e594d8418968aa5c4139a3d5" alt="Hình đường thẳng đứng trái khe giữa độ dài a, tia lambda ngang qua khe tách 5 đường đứt nét rơi màn hình đường thẳng đứng; hai đường góc theta 1, theta 2 ngang, theta 2 45 độ theta 1 nhỏ hơn chưa biết; cường độ màn hình sóng thẳng đứng đỉnh tâm lớn nhất suy giảm trên dưới, bốn đường còn lại đáy sóng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.6 Trong ví dụ này, ta phân tích đồ thị mẫu nhiễu xạ khe đơn.</figcaption></figure></div>
+<p id="fs-id1172100770422"/><h4>Chiến lược</h4><p>Từ thông tin cho, và giả thiết màn hình xa khe, ta có thể dùng phương trình asinθ=mλ trước tiên tìm D, và một lần nữa tìm góc cho cực tiểu thứ nhất θ1.</p><p id="fs-id1172100653379"/><h4>Lời giải</h4>
+<ol id="fs-id1172100722537">
+<li>We are given that <math><semantics><mrow><mrow><mtext>λ</mtext><mo>=</mo><mn>550</mn><mspace/><mtext>nm</mtext></mrow></mrow></semantics></math>, <math><semantics><mrow><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow></mrow></semantics></math>, and <math><semantics><mrow><mrow><msub><mi>θ</mi><mn>2</mn></msub><mo>=</mo><mn>45.0</mn><mtext>°</mtext></mrow></mrow></semantics></math>. Solving the equation <math><semantics><mrow><mrow><mi>a</mi><mspace/><mtext>sin</mtext><mspace/><mi>θ</mi><mo>=</mo><mi>m</mi><mi>λ</mi></mrow></mrow></semantics></math> for <em>a</em> and substituting known values gives<span><br/></span>
+<div id="fs-id1172100770057"><p>a=mλsinθ2=2(550nm)sin45.0°=1100×10−9m0.707=1.56×10−6m.</p></div></li>
+<li>Solving the equation <math><semantics><mrow><mrow><mi>a</mi><mspace/><mtext>sin</mtext><mspace/><mi>θ</mi><mo>=</mo><mi>m</mi><mi>λ</mi></mrow></mrow></semantics></math> for <math><semantics><mrow><mrow><mtext>sin</mtext><mspace/><msub><mi>θ</mi><mn>1</mn></msub></mrow></mrow></semantics></math> and substituting the known values gives<span><br/></span>
+<div id="fs-id1172100986436"><p>sinθ1=mλa=1(550×10−9m)1.56×10−6m.</p></div><span><br/></span>
+Thus the angle <math><semantics><mrow><mrow><msub><mi>θ</mi><mn>1</mn></msub></mrow></mrow></semantics></math> is<span><br/></span>
+<div id="fs-id1172100657843"><p>θ1=sin−10.354=20.7°.</p></div></li>
+</ol>
+<p id="fs-id1172100531530"/><h4>Ý nghĩa</h4><p>Ta thấy khe hẹp (nó chỉ lớn hơn bước sóng ánh sáng vài lần). Điều này nhất quán thực tế ánh sáng phải tương tác vật có kích thước tương đương bước sóng để thể hiện hiệu ứng sóng đáng kể như mẫu nhiễu xạ khe đơn này. Ta cũng thấy cực đại trung tâm trải 20.7° hai phía chùm ban đầu, độ rộng khoảng 41°. Góc giữa cực tiểu thứ nhất và thứ hai chỉ khoảng 24° (45.0°−20.7°). Như vậy, cực đại thứ hai chỉ rộng khoảng một nửa cực đại trung tâm.</p></div></section></div>
+<div id="fs-id1172098265937"><header><h3>Kiểm tra mức hiểu 4.1</h3></header><section>
+<div>
+<div id="fs-id1172100599899"><header/><section>
+<div id="fs-id1172100625546"><div>
+<p id="fs-id1172100845824">Giả sử độ rộng khe trong Ví dụ 4.1 tăng tới 1.8×10−6m. Vị trí góc mới cho cực tiểu thứ nhất, thứ hai và thứ ba là bao nhiêu? Cực tiểu thứ tư có tồn tại không?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+
+
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_173c9f53-3485-457c-b14d-5f2dfad407da"><h2 id="page_173c9f53-3485-457c-b14d-5f2dfad407da_titlecreatedbycookbook">4.2 Cường độ trong nhiễu xạ khe đơn</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Tính cường độ so với cực đại trung tâm của đỉnh nhiễu xạ khe đơn</li>
+<li>Tính cường độ so với cực đại trung tâm của điểm tùy ý trên màn hình</li></ul></section></div>
+
+<p id="fs-id1172102033693">Để tính cường độ mẫu nhiễu xạ, ta theo phương pháp phasor dùng cho tính toán mạch xoay chiều trong Mạch dòng điện xoay chiều. Nếu xét có N nguồn Huygens trên khe thể hiện trong Hình 4.4, mỗi nguồn cách hàng xóm kề khoảng a/N, hiệu đường đi giữa sóng từ nguồn kề tới điểm tùy ý P trên màn hình là (a/N)sinθ. Khoảng cách này tương đương hiệu pha (2πa/λN)sinθ. Sơ đồ phasor cho sóng tới điểm vị trí góc θ thể hiện trong Hình 4.7. Biên độ phasor cho mỗi sóng con Huygens là ΔE0, biên độ phasor kết quả là E, và hiệu pha giữa sóng con từ nguồn thứ nhất và cuối cùng là</p><div id="fs-id1172101678471"><p>ϕ=(2πλ)asinθ.</p></div>
+
+<p id="fs-id1172101910172">Với N→∞, sơ đồ phasor tiến tới cung tròn độ dài NΔE0 và bán kính r. Vì độ dài cung là NΔE0 cho bất kỳ ϕ, bán kính r của cung phải giảm khi ϕ tăng (hoặc tương đương, khi phasor tạo xoắn chặt hơn).</p>
+
+<div id="CNX_UPhysics_37_02_PhasorArb"><figure>
+<span id="fs-id1172101914347">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2b845de881fa9c24c9c5c52af43d005c1b0cb85d" alt="Hình a cung phasor delta E0 chắn góc tâm vòng tròn hai đường r, góc chia đôi mỗi nửa phi trên 2, đầu cung nối mũi tên E, tiếp tuyến đầu cung ngang đầu kia góc phi ngang. Hình b cung góc phi chắn, đường đứt nét đầu cung tới đường r đối diện vuông góc r, góc phi cung 90 trừ phi đường r kề." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.7 (a) Sơ đồ phasor tương ứng vị trí góc θ trong mẫu nhiễu xạ khe đơn. Hiệu pha giữa sóng con từ nguồn thứ nhất và cuối cùng là ϕ=(2π/λ)asinθ. (b) Hình học sơ đồ phasor.</figcaption></figure></div>
+
+<p id="fs-id1172101707700">Sơ đồ phasor cho ϕ=0 (tâm mẫu nhiễu xạ) thể hiện trong Hình 4.8(a) dùng N=30. Trong trường hợp này, phasor đặt nối đuôi đường thẳng độ dài NΔE0, bán kính r tiến tới vô cực, và kết quả có giá trị tối đa E=NΔE0. Cường độ ánh sáng có thể thu được dùng quan hệ I=12cε0E2 từ Sóng điện từ. Cường độ cực đại khi đó là</p><div id="fs-id1172101812001"><p>I0=12cε0(NΔE0)2=12μ0c(NΔE0)2,</p></div>
+
+<p id="fs-id1172101880732">trong đó ε0=1/μ0c2. Sơ đồ phasor cho hai điểm không đầu tiên mẫu nhiễu xạ thể hiện trong phần (b) và (d) của hình. Trong cả hai trường hợp, phasor cộng bằng không, sau khi quay qua ϕ=2π rad cho m=1 và 4π rad cho m=2.</p>
+
+<div id="CNX_UPhysics_37_02_PhasorN30"><figure><span id="fs-id1172101636095">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a761e8249e12991a95647ef10cc721e312604cc5" alt="Hình a 30 phasor đường độ dài N delta E0. Hình b vòng tròn phasor ngược chiều kim đồng hồ m bằng 1 E bằng 0. Hình c phasor vòng tròn bắt đầu đáy đi một vòng rưỡi ngược chiều, mũi tên điểm bắt đầu kết thúc E1 đường kính, 3 trên 2 pi E1 N delta E0. Hình d phasor hai vòng m bằng 2 E bằng 0. Hình e phasor hai vòng rưỡi mũi tên E2 đường kính, 5 trên 2 pi E2 N delta E0." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.8 Sơ đồ phasor (với 30 phasor) cho các điểm khác nhau trên mẫu nhiễu xạ khe đơn. Nhiều vòng quay quanh vòng tròn cho trước đã tách hơi để phasor có thể thấy. (a) Cực đại trung tâm, (b) cực tiểu thứ nhất, (c) cực đại thứ nhất ngoài cực đại trung tâm, (d) cực tiểu thứ hai, và (e) cực đại thứ hai ngoài cực đại trung tâm.</figcaption></figure></div><p id="fs-id1172102023531">Hai cực đại tiếp theo ngoài cực đại trung tâm được biểu diễn bởi sơ đồ phasor phần (c) và (e). Trong phần (c), phasor đã quay qua ϕ=3π rad và tạo phasor kết quả độ lớn E1. Độ dài cung tạo bởi phasor là NΔE0. Vì điều này tương ứng 1.5 vòng quay quanh vòng tròn đường kính E1, ta có</p>
+
+<div id="fs-id1172101837950"><p>32πE1≈NΔE0,</p></div><p id="fs-id1172102020327">so</p>
+
+<div id="fs-id1172101733153"><p>E1=2NΔE03π</p></div>
+
+<p id="fs-id1172102134394">và</p>
+
+<div id="fs-id1172102049524"><p>I1=12μ0cE12=4(NΔE0)2(9π2)(2μ0c)≈0.045I0,</p></div><p id="fs-id1172102068092">trong đó</p>
+
+<div id="fs-id1172102003110"><p>I0=(NΔE0)22μ0c.</p></div>
+
+<p id="fs-id1172102019754">Trong phần (e), phasor đã quay qua ϕ=5π rad, tương ứng 2.5 vòng quay quanh vòng tròn đường kính E2 và độ dài cung NΔE0. Điều này dẫn đến I2≈0.016I0. Chứng minh để làm bài tập cho học sinh (Bài tập 4.119).</p><p id="fs-id1172101663131">Hai cực đại này thực tế tương ứng giá trị ϕ hơi nhỏ hơn 3π rad và 5π rad. Vì tổng độ dài cung sơ đồ phasor luôn NΔE0, bán kính cung giảm khi ϕ tăng. Kết quả E1 và E2 hóa ra hơi lớn hơn cho cung chưa cuộn qua 3π rad và 5π rad, tương ứng. Giá trị chính xác ϕ cho cực đại được nghiên cứu trong Bài tập 4.120. Khi giải bài toán đó, bạn sẽ thấy chúng nhỏ hơn, nhưng rất gần, ϕ=3π,5π,7π,…rad.</p><p id="fs-id1172102138395">Để tính cường độ tại điểm tùy ý P trên màn hình, ta trở lại sơ đồ phasor Hình 4.7. Vì cung chắn góc ϕ tại tâm vòng tròn,</p>
+
+<div id="fs-id1172102038366"><p>NΔE0=rϕ</p></div>
+
+<p id="fs-id1172102131254">và</p>
+
+<div id="fs-id1172101879829"><p>sin(ϕ2)=E2r.</p></div><p id="fs-id1172101894728">trong đó E là biên độ trường kết quả. Giải phương trình thứ hai tìm E rồi thay r từ phương trình thứ nhất, ta thấy</p>
+
+<div id="fs-id1172102099328"><p>E=2rsinϕ2=2NΔEoϕsinϕ2.</p></div>
+
+<p id="fs-id1172102096883">Giờ định nghĩa</p>
+
+<div id="fs-id1172101782149"><header/><section>
+<div id="fs-id1172102022017"><p>β=ϕ2=πasinθλ</p><div>
+  <p>4.2</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1172102117361">ta thu được</p>
+
+<div id="fs-id1172101772289"><header/><section>
+<div id="fs-id1172101638842"><p>E=NΔE0sinββ</p><div>
+  <p>4.3</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1172101761366">Phương trình này liên hệ biên độ trường kết quả tại bất kỳ điểm nào trong mẫu nhiễu xạ với biên độ NΔE0 tại cực đại trung tâm. Cường độ tỉ lệ bình phương biên độ, vì vậy</p>
+
+<div id="fs-id1172102120403"><header/><section>
+<div id="fs-id1172101777014"><p>I=I0(sinββ)2</p><div>
+  <p>4.4</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1172101737025">trong đó I0=(NΔE0)2/2μ0c là cường độ tại tâm mẫu.</p>
+
+<p id="fs-id1172101734110">Đối với cực đại trung tâm, ϕ=0, β cũng bằng không và ta thấy từ quy tắc l’Hôpital limβ→0(sinβ/β)=1, vì vậy limϕ→0I=I0. Đối với cực đại tiếp theo, ϕ=3π rad, ta có β=3π/2 rad và khi thay vào Phương trình 4.4, nó cho</p>
+
+<div id="fs-id1172099493249"><p>I1=I0(sin3π/23π/2)2≈0.045I0,</p></div><p id="fs-id1172101996162">phù hợp điều ta thấy trước đây trong mục này dùng đường kính và chu vi sơ đồ phasor. Thay ϕ=5π rad vào Phương trình 4.4 cho kết quả tương tự cho I2.</p>
+
+<p id="fs-id1172101777304">Đồ thị Phương trình 4.4 thể hiện trong Hình 4.9 và ngay dưới nó là ảnh chụp mẫu nhiễu xạ thực tế. Lưu ý đỉnh trung tâm sáng hơn nhiều đỉnh khác, và điểm không mẫu nằm tại điểm sinβ=0, xảy ra khi β=mπ rad. Điều này tương ứng</p>
+
+<div id="fs-id1172102025004"><p>πasinθλ=mπ,</p></div>
+
+<p id="fs-id1172102021385">or</p>
+
+<div id="fs-id1172102118133"><p>asinθ=mλ,</p></div>
+
+<p id="fs-id1172102033336">là Phương trình 4.1.</p>
+
+<div id="CNX_UPhysics_37_02_plot"><figure>
+<span id="fs-id1172102043896">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b615fd7601f0b1347ad9450e38aa77d970d33012" alt="Hình a đồ thị I trên I0 so beta, đỉnh tâm beta 0 giá trị y 1, gợn hai phía nhỏ dần ngoài, điểm không trừ 3 pi, trừ 2 pi, trừ pi, pi, 2 pi, 3 pi. Hình b dải vùng sáng tối xen kẽ, phần trung tâm sáng nhất." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.9 (a) Phân bố cường độ tính toán mẫu nhiễu xạ khe đơn. (b) Mẫu nhiễu xạ thực tế.</figcaption></figure></div>
+
+<div id="fs-id1172099493052"><header><h3>Ví dụ 4.2</h3></header><section>
+<div>
+<p id="fs-id1172102050024"/><h4>Cường độ trong nhiễu xạ khe đơn</h4><p>Ánh sáng bước sóng 550 nm đi qua khe độ rộng 2.00μm và tạo mẫu nhiễu xạ tương tự thể hiện trong Hình 4.9. (a) Tìm vị trí hai cực tiểu đầu tiên theo góc từ cực đại trung tâm và (b) xác định cường độ so với cực đại trung tâm tại điểm giữa hai cực tiểu này.</p><p id="fs-id1172099381796"/><h4>Chiến lược</h4><p>Cực tiểu cho bởi Phương trình 4.1, asinθ=mλ. Hai cực tiểu đầu tiên cho m=1 và m=2. Phương trình 4.4 và Phương trình 4.2 có thể dùng xác định cường độ khi góc đã tính.</p><p id="fs-id1172102020762"/><h4>Lời giải</h4>
+<ol id="fs-id1172101775768">
+<li>Solving <a href="4-1-single-slit-diffraction">Equation 4.1</a> for <math><semantics><mrow><mi>θ</mi></mrow></semantics></math> gives us <math><semantics><mrow><mrow><msub><mi>θ</mi><mi>m</mi></msub><mo>=</mo><msup><mrow><mtext>sin</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mo>(</mo><mi>m</mi><mi>λ</mi><mtext>/</mtext><mi>a</mi><mo>)</mo><mo>,</mo></mrow></mrow></semantics></math> so that<span><br/></span>
+<div id="fs-id1172102105068"><p>θ1=sin−1((+1)(550×10−9m)2.00×10−6m)=+16.0°</p></div><span><br/></span>
+and<span><br/></span>
+<div id="fs-id1172099456193"><p>θ2=sin−1((+2)(550×10−9m)2.00×10−6m)=+33.4°.</p></div></li>
+<li>The halfway point between <math><semantics><mrow><mrow><msub><mi>θ</mi><mn>1</mn></msub></mrow></mrow></semantics></math> and <math><semantics><mrow><mrow><msub><mi>θ</mi><mn>2</mn></msub></mrow></mrow></semantics></math> is
+<div id="fs-id1172101774808"><p>θ=(θ1+θ2)/2=(16.0°+33.4°)/2=24.7°.</p></div></li>
+</ol>
+<p id="fs-id1172102117080">Phương trình 4.2 cho</p>
+<div id="fs-id1172101760476"><p>β=πasinθλ=π(2.00×10−6m)sin(24.7°)(550×10−9m)=1.52πhoặc4.77rad.</p></div>
+<p id="fs-id1172101767884">Từ Phương trình 4.4, ta có thể tính</p>
+<div id="fs-id1172102137075"><p>IIo=(sinββ)2=(sin(4.77)4.77)2=(−0.99854.77)2=0.044.</p></div>
+<p id="fs-id1172101648389"/><h4>Ý nghĩa</h4><p>Vị trí này, giữa hai cực tiểu, rất gần vị trí cực đại, mong đợi gần β=3π/2,hoặc1.5π.</p></div></section></div>
+
+<div id="fs-id1172102024285"><header><h3>Kiểm tra mức hiểu 4.2</h3></header><section>
+<div>
+<div id="fs-id1172101923625"><header/><section>
+<div id="fs-id1172099377422"><div>
+<p id="fs-id1172101887916">Đối với thí nghiệm trong Ví dụ 4.2, cực đại thứ ba tại góc nào từ tâm và cường độ của nó so với cực đại trung tâm là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<p id="fs-id1172102028824">Nếu độ rộng khe a thay đổi, phân bố cường độ thay đổi, như minh họa trong Hình 4.10. Đỉnh trung tâm phân bố trên vùng từ sinθ=−λ/a đến sinθ=+λ/a. Đối với θ nhỏ, điều này tương ứng độ rộng góc Δθ≈2λ/a. Do đó, tăng độ rộng khe dẫn đến giảm độ rộng đỉnh trung tâm. Đối với khe a≫λ, đỉnh trung tâm rất sắc, trong khi nếu a≈λ, nó trở nên khá rộng.</p>
+
+<div id="CNX_UPhysics_37_02_VaryWidth"><figure>
+<span id="fs-id1172101888089">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ea720e71923b4c2fa936d6b62cb290a97a7f6377" alt="Hình a đến c đồ thị I trên I0 so theta độ, đỉnh sóng y 1 x bằng 0. Hình a a bằng lambda cung rộng. Hình b a bằng 5 lambda đỉnh hẹp điểm không khoảng 10-15 trừ 10 trừ 15. Hình c a bằng 10 lambda đỉnh hẹp điểm không cộng trừ 5, khoảng 10-15 trừ 10 trừ 15." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.10 Mẫu nhiễu xạ khe đơn cho độ rộng khe khác nhau. Khi độ rộng khe a tăng từ a=λđến5λ rồi đến 10λ, độ rộng đỉnh trung tâm giảm khi góc cho cực tiểu đầu tiên giảm như dự đoán bởi Phương trình 4.1.</figcaption></figure></div>
+
+<div id="fs-id1172102028816"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1172102036910">Thí nghiệm nhiễu xạ trong quang học có thể đòi hỏi nhiều chuẩn bị nhưng mô phỏng này bởi Andrew Duffy cung cấp không chỉ thiết lập nhanh mà còn khả năng thay đổi độ rộng khe ngay lập tức. Chạy mô phỏng và chọn “Khe đơn”. Bạn có thể điều chỉnh độ rộng khe và thấy hiệu ứng lên mẫu nhiễu xạ trên màn hình và đồ thị.</p>
+</div></section></div>
+
+
+
+
+
+
+
+
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_2a354188-dfdd-4691-ad85-29b458156bef"><h2 id="page_2a354188-dfdd-4691-ad85-29b458156bef_titlecreatedbycookbook">4.3 Nhiễu xạ khe đôi</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Mô tả hiệu ứng kết hợp giao thoa và nhiễu xạ với hai khe, mỗi khe độ rộng hữu hạn</li>
+<li>Xác định cường độ tương đối vân giao thoa trong mẫu nhiễu xạ</li>
+<li>Xác định bậc mất, nếu có</li></ul></section></div>
+
+<p id="fs-id1172102150364">Khi ta nghiên cứu giao thoa trong thí nghiệm khe đôi Young, ta bỏ qua hiệu ứng nhiễu xạ trong mỗi khe. Ta giả thiết khe đủ hẹp để trên màn hình bạn chỉ thấy giao thoa ánh sáng từ chỉ hai nguồn điểm. Nếu khe nhỏ hơn bước sóng, thì Hình 4.10(a) cho thấy chỉ có lan ra ánh sáng và không đỉnh hoặc đáy trên màn hình. Do đó, hợp lý bỏ hiệu ứng nhiễu xạ trong chương đó. Tuy nhiên, nếu bạn làm khe rộng hơn, Hình 4.10(b) và (c) cho thấy bạn không thể bỏ qua nhiễu xạ. Trong mục này, ta nghiên cứu phức tạp thí nghiệm khe đôi phát sinh khi bạn cũng cần tính hiệu ứng nhiễu xạ mỗi khe.</p>
+
+<p id="fs-id1172101970859">Để tính mẫu nhiễu xạ cho hai (hoặc bất kỳ số) khe, ta cần tổng quát hóa phương pháp ta vừa dùng cho khe đơn. Tức là, trên mỗi khe, ta đặt phân bố đều nguồn điểm phát sóng con Huygens, rồi cộng sóng con từ mọi khe. Điều này cho cường độ tại bất kỳ điểm nào trên màn hình. Mặc dù chi tiết tính toán đó có thể phức tạp, kết quả cuối cùng khá đơn giản:</p>
+
+<div id="fs-id1172102134151"><header><h3>Mẫu nhiễu xạ hai khe</h3></header><section>
+<div>
+<p id="fs-id1172102124620">Mẫu nhiễu xạ hai khe độ rộng a cách nhau khoảng d là mẫu giao thoa hai nguồn điểm cách nhau d nhân mẫu nhiễu xạ khe độ rộng a.</p>
+</div></section></div>
+
+<p id="fs-id1172102109105">Nói cách khác, vị trí vân giao thoa cho bởi phương trình dsinθ=mλ, giống khi ta coi khe là nguồn điểm, nhưng cường độ vân giờ giảm bởi hiệu ứng nhiễu xạ, theo Phương trình 4.4. [Lưu ý trong chương giao thoa, ta viết dsinθ=mλ và dùng số nguyên m chỉ vân giao thoa. Phương trình 4.1 cũng dùng m, nhưng lần này chỉ cực tiểu nhiễu xạ. Nếu cả hai phương trình dùng đồng thời, thực hành tốt dùng biến khác (chẳng hạn n) cho một số nguyên này để giữ chúng khác biệt.]</p>
+
+<p id="fs-id1172101892172">Hiệu ứng giao thoa và nhiễu xạ hoạt động đồng thời và nói chung tạo cực tiểu tại góc khác nhau. Điều này làm phát sinh mẫu phức tạp trên màn hình, trong đó một số cực đại giao thoa từ hai khe mất nếu cực đại giao thoa cùng hướng cực tiểu nhiễu xạ. Ta gọi đỉnh mất như vậy là bậc mất. Một ví dụ mẫu nhiễu xạ trên màn hình thể hiện trong Hình 4.11. Đường liền nhiều đỉnh chiều cao khác nhau là cường độ quan sát trên màn hình. Nó là tích mẫu giao thoa sóng từ khe riêng biệt và nhiễu xạ sóng từ trong một khe.</p>
+
+<div id="CNX_UPhysics_37_03_combined"><figure>
+<span id="fs-id1172101995857">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/db1a357eaab6fb9f420e5ec3f908657cc3e3820a" alt="Hình đồ thị I trên I0 so theta ba đường: giao thoa bước sóng nhỏ, nhiễu xạ bước sóng lớn y 1 x 0, kết quả bước sóng giao thoa biên độ sửa đường nhiễu xạ; đỉnh giao thoa m bằng 1, 2; sóng nhiễu xạ điểm không m bằng 3 theta 30 độ, sóng kết quả điểm không ghi nhãn bậc mất m bằng 3." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.11 Nhiễu xạ từ khe đôi. Đường tím đỉnh cùng chiều cao từ giao thoa sóng từ hai khe; đường xanh một bướu lớn giữa là nhiễu xạ sóng từ trong một khe; và đường đỏ dày là tích hai, là mẫu quan sát trên màn hình. Đồ thị cho thấy kết quả mong đợi độ rộng khe a=2λ và khoảng cách khe d=6λ. Cực đại bậc m=±3 giao thoa mất vì cực tiểu nhiễu xạ xảy ra cùng hướng.</figcaption></figure></div>
+
+<div id="fs-id1172101621172"><header><h3>Ví dụ 4.3</h3></header><section>
+<div>
+<p id="fs-id1172101758276"/><h4>Cường độ vân</h4>
+<p>Hình 4.11 cho thấy cường độ vân m=3 bằng không, nhưng vân khác thì sao? Tính cường độ vân m=1 so với I0, cường độ đỉnh trung tâm.</p><p id="fs-id1172101759322"/><h4>Chiến lược</h4><p>Xác định góc vân giao thoa khe đôi, dùng phương trình từ Giao thoa, rồi xác định cường độ tương đối hướng đó do nhiễu xạ dùng Phương trình 4.4.</p><p id="fs-id1172099380450"/><h4>Lời giải</h4><p>Từ chương giao thoa, ta biết vân giao thoa sáng xảy ra tại dsinθ=mλ, hay</p><div id="fs-id1172101781214"><p>sinθ=mλd.</p></div>
+<p id="fs-id1172102055153">Từ Phương trình 4.4,</p>
+<div id="fs-id1172101703201"><p>I=I0(sinββ)2,trongđóβ=ϕ2=πasinθλ.</p></div>
+<p id="fs-id1172102043710">Thay từ trên,</p>
+<div id="fs-id1172101975944"><p>β=πasinθλ=πaλ·mλd=mπad.</p></div>
+<p id="fs-id1172102103059">Đối với a=2λ, d=6λ, và m=1,</p>
+<div id="fs-id1172101928297"><p>β=(1)π(2λ)(6λ)=π3.</p></div>
+<p id="fs-id1172101619309">Khi đó, cường độ là</p>
+<div id="fs-id1172102025221"><p>I=I0(sinββ)2=I0(sin(π/3)π/3)2=0.684I0.</p></div>
+<p id="fs-id1172101672230"/><h4>Ý nghĩa</h4><p>Lưu ý cách tiếp cận này tương đối đơn giản và cho kết quả gần đúng giống phân tích phức tạp hơn dùng phasor tính giá trị cường độ giao thoa khe đôi (đường mỏng trong Hình 4.11). Cách tiếp cận phasor tính dốc xuống cường độ nhiễu xạ (đường xanh) để đỉnh gần m=1 xảy ra giá trị θ hơi nhỏ hơn ta thể hiện ở đây.</p></div></section></div>
+
+<div id="fs-id1172101773826"><header><h3>Ví dụ 4.4</h3></header><section>
+<div>
+<p id="fs-id1172101764396"/><h4>Nhiễu xạ hai khe</h4><p>Giả sử trong thí nghiệm Young, khe độ rộng 0.020 mm cách nhau 0.20 mm. Nếu khe được chiếu sáng ánh sáng đơn sắc bước sóng 500 nm, bao nhiêu vân sáng quan sát trong đỉnh trung tâm mẫu nhiễu xạ?</p><p id="fs-id1172101965655"/><h4>Lời giải</h4><p>Từ Phương trình 4.1, vị trí góc cực tiểu nhiễu xạ đầu tiên là θ≈sinθ=λa=5.0×10−7m2.0×10−5m=2.5×10−2rad.</p><p id="fs-id1172101753307">Dùng dsinθ=mλ cho θ=2.5×10−2rad, ta thấy</p><div id="fs-id1172102010408"><p>m=dsinθλ=(0.20mm)(2.5×10−2rad)(5.0×10−7m)=10,</p></div>
+<p id="fs-id1172102020348">là bậc giao thoa tối đa vừa trong đỉnh trung tâm. Ta lưu ý m=±10 là bậc mất khi θ khớp chính xác. Theo đó, ta quan sát vân sáng cho</p>
+<div id="fs-id1172102032202"><p>m=−9,−8,−7,−6,−5,−4,−3,−2,−1,0,+1,+2,+3,+4,+5,+6,+7,+8,và+9</p></div>
+<p id="fs-id1172101988110">tổng 19 vân sáng.</p>
+</div></section></div>
+
+<div id="fs-id1172101879829"><header><h3>Kiểm tra mức hiểu 4.3</h3></header><section>
+<div>
+<div id="fs-id1172101673828"><header/><section>
+<div id="fs-id1172102047896"><div>
+<p id="fs-id1172101751030">Đối với thí nghiệm trong Ví dụ 4.4, cho thấy m=20 cũng là bậc mất.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1172102032470"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1172101802506">Khám phá hiệu ứng nhiễu xạ khe đôi. Trong mô phỏng viết bởi Fu-Kwun Hwang, chọn N=2 dùng thanh trượt và thấy điều gì xảy ra khi bạn kiểm soát độ rộng khe, khoảng cách khe và bước sóng. Bạn có thể làm bậc “mất” không?</p>
+</div></section></div>
+
+
+
+
+
+
+
+
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_937746ab-90fb-44ca-9374-41ea18ac6710"><h2 id="page_937746ab-90fb-44ca-9374-41ea18ac6710_titlecreatedbycookbook">4.4 Cách tử nhiễu xạ</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Thảo luận mẫu thu được từ cách tử nhiễu xạ</li>
+<li>Giải thích hiệu ứng cách tử nhiễu xạ</li></ul></section></div>
+
+<p id="fs-id1172100770948">Phân tích giao thoa ánh sáng đi qua hai khe đặt ra khung lý thuyết giao thoa và cho ta cái nhìn lịch sử thí nghiệm Thomas Young. Tuy nhiên, hầu hết ứng dụng hiện đại giao thoa khe dùng không chỉ hai khe mà nhiều, tiến tới vô hạn mục đích thực tế. Phần tử quang học chính gọi là cách tử nhiễu xạ, công cụ quan trọng phân tích quang học.</p>
+
+<section id="fs-id1172100490870"><h3>Cách tử nhiễu xạ: Số khe vô hạn</h3>
+<p id="fs-id1172100664530">Phân tích giao thoa nhiều khe trong Giao thoa cho phép ta xét điều gì xảy ra khi số khe N tiến tới vô hạn. Nhớ lại N–2 cực đại thứ cấp xuất hiện giữa cực đại chính. Ta có thể thấy sẽ có số vô hạn cực đại thứ cấp xuất hiện, và số vô hạn vân tối giữa chúng. Điều này làm khoảng cách giữa vân, và do đó độ rộng cực đại, nhỏ vô cùng. Hơn nữa, vì cường độ cực đại thứ cấp tỉ lệ 1/N2, nó tiến tới không để cực đại thứ cấp không còn thấy. Điều còn lại chỉ cực đại chính, giờ rất sáng và rất hẹp (Hình 4.12).</p>
+<div id="CNX_UPhysics_37_04_GratPatt"><figure>
+<span id="fs-id1172100751371">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/13e5f97a401d59db15235caf2216c85a3a18765d" alt="Hình a đồ thị I so sin theta hai đường thẳng đứng sin theta lambda trên D trừ lambda trên D. Hình b điểm đỏ sáng nền đen tâm bao quanh hai phía điểm mờ dần ngoài." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.12 (a) Cường độ ánh sáng truyền qua số lớn khe. Khi N tiến tới vô hạn, chỉ cực đại chính còn lại đường rất sáng và rất hẹp. (b) Chùm laser qua cách tử nhiễu xạ. (ghi công b: sửa đổi tác phẩm Sebastian Stapelberg)</figcaption></figure></div>
+<p id="fs-id1172100887164">Trong thực tế, số khe không vô hạn, nhưng có thể rất lớn — đủ lớn tạo hiệu ứng tương đương. Ví dụ chính là phần tử quang học gọi cách tử nhiễu xạ. Cách tử nhiễu xạ có thể chế tạo khắc thủy tinh công cụ sắc số lớn đường song song vị trí chính xác, vùng không chạm đóng vai trò khe (Hình 4.13). Loại cách tử này có thể sản xuất hàng loạt chụp ảnh khá rẻ. Vì có thể trên 1000 đường mỗi milimét trên cách tử, khi phần nhỏ vài milimét được chiếu sáng tia tới, số khe chiếu sáng hiệu dụng vô hạn, cung cấp cực đại chính rất sắc.</p>
+<div id="CNX_UPhysics_37_04_Grating"><figure>
+<span id="fs-id1172100594975">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a4303cc266258a5e35d36f69ab36585606601a2a" alt="Hình khối phẳng chữ nhật rãnh mỏng song song cắt khoảng đều d." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.13 Cách tử nhiễu xạ có thể chế tạo khắc thủy tinh công cụ sắc số lớn đường song song vị trí chính xác.</figcaption></figure></div>
+<p id="fs-id1172100505885">Cách tử nhiễu xạ hoạt động cả truyền ánh sáng, như trong Hình 4.14, và phản xạ ánh sáng, như trên cánh bướm và opal Úc trong Hình 4.15. Cách tử nhiễu xạ tự nhiên cũng xảy ra lông một số chim như chim ruồi. Cấu trúc nhỏ giống ngón tay mẫu đều đóng vai trò cách tử phản xạ, tạo giao thoa tăng cường cho lông màu không chỉ do sắc tố. Điều này gọi là óng ánh.</p>
+<div id="CNX_UPhysics_37_04_GratPatt2"><figure>
+<span id="fs-id1172100985877">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/363edeabb4f87b0d8a578639fe8ea53adb2c5fd6" alt="Hình đường thẳng đứng trái năm rãnh, tia vào trái năm tia phát phải mỗi rãnh chỉ ô ghi nhãn trên xuống cầu vồng bậc hai, bậc nhất, trắng trung tâm, bậc nhất, bậc hai; cầu vồng bậc nhất sáng hơn bậc hai." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.14 (a) Ánh sáng đi qua cách tử nhiễu xạ bị nhiễu xạ mẫu tương tự khe đôi, vùng sáng góc khác nhau. (b) Mẫu thu được ánh sáng trắng tới cách tử. Cực đại trung tâm trắng, và cực đại bậc cao hơn tán sắc ánh sáng trắng thành cầu vồng màu.</figcaption></figure></div>
+<div id="CNX_UPhysics_37_04_Butterfly"><figure><span id="fs-id1172100597567">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d4a63e04cfb76f93aa4a3616b55669269978cb5f" alt="Hình a ảnh mặt dây chuyền opal phản xạ màu khác. Hình b ảnh bướm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.15 (a) Opal Úc này và (b) cánh bướm có hàng bộ phản xạ đóng vai trò cách tử phản xạ, phản xạ màu khác nhau góc khác nhau. (ghi công a: sửa đổi tác phẩm "Opals-On-Black"/Flickr; ghi công b: sửa đổi tác phẩm “whologwhy”/Flickr)</figcaption></figure></div></section>
+
+<section id="fs-id1172100659253"><h3>Ứng dụng cách tử nhiễu xạ</h3>
+<p id="fs-id1172100651376">Cách tử nhiễu xạ dùng ứng dụng ở đâu? Cách tử nhiễu xạ thường dùng tán sắc phổ và phân tích ánh sáng. Điều làm chúng đặc biệt hữu ích là chúng tạo mẫu sắc hơn khe đôi. Tức là, vân sáng hẹp hơn sáng hơn trong khi vùng tối tối hơn. Cách tử nhiễu xạ là thành phần chính máy đơn sắc dùng, ví dụ, tạo ảnh quang học bước sóng cụ thể từ mẫu sinh học hoặc y tế. Cách tử nhiễu xạ có thể chọn phân tích cụ thể bước sóng phát bởi phân tử tế bào bệnh mẫu sinh thiết hoặc giúp kích thích phân tử chiến lược mẫu bước sóng ánh sáng chọn. Việc dùng quan trọng khác công nghệ sợi quang học nơi sợi thiết kế cung cấp hiệu suất tối ưu bước sóng cụ thể. Dải cách tử nhiễu xạ có sẵn chọn bước sóng việc dùng như vậy.</p>
+<div id="fs-id1172100754216"><header><h3>Ví dụ 4.5</h3></header><section>
+<div>
+<p id="fs-id1172100752112"/><h4>Tính hiệu ứng cách tử nhiễu xạ điển hình</h4><p>Cách tử nhiễu xạ 10,000 đường mỗi centimét sẵn có. Giả sử bạn có một, và bạn gửi chùm ánh sáng trắng qua nó tới màn hình cách 2.00 m. (a) Tìm góc nhiễu xạ bậc nhất bước sóng ngắn nhất và dài nhất ánh sáng nhìn thấy (380 và 760 nm, tương ứng). (b) Khoảng cách giữa đầu cầu vồng ánh sáng nhìn thấy tạo trên màn hình giao thoa bậc nhất là bao nhiêu? (Xem Hình 4.16.)</p><div id="CNX_UPhysics_37_04_WhtLtDiffr"><figure>
+<span id="fs-id1172100732198">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/aab6c36d3429285dadaed1129e1adaeaa90831b6" alt="Đường thẳng đứng trái ghi nhãn cách tử phải màn hình cách x bằng 2 mét; bốn mũi tên cách tử màn hình, mũi tên thứ nhất thứ hai trên góc theta R, theta V trục trung tâm, điểm rơi màn hình khoảng yR, yV trục; cầu vồng màn hình giữa mũi tên thứ nhất thứ hai, thứ ba thứ tư." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.16 (a) Cách tử nhiễu xạ xét trong ví dụ này tạo cầu vồng màu trên màn hình khoảng cách x=2.00m từ cách tử. Khoảng cách dọc màn hình đo vuông góc hướng x. Nói cách khác, mẫu cầu vồng trải ra ngoài trang. (b) Góc nhìn từ trên, mẫu cầu vồng có thể thấy trên bàn nơi thiết bị đặt.</figcaption></figure></div>
+<p id="fs-id1172098458714"/><h4>Chiến lược</h4><p>Khi giá trị khoảng cách khe cách tử nhiễu xạ d đã xác định, góc đường sắc có thể tìm dùng phương trình</p><div id="fs-id1172100784648"><p>dsinθ=mλcho m=0,±1,±2,....</p></div>
+<p id="fs-id1172100972048">Vì có 10,000 đường mỗi centimét, mỗi đường cách nhau 1/10,000 centimét. Khi biết góc, ta có thể tìm khoảng cách dọc màn hình dùng lượng giác đơn giản.</p>
+<p id="fs-id1172100655122"/><h4>Lời giải</h4>
+<ol id="fs-id1172100938062">
+<li>The distance between slits is <math><semantics><mrow><mrow><mi>d</mi><mo>=</mo><mo>(</mo><mn>1</mn><mspace/><mtext>cm</mtext><mo>)</mo><mtext>/</mtext><mn>10</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>1.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−4</mn></mrow></msup><mspace/><mtext>cm or</mtext><mspace/><mn>1.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><mspace/><mtext>m</mtext><mo>.</mo></mrow></mrow></semantics></math> Let us call the two angles <math><semantics><mrow><mrow><msub><mi>θ</mi><mtext>V</mtext></msub></mrow></mrow></semantics></math> for violet (380 nm) and <math><semantics><mrow><mrow><msub><mi>θ</mi><mtext>R</mtext></msub></mrow></mrow></semantics></math> for red (760 nm). Solving the equation <math><semantics><mrow><mrow><mi>d</mi><mspace/><mtext>sin</mtext><mspace/><msub><mi>θ</mi><mtext>V</mtext></msub><mo>=</mo><mi>m</mi><mi>λ</mi><mspace/><mtext>for</mtext><mspace/><mtext>sin</mtext><mspace/><msub><mi>θ</mi><mtext>V</mtext></msub><mo>,</mo></mrow></mrow></semantics></math><span><br/></span>
+<div id="fs-id1172100775722"><p>sinθV=mλVd,</p></div><span><br/></span>
+where <math><semantics><mrow><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow></mrow></semantics></math> for the first-order and <math><semantics><mrow><mrow><msub><mi>λ</mi><mtext>V</mtext></msub><mo>=</mo><mn>380</mn><mspace/><mtext>nm</mtext><mo>=</mo><mn>3.80</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−7</mn></mrow></msup><mspace/><mtext>m</mtext><mo>.</mo></mrow></mrow></semantics></math> Substituting these values gives<span><br/></span>
+<div id="fs-id1172100525737"><p>sinθV=3.80×10−7m1.00×10−6m=0.380.</p></div><span><br/></span>
+Thus the angle <math><semantics><mrow><mrow><msub><mi>θ</mi><mtext>V</mtext></msub></mrow></mrow></semantics></math> is<span><br/></span>
+<div id="fs-id1172101031767"><p>θV=sin−10.380=22.33°.</p></div><span><br/></span>
+Similarly,<span><br/></span>
+<div id="fs-id1172100803819"><p>sinθR=7.60×10−7m1.00×10−6m=0.760.</p></div><span><br/></span>
+Thus the angle <math><semantics><mrow><mrow><msub><mi>θ</mi><mtext>R</mtext></msub></mrow></mrow></semantics></math> is<span><br/></span>
+<div id="fs-id1172100527601"><p>θR=sin−10.760=49.46°.</p></div><span><br/></span>
+Notice that in both equations, we reported the results of these intermediate calculations to four significant figures to use with the calculation in part (b).</li>
+<li>The distances on the secreen are labeled <math><semantics><mrow><mrow><msub><mi>y</mi><mtext>V</mtext></msub><mspace/><mtext>and</mtext><mspace/><msub><mi>y</mi><mtext>R</mtext></msub></mrow></mrow></semantics></math> in <a href="4-4-diffraction-gratings#CNX_UPhysics_37_04_WhtLtDiffr">Hình 4.16</a>. Notice that <math><semantics><mrow><mrow><mtext>tan</mtext><mspace/><mi>θ</mi><mo>=</mo><mrow><mi>y</mi><mtext>/</mtext><mrow><mi>x</mi><mo>.</mo></mrow></mrow></mrow></mrow></semantics></math> We can solve for <math><semantics><mrow><mrow><msub><mi>y</mi><mtext>V</mtext></msub><mspace/><mtext>and</mtext><mspace/><msub><mi>y</mi><mtext>R</mtext></msub><mo>.</mo></mrow></mrow></semantics></math> That is,<span><br/></span>
+<div id="fs-id1172100770488"><p>yV=xtanθV=(2.00m)(tan22.33°)=0.815m</p></div><span><br/></span>
+and<span><br/></span>
+<div id="fs-id1172098486521"><p>yR=xtanθR=(2.00m)(tan49.46°)=2.338m.</p></div><span><br/></span>
+The distance between them is therefore<span><br/></span>
+<div id="fs-id1172100642699"><p>yR−yV=1.523m.</p></div>
+</li>
+</ol>
+<p id="fs-id1172100851063"/><h4>Ý nghĩa</h4><p>Khoảng cách lớn giữa đầu đỏ và tím cầu vồng tạo từ ánh sáng trắng chỉ tiềm năng cách tử nhiễu xạ này công cụ phổ. Nó càng lan bước sóng (tán sắc lớn hơn), càng nhiều chi tiết thấy trong phổ. Điều này phụ thuộc chất lượng cách tử nhiễu xạ — nó phải chế tạo rất chính xác ngoài đường cách gần.</p></div></section></div>
+<div id="fs-id1172100536105"><header><h3>Kiểm tra mức hiểu 4.4</h3></header><section>
+<div>
+<div id="fs-id1172100626921"><header/><section>
+<div id="fs-id1172100845265"><div>
+<p id="fs-id1172100626756">Nếu khoảng cách đường cách tử nhiễu xạ d không biết chính xác, ta có thể dùng nguồn sáng bước sóng xác định tốt đo nó. Giả sử vân tăng cường bậc nhất vạch phát xạ Hβ hydro (λ=656.3nm) đo tại 11.36° dùng máy quang phổ cách tử nhiễu xạ. Khoảng cách đường cách tử này là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1172100771109"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1172100769623">Lấy cùng mô phỏng ta dùng nhiễu xạ khe đôi và thử tăng số khe từ N=2 đến N=3,4,5.... Đỉnh chính trở nên sắc hơn, và đỉnh thứ cấp trở nên ít rõ hơn. Đến khi bạn đạt số tối đa N=20, hệ hành xử giống cách tử nhiễu xạ.</p>
+</div></section></div>
+</section>
+
+
+
+
+
+
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_3fad62df-e1c4-43cb-b42e-7d493922c494"><h2 id="page_3fad62df-e1c4-43cb-b42e-7d493922c494_titlecreatedbycookbook">4.5 Khẩu độ tròn và độ phân giải</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Mô tả giới hạn nhiễu xạ độ phân giải</li>
+<li>Mô tả giới hạn nhiễu xạ truyền chùm</li></ul></section></div>
+
+<p id="fs-id1172102062471">Ánh sáng nhiễu xạ khi di chuyển không gian, bẻ cong quanh chướng ngại, giao thoa tăng cường và triệt tiêu. Điều này có thể dùng công cụ phổ — cách tử nhiễu xạ tán sắc ánh sáng theo bước sóng, ví dụ, và dùng tạo phổ — nhưng nhiễu xạ cũng giới hạn chi tiết ta thu được ảnh.</p>
+
+<p id="fs-id1172101665463">Hình 4.17(a) cho thấy hiệu ứng cho ánh sáng qua khẩu độ tròn nhỏ. Thay điểm sáng cạnh sắc, ta thu điểm cạnh mờ bao quanh vòng tròn ánh sáng. Mẫu này gây nhiễu xạ, tương tự tạo khe đơn. Ánh sáng từ phần khác nhau khẩu độ tròn giao thoa tăng cường và triệt tiêu. Hiệu ứng đáng chú ý nhất khi khẩu độ nhỏ, nhưng hiệu ứng có khẩu độ lớn.</p>
+
+<div id="CNX_UPhysics_37_05_Light"><figure>
+<span id="fs-id1172102133575">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3c83c8e20c7424e5b7ab150b847de6b5d6160491" alt="Hình a vòng tròn trắng sáng nền đen cạnh khuếch tán. Hình b c hai vòng tròn trắng chồng lên, vòng hình c gần nhau hình b." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.17 (a) Ánh sáng đơn sắc qua khẩu độ tròn nhỏ tạo mẫu nhiễu xạ này. (b) Hai nguồn sáng điểm gần nhau tạo ảnh chồng lên nhiễu xạ. (c) Nếu nguồn gần nhau hơn, chúng không thể phân biệt hoặc phân giải.</figcaption></figure></div>
+
+<p id="fs-id1172101905047">Nhiễu xạ ảnh hưởng chi tiết quan sát khi ánh sáng qua khẩu độ như thế nào? Hình 4.17(b) cho thấy mẫu nhiễu xạ tạo hai nguồn sáng điểm gần nhau. Mẫu tương tự nguồn điểm đơn, và vẫn có thể nói có hai nguồn sáng thay vì một. Nếu chúng gần nhau hơn, như trong Hình 4.17(c), ta không thể phân biệt chúng, như vậy giới hạn chi tiết hoặc độ phân giải ta thu được. Giới hạn này hệ quả không thể tránh bản chất sóng ánh sáng.</p>
+
+<p id="fs-id1172101688448">Nhiễu xạ giới hạn độ phân giải nhiều tình huống. Độ sắc thị giác ta giới hạn ánh sáng qua đồng tử, khẩu độ tròn mắt. Nhận biết lan ra giống nhiễu xạ ánh sáng do đường kính giới hạn chùm ánh sáng, không tương tác khẩu độ. Như vậy, ánh sáng qua thấu kính đường kính D cho thấy hiệu ứng này và lan ra, làm mờ ảnh, giống ánh sáng qua khẩu độ đường kính D. Như vậy, nhiễu xạ giới hạn độ phân giải bất kỳ hệ có thấu kính hoặc gương. Kính thiên văn cũng giới hạn nhiễu xạ, đường kính hữu hạn D gương chính.</p>
+
+<p id="fs-id1172101945964">Giới hạn là gì? Để trả lời câu hỏi đó, xét mẫu nhiễu xạ khẩu độ tròn, cực đại trung tâm rộng hơn sáng hơn cực đại bao quanh (tương tự khe) (Hình 4.18(a)). Có thể cho thấy, khẩu độ tròn đường kính D, cực tiểu đầu tiên mẫu nhiễu xạ xảy ra θ=1.22λ/D (miễn khẩu độ lớn so bước sóng ánh sáng, trường hợp hầu hết dụng cụ quang học). Tiêu chuẩn chấp nhận xác định giới hạn nhiễu xạ độ phân giải dựa góc này gọi tiêu chuẩn Rayleigh, phát triển Lord Rayleigh thế kỷ mười chín.</p>
+
+<div id="fs-id1172101715475"><header><h3>Tiêu chuẩn Rayleigh</h3></header><section>
+<div>
+<p id="fs-id1172099490776">Giới hạn nhiễu xạ độ phân giải nêu hai ảnh vừa phân giải khi tâm mẫu nhiễu xạ một trực tiếp trên cực tiểu đầu tiên mẫu nhiễu xạ kia (Hình 4.18(b)).</p>
+</div></section></div>
+
+<p id="fs-id1172101788340">Cực tiểu đầu tiên góc θ=1.22λ/D, để hai vật điểm vừa phân giải nếu cách nhau góc</p>
+
+<div id="fs-id1172102022234"><header/><section>
+<div id="fs-id1172102052235"><p>θ=1.22λD</p><div>
+  <p>4.5</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1172101918383">trong đó λ bước sóng ánh sáng (hoặc bức xạ điện từ khác) và D đường kính khẩu độ, thấu kính, gương, vân vân, hai vật quan sát. Biểu thức này, θ đơn vị radian. Góc này cũng thường gọi giới hạn nhiễu xạ.</p>
+
+<div id="CNX_UPhysics_37_05_Bulb"><figure>
+<span id="fs-id1172101991501">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fbbc4a4a82062ee333990123fef7f3ba326c502f" alt="Hình a đồ thị cường độ so theta đỉnh tâm điểm không cộng trừ 1.22 lambda trên D. Hình b hai bóng đèn cạnh nhau ghi nhãn vật 1, 2; tia mỗi bóng cắt tia kia qua lỗ khối điểm giao, góc theta min; tia rơi màn hình phía bên kia cường độ sóng, đỉnh một tương ứng điểm không kia." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.18 (a) Đồ thị cường độ mẫu nhiễu xạ khẩu độ tròn. Lưu ý, tương tự khe đơn, cực đại trung tâm rộng hơn sáng hơn hai phía. (b) Hai vật điểm tạo mẫu nhiễu xạ chồng lên. Thể hiện tiêu chuẩn Rayleigh vừa phân giải. Cực đại trung tâm mẫu nằm cực tiểu đầu tiên mẫu kia.</figcaption></figure></div>
+
+<p id="fs-id1172101772757">Mọi nỗ lực quan sát kích thước hình dạng vật giới hạn bước sóng đầu dò. Ngay bước sóng nhỏ ánh sáng cấm độ chính xác đúng. Khi đầu dò bước sóng cực nhỏ dùng, kính hiển vi điện tử, hệ bị nhiễu, vẫn giới hạn kiến thức ta. Nguyên lý bất định Heisenberg khẳng định giới hạn này cơ bản không thể tránh, ta sẽ thấy chương cơ học lượng tử.</p>
+
+<div id="fs-id1172102118432"><header><h3>Ví dụ 4.6</h3></header><section>
+<div>
+<p id="fs-id1172102037432"/><h4>Tính giới hạn nhiễu xạ kính thiên văn không gian Hubble</h4><p>Gương chính kính thiên văn không gian Hubble quỹ đạo đường kính 2.40 m. Quỹ đạo, kính thiên văn tránh hiệu ứng suy giảm biến dạng khí quyển độ phân giải. (a) Góc giữa hai nguồn sáng điểm vừa phân giải (có lẽ hai ngôi sao) là bao nhiêu? Giả thiết bước sóng ánh sáng trung bình 550 nm. (b) Nếu hai ngôi sao khoảng cách 2 triệu năm ánh sáng, khoảng cách thiên hà Andromeda, chúng gần nhau bao nhiêu vẫn phân giải? (Năm ánh sáng, ly, khoảng cách ánh sáng truyền 1 năm.)</p><p id="fs-id1172101763086"/><h4>Chiến lược</h4><p>Tiêu chuẩn Rayleigh nêu Phương trình 4.5, θ=1.22λ/D, cho góc nhỏ nhất có thể θ giữa nguồn điểm, hoặc độ phân giải tốt nhất thu được. Khi góc biết, ta tính khoảng cách ngôi sao, cho khoảng cách xa.</p><p id="fs-id1172101781484"/><h4>Lời giải</h4>
+<ol id="fs-id1172101792823">
+<li>The Rayleigh criterion for the minimum resolvable angle is
+<div id="fs-id1172101970991"><p>θ=1.22λD.</p></div>
+Entering known values gives
+<div id="fs-id1172101633667"><p>θ=1.22550×10−9m2.40m=2.80×10−7rad.</p></div></li>
+<li>The distance <em>s</em> between two objects a distance <em>r</em> away and separated by an angle <math><semantics><mrow><mi>θ</mi></mrow></semantics></math> is <math><semantics><mrow><mrow><mi>s</mi><mo>=</mo><mi>r</mi><mi>θ</mi><mo>.</mo></mrow></mrow></semantics></math><span><br/></span>
+Substituting known values gives
+<div id="fs-id1172099477972"><p>s=(2.0×106ly)(2.80×10−7rad)=0.56ly.</p></div></li>
+</ol>
+<p id="fs-id1172101793898"/><h4>Ý nghĩa</h4><p>Góc tìm phần (a) nhỏ phi thường (nhỏ hơn 1/50,000 độ), gương chính lớn so bước sóng ánh sáng. Như lưu ý, hiệu ứng nhiễu xạ đáng chú ý nhất ánh sáng tương tác vật kích thước bậc bước sóng ánh sáng. Tuy nhiên, hiệu ứng vẫn có, giới hạn nhiễu xạ quan sát được. Độ phân giải thực tế kính thiên văn Hubble không tốt bằng tìm ở đây. Mọi dụng cụ, hiệu ứng khác, không đều gương hoặc quang sai thấu kính giới hạn thêm độ phân giải. Tuy nhiên, Hình 4.19 chỉ mức chi tiết quan sát Hubble kích thước chất lượng, đặc biệt trên khí quyển Trái Đất.</p><div id="CNX_UPhysics_37_05_Galaxy"><figure><span id="fs-id1172099386652">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/52ae96f1ebfc9b80ed639fbeb089ae827497e2c6" alt="Hình a b ảnh kính thiên văn thiên hà." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.19 Hai ảnh chụp thiên hà M82 cho ý tưởng chi tiết quan sát dùng (a) kính thiên văn mặt đất và (b) kính thiên văn không gian Hubble. (ghi công a: sửa đổi tác phẩm “Ricnun”/Wikimedia Commons; ghi công b: sửa đổi tác phẩm NASA, ESA, và The Hubble Heritage Team (STScI/AURA))</figcaption></figure></div><p id="fs-id1172101771198">Đáp án phần (b) chỉ hai ngôi sao cách nhau khoảng nửa năm ánh sáng phân giải. Khoảng cách trung bình ngôi sao thiên hà bậc năm năm ánh sáng phần ngoài khoảng một năm ánh sáng gần tâm thiên hà. Do đó, Hubble phân giải hầu hết ngôi sao riêng lẻ thiên hà Andromeda, mặc dù khoảng cách khổng lồ ánh sáng mất 2 triệu năm tới ta. Hình 4.20 cho thấy gương khác quan sát sóng vô tuyến không gian.</p><div id="CNX_UPhysics_37_05_Bowl"><figure>
+<span id="fs-id1172101694487">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/faf07460c5e38aef926b1c9abf358fd2757da0a0" alt="Ảnh bề mặt parabol lớn." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.20 Paraboloid đường kính 305 m Arecibo Puerto Rico lót vật liệu phản xạ, biến thành kính thiên văn vô tuyến. Nó là đĩa hội tụ cong lớn nhất thế giới. Mặc dù D Arecibo lớn hơn Hubble nhiều, nó phát hiện bức xạ bước sóng dài hơn nhiều giới hạn nhiễu xạ kém hơn đáng kể Hubble. Kính thiên văn Arecibo vẫn rất hữu ích, thông tin quan trọng sóng vô tuyến mang không ánh sáng nhìn thấy mang. Nó sụp đổ 2020 hiện không kế hoạch xây lại. (ghi công: Jeff Hitchcock)</figcaption></figure></div>
+</div></section></div>
+
+<div id="fs-id1172102038385"><header><h3>Kiểm tra mức hiểu 4.5</h3></header><section>
+<div>
+<div id="fs-id1172102131316"><header/><section>
+<div id="fs-id1172101650528"><div>
+<p id="fs-id1172101643327">Độ phân giải góc kính thiên văn Arecibo thể hiện Hình 4.20 vận hành bước sóng 21 cm là bao nhiêu? So sánh độ phân giải kính thiên văn Hubble như thế nào?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<p id="fs-id1172101802640">Nhiễu xạ không chỉ vấn đề dụng cụ quang học mà bức xạ điện từ chính. Bất kỳ chùm ánh sáng đường kính hữu hạn D bước sóng λ thể hiện lan nhiễu xạ. Chùm lan góc θ cho Phương trình 4.5, θ=1.22λ/D. Ví dụ, chùm laser tia song song có thể (góc tia gần θ=0°) thay lan góc θ=1.22λ/D, D đường kính chùm λ bước sóng. Lan này không thể quan sát đèn pin chùm không song song bắt đầu. Tuy nhiên, truyền khoảng cách dài chùm laser tín hiệu vi sóng, lan nhiễu xạ đáng kể (Hình 4.21). Tránh điều này, ta tăng D. Điều này làm ánh sáng laser gửi mặt trăng đo khoảng cách Trái Đất. Chùm laser mở rộng qua kính thiên văn D lớn hơn nhiều θ nhỏ hơn.</p>
+
+<div id="CNX_UPhysics_37_05_Antenna"><figure>
+<span id="fs-id1172102013990">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/740604582331f1bf3e3793f2e2afcd0cb77ddee5" alt="Hình ăng-ten đĩa đường kính D, đường phát hai cạnh đĩa góc theta ngang." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.21 Chùm tạo ăng-ten truyền vi sóng lan góc tối thiểu θ=1.22λ/D nhiễu xạ. Không thể tạo chùm gần song song chùm đường kính giới hạn.</figcaption></figure></div>
+
+<p id="fs-id1172101768747">Hầu hết phòng thí nghiệm sinh học, độ phân giải vấn đề dùng kính hiển vi giới thiệu. Khoảng cách x nhỏ hai vật tách vẫn thấy khác biệt, độ phân giải lớn. Năng suất phân giải thấu kính định nghĩa khoảng cách x. Biểu thức năng suất phân giải thu được tiêu chuẩn Rayleigh. Hình 4.22(a) cho thấy hai vật điểm cách nhau khoảng x. Theo tiêu chuẩn Rayleigh, độ phân giải có thể khoảng cách góc tối thiểu là</p>
+
+<div id="fs-id1172101674418"><p>θ=1.22λD=xd,</p></div>
+
+<p id="fs-id1172102104802">trong đó d khoảng cách mẫu vật kính, ta dùng phép gần đúng góc nhỏ (giả thiết x nhỏ hơn d nhiều), tanθ≈sinθ≈θ. Do đó, năng suất phân giải là</p>
+
+<div id="fs-id1172102078125"><p>x=1.22λdD.</p></div>
+
+<p id="fs-id1172101763841">Cách nhìn khác khái niệm khẩu độ số (NA), thước đo góc chấp nhận tối đa thấu kính lấy ánh sáng vẫn chứa thấu kính. Hình 4.22(b) cho thấy thấu kính vật điểm P. NA thước đo khả năng thấu kính thu ánh sáng phân giải chi tiết tinh. Góc chắn thấu kính tiêu điểm định nghĩa θ=2α. Hình dùng phép gần đúng góc nhỏ, ta viết</p>
+
+<div id="fs-id1172102032470"><p>sinα=D/2d=D2d.</p></div>
+
+<p id="fs-id1172101733009">NA thấu kính NA=nsinα, n chiết suất môi trường vật kính vật điểm P. Định nghĩa NA, ta thấy</p>
+
+<div id="fs-id1172101788906"><p>x=1.22λdD=1.22λ2sinα=0.61λnNA.</p></div>
+
+<p id="para-00002">Phổ biến hơn tìm công thức x=0.61λNA(không chiết suất tử số). Sự khác biệt bước sóng rút ngắn hệ số n môi trường chiết suất, ʎ bước sóng không khí, hệ số n triệt tiêu.</p>
+
+<p id="fs-id1172101949137">Kính hiển vi, NA quan trọng liên hệ năng suất phân giải thấu kính. Thấu kính NA lớn phân giải chi tiết tinh hơn. Thấu kính NA lớn thu nhiều ánh sáng cho ảnh sáng hơn. Cách mô tả tình huống nón ánh sáng lớn đưa thấu kính, nhiều mode nhiễu xạ thu thập. Như vậy kính hiển vi nhiều thông tin tạo ảnh rõ, năng suất phân giải cao hơn.</p>
+
+<div id="CNX_UPhysics_37_05_Microscope"><figure>
+<span id="fs-id1172101801977">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/11981619b7b2311b3735798c192b97d609b5e8b1" alt="Hình a hai điểm cách d, tia phát điểm giao nhau khoảng d điểm, thấu kính đường kính D điểm giao. Hình b điểm P vật, hai tia đập hai đầu thấu kính góc alpha trục trung tâm góc theta nhau, theta góc chấp nhận, thấu kính ghi nhãn vật kính hiển vi, tia di chuyển lại nhau phía bên kia thấu kính." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.22 (a) Hai điểm cách nhau khoảng x đặt khoảng d vật kính. (b) Thuật ngữ ký hiệu thảo luận năng suất phân giải thấu kính vật điểm P (ghi công a: sửa đổi tác phẩm “Infopro”/Wikimedia Commons).</figcaption></figure></div>
+
+<p id="fs-id1172102025537">Một hệ quả nhiễu xạ tiêu điểm chùm độ rộng hữu hạn phân bố cường độ. Tưởng tượng hội tụ chỉ xét quang học hình học, Hình 4.23(a). Tiêu điểm coi điểm nhỏ vô hạn cường độ khổng lồ khả năng thiêu hầu hết mẫu, bất kể NA vật kính — đơn giản hóa quá mức phi vật lý. Quang học sóng, nhiễu xạ, ta tính hiện tượng tiêu điểm lan thành vết tiêu (Hình 4.23(b)) kích thước vết giảm NA tăng. Do đó, cường độ vết tiêu tăng NA tăng. NA cao, cơ hội phân hủy quang mẫu lớn. Tuy nhiên, vết không bao giờ thành điểm thật.</p>
+
+<div id="CNX_UPhysics_37_05_Focal"><figure>
+<span id="fs-id1172101754243">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c8d322dfb7a1ccaea305888754eb3850205c8412" alt="Hình a b hai tia vào thấu kính trái: hình a tia phát phải giao tiêu điểm ghi nhãn tiêu điểm quang học hình học; hình b tia phát di chuyển nhau không giao, vùng gần nhất ghi nhãn vùng tiêu, tia phân kỳ ghi nhãn tiêu điểm quang học sóng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.23 (a) Quang học hình học, tiêu điểm mô hình điểm, không thể vật lý tạo điểm vậy ngụ ý cường độ vô hạn. (b) Quang học sóng, tiêu điểm vùng mở rộng.</figcaption></figure></div>
+
+<p id="fs-id1172102067565">Loại kính hiển vi khác, phân tử mẫu làm phát ánh sáng cơ chế gọi huỳnh quang. Kiểm soát phân tử phát ánh sáng, có thể cấu tạo ảnh độ phân giải tinh hơn nhiều tiêu chuẩn Rayleigh, vượt giới hạn nhiễu xạ. Phát triển kính hiển vi huỳnh quang siêu phân giải dẫn giải Nobel Hóa học 2014.</p>
+
+<div id="fs-id1172102030376"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1172102014491">Mô hình độ phân giải quang học này, hai mẫu nhiễu xạ ánh sáng qua hai khẩu độ tròn thể hiện cạnh nhau mô phỏng Fu-Kwun Hwang. Xem mẫu hợp nhất giảm đường kính khẩu độ.</p>
+</div></section></div>
+
+
+
+
+
+
+
+
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_eeb3fdf2-e0ca-4c82-92db-fa1a9749f5ad"><h2 id="page_eeb3fdf2-e0ca-4c82-92db-fa1a9749f5ad_titlecreatedbycookbook">4.6 Nhiễu xạ tia X</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Mô tả hiệu ứng giao thoa nhiễu xạ tia X tương tác cấu trúc quy mô nguyên tử</li></ul></section></div>
+
+<p id="fs-id1172101970859">Photon tia X lượng, bước sóng tương đối ngắn, bậc 10−8 m đến 10−12 m. Như vậy, photon tia X điển hình hành xử tia gặp vật vĩ mô, răng, tạo bóng sắc. Tuy nhiên, nguyên tử bậc 0.1 nm kích thước, tia X dùng phát hiện vị trí, hình dạng, kích thước nguyên tử phân tử. Quá trình gọi nhiễu xạ tia X, liên quan giao thoa tia X tạo mẫu phân tích thông tin cấu trúc tán xạ tia X.</p>
+
+<p id="fs-id1172102054074">Có lẽ ví dụ nổi tiếng nhất nhiễu xạ tia X khám phá cấu trúc xoắn kép DNA 1953 nhóm quốc tế nhà khoa học Phòng thí nghiệm Cavendish Anh — người Mỹ James Watson, người Anh Francis Crick, Maurice Wilkins sinh New Zealand. Dùng dữ liệu nhiễu xạ tia X Rosalind Franklin tạo, họ đầu tiên mô hình cấu trúc xoắn kép DNA quan trọng sống. Công việc này, Watson, Crick, Wilkins trao giải Nobel Sinh lý học Y học 1962. (Tranh luận tranh cãi vấn đề Rosalind Franklin không bao gồm giải, mặc dù bà mất 1958, trước giải trao.)</p>
+
+<p id="fs-id1172099385015">Hình 4.24 cho thấy mẫu nhiễu xạ tạo tán xạ tia X tinh thể. Quá trình gọi tinh thể học tia X thông tin cho cấu trúc tinh thể, loại dữ liệu Rosalind Franklin cung cấp Watson Crick DNA. Không chỉ tia X xác nhận kích thước hình dạng nguyên tử, chúng cho thông tin sắp xếp nguyên tử vật liệu. Ví dụ, nghiên cứu gần đây siêu dẫn nhiệt độ cao liên quan vật liệu phức tạp sắp xếp mạng quan trọng thu vật liệu siêu dẫn. Chúng nghiên cứu tinh thể học tia X.</p>
+
+<div id="CNX_UPhysics_37_06_X-ray"><figure>
+<span id="fs-id1172099493902">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/addd56bc6ff772d6863f21a9c411a35a7f688f1d" alt="Hình nền trắng mẫu đường chấm đen, điểm trắng sáng tâm bao quanh vòng xám, đường trắng lên trái điểm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.24 Nhiễu xạ tia X tinh thể protein (lysozyme trứng gà mái) tạo mẫu giao thoa này. Phân tích mẫu cho thông tin cấu trúc protein. (ghi công: “Del45”/Wikimedia Commons)</figcaption></figure></div>
+
+<p id="fs-id1172101904943">Lịch sử, tán xạ tia X tinh thể dùng chứng minh tia X sóng điện từ (EM) lượng. Điều này nghi ngờ thời khám phá tia X 1895, 1912 người Đức Max von Laue (1879–1960) thuyết phục hai đồng nghiệp tán xạ tia X tinh thể. Mẫu nhiễu xạ thu được, ông lập luận, tia X sóng, bước sóng xác định. (Khoảng cách nguyên tử tinh thể khác nhau biết khá tốt thời đó, dựa giá trị tốt số Avogadro.) Thí nghiệm thuyết phục, giải Nobel Vật lý 1914 trao von Laue gợi ý dẫn chứng minh tia X sóng EM. 1915, đội cha-con độc đáo Sir William Henry Bragg con Sir William Lawrence Bragg trao giải Nobel chung phát minh máy quang phổ tia X khoa học mới phân tích tia X.</p>
+
+<p id="fs-id1172101884882">Cách gợi giao thoa màng mỏng, ta xét hai sóng phẳng bước sóng tia X, mỗi phản xạ mặt phẳng nguyên tử khác mạng tinh thể, thể hiện Hình 4.25. Hình học, hiệu độ dài đường đi 2dsinθ. Giao thoa tăng cường khoảng cách bội số nguyên bước sóng. Điều kiện nắm phương trình Bragg,</p>
+
+<div id="fs-id1172099415304"><header/><section>
+<div id="fs-id1172101894702"><p>mλ=2dsinθ,m=1,2,3...</p><div>
+  <p>4.6</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1172101802132">m số nguyên dương d khoảng cách mặt phẳng. Theo định luật phản xạ, sóng tới phản xạ mô tả cùng góc, θ, khác thực hành chung quang học hình học, θ đo so bề mặt, thay pháp tuyến.</p>
+
+<div id="CNX_UPhysics_37_06_reflection"><figure>
+<span id="fs-id1172101641537">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1bfd3daa012e6eb87d9fa885f8255dfc69c47682" alt="Hình nguyên tử tinh thể điểm lưới cách d; hai tia song song ghi nhãn tia sáng cùng pha đập nguyên tử từ trên trái, lệch lên phải; nguyên tử a, b, b dưới a; tia tới góc theta ngang, phần kéo dài góc 20 độ tia lệch; đường đứt nét nối a b, đường khác nối a tia tới b góc theta ab tạo tam giác, cạnh tia tới b ghi nhãn d sin theta, tia lệch b nhỏ tia lệch a khoảng 2d sin theta." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.25 Nhiễu xạ tia X tinh thể. Hai sóng tới phản xạ hai mặt phẳng tinh thể. Hiệu độ dài đường đi chỉ đường đứt nét.</figcaption></figure></div>
+
+<div id="fs-id1172102022234"><header><h3>Ví dụ 4.7</h3></header><section>
+<div>
+<p id="fs-id1172101738178"/><h4>Nhiễu xạ tia X tinh thể muối</h4><p>Muối ăn thông thường gồm chủ yếu tinh thể NaCl. Tinh thể NaCl, họ mặt phẳng cách nhau 0.252 nm. Cực đại bậc nhất quan sát góc tới 18.1°, bước sóng tia X tán xạ tinh thể là bao nhiêu?</p><p id="fs-id1172101939764"/><h4>Chiến lược</h4><p>Dùng phương trình Bragg, Phương trình 4.6, mλ=2dsinθ, giải θ.</p><p id="fs-id1172101928751"/><h4>Lời giải</h4><p>Bậc nhất, m=1, khoảng cách mặt phẳng d biết. Giải phương trình Bragg bước sóng cho</p><div id="fs-id1172102078931"><p>λ=2dsinθm=2(0.252×10−9m)sin(18.1°)1=1.57×10−10m,hoặc0.157nm.</p></div>
+<p id="fs-id1172102029112"/><h4>Ý nghĩa</h4><p>Bước sóng xác định vừa vùng tia X phổ điện từ. Một lần nữa, bản chất sóng ánh sáng nổi bật bước sóng (λ=0.157nm) tương đương kích thước cấu trúc vật lý (d=0.252nm) tương tác.</p></div></section></div>
+
+<div id="fs-id1172101695371"><header><h3>Kiểm tra mức hiểu 4.6</h3></header><section>
+<div>
+<div id="fs-id1172102007440"><header/><section>
+<div id="fs-id1172101650528"><div>
+<p id="fs-id1172101906156">Thí nghiệm mô tả Ví dụ 4.7, hai góc khác cực đại giao thoa quan sát là bao nhiêu? Điều gì giới hạn số cực đại?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<p id="fs-id1172101662758">Mặc dù Hình 4.25 mô tả tinh thể mảng hai chiều trung tâm tán xạ đơn giản, tinh thể thật cấu trúc ba chiều. Tán xạ xảy ra đồng thời họ mặt phẳng khác hướng mẫu khoảng cách gọi mặt phẳng Bragg, thể hiện Hình 4.26. Mẫu giao thoa kết quả khá phức tạp.</p>
+
+<div id="CNX_UPhysics_37_06_planes"><figure>
+<span id="fs-id1172102032358">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0b1d4462477af746a008a810fc327a6cc054a786" alt="Hình hai mạng tinh thể nguyên tử vòng tròn nhỏ nối đường: mạng thứ nhất mặt phẳng nổi bật, mạng thứ hai mặt phẳng nghiêng nổi bật, mặt phẳng kết hợp nguyên tử khác cùng mạng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.26 Tính đều đặn cấu trúc tinh thể, một tinh thể nhiều họ mặt phẳng hình học, mỗi họ làm phát sinh nhiễu xạ tia X.</figcaption></figure></div>
+
+
+
+
+
+
+
+
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_f57253bf-586b-4388-af73-53fe45af5f74"><h2 id="page_f57253bf-586b-4388-af73-53fe45af5f74_titlecreatedbycookbook">4.7 Toàn ảnh</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Mô tả ảnh ba chiều ghi ảnh toàn ký như thế nào</li>
+<li>Mô tả ảnh ba chiều tạo từ ảnh toàn ký như thế nào</li></ul></section></div>
+
+<p id="fs-id1172100970859">Ảnh toàn ký, Hình 4.27, ảnh ba chiều thật ghi phim laser. Ảnh toàn ký dùng giải trí; trang trí vật mới lạ bìa tạp chí; bảo mật thẻ tín dụng bằng lái xe (laser thiết bị khác cần sao chép); lưu trữ thông tin ba chiều nghiêm túc. Bạn thấy ảnh toàn ký ảnh ba chiều thật vật thay đổi vị trí tương đối ảnh nhìn góc khác.</p>
+
+<div id="CNX_UPhysics_37_07_Bird"><figure>
+<span id="fs-id1172100836504">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2c1877be51f802fdd23501e7262d558223792731" alt="Ảnh ảnh toàn ký thẻ tín dụng hình chim phản xạ nhiều màu." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.27 Thẻ tín dụng thường ảnh toàn ký logo, khó sao chép. (ghi công: Dominic Alves)</figcaption></figure></div>
+
+<p id="fs-id1172100730390">Tên ảnh toàn ký nghĩa “toàn bộ hình ảnh” (tiếng Hy Lạp holo, toàn thể) ảnh ba chiều. Toàn ảnh quá trình tạo ảnh toàn ký, mặc dù ghi phim chụp ảnh, quá trình khá khác chụp ảnh thông thường. Toàn ảnh dùng giao thoa ánh sáng quang học sóng, chụp ảnh thông thường dùng quang học hình học. Hình 4.28 cho thấy phương pháp tạo ảnh toàn ký. Ánh sáng kết hợp laser tách gương, phần ánh sáng chiếu vật. Phần còn lại, gọi chùm tham chiếu, chiếu trực tiếp miếng phim. Ánh sáng tán xạ vật giao thoa chùm tham chiếu, tạo giao thoa tăng cường triệt tiêu. Kết quả, phim phơi sáng trông mờ, kiểm tra gần lộ mẫu giao thoa phức tạp lưu trữ. Giao thoa tăng cường, phim (âm bản thực tế) tối. Toàn ảnh đôi khi gọi chụp ảnh không thấu kính, dùng đặc tính sóng ánh sáng, trái chụp ảnh thông thường, dùng quang học hình học đòi thấu kính.</p>
+
+<div id="CNX_UPhysics_37_07_Dinosaur"><figure>
+<span id="fs-id1172100526906">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/85b2433aeb29356d198dc4a9b19be0df44392ee5" alt="Gương trên hướng trái tấm ảnh dưới hướng phải, khủng long ghi nhãn vật dưới gương phải; tia song song ghi nhãn sóng tham chiếu vào trái, phần rơi gương phản xạ tấm ảnh, phần rơi vật phản xạ tấm ảnh ghi nhãn sóng vật." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.28 Tạo ảnh toàn ký. Ánh sáng kết hợp một bước sóng laser tạo mẫu giao thoa xác định rõ miếng phim. Chùm laser tách gương tráng bạc một phần, phần ánh sáng chiếu vật phần còn lại chiếu trực tiếp phim. (ghi công: sửa đổi tác phẩm Mariana Ruiz Villarreal)</figcaption></figure></div>
+
+<p id="fs-id1172100656488">Ánh sáng rơi ảnh toàn ký tạo ảnh ba chiều vật gốc. Quá trình phức tạp chi tiết, cơ bản hiểu, thể hiện Hình 4.29, laser cùng loại phơi sáng phim giờ dùng chiếu nó. Vô số vùng phơi sáng nhỏ phim tối chặn ánh sáng, vùng phơi sáng ít cho ánh sáng qua. Phim hoạt động giống tập hợp cách tử nhiễu xạ mẫu khoảng cách khác. Ánh sáng qua ảnh toàn ký nhiễu xạ hướng khác, tạo ảnh thật ảo vật dùng phơi sáng phim. Mẫu giao thoa giống tạo vật. Di chuyển mắt vị trí khác mẫu giao thoa cho góc nhìn khác, giống nhìn trực tiếp vật. Ảnh trông giống vật ba chiều giống vật.</p>
+
+<div id="CNX_UPhysics_37_07_Eye"><figure>
+<span id="fs-id1172100630380">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/06042e465afea72ae34452d18daff06f4a0c8e15" alt="Màn hình tâm ghi nhãn ảnh toàn ký tái tạo, tia ghi nhãn sóng tham chiếu qua trái phải; khủng long phải ghi nhãn ảnh thật hướng trái tia màn hình rơi; ảnh mờ khủng long hướng phải trái màn hình ghi nhãn ảnh ảo, tia qua màn hình tới mắt người quan sát." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.29 Ảnh toàn ký truyền tạo ảnh thật ảo laser cùng loại phơi sáng ảnh toàn ký qua nó. Nhiễu xạ phần khác phim tạo cùng mẫu giao thoa tạo vật dùng phơi sáng. (ghi công: sửa đổi tác phẩm Mariana Ruiz Villarreal)</figcaption></figure></div>
+
+<p id="fs-id1172100561322">Ảnh toàn ký minh họa Hình 4.29 ảnh toàn ký truyền. Ảnh toàn ký nhìn ánh sáng phản xạ, ảnh toàn ký ánh sáng trắng thẻ tín dụng, ảnh toàn ký phản xạ phổ biến hơn. Ảnh toàn ký ánh sáng trắng thường hơi mờ cạnh cầu vồng, mẫu nhiễu xạ màu ánh sáng khác vị trí hơi khác bước sóng khác. Việc dùng thêm toàn ảnh bao gồm mọi loại lưu trữ thông tin ba chiều, tượng bảo tàng, nghiên cứu kỹ thuật cấu trúc, ảnh cơ quan người.</p>
+
+<p id="fs-id1172100923025">Phát minh cuối những năm 1940 Dennis Gabor (1900–1979), thắng giải Nobel Vật lý 1971 công việc, toàn ảnh thực tế hơn phát triển laser. Laser tạo ánh sáng kết hợp một bước sóng, mẫu giao thoa rõ hơn. Độ chính xác lớn thậm chí ghi nhiều ảnh toàn ký miếng phim thay đổi góc phim ảnh tiếp theo. Cách ảnh toàn ký di chuyển đi qua tạo — loại phim không thấu kính.</p>
+
+<p id="fs-id1172100781299">Cách tương tự, lĩnh vực y tế, ảnh toàn ký cho phép hiển thị toàn ký ba chiều hoàn chỉnh vật chồng ảnh. Lưu trữ ảnh dùng tương lai tương đối dễ. Dùng nội soi, ảnh toàn ký ba chiều độ phân giải cao cơ quan mô nội bộ tạo.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0. Truy cập miễn phí tại openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Trang chủ</a> · <a style="color:#fff" href="../">Sách</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Sách giáo khoa</a> · <a style="color:#fff" href="../../../books/university-physics-volume-3/ch04.html">English</a></nav></body></html>

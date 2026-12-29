@@ -1,0 +1,1092 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vật Lý Đại Học Tập 1 — Chương 3: Chuyển động dọc theo đường thẳng</title><style>body{font-family:Georgia,serif;max-width:860px;margin:0 auto;padding:1rem;line-height:1.65;color:#1c2420;background:#faf7ef}header.site{background:#123524;color:#f3efe4;padding:1rem;border-radius:12px}.card{background:#fff;border:1px solid #ddd6c4;border-radius:12px;padding:1.2rem;margin:1rem 0}img{max-width:100%;height:auto}figcaption{font-size:.92em;color:#444}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.4rem .6rem}audio{width:100%}</style><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Vật Lý Đại Học Tập 1 — Chương 3: Chuyển động dọc theo đường thẳng</h1></header><main><section class="card"><h2>Sách nói chương 3</h2><audio controls preload="none" src="https://archive.org/download/openstax-university-physics-volume-1-ch03-audio/university-physics-volume-1-ch03-vi.mp3"></audio></section><section class="card"><h2>PDF</h2><p><a href="https://archive.org/download/openstax-university-physics-volume-1-ch03-audio/university-physics-volume-1-ch03-vi.pdf">PDF tiếng Việt Chương 3</a> · <a href="https://archive.org/download/bioworld-openstax-university-physics-volume-1-en/university-physics-volume-1_-_WEB.pdf">PDF tiếng Anh chính thức (toàn bộ sách)</a></p><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_0987c7f8-4a2c-42c0-9cd6-ac68721e8e84"><div id="CNX_UPhysics_03_00_MaglvTrain"><figure>
+<span id="fs-id1168329292120">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/748cb0402a49021e7ee59200111254cbb8176f4e" alt="Ảnh tàu nâng từ đang di chuyển." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.1 Tàu maglev (nâng từ) năm toa dòng JR Central L0 chạy thử đường thử Yamanashi. Chuyển động tàu maglev mô tả dùng động học, chủ đề chương này. (ghi công: sửa đổi công việc “Maryland GovPics”/Flickr)</figcaption></figure></div>
+
+
+
+
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>3.1 Vị trí, độ dời và vận tốc trung bình</li>
+<li>3.2 Vận tốc tức thời và tốc độ</li>
+<li>3.3 Gia tốc trung bình và tức thời</li>
+<li>3.4 Chuyển động gia tốc không đổi</li>
+<li>3.5 Rơi tự do</li>
+<li>3.6 Tìm vận tốc và độ dời gia tốc</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_0987c7f8-4a2c-42c0-9cd6-ac68721e8e84_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1168326797900">Vũ trụ đầy vật chuyển động. Sao, hành tinh, thiên hà; chuyển động người động vật; xuống quy mô vi mô nguyên tử phân tử — mọi vũ trụ chuyển động. Mô tả chuyển động dùng hai ngành động học động lực học. Nghiên cứu động lực học, quan tâm nguyên nhân chuyển động, Định luật chuyển động Newton; tuy nhiên, nhiều học chuyển động không tham chiếu gây, nghiên cứu động học. Động học liên quan mô tả chuyển động qua tính chất vị trí, thời gian, vận tốc, gia tốc.</p><p id="fs-id1168326765913">Xử lý đầy đủ động học xét chuyển động hai ba chiều. Hiện tại, thảo luận chuyển động chiều, cung cấp công cụ cần thiết nghiên cứu chuyển động đa chiều. Ví dụ tốt vật trải qua chuyển động chiều tàu maglev (nâng từ) mô tả đầu chương. Truyền, nói, Tokyo Kyoto, vị trí khác dọc đường ray thời gian khác hành trình, độ dời, thay đổi vị trí. Nhiều vận tốc dọc đường trải qua gia tốc (thay đổi vận tốc). Kỹ học chương tính đại lượng vận tốc trung bình. Mọi đại lượng mô tả dùng động học, không biết khối lượng tàu lực liên quan.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_0a2fee59-1308-41d2-a536-8f9802d37f3f"><h2 id="page_0a2fee59-1308-41d2-a536-8f9802d37f3f_titlecreatedbycookbook">3.1 Vị trí, độ dời và vận tốc trung bình</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Định nghĩa vị trí, độ dời và quãng đường đi.</li>
+<li>Tính tổng độ dời cho vị trí hàm thời gian.</li>
+<li>Xác định tổng quãng đường đi.</li>
+<li>Tính vận tốc trung bình cho độ dời và thời gian trôi qua.</li>
+</ul></section></div>
+
+<p id="fs-id1168329489850">Chuyển động, câu hỏi đặt: Bạn đâu? Bạn đâu? Nhanh đến đó? Câu trả lời câu hỏi yêu cầu xác định vị trí, độ dời, vận tốc trung bình — thuật ngữ định nghĩa mục này.</p>
+
+<section id="fs-id1168329158454"><h3>Vị trí</h3>
+<p id="fs-id1168326782871">Mô tả chuyển động vật, trước mô tả vị trí (x): đâu thời gian cụ thể. Chính xác hơn, cần xác định vị trí tương đối hệ quy chiếu thuận tiện. Hệ quy chiếu tập tùy ý trục vị trí chuyển động vật mô tả. Trái Đất thường dùng hệ quy chiếu, thường mô tả vị trí vật liên quan vật đứng yên Trái Đất. Ví dụ, phóng tên lửa mô tả theo vị trí tên lửa tương đối Trái Đất toàn thể, vị trí người đi xe đạp mô tả theo nơi tương quan tòa nhà qua Hình 3.2. Trường hợp khác, dùng hệ quy chiếu không đứng yên chuyển động tương đối Trái Đất. Mô tả vị trí người máy bay, ví dụ, dùng máy bay, không Trái Đất, hệ quy chiếu. Mô tả vị trí vật trải qua chuyển động chiều, thường dùng biến x. Sau chương, thảo luận rơi tự do, dùng biến y.</p>
+<div id="CNX_UPhysics_03_01_Cyclists"><figure><span id="fs-id1168329041530">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1cdcd94f584e1fbc2c119f7306cde8a7d6f93dee" alt="Ảnh ba người đi xe đạp cạnh kênh." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.2 Người đi xe đạp Việt Nam mô tả vị trí tương đối tòa nhà kênh. Chuyển động mô tả thay đổi vị trí, độ dời, hệ quy chiếu. (ghi công: sửa đổi công việc Suzan Black)</figcaption></figure></div></section>
+
+<section id="fs-id1168326761623"><h3>Độ dời</h3>
+<p id="fs-id1168329187699">Vật di chuyển tương đối hệ quy chiếu — ví dụ, giáo sư di chuyển phải tương đối bảng trắng Hình 3.3 — vị trí vật thay đổi. Thay đổi vị trí gọi độ dời. Từ độ dời hàm ý vật di chuyển, dời. Vị trí giá trị số x dọc đường thẳng vật đặt, độ dời cho thay đổi vị trí dọc đường thẳng. Độ dời biểu thị hướng, vectơ dương âm, phụ thuộc lựa chọn hướng dương. Ngoài ra, phân tích chuyển động nhiều độ dời nhúng. Phải dương vật di chuyển 2 m phải, 4 m trái, độ dời riêng lẻ 2 m −4 m, tương ứng.</p>
+<div id="CNX_UPhysics_03_01_Chalkboard"><figure>
+<span id="fs-id1168329510811">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0ed0d7e94af5f00150d93dfec2b685fb9bc46c94" alt="Giáo sư tại hai vị trí trên trục x, độ dời 2 m." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.3 Giáo sư đi lại trái phải giảng. Vị trí tương đối Trái Đất cho x. Độ dời +2.0 m giáo sư tương đối Trái Đất biểu diễn mũi tên hướng phải.</figcaption></figure></div>
+<div id="fs-id1168328983002"><header><h3>Độ dời</h3></header><section>
+<div>
+<p id="fs-id1168327144862">Độ dời Δx thay đổi vị trí vật:</p>
+<div id="fs-id1168329338892"><p>Δx=xf−x0,</p><div>
+  <p>3.1</p></div>
+</div>
+<p id="fs-id1168326911738">Δx độ dời, xf vị trí cuối, x0 vị trí ban đầu.</p>
+</div></section></div>
+<p id="fs-id1168326795409">Dùng chữ Hy Lạp viết hoa delta (Δ) nghĩa “thay đổi” đại lượng theo; như vậy, Δx nghĩa thay đổi vị trí (vị trí cuối trừ vị trí ban đầu). Luôn giải độ dời trừ vị trí ban đầu x0 vị trí cuối xf. Lưu ý đơn vị SI độ dời mét, dùng kilômét đơn vị chiều dài khác. Nhớ đơn vị khác mét dùng bài toán, cần chuyển mét hoàn thành tính toán (xem Phụ lục B).</p>
+<p id="fs-id1168329464556">Vật chuyển động loạt độ dời. Ví dụ trước giáo sư đi lại, độ dời riêng lẻ 2 m −4 m, cho tổng độ dời −2 m. Định nghĩa tổng độ dời ΔxTotal, tổng độ dời riêng lẻ, biểu diễn toán học phương trình</p>
+<div id="fs-id1168329037259"><header/><section>
+<div id="fs-id1168326821763"><p>ΔxTotal=∑ Δxi,</p><div>
+  <p>3.2</p></div>
+</div>
+</section></div>
+<p id="fs-id1168329069172">Δxi độ dời riêng lẻ. Ví dụ trước,</p>
+<div id="fs-id1168326796770"><p>Δx1=x1−x0=2−0=2m.</p></div>
+<p id="fs-id1168329410562">Tương tự,</p>
+<div id="fs-id1168329155289"><p>Δx2=x2−x1=−2−(2)=−4m.</p></div>
+<p id="fs-id1168329081791">Như vậy,</p>
+<div id="fs-id1168326753395"><p>ΔxTotal=Δx1+Δx2=2−4=−2m.</p></div>
+<p id="fs-id1168329518900">Tổng độ dời 2 − 4 = −2 m dọc trục x. Hữu ích tính độ lớn độ dời, kích thước. Độ lớn độ dời dương. Giá trị tuyệt đối độ dời, độ dời vectơ không giá trị âm độ lớn. Ví dụ, độ lớn tổng độ dời 2 m, độ lớn độ dời riêng lẻ 2 m 4 m.</p>
+<p id="fs-id1168326908350">Độ lớn tổng độ dời không nhầm quãng đường đi. Quãng đường đi xTotal, tổng chiều dài đường đi hai vị trí. Bài toán trước, quãng đường đi tổng độ lớn độ dời riêng lẻ:</p>
+<div id="fs-id1168329266306"><p>xTotal=|Δx1|+|Δx2|=2+4=6m.</p></div>
+</section>
+
+<section id="fs-id1168326783743"><h3>Vận tốc trung bình</h3>
+<p id="fs-id1168329046092">Tính đại lượng vật lý khác động học giới thiệu biến thời gian. Biến thời gian cho phép nêu vật đâu (vị trí) chuyển động, nhanh di chuyển. Nhanh vật di chuyển cho tốc độ vị trí thay đổi thời gian.</p>
+<p id="fs-id1168329333293">Mỗi vị trí xi, gán thời gian cụ thể ti. Chi tiết chuyển động khoảnh khắc không quan trọng, tốc độ thường biểu diễn vận tốc trung bình v–. Đại lượng vectơ đơn giản tổng độ dời hai điểm chia thời gian lấy truyền chúng. Thời gian lấy truyền hai điểm gọi thời gian trôi qua Δt.</p>
+<div id="fs-id1168329050548"><header><h3>Vận tốc trung bình</h3></header><section>
+<div>
+<p id="fs-id1168329192944">x1 x2 vị trí vật thời gian t1 t2, tương ứng, khi đó</p>
+<div id="fs-id1168326922062"><p>Vận tốc trung bình=v–=Độ dời hai điểmThời gian cần thực độ dờiv–=ΔxΔt=x2−x1t2−t1.</p><div>
+  <p>3.3</p></div>
+</div>
+</div></section></div>
+<p id="fs-id1168326875739">Quan trọng lưu ý vận tốc trung bình vectơ âm, phụ thuộc vị trí x1 x2.</p>
+<div id="fs-id1168329011730"><header><h3>Ví dụ 3.1</h3></header><section>
+<div>
+<p id="fs-id1168329266287"/><h4>Phát tờ rơi</h4><p>Jill khởi hành nhà phát tờ rơi bán sân, truyền đông dọc đường lót nhà. 0.5 km 9 phút sau hết tờ rơi lần theo bước trở lại nhà lấy thêm. Điều lấy thêm 9 phút. Sau lấy thêm tờ rơi, khởi hành lần đường, tiếp tục nơi rời, kết thúc 1.0 km nhà. Chặng thứ ba chuyến lấy 15 phút. Điểm quay lại hướng nhà, hướng tây. Sau 1.75 km 25 phút dừng nghỉ.</p><ol id="fs-id1168329101865">
+<li>Tổng độ dời Jill điểm dừng nghỉ là bao nhiêu?</li>
+<li>Độ lớn tổng độ dời là bao nhiêu?</li>
+<li>Vận tốc trung bình toàn chuyến là bao nhiêu?</li>
+<li>Tổng quãng đường đi là bao nhiêu?</li>
+<li>Vẽ đồ thị vị trí theo thời gian.</li>
+</ol>
+<p id="fs-id1168329133729">Phác thảo chuyển động Jill thể hiện Hình 3.4.</p>
+<div id="CNX_UPhysics_03_01_Flyers"><figure>
+<span id="fs-id1168329123975">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c6a96ced7bb805e37eb33b6153c9e9d875660c03" alt="Dòng thời gian chuyển động Jill: bốn độ dời đông và tây." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.4 Dòng thời gian chuyển động Jill.</figcaption></figure></div>
+<p id="fs-id1168329090144"/><h4>Chiến lược</h4><p>Bài toán chứa liệu chặng khác chuyến Jill, hữu ích lập bảng đại lượng vật lý. Cho vị trí thời gian cách diễn đạt bài toán tính độ dời thời gian trôi qua. Lấy đông hướng dương. Thông tin tìm tổng độ dời vận tốc trung bình. Nhà Jill điểm bắt đầu x0. Bảng cho thời gian vị trí Jill hai cột đầu, độ dời tính cột thứ ba.</p><div id="fs-id1168326821006"><table><thead>
+<tr>
+<th>Thời gian ti (min)</th>
+<th>Vị trí xi (km)</th>
+<th>Độ dời Δxi (km)</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>t0=0</td>
+<td>x0=0</td>
+<td>Δx0=0</td>
+</tr>
+<tr>
+<td>t1=9</td>
+<td>x1=0.5</td>
+<td>Δx1=x1−x0=0.5</td>
+</tr>
+<tr>
+<td>t2=18</td>
+<td>x2=0</td>
+<td>Δx2=x2−x1=−0.5</td>
+</tr>
+<tr>
+<td>t3=33</td>
+<td>x3=1.0</td>
+<td>Δx3=x3−x2=1.0</td>
+</tr>
+<tr>
+<td>t4=58</td>
+<td>x4=−0.75</td>
+<td>Δx4=x4−x3=−1.75</td>
+</tr>
+</tbody></table></div>
+<p id="fs-id1168329282476"/><h4>Lời giải</h4>
+<ol id="fs-id1168329466395">
+<li>From the above table, the total displacement is
+<div id="fs-id1168326917264"><p>∑ Δxi=0.5−0.5+1.0−1.75km=−0.75km.</p></div></li>
+<li>Độ lớn tổng độ dời |−0.75|km=0.75km.</li>
+<li>Vận tốc trung bình=Tổng độ dờiThời gian trôi qua=v–=−0.75km58min=−0.013km/min</li>
+<li>Tổng quãng đường đi (tổng độ lớn độ dời riêng lẻ) xTotal=∑ |Δxi|=0.5+0.5+1.0+1.75km=3.75km.</li>
+<li>We can graph Jill’s position versus time as a useful aid to see the motion; the graph is shown in <a href="3-1-position-displacement-and-average-velocity#CNX_UPhysics_03_01_Pos">Hình 3.5</a>.<span><br/></span>
+<div id="CNX_UPhysics_03_01_Pos"><figure>
+<span id="fs-id1168326927107">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7d4e8d705309399c8153026c675dd0debb3b5ac7" alt="Đồ thị vị trí kilômét theo thời gian phút." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.5 Đồ thị mô tả vị trí Jill theo thời gian. Vận tốc trung bình độ dốc đường nối điểm ban đầu cuối.</figcaption></figure></div></li>
+</ol>
+<p id="fs-id1168329462699"/><h4>Ý nghĩa</h4><p>Tổng độ dời Jill −0.75 km, nghĩa cuối chuyến kết thúc 0.75km tây nhà. Vận tốc trung bình nghĩa người đi tây 0.013 km/min bắt đầu cùng thời gian Jill rời nhà, hai đến điểm dừng cuối cùng thời gian. Lưu ý Jill kết thúc chuyến nhà, tổng độ dời không, vận tốc trung bình. Tổng quãng đường đi 58 phút thời gian trôi qua chuyến 3.75 km.</p></div></section></div>
+<div id="fs-id1168326766711"><header><h3>Kiểm tra mức hiểu 3.1</h3></header><section>
+<div>
+<div id="fs-id1168326766714"><header/><section>
+<div id="fs-id1168327092291"><div>
+<p id="fs-id1168327092293">Người đi xe đạp đi 3 km tây quay lại đi 2 km đông. (a) Độ dời là bao nhiêu? (b) Quãng đường đi là bao nhiêu? (c) Độ lớn độ dời là bao nhiêu?</p>
+<span id="fs-id1168326777142">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/35879f51b1cab2ea18ddf3a963572118d06e264c" alt="Người đi xe đạp đi 3 km tây rồi 2 km đông." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_123f28de-76db-4d9a-a2d1-919a1d7f25a2"><h2 id="page_123f28de-76db-4d9a-a2d1-919a1d7f25a2_titlecreatedbycookbook">3.2 Vận tốc tức thời và tốc độ</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích khác biệt vận tốc trung bình và vận tốc tức thời.</li>
+<li>Mô tả khác biệt vận tốc và tốc độ.</li>
+<li>Tính vận tốc tức thời cho phương trình toán học vị trí.</li>
+<li>Tính tốc độ cho vận tốc tức thời.</li>
+</ul></section></div>
+
+<p id="fs-id1168326781535">Giờ thấy tính vận tốc trung bình hai vị trí. Tuy nhiên, vật giới thực di chuyển liên tục qua không gian thời gian, muốn tìm vận tốc vật điểm đơn. Tìm vận tốc vật bất cứ dọc đường dùng số nguyên lý giải tích. Mục cho hiểu sâu vật lý chuyển động hữu ích chương sau.</p>
+
+<section id="fs-id1168329168511"><h3>Vận tốc tức thời</h3>
+<p id="fs-id1168329339669">Đại lượng cho biết nhanh vật di chuyển bất cứ dọc đường vận tốc tức thời, thường gọi đơn giản vận tốc. Vận tốc trung bình hai điểm đường giới hạn thời gian (độ dời) kiện tiến không. Minh họa ý tưởng toán học, cần biểu diễn vị trí x hàm liên tục t ký hiệu x(t). Biểu thức vận tốc trung bình hai điểm dùng ký hiệu v–=x(t2)−x(t1)t2−t1. Tìm vận tốc tức thời bất kỳ vị trí, đặt t1=t t2=t+Δt. Sau chèn biểu thức phương trình vận tốc trung bình lấy giới hạn Δt→0, tìm biểu thức vận tốc tức thời:</p>
+<div id="fs-id1168329127174"><p>v(t)=limΔt→0x(t+Δt)−x(t)Δt=dx(t)dt= ddtx(t).</p></div>
+
+<div id="fs-id1168329192792"><header><h3>Vận tốc tức thời</h3></header><section>
+<div>
+<p id="fs-id1168326802131">Vận tốc tức thời vật giới hạn vận tốc trung bình thời gian trôi qua tiến không, đạo hàm x theo t:</p>
+<div id="fs-id1168329153584"><p>v(t)=ddtx(t).</p><div>
+  <p>3.4</p></div>
+</div>
+</div></section></div>
+<p id="fs-id1168326795408">Vận tốc trung bình, vận tốc tức thời vectơ thứ nguyên chiều dài thời gian. Vận tốc tức thời điểm thời gian cụ thể t0 tốc độ thay đổi hàm vị trí, độ dốc hàm vị trí x(t) t0. Hình 3.6 cho thấy vận tốc trung bình v–=ΔxΔt hai thời gian tiến vận tốc tức thời t0 nào. Vận tốc tức thời thể hiện thời gian t0, xảy cực đại hàm vị trí. Độ dốc đồ thị vị trí không điểm này, vận tốc tức thời không. Thời gian khác, t1,t2, tiếp tục, vận tốc tức thời không độ dốc đồ thị vị trí dương âm. Hàm vị trí cực tiểu, độ dốc đồ thị vị trí không, cho vận tốc tức thời không đó. Như vậy, không hàm vận tốc cho cực tiểu cực đại hàm vị trí.</p>
+<div id="CNX_UPhysics_03_02_InstVel"><figure>
+<span id="fs-id1168329052502">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1c06179ad54fafa86eb40af5095be9ad32f955e4" alt="Đồ thị vị trí theo thời gian, tiếp tuyến tại cực đại cho vận tốc tức thời bằng không." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.6 Đồ thị vị trí theo thời gian, vận tốc tức thời độ dốc đường tiếp tuyến điểm cho. Vận tốc trung bình v–=ΔxΔt=xf−xitf−ti thời gian Δt=t6−t1,Δt=t5−t2,vàΔt=t4−t3 thể hiện. Δt→0, vận tốc trung bình tiến vận tốc tức thời t=t0.</figcaption></figure></div>
+<div id="fs-id1168329165028"><header><h3>Ví dụ 3.2</h3></header><section>
+<div>
+<p id="fs-id1168326783480"/><h4>Tìm vận tốc đồ thị vị trí theo thời gian</h4><p>Cho đồ thị vị trí theo thời gian Hình 3.7, tìm đồ thị vận tốc theo thời gian.</p><div id="CNX_UPhysics_03_02_PosGraph"><figure>
+<span id="fs-id1168329023088">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ed4725e793344d4648a7fc6b79c40f41b170f14a" alt="Đồ thị vị trí theo thời gian: tăng, giữ không đổi, rồi giảm về gốc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.7 Vật bắt đầu hướng dương, dừng thời gian ngắn, đảo hướng, hướng trở lại gốc. Lưu ý vật nghỉ tức thời, yêu cầu lực vô hạn. Như vậy, đồ thị phép gần đúng chuyển động giới thực. (Khái niệm lực thảo luận Định luật chuyển động Newton.)</figcaption></figure></div>
+<p id="fs-id1168326801052"/><h4>Chiến lược</h4><p>Đồ thị chứa ba đường thẳng ba khoảng thời gian. Tìm vận tốc khoảng thời gian lấy độ dốc đường dùng lưới.</p><p id="fs-id1168329296202"/><h4>Lời giải</h4><p>Khoảng thời gian 0 s 0.5 s: v–=ΔxΔt=0.5m−0.0m0.5s−0.0s=1.0m/s</p><p id="fs-id1168328997510">Khoảng thời gian 0.5 s 1.0 s: v–=ΔxΔt=0.5m−0.5m1.0s−0.5s=0.0m/s</p><p id="fs-id1168326760611">Khoảng thời gian 1.0 s 2.0 s: v–=ΔxΔt=0.0m−0.5m2.0s−1.0s=−0.5m/s</p>
+<p id="fs-id1168329038186">Đồ thị giá trị vận tốc theo thời gian thể hiện Hình 3.8.</p>
+<div id="CNX_UPhysics_03_02_VelGraph"><figure>
+<span id="fs-id1168329138862">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ce8ded4f72ca3bef309cc7a3c10eaa0b163fe41d" alt="Đồ thị vận tốc theo thời gian: dương, không, rồi âm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.8 Vận tốc dương phần đầu chuyến, không vật dừng, âm vật đảo hướng.</figcaption></figure></div>
+<p id="fs-id1168329443474"/><h4>Ý nghĩa</h4><p>Khoảng thời gian 0 s 0.5 s, vị trí vật di chuyển xa gốc đường cong vị trí theo thời gian độ dốc dương. Bất kỳ điểm dọc đường cong khoảng thời gian này, tìm vận tốc tức thời lấy độ dốc, +1 m/s, thể hiện Hình 3.8. Khoảng thời gian tiếp theo, 0.5 s 1.0 s, vị trí không thay đổi thấy độ dốc không. 1.0 s 2.0 s, vật di chuyển trở lại hướng gốc độ dốc −0.5 m/s. Vật đảo hướng vận tốc âm.</p></div></section></div>
+</section>
+
+<section id="fs-id1168327049595"><h3>Tốc độ</h3>
+<p id="fs-id1168329146483">Ngôn ngữ hàng ngày, hầu hết người dùng thuật ngữ tốc độ vận tốc thay thế. Vật lý, nhiên, không cùng ý nghĩa khái niệm phân biệt. Khác biệt chính tốc độ không hướng; nghĩa tốc độ đại lượng vô hướng.</p>
+<p id="fs-id1168326794515">Tính tốc độ trung bình tìm tổng quãng đường đi chia thời gian trôi qua:</p>
+<div id="fs-id1168329177306"><header/><section>
+<div id="fs-id1168329030544"><p>Tốc độ trung bình=s–=Tổng quãng đườngThời gian trôi qua.</p><div>
+  <p>3.5</p></div>
+</div>
+</section></div>
+<p id="fs-id1168329155451">Tốc độ trung bình không thiết giống độ lớn vận tốc trung bình, tìm chia độ lớn tổng độ dời thời gian trôi qua. Ví dụ, chuyến bắt đầu kết thúc cùng vị trí, tổng độ dời không, vận tốc trung bình không. Tốc độ trung bình, nhiên, không không, tổng quãng đường đi lớn không. Thực chuyến đường 300 km cần đích thời gian định, quan tâm tốc độ trung bình.</p>
+<p id="fs-id1168329265923">Tuy nhiên, tính tốc độ tức thời độ lớn vận tốc tức thời:</p>
+<div id="fs-id1168326820899"><header/><section>
+<div id="fs-id1168329020268"><p>Tốc độ tức thời=|v(t)|.</p><div>
+  <p>3.6</p></div>
+</div>
+</section></div>
+<p id="fs-id1168329336688">Hạt di chuyển dọc trục x +7.0 m/s hạt khác di chuyển dọc cùng trục −7.0 m/s, vận tốc khác, hai cùng tốc độ 7.0 m/s. Số tốc độ điển hình thể hiện bảng.</p>
+<div id="fs-id1168329070697"><table><thead>
+<tr>
+<th>Tốc độ</th>
+<th>m/s</th>
+<th>mi/h</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Trôi dạt lục địa</td>
+<td>10−9</td>
+<td>2×10−9</td>
+</tr>
+<tr>
+<td>Đi bộ nhanh</td>
+<td>1.7</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>Người đi xe đạp</td>
+<td>4.4</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Người chạy nước rút</td>
+<td>12.2</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Giới hạn tốc độ nông thôn</td>
+<td>24.6</td>
+<td>56</td>
+</tr>
+<tr>
+<td>Kỷ lục tốc độ mặt đất chính thức</td>
+<td>341.1</td>
+<td>763</td>
+</tr>
+<tr>
+<td>Tốc độ âm thanh mực nước biển</td>
+<td>343</td>
+<td>768</td>
+</tr>
+<tr>
+<td>Tàu con thoi vào lại</td>
+<td>7800</td>
+<td>17,500</td>
+</tr>
+<tr>
+<td>Vận tốc thoát Trái Đất*</td>
+<td>11,200</td>
+<td>25,000</td>
+</tr>
+<tr>
+<td>Tốc độ quỹ đạo Trái Đất quanh Mặt Trời</td>
+<td>29,783</td>
+<td>66,623</td>
+</tr>
+<tr>
+<td>Tốc độ ánh sáng chân không</td>
+<td>299,792,458</td>
+<td>670,616,629</td>
+</tr>
+</tbody></table><div>
+  <p>Bảng 3.1 Tốc độ vật khác nhau *Vận tốc thoát vận tốc vật phóng vượt hấp dẫn Trái Đất không kéo trở lại hướng Trái Đất.</p></div>
+</div>
+</section>
+
+<section id="fs-id1168329418227"><h3>Tính vận tốc tức thời</h3>
+<p id="fs-id1168329137312">Tính vận tốc tức thời, cần xác định dạng tường minh hàm vị trí x(t). Mỗi số hạng phương trình x(t) dạng Atn A hằng số n số nguyên, đạo hàm dùng quy tắc lũy thừa là:</p><div id="fs-id1168326841988"><header/><section>
+<div id="fs-id1168329070126"><p>d(Atn)dt=Antn−1.</p><div>
+  <p>3.7</p></div>
+</div></section></div>
+<p id="fs-id1168329319372">Lưu ý số hạng bổ sung cộng, quy tắc lũy thừa đạo hàm thực nhiều lần giải tổng số hạng. Ví dụ minh họa dùng Phương trình 3.7.</p><div id="fs-id1168329069804"><header><h3>Ví dụ 3.3</h3></header><section>
+<div>
+<p id="fs-id1168329439120"/><h4>Vận tốc tức thời so vận tốc trung bình</h4><p>Vị trí hạt cho x(t)=(3.0m/s)t+(0.50m/s3)t3.</p><ol id="fs-id1168326791675">
+<li>Dùng Phương trình 3.4 Phương trình 3.7, tìm vận tốc tức thời t=2.0 s.</li>
+<li>Tính vận tốc trung bình 1.0 s 3.0 s.</li>
+</ol>
+<p id="fs-id1168329150787"/><h4>Chiến lược</h4><p>Phương trình 3.4 cho vận tốc tức thời hạt đạo hàm hàm vị trí. Nhìn dạng hàm vị trí cho, thấy đa thức t. Do đó, dùng Phương trình 3.7, quy tắc lũy thừa giải tích, tìm giải. Dùng Phương trình 3.6 tính vận tốc trung bình hạt.</p><p id="fs-id1168329466256"/><h4>Lời giải</h4>
+<ol id="fs-id1168329140398">
+<li>v(t)=dx(t)dt=(3.0m/s)+(1.5m/s3)t2. Thay t = 2.0 s phương trình cho v(2.0s)=(3.0m/s)+(1.5m/s3)(2.0 s)2=9.0m/s.</li>
+
+<li>To determine the average velocity of the particle between 1.0 s and 3.0 s, we calculate the values of <em>x</em>(1.0 s) and <em>x</em>(3.0 s):
+<div id="fs-id1168329503288"><p>x(1.0s)=[(3.0 m/s)(1.0 s)+(0.50m/s3)(1.0 s)3]=3.5m</p></div>
+
+<div id="fs-id1168329266138"><p>x(3.0s)=[(3.0 m/s)(3.0 s)+(0.50m/s3)(3.0 s)3]=22.5m</p></div>
+
+Then the average velocity is 
+<div id="fs-id1168329338952">
+  <p>v–= x(3.0s)−x(1.0s)(3.0s)−(1.0s) =(22.5−3.5)m(3.0−1.0)s=9.5m/s.</p></div></li>
+</ol>
+<p id="fs-id1168329191891"/><h4>Ý nghĩa</h4><p>Giới hạn khoảng thời gian dùng tính v− không, giá trị thu v− hội tụ giá trị v. Giá trị 9.0m/s tính phần a giá trị tức thời t=2.0s gần giá trị trung bình 9.5m/s tìm b khoảng ngắn gồm t=2.0s. Làm khoảng ngắn hơn, giá trị tính trung bình trở nên gần hơn.</p></div></section></div>
+<div id="fs-id1168329085430"><header><h3>Ví dụ 3.4</h3></header><section>
+<div>
+<p id="fs-id1168326823363"/><h4>Vận tốc tức thời so tốc độ</h4><p>Xét chuyển động hạt vị trí x(t)=(3.0m/s)t–(3m/s2)t2.</p><ol id="fs-id1168329022158">
+<li>Vận tốc tức thời t = 0.25 s, t = 0.50 s, t = 1.0 s là bao nhiêu?</li>
+<li>Tốc độ hạt thời gian là bao nhiêu?</li>
+</ol>
+<p id="fs-id1168326912979"/><h4>Chiến lược</h4><p>Vận tốc tức thời đạo hàm hàm vị trí tốc độ độ lớn vận tốc tức thời. Dùng Phương trình 3.4 Phương trình 3.7 giải vận tốc tức thời.</p><p id="fs-id1168329013693"/><h4>Lời giải</h4>
+<ol id="fs-id1168326763228">
+  <li>v(t)=dx(t)dt=(3.0m/s–6.0m/s2t),v(0.25s)=1.50m/s, v(0.5s)=0m/s,v(1.0s)=−3.0m/s</li>
+  <li>Tốc độ=|v(t)|=1.50m/s,0.0m/s,và3.0m/s</li>
+</ol><p id="fs-id1168329151690"/><h4>Ý nghĩa</h4><p>Vận tốc hạt cho thông tin hướng, hạt di chuyển trái (tây) phải (đông). Tốc độ cho độ lớn vận tốc. Vẽ đồ thị vị trí, vận tốc, tốc độ hàm thời gian, hiểu khái niệm trực quan Hình 3.9. (a), đồ thị cho thấy hạt di chuyển hướng dương t = 0.5 s, đảo hướng. Đảo hướng thấy (b) 0.5 s vận tốc không quay âm. 1.0 s trở lại gốc bắt đầu. Vận tốc hạt 1.0 s (b) âm, truyền hướng âm. (c), nhiên, tốc độ dương giữ dương khắp thời gian truyền. Giải thích vận tốc độ dốc đồ thị vị trí theo thời gian. Độ dốc x(t) giảm hướng không, trở thành không 0.5 s ngày âm sau. Phân tích so sánh đồ thị vị trí, vận tốc, tốc độ giúp bắt sai số tính toán. Đồ thị quán giúp giải thích tính toán.</p><div id="CNX_UPhysics_03_02_PosVelSp"><figure>
+<span id="fs-id1168326856378">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7d0221fc43cfc8187d5033c6553b3f3f47ada4fd" alt="Đồ thị vị trí, vận tốc và tốc độ theo thời gian của hạt đảo hướng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.9 (a) Vị trí: x(t) theo thời gian. (b) Vận tốc: v(t) theo thời gian. Độ dốc đồ thị vị trí vận tốc. So sánh thô độ dốc đường tiếp tuyến (a) 0.25 s, 0.5 s, 1.0 s giá trị vận tốc thời gian tương ứng cho thấy cùng giá trị. (c) Tốc độ: |v(t)| theo thời gian. Tốc độ số dương.</figcaption></figure></div>
+</div></section></div>
+<div id="fs-id1168326919242"><header><h3>Kiểm tra mức hiểu 3.2</h3></header><section>
+<div>
+<div id="fs-id1168329179170"><header/><section>
+<div id="fs-id1168326791759"><div>
+<p id="fs-id1168329124574">Vị trí vật hàm thời gian x(t)=(–3m/s2)t2. (a) Vận tốc vật hàm thời gian là gì? (b) Vận tốc dương? (c) Vận tốc tốc độ t = 1.0 s là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_f6c1853f-e5aa-43a9-95a8-ce02e68536a1"><h2 id="page_f6c1853f-e5aa-43a9-95a8-ce02e68536a1_titlecreatedbycookbook">3.3 Gia tốc trung bình và tức thời</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Tính gia tốc trung bình hai điểm thời gian.</li>
+<li>Tính gia tốc tức thời cho dạng hàm vận tốc.</li>
+<li>Giải thích tính chất vectơ gia tốc tức thời và vận tốc.</li>
+<li>Giải thích khác biệt gia tốc trung bình và gia tốc tức thời.</li>
+<li>Tìm gia tốc tức thời thời gian xác định đồ thị vận tốc theo thời gian.</li>
+</ul></section></div>
+
+<p id="fs-id1168328144842">Tầm quan trọng hiểu gia tốc bao trùm kinh nghiệm ngày ngày, phạm vi rộng không gian bên giới nhỏ vật lý hạ nguyên tử. Hội thoại hàng ngày, tăng tốc nghĩa tăng tốc độ; áp dụng bàn đạp phanh gây xe chậm. Quen thuộc gia tốc xe, ví dụ. Gia tốc lớn, thay đổi vận tốc thời gian cho lớn. Gia tốc thấy rộng rãi vật lý thí nghiệm. Thí nghiệm máy gia tốc hạt tuyến tính, ví dụ, hạt hạ nguyên tử gia tốc vận tốc rất cao thí nghiệm va chạm, cho thông tin cấu trúc giới hạ nguyên tử nguồn gốc vũ trụ. Không gian, tia vũ trụ hạt hạ nguyên tử gia tốc lượng rất cao siêu tân tinh (sao lớn nổ) hạt nhân thiên hà hoạt động. Quan trọng hiểu trình gia tốc tia vũ trụ tia chứa xạ xuyên thấu cao làm hỏng điện tử bay tàu vũ trụ, ví dụ.</p>
+
+<section id="fs-id1168325665216"><h3>Gia tốc trung bình</h3>
+<p id="fs-id1168328367566">Định nghĩa thức gia tốc quán khái niệm mô tả, bao gồm hơn.</p>
+<div id="fs-id1168328013184"><header><h3>Gia tốc trung bình</h3></header><section>
+<div>
+<p id="fs-id1168328371685">Gia tốc trung bình tốc độ vận tốc thay đổi:</p>
+<div id="fs-id1168325782329"><p>a–=ΔvΔt=vf−v0tf−t0,</p><div>
+  <p>3.8</p></div>
+</div>
+<p id="fs-id1168325664233">a− gia tốc trung bình, v vận tốc, t thời gian. (Gạch ngang a nghĩa gia tốc trung bình.)</p>
+</div></section></div>
+<p id="fs-id1168328298720">Gia tốc vận tốc mét giây chia thời gian giây, đơn vị SI gia tốc thường viết tắt m/s2 — nghĩa mét giây bình phương mét giây giây. Nghĩa đen mét giây vận tốc thay đổi giây. Nhớ vận tốc vectơ — độ lớn hướng — nghĩa thay đổi vận tốc thay đổi độ lớn (hoặc tốc độ), thay đổi hướng. Ví dụ, người chạy truyền 10 km/h đông chậm dừng, đảo hướng, tiếp tục chạy 10 km/h tây, vận tốc thay đổi kết thay đổi hướng, độ lớn vận tốc giống hai hướng. Như vậy, gia tốc xảy vận tốc thay đổi độ lớn (tăng giảm tốc độ) hướng, hai.</p><div id="fs-id1168328280276"><header><h3>Gia tốc vectơ</h3></header><section>
+<div>
+<p id="fs-id1168327924068">Gia tốc vectơ cùng hướng thay đổi vận tốc, Δv. Vận tốc vectơ, thay đổi độ lớn hướng, hai. Gia tốc, do đó, thay đổi tốc độ hướng, hai.</p>
+</div></section></div>
+<p id="fs-id1168328362542">Nhớ gia tốc hướng thay đổi vận tốc, không hướng chuyển động. Vật chậm, gia tốc đối hướng chuyển động. Thường gọi giảm tốc Hình 3.10, nói tàu gia tốc hướng đối hướng chuyển động.</p>
+<div id="CNX_UPhysics_03_03_SubTrain"><figure><span id="fs-id1168328298217">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/43ee1eede1cfa8ec3d9c1207cccf7119e695b2b2" alt="Ảnh tàu điện ngầm vào ga." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.10 Tàu điện ngầm Sao Paulo, Brazil, gia tốc đối chuyển động vào ga. Gia tốc hướng đối hướng chuyển động. (ghi công: sửa đổi công việc Yusuke Kawasaki)</figcaption></figure></div><p id="fs-id1168328157284">Thuật ngữ giảm tốc gây nhầm lẫn phân tích không vectơ không hướng hướng cụ thể tương đối hệ tọa độ, không dùng. Gia tốc vectơ, chọn dấu thích hợp hệ tọa độ chọn. Trường hợp tàu Hình 3.10, gia tốc hướng âm hệ tọa độ chọn, nói tàu trải qua gia tốc âm.</p>
+<p id="fs-id1168327988419">Vật chuyển động vận tốc hướng dương tương đối gốc chọn thu gia tốc âm không đổi, vật cuối nghỉ đảo hướng. Đợi đủ lâu, vật qua gốc hướng đối. Điều minh họa Hình 3.11.</p>
+<div id="CNX_UPhysics_03_03_NegAcc"><figure>
+<span id="fs-id1168325681309">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c7ce7f646fe7778ce4e6663dd882626d1ab657cf" alt="Vectơ gia tốc và vận tốc cuối hướng tây, vận tốc đầu hướng đông." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.11 Vật chuyển động vectơ vận tốc hướng đông gia tốc âm nghỉ đảo hướng. Qua gốc hướng đối sau thời gian đủ lâu.</figcaption></figure></div>
+<div id="fs-id1168328170060"><header><h3>Ví dụ 3.5</h3></header><section>
+<div>
+<p id="fs-id1168325634478"/><h4>Tính gia tốc trung bình: Ngựa đua rời cổng</h4><p>Ngựa đua cổng gia tốc nghỉ vận tốc 15.0 m/s tây 1.80 s. Gia tốc trung bình là bao nhiêu?</p><div id="CNX_UPhysics_03_03_RaceHorse"><figure><span id="fs-id1168328364214">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/85543f5e35498be5de7f272f9c4d36a5c8d19f29" alt="Ảnh hai ngựa đua gia tốc ra khỏi cổng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.12 Ngựa đua gia tốc cổng. (ghi công: sửa đổi công việc Jon Sullivan)</figcaption></figure></div><p id="fs-id1168328317120"/><h4>Chiến lược</h4><p>Trước vẽ phác thảo gán hệ tọa độ bài toán Hình 3.13. Bài toán đơn giản, luôn giúp trực quan hóa. Lưu ý gán đông dương tây âm. Như vậy, trường hợp này, vận tốc âm.</p><div id="CNX_UPhysics_03_03_ExGraphs"><figure>
+<span id="fs-id1168327878077">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/562db10a2e2d912826b0b9bab067b994dce15245" alt="Sơ đồ ngựa đua: v0=0, vf=−15 m/s hướng tây, gia tốc chưa biết." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.13 Xác định hệ tọa độ, thông tin cho, muốn xác định.</figcaption></figure></div>
+<p id="fs-id1168327940361">Giải bài toán xác định ΔvvàΔt thông tin cho, tính gia tốc trung bình trực tiếp phương trình a–=ΔvΔt=vf−v0tf−t0.</p>
+<p id="fs-id1168327928019"/><h4>Lời giải</h4><p>Trước, xác định đại lượng đã biết: v0=0,vf=−15.0m/s (dấu âm hướng tây), Δt = 1.80 s.</p><p id="fs-id1168327988630">Thứ hai, tìm thay đổi vận tốc. Ngựa không –15.0 m/s, thay đổi vận tốc vận tốc cuối:</p>
+<div id="fs-id1168328366020"><p>Δv=vf−v0=vf=−15.0m/s.</p></div>
+<p id="fs-id1168328070733">Cuối, thay giá trị đã biết (ΔvvàΔt) giải đại lượng chưa biết a–:</p>
+<div id="fs-id1168327910150"><p>a–=ΔvΔt=−15.0m/s1.80s=−8.33m/s2.</p></div>
+<p id="fs-id1168327966646"/><h4>Ý nghĩa</h4><p>Dấu âm gia tốc gia tốc hướng tây. Gia tốc 8.33 m/s2 tây nghĩa ngựa tăng vận tốc 8.33 m/s tây giây; nghĩa 8.33 mét giây giây, viết 8.33 m/s2. Thực sự gia tốc trung bình, cưỡi không mượt. Thấy sau gia tốc độ lớn yêu cầu người cưỡi bám lực gần trọng lượng.</p></div></section></div>
+<div id="fs-id1168328224841"><header><h3>Kiểm tra mức hiểu 3.3</h3></header><section>
+<div>
+<div id="fs-id1168328242107"><header/><section>
+<div id="fs-id1168327960274"><div>
+<p id="fs-id1168328277315">Proton máy gia tốc tuyến tính gia tốc nghỉ 2.0×107m/s 10–4 s. Gia tốc trung bình proton là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1168328222125"><h3>Gia tốc tức thời</h3>
+<p id="fs-id1168327872160">Gia tốc tức thời a, gia tốc khoảnh khắc cụ thể thời gian, thu dùng cùng trình thảo luận vận tốc tức thời. Nghĩa tính gia tốc trung bình hai điểm thời gian tách Δt đặt Δt tiến không. Kết đạo hàm hàm vận tốc v(t), gia tốc tức thời biểu diễn toán học là</p><div id="fs-id1168327967836"><header/><section>
+<div id="fs-id1168327910523"><p>a(t)=ddtv(t).</p><div>
+  <p>3.9</p></div>
+</div>
+</section></div>
+<p id="fs-id1168327944154">Như vậy, tương tự vận tốc đạo hàm hàm vị trí, gia tốc tức thời đạo hàm hàm vận tốc. Cho thấy đồ họa cách vận tốc tức thời. Hình 3.14, gia tốc tức thời thời gian t0 độ dốc đường tiếp tuyến đồ thị vận tốc theo thời gian thời gian t0. Thấy gia tốc trung bình a–=ΔvΔt tiến gia tốc tức thời Δt tiến không. Phần (a) hình, thấy vận tốc cực đại độ dốc không. Thời gian tương ứng không hàm gia tốc. Phần (b), gia tốc tức thời vận tốc cực tiểu thể hiện, không, độ dốc đường cong không đó. Như vậy, hàm vận tốc cho, không hàm gia tốc cho vận tốc cực tiểu cực đại.</p>
+<div id="CNX_UPhysics_03_03_InstAcc"><figure><span id="fs-id1168328253538">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a19724d0a711151116c4d947b2ac3303a6dc2ced" alt="Đồ thị vận tốc theo thời gian tại cực đại và cực tiểu, tiếp tuyến ngang." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.14 Đồ thị vận tốc theo thời gian, gia tốc tức thời độ dốc đường tiếp tuyến. (a) Thể hiện gia tốc trung bình a–=ΔvΔt=vf−vitf−ti thời gian Δt=t6−t1,Δt=t5−t2, Δt=t4−t3. Δt→0, gia tốc trung bình tiến gia tốc tức thời thời gian t0. Góc nhìn (a), gia tốc tức thời thể hiện điểm đường cong vận tốc vận tốc cực đại. Điểm này, gia tốc tức thời độ dốc đường tiếp tuyến, không. Bất kỳ thời gian khác, độ dốc đường tiếp tuyến — gia tốc tức thời — không không. (b) Giống (a) thể hiện gia tốc tức thời vận tốc cực tiểu.</figcaption></figure></div><p id="fs-id1168328238462">Minh họa khái niệm, xem hai ví dụ. Trước, ví dụ đơn giản thể hiện dùng Hình 3.9(b), đồ thị vận tốc theo thời gian Ví dụ 3.4, tìm gia tốc đồ họa. Đồ thị mô tả Hình 3.15(a), đường thẳng. Đồ thị tương ứng gia tốc theo thời gian tìm độ dốc vận tốc thể hiện Hình 3.15(b). Ví dụ này, hàm vận tốc đường thẳng độ dốc không đổi, gia tốc hằng số. Ví dụ tiếp theo, hàm vận tốc phụ thuộc hàm phức tạp thời gian.</p><div id="CNX_UPhysics_03_03_AccTime"><figure>
+<span id="fs-id1168328322676">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/eae8b2740429293c4627295283b9d31cb29bfa5d" alt="Vận tốc giảm tuyến tính, gia tốc không đổi âm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.15 (a, b) Đồ thị vận tốc theo thời gian tuyến tính độ dốc không đổi âm (a) gia tốc, thể hiện (b).</figcaption></figure></div>
+<p id="fs-id1168327935060">Biết dạng hàm vận tốc, v(t), tính gia tốc tức thời a(t) bất kỳ điểm thời gian chuyển động dùng Phương trình 3.9.</p>
+<div id="fs-id1168328222026"><header><h3>Ví dụ 3.6</h3></header><section>
+<div>
+<p id="fs-id1168328317291"/><h4>Tính gia tốc tức thời</h4><p>Hạt chuyển động gia tốc. Dạng hàm vận tốc v(t)=(20m/s2)t–(5m/s3)t2.</p><ol id="fs-id1168328308220">
+<li>Tìm dạng hàm gia tốc.</li>
+<li>Tìm vận tốc tức thời t = 1, 2, 3, 5 s.</li>
+<li>Tìm gia tốc tức thời t = 1, 2, 3, 5 s.</li>
+<li>Giải thích kết (c) theo hướng vectơ gia tốc và vận tốc.</li>
+</ol>
+<p id="fs-id1168327920626"/><h4>Chiến lược</h4><p>Tìm dạng hàm gia tốc lấy đạo hàm hàm vận tốc. Khi đó, tính giá trị vận tốc tức thời gia tốc hàm cho. Phần (d), cần so sánh hướng vận tốc gia tốc thời gian.</p><p id="fs-id1168327920526"/><h4>Lời giải</h4>
+<ol id="fs-id1168328191105">
+  <li>a(t)=dv(t)dt=(20m/s2)–(10m/s3)t</li>
+  <li>v(1s)=15m/s, v(2s)=20m/s, v(3s)=15m/s, v(5s)=−25m/s</li>
+  <li>a(1 s)=10 m/s2, a(2 s)=0m/s2, a(3 s)=−10m/s2, a(5s)=−30m/s2</li>
+  <li>t = 1 s, vận tốc v(1s)=15m/s dương gia tốc dương, hai vận tốc gia tốc cùng hướng. Hạt di chuyển nhanh hơn.</li>
+</ol>
+<p id="fs-id1168328282997">t = 2 s, vận tốc tăng v(2s)=20m/s, cực đại, tương ứng thời gian gia tốc không. Thấy vận tốc cực đại xảy độ dốc hàm vận tốc không, không hàm gia tốc.</p>
+<p id="fs-id1168327863611">t = 3 s, vận tốc v(3s)=15m/s gia tốc âm. Hạt giảm vận tốc vectơ gia tốc âm. Hạt chậm lại.</p>
+<p id="fs-id1168328289076">t = 5 s, vận tốc v(5s)=−25m/s gia tốc ngày âm. Thời gian t = 3 s t = 5 s hạt giảm vận tốc không trở nên âm, đảo hướng. Hạt tăng tốc lần nữa, hướng đối.</p>
+<p id="fs-id1168328279483">Thấy kết đồ họa Hình 3.16.</p>
+<div id="CNX_UPhysics_03_03_VelAcc"><figure><span id="fs-id1168328144387">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/95ae1fb4816b143d9cee7b0aebce45111455c498" alt="Vận tốc đạt cực đại rồi âm; gia tốc giảm tuyến tính qua không." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.16 (a) Vận tốc theo thời gian. Đường tiếp tuyến biểu thị thời gian 1, 2, 3 s. Độ dốc đường tiếp tuyến gia tốc. t = 3 s, vận tốc dương. t = 5 s, vận tốc âm, hạt đảo hướng. (b) Gia tốc theo thời gian. So sánh giá trị gia tốc cho chấm đen độ dốc tương ứng đường tiếp tuyến (độ dốc đường qua chấm đen) (a), thấy giống.</figcaption></figure></div><p id="fs-id1168328202108"/><h4>Ý nghĩa</h4><p>Thực phân tích số đồ họa vận tốc gia tốc hạt, học nhiều chuyển động. Phân tích số bổ sung phân tích đồ họa cho góc nhìn tổng thể chuyển động. Không hàm gia tốc tương ứng cực đại vận tốc ví dụ này. Ví dụ này, gia tốc dương cùng hướng vận tốc, vận tốc tăng. Gia tốc có xu hướng không, cuối trở nên âm, vận tốc đạt cực đại, bắt đầu giảm. Đợi đủ lâu, vận tốc trở nên âm, đảo hướng. Ví dụ giới thực loại chuyển động xe vận tốc tăng cực đại, bắt đầu chậm, dừng, đảo hướng.</p></div></section></div>
+<div id="fs-id1168327988348"><header><h3>Kiểm tra mức hiểu 3.4</h3></header><section>
+<div>
+<div id="fs-id1168328320368"><header/><section>
+<div id="fs-id1168328246386"><div>
+<p id="fs-id1168327921621">Máy bay hạ cánh đường băng truyền đông. Mô tả gia tốc.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1168327943280"><h3>Cảm nhận gia tốc</h3>
+<p id="fs-id1168328326412">Có lẽ quen trải nghiệm gia tốc bước thang máy, bước bàn đạp ga xe. Tuy nhiên, gia tốc xảy nhiều vật khác vũ trụ không tiếp xúc trực tiếp. Bảng 3.2 trình bày gia tốc vật khác nhau. Thấy độ lớn gia tốc mở rộng nhiều bậc độ lớn.</p>
+<div id="fs-id1168328304210"><table><thead>
+<tr>
+<th>Gia tốc</th>
+<th>Giá trị (m/s2)</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Tàu tốc độ cao</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Thang máy</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Báo gêpa</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Vật rơi tự do không sức cản không khí gần bề mặt Trái Đất</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>Tàu con thoi tối đa phóng</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Người nhảy dù đỉnh mở bình thường dù</td>
+<td>59</td>
+</tr>
+<tr>
+<td>Máy bay F16 thoát bổ nhào</td>
+<td>79</td>
+</tr>
+<tr>
+<td>Phóng ghế nổ máy bay</td>
+<td>147</td>
+</tr>
+<tr>
+<td>Tên lửa nước rút</td>
+<td>982</td>
+</tr>
+<tr>
+<td>Gia tốc đỉnh xe trượt tên lửa nhanh nhất</td>
+<td>1540</td>
+</tr>
+<tr>
+<td>Bọ nhảy</td>
+<td>3200</td>
+</tr>
+<tr>
+<td>Bóng chày đánh gậy</td>
+<td>30,000</td>
+</tr>
+<tr>
+<td>Đóng hàm kiến bẫy hàm</td>
+<td>1,000,000</td>
+</tr>
+<tr>
+<td>Proton máy va chạm hadron lớn</td>
+<td>1.9×109</td>
+</tr>
+</tbody></table><div>
+  <p>Bảng 3.2 Giá trị điển hình gia tốc (ghi công: Wikipedia: Bậc độ lớn (gia tốc))</p></div>
+</div>
+<p id="fs-id1168327944321">Bảng này, thấy gia tốc điển hình biến đổi rộng vật khác không liên quan kích thước vật khối lượng. Gia tốc biến đổi rộng thời gian chuyển động vật. Xe đua kéo gia tốc lớn sau bắt đầu, giảm dần xe đạt vận tốc không đổi. Gia tốc trung bình khác gia tốc tức thời thời gian cụ thể chuyển động. Hình 3.17 so sánh đồ họa gia tốc trung bình gia tốc tức thời hai chuyển động rất khác.</p>
+<div id="CNX_UPhysics_03_03_CompAcc"><figure>
+<span id="fs-id1168327936263">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/98953b528b7d382ba1e264b0d093d21d34bb3fa2" alt="Hai đồ thị gia tốc theo thời gian: biến đổi ít và biến đổi lớn." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.17 Đồ thị gia tốc tức thời theo thời gian hai chuyển động chiều khác. (a) Gia tốc biến đổi nhẹ hướng, dương. Trung bình khoảng gần giống gia tốc bất kỳ thời gian cho. (b) Gia tốc biến đổi lớn, có lẽ biểu diễn gói băng chuyền bưu điện gia tốc tiến lùi va chạm dọc. Cần xét khoảng thời gian nhỏ (0–1.0 s) gia tốc không đổi gần không đổi tình huống vậy.</figcaption></figure></div>
+<div id="fs-id1168325673993"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1168325725932">Học đồ thị vị trí, vận tốc, gia tốc. Di chuyển người nhỏ lại chuột vẽ chuyển động. Đặt vị trí, vận tốc, gia tốc đặt mô phỏng di chuyển người. Thăm liên kết dùng mô phỏng người di chuyển.</p>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_d8133443-59e9-41e8-a628-d3fb8cb1f305"><h2 id="page_d8133443-59e9-41e8-a628-d3fb8cb1f305_titlecreatedbycookbook">3.4 Chuyển động gia tốc không đổi</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Xác định phương trình chuyển động dùng giải đại lượng chưa biết.</li>
+<li>Dùng phương trình chuyển động thích hợp giải bài toán truy đuổi hai vật.</li>
+</ul></section></div>
+
+<p id="fs-id1168328997962">Đoán gia tốc xe di chuyển xa biển dừng lớn, độ dời xe thời gian cho lớn. Tuy nhiên, chưa phát triển phương trình cụ thể liên quan gia tốc độ dời. Mục này, xem số phương trình thuận tiện mối quan hệ động học, bắt đầu định nghĩa độ dời, vận tốc, gia tốc. Trước điều tra vật đơn chuyển động, gọi chuyển động vật đơn. Khi đó điều tra chuyển động hai vật, gọi bài toán truy đuổi hai vật.</p>
+
+<section id="fs-id1168326919097"><h3>Ký hiệu</h3>
+<p id="fs-id1168329185116">Trước, thực số đơn giản hóa ký hiệu. Lấy thời gian ban đầu không, thời gian đo đồng hồ bấm giờ, đơn giản hóa lớn. Thời gian trôi qua Δt=tf−t0, lấy t0=0 nghĩa Δt=tf, thời gian cuối đồng hồ bấm giờ. Thời gian ban đầu lấy không, dùng chỉ số 0 ký hiệu giá trị ban đầu vị trí vận tốc. Nghĩa x0 vị trí ban đầu v0 vận tốc ban đầu. Không đặt chỉ số giá trị cuối. Nghĩa t thời gian cuối, x vị trí cuối, v vận tốc cuối. Điều cho biểu thức đơn giản thời gian trôi qua, Δt=t. Đơn giản biểu thức độ dời x, Δx=x−x0. Ngoài ra, đơn giản biểu thức thay đổi vận tốc, Δv=v−v0. Tóm tắt, dùng ký hiệu đơn giản, thời gian ban đầu lấy không,</p>
+<div id="fs-id1168326890683"><p>Δt=tΔx=x−x0Δv=v−v0,</p></div>
+<p id="fs-id1168329082505">chỉ số 0 ký hiệu giá trị ban đầu vắng mặt chỉ số ký hiệu giá trị cuối bất kỳ chuyển động xét.</p>
+<p id="fs-id1168326787533">Giờ thực giả thiết quan trọng gia tốc không đổi. Giả thiết cho phép tránh dùng giải tích tìm gia tốc tức thời. Gia tốc không đổi, gia tốc trung bình tức thời bằng — nghĩa,</p>
+<div id="fs-id1168329175060"><p>a–=a=hằng số.</p></div>
+<p id="fs-id1168326801895">Như vậy, dùng ký hiệu a gia tốc mọi thời gian. Giả thiết gia tốc không đổi không giới hạn nghiêm trọng tình huống nghiên cứu không làm giảm độ xác xử lý. Một điều, gia tốc không đổi số lượng lớn tình huống. Hơn nữa, nhiều tình huống khác mô tả chuyển động xác giả thiết gia tốc không đổi gia tốc trung bình chuyển động đó. Cuối cùng, chuyển động gia tốc thay đổi mạnh, xe gia tốc tốc độ đỉnh phanh dừng, chuyển động xét phần riêng, phần gia tốc không đổi.</p>
+</section>
+
+<section id="fs-id1168329295564"><h3>Độ dời và vị trí vận tốc</h3>
+<p id="fs-id1168326822524">Thu hai phương trình đầu, bắt đầu định nghĩa vận tốc trung bình:</p>
+<div id="fs-id1168326777184"><p>v–=ΔxΔt.</p></div>
+<p id="fs-id1168326837300">Thay ký hiệu đơn giản Δx Δt cho</p>
+<div id="fs-id1168326821453"><p>v–=x−x0t.</p></div>
+<p id="fs-id1168329031692">Giải x cho</p>
+<div id="fs-id1168329518858"><header/><section>
+<div id="fs-id1168326903625"><p>x=x0+v–t,</p><div>
+  <p>3.10</p></div>
+</div>
+</section></div>
+<p id="fs-id1168329196084">vận tốc trung bình là</p>
+<div id="fs-id1168326839472"><header/><section>
+<div id="fs-id1168326760166"><p>v–=v0+v2.</p><div>
+  <p>3.11</p></div>
+</div>
+</section></div>
+<p id="fs-id1168326809163">Phương trình v–=v0+v2 phản ánh thực tế gia tốc không đổi, v– đơn giản trung bình vận tốc ban đầu cuối. Hình 3.18 minh họa khái niệm đồ họa. Phần (a) hình, gia tốc không đổi, vận tốc tăng tốc độ không đổi. Vận tốc trung bình khoảng 1 h 40 km/h 80 km/h 60 km/h:</p><div id="fs-id1168326851310"><p>v–=v0+v2=40km/h+80km/h2=60km/h.</p></div>
+<p id="fs-id1168326764646">Phần (b), gia tốc không không đổi. Khoảng 1 h, vận tốc gần 80 km/h 40 km/h. Như vậy, vận tốc trung bình lớn phần (a).</p>
+<div id="CNX_UPhysics_03_04_AvgVel"><figure><span id="fs-id1168326836044">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/486e05bb8ae996c707380f8094dce15d1b5e9cf3" alt="Vận tốc trung bình gia tốc không đổi và gia tốc thay đổi." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.18 (a) Đồ thị vận tốc theo thời gian gia tốc không đổi cho thấy vận tốc ban đầu cuối v0vàv. Vận tốc trung bình 12(v0+v)=60 km/h. (b) Đồ thị vận tốc theo thời gian gia tốc thay đổi thời gian. Vận tốc trung bình không cho 12(v0+v), lớn 60 km/h.</figcaption></figure></div></section>
+
+<section id="fs-id1168329158914"><h3>Giải vận tốc cuối gia tốc và thời gian</h3>
+<p id="fs-id1168329282282">Suy phương trình hữu ích khác thao tác định nghĩa gia tốc:</p>
+<div id="fs-id1168326766714"><p>a=ΔvΔt.</p></div>
+<p id="fs-id1168327144900">Thay ký hiệu đơn giản Δv Δt cho</p>
+<div id="fs-id1168329197548"><p>a=v−v0t(a không đổi).</p></div>
+<p id="fs-id1168329061070">Giải v cho</p>
+<div id="fs-id1168329151651"><header/><section>
+<div id="fs-id1168329196739"><p>v=v0+at(a không đổi).</p><div>
+  <p>3.12</p></div>
+</div>
+</section></div>
+<div id="fs-id1168329038783"><header><h3>Ví dụ 3.7</h3></header><section>
+<div>
+<p id="fs-id1168326917104"/><h4>Tính vận tốc cuối</h4><p>Máy bay hạ cánh vận tốc ban đầu 70.0 m/s gia tốc đối chuyển động 1.50 m/s2 40.0 s. Vận tốc cuối là bao nhiêu?</p><p id="fs-id1168326839524"/><h4>Chiến lược</h4><p>Trước, xác định đại lượng đã biết: v0=70m/s,a=−1.50m/s2,t=40s.</p><p id="fs-id1168329064404">Thứ hai, xác định đại lượng chưa biết; trường hợp này, vận tốc cuối vf.</p>
+<p id="fs-id1168326758334">Cuối, xác định phương trình dùng. Làm điều tìm phương trình động học cho đại lượng chưa biết theo đại lượng đã biết. Tính vận tốc cuối dùng Phương trình 3.12, v=v0+at.</p>
+<p id="fs-id1168329175513"/><h4>Lời giải</h4><p>Thay giá trị đã biết giải:</p><div id="fs-id1168329277209"><p>v=v0+at=70.0m/s+(−1.50m/s2)(40.0 s)=10.0 m/s.</p></div>
+<p id="fs-id1168326881707">Hình 3.19 phác thảo cho thấy vectơ gia tốc vận tốc.</p>
+<div id="CNX_UPhysics_03_04_Ex1plane"><figure>
+<span id="fs-id1168326912536">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/86cc9c555dd8ab3e546659e5347d0d7eab870fa7" alt="Máy bay hạ cánh chậm từ 70 m/s xuống 10 m/s, gia tốc âm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.19 Máy bay hạ cánh vận tốc ban đầu 70.0 m/s chậm vận tốc cuối 10.0 m/s trước hướng nhà ga. Lưu ý gia tốc âm hướng đối vận tốc, dương.</figcaption></figure></div>
+<p id="fs-id1168329165985"/><h4>Ý nghĩa</h4><p>Vận tốc cuối nhỏ vận tốc ban đầu, mong muốn chậm, dương (xem hình). Động cơ phản lực, lực đẩy ngược duy trì đủ lâu dừng máy bay bắt đầu di chuyển lùi, biểu thị vận tốc cuối âm, không trường hợp ở đây.</p></div></section></div>
+<p id="fs-id1168326840764">Ngoài hữu ích giải bài toán, phương trình v=v0+at cho hiểu mối quan hệ vận tốc, gia tốc, thời gian. Thấy, ví dụ,</p>
+<ul id="fs-id1168329065441">
+<li>Vận tốc cuối phụ thuộc gia tốc lớn kéo dài bao lâu</li>
+<li>Gia tốc không, vận tốc cuối vận tốc ban đầu (v = v0), mong đợi (nói cách khác, vận tốc không đổi)</li>
+<li>a âm, vận tốc cuối nhỏ vận tốc ban đầu</li>
+</ul>
+<p id="fs-id1168329415284">Mọi quan sát phù hợp trực giác. Lưu ý luôn hữu ích kiểm tra phương trình ánh sáng trực giác kinh nghiệm kiểm tra thực sự mô tả tự nhiên xác.</p>
+</section>
+
+<section id="fs-id1168329316243"><h3>Giải vị trí cuối gia tốc không đổi</h3>
+<p id="fs-id1168326795409">Kết hợp phương trình trước tìm phương trình thứ ba cho phép tính vị trí cuối vật trải qua gia tốc không đổi. Bắt đầu</p>
+<div id="fs-id1168329063589"><p>v=v0+at.</p></div>
+<p id="fs-id1168326804870">Cộng v0 phía phương trình chia 2 cho</p>
+<div id="fs-id1168326913892"><p>v0+v2=v0+12at.</p></div>
+<p id="fs-id1168329192944">v0+v2=v– gia tốc không đổi, ta có</p>
+<div id="fs-id1168326793934"><p>v–=v0+12at.</p></div>
+<p id="fs-id1168326800003">Giờ thay biểu thức v– phương trình độ dời, x=x0+v–t, cho</p>
+<div id="fs-id1168329107880"><header/><section>
+<div id="fs-id1168326833119"><p>x=x0+v0t+12at2(a không đổi).</p><div>
+  <p>3.13</p></div>
+</div>
+</section></div>
+<div id="fs-id1168326850769"><header><h3>Ví dụ 3.8</h3></header><section>
+<div>
+<p id="fs-id1168329180411"/><h4>Tính độ dời vật gia tốc</h4><p>Xe đua kéo đạt gia tốc trung bình 26.0 m/s2. Giả sử xe đua kéo gia tốc nghỉ tốc độ 5.56 s (Hình 3.20). Truyền xa thời gian này?</p><div id="CNX_UPhysics_03_04_DragRace"><figure>
+<span id="fs-id1168329476935">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/44578f7058b07bbcb8c5984a968221d03393138b" alt="Ảnh xe đua khói bốc từ lốp sau." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.20 Phi công Top Fuel Lục quân Hoa Kỳ Tony “The Sarge” Schumacher bắt đầu đua đốt lốp kiểm soát. (ghi công: Trung tá William Thurmond. Ảnh lịch sự Lục quân Hoa Kỳ.)</figcaption></figure></div>
+<p id="fs-id1168326974354"/><h4>Chiến lược</h4><p>Trước, vẽ phác thảo (Hình 3.21). Yêu cầu tìm độ dời, x lấy x0 không. (Nghĩ x0 vạch bắt đầu đua. Bất cứ đâu, gọi không đo mọi vị trí khác tương đối.) Dùng phương trình x=x0+v0t+12at2 xác định v0, a, t phát biểu bài toán.</p><div id="CNX_UPhysics_03_04_Ex2Sketch"><figure>
+<span id="fs-id1168328998745">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/de54f7726871374e0a491925dfc415c199576cd5" alt="Xe đua kéo gia tốc 26 m/s2." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.21 Phác thảo xe đua kéo gia tốc.</figcaption></figure></div>
+<p id="fs-id1168326922063"/><h4>Lời giải</h4><p>Trước, cần xác định đại lượng đã biết. Bắt đầu nghỉ nghĩa v0=0, a cho 26.0 m/s2 t cho 5.56 s.</p><p id="fs-id1168327049596">Thứ hai, thay giá trị đã biết phương trình giải đại lượng chưa biết:</p>
+<div id="fs-id1168329101865"><p>x=x0+v0t+12at2.</p></div>
+<p id="fs-id1168329196744">Vị trí ban đầu vận tốc hai không, phương trình đơn giản thành</p>
+<div id="fs-id1168329175032"><p>x=12at2.</p></div>
+<p id="fs-id1168329063876">Thay giá trị xác định a t cho</p>
+<div id="fs-id1168326913131"><p>x=12(26.0m/s2)(5.56s)2=402m.</p></div>
+<p id="fs-id1168326998168"/><h4>Ý nghĩa</h4><p>Chuyển 402 m dặm, thấy khoảng cách bao phủ rất gần phần tư dặm, khoảng cách tiêu chuẩn đua kéo. Như vậy, câu trả lời hợp lý. Độ dời ấn tượng bao phủ 5.56 s, xe đua kéo hàng đầu thực phần tư dặm thời gian này. Xe đua kéo cho vận tốc ban đầu, điều cộng số hạng khác phương trình khoảng cách. Cùng gia tốc thời gian dùng phương trình, khoảng cách bao phủ lớn nhiều.</p></div></section></div>
+<p id="fs-id1168326885508">Học kiểm tra phương trình x=x0+v0t+12at2? Thấy mối quan hệ:</p>
+<ul id="fs-id1168329402389">
+<li>Độ dời phụ thuộc bình phương thời gian trôi qua gia tốc không không. Ví dụ 3.8, xe đua kéo bao phủ phần tư tổng khoảng cách nửa đầu thời gian trôi qua.</li>
+<li>Gia tốc không, vận tốc ban đầu vận tốc trung bình (v0=v–), x=x0+v0t+12at2trở thànhx=x0+v0t.</li>
+</ul>
+</section>
+
+<section id="fs-id1168326766864"><h3>Giải vận tốc cuối khoảng cách và gia tốc</h3>
+<p id="fs-id1168326910425">Phương trình hữu ích thứ tư thu thao tác đại số khác phương trình trước. Giải v=v0+at t, thu</p>
+<div id="fs-id1168329185636"><p>t=v−v0a.</p></div>
+<p id="fs-id1168326783345">Thay điều v–=v0+v2 x=x0+v–t, thu</p>
+<div id="fs-id1168326842760"><header/><section>
+<div id="fs-id1168326834410"><p>v2=v02+2a(x−x0)(a không đổi).</p><div>
+  <p>3.14</p></div>
+</div>
+</section></div>
+<div id="fs-id1168326966434"><header><h3>Ví dụ 3.9</h3></header><section>
+<div>
+<p id="fs-id1168327098922"/><h4>Tính vận tốc cuối</h4><p>Tính vận tốc cuối xe đua kéo Ví dụ 3.8 không dùng thông tin thời gian.</p><p id="fs-id1168329063457"/><h4>Chiến lược</h4><p>Phương trình v2=v02+2a(x−x0) phù hợp lý tưởng nhiệm vụ liên quan vận tốc, gia tốc, độ dời, không thông tin thời gian yêu cầu.</p><p id="fs-id1168326915651"/><h4>Lời giải</h4><p>Trước, xác định giá trị đã biết. Biết v0 = 0, xe đua kéo bắt đầu nghỉ. Biết x − x0 = 402 m (câu trả lời Ví dụ 3.8). Gia tốc trung bình cho a = 26.0 m/s2.</p><p id="fs-id1168326774129">Thứ hai, thay đại lượng đã biết phương trình v2=v02+2a(x−x0) giải v:</p>
+<div id="fs-id1168326764770"><p>v2=0+2(26.0m/s2)(402m).</p></div>
+<p id="fs-id1168329066939">Như vậy,</p>
+<div id="fs-id1168327094554"><p>v2=2.09×104m2/s2v=2.09×104m2/s2=145m/s.</p></div><p id="fs-id1168326913113"/><h4>Ý nghĩa</h4><p>Vận tốc 145 m/s khoảng 522 km/h, khoảng 324 mi/h, tốc độ chóng mặt thiếu kỷ lục phần tư dặm. Ngoài ra, lưu ý căn bậc hai hai giá trị; lấy giá trị dương biểu thị vận tốc cùng hướng gia tốc.</p></div></section></div>
+<p id="fs-id1168326788955">Kiểm tra phương trình v2=v02+2a(x−x0) sản xuất hiểu bổ sung mối quan hệ chung đại lượng vật lý:</p>
+<ul id="fs-id1168326813852">
+<li>Vận tốc cuối phụ thuộc gia tốc lớn khoảng cách tác dụng.</li>
+<li>Gia tốc cố định, xe đi gấp đôi nhanh không đơn giản dừng gấp đôi khoảng cách. Lấy xa dừng. (Lý có vùng giảm tốc độ gần trường học.)</li>
+</ul>
+</section>
+
+<section id="fs-id1168326791810"><h3>Đặt phương trình với nhau</h3>
+<p id="fs-id1168329470490">Ví dụ, tiếp tục khám phá chuyển động chiều, tình huống yêu cầu thao tác đại số nhẹ. Ví dụ cho hiểu kỹ thuật giải bài toán. Lưu ý theo cung cấp tham chiếu dễ phương trình cần. Nhận thức phương trình không độc lập. Nhiều tình huống hai đại lượng chưa biết cần hai phương trình tập giải đại lượng chưa biết. Cần nhiều phương trình đại lượng chưa biết giải tình huống cho.</p>
+<div id="fs-id1168326976101"><header><h3>Tóm tắt phương trình động học (a không đổi)</h3></header><section>
+<div>
+<div id="fs-id1168329502284"><p>x=x0+v–t</p></div>
+<div id="fs-id1168329198282"><p>v–=v0+v2</p></div>
+<div id="fs-id1168329511512"><p>v=v0+at</p></div>
+<div id="fs-id1168326938891"><p>x=x0+v0t+12at2</p></div>
+<div id="fs-id1168326907357"><p>v2=v02+2a(x−x0)</p></div>
+</div></section></div>
+<p id="fs-id1168326914413">Trước vào ví dụ, xem số phương trình chặt chẽ thấy hành vi gia tốc giá trị cực đoan. Sắp xếp lại Phương trình 3.12, ta có</p>
+<div id="fs-id1168327144202"><p>a=v−v0t.</p></div>
+<p id="fs-id1168329284391">Điều thấy, thời gian hữu hạn, khác biệt vận tốc ban đầu cuối nhỏ, gia tốc nhỏ, tiến không giới hạn vận tốc ban đầu cuối bằng. Ngược lại, giới hạn t→0 khác biệt hữu hạn vận tốc ban đầu cuối, gia tốc trở nên vô hạn.</p>
+<p id="fs-id1168329105454">Tương tự, sắp xếp lại Phương trình 3.14, biểu diễn gia tốc theo vận tốc độ dời:</p>
+<div id="fs-id1168329204158"><p>a=v2−v022(x−x0).</p></div>
+<p id="fs-id1168329325238">Như vậy, khác biệt hữu hạn vận tốc ban đầu cuối gia tốc trở nên vô hạn giới hạn độ dời tiến không. Gia tốc tiến không giới hạn khác biệt vận tốc ban đầu cuối tiến không độ dời hữu hạn.</p>
+<div id="fs-id1168329325244"><header><h3>Ví dụ 3.10</h3></header><section>
+<div>
+<p id="fs-id1168326966388"/><h4>Xe đi xa bao nhiêu?</h4><p>Bê tông khô, xe gia tốc đối chuyển động tốc độ 7.00 m/s2, bê tông ướt gia tốc đối chuyển động 5.00 m/s2. Tìm khoảng cách cần dừng xe di chuyển 30.0 m/s (khoảng 110 km/h) (a) bê tông khô (b) bê tông ướt. (c) Lặp lại hai tính toán tìm độ dời điểm người lái thấy đèn giao thông chuyển đỏ, tính thời gian phản ứng 0.500 s đặt chân phanh.</p><p id="fs-id1168326922682"/><h4>Chiến lược</h4><p>Trước, cần vẽ phác thảo Hình 3.22. Xác định phương trình tốt dùng, cần liệt kê mọi giá trị đã biết xác định xác cần giải.</p><div id="CNX_UPhysics_03_04_Ex4Sketch"><figure>
+<span id="fs-id1168329470475">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bd981967bfd9dfa71eb1887d7cfe4fe71da238b4" alt="Xe dừng trước đèn giao thông, khoảng cách dừng chưa biết." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.22 Phác thảo mẫu trực quan hóa gia tốc đối chuyển động khoảng cách dừng xe.</figcaption></figure></div>
+<p id="fs-id1168326966413"/><h4>Lời giải</h4>
+<ol id="fs-id1168326966417">
+<li>First, we need to identify the knowns and what we want to solve for. We know that <em>v</em><sub>0</sub> = 30.0 m/s, <em>v</em> = 0, and <em>a</em> = −7.00 m/s<sup>2</sup> (<em>a</em> is negative because it is in a direction opposite to velocity). We take <em>x</em><sub>0</sub> to be zero. We are looking for displacement <math><semantics><mrow><mrow><mtext>Δ</mtext><mi>x</mi></mrow></mrow></semantics></math>, or <em>x</em> − <em>x</em><sub>0</sub>.<span><br/></span>
+Second, we identify the equation that will help us solve the problem. The best equation to use is
+<div id="fs-id1168326762545"><p>v2=v02+2a(x−x0).</p></div>
+This equation is best because it includes only one unknown, <em>x</em>. We know the values of all the other variables in this equation. (Other equations would allow us to solve for <em>x</em>, but they require us to know the stopping time, <em>t</em>, which we do not know. We could use them, but it would entail additional calculations.)<span><br/></span>
+Third, we rearrange the equation to solve for <em>x</em>:
+<div id="fs-id1168329198263"><p>x−x0=v2−v022a</p></div>
+and substitute the known values:
+<div id="fs-id1168329178867"><p>x−0=02−(30.0m/s)22(−7.00m/s2).</p></div>
+Thus,
+<div id="fs-id1168326912837"><p>x=64.3m bê tông khô.</p></div></li>
+<li>This part can be solved in exactly the same manner as (a). The only difference is that the acceleration is −5.00 m/s<sup>2</sup>. The result is
+<div id="fs-id1168326875265"><p>xwet=90.0m bê tông ướt.</p></div></li>
+<li>When the driver reacts, the stopping distance is the same as it is in (a) and (b) for dry and wet concrete. So, to answer this question, we need to calculate how far the car travels during the reaction time, and then add that to the stopping time. It is reasonable to assume the velocity remains constant during the driver’s reaction time.<span><br/></span>
+To do this, we, again, identify the knowns and what we want to solve for. We know that <math><semantics><mrow><mover><mi>v</mi><mtext>–</mtext></mover><mo>=</mo><mn>30.0</mn><mspace/><mtext>m/s</mtext></mrow></semantics></math>, <math><semantics><mrow><mrow><msub><mi>t</mi><mrow><mtext>reaction</mtext></mrow></msub><mo>=</mo><mn>0.500</mn><mspace/><mtext>s</mtext></mrow></mrow></semantics></math>, and <math><semantics><mrow><mrow><msub><mi>a</mi><mrow><mtext>reaction</mtext></mrow></msub><mo>=</mo><mn>0</mn></mrow></mrow></semantics></math>. We take <math><semantics><mrow><mrow><msub><mi>x</mi><mrow><mtext>0-reaction</mtext></mrow></msub></mrow></mrow></semantics></math> to be zero. We are looking for <math><semantics><mrow><mrow><msub><mi>x</mi><mrow><mtext>reaction</mtext></mrow></msub></mrow></mrow></semantics></math>.<span><br/></span>
+Second, as before, we identify the best equation to use. In this case, <math><semantics><mrow><mrow><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mover><mi>v</mi><mtext>–</mtext></mover><mi>t</mi></mrow></mrow></semantics></math> works well because the only unknown value is <em>x</em>, which is what we want to solve for.<span><br/></span>
+Third, we substitute the knowns to solve the equation:
+<div id="fs-id1168329204101"><p>x=0+(30.0m/s)(0.500s)=15.0m.</p></div>
+This means the car travels 15.0 m while the driver reacts, making the total displacements in the two cases of dry and wet concrete 15.0 m greater than if he reacted instantly.<span><br/></span>
+Last, we then add the displacement during the reaction time to the displacement when braking (<a href="3-4-motion-with-constant-acceleration#CNX_UPhysics_03_04_CarHalt">Hình 3.23</a>),
+<div id="fs-id1168329460802"><p>xbraking+xreaction=xtotal,</p></div>
+and find (a) to be 64.3 m + 15.0 m = 79.3 m when dry and (b) to be 90.0 m + 15.0 m = 105 m when wet.</li>
+</ol>
+<div id="CNX_UPhysics_03_04_CarHalt"><figure>
+<span id="fs-id1168326966456">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/47474bb885887412feb4b88e32540d9432b9986a" alt="Khoảng cách dừng khô và ướt, gồm thời gian phản ứng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.23 Khoảng cách cần dừng xe biến đổi lớn, phụ thuộc điều kiện đường thời gian phản ứng người lái. Thể hiện khoảng cách phanh mặt đường khô ướt, tính ví dụ này, xe truyền ban đầu 30.0 m/s. Thể hiện tổng khoảng cách truyền điểm người lái trước thấy đèn chuyển đỏ, giả thiết thời gian phản ứng 0.500 s.</figcaption></figure></div>
+<p id="fs-id1168326966475"/><h4>Ý nghĩa</h4><p>Độ dời tìm ví dụ có vẻ hợp lý dừng xe di chuyển nhanh. Lấy lâu dừng xe mặt đường ướt khô. Thú vị thời gian phản ứng cộng đáng kể độ dời, quan trọng cách tiếp cận chung giải bài toán. Xác định đại lượng đã biết đại lượng xác định, tìm phương trình thích hợp. Nhiều đại lượng chưa biết, cần nhiều phương trình độc lập đại lượng chưa biết giải. Thường nhiều cách giải bài toán. Phần khác ví dụ này, thực tế, giải phương pháp khác, giải trình bày ngắn nhất.</p></div></section></div>
+<div id="fs-id1168326966487"><header><h3>Ví dụ 3.11</h3></header><section>
+<div>
+<p id="fs-id1168326966489"/><h4>Tính thời gian</h4><p>Giả sử xe nhập giao thông đường cao tốc dốc dài 200 m. Vận tốc ban đầu 10.0 m/s gia tốc 2.00 m/s2, lấy xe truyền 200 m lên dốc bao lâu? (Thông tin hữu ích kỹ sư giao thông.)</p><p id="fs-id1168327049534"/><h4>Chiến lược</h4><p>Trước, vẽ phác thảo Hình 3.24. Yêu cầu giải thời gian t. Trước, xác định đại lượng đã biết chọn mối quan hệ vật lý thuận tiện (nghĩa phương trình đại lượng chưa biết, t.)</p><div id="CNX_UPhysics_03_04_Ex5Sketch"><figure>
+<span id="fs-id1168327049556">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3b90209d803068e0663a331765941c3c8e32becc" alt="Xe gia tốc trên dốc 200 m từ 10 m/s." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.24 Phác thảo xe gia tốc dốc đường cao tốc.</figcaption></figure></div>
+<p id="fs-id1168327049570"/><h4>Lời giải</h4><p>Một lần nữa, xác định đại lượng đã biết muốn giải. Biết x0=0, v0=10m/s,a=2.00m/s2, x = 200 m.</p><p id="fs-id1168326903806">Cần giải t. Phương trình x=x0+v0t+12at2 hoạt động tốt đại lượng chưa biết phương trình biến t, cần giải. Hiểu biết thấy nhập đại lượng đã biết phương trình, kết thúc phương trình bậc hai.</p>
+<p id="fs-id1168327062645">Cần sắp xếp lại phương trình giải t, thay đại lượng đã biết phương trình:</p>
+<div id="fs-id1168327062653"><p>200m=0m+(10.0m/s)t+12(2.00m/s2)t2.</p></div>
+<p id="fs-id1168327062720">Khi đó đơn giản phương trình. Đơn vị mét triệt tiêu số hạng. Thu đơn vị giây triệt tiêu lấy t = t s, t độ lớn thời gian s đơn vị. Làm điều để lại</p>
+<div id="fs-id1168326913791"><p>200=10t+t2.</p></div>
+<p id="fs-id1168326913816">Khi đó dùng công thức bậc hai giải t,</p>
+<div id="fs-id1168326913825"><p>t2+10t−200=0t=−b±b2−4ac2a,</p></div>
+<p id="fs-id1168329484358">cho hai giải: t = 10.0 t = −20.0. Giá trị âm thời gian không hợp lý, nghĩa kiện xảy 20 s trước chuyển động bắt đầu. Loại bỏ giải đó. Như vậy,</p>
+<div id="fs-id1168329484374"><p>t=10.0s.</p></div>
+<p id="fs-id1168329484395"/><h4>Ý nghĩa</h4><p>Bất cứ phương trình chứa đại lượng chưa biết bình phương, hai giải. Số bài toán hai giải ý nghĩa; số khác, giải hợp lý. Câu trả lời 10.0 s có vẻ hợp lý dốc vào đường cao tốc điển hình.</p></div></section></div>
+<div id="fs-id1168329484404"><header><h3>Kiểm tra mức hiểu 3.5</h3></header><section>
+<div>
+<div id="fs-id1168329484408"><header/><section>
+<div id="fs-id1168329484410"><div>
+<p id="fs-id1168329484412">Tên lửa gia tốc tốc độ 20 m/s2 phóng. Lấy tên lửa đạt vận tốc 400 m/s bao lâu?</p></div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1168329308235"><header><h3>Ví dụ 3.12</h3></header><section>
+<div>
+<p id="fs-id1168329308237"/><h4>Gia tốc tàu vũ trụ</h4><p>Tàu vũ trụ rời quỹ đạo Trái Đất đường Mặt Trăng. Gia tốc 20 m/s2 2 min bao phủ khoảng cách 1000 km. Vận tốc ban đầu cuối tàu vũ trụ là bao nhiêu?</p><p id="fs-id1168329308248"/><h4>Chiến lược</h4><p>Yêu cầu tìm vận tốc ban đầu cuối tàu vũ trụ. Nhìn phương trình động học, thấy phương trình không cho câu trả lời. Dùng phương trình động học giải vận tốc thay phương trình động học khác thu vận tốc thứ hai. Như vậy, giải hai phương trình động học đồng thời.</p><p id="fs-id1168329308257"/><h4>Lời giải</h4><p>Trước giải v0 dùng x=x0+v0t+12at2:</p><div id="fs-id1168329471969"><p>x−x0=v0t+12at2</p></div><div id="fs-id1168329472008"><p>1.0×106m=v0(120.0s)+12(20.0m/s2)(120.0s)2</p></div><div id="fs-id1168329472078"><p>v0=7133.3m/s.</p></div>
+<p id="fs-id1168329437896">Khi đó thay v0 v=v0+at giải vận tốc cuối:</p>
+<div id="fs-id1168329437927"><p>v=v0+at=7133.3m/s+(20.0m/s2)(120.0s)=9533.3m/s.</p></div>
+<p id="fs-id1168329492303"/><h4>Ý nghĩa</h4><p>Sáu biến độ dời, thời gian, vận tốc, gia tốc mô tả chuyển động chiều. Điều kiện ban đầu bài toán cho nhiều kết hợp biến. Đa dạng này, giải không dễ thay đơn giản phương trình. Ví dụ minh họa giải động học yêu cầu giải hai phương trình động học đồng thời.</p></div></section></div>
+<p id="fs-id1168329492313">Cơ bản động học thiết lập, chuyển nhiều ví dụ ứng dụng thú vị khác. Quá trình phát triển động học, thoáng thấy cách tiếp cận chung giải bài toán sản xuất câu trả lời đúng hiểu mối quan hệ vật lý. Mức phức tạp tiếp theo bài toán động học liên quan chuyển động hai vật liên quan, gọi bài toán truy đuổi hai vật.</p>
+</section>
+
+<section id="fs-id1168329492326"><h3>Bài toán truy đuổi hai vật</h3>
+<p id="fs-id1168329492331">Đến điểm xem ví dụ chuyển động liên quan vật đơn. Ngay bài toán hai xe khoảng cách dừng đường ướt khô, chia bài toán hai bài toán riêng tìm câu trả lời. Bài toán truy đuổi hai vật, chuyển động vật ghép — nghĩa đại lượng chưa biết tìm phụ thuộc chuyển động hai vật. Giải bài toán viết phương trình chuyển động vật giải đồng thời tìm đại lượng chưa biết. Điều minh họa Hình 3.25.</p>
+<div id="CNX_UPhysics_03_04_TwoBody"><figure>
+<span id="fs-id1168329492353">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9e977c32ea32f8ee69e61064f82e82638b113f71" alt="Xe đỏ gia tốc bắt kịp xe xanh." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.25 Kịch bản truy đuổi hai vật xe 2 vận tốc không đổi xe 1 phía sau gia tốc không đổi. Xe 1 bắt kịp xe 2 thời gian sau.</figcaption></figure></div>
+<p id="fs-id1168329492372">Thời gian khoảng cách yêu cầu xe 1 bắt xe 2 phụ thuộc khoảng cách ban đầu xe 1 xe 2 vận tốc hai xe gia tốc xe 1. Phương trình động học mô tả chuyển động hai xe giải tìm đại lượng chưa biết.</p>
+<p id="fs-id1168329492377">Xét ví dụ.</p>
+<div id="fs-id1168329492380"><header><h3>Ví dụ 3.13</h3></header><section>
+<div>
+<p id="fs-id1168329492382"/><h4>Báo gêpa bắt linh dương</h4><p>Báo gêpa đợi ẩn sau bụi cây. Báo gêpa phát linh dương chạy qua 10 m/s. Khoảnh khắc linh dương qua báo gêpa, báo gêpa gia tốc nghỉ 4 m/s2 bắt linh dương. (a) Lấy báo gêpa bắt linh dương bao lâu? (b) Độ dời linh dương báo gêpa là bao nhiêu?</p><p id="fs-id1168329492394"/><h4>Chiến lược</h4><p>Dùng tập phương trình gia tốc không đổi giải bài toán. Hai vật chuyển động, phương trình chuyển động riêng mô tả động vật. Điều liên kết phương trình tham số chung cùng giá trị động vật. Nhìn bài toán chặt chẽ, rõ ràng tham số chung động vật vị trí x thời gian sau t. Hai bắt đầu x0=0, độ dời giống thời gian sau t, báo gêpa bắt kịp linh dương. Chọn phương trình chuyển động giải độ dời động vật, đặt phương trình giải đại lượng chưa biết, thời gian.</p><p id="fs-id1168329438041"/><h4>Lời giải</h4>
+<ol id="fs-id1168329438045">
+<li>Equation for the gazelle: The gazelle has a constant velocity, which is its average velocity, since it is not accelerating. Therefore, we use <a href="3-4-motion-with-constant-acceleration#fs-id1168326903625">Equation 3.10</a> with <math><semantics><mrow><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></mrow></semantics></math>:
+<div id="fs-id1168329438074"><p>x=x0+v–t=v–t.</p></div>
+Equation for the cheetah: The cheetah is accelerating from rest, so we use <a href="3-4-motion-with-constant-acceleration#fs-id1168326833119">Equation 3.13</a> with <math><semantics><mrow><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></mrow></semantics></math> and <math><semantics><mrow><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></mrow></semantics></math>: <div id="fs-id1168329438149"><p>x=x0+v0t+12at2=12at2.</p></div>
+Now we have an equation of motion for each animal with a common parameter, which can be eliminated to find the solution. In this case, we solve for <em>t</em>: <div id="fs-id1168326872128"><p>x=v–t=12at2t=2v–a.</p></div>
+The gazelle has a constant velocity of 10 m/s, which is its average velocity. The acceleration of the cheetah is 4 m/s<sup>2</sup>. Evaluating <em>t</em>, the time for the cheetah to reach the gazelle, we have
+<div id="fs-id1168329284811"><p>t=2v–a=2(10 m/s)4m/s2=5s.</p></div></li>
+
+<li>To get the displacement, we use either the equation of motion for the cheetah or the gazelle, since they should both give the same answer.<span><br/></span>
+Displacement of the cheetah:
+<div id="fs-id1168329284875"><p>x=12at2=12(4m/s2)(5)2=50m.</p></div>
+Displacement of the gazelle:
+<div id="fs-id1168326827792"><p>x=v–t=10 m/s(5)=50m.</p></div>
+We see that both displacements are equal, as expected.</li>
+</ol>
+<p id="fs-id1168326827843"/><h4>Ý nghĩa</h4><p>Quan trọng phân tích chuyển động vật dùng phương trình động học thích hợp mô tả chuyển động riêng lẻ. Quan trọng góc nhìn trực quan tốt bài toán truy đuổi hai vật thấy tham số chung liên kết chuyển động hai vật.</p></div></section></div>
+<div id="fs-id1168326827852"><header><h3>Kiểm tra mức hiểu 3.6</h3></header><section>
+<div>
+<div id="fs-id1168326827856"><header/><section>
+<div id="fs-id1168326827858"><div>
+<p id="fs-id1168326827860">Xe đạp vận tốc không đổi 10 m/s. Người bắt đầu nghỉ bắt đầu chạy bắt kịp xe đạp 30 s xe đạp cùng vị trí người. Gia tốc người là bao nhiêu?</p></div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_989bba62-fc07-470d-b705-9559ebc5f558"><h2 id="page_989bba62-fc07-470d-b705-9559ebc5f558_titlecreatedbycookbook">3.5 Rơi tự do</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Dùng phương trình động học biến y và g phân tích chuyển động rơi tự do.</li>
+<li>Mô tả giá trị vị trí, vận tốc và gia tốc thay đổi rơi tự do nào.</li>
+<li>Giải vị trí, vận tốc và gia tốc hàm thời gian vật rơi tự do.</li>
+</ul></section></div>
+
+<p id="fs-id1168328059538">Ứng dụng thú vị Phương trình 3.4 qua Phương trình 3.14 gọi rơi tự do, mô tả chuyển động vật rơi trường hấp dẫn, gần bề mặt Trái Đất vật thiên thể khác kích thước hành tinh. Giả thiết vật rơi đường thẳng vuông góc bề mặt, chuyển động chiều. Ví dụ, ước lượng độ sâu trục mỏ dọc thả đá nghe đá chạm đáy. Nhưng “rơi”, ngữ cảnh rơi tự do, không thiết hàm ý vật di chuyển chiều cao lớn chiều cao nhỏ. Bóng ném lên, phương trình rơi tự do áp dụng thăng giáng.</p>
+
+<section id="fs-id1168327990156"><h3>Hấp dẫn</h3>
+<p id="fs-id1168325667499">Thực tế đáng chú ý bất ngờ vật rơi sức cản không khí ma sát bỏ qua, vị trí cho mọi vật rơi hướng tâm Trái Đất cùng gia tốc không đổi, độc lập khối lượng. Thực tế xác định thí nghiệm bất ngờ quen hiệu ứng sức cản không khí ma sát mong đợi vật nhẹ rơi chậm vật nặng. Galileo Galilei (1564–1642) chứng minh ngược lại, người tin vật nặng gia tốc lớn rơi tự do. Giờ biết không trường hợp. Vắng mặt sức cản không khí, vật nặng đến mặt đất cùng thời gian vật nhẹ thả cùng chiều cao Hình 3.26.</p>
+<div id="CNX_UPhysics_03_05_Gravity"><figure><span id="fs-id1168328222641">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/44e872efc37c5bcd64f64c0ed9a713cdffb500fc" alt="Búa và lông vũ rơi trong không khí, chân không và trên Mặt Trăng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.26 Búa lông vũ rơi cùng gia tốc không đổi sức cản không khí bỏ qua. Đặc tính chung hấp dẫn không độc nhất Trái Đất, phi hành gia David R. Scott chứng minh 1971 Mặt Trăng, gia tốc hấp dẫn 1.67 m/s2 không khí quyển.</figcaption></figure></div><p id="fs-id1168328332010">Giới thực, sức cản không khí gây vật nhẹ rơi chậm vật nặng cùng kích thước. Bóng tennis đến mặt đất sau bóng chày thả cùng thời gian. (Khó quan sát khác biệt chiều cao không lớn.) Sức cản không khí chống chuyển động vật qua không khí, ma sát vật — quần áo máng giặt đá hồ thả — chống chuyển động chúng.</p>
+<p id="fs-id1168328066720">Tình huống lý tưởng chương đầu, vật rơi không sức cản không khí ma sát định nghĩa rơi tự do. Lực hấp dẫn gây vật rơi hướng tâm Trái Đất. Gia tốc vật rơi tự do gọi gia tốc hấp dẫn. Gia tốc hấp dẫn không đổi, nghĩa áp dụng phương trình động học bất kỳ vật rơi sức cản không khí ma sát bỏ qua. Điều mở lớp rộng tình huống thú vị.</p>
+<p id="fs-id1168328327109">Gia tốc hấp dẫn quan trọng độ lớn cho ký hiệu riêng, g. Không đổi bất kỳ vị trí cho Trái Đất giá trị trung bình</p>
+<div id="fs-id1168325737439"><p>g=9.81m/s2(or32.2ft/s2).</p></div>
+<p id="fs-id1168325674483">g biến đổi 9.78 m/s2 9.83 m/s2, phụ thuộc vĩ độ, độ cao, thành tạo địa chất bên dưới, địa hình địa phương, dùng giá trị trung bình 9.8 m/s2 làm tròn hai chữ số có nghĩa văn trừ xác định khác. Bỏ qua hiệu ứng giá trị g kết vị trí bề mặt Trái Đất, hiệu ứng kết quay Trái Đất, lấy hướng gia tốc hấp dẫn xuống (hướng tâm Trái Đất). Thực tế, hướng định nghĩa gọi dọc. Lưu ý gia tốc a phương trình động học giá trị +g −g phụ thuộc định nghĩa hệ tọa độ. Định nghĩa hướng lên dương, a=−g=−9.8m/s2, định nghĩa hướng xuống dương, a=g=9.8m/s2.</p>
+</section>
+
+<section id="fs-id1168328201399"><h3>Chuyển động một chiều liên quan hấp dẫn</h3>
+<p id="fs-id1168328298217">Cách tốt thấy đặc điểm chuyển động liên quan hấp dẫn bắt đầu tình huống đơn giản tiến tình huống phức tạp. Như vậy, bắt đầu xét chuyển động thẳng lên xuống không sức cản không khí ma sát. Giả thiết nghĩa vận tốc (có) dọc. Vật thả, biết vận tốc ban đầu không rơi tự do. Vật rời tiếp xúc bất cứ giữ ném, vật rơi tự do. Vật ném, cùng tốc độ ban đầu rơi tự do trước giải phóng. Vật tiếp xúc mặt đất vật khác, không rơi tự do gia tốc g không hợp lệ. Hoàn cảnh này, chuyển động chiều gia tốc không đổi độ lớn g. Biểu diễn độ dời dọc ký hiệu y.</p>
+<div id="fs-id1168328198469"><header><h3>Phương trình động học vật rơi tự do</h3></header><section>
+<div>
+<p id="fs-id1168328323260">Giả thiết gia tốc −g (hướng dương lên).</p>
+<div id="fs-id1168328328571"><p>v=​v0−gt</p><div>
+  <p>3.15</p></div>
+</div>
+<div id="fs-id1168327858521"><p>y=y0+v0t−12gt2</p><div>
+  <p>3.16</p></div>
+</div>
+<div id="fs-id1168328282779"><p>v2=v02−2g(y−y0)</p><div>
+  <p>3.17</p></div>
+</div>
+</div></section></div>
+<div id="fs-id1168327878077"><header><h3>Chiến lược giải bài toán</h3></header><section>
+<div><h4>Rơi tự do</h4>
+<ol id="fs-id1168328364214">
+<li>Quyết định dấu gia tốc hấp dẫn. Phương trình 3.15 qua Phương trình 3.17, gia tốc g âm, nói hướng dương lên hướng âm xuống. Số bài toán, hữu ích gia tốc g dương, hướng dương xuống.</li>
+<li>Vẽ phác thảo bài toán. Điều giúp trực quan hóa vật lý liên quan.</li>
+<li>Ghi đại lượng đã biết chưa biết mô tả bài toán. Điều giúp nghĩ chiến lược chọn phương trình thích hợp giải bài toán.</li>
+<li>Quyết định Phương trình 3.15 qua Phương trình 3.17 dùng giải đại lượng chưa biết.</li>
+</ol>
+</div></section></div>
+<div id="fs-id1168328199305"><header><h3>Ví dụ 3.14</h3></header><section>
+<div>
+<p id="fs-id1168328070696"/><h4>Rơi tự do bóng</h4>
+<p>Hình 3.27 cho thấy vị trí bóng, khoảng 1 s, vận tốc ban đầu 4.9 m/s xuống, ném đỉnh tòa nhà cao 98 m. (a) Thời gian trôi qua trước bóng đến mặt đất là bao nhiêu? (b) Vận tốc đến mặt đất là bao nhiêu?</p><div id="CNX_UPhysics_03_05_Building"><figure>
+<span id="fs-id1168328180500">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f6e9dba773b0df2a5be2da14d4dd23a3f218eef1" alt="Bóng ném xuống tòa nhà, vị trí và vận tốc mỗi giây." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.27 Vị trí vận tốc khoảng 1 s bóng ném xuống tòa nhà cao 4.9 m/s.</figcaption></figure></div>
+<p id="fs-id1168327893349"/><h4>Chiến lược</h4><p>Chọn gốc đỉnh tòa nhà hướng dương lên hướng âm xuống. Tìm thời gian vị trí −98 m, dùng Phương trình 3.16, y0=0,v0=−4.9m/s,vàg=9.8m/s2.</p><p id="fs-id1168328290350"/><h4>Lời giải</h4>
+<ol id="fs-id1168328318327"><li>Substitute the given values into the equation:
+<div id="fs-id1168328064579"><p>y=y0+v0t−12gt2−98.0m=0−(4.9m/s)t−12(9.8m/s2)t2.</p></div>
+This simplifies to
+<div id="fs-id1168325660674"><p>t2+t−20=0.</p></div>
+This is a quadratic equation with roots <math><semantics><mrow><mrow><mi>t</mi><mo>=</mo><mn>−5.0</mn><mspace/><mi>s</mi><mspace/><mtext>and</mtext><mspace/><mi>t</mi><mo>=</mo><mn>4.0</mn><mspace/><mi>s</mi></mrow></mrow></semantics></math>. The positive root is the one we are interested in, since time <math><semantics><mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></mrow></semantics></math> is the time when the ball is released at the top of the building. (The time <math><semantics><mrow><mrow><mi>t</mi><mo>=</mo><mn>−5.0</mn><mspace/><mi>s</mi></mrow></mrow></semantics></math> represents the fact that a ball thrown upward from the ground would have been in the air for 5.0 s when it passed by the top of the building moving downward at 4.9 m/s.)</li>
+<li>Using <a href="3-5-free-fall#fs-id1168328328571">Equation 3.15</a>, we have
+<div id="fs-id1168328307683"><p>v=v0−gt=−4.9m/s−(9.8m/s2)(4.0s)=−44.1m/s.</p></div></li>
+</ol><p id="fs-id1168327872094"/><h4>Ý nghĩa</h4><p>Tình huống hai nghiệm thu phương trình bậc hai biến thời gian, nhìn ý nghĩa vật lý hai nghiệm xác định đúng. t=0 tương ứng thời gian bóng giải phóng, nghiệm âm tương ứng thời gian trước bóng giải phóng, không ý nghĩa vật lý. Bóng chạm mặt đất, vận tốc không lập tức không, bóng tương tác mặt đất, gia tốc không g gia tốc giá trị khác thời gian ngắn vận tốc không. Bài toán cho thấy quan trọng thiết lập hệ tọa độ đúng giữ dấu g phương trình động học quán.</p></div></section></div>
+<div id="fs-id1168328253686"><header><h3>Ví dụ 3.15</h3></header><section>
+<div>
+<p id="fs-id1168327961362"/><h4>Chuyển động dọc bóng chày</h4><p>Người đánh đánh bóng chày thẳng lên đĩa nhà bóng bắt 5.0 s sau đánh (Hình 3.28). (a) Vận tốc ban đầu bóng là bao nhiêu? (b) Chiều cao tối đa bóng đạt là bao nhiêu? (c) Lấy đạt chiều cao tối đa bao lâu? (d) Gia tốc đỉnh đường là bao nhiêu? (e) Vận tốc bóng bắt là bao nhiêu? Giả thiết bóng đánh bắt cùng vị trí.</p><div id="CNX_UPhysics_03_05_Batter"><figure>
+<span id="fs-id1168327943024">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/73fcf88a1975c574718933a2e082c9b187a73e75" alt="Cầu thủ đánh bóng rồi bắt bóng sau 5 s." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.28 Bóng chày đánh thẳng lên bắt người bắt 5.0 s sau.</figcaption></figure></div>
+<p id="fs-id1168327911565"/><h4>Chiến lược</h4><p>Chọn hệ tọa độ trục y dương thẳng lên gốc điểm bóng đánh bắt.</p><p id="fs-id1168325720924"/><h4>Lời giải</h4>
+<ol id="fs-id1168328332423"><li><a href="3-5-free-fall#fs-id1168327858521">Equation 3.16</a> gives
+<div id="fs-id1168327964735"><p>y=y0+v0t−12gt2</p></div>
+<div id="fs-id1168327890725"><p>0=0+v0(5.0s)−12(9.8m/s2)(5.0s)2,</p></div>
+which gives <math><semantics><mrow><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>24.5</mn><mspace/><mtext>m/s</mtext></mrow></mrow></semantics></math>.</li>
+<li>At the maximum height, <math><semantics><mrow><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow></mrow></semantics></math>. With <math><semantics><mrow><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>24.5</mn><mspace/><mtext>m/s</mtext></mrow></mrow></semantics></math>, <a href="3-5-free-fall#fs-id1168328282779">Equation 3.17</a> gives
+<div id="fs-id1168328308152"><p>v2=v02−2g(y−y0)</p></div>
+<div id="fs-id1168327935061"><p>0=(24.5m/s)2−2(9.8m/s2)(y−0)</p></div>
+or
+<div id="fs-id1168327924285"><p>y=30.6m.</p></div></li>
+<li>To find the time when <math><semantics><mrow><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow></mrow></semantics></math>, we use <a href="3-5-free-fall#fs-id1168328328571">Equation 3.15</a>:
+<div id="fs-id1168328257195"><p>v=v0−gt</p></div>
+<div id="fs-id1168328170901"><p>0=24.5m/s−(9.8m/s2)t.</p></div>
+This gives <math><semantics><mrow><mrow><mi>t</mi><mo>=</mo><mn>2.5</mn><mspace/><mtext>s</mtext></mrow></mrow></semantics></math>. Since the ball rises for 2.5 s, the time to fall is 2.5 s.</li>
+<li>Gia tốc 9.8 m/s2 khắp nơi, vận tốc không đỉnh đường. Vận tốc không đỉnh, thay đổi tốc độ 9.8 m/s2 xuống.</li>
+<li>The velocity at <math><semantics><mrow><mrow><mi>t</mi><mo>=</mo><mn>5.0</mn><mi>s</mi></mrow></mrow></semantics></math> can be determined with <a href="3-5-free-fall#fs-id1168328328571">Equation 3.15</a>:
+<div id="fs-id1168328327661"><p>v=v0−gt=24.5m/s−9.8m/s2(5.0s)=−24.5m/s.</p></div></li>
+</ol><p id="fs-id1168328319759"/><h4>Ý nghĩa</h4><p>Bóng trở lại tốc độ rời. Tính chất chung rơi tự do bất kỳ vận tốc ban đầu. Dùng phương trình đơn chuyển ném bắt, không phá chuyển động hai đoạn, lên xuống. Quen nghĩ hiệu ứng hấp dẫn tạo rơi tự do xuống hướng Trái Đất. Quan trọng hiểu, minh họa ví dụ này, vật di chuyển lên xa Trái Đất trạng thái rơi tự do.</p></div></section></div>
+<div id="fs-id1168328183645"><header><h3>Kiểm tra mức hiểu 3.7</h3></header><section>
+<div>
+<div id="fs-id1168327914860"><header/><section>
+<div id="fs-id1168328246337"><div>
+<p id="fs-id1168327960691">Cục băng vỡ sông băng rơi 30.0 m trước chạm nước. Giả thiết rơi tự do (không sức cản không khí), lấy chạm nước bao lâu? Đại lượng tăng nhanh hơn, tốc độ cục băng quãng đường đi?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1168327878457"><header><h3>Ví dụ 3.16</h3></header><section>
+<div>
+<p id="fs-id1168328302155"/><h4>Bộ tăng tốc tên lửa</h4><p>Tên lửa nhỏ bộ tăng tốc phóng hướng thẳng lên. Chiều cao 5.0km vận tốc 200.0 m/s, giải phóng bộ tăng tốc. (a) Chiều cao tối đa bộ tăng tốc đạt là bao nhiêu? (b) Vận tốc bộ tăng tốc chiều cao 6.0 km là bao nhiêu? Bỏ qua sức cản không khí.</p><div id="CNX_UPhysics_03_05_Rocket"><figure>
+<span id="fs-id1168327915590">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/727d3dc75e7c3445dff350cb65534f2666b0bef2" alt="Ảnh tên lửa thả bộ tăng tốc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.29 Tên lửa giải phóng bộ tăng tốc chiều cao vận tốc cho. Bộ tăng tốc đi cao nhanh bao nhiêu?</figcaption></figure></div>
+<p id="fs-id1168325735735"/><h4>Chiến lược</h4><p>Cần chọn hệ tọa độ gia tốc hấp dẫn, lấy âm xuống. Cho vận tốc ban đầu bộ tăng tốc chiều cao. Xét điểm giải phóng gốc. Biết vận tốc không vị trí tối đa khoảng gia tốc; như vậy, vận tốc bộ tăng tốc không chiều cao tối đa, dùng thông tin. Quan sát này, dùng Phương trình 3.17, cho chiều cao tối đa bộ tăng tốc. Dùng Phương trình 3.17 cho vận tốc 6.0 km. Vận tốc ban đầu bộ tăng tốc 200.0 m/s.</p><p id="fs-id1168327931304"/><h4>Lời giải</h4>
+<ol id="fs-id1168328317292">
+<li>From <a href="3-5-free-fall#fs-id1168328282779">Equation 3.17</a>, <math><semantics><mrow><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><mn>2</mn><mi>g</mi><mo>(</mo><mi>y</mi><mo>−</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></mrow></mrow></semantics></math>. With <math><semantics><mrow><mrow><mi>v</mi><mo>=</mo><mn>0</mn><mspace/><mtext>and</mtext><mspace/><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></mrow></semantics></math>, we can solve for <em>y</em>:
+<div id="fs-id1168325703973"><p>y=v022g=(2.0×102m/s)22(9.8m/s2)=2040.8m.</p></div>
+This solution gives the maximum height of the booster in our coordinate system, which has its origin at the point of release, so the maximum height of the booster is roughly 7.0 km.</li>
+<li>An altitude of 6.0 km corresponds to<math><semantics><mrow><mrow><mi>y</mi><mo>=</mo><mn>1.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mspace/><mtext>m</mtext></mrow></mrow></semantics></math> in the coordinate system we are using. The other initial conditions are<math><semantics><mrow><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace/><mtext>and</mtext><mspace/><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>200.0</mn><mspace/><mtext>m/s</mtext></mrow></mrow></semantics></math>.<span><br/></span>
+We have, from <a href="3-5-free-fall#fs-id1168328282779">Equation 3.17</a>, 
+<div id="fs-id1168328242196"><p>v2=(200.0m/s)2−2(9.8m/s2)(1.0×103m)⇒v=±142.8m/s.</p></div></li>
+</ol>
+<p id="fs-id1168328051167"/><h4>Ý nghĩa</h4><p>Hai giải dương âm (b). Hệ tọa độ hướng dương lên, +142.8 m/s tương ứng vận tốc lên dương 6000 m chặng lên quỹ đạo bộ tăng tốc. Giá trị v = −142.8 m/s tương ứng vận tốc 6000 m chặng xuống. Ví dụ quan trọng vật cho vận tốc ban đầu gốc hệ tọa độ, gốc độ cao bề mặt Trái Đất, tính tạo giải.</p></div></section></div>
+<div id="fs-id1168328169767"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1168328316544">Tham gia mô phỏng Phet học vẽ đồ thị đa thức. Hình dạng đường cong thay đổi hằng số điều chỉnh. Xem đường cong số hạng riêng lẻ (ví dụ, y = bx) thấy cộng tạo đường cong đa thức.</p>
+<div id="eip-idm335872368">
+  <div><p>Truy cập nội dung đa phương tiện</p></div></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_eedbae5f-1304-4326-a49a-92f967f80a9e"><h2 id="page_eedbae5f-1304-4326-a49a-92f967f80a9e_titlecreatedbycookbook">3.6 Tìm vận tốc và độ dời gia tốc</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Suy phương trình động học gia tốc không đổi dùng giải tích tích phân.</li>
+<li>Dùng công thức tích phân phương trình động học phân tích chuyển động.</li>
+<li>Tìm dạng hàm vận tốc theo thời gian cho hàm gia tốc.</li>
+<li>Tìm dạng hàm vị trí theo thời gian cho hàm vận tốc.</li>
+</ul></section></div>
+
+<p id="fs-id1168055394881">Mục giả thiết đủ nền tảng giải tích quen tích phân. Vận tốc tức thời và tốc độ Gia tốc trung bình và tức thời giới thiệu hàm động học vận tốc gia tốc dùng đạo hàm. Lấy đạo hàm hàm vị trí tìm hàm vận tốc, tương tự lấy đạo hàm hàm vận tốc tìm hàm gia tốc. Dùng giải tích tích phân, làm ngược tính hàm vận tốc hàm gia tốc, hàm vị trí hàm vận tốc.</p>
+
+<section id="fs-id1168057186040"><h3>Phương trình động học giải tích tích phân</h3>
+<p id="fs-id1168057329054">Bắt đầu hạt gia tốc a(t) hàm biết thời gian. Đạo hàm thời gian hàm vận tốc gia tốc,</p><div id="fs-id1168055470877"><p>ddtv(t)=a(t),</p></div>
+<p id="fs-id1168055388282">lấy tích phân bất định hai phía, tìm</p>
+<div id="fs-id1168055392656"><p>∫ddtv(t)dt=∫a(t)dt+C1,</p></div>
+<p id="fs-id1168057480928">C1 hằng số tích phân. ∫ddtv(t)dt=v(t), vận tốc cho bởi</p>
+<div id="fs-id1168055147157"><header/><section>
+<div id="fs-id1168055299938"><p>v(t)=∫a(t)dt+C1.</p><div>
+  <p>3.18</p></div>
+</div>
+</section></div>
+<p id="fs-id1168057482455">Tương tự, đạo hàm thời gian hàm vị trí hàm vận tốc,</p>
+<div id="fs-id1168057253562"><p>ddtx(t)=v(t).</p></div>
+<p id="fs-id1168057485601">Như vậy, dùng thao tác toán học vừa dùng tìm</p>
+<div id="fs-id1168057485578"><header/><section>
+<div id="fs-id1168057309665"><p>x(t)=∫v(t)dt+C2,</p><div>
+  <p>3.19</p></div>
+</div>
+</section></div>
+<p id="fs-id1168057485504">C2 hằng số tích phân thứ hai.</p>
+<p id="fs-id1168057485919">Suy phương trình động học gia tốc không đổi dùng tích phân. a(t) = a hằng số, thực tích phân Phương trình 3.18, tìm</p>
+<div id="fs-id1168057259118"><p>v(t)=∫adt+C1=at+C1.</p></div>
+<p id="fs-id1168057295657">Vận tốc ban đầu v(0) = v0, khi đó</p>
+<div id="fs-id1168057270495"><p>v0=0+C1.</p></div>
+<p id="fs-id1168057460849">Khi đó, C1 = v0</p>
+<div id="fs-id1168057419730"><p>v(t)=v0+at,</p></div>
+<p id="fs-id1168055376614">Phương trình 3.12. Thay biểu thức Phương trình 3.19 cho</p>
+<div id="fs-id1168055091893"><p>x(t)=∫(v0+at)dt+C2.</p></div>
+<p id="fs-id1168057342016">Thực tích phân, tìm</p>
+<div id="fs-id1168057270580"><p>x(t)=v0t+12at2+C2.</p></div>
+<p id="fs-id1168057447837">x(0) = x0, ta có</p>
+<div id="fs-id1168057479623"><p>x0=0+0+C2;</p></div>
+<p id="fs-id1168057232222">như vậy, C2 = x0. Thay trở lại phương trình x(t), cuối có</p>
+<div id="fs-id1168054944928"><p>x(t)=x0+v0t+12at2,</p></div>
+<p id="fs-id1168054945679">Phương trình 3.13.</p>
+<div id="fs-id1168057541743"><header><h3>Ví dụ 3.17</h3></header><section>
+<div>
+<p id="fs-id1168055392642"/><h4>Chuyển động thuyền máy</h4><p>Thuyền máy truyền vận tốc không đổi 5.0 m/s bắt đầu gia tốc đối chuyển động đến bến tàu. Gia tốc a(t)=−14tm/s3. (a) Hàm vận tốc thuyền máy là gì? (b) Thời gian vận tốc đạt không? (c) Hàm vị trí thuyền máy là gì? (d) Độ dời thuyền máy thời gian bắt đầu gia tốc đối chuyển động vận tốc không là bao nhiêu? (e) Vẽ đồ thị hàm vận tốc vị trí.</p><p id="fs-id1168055309859"/><h4>Chiến lược</h4><p>(a) Thu hàm vận tốc tích phân dùng điều kiện ban đầu tìm hằng số tích phân. (b) Đặt hàm vận tốc không giải t. (c) Tương tự, tích phân tìm hàm vị trí dùng điều kiện ban đầu tìm hằng số tích phân. (d) Vị trí ban đầu lấy không, đánh giá hàm vị trí thời gian vận tốc không.</p><p id="fs-id1168057384404"/><h4>Lời giải</h4><p>Lấy t = 0 thời gian thuyền bắt đầu gia tốc đối chuyển động.</p><ol id="fs-id1168055376582"><li>From the functional form of the acceleration we can solve <a href="3-6-finding-velocity-and-displacement-from-acceleration#fs-id1168055299938">Equation 3.18</a> to get <em>v</em>(<em>t</em>):
+<div id="fs-id1168057455742"><p>v(t)=∫a(t)dt+C1=∫−14tm/s3dt+C1=−18m/s3t2+C1.</p></div>
+At <em>t</em> = 0 we have <em>v</em>(0) = 5.0 m/s = 0 + <em>C</em><sub>1</sub>, so <em>C</em><sub>1</sub> = 5.0 m/s or <math><semantics><mrow><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>5.0</mn><mspace/><mrow><mtext>m/</mtext><mtext>s</mtext></mrow><mo>−</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mspace/><mtext>m/</mtext><msup><mtext>s</mtext><mn>3</mn></msup><mspace/><msup><mi>t</mi><mn>2</mn></msup></mrow></mrow></semantics></math>.</li>
+<li>v(t)=0=5.0m/s−18t2 m/s3 ⇒t=6.3s</li>
+<li>Solve <a href="3-6-finding-velocity-and-displacement-from-acceleration#fs-id1168057309665">Equation 3.19</a>:
+<div id="fs-id1168057200669"><p>x(t)=∫v(t)dt+C2=∫(5.0−18t2)dt+C2= 5.0tm/s−124t3m/s3+C2.</p></div>
+
+At <em>t</em> = 0, we set <em>x</em>(0) = 0 = <em>x</em><sub>0</sub>, since we are only interested in the displacement from when the boat starts to accelerate opposite to the motion. We have
+<div id="fs-id1168057733056"><p>x(0)=0=C2.</p></div>
+Therefore, the equation for the position is
+<div id="fs-id1168057234823"><p>x(t)=5.0tm/s−124t3m/s3.</p></div></li>
+<li>Since the initial position is taken to be zero, we only have to evaluate the position function at the time when the velocity is zero. This occurs at <em>t</em> = 6.3 s. Therefore, the displacement is
+<div id="fs-id1168055146576"><p>x(6.3)=5.0tm/s(6.3s)−124t3m/ss(6.3s)3=21.1m.</p></div></li></ol>
+
+<div id="CNX_UPhysics_03_06_Ex1"><figure>
+<span id="fs-id1168057460469">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ae5e63e3de6b1ce0574b439fea7fa81ecd2125b1" alt="Vận tốc và vị trí thuyền máy theo thời gian." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 3.30 (a) Vận tốc thuyền máy hàm thời gian. Thuyền máy giảm vận tốc không 6.3 s. Thời gian lớn này, vận tốc trở nên âm — nghĩa thuyền đảo hướng. (b) Vị trí thuyền máy hàm thời gian. t = 6.3 s, vận tốc không thuyền dừng. Thời gian lớn này, vận tốc trở nên âm — nghĩa thuyền tiếp tục di chuyển cùng gia tốc, đảo hướng hướng trở lại nơi bắt nguồn.</figcaption></figure></div>
+<p id="fs-id1168057469320"/><h4>Ý nghĩa</h4><p>Hàm gia tốc tuyến tính thời gian tích phân liên quan đa thức đơn giản. Hình 3.30, thấy mở rộng giải điểm vận tốc không, vận tốc trở nên âm thuyền đảo hướng. Điều cho biết giải cho thông tin quan tâm trực tiếp cẩn thận giải thích.</p></div></section></div>
+<div id="fs-id1168057553337"><header><h3>Kiểm tra mức hiểu 3.8</h3></header><section>
+<div>
+<div id="fs-id1168057460348"><header/><section>
+<div id="fs-id1168052793113"><div>
+<p id="fs-id1168057347714">Hạt bắt đầu nghỉ hàm gia tốc a(t)=(5–(101s)t)ms2. (a) Hàm vận tốc là gì? (b) Hàm vị trí là gì? (c) Vận tốc không khi nào?</p></div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0. Truy cập miễn phí tại openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Trang chủ</a> · <a style="color:#fff" href="../">Sách</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Sách giáo khoa</a> · <a style="color:#fff" href="../../../books/university-physics-volume-1/ch03.html">English</a></nav></body></html>

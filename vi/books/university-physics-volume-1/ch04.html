@@ -1,0 +1,905 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vật Lý Đại Học Tập 1 — Chương 4: Chuyển động trong hai và ba chiều</title><style>body{font-family:Georgia,serif;max-width:860px;margin:0 auto;padding:1rem;line-height:1.65;color:#1c2420;background:#faf7ef}header.site{background:#123524;color:#f3efe4;padding:1rem;border-radius:12px}.card{background:#fff;border:1px solid #ddd6c4;border-radius:12px;padding:1.2rem;margin:1rem 0}img{max-width:100%;height:auto}figcaption{font-size:.92em;color:#444}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.4rem .6rem}audio{width:100%}</style><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Vật Lý Đại Học Tập 1 — Chương 4: Chuyển động trong hai và ba chiều</h1></header><main><section class="card"><h2>Sách nói chương 4</h2><audio controls preload="none" src="https://archive.org/download/openstax-university-physics-volume-1-ch04-audio/university-physics-volume-1-ch04-vi.mp3"></audio></section><section class="card"><h2>PDF</h2><p><a href="https://archive.org/download/openstax-university-physics-volume-1-ch04-audio/university-physics-volume-1-ch04-vi.pdf">PDF tiếng Việt Chương 4</a> · <a href="https://archive.org/download/bioworld-openstax-university-physics-volume-1-en/university-physics-volume-1_-_WEB.pdf">PDF tiếng Anh chính thức (toàn bộ sách)</a></p><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_305e881e-18f9-4ccd-b96d-e7a1c4db654d"><div id="CNX_UPhysics_04_00_Redarrows"><figure>
+<span id="fs-id1165037976618">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9e0160b4e8af05f46356cd06ad6fdd0689b645bc" alt="Ảnh chín máy bay phản lực bay đội hình." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.1 Red Arrows đội biểu diễn nhào lộn Không quân Hoàng gia Anh. Đóng Lincolnshire, Anh, biểu diễn bay chính xác tốc độ cao, yêu cầu đo chính xác vị trí, vận tốc, gia tốc ba chiều. (ghi công: sửa đổi công việc Phil Long)</figcaption></figure></div>
+
+
+
+
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>4.1 Vectơ độ dời và vận tốc</li>
+<li>4.2 Vectơ gia tốc</li>
+<li>4.3 Chuyển động ném</li>
+<li>4.4 Chuyển động tròn đều và không đều</li>
+<li>4.5 Chuyển động tương đối một và hai chiều</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_305e881e-18f9-4ccd-b96d-e7a1c4db654d_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1165038183057">Cho mô tả đầy đủ động học, khám phá chuyển động hai ba chiều. Rốt cuộc, hầu hết vật vũ trụ không di chuyển đường thẳng; thay vào, theo đường cong. Bóng đá đá đường bay chim chuyển động quỹ đạo vật thiên thể xuống dòng huyết tương tĩnh mạch, hầu hết chuyển động theo quỹ đạo cong.</p><p id="fs-id1165038183063">May mắn, xử lý chuyển động chiều chương trước cho nền tảng xây dựng, khái niệm vị trí, độ dời, vận tốc, gia tốc định nghĩa chiều mở rộng hai ba chiều. Xét Red Arrows, gọi đội Nhào lộn Không quân Hoàng gia Vương quốc Anh. Mỗi máy bay phản lực theo quỹ đạo cong độc nhất không gian ba chiều, vận tốc gia tốc độc nhất. Như vậy, mô tả chuyển động máy bay phản lực xác, gán máy bay phản lực vectơ vị trí độc nhất ba chiều vectơ vận tốc gia tốc độc nhất. Áp dụng cùng phương trình độ dời, vận tốc, gia tốc suy Chuyển động dọc theo đường thẳng mô tả chuyển động máy bay phản lực hai ba chiều, số sửa đổi — đặc biệt, gồm vectơ.</p><p id="fs-id1165038007564">Chương khám phá hai loại đặc biệt chuyển động hai chiều: chuyển động ném chuyển động tròn. Cuối, kết luận thảo luận chuyển động tương đối. Ảnh mở chương, máy bay phản lực chuyển động tương đối tương đối máy bay phản lực khác nhóm người quan sát trình diễn hàng không mặt đất.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_dc780e98-2287-4fa4-bfe0-d7a67497128a"><h2 id="page_dc780e98-2287-4fa4-bfe0-d7a67497128a_titlecreatedbycookbook">4.1 Vectơ độ dời và vận tốc</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Tính vectơ vị trí bài toán độ dời đa chiều.</li>
+<li>Giải độ dời hai hoặc ba chiều.</li>
+<li>Tính vectơ vận tốc cho vectơ vị trí hàm thời gian.</li>
+<li>Tính vận tốc trung bình nhiều chiều.</li>
+</ul></section></div>
+
+<p id="fs-id1165037954976">Độ dời vận tốc hai ba chiều mở rộng đơn giản định nghĩa chiều. Tuy nhiên, đại lượng vectơ, tính toán theo quy tắc đại số vectơ, không đại số vô hướng.</p>
+
+<section id="fs-id1165037978903"><h3>Vectơ độ dời</h3>
+<p id="fs-id1165038171832">Mô tả chuyển động hai ba chiều, trước thiết lập hệ tọa độ quy ước trục. Thường dùng tọa độ x, y, z xác định hạt điểm P(x, y, z) ba chiều. Hạt di chuyển, biến x, y, z hàm thời gian (t):</p>
+<div id="fs-id1165038005884"><p>x=x(t)y=y(t)z=z(t).</p><div>
+  <p>4.1</p></div>
+</div>
+<p id="fs-id1165037982858">Vectơ vị trí gốc hệ tọa độ điểm P r→(t). Ký hiệu vectơ đơn vị, giới thiệu Hệ tọa độ và thành phần vectơ, r→(t) là</p>
+<div id="fs-id1165038039815"><header/><section>
+<div id="fs-id1165037862253"><p>r→(t)=x(t)i^+y(t)j^+z(t)k^.</p><div>
+  <p>4.2</p></div>
+</div>
+</section></div>
+<p id="fs-id1165037987351">Hình 4.2 cho thấy hệ tọa độ vectơ điểm P, hạt đặt thời gian cụ thể t. Lưu ý định hướng trục x, y, z. Định hướng gọi hệ tọa độ tay phải (Hệ tọa độ và thành phần vectơ) dùng khắp chương.</p>
+<div id="CNX_UPhysics_04_01_Coordsys"><figure>
+<span id="fs-id1165038009223">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/071341953cf3ad04041c5b06a713ba5ab3548eaf" alt="Hệ tọa độ xyz tay phải, điểm P và vectơ vị trí r(t) từ gốc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.2 Hệ tọa độ ba chiều hạt vị trí P(x(t), y(t), z(t)).</figcaption></figure></div>
+<p id="fs-id1165037842369">Định nghĩa vị trí hạt không gian ba chiều, công thức hóa độ dời ba chiều. Hình 4.3 cho thấy hạt thời gian t1 đặt P1 vectơ vị trí r→(t1). Thời gian sau t2, hạt đặt P2 vectơ vị trí r→(t2). Vectơ độ dời Δr→ tìm trừ r→(t1) r→(t2):</p>
+<div id="fs-id1165038192412"><header/><section>
+<div id="fs-id1165038018580"><p>Δr→=r→(t2)−r→(t1).</p><div>
+  <p>4.3</p></div>
+</div>
+</section></div>
+<p id="fs-id1165038009608">Cộng vectơ thảo luận Vectơ. Lưu ý cùng phép toán thực chiều, vectơ không gian ba chiều.</p>
+<div id="CNX_UPhysics_04_01_Displ"><figure>
+<span id="fs-id1165037986138">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/85b4b075e91a332c7c7e45097501e6ec8404dbdf" alt="Hai điểm P1, P2 và vectơ độ dời Δr từ P1 đến P2." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.3 Độ dời Δr→=r→(t2)−r→(t1) vectơ P1 P2.</figcaption></figure></div>
+<p id="fs-id1165037903488">Ví dụ minh họa khái niệm độ dời nhiều chiều.</p>
+<div id="fs-id1165038176998"><header><h3>Ví dụ 4.1</h3></header><section>
+<div>
+<p id="fs-id1165038026494"/><h4>Vệ tinh quỹ đạo cực</h4><p>Vệ tinh quỹ đạo cực tròn quanh Trái Đất độ cao 400 km — nghĩa qua trực tiếp đỉnh Cực Bắc Nam. Độ lớn hướng vectơ độ dời trực tiếp Cực Bắc vĩ độ −45° là bao nhiêu?</p><p id="fs-id1165039351668"/><h4>Chiến lược</h4><p>Vẽ hình bài toán trực quan hóa giải đồ họa. Điều hỗ trợ hiểu độ dời. Khi đó dùng vectơ đơn vị giải độ dời.</p><p id="fs-id1165038037188"/><h4>Lời giải</h4>
+<p>Hình 4.4 cho thấy bề mặt Trái Đất vòng tròn biểu diễn quỹ đạo vệ tinh. Vệ tinh di chuyển không gian ba chiều, theo quỹ đạo elip, vẽ đồ thị hai chiều. Vectơ vị trí vẽ tâm Trái Đất, lấy gốc hệ tọa độ, trục y bắc trục x đông. Vectơ chúng độ dời vệ tinh. Lấy bán kính Trái Đất 6370 km, chiều dài vectơ vị trí 6770 km.</p><div id="CNX_UPhysics_04_01_Satorb"><figure>
+<span id="fs-id1165037987064">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/65a16e9dd208eccc0ef5273c7c4e80a29d7eccb3" alt="Quỹ đạo cực vệ tinh quanh Trái Đất, vectơ vị trí và độ dời." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.4 Hai vectơ vị trí vẽ tâm Trái Đất, gốc hệ tọa độ, trục y bắc trục x đông. Vectơ chúng độ dời vệ tinh.</figcaption></figure></div>
+<p id="fs-id1165037855057">Ký hiệu vectơ đơn vị, vectơ vị trí là</p>
+<div id="fs-id1165037895185"><p>r→(t1)=6770.kmj^r→(t2)=6770.km(cos(–45°))i^+6770.km(sin(−45°))j^.</p></div><p id="fs-id1165038162658">Đánh giá sin cosin, ta có</p>
+<div id="fs-id1165038162662"><p>r→(t1)=6770.j^r→(t2)=4787i^−4787j^.</p></div>
+<p id="fs-id1165038191272">Giờ tìm Δr→, độ dời vệ tinh:</p>
+<div id="fs-id1165038163368"><p>Δr→=r→(t2)−r→(t1)=4787i^−11,557j^.</p></div>
+<p id="fs-id1165039072458">Độ lớn độ dời |Δr→|=(4787)2+(−11,557)2=12,509km. Góc độ dời tạo trục x θ=tan−1(−11,5574787)=−67.5°.</p>
+<p id="fs-id1165038019299"/><h4>Ý nghĩa</h4><p>Vẽ đồ thị độ dời cho thông tin ý nghĩa giải vectơ đơn vị bài toán. Vẽ đồ thị độ dời, cần gồm thành phần độ lớn góc tạo trục chọn — trường hợp này, trục x (Hình 4.5).</p><div id="CNX_UPhysics_04_01_Dispvec"><figure><span id="fs-id1165038173972">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/488b9fbb2ce01473c5505a2204245a1fd4c0893e" alt="Thành phần độ dời vệ tinh: 4787 km đông, 11557 km nam, hợp lực 12509 km." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.5 Vectơ độ dời thành phần, góc và độ lớn.</figcaption></figure></div><p id="fs-id1165038053489">Lưu ý vệ tinh lấy đường cong dọc quỹ đạo tròn đến vị trí ban đầu vị trí cuối ví dụ này. Truyền 4787 km đông, 11,557 km nam đến cùng vị trí. Hai đường dài chiều dài vectơ độ dời. Thực tế, vectơ độ dời cho đường ngắn hai điểm một, hai, ba chiều.</p>
+<p id="fs-id1165037998877">Nhiều ứng dụng vật lý loạt độ dời, thảo luận chương trước. Tổng độ dời tổng độ dời riêng lẻ, lần này, cần cẩn thận, cộng vectơ. Minh họa khái niệm ví dụ chuyển động Brown.</p></div></section></div>
+<div id="fs-id1165037998883"><header><h3>Ví dụ 4.2</h3></header><section>
+<div>
+<p id="fs-id1165038174164"/><h4>Chuyển động Brown</h4>
+<p>Chuyển động Brown chuyển động ngẫu nhiên hỗn loạn hạt lơ lửng chất lưu, kết va chạm phân tử chất lưu. Chuyển động ba chiều. Độ dời thứ tự số hạt trải qua chuyển động Brown trông sau, micromét (Hình 4.6):</p><div id="fs-id1165038188549"><p>Δr→1=2.0i^+j^+3.0k^Δr→2=−i^+3.0k^Δr→3=4.0i^−2.0j^+k^Δr→4=−3.0i^+j^+2.0k^.</p></div>
+<p id="fs-id1165038191392">Tổng độ dời hạt gốc là bao nhiêu?</p>
+<div id="CNX_UPhysics_04_01_Browmot"><figure>
+<span id="fs-id1165038183995">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/743b51e811f6055e4f264b0d7f60d257ce4579a4" alt="Quỹ đạo chuyển động Brown ba chiều và tổng độ dời đỏ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.6 Quỹ đạo hạt trải qua độ dời ngẫu nhiên chuyển động Brown. Tổng độ dời thể hiện đỏ.</figcaption></figure></div>
+<p id="fs-id1165038191344"/><h4>Lời giải</h4><p>Tạo tổng độ dời cộng vectơ:</p><div id="fs-id1165038182904"><p>Δr→Total=∑ Δr→i=Δr→1+Δr→2+Δr→3+Δr→4=(2.0−1.0+4.0−3.0)i^+(1.0+0−2.0+1.0)j^+(3.0+3.0+1.0+2.0)k^=2.0i^+0j^+9.0k^μm.</p></div>
+<p id="fs-id1165038130065">Hoàn thành giải, biểu diễn độ dời độ lớn hướng,</p>
+<div id="fs-id1165038130068"><p>|Δr→Total|=2.02+02+9.02=9.2μm,θ=tan−1(92)=77°,</p></div>
+<p id="fs-id1165038192142">tương đối trục x mặt phẳng xz.</p>
+<p id="fs-id1165038192155"/><h4>Ý nghĩa</h4><p>Hình thấy độ lớn tổng độ dời nhỏ tổng độ lớn độ dời riêng lẻ.</p></div></section></div>
+</section>
+
+<section id="fs-id1165038182935"><h3>Vectơ vận tốc</h3>
+<p id="fs-id1165038182940">Chương trước tìm vận tốc tức thời tính đạo hàm hàm vị trí theo thời gian. Thực cùng phép toán hai ba chiều, dùng vectơ. Vectơ vận tốc tức thời giờ là</p>
+<div id="fs-id1165038192041"><header/><section>
+<div id="fs-id1165038192045"><p>v→(t)=limΔt→0r→(t+Δt)−r→(t)Δt=dr→(t)dt.</p><div>
+  <p>4.4</p></div>
+</div>
+</section></div>
+<p id="fs-id1165038183705">Xem định hướng tương đối vectơ vị trí vectơ vận tốc đồ họa. Hình 4.7 thể hiện vectơ r→(t) r→(t+Δt), cho vị trí hạt di chuyển dọc đường biểu diễn đường xám. Δt không, vectơ vận tốc, cho Phương trình 4.4, trở nên tiếp tuyến đường hạt thời gian t.</p>
+<div id="CNX_UPhysics_04_01_Velvec"><figure>
+<span id="fs-id1165038191323">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/757906ca98f3ecf2f5d3ccd666566aaf2ff3dfcc" alt="Vectơ vị trí r(t), r(t+Δt) và hiệu Δr tiếp tuyến quỹ đạo." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.7 Hạt di chuyển dọc đường cho đường xám. Giới hạn Δt tiến không, vectơ vận tốc trở nên tiếp tuyến đường hạt.</figcaption></figure></div>
+<p id="fs-id1165038183892">Phương trình 4.4 viết theo thành phần v→(t). Vì</p>
+<div id="fs-id1165038056463"><p>r→(t)=x(t)i^+y(t)j^+z(t)k^,</p></div>
+<p id="fs-id1165038184251">viết</p>
+<div id="fs-id1165038184254"><header/><section>
+<div id="fs-id1165037862045"><p>v→(t)=vx(t)i^+vy(t)j^+vz(t)k^</p><div>
+  <p>4.5</p></div>
+</div>
+</section></div>
+<p id="fs-id1165038202057">trong đó</p>
+<div id="fs-id1165038202060"><header/><section>
+<div id="fs-id1165038202064"><p>vx(t)=dx(t)dt,vy(t)=dy(t)dt,vz(t)=dz(t)dt.</p><div>
+  <p>4.6</p></div>
+</div>
+</section></div>
+<p id="fs-id1165038199308">Vận tốc trung bình quan tâm, tương đương vectơ vận tốc trung bình chiều hai ba chiều:</p>
+<div id="fs-id1165038199312"><header/><section>
+<div id="fs-id1165038199317"><p>v→avg=r→(t2)−r→(t1)t2−t1.</p><div>
+  <p>4.7</p></div>
+</div>
+</section></div>
+<div id="fs-id1165038200931"><header><h3>Ví dụ 4.3</h3></header><section>
+<div>
+<p id="fs-id1165038200933"/><h4>Tính vectơ vận tốc</h4><p>Hàm vị trí hạt r→(t)=2.0t2i^+(2.0+3.0t)j^+5.0tk^m. (a) Vận tốc tức thời tốc độ t = 2.0 s là bao nhiêu? (b) Vận tốc trung bình 1.0 s 3.0 s là bao nhiêu?</p><p id="fs-id1165037972281"/><h4>Lời giải</h4><p>Dùng Phương trình 4.5 Phương trình 4.6, lấy đạo hàm hàm vị trí theo thời gian, tìm</p><p id="fs-id1165037972294">(a) v→(t)=dr(t)dt =4.0ti^+3.0j^+5.0k^m/s</p>
+<p id="fs-id1165038177341">v→(2.0s) =8.0i^+3.0j^+5.0k^m/s</p>
+<p id="fs-id1165038200081">Tốc độ |v→(2.0s)|=82+32+52=9.9m/s.</p>
+<p id="fs-id1165038199661">(b) Phương trình 4.7,v→avg=r→(t2)−r→(t1)t2−t1=r→(3.0s)−r→(1.0s)3.0s−1.0s=(18i^+11j^+15k^)m−(2i^+5j^+5k^)m2.0s=(16i^+6j^+10k^)m2.0s=8.0i^+3.0j^+5.0k^m/s.</p>
+<p id="fs-id1165038192558"/><h4>Ý nghĩa</h4><p>Thấy vận tốc trung bình giống vận tốc tức thời t = 2.0 s, kết hàm vận tốc tuyến tính. Điều không cần trường hợp nói chung. Thực tế, hầu hết thời gian, vận tốc tức thời trung bình không giống.</p></div></section></div>
+<div id="fs-id1165038192571"><header><h3>Kiểm tra mức hiểu 4.1</h3></header><section>
+<div>
+<div id="fs-id1165038192575"><header/><section>
+<div id="fs-id1165038192577"><div>
+<p id="fs-id1165038192579">Hàm vị trí hạt r→(t)=3.0t3i^+4.0j^. (a) Vận tốc tức thời t = 3 s là bao nhiêu? (b) Vận tốc trung bình 2 s 4 s vận tốc tức thời t = 3 s?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1165038187197"><h3>Độc lập chuyển động vuông góc</h3>
+<p id="fs-id1165038187202">Nhìn phương trình ba chiều vị trí vận tốc viết ký hiệu vectơ đơn vị, Phương trình 4.2 Phương trình 4.5, thấy thành phần phương trình hàm riêng độc nhất thời gian không phụ thuộc nhau. Chuyển động dọc hướng x không phần chuyển động dọc hướng y z, tương tự hai trục tọa độ khác. Như vậy, chuyển động vật hai ba chiều chia chuyển động riêng, độc lập dọc trục vuông góc hệ tọa độ chuyển động diễn ra.</p>
+<p id="fs-id1165038187234">Minh họa khái niệm tương đối độ dời, xét phụ nữ đi điểm A điểm B thành phố khối vuông. Phụ nữ lấy đường A B đi đông khối bắc (hai hướng vuông góc) tập khối khác đến B. Xa đi đông ảnh hưởng chuyển động đông. Tương tự, xa đi bắc ảnh hưởng chuyển động bắc.</p>
+<div id="fs-id1165038218318"><header><h3>Độc lập chuyển động</h3></header><section>
+<div>
+<p id="fs-id1165038218323">Mô tả động học chuyển động, xử lý thành phần ngang dọc chuyển động riêng. Nhiều trường hợp, chuyển động hướng ngang không ảnh hưởng chuyển động hướng dọc, ngược lại.</p>
+</div></section></div>
+<p id="fs-id1165038218329">Ví dụ minh họa độc lập chuyển động dọc ngang cho hai bóng chày. Bóng chày thả nghỉ. Cùng khoảnh khắc, bóng khác ném ngang cùng chiều cao theo đường cong. Máy hoạt nghiệm chụp vị trí bóng khoảng thời gian cố định rơi (Hình 4.8).</p>
+<div id="CNX_UPhysics_04_01_Motion"><figure>
+<span id="fs-id1165038218351">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bb8e7b2afbebf7c448d817c1486e2cfacabdbc7b" alt="Hai bóng rơi: một thả, một ném ngang; vị trí dọc luôn bằng nhau." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.8 Sơ đồ chuyển động hai bóng giống: rơi nghỉ vận tốc ngang ban đầu. Mỗi vị trí tiếp theo khoảng thời gian bằng. Mũi tên biểu diễn vận tốc ngang dọc vị trí. Bóng phải vận tốc ngang ban đầu bóng trái không vận tốc ngang. Bất chấp khác biệt vận tốc ngang, vận tốc dọc vị trí giống hai bóng, cho thấy chuyển động dọc ngang độc lập.</figcaption></figure></div>
+<p id="fs-id1165038218370">Đáng chú ý đèn chớp hoạt nghiệm, vị trí dọc hai bóng giống. Tương tự hàm ý chuyển động dọc độc lập bóng di chuyển ngang. (Giả thiết không sức cản không khí, chuyển động dọc vật rơi ảnh hưởng hấp dẫn, không lực ngang.) Kiểm tra cẩn thận bóng ném ngang cho thấy truyền cùng khoảng cách ngang đèn chớp. Không lực bổ sung bóng hướng ngang sau ném. Kết nghĩa vận tốc ngang không đổi không ảnh hưởng chuyển động dọc hấp dẫn (dọc). Lưu ý trường hợp điều kiện lý tưởng. Giới thực, sức cản không khí ảnh hưởng tốc độ bóng hai hướng.</p>
+<p id="fs-id1165038218380">Đường cong hai chiều bóng ném ngang gồm hai chuyển động chiều độc lập (ngang dọc). Then chốt phân tích chuyển động vậy, gọi chuyển động ném, phân giải chuyển động dọc hướng vuông góc. Phân giải chuyển động hai chiều thành phần vuông góc thành phần độc lập.</p>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_98bf104b-6118-4b52-af08-e5fc1297f8e0"><h2 id="page_98bf104b-6118-4b52-af08-e5fc1297f8e0_titlecreatedbycookbook">4.2 Vectơ gia tốc</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Tính vectơ gia tốc cho hàm vận tốc ký hiệu vectơ đơn vị.</li>
+<li>Mô tả chuyển động hạt gia tốc không đổi ba chiều.</li>
+<li>Dùng phương trình chuyển động một chiều dọc trục vuông góc giải bài toán hai hoặc ba chiều gia tốc không đổi.</li>
+<li>Biểu diễn gia tốc ký hiệu vectơ đơn vị.</li>
+</ul></section></div>
+
+<section id="fs-id1165038009582"><h3>Gia tốc tức thời</h3>
+<p id="fs-id1165038191216">Ngoài thu vectơ độ dời vận tốc vật chuyển động, thường muốn biết vectơ gia tốc bất kỳ điểm thời gian dọc quỹ đạo. Vectơ gia tốc gia tốc tức thời thu đạo hàm theo thời gian hàm vận tốc, thấy chương trước. Khác biệt hai ba chiều đại lượng vectơ. Lấy đạo hàm theo thời gian v→(t), tìm</p>
+<div id="fs-id1165038336872"><header/><section>
+<div id="fs-id1165038205022"><p>a→(t)=lim∆t→0v→(t+Δt)−v→(t)Δt=dv→(t)dt.</p><div>
+  <p>4.8</p></div>
+</div>
+</section></div>
+<p id="fs-id1165037972587">Gia tốc theo thành phần là</p>
+<div id="fs-id1165038033117"><header/><section>
+<div id="fs-id1165038201498"><p>a→(t)=​dvx(t)dti^+dvy(t)dtj^+dvz(t)dtk^.</p><div>
+  <p>4.9</p></div>
+</div>
+<div id="eq-00002"><p>= ax(t)i^+ ay(t)j^+ az(t)k^</p></div>
+</section></div>
+<p id="fs-id1165038238473">Ngoài ra, vận tốc đạo hàm hàm vị trí, viết gia tốc theo đạo hàm thứ hai hàm vị trí:</p>
+<div id="fs-id1165038229327"><header/><section>
+<div id="fs-id1165038156158"><p>a→(t)=d2x(t)dt2i^+d2y(t)dt2j^+d2z(t)dt2k^.</p><div>
+  <p>4.10</p></div>
+</div>
+</section></div>
+<div id="fs-id1165038224411"><header><h3>Ví dụ 4.4</h3></header><section>
+<div>
+<p id="fs-id1165038010925"/><h4>Tìm vectơ gia tốc</h4><p>Hạt vận tốc v→(t)=5.0ti^+t2j^−2.0t3k^m/s. (a) Hàm gia tốc là gì? (b) Vectơ gia tốc t = 2.0 s là gì? Tìm độ lớn hướng.</p><p id="fs-id1165037968275"/><h4>Lời giải</h4><p>(a) Lấy đạo hàm thứ nhất theo thời gian hàm vận tốc tìm gia tốc. Đạo hàm lấy thành phần thành phần:</p><div id="fs-id1165038058945"><p>a→(t)=5.0i^+2.0tj^−6.0t2k^m/s2.</p></div>
+<p id="fs-id1165038335199">(b) Đánh giá a→(2.0s)=5.0i^+4.0j^−24.0k^m/s2 cho hướng ký hiệu vectơ đơn vị. Độ lớn gia tốc |a→(2.0s)|=5.02+4.02+(−24.0)2=24.8m/s2.</p>
+<p id="fs-id1165038056405"/><h4>Ý nghĩa</h4><p>Ví dụ thấy gia tốc phụ thuộc thời gian thay đổi khắp chuyển động. Xét hàm vận tốc khác hạt.</p></div></section></div>
+<div id="fs-id1165038019265"><header><h3>Ví dụ 4.5</h3></header><section>
+<div>
+<p id="fs-id1165037861901"/><h4>Tìm gia tốc hạt</h4><p>Hạt hàm vị trí r→(t)=(10t−t2)i^+5tj^+5t​k^m. (a) Vận tốc là gì? (b) Gia tốc là gì? (c) Mô tả chuyển động t = 0 s.</p><p id="fs-id1165038249234"/><h4>Chiến lược</h4><p>Thu hiểu bài toán nhìn hàm vị trí. Tuyến tính y z, biết gia tốc hướng không lấy đạo hàm thứ hai. Ngoài ra, lưu ý vị trí hướng x không t = 0 s t = 10 s.</p><p id="fs-id1165038223870"/><h4>Lời giải</h4><p>(a) Lấy đạo hàm theo thời gian hàm vị trí, tìm</p><div id="fs-id1165038040414"><p>v→(t)=(10−2t)i^+5j^+5k^m/s.</p></div>
+<p id="fs-id1165038303772">Hàm vận tốc tuyến tính thời gian hướng x không đổi hướng y z.</p>
+<p id="fs-id1165038201315">(b) Lấy đạo hàm hàm vận tốc, tìm</p>
+<div id="fs-id1165037855561"><p>a→(t)=−2i^m/s2.</p></div>
+<p id="fs-id1165038223396">Vectơ gia tốc hằng số hướng x âm.</p>
+<p id="fs-id1165038202149">(c) Quỹ đạo hạt thấy Hình 4.9. Xem hướng y z trước. Vị trí hạt tăng đặn hàm thời gian vận tốc không đổi hướng. Hướng x, nhiên, hạt theo đường x dương t = 5 s, đảo hướng. Biết nhìn hàm vận tốc, trở nên không thời gian âm sau. Biết gia tốc âm không đổi — nghĩa hạt gia tốc hướng đối. Vị trí hạt đạt 25 m, đảo hướng bắt đầu gia tốc hướng x âm. Vị trí đạt không t = 10 s.</p>
+<div id="CNX_UPhysics_04_02_Trajectory"><figure>
+<span id="fs-id1165038033628">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f273270d6cead0e2217fb1450e9b96d3c53501d0" alt="Quỹ đạo hạt ba chiều, hình chiếu xy, điểm quay x tại t=5 s." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.9 Hạt bắt đầu điểm (x, y, z) = (0, 0, 0) vectơ vị trí r→=0 thể hiện sao đỏ. Hình chiếu quỹ đạo mặt phẳng xy thể hiện chấm xanh. Giá trị y z tăng tuyến tính hàm thời gian, x điểm quay t = 5 s 25 m, đảo hướng. Điểm này, thành phần x vận tốc trở nên âm. t = 10 s, hạt trở lại 0 m hướng x.</figcaption></figure></div>
+<p id="fs-id1165038006348"/><h4>Ý nghĩa</h4><p>Vẽ đồ thị quỹ đạo hạt, hiểu chuyển động tốt hơn, cho kết số phương trình động học.</p></div></section></div>
+<div id="fs-id1165038201672"><header><h3>Kiểm tra mức hiểu 4.2</h3></header><section>
+<div>
+<div id="fs-id1165038300360"><header/><section>
+<div id="fs-id1165037987960"><div>
+<p id="fs-id1165037885508">Giả sử hàm gia tốc dạng a→(t)=ai^+bj^+ck^m/s2, a, b, c hằng số. Nói dạng hàm hàm vận tốc?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1165038334001"><h3>Gia tốc không đổi</h3>
+<p id="fs-id1165038334006">Chuyển động đa chiều gia tốc không đổi xử lý cách thể hiện chương trước chuyển động chiều. Trước cho thấy chuyển động ba chiều tương đương ba chuyển động chiều, dọc trục vuông góc trục khác. Phát triển phương trình liên quan hướng, xét bài toán hai chiều hạt di chuyển mặt phẳng xy gia tốc không đổi, bỏ qua thành phần z lúc này. Vectơ gia tốc là</p>
+<div id="fs-id1168586458258"><p>a→=axi^+ayj^.</p></div>
+<p id="fs-id1165038294237">Mỗi thành phần chuyển động tập phương trình riêng tương tự Phương trình 3.10–Phương trình 3.14 chương trước chuyển động chiều. Thể hiện phương trình vị trí vận tốc hướng x- y-. Tập tương tự phương trình động học viết chuyển động hướng z:</p>
+<div id="fs-id1165038294260"><p>x(t)=x0+(vx)avgt</p><div>
+  <p>4.11</p></div>
+</div>
+<div id="eq-00001"><p>a→ ave = v→(t2) − v→(t1) t2 − t1</p></div>
+
+<div id="fs-id1165038294304"><p>vx(t)=v0x+axt</p><div>
+  <p>4.12</p></div>
+</div>
+<div id="fs-id1165038294342"><p>x(t)=x0+v0xt+12axt2</p><div>
+  <p>4.13</p></div>
+</div>
+<div id="fs-id1165038299934"><p>vx2(t)=v0x2+2ax(x−x0)</p><div>
+  <p>4.14</p></div>
+</div>
+<div id="fs-id1165038299993"><p>y(t)=y0+(vy)avgt</p><div>
+  <p>4.15</p></div>
+</div>
+<div id="fs-id1165038300036"><p>vy(t)=v0y+ayt</p><div>
+  <p>4.16</p></div>
+</div>
+<div id="fs-id1165038300075"><p>y(t)=y0+v0yt+12ayt2</p><div>
+  <p>4.17</p></div>
+</div>
+<div id="fs-id1165038323452"><p>vy2(t)=v0y2+2ay(y−y0).</p><div>
+  <p>4.18</p></div>
+</div>
+<p id="fs-id1165038323513">Ở đây chỉ số 0 ký hiệu vị trí vận tốc ban đầu. Phương trình 4.11 Phương trình 4.18 thay Phương trình 4.2 Phương trình 4.5 không thành phần z thu vectơ vị trí vectơ vận tốc hàm thời gian hai chiều:</p><div id="fs-id1168586740350"><p>r→(t)=x(t)i^+y(t)j^vàv→(t)=vx(t)i^+vy(t)j^.</p></div>
+<p id="fs-id1165038323673">Ví dụ minh họa dùng thực tế phương trình động học hai chiều.</p>
+</section>
+
+<div id="fs-id1165038323678"><header><h3>Ví dụ 4.6</h3></header><section>
+<div>
+<p id="fs-id1165038323680"/><h4>Người trượt tuyết</h4>
+<p>Hình 4.10 cho thấy người trượt tuyết di chuyển gia tốc 2.1m/s2 xuống dốc 15° t = 0. Gốc hệ tọa độ phía trước nhà nghỉ, vị trí vận tốc ban đầu là</p><div id="fs-id1165038298917"><p>r→(0)=(75.0i^−20.0j^)m</p></div>
+<p id="fs-id1165038298987">và</p>
+<div id="fs-id1165038298991"><p>v→(0)=(4.1i^−1.1j^)m/s.</p></div>
+<p id="fs-id1165038299082">(a) Thành phần x- y- vị trí vận tốc người trượt tuyết hàm thời gian là bao nhiêu? (b) Vị trí vận tốc t = 10.0 s là bao nhiêu?</p>
+<div id="CNX_UPhysics_04_02_Skier"><figure>
+<span id="fs-id1165038299107">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7f4e56f07c561c08b1c8dd695347df4eacbd36aa" alt="Người trượt tuyết xuống dốc 15°, gia tốc 2.1 m/s2 dọc hướng chuyển động." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.10 Người trượt tuyết gia tốc 2.1m/s2 xuống dốc 15°. Gốc hệ tọa độ nhà nghỉ trượt tuyết.</figcaption></figure></div>
+<p id="fs-id1165038299150"/><h4>Chiến lược</h4><p>Đánh giá thành phần phương trình chuyển động hướng x y, cần tìm thành phần gia tốc đặt phương trình động học. Thành phần gia tốc tìm tham chiếu hệ tọa độ Hình 4.10. Khi đó, chèn thành phần vị trí vận tốc ban đầu phương trình chuyển động, giải vị trí vận tốc thời gian sau t.</p><p id="fs-id1165038230236"/><h4>Lời giải</h4><p>(a) Gốc hệ tọa độ đỉnh đồi trục y dọc lên trục x ngang. Nhìn quỹ đạo người trượt tuyết, thành phần x gia tốc dương thành phần y âm. Góc 15° xuống dốc, tìm</p><div id="fs-id1165038329933"><p>ax=(2.1m/s2)cos(15°)=2.0m/s2</p></div>
+<div id="fs-id1165038330000"><p>ay=(−2.1m/s2)sin15°=−0.54m/s2.</p></div>
+<p id="fs-id1165038330062">Chèn vị trí vận tốc ban đầu Phương trình 4.12 Phương trình 4.13 x, ta có</p>
+<div id="fs-id1165038330078"><p>x(t)=75.0m+(4.1m/s)t+12(2.0m/s2)t2</p></div>
+<div id="fs-id1165038330162"><p>vx(t)=4.1m/s+(2.0m/s2)t.</p></div>
+<p id="fs-id1165038248905">y, ta có</p>
+<div id="fs-id1165038248914"><p>y(t)=−20.0m+(−1.1m/s)t+12(−0.54m/s2)t2</p></div>
+<div id="fs-id1165038248997"><p>vy(t)=−1.1m/s+(−0.54m/s2)t.</p></div>
+<p id="fs-id1165038249060">(b) Giờ phương trình chuyển động x y hàm thời gian, đánh giá t = 10.0 s:</p>
+<div id="fs-id1165038249079"><p>x(10.0s)=75.0m+(4.1m/s2)(10.0s)+12(2.0m/s2)(10.0s)2=216.0m</p></div>
+<div id="fs-id1165038340748"><p>vx(10.0s)=4.1m/s+(2.0m/s2)(10.0s)=24.1m/s</p></div>
+<div id="fs-id1165038340834"><p>y(10.0s)=−20.0m+(−1.1m/s)(10.0s)+12(−0.54m/s2)(10.0s)2=−58.0m</p></div>
+<div id="fs-id1165038340948"><p>vy(10.0s)=−1.1m/s+(−0.54m/s2)(10.0s)=−6.5m/s.</p></div>
+<p id="fs-id1165038341035">Vị trí vận tốc t = 10.0 s, cuối, là</p>
+<div id="fs-id1165038341044"><p>r→(10.0s)=(216.0i^−58.0j^)m</p></div>
+<div id="fs-id1165038298253"><p>v→(10.0s)=(24.1i^−6.5j^)m/s.</p></div>
+<p id="fs-id1165038298334">Độ lớn vận tốc người trượt tuyết 10.0 s 25 m/s, 60 mi/h.</p>
+<p id="fs-id1165038298337"/><h4>Ý nghĩa</h4><p>Hữu ích biết, cho điều kiện ban đầu vị trí, vận tốc, gia tốc vật, tìm vị trí, vận tốc, gia tốc bất kỳ thời gian sau.</p></div></section></div>
+
+<p id="fs-id1165038298345">Phương trình 4.8 qua Phương trình 4.10 hoàn thành tập biểu thức vị trí, vận tốc, gia tốc vật di chuyển hai ba chiều. Quỹ đạo vật trông “Red Arrows” ảnh mở chương, biểu thức vị trí, vận tốc, gia tốc phức tạp. Mục theo kiểm tra hai trường hợp đặc biệt chuyển động hai ba chiều nhìn chuyển động ném chuyển động tròn.</p>
+
+<div id="fs-id1165038298368"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1165038298375">Trang Đại học Colorado Boulder, khám phá vị trí vận tốc gia tốc bọ rùa mô phỏng tương tác cho phép thay đổi tham số.</p>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_59891349-7823-4303-8e80-672146b479cb"><h2 id="page_59891349-7823-4303-8e80-672146b479cb_titlecreatedbycookbook">4.3 Chuyển động ném</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Dùng chuyển động một chiều hướng vuông góc phân tích chuyển động ném.</li>
+<li>Tính tầm, thời gian bay và chiều cao tối đa vật ném phóng tác động bề mặt ngang, phẳng.</li>
+<li>Tìm thời gian bay và vận tốc tác động vật ném hạ cánh chiều cao khác phóng.</li>
+<li>Tính quỹ đạo vật ném.</li>
+</ul></section></div>
+
+<p id="fs-id1165167706339">Chuyển động ném chuyển động vật ném phóng không khí, chịu gia tốc kết hấp dẫn. Ứng dụng chuyển động ném vật lý kỹ thuật nhiều. Số ví dụ gồm thiên thạch vào khí quyển Trái Đất, pháo hoa, chuyển động bóng thể thao. Vật gọi vật ném đường gọi quỹ đạo. Chuyển động vật rơi thảo luận Chuyển động dọc theo đường thẳng loại chiều đơn giản chuyển động ném không chuyển động ngang. Mục này, xét chuyển động ném hai chiều, xử lý bỏ qua hiệu ứng sức cản không khí.</p>
+
+<p id="fs-id1165166649792">Thực tế quan trọng nhớ chuyển động dọc trục vuông góc độc lập phân tích riêng. Thảo luận thực tế Vectơ độ dời và vận tốc, thấy chuyển động dọc ngang độc lập. Then chốt phân tích chuyển động ném hai chiều phá hai chuyển động: dọc trục ngang dọc trục dọc. (Lựa chọn trục hợp lý gia tốc kết hấp dẫn dọc; không gia tốc dọc trục ngang sức cản không khí bỏ qua.) Thông lệ, gọi trục ngang trục x trục dọc trục y. Không yêu cầu dùng lựa chọn trục; đơn giản thuận tiện trường hợp gia tốc hấp dẫn. Trường hợp khác chọn tập trục khác. Hình 4.11 minh họa ký hiệu độ dời, định nghĩa s→ tổng độ dời, x→ y→ vectơ thành phần dọc trục ngang dọc, tương ứng. Độ lớn vectơ s, x, y.</p>
+
+<div id="CNX_UPhysics_04_03_Soccer"><figure><span id="fs-id1165167627054">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9e3e2eafa36aebeff3bd348ccfddf01346266851" alt="Quỹ đạo parabol bóng đá, tổng độ dời s và thành phần x, y." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.11 Tổng độ dời s bóng đá điểm dọc đường. Vectơ s→ thành phần x→ y→ dọc trục ngang dọc. Độ lớn s tạo góc Φ hướng ngang.</figcaption></figure></div><p id="fs-id1165166626629">Mô tả chuyển động ném hoàn toàn, gồm vận tốc gia tốc, độ dời. Tìm thành phần dọc trục x- y-. Giả thiết mọi lực ngoại trừ hấp dẫn (sức cản không khí ma sát, ví dụ) bỏ qua. Định nghĩa hướng dương lên, thành phần gia tốc đơn giản:</p>
+
+<div id="fs-id1165167995317"><p>ay=−g=−9.8m/s2(−32ft/s2).</p></div>
+
+<p id="fs-id1165167703724">Hấp dẫn dọc, ax=0. ax=0, điều nghĩa vận tốc ban đầu hướng x vận tốc cuối hướng x, vx=v0x. Điều kiện gia tốc vận tốc, viết phương trình động học Phương trình 4.11 qua Phương trình 4.18 chuyển động trường hấp dẫn đồng nhất, gồm phần lại phương trình động học gia tốc không đổi Chuyển động gia tốc không đổi. Phương trình động học chuyển động trường hấp dẫn đồng nhất trở thành phương trình động học ay=−g,ax=0:</p>
+
+<p id="fs-id1165167703362">Chuyển động ngang</p>
+
+<div id="fs-id1165166634626"><p>v0x=vx,x=x0+vxt</p><div>
+  <p>4.19</p></div>
+</div>
+
+<p id="fs-id1165167648473">Chuyển động dọc</p>
+
+<div id="fs-id1165167669254"><p>y=y0+12(v0y+vy)t</p><div>
+  <p>4.20</p></div>
+</div>
+
+<div id="fs-id1165167637616"><p>vy=v0y−gt</p><div>
+  <p>4.21</p></div>
+</div>
+
+<div id="fs-id1165166483236"><p>y=y0+v0yt−12gt2</p><div>
+  <p>4.22</p></div>
+</div>
+
+<div id="fs-id1165168097667"><p>vy2=v0y2−2g(y−y0)</p><div>
+  <p>4.23</p></div>
+</div>
+
+<p id="fs-id1165167907374">Dùng tập phương trình, phân tích chuyển động ném, nhớ số điểm quan trọng.</p>
+
+<div id="fs-id1165168078964"><header><h3>Chiến lược giải bài toán</h3></header><section>
+<div><h4>Chuyển động ném</h4>
+<ol id="fs-id1165167645994"><li>Phân giải chuyển động thành phần ngang dọc dọc trục x- y-. Độ lớn thành phần độ dời s→ dọc trục x y. Độ lớn thành phần vận tốc v→ vx=vcosθvàvy=vsinθ, v độ lớn vận tốc θ hướng tương đối hướng ngang, thể hiện Hình 4.12.</li>
+<li>Xử lý chuyển động hai chuyển động chiều độc lập: ngang dọc. Dùng phương trình động học chuyển động ngang dọc trình bày trước.</li>
+<li>Giải đại lượng chưa biết hai chuyển động riêng: ngang dọc. Lưu ý biến chung chuyển động thời gian t. Thủ tục giải bài toán giống động học chiều minh họa ví dụ giải theo.</li>
+<li>Recombine quantities in the horizontal and vertical directions to find the total displacement <math><semantics><mrow><mstyle><mover><mi>s</mi><mo>→</mo></mover></mstyle></mrow></semantics></math> and velocity <math><semantics><mrow><mrow><mstyle><mover><mi>v</mi><mo>→</mo></mover></mstyle><mo>.</mo></mrow></mrow></semantics></math> Solve for the magnitude and direction of the displacement and velocity using<span><br/></span>
+<div id="fs-id1165166617426"><p>s=x2+y2,Φ=tan−1(y/x),v=vx2+vy2,</p></div><span><br/></span>
+where <em>Φ</em> is the direction of the displacement <math><semantics><mrow><mrow><mstyle><mover><mi>s</mi><mo>→</mo></mover></mstyle><mo>.</mo></mrow></mrow></semantics></math></li>
+</ol></div></section></div>
+
+<div id="CNX_UPhysics_04_03_2DMotion"><figure>
+<span id="fs-id1165166623611">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bb26c6736eceb5e35d39e00e54cfb20a30360038" alt="Chuyển động ném phân tích thành chuyển động ngang đều và dọc gia tốc không đổi." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.12 (a) Phân tích chuyển động ném hai chiều phá hai chuyển động chiều độc lập dọc trục dọc ngang. (b) Chuyển động ngang đơn giản, ax=0 vx hằng số. (c) Vận tốc hướng dọc bắt đầu giảm vật tăng. Điểm cao nhất, vận tốc dọc không. Vật rơi hướng Trái Đất lần nữa, vận tốc dọc tăng lần độ lớn hướng đối vận tốc dọc ban đầu. (d) Chuyển động x y kết hợp lại cho tổng vận tốc bất kỳ điểm cho quỹ đạo.</figcaption></figure></div>
+
+<div id="fs-id1165167708608"><header><h3>Ví dụ 4.7</h3></header><section>
+<div>
+<p id="fs-id1165166613677"/><h4>Vật ném pháo hoa nổ cao xa</h4><p>Trình diễn pháo hoa, đạn bắn không khí tốc độ ban đầu 70.0 m/s góc 75.0° hướng ngang, minh họa Hình 4.13. Ngòi hẹn giờ đốt đạn đạt điểm cao mặt đất. (a) Tính chiều cao đạn nổ. (b) Thời gian qua phóng đạn nổ là bao nhiêu? (c) Độ dời ngang đạn nổ là bao nhiêu? (d) Tổng độ dời điểm phóng điểm cao là bao nhiêu?</p><div id="CNX_UPhysics_04_03_Fireworks"><figure>
+<span id="fs-id1165167692325">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9ed061e68debbd489a99862507e174a7a602b566" alt="Quỹ đạo đạn pháo hoa tới đỉnh cao 233 m, xa ngang 125 m." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.13 Quỹ đạo đạn pháo hoa. Ngòi đặt nổ đạn điểm cao quỹ đạo, tìm chiều cao 233 m 125 m xa ngang.</figcaption></figure></div>
+<p id="fs-id1165168071753"/><h4>Chiến lược</h4><p>Chuyển động phá chuyển động ngang dọc ax=0 ay=−g. Khi đó định nghĩa x0 y0 không giải đại lượng mong muốn.</p><p id="fs-id1165168035740"/><h4>Lời giải</h4><p>(a) “Chiều cao” nghĩa độ cao vị trí dọc y điểm bắt đầu. Điểm cao bất kỳ quỹ đạo, gọi đỉnh, đạt vy=0. Biết vận tốc ban đầu cuối, vị trí ban đầu, dùng phương trình tìm y:</p><div id="fs-id1165167698060"><p>vy2=v0y2−2g(y−y0).</p></div>
+<p id="fs-id1165167615441">y0 vy hai không, phương trình đơn giản thành</p>
+<div id="fs-id1165167724193"><p>0=v0y2−2gy.</p></div>
+<p id="fs-id1165166478248">Giải y cho</p>
+<div id="fs-id1165168072368"><p>y=v0y22g.</p></div>
+<p id="fs-id1165167778184">Giờ tìm v0y, thành phần vận tốc ban đầu hướng y. Cho v0y=v0sinθ0, v0 vận tốc ban đầu 70.0 m/s θ0=75° góc ban đầu. Như vậy,</p>
+<div id="fs-id1165167828358"><p>v0y=v0sinθ=(70.0m/s)sin75°=67.6m/s</p></div>
+<p id="fs-id1165167993656">y là</p>
+<div id="fs-id1165166479250"><p>y=(67.6m/s)22(9.80m/s2).</p></div>
+<p id="fs-id1165167694740">Như vậy, ta có</p>
+<div id="fs-id1165167993388"><p>y=233m.</p></div>
+<p id="fs-id1165167908566">Lưu ý lên dương, vận tốc dọc ban đầu dương, chiều cao tối đa, gia tốc kết hấp dẫn âm. Lưu ý chiều cao tối đa phụ thuộc thành phần dọc vận tốc ban đầu, vật ném thành phần dọc ban đầu vận tốc 67.6 m/s đạt chiều cao tối đa 233 m (bỏ qua sức cản không khí). Số ví dụ hợp lý trình diễn pháo hoa lớn, đạn đạt chiều cao trước nổ. Thực tế, sức cản không khí không hoàn toàn bỏ qua, vận tốc ban đầu lớn cho đạt cùng chiều cao.</p>
+<p id="fs-id1165167823335">(b) Nhiều bài toán vật lý, nhiều cách giải thời gian vật ném đạt điểm cao. Trường hợp này, phương pháp dễ dùng vy=v0y−gt. vy=0 đỉnh, phương trình rút đơn giản</p>
+<div id="fs-id1165167675952"><p>0=v0y−gt</p></div>
+<p id="fs-id1165167854348">or</p>
+<div id="fs-id1165167717969"><p>t=v0yg=67.6m/s9.80m/s2=6.90s.</p></div>
+<p id="fs-id1165166591132">Thời gian hợp lý pháo hoa lớn. Thấy phóng pháo hoa, lưu ý vài giây qua trước đạn nổ. Cách khác tìm thời gian dùngy=y0+12(v0y+vy)t. Để lại tập hoàn thành.</p>
+<p id="fs-id1165168102575">(c) Sức cản không khí bỏ qua, ax=0 vận tốc ngang không đổi, thảo luận trước. Độ dời ngang vận tốc ngang nhân thời gian cho x=x0+vxt, x0 không. Như vậy,</p>
+<div id="fs-id1165168075359"><p>x=vxt,</p></div>
+<p id="fs-id1165166656884">vx thành phần x vận tốc, cho bởi</p>
+<div id="fs-id1165166603899"><p>vx=v0cosθ=(70.0m/s)cos75°=18.1m/s.</p></div>
+<p id="fs-id1165168096202">Thời gian t hai chuyển động giống, x là</p>
+<div id="fs-id1165168030507"><p>x=(18.1m/s)6.90s=125m.</p></div>
+<p id="fs-id1165166565123">Chuyển động ngang vận tốc không đổi vắng mặt sức cản không khí. Độ dời ngang tìm hữu ích giữ mảnh pháo hoa rơi khán giả. Đạn nổ, sức cản không khí hiệu ứng chính, nhiều mảnh hạ cánh trực tiếp dưới.</p>
+<p id="fs-id1165167704598">(d) Thành phần ngang dọc độ dời vừa tính, mọi cần tìm độ lớn hướng độ dời điểm cao:</p>
+<div id="fs-id1165167653769"><p>s→=125i^+233j^</p></div>
+<div id="fs-id1165167703012"><p>|s→|=1252+2332=264m</p></div>
+<div id="fs-id1165168005888"><p>Φ=tan−1(233125)=61.8°.</p></div><p id="fs-id1165166485879">Lưu ý góc vectơ độ dời nhỏ góc ban đầu phóng. Thấy lý, xem Hình 4.11, cho thấy độ cong quỹ đạo hướng mức mặt đất.</p>
+</div></section></div>
+
+<p id="fs-id1165166743938">Giải Ví dụ 4.7(a), biểu thức tìm y hợp lệ bất kỳ chuyển động ném sức cản không khí bỏ qua. Gọi chiều cao tối đa y = h. Khi đó,</p>
+
+<div id="fs-id1165168032368"><p>h=v0y22g.</p></div>
+
+<p id="fs-id1165167927494">Phương trình định nghĩa chiều cao tối đa vật ném vị trí phóng phụ thuộc thành phần dọc vận tốc ban đầu.</p>
+
+<div id="fs-id1165167588600"><header><h3>Kiểm tra mức hiểu 4.3</h3></header><section>
+<div>
+<div id="fs-id1165167599002"><header/><section>
+<div id="fs-id1165167720109"><div>
+<p id="fs-id1165168063192">Đá ném ngang vách đá cao 100.0m vận tốc 15.0 m/s. (a) Định nghĩa gốc hệ tọa độ. (b) Phương trình mô tả chuyển động ngang? (c) Phương trình mô tả chuyển động dọc? (d) Vận tốc đá điểm tác động là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1165168106210"><header><h3>Ví dụ 4.8</h3></header><section>
+<div>
+<p id="fs-id1165166620327"/><h4>Tính chuyển động ném: Người chơi tennis</h4><p>Người chơi tennis thắng trận sân vận động Arthur Ashe đánh bóng khán đài 30 m/s góc 45° hướng ngang (Hình 4.14). Đường xuống, bóng bắt khán giả 10 m điểm bóng đánh. (a) Tính thời gian bóng tennis đến khán giả. (b) Độ lớn hướng vận tốc bóng tác động là bao nhiêu?</p><div id="CNX_UPhysics_04_03_Tenplay"><figure>
+<span id="fs-id1165168102280">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c716aa4f1b3f21169296d27e39f9f2941a70ef99" alt="Bóng tennis đánh vào khán đài góc 45°, khán giả cao hơn 10 m." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.14 Quỹ đạo bóng tennis đánh khán đài.</figcaption></figure></div>
+<p id="fs-id1165167855140"/><h4>Chiến lược</h4><p>Một lần nữa, phân giải chuyển động hai chiều hai chuyển động chiều độc lập cho phép giải đại lượng mong muốn. Thời gian vật ném không khí chi phối chuyển động dọc. Như vậy, giải t trước. Bóng tăng rơi dọc, chuyển động ngang tiếp tục vận tốc không đổi. Ví dụ yêu cầu vận tốc cuối. Như vậy, kết hợp lại kết dọc ngang thu v→ thời gian cuối t, xác định phần đầu ví dụ.</p><p id="fs-id1165167842426"/><h4>Lời giải</h4><p>(a) Bóng không khí, tăng rơi vị trí cuối 10.0 m cao độ cao bắt đầu. Tìm thời gian dùng Phương trình 4.22:</p><div id="fs-id1165168069917"><p>y=y0+v0yt−12gt2.</p></div>
+<p id="fs-id1165166476281">Lấy vị trí ban đầu y0 không, vị trí cuối y = 10 m. Vận tốc dọc ban đầu thành phần dọc vận tốc ban đầu:</p>
+<div id="fs-id1165167993630"><p>v0y=v0sinθ0=(30.0m/s)sin45°=21.2m/s.</p></div>
+<p id="fs-id1165168047514">Thay Phương trình 4.22 y cho</p>
+<div id="fs-id1165166548661"><p>10.0m=(21.2m/s)t−(4.90m/s2)t2.</p></div>
+<p id="fs-id1165168034008">Sắp xếp lại số hạng cho phương trình bậc hai t:</p>
+<div id="fs-id1165166616977"><p>(4.90m/s2)t2−(21.2m/s)t+10.0m=0.</p></div>
+<p id="fs-id1165167972049">Dùng công thức bậc hai cho t = 3.79 s t = 0.54 s. Bóng chiều cao 10 m hai thời gian quỹ đạo — lần đường lên lần đường xuống — lấy giải dài thời gian bóng đến khán giả:</p>
+<div id="fs-id1165166602370"><p>t=3.79s.</p></div>
+<p id="fs-id1165166621662">Thời gian chuyển động ném xác định hoàn toàn chuyển động dọc. Như vậy, vật ném vận tốc dọc ban đầu 21.2 m/s hạ cánh 10.0 m độ cao bắt đầu dành 3.79 s không khí.</p>
+<p id="fs-id1165166801158">(b) Tìm vận tốc ngang dọc cuối vx vy dùng kết (a). Khi đó, kết hợp tìm độ lớn tổng vectơ vận tốc v→ góc θ tạo hướng ngang. vx không đổi, giải bất kỳ vị trí ngang. Chọn điểm bắt đầu biết vận tốc ban đầu góc ban đầu. Do đó,</p>
+<div id="fs-id1165167741417"><p>vx=v0cosθ0=(30m/s)cos45°=21.2m/s.</p></div>
+<p id="fs-id1165166484829">Vận tốc dọc cuối cho Phương trình 4.21:</p>
+<div id="fs-id1165166630158"><p>vy=v0y−gt.</p></div>
+<p id="fs-id1165168069856">v0y tìm phần (a) 21.2 m/s, ta có</p>
+<div id="fs-id1165167945874"><p>vy=21.2m/s−9.8m/s2(3.79s)=−15.9m/s.</p></div>
+<p id="fs-id1165167922902">Độ lớn vận tốc cuối v→ là</p>
+<div id="fs-id1165167945910"><p>v=vx2+vy2=(21.2m/s)2+(−15.9m/s)2=26.5m/s.</p></div>
+<p id="fs-id1165167812862">Hướng θv tìm dùng tang nghịch:</p>
+<div id="fs-id1165167860599"><p>θv=tan−1(vyvx)=tan−1(−15.921.2)=36.9°dưới chân trời.</p></div><p id="fs-id1165167906703"/><h4>Ý nghĩa</h4><p>(a) Đề cập trước, thời gian chuyển động ném xác định hoàn toàn chuyển động dọc. Như vậy, vật ném vận tốc dọc ban đầu 21.2 m/s hạ cánh 10.0 m độ cao bắt đầu dành 3.79 s không khí. (b) Góc âm nghĩa vận tốc 36.9° hướng ngang điểm tác động. Kết quán thực tế bóng tác động điểm phía khác đỉnh quỹ đạo thành phần y âm vận tốc. Độ lớn vận tốc nhỏ độ lớn vận tốc ban đầu mong đợi tác động 10.0 m độ cao phóng.</p></div></section></div>
+
+<section id="fs-id1165166482229"><h3>Thời gian bay, quỹ đạo và tầm</h3>
+<p id="fs-id1165166482235">Quan tâm thời gian bay, quỹ đạo, tầm vật ném phóng bề mặt ngang phẳng tác động cùng bề mặt. Trường hợp này, phương trình động học cho biểu thức hữu ích đại lượng, suy mục theo.</p>
+<section id="fs-id1165166478511"><h4>Thời gian bay</h4>
+<p id="fs-id1165167724473">Giải thời gian bay vật ném phóng tác động bề mặt ngang phẳng thực thao tác phương trình động học. Lưu ý vị trí độ dời y không phóng tác động bề mặt phẳng. Như vậy, đặt độ dời y không tìm</p>
+<div id="fs-id1165167617277"><p>y−y0=v0yt−12gt2=(v0sinθ0)t−12gt2=0.</p></div>
+<p id="fs-id1165167688439">Phân tích nhân tử, ta có</p>
+<div id="fs-id1165167586654"><p>t(v0sinθ0−gt2)=0.</p></div>
+<p id="fs-id1165168075421">Giải t cho</p>
+<div id="fs-id1165167842228"><header/><section>
+<div id="fs-id1165167842231"><p>Ttof=2(v0sinθ0)g.</p><div>
+  <p>4.24</p></div>
+</div>
+</section></div>
+<p id="fs-id1165166614276">Thời gian bay vật ném phóng tác động bề mặt ngang phẳng. Phương trình 4.24 không áp dụng vật ném hạ cánh độ cao khác phóng, thấy Ví dụ 4.8 người chơi tennis đánh bóng khán đài. Giải khác, t = 0, tương ứng thời gian phóng. Thời gian bay tỉ lệ tuyến tính vận tốc ban đầu hướng y tỉ lệ nghịch g. Như vậy, Mặt Trăng, hấp dẫn phần sáu Trái Đất, vật ném phóng cùng vận tốc Trái Đất không khí gấp sáu lần lâu.</p>
+</section>
+<section id="fs-id1165166480509"><h4>Quỹ đạo</h4>
+<p id="fs-id1165167823315">Quỹ đạo vật ném tìm loại bỏ biến thời gian t phương trình động học t tùy ý giải y(x). Lấy x0=y0=0 vật ném phóng gốc. Phương trình động học x cho</p>
+<div id="fs-id1165167648123"><p>x=v0xt⇒t=xv0x=xv0cosθ0.</p></div>
+<p id="fs-id1165167941811">Thay biểu thức t phương trình vị trí y=(v0sinθ0)t−12gt2 cho</p>
+<div id="fs-id1165166564066"><p>y=(v0sinθ0)(xv0cosθ0)−12g(xv0cosθ0)2.</p></div>
+<p id="fs-id1165166487170">Sắp xếp lại số hạng, ta có</p>
+<div id="fs-id1165166487173"><header/><section>
+<div id="fs-id1165167710464"><p>y=(tanθ0)x−[g2(v0cosθ0)2]x2.</p><div>
+  <p>4.25</p></div>
+</div>
+</section></div>
+<p id="fs-id1165167702518">Phương trình quỹ đạo dạng y=ax+bx2, phương trình parabol hệ số</p>
+<div id="fs-id1165167937557"><p>a=tanθ0,b=−g2(v0cosθ0)2.</p></div>
+</section>
+<section id="fs-id1165168009417"><h4>Tầm</h4>
+<p id="fs-id1165168055091">Phương trình quỹ đạo tìm tầm, khoảng cách ngang truyền vật ném. Phân tích nhân tử Phương trình 4.25, ta có</p>
+<div id="fs-id1165167709188"><p>y=x[tanθ0−g2(v0cosθ0)2x].</p></div>
+<p id="fs-id1165168102299">Vị trí y không điểm phóng điểm tác động, xét bề mặt ngang phẳng. Đặt y = 0 phương trình cho giải x = 0, tương ứng điểm phóng,</p>
+<div id="fs-id1165167821861"><p>x=2v02sinθ0cosθ0g,</p></div>
+<p id="fs-id1165167855080">tương ứng điểm tác động. Dùng đẳng thức lượng giác 2sinθcosθ=sin2θ đặt x = R tầm, tìm</p>
+<div id="fs-id1165167681999"><header/><section>
+<div id="fs-id1165167682002"><p>R=v02sin2θ0g.</p><div>
+  <p>4.26</p></div>
+</div>
+</section></div>
+<p id="fs-id1165167717705">Lưu ý đặc biệt Phương trình 4.26 hợp lệ phóng tác động bề mặt ngang. Thấy tầm tỉ lệ trực tiếp bình phương tốc độ ban đầu v0 sin2θ0, tỉ lệ nghịch gia tốc hấp dẫn. Như vậy, Mặt Trăng, tầm gấp sáu lần lớn Trái Đất cùng vận tốc ban đầu. Hơn nữa, thấy hệ số sin2θ0 tầm tối đa 45°. Kết thể hiện Hình 4.15. (a) thấy vận tốc ban đầu lớn, tầm lớn. (b), thấy tầm tối đa 45°. Điều điều kiện bỏ qua sức cản không khí. Sức cản không khí xét, góc tối đa nhỏ. Thú vị cùng tầm tìm hai góc phóng ban đầu tổng 90°. Vật ném phóng góc nhỏ đỉnh thấp góc cao, hai cùng tầm.</p>
+<div id="CNX_UPhysics_04_03_Trajproj"><figure>
+<span id="fs-id1165167934963">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4434294de4fb4a60ad8eb9462876b6e370d5cd85" alt="Quỹ đạo vật ném: tầm tăng theo tốc độ đầu, tối đa tại góc 45°." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.15 Quỹ đạo vật ném mặt đất phẳng. (a) Tốc độ ban đầu v0 lớn, tầm lớn góc ban đầu cho. (b) Hiệu ứng góc ban đầu θ0 tầm vật ném tốc độ ban đầu cho. Lưu ý tầm giống góc ban đầu 15° 75°, chiều cao tối đa đường khác.</figcaption></figure></div>
+<div id="fs-id1165167912961"><header><h3>Ví dụ 4.9</h3></header><section>
+<div><p id="fs-id1165167912964"/><h4>So sánh cú đánh golf</h4><p>Người chơi golf gặp hai tình huống khác lỗ khác. Lỗ thứ hai 120 m vùng xanh muốn đánh bóng 90 m để chạy vùng xanh. Góc cú đánh thấp mặt đất 30° hướng ngang để bóng lăn sau tác động. Lỗ thứ tư 90 m vùng xanh muốn để bóng rơi lượng lăn tối thiểu sau tác động. Ở đây, góc cú đánh 70° hướng ngang tối thiểu lăn sau tác động. Hai cú đánh đánh tác động bề mặt phẳng.</p><p id="fs-id1168586725356">(a) Tốc độ ban đầu bóng lỗ thứ hai là bao nhiêu?</p>
+<p id="fs-id1168584176522">(b) Tốc độ ban đầu bóng lỗ thứ tư là bao nhiêu?</p>
+<p id="fs-id1168584176525">(c) Viết phương trình quỹ đạo hai trường hợp.</p>
+<p id="fs-id1168586380971">(d) Vẽ đồ thị quỹ đạo.</p>
+<p id="fs-id1165167691779"/><h4>Chiến lược</h4><p>Thấy phương trình tầm tốc độ ban đầu góc, giải tốc độ ban đầu (a) (b). Có tốc độ ban đầu, dùng giá trị viết phương trình quỹ đạo.</p><p id="fs-id1165166552330"/><h4>Lời giải</h4><p>(a) R=v02sin2θ0g⇒v0=Rgsin2θ0=90.0m(9.8m/s2)sin(2(30°))=31.9m/s</p><p id="fs-id1165166549090">(b) R=v02sin2θ0g⇒v0=Rgsin2θ0=90.0m(9.8m/s2)sin(2(70°))=37.0m/s</p>
+
+<p id="fs-id1165168071813">(c)y=x[tanθ0−g2(v0cosθ0)2x] Lỗ thứ hai:y=x[tan30°−9.8m/s22[(31.9m/s)(cos30°)]2x]=0.58x−0.0064x2 Lỗ thứ tư:y=x[tan70°−9.8m/s22[(37.0m/s)(cos70°)]2x]=2.75x−0.0306x2</p><p id="fs-id1165168106423">(d) Dùng tiện ích vẽ đồ thị, so sánh hai quỹ đạo, thể hiện Hình 4.16.</p>
+<div id="CNX_UPhysics_04_03_GolfShot"><figure>
+<span id="fs-id1165167694633">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c4be70e5eb02901fe21cf35043b704f31f45f751" alt="Hai quỹ đạo golf cùng tầm 90 m: cú thấp 30° và cú cao 70°." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.16 Hai quỹ đạo bóng golf tầm 90 m. Điểm tác động hai cùng mức điểm phóng.</figcaption></figure></div>
+<p id="fs-id1165166546828"/><h4>Ý nghĩa</h4><p>Tốc độ ban đầu cú đánh 70° lớn tốc độ ban đầu cú đánh 30°. Lưu ý Hình 4.16 hai vật ném phóng cùng tốc độ góc khác, vật ném cùng tầm góc nhỏ 90°. Góc phóng ví dụ cộng cho số lớn 90°. Như vậy, cú đánh 70° tốc độ phóng lớn đạt 90 m, hạ cánh khoảng cách ngắn hơn.</p></div></section></div><div id="fs-id1165166688322"><header><h3>Kiểm tra mức hiểu 4.4</h3></header><section>
+<div>
+<div id="fs-id1165166558484"><header/><section>
+<div id="fs-id1165166558486"><div>
+<p id="fs-id1165166620874">Hai cú đánh golf Ví dụ 4.9 phóng cùng tốc độ, cú đánh tầm lớn nhất?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1165168033184">Nói tầm vật ném mặt đất phẳng, giả thiết R nhỏ so chu vi Trái Đất. Tuy nhiên, tầm lớn, Trái Đất cong xa vật ném gia tốc kết hấp dẫn thay đổi hướng dọc đường. Tầm lớn dự đoán phương trình tầm cho trước vật ném xa rơi mặt đất phẳng, thể hiện Hình 4.17, dựa vẽ Principia Newton. Tốc độ ban đầu đủ lớn, vật ném vào quỹ đạo. Bề mặt Trái Đất giảm 5 m 8000 m. 1 s vật rơi 5 m không sức cản không khí. Như vậy, vật cho vận tốc ngang 8000 m/s (hoặc 18,000 mi/hr) gần bề mặt Trái Đất, vào quỹ đạo quanh hành tinh bề mặt liên tục rơi xa vật. Gần tốc độ Tàu con thoi quỹ đạo thấp Trái Đất vận hành, vệ tinh quỹ đạo thấp Trái Đất. Khía cạnh chuyển động quỹ đạo, quay Trái Đất, bao quát sâu Hấp dẫn.</p><div id="CNX_UPhysics_04_03_Satellite"><figure>
+<span id="fs-id1165166634885">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b3b566690460bc9b26a6ad57683d09fafc391d6f" alt="Vật ném từ tháp cao, tốc độ tăng dần tới quỹ đạo tròn quanh Trái Đất." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.17 Vật ném vệ tinh. Mỗi trường hợp thể hiện, vật ném phóng tháp rất cao tránh sức cản không khí. Tốc độ ban đầu tăng, tầm tăng trở nên dài mặt đất phẳng Trái Đất cong xa đường. Tốc độ 8000 m/s, quỹ đạo đạt.</figcaption></figure></div>
+<div id="fs-id1165168113144"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1165168095976">PhET Explorations: Chuyển động ném, học chuyển động ném theo góc phóng vận tốc ban đầu.</p></div></section></div>
+</section>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_a72e87ba-5cfb-4899-b11e-60d7c25ae36a"><h2 id="page_a72e87ba-5cfb-4899-b11e-60d7c25ae36a_titlecreatedbycookbook">4.4 Chuyển động tròn đều và không đều</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải gia tốc hướng tâm vật di chuyển đường tròn.</li>
+<li>Dùng phương trình chuyển động tròn tìm vị trí, vận tốc và gia tốc hạt thực hiện chuyển động tròn.</li>
+<li>Giải thích khác biệt gia tốc hướng tâm và gia tốc tiếp tuyến kết chuyển động tròn không đều.</li>
+<li>Đánh giá gia tốc hướng tâm và tiếp tuyến chuyển động tròn không đều, tìm tổng vectơ gia tốc.</li>
+</ul></section></div>
+
+<p id="fs-id1165168914937">Chuyển động tròn đều loại đặc biệt chuyển động vật truyền vòng tròn tốc độ không đổi. Ví dụ, bất kỳ điểm cánh quạt quay tốc độ không đổi thực hiện chuyển động tròn đều. Ví dụ khác kim giây, phút, đồng hồ. Đáng chú ý điểm vật quay thực tế gia tốc, tốc độ quay hằng số. Thấy điều này, phân tích chuyển động theo vectơ.</p>
+
+<section id="fs-id1165169137068"><h3>Gia tốc hướng tâm</h3>
+<p id="fs-id1165168932391">Động học chiều, vật tốc độ không đổi gia tốc không. Tuy nhiên, động học hai ba chiều, tốc độ hằng số, hạt gia tốc di chuyển dọc quỹ đạo cong vòng tròn. Trường hợp vectơ vận tốc thay đổi, dv→/dt≠0. Điều thể hiện Hình 4.18. Hạt di chuyển ngược chiều kim đồng hồ thời gian Δt đường tròn, vectơ vị trí di chuyển r→(t) r→(t+Δt). Vectơ vận tốc độ lớn không đổi tiếp tuyến đường thay đổi v→(t) v→(t+Δt), thay đổi hướng. Vectơ vận tốc v→(t) vuông góc vectơ vị trí r→(t), tam giác tạo vectơ vị trí Δr→, vectơ vận tốc Δv→ đồng dạng. Hơn nữa, |r→(t)|=|r→(t+Δt)| |v→(t)|=|v→(t+Δt)|, hai tam giác cân. Thực tế khẳng định</p>
+<p id="fs-id1165168934494">Δvv=Δrr or Δv=vrΔr.</p>
+<div id="CNX_UPhysics_04_04_Circle"><figure>
+<span id="fs-id1165168950850">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4ec0ec54c474dbd6d47a45455d623ff9624086d2" alt="Chuyển động tròn đều: tam giác vectơ vị trí và vectơ vận tốc đồng dạng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.18 (a) Hạt di chuyển vòng tròn tốc độ không đổi, vectơ vị trí vận tốc thời gian t t+Δt. (b) Vectơ vận tốc tạo tam giác. Hai tam giác hình đồng dạng. Vectơ Δv→ hướng tâm vòng tròn giới hạn Δt→0.</figcaption></figure></div>
+<p id="fs-id1165169213799">Tìm độ lớn gia tốc</p>
+<div id="fs-id1165168930539"><p>a=limΔt→0(ΔvΔt)=vr(limΔt→0ΔrΔt)=v2r.</p></div>
+<p id="fs-id1165168893228">Hướng gia tốc tìm lưu ý Δt Δθ tiến không, vectơ Δv→ tiến hướng vuông góc v→. Giới hạn Δt→0,Δv→ vuông góc v→. v→ tiếp tuyến vòng tròn, gia tốc dv→/dt hướng tâm vòng tròn. Tóm tắt, hạt di chuyển vòng tròn tốc độ không đổi gia tốc độ lớn</p>
+<div id="fs-id1165168897294"><header/><section>
+<div id="fs-id1165168974380"><p>ac=v2r.</p><div>
+  <p>4.27</p></div>
+</div></section></div>
+<p id="fs-id1165169129270">Hướng vectơ gia tốc hướng tâm vòng tròn (Hình 4.19). Gia tốc xuyên tâm gọi gia tốc hướng tâm, lý cho chỉ số c. Từ hướng tâm từ Latin centrum (nghĩa “tâm”) petere (nghĩa “tìm”), lấy ý nghĩa “tìm tâm.”</p><div id="CNX_UPhysics_04_04_CenAcc"><figure><span id="fs-id1165168832650">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9d81b903821653b8afa2500508dc9e5b8285bab0" alt="Gia tốc hướng tâm hướng vào tâm, vận tốc tiếp tuyến vòng tròn." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.19 Vectơ gia tốc hướng tâm hướng tâm đường tròn chuyển động gia tốc hướng xuyên tâm. Vectơ vận tốc thể hiện tiếp tuyến vòng tròn.</figcaption></figure></div><p id="fs-id1165168951655">Điều tra số ví dụ minh họa độ lớn tương đối vận tốc, bán kính, gia tốc hướng tâm.</p>
+<div id="fs-id1165168902672"><header><h3>Ví dụ 4.10</h3></header><section>
+<div>
+<p id="fs-id1165168923609"/><h4>Tạo gia tốc 1 g</h4><p>Máy bay phản lực bay 134.1 m/s dọc đường thẳng thực rẽ dọc đường tròn phẳng mặt đất. Bán kính vòng tròn sản xuất gia tốc hướng tâm 1 g phi công máy bay phản lực hướng tâm quỹ đạo tròn là bao nhiêu?</p><p id="fs-id1165168897970"/><h4>Chiến lược</h4><p>Cho tốc độ máy bay phản lực, giải bán kính vòng tròn biểu thức gia tốc hướng tâm.</p><p id="fs-id1165168954117"/><h4>Lời giải</h4><p>Đặt gia tốc hướng tâm gia tốc hấp dẫn: 9.8m/s2=v2/r.</p><p id="fs-id1165168950711">Giải bán kính, tìm</p>
+<div id="fs-id1165168856237"><p>r=(134.1m/s)29.8m/s2=1835m=1.835km.</p></div>
+<p id="fs-id1165169042055"/><h4>Ý nghĩa</h4><p>Tạo gia tốc lớn g phi công, máy bay phản lực giảm bán kính quỹ đạo tròn tăng tốc độ quỹ đạo hai.</p></div></section></div>
+<div id="fs-id1165168946400"><header><h3>Kiểm tra mức hiểu 4.5</h3></header><section>
+<div>
+<div id="fs-id1165168917581"><header/><section>
+<div id="fs-id1165168725694"><div>
+<p id="fs-id1165168843169">Bánh đà bán kính 20.0 cm. Tốc độ điểm mép bánh đà trải nghiệm gia tốc hướng tâm 900.0cm/s2 là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1165168939322">Gia tốc hướng tâm dải rộng giá trị, phụ thuộc tốc độ bán kính cong đường tròn. Gia tốc hướng tâm điển hình cho bảng.</p>
+<div id="fs-id1165168906966"><table><thead>
+<tr>
+<th>Vật</th>
+<th>Gia tốc hướng tâm (m/s2 hoặc hệ số g)</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Trái Đất quanh Mặt Trời</td>
+<td>5.93×10−3</td>
+</tr>
+<tr>
+<td>Mặt Trăng quanh Trái Đất</td>
+<td>2.73×10−3</td>
+</tr>
+<tr>
+<td>Vệ tinh quỹ đạo địa đồng bộ</td>
+<td>0.233</td>
+</tr>
+<tr>
+<td>Mép đĩa CD phát</td>
+<td>5.78</td>
+</tr>
+<tr>
+<td>Máy bay phản lực vòng cuộn</td>
+<td>(2–3 g)</td>
+</tr>
+<tr>
+<td>Tàu lượn siêu tốc</td>
+<td>(5 g)</td>
+</tr>
+<tr>
+<td>Electron quỹ đạo proton mô hình Bohr đơn giản nguyên tử</td>
+<td>9.0×1022</td>
+</tr>
+</tbody></table><div>
+  <p>Bảng 4.1 Gia tốc hướng tâm điển hình</p></div>
+</div>
+</section>
+
+<section id="fs-id1165168839493"><h3>Phương trình chuyển động chuyển động tròn đều</h3>
+<p id="fs-id1165168767076">Hạt thực hiện chuyển động tròn mô tả vectơ vị trí r→(t). Hình 4.20 cho thấy hạt thực hiện chuyển động tròn hướng ngược chiều kim đồng hồ. Hạt di chuyển vòng tròn, vectơ vị trí quét góc θ trục x. Vectơ r→(t) tạo góc θ trục x thể hiện thành phần dọc trục x- y-. Độ lớn vectơ vị trí A=|r→(t)| bán kính vòng tròn, theo thành phần,</p>
+<div id="fs-id1165168771745"><header/><section>
+<div id="fs-id1165168778342"><p>r→(t)=Acosωti^+Asinωtj^.</p><div>
+  <p>4.28</p></div>
+</div>
+</section></div>
+<p id="fs-id1165169042337">Ở đây, ω hằng số gọi tần số góc hạt. Tần số góc đơn vị radian (rad) giây đơn giản số radian đo góc hạt qua giây. Góc θ vectơ vị trí bất kỳ thời gian cụ thể ωt.</p>
+<p id="fs-id1165169080220">T chu kỳ chuyển động, thời gian hoàn thành vòng (2π rad), khi đó</p>
+<div id="fs-id1165168921508"><p>ω=2πT.</p></div>
+<div id="CNX_UPhysics_04_04_PosPart"><figure>
+<span id="fs-id1165169060366">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1c90d00af3040eb9e25b3766b04f01fb24a86475" alt="Vectơ vị trí chuyển động tròn, thành phần Acosωt và Asinωt." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.20 Vectơ vị trí hạt chuyển động tròn thành phần dọc trục x- y-. Hạt di chuyển ngược chiều kim đồng hồ. Góc θ tần số góc ω radian giây nhân t.</figcaption></figure></div>
+<p id="fs-id1165168937768">Vận tốc gia tốc thu hàm vị trí đạo hàm:</p>
+<div id="fs-id1165169127965"><header/><section>
+<div id="fs-id1165169135966"><p>v→(t)=dr→(t)dt=−Aωsinωti^+Aωcosωtj^.</p><div>
+  <p>4.29</p></div>
+</div>
+</section></div>
+<p id="fs-id1165168938100">Cho thấy Hình 4.20 vectơ vận tốc tiếp tuyến vòng tròn vị trí hạt, độ lớn Aω. Tương tự, vectơ gia tốc tìm đạo hàm vận tốc:</p>
+<div id="fs-id1165168767151"><header/><section>
+<div id="fs-id1165169191922"><p>a→(t)=dv→(t)dt=−Aω2cosωti^−Aω2sinωtj^.</p><div>
+  <p>4.30</p></div>
+</div>
+</section></div>
+<p id="fs-id1165168941266">Phương trình thấy vectơ gia tốc độ lớn Aω2 hướng đối vectơ vị trí, hướng gốc, a→(t)=−ω2r→(t).</p>
+<div id="fs-id1165168915912"><header><h3>Ví dụ 4.11</h3></header><section>
+<div>
+<p id="fs-id1165168897888"/><h4>Chuyển động tròn proton</h4><p>Proton tốc độ 5×106m/s di chuyển vòng tròn mặt phẳng xy bán kính r = 0.175 m. Vị trí mặt phẳng xy thời gian t=2.0×10−7s=200ns là bao nhiêu? t = 0, vị trí proton 0.175mi^ vòng ngược chiều kim đồng hồ. Phác thảo quỹ đạo.</p><p id="fs-id1165168925357"/><h4>Lời giải</h4>
+<p id="para-00002">Theo Phương trình 3.5,</p>
+<div id="eq-00001"><p>Tốc độ trung bình=Tổng quãng đườngThời gian trôi qua.</p></div>
+<p id="para-00003">Chu kỳ T thời gian lấy vật đi vòng quanh vòng tròn, khoảng cách quanh vòng tròn 2πr, ta có:</p>
+<div id="eq-00002"><p>v=2πrT.</p></div>
+<p id="para-00004">Dữ liệu cho, proton chu kỳ tần số góc:</p>
+<div id="fs-id1165169082012"><p>T=2πrv=2π(0.175m)5.0×106m/s=2.20×10−7s</p></div>
+<div id="fs-id1168586422667"><p>ω=2πT=2π2.20×10−7s=2.856×107rad/s.</p></div>
+<p id="fs-id1165168868466">Vị trí hạt t=2.0×10−7s A = 0.175 m là</p>
+<div id="fs-id1165168872579"><p>r→(2.0×10−7s)=Acosω(2.0×10−7s)i^+Asinω(2.0×10−7s)j^m=0.175cos[(2.856×107rad/s)(2.0×10−7s)]i^+0.175sin[(2.856×107rad/s)(2.0×10−7s)]j^m=0.175cos(5.712rad)i^+0.175sin(5.712rad)j^=0.147i^−0.095j^m.</p></div>
+<p id="fs-id1165168933846">Kết thấy proton đặt nhẹ trục x. Điều thể hiện Hình 4.21.</p>
+<div id="CNX_UPhysics_04_04_PosProton"><figure>
+<span id="fs-id1165168854206">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ffd89b72e51a5784ef03fce4fb3be6f191644767" alt="Quỹ đạo tròn proton, vị trí tại t=200 ns dưới trục x." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.21 Vectơ vị trí proton t=2.0×10−7s=200ns. Quỹ đạo proton thể hiện. Góc proton truyền dọc vòng tròn 5.712 rad, ít vòng hoàn chỉnh.</figcaption></figure></div>
+<p id="fs-id1165168943778"/><h4>Ý nghĩa</h4><p>Chọn vị trí ban đầu hạt trục x. Điều hoàn toàn tùy ý. Vị trí bắt đầu khác cho, vị trí cuối khác t = 200 ns.</p></div></section></div>
+</section>
+
+<section id="fs-id1165169203566"><h3>Chuyển động tròn không đều</h3>
+<p id="fs-id1165168975026">Chuyển động tròn không tốc độ không đổi. Hạt truyền vòng tròn tăng tốc chậm, cho thấy gia tốc hướng chuyển động.</p>
+<p id="fs-id1165169142804">Chuyển động tròn đều, hạt thực hiện chuyển động tròn tốc độ không đổi vòng tròn bán kính cố định. Tốc độ hạt thay đổi, giới thiệu gia tốc bổ sung hướng tiếp tuyến vòng tròn. Gia tốc xảy điểm đỉnh thay đổi tốc độ quay, rôto gia tốc. Vectơ độ dời và vận tốc cho thấy gia tốc hướng tâm tốc độ thời gian thay đổi hướng vectơ vận tốc. Tốc độ hạt thay đổi, gia tốc tiếp tuyến tốc độ thời gian thay đổi độ lớn vận tốc:</p>
+<div id="fs-id1165169014421"><header/><section>
+<div id="fs-id1165168947291"><p>aT=d|v→|dt.</p><div>
+  <p>4.31</p></div>
+</div>
+</section></div>
+<p id="fs-id1165169156342">Hướng gia tốc tiếp tuyến tiếp tuyến vòng tròn hướng gia tốc hướng tâm xuyên tâm vào hướng tâm vòng tròn. Như vậy, hạt chuyển động tròn gia tốc tiếp tuyến tổng gia tốc tổng vectơ gia tốc hướng tâm tiếp tuyến:</p>
+<div id="fs-id1165169080521"><header/><section>
+<div id="fs-id1165169071725"><p>a→=a→c+a→T.</p><div>
+  <p>4.32</p></div>
+</div></section></div>
+<p id="fs-id1165168889238">Vectơ gia tốc thể hiện Hình 4.22. Lưu ý hai vectơ gia tốc a→c a→T vuông góc nhau, a→c hướng xuyên tâm a→T hướng tiếp tuyến. Tổng gia tốc a→ hướng góc a→c a→T.</p><div id="CNX_UPhysics_04_04_CircleAcc"><figure>
+<span id="fs-id1165168963806">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7b08f9b67167973bfabb39036da02b78b6ec09a5" alt="Gia tốc hướng tâm và tiếp tuyến vuông góc, tổng gia tốc là tổng vectơ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.22 Gia tốc hướng tâm hướng tâm vòng tròn. Gia tốc tiếp tuyến tiếp tuyến vòng tròn vị trí hạt. Tổng gia tốc tổng vectơ gia tốc tiếp tuyến hướng tâm, vuông góc.</figcaption></figure></div>
+<div id="fs-id1165168761438"><header><h3>Ví dụ 4.12</h3></header><section>
+<div>
+<p id="fs-id1165168761440"/><h4>Tổng gia tốc chuyển động tròn</h4><p>Hạt di chuyển vòng tròn bán kính r = 2.0 m. Khoảng thời gian t = 1.5 s t = 4.0 s tốc độ biến đổi thời gian theo</p><div id="fs-id1165168965816"><p>v(t)=c1−c2t2,c1=4.0m/s,c2=6.0m·s.</p></div>
+<p id="fs-id1165169202331">Tổng gia tốc hạt t = 2.0 s là bao nhiêu?</p>
+<p id="fs-id1165168871788"/><h4>Chiến lược</h4><p>Cho tốc độ hạt bán kính vòng tròn, tính gia tốc hướng tâm dễ. Hướng gia tốc hướng tâm hướng tâm vòng tròn. Tìm độ lớn gia tốc tiếp tuyến lấy đạo hàm theo thời gian |v(t)| dùng Phương trình 4.31 đánh giá t = 2.0 s. Dùng điều độ lớn gia tốc hướng tâm tìm tổng gia tốc.</p><p id="fs-id1165168977720"/><h4>Lời giải</h4><p>Gia tốc hướng tâm là</p><div id="fs-id1165169056515"><p>v(2.0s)=(4.0−6.0(2.0)2)m/s=2.5m/s</p></div>
+<div id="fs-id1165169191787"><p>ac=v2r=(2.5m/s)22.0m=3.1m/s2</p></div><p id="fs-id1165169207606">hướng tâm vòng tròn. Gia tốc tiếp tuyến là</p>
+<div id="fs-id1165168985620"><p>aT=|dv→dt|=2c2t3=12.0(2.0)3m/s2=1.5m/s2.</p></div>
+<p id="fs-id1165168872560">Tổng gia tốc là</p>
+<div id="fs-id1165168872564"><p>|a→|=3.12+1.52m/s2=3.44m/s2</p></div>
+<p id="fs-id1165168908305">θ=tan−13.11.5=64° tiếp tuyến vòng tròn. Xem Hình 4.23.</p>
+<div id="CNX_UPhysics_04_04_TotalAcc"><figure>
+<span id="fs-id1165168952425">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d12171cd59358c1e82e996dc119b48c4203a8b74" alt="Gia tốc hướng tâm 3.1 và tiếp tuyến 1.5 m/s2, tổng lệch 64° khỏi tiếp tuyến." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.23 Vectơ gia tốc tiếp tuyến hướng tâm. Gia tốc ròng a→ tổng vectơ hai gia tốc.</figcaption></figure></div>
+<p id="fs-id1165168944642"/><h4>Ý nghĩa</h4><p>Hướng gia tốc hướng tâm tiếp tuyến mô tả thuận tiện theo hệ tọa độ cực, vectơ đơn vị hướng xuyên tâm tiếp tuyến. Hệ tọa độ này, dùng chuyển động dọc đường cong, thảo luận chi tiết sau sách.</p></div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_5d4652c4-0340-4222-9c10-52e720d49c15"><h2 id="page_5d4652c4-0340-4222-9c10-52e720d49c15_titlecreatedbycookbook">4.5 Chuyển động tương đối một và hai chiều</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích khái niệm hệ quy chiếu.</li>
+<li>Viết phương trình vectơ vị trí và vận tốc chuyển động tương đối.</li>
+<li>Vẽ vectơ vị trí và vận tốc chuyển động tương đối.</li>
+<li>Phân tích bài toán chuyển động tương đối một chiều và hai chiều dùng phương trình vectơ vị trí và vận tốc.</li>
+</ul></section></div>
+
+<p id="fs-id1165039199361">Chuyển động không xảy cô lập. Cưỡi tàu di chuyển 10 m/s đông, vận tốc đo tương đối mặt đất truyền. Tuy nhiên, tàu khác qua 15 m/s đông, vận tốc tương đối tàu khác khác vận tốc tương đối mặt đất. Vận tốc tương đối tàu khác 5 m/s tây. Khám phá ý tưởng thêm, trước thiết lập số thuật ngữ.</p>
+
+<section id="fs-id1165039048753"><h3>Hệ quy chiếu</h3>
+<p id="fs-id1165038988838">Thảo luận chuyển động tương đối nhiều chiều, trước giới thiệu khái niệm hệ quy chiếu. Nói vật vận tốc định, nêu vận tốc tương đối hệ quy chiếu cho. Hầu hết ví dụ kiểm tra, hệ quy chiếu Trái Đất. Nói người ngồi tàu di chuyển 10 m/s đông, hàm ý người tàu di chuyển tương đối bề mặt Trái Đất vận tốc này, Trái Đất hệ quy chiếu. Mở rộng góc nhìn chuyển động người tàu nói Trái Đất quay quỹ đạo quanh Mặt Trời, trường hợp chuyển động trở nên phức tạp. Trường hợp này, hệ mặt trời hệ quy chiếu. Tóm tắt, mọi thảo luận chuyển động tương đối định nghĩa hệ quy chiếu liên quan. Giờ phát triển phương pháp tham chiếu hệ quy chiếu chuyển động tương đối. Phương pháp thực phép gần đúng phá vỡ gần tốc độ ánh sáng, phương pháp xác thuyết tương đối đặc biệt cần, xác tốc độ hàng ngày (Thuyết tương đối).</p>
+</section>
+
+<section id="fs-id1165039109589"><h3>Chuyển động tương đối một chiều</h3>
+<p id="fs-id1165039119091">Giới thiệu chuyển động tương đối chiều trước, vectơ vận tốc đơn giản hai hướng có thể. Lấy ví dụ người ngồi tàu di chuyển đông. Chọn đông hướng dương Trái Đất hệ quy chiếu, viết vận tốc tàu tương đối Trái Đất v→TE=10m/si^ đông, số TE tham chiếu tàu Trái Đất. Giờ nói người đứng ghế đi hướng sau tàu 2 m/s. Điều cho biết vận tốc tương đối hệ quy chiếu tàu. Người đi tây, hướng âm, viết vận tốc tương đối tàu v→PT=−2m/si^. Cộng hai vectơ vận tốc tìm vận tốc người tương đối Trái Đất. Vận tốc tương đối viết là</p><div id="fs-id1165038969138"><p>v→PE=v→PT+v→TE.</p><div>
+  <p>4.33</p></div>
+</div>
+<p id="fs-id1165038986731">Lưu ý thứ tự số hệ quy chiếu khác Phương trình 4.33. Số hệ quy chiếu ghép, tàu, xuất liên tiếp phía phải phương trình. Hình 4.24 cho thấy thứ tự đúng số tạo phương trình vectơ.</p>
+<div id="CNX_UPhysics_04_05_VelAdd"><figure>
+<span id="fs-id1165039107337">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cb1cdc96267581bd74992258a009965321217672" alt="Phương trình vận tốc tương đối vPE=vPT+vTE, chỉ số ghép ở giữa." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.24 Xây dựng phương trình vectơ, số hệ quy chiếu ghép xuất liên tiếp bên trong. Số phía trái phương trình giống hai số bên phía phải phương trình.</figcaption></figure></div>
+<p id="fs-id1165039107041">Cộng vectơ, tìm v→PE=8m/si^, người di chuyển 8 m/s đông tương đối Trái Đất. Đồ họa, điều thể hiện Hình 4.25.</p>
+<div id="CNX_UPhysics_04_05_Train"><figure><span id="fs-id1165039210740">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a6a0476113b63c981c2cf1b274bc8975113a8ee5" alt="Vận tốc tàu so Trái Đất 10 m/s, người so tàu −2 m/s, người so Trái Đất 8 m/s." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.25 Vectơ vận tốc tàu tương đối Trái Đất, người tương đối tàu, người tương đối Trái Đất.</figcaption></figure></div></section>
+
+<section id="fs-id1165039087324"><h3>Vận tốc tương đối hai chiều</h3>
+<p id="fs-id1165038974170">Giờ áp dụng khái niệm mô tả chuyển động hai chiều. Xét hạt P hệ quy chiếu S S′, thể hiện Hình 4.26. Vị trí gốc S′ đo S r→S′S, vị trí P đo S′ r→PS′, vị trí P đo S r→PS.</p>
+<div id="CNX_UPhysics_04_05_PosVect"><figure>
+<span id="fs-id1165039291733">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/81aa2dbc5a409e52739ca3937745a3c097002ff2" alt="Hai hệ quy chiếu S và S′, vectơ vị trí hạt P trong hai hệ tạo tam giác vectơ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.26 Vị trí hạt P tương đối hệ S S′ r→PS r→PS′, tương ứng.</figcaption></figure></div>
+<p id="fs-id1165039195216">Hình 4.26 thấy</p>
+<div id="fs-id1165039110369"><header/><section>
+<div id="fs-id1165038962290"><p>r→PS=r→PS′+r→S′S.</p><div>
+  <p>4.34</p></div>
+</div>
+</section></div>
+<p id="fs-id1165039104285">Vận tốc tương đối đạo hàm thời gian vectơ vị trí. Do đó,</p>
+<div id="fs-id1165039073222"><header/><section>
+<div id="fs-id1165038975059"><p>v→PS=v→PS′+v→S′S.</p><div>
+  <p>4.35</p></div>
+</div>
+</section></div>
+<p id="fs-id1165039000311">Vận tốc hạt tương đối S vận tốc tương đối S′ cộng vận tốc S′ tương đối S.</p>
+<p id="fs-id1165039088381">Mở rộng Phương trình 4.35 bất kỳ số hệ quy chiếu. Hạt P vận tốc v→PA,v→PB,vàv→PC hệ A, B, C,</p>
+<div id="fs-id1165038989688"><header/><section>
+<div id="fs-id1165039053118"><p>v→PC=v→PA+v→AB+v→BC.</p><div>
+  <p>4.36</p></div>
+</div>
+</section></div>
+<p id="fs-id1165039108359">Thấy gia tốc liên quan quan sát hai hệ quy chiếu đạo hàm Phương trình 4.35:</p>
+<div id="fs-id1165039010385"><header/><section>
+<div id="fs-id1165039072517"><p>a→PS=a→PS′+a→S′S.</p><div>
+  <p>4.37</p></div>
+</div>
+</section></div>
+<p id="fs-id1165039027569">Thấy vận tốc S′ tương đối S hằng số, a→S′S=0</p>
+<div id="fs-id1165038960977"><p>a→PS=a→PS′.</p><div>
+  <p>4.38</p></div>
+</div>
+<p id="fs-id1165039119354">Điều nói gia tốc hạt giống đo hai người quan sát di chuyển vận tốc không đổi tương đối nhau.</p>
+<div id="fs-id1165039187863"><header><h3>Ví dụ 4.13</h3></header><section>
+<div>
+<p id="fs-id1165039000326"/><h4>Chuyển động xe tương đối xe tải</h4><p>Xe tải truyền nam tốc độ 70 km/h hướng giao lộ. Xe truyền đông hướng giao lộ tốc độ 80 km/h (Hình 4.27). Vận tốc xe tương đối xe tải là bao nhiêu?</p><div id="CNX_UPhysics_04_05_CarTruck"><figure>
+<span id="fs-id1165039096166">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bceef219f7aa94093a3ca958e8daefef6d941be5" alt="Xe tải đi nam 70 km/h, xe đi đông 80 km/h cùng tới giao lộ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.27 Xe truyền đông hướng giao lộ xe tải truyền nam hướng cùng giao lộ.</figcaption></figure></div>
+<p id="fs-id1165038971330"/><h4>Chiến lược</h4><p>Trước, thiết lập hệ quy chiếu chung hai phương tiện, Trái Đất. Khi đó, viết vận tốc tương đối hệ quy chiếu Trái Đất, cho phép tạo phương trình vectơ liên kết xe, xe tải, Trái Đất giải vận tốc xe tương đối xe tải.</p><p id="fs-id1165038988261"/><h4>Lời giải</h4><p>Vận tốc xe tương đối Trái Đất v→CE=80km/hi^. Vận tốc xe tải tương đối Trái Đất v→TE=−70km/hj^. Dùng quy tắc cộng vận tốc, phương trình chuyển động tương đối tìm là</p><div id="fs-id1165039105889"><p>v→CT=v→CE+v→ET.</p></div>
+<p id="fs-id1165039099029">Ở đây, v→CT vận tốc xe tương đối xe tải, Trái Đất hệ quy chiếu nối. Có vận tốc xe tải tương đối Trái Đất, âm vectơ vận tốc Trái Đất tương đối xe tải: v→ET=−v→TE. Sơ đồ vectơ phương trình thể hiện Hình 4.28.</p>
+<div id="CNX_UPhysics_04_05_CarTrRel"><figure><span id="fs-id1165039049000">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/64549a34a53ae34c7203bf883c2edf6547ece95a" alt="Tam giác vectơ vCT=vCE+vET, góc θ so hướng đông." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.28 Sơ đồ vectơ phương trình vectơ v→CT=v→CE+v→ET.</figcaption></figure></div><p id="fs-id1165039054852">Giờ giải vận tốc xe tương đối xe tải:</p>
+<div id="fs-id1165039111736"><p>|v→CT|=(80.0km/h)2+(70.0km/h)2=106.km/h</p></div>
+<p id="fs-id1165039295464">và</p>
+<div id="fs-id1165039101256"><p>θ=tan−1(70.080.0)=41.2°bắc đông.</p></div>
+<p id="fs-id1165039105050"/><h4>Ý nghĩa</h4><p>Vẽ sơ đồ vectơ cho thấy vectơ vận tốc giúp hiểu vận tốc tương đối hai vật.</p></div></section></div>
+<div id="fs-id1165039028659"><header><h3>Kiểm tra mức hiểu 4.6</h3></header><section>
+<div>
+<div id="fs-id1165039273506"><header/><section>
+<div id="fs-id1165039312103"><div>
+<p id="fs-id1165039096811">Thuyền hướng bắc, di chuyển 4.5 m/s tương đối nước sông chảy đông 3.0 m/s. Vận tốc thuyền tương đối Trái Đất là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1165039125476"><header><h3>Ví dụ 4.14</h3></header><section>
+<div>
+<p id="fs-id1165039125478"/><h4>Bay máy bay gió</h4><p>Phi công bay máy bay bắc đến đích. Máy bay bay 300 km/h không khí tĩnh. Gió thổi đông bắc 90 km/h. (a) Hướng phi công hướng máy bay bay bắc? (b) Tốc độ máy bay tương đối mặt đất là bao nhiêu?</p><p id="fs-id1165039027142"/><h4>Chiến lược</h4><p>Phi công hướng máy bay phần đông bắc bù vận tốc gió. Cần xây dựng phương trình vectơ chứa vận tốc máy bay tương đối mặt đất, vận tốc máy bay tương đối không khí, vận tốc không khí tương đối mặt đất. Hai đại lượng cuối biết, giải vận tốc máy bay tương đối mặt đất. Vẽ đồ thị vectơ dùng sơ đồ đánh giá độ lớn vận tốc máy bay tương đối mặt đất. Sơ đồ cho góc vận tốc máy bay tạo bắc tương đối không khí, hướng phi công hướng máy bay.</p><p id="fs-id1165039277096"/><h4>Lời giải</h4><p>Phương trình vectơ v→PG=v→PA+v→AG, P = máy bay, A = không khí, G = mặt đất. Hình học Hình 4.29, giải dễ độ lớn vận tốc máy bay tương đối mặt đất góc hướng máy bay, θ.</p><div id="CNX_UPhysics_04_05_PlanHead"><figure>
+<span id="fs-id1165039277310">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2fee2eb14b006202d9aabd326f7e3c3a33a03d75" alt="Tam giác vận tốc máy bay: vPG hướng bắc, vPA lệch đông, gió vAG tây nam." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 4.29 Sơ đồ vectơ Phương trình 4.34 cho thấy vectơ v→PA,v→AG,vàv→PG.</figcaption></figure></div>
+<p id="fs-id1165039015849">Đại lượng đã biết:</p>
+<div id="fs-id1165039266645"><p>|v→PA|=300km/h</p></div>
+<div id="fs-id1165039027235"><p>|v→AG|=90km/h</p></div>
+
+<p id="fs-id1165039101375">(a) Hướng x ta có:</p><ul id="list-00003">
+
+<li><p id="para-00002">|v→PA|sinθ–|v→AG|sin45°=0</p></li>
+
+<li><p id="para-00003">θ=sin–1(90km/h)(sin45°300km/h)</p></li>
+
+<li><p id="para-00004">θ=12° đông bắc</p></li>
+</ul>
+
+<p id="fs-id1165039095662">(b) Hướng y ta có:</p><ul id="list-00004">
+
+<li><p id="para-00005">|v→PG|=|v→PA|cosθ–|v→AG|cos45°</p></li>
+
+<li><p id="para-00006">|v→PG|=(300km/h)(cos12°)–(90km/h)(cos45°)</p></li>
+
+<li><p id="para-00007">|v→PG|=230km/h</p></li>
+</ul>
+
+</div></section></div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0. Truy cập miễn phí tại openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Trang chủ</a> · <a style="color:#fff" href="../">Sách</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Sách giáo khoa</a> · <a style="color:#fff" href="../../../books/university-physics-volume-1/ch04.html">English</a></nav></body></html>

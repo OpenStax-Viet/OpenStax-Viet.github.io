@@ -1,0 +1,967 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vật Lý Đại Học Tập 1 — Chương 2: Vectơ</title><style>body{font-family:Georgia,serif;max-width:860px;margin:0 auto;padding:1rem;line-height:1.65;color:#1c2420;background:#faf7ef}header.site{background:#123524;color:#f3efe4;padding:1rem;border-radius:12px}.card{background:#fff;border:1px solid #ddd6c4;border-radius:12px;padding:1.2rem;margin:1rem 0}img{max-width:100%;height:auto}figcaption{font-size:.92em;color:#444}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.4rem .6rem}audio{width:100%}</style><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Vật Lý Đại Học Tập 1 — Chương 2: Vectơ</h1></header><main><section class="card"><h2>PDF</h2><p><a href="https://archive.org/download/bioworld-openstax-university-physics-volume-1-ch02/university-physics-volume-1-ch02-vi.pdf">PDF tiếng Việt Chương 2</a> · <a href="https://archive.org/download/bioworld-openstax-university-physics-volume-1-en/university-physics-volume-1_-_WEB.pdf">PDF tiếng Anh chính thức (toàn bộ sách)</a></p><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_084cd2c6-b4b0-446f-af69-5aeb9bc53405"><div id="CNX_UPhysics_02_00_opening"><figure><span id="fs-id1167131184360">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/32567b78ee92b3cd94cc957945ff2431326dabca" alt="Ảnh biển chỉ đường với khoảng cách đến nhiều địa điểm theo hướng khác nhau." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.1 Biển chỉ đường cho thông tin khoảng cách hướng thị trấn địa điểm khác tương đối vị trí biển chỉ đường. Khoảng cách đại lượng vô hướng. Biết khoảng cách không đủ đến thị trấn; biết hướng biển chỉ đường thị trấn. Hướng, khoảng cách, đại lượng vectơ thường gọi vectơ độ dời. Biển chỉ đường, do đó, cho thông tin vectơ độ dời biển chỉ đường thị trấn. (ghi công: sửa đổi công việc "studio tdes"/Flickr, thedailyenglishshow.com)</figcaption></figure></div>
+
+
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>2.1 Đại lượng vô hướng và vectơ</li>
+<li>2.2 Hệ tọa độ và thành phần vectơ</li>
+<li>2.3 Đại số vectơ</li>
+<li>2.4 Tích vectơ</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_084cd2c6-b4b0-446f-af69-5aeb9bc53405_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1167131440115">Vectơ thiết yếu vật lý kỹ thuật. Nhiều đại lượng vật lý cơ bản vectơ, gồm độ dời, vận tốc, lực, trường vectơ điện từ. Tích vô hướng vectơ định nghĩa đại lượng vật lý vô hướng cơ bản khác, lượng. Tích vectơ vectơ định nghĩa đại lượng vật lý vectơ cơ bản khác, mô men lực mô men động lượng. Nói cách khác, vectơ phần cấu thành vật lý cách câu phần cấu thành văn học.</p><p id="fs-id1167131430530">Vật lý nhập môn, vectơ đại lượng Euclid biểu diễn hình học mũi tên chiều (đường thẳng), hai chiều (mặt phẳng), ba chiều (không gian). Cộng, trừ, nhân. Chương này, khám phá yếu tố đại số vectơ ứng dụng học điện từ học. Phép toán vectơ nhiều tổng quát hóa nhánh khác vật lý.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_7df36d4f-6930-46a0-a6a0-61eb183b9e97"><h2 id="page_7df36d4f-6930-46a0-a6a0-61eb183b9e97_titlecreatedbycookbook">2.1 Đại lượng vô hướng và vectơ</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Mô tả khác biệt đại lượng vectơ và vô hướng.</li>
+<li>Xác định độ lớn và hướng vectơ.</li>
+<li>Giải thích hiệu ứng nhân đại lượng vectơ đại lượng vô hướng.</li>
+<li>Mô tả đại lượng vectơ một chiều cộng trừ nào.</li>
+<li>Giải thích xây dựng hình học cộng trừ vectơ mặt phẳng.</li>
+<li>Phân biệt phương trình vectơ và phương trình vô hướng.</li>
+</ul></section></div>
+
+<p id="fs-id1167132379492">Nhiều đại lượng vật lý quen thuộc xác định hoàn toàn cho số đơn vị thích hợp. Ví dụ, “tiết học kéo dài 50 min” hoặc “bình xăng xe chứa 65 L” hoặc “khoảng cách hai cột 100 m.” Đại lượng vật lý xác định hoàn toàn cách gọi đại lượng vô hướng. Vô hướng đồng nghĩa “số.” Thời gian, khối lượng, khoảng cách, chiều dài, thể tích, nhiệt độ, lượng ví dụ đại lượng vô hướng.</p>
+
+<p id="fs-id1167133331747">Đại lượng vô hướng cùng đơn vị vật lý cộng trừ theo quy tắc thông thường đại số số. Ví dụ, lớp kết thúc sớm 10 min 50 min kéo dài 50min−10min=40min. Tương tự, phần ngô 60 cal theo phần bánh rán 200 cal cho 60cal+200cal=260cal lượng. Nhân đại lượng vô hướng số, thu cùng đại lượng vô hướng giá trị lớn (hoặc nhỏ). Ví dụ, bữa sáng hôm qua 200 cal lượng bữa sáng hôm gấp bốn lần lượng hôm qua, bữa sáng hôm 4(200cal)=800cal lượng. Hai đại lượng vô hướng nhân chia tạo đại lượng vô hướng suy ra. Ví dụ, tàu bao phủ khoảng cách 100 km 1.0 h, tốc độ 100.0 km/1.0 h = 27.8 m/s, tốc độ đại lượng vô hướng suy ra thu chia khoảng cách thời gian.</p>
+
+<p id="fs-id1167132683784">Nhiều đại lượng vật lý, nhiên, không mô tả hoàn toàn số đơn vị vật lý. Ví dụ, Lực lượng Tuần duyên Hoa Kỳ điều tàu trực thăng nhiệm vụ cứu hộ, đội cứu hộ biết khoảng cách tín hiệu cấp cứu, hướng tín hiệu đến đến nguồn nhanh có thể. Đại lượng vật lý xác định hoàn toàn cho số đơn vị (độ lớn) hướng gọi đại lượng vectơ. Ví dụ đại lượng vectơ gồm độ dời, vận tốc, vị trí, lực, mô men lực. Ngôn ngữ toán học, đại lượng vectơ vật lý biểu diễn đối tượng toán học gọi vectơ (Hình 2.2). Cộng trừ hai vectơ, nhân vectơ đại lượng vô hướng vectơ khác, không chia vectơ. Phép chia vectơ không định nghĩa.</p>
+
+<div id="CNX_UPhysics_02_01_dog"><figure><span id="fs-id1167133854996">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fe4174beeadf8f677dd6ae20d0479ec4a300eeb4" alt="Ảnh chó và mũi tên ngang bên dưới, ghi vectơ D và độ lớn D, đuôi và đầu vectơ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.2 Vẽ vectơ điểm ban đầu gốc (gọi “đuôi” vectơ) điểm cuối điểm đầu cuối (gọi “đầu” vectơ), đánh dấu đầu mũi tên. Độ lớn chiều dài vectơ đại lượng vô hướng dương. (ghi công "ảnh": sửa đổi công việc Cate Sevilla)</figcaption></figure></div><p id="fs-id1167133527625">Kiểm tra đại số vectơ dùng phương pháp đồ họa nhận biết thuật ngữ phát triển hiểu định tính. Thực tế, nhiên, giải bài toán vật lý, dùng phương pháp giải tích, thấy mục tiếp theo. Phương pháp giải tích đơn giản tính toán xác phương pháp đồ họa. Từ giờ, phân biệt vectơ đại lượng vô hướng, áp dụng quy ước phổ biến chữ in đậm mũi tên ký hiệu vectơ, chữ không mũi tên ký hiệu đại lượng vô hướng. Ví dụ, khoảng cách 2.0 km, đại lượng vô hướng, ký hiệu d = 2.0 km, độ dời 2.0 km hướng đó, đại lượng vectơ, ký hiệu d→.</p>
+
+<p id="fs-id1167133333619">Giả sử nói bạn chuyến cắm trại khám phá lỗ câu cá tuyệt vời 6 km lều. Không có khả năng bạn tìm lỗ dễ không truyền đạt hướng tìm tương đối khu cắm trại. Nói, ví dụ, “Đi khoảng 6 km đông bắc lều.” Khái niệm then chốt cho không hai mảnh thông tin — khoảng cách độ lớn (6 km) hướng (đông bắc).</p>
+
+<p id="fs-id1167133802941">Độ dời thuật ngữ chung dùng mô tả thay đổi vị trí, chuyến lều lỗ câu cá. Độ dời ví dụ đại lượng vectơ. Đi lều (vị trí A) lỗ (vị trí B), thể hiện Hình 2.3, vectơ D→, biểu diễn độ dời, vẽ mũi tên bắt nguồn điểm A kết thúc điểm B. Đầu mũi tên đánh dấu cuối vectơ. Hướng vectơ độ dời D→ hướng mũi tên. Chiều dài mũi tên biểu diễn độ lớn D vectơ D→. Ở đây, D = 6 km. Độ lớn vectơ chiều dài, số dương, độ lớn biểu thị đặt ký hiệu giá trị tuyệt đối quanh ký hiệu ký hiệu vectơ; viết tương đương D≡|D→|. Giải bài toán vectơ đồ họa, vẽ vectơ D→ tỉ lệ. Ví dụ, giả thiết 1 đơn vị khoảng cách (1 km) biểu diễn vẽ đoạn thẳng chiều dài u = 2 cm, tổng độ dời ví dụ biểu diễn vectơ chiều dài d=6u=6(2cm)=12cm, thể hiện Hình 2.4. Lưu ý ở đây, tránh nhầm lẫn, dùng D=6km ký hiệu độ lớn độ dời thực tế d = 12 cm ký hiệu chiều dài biểu diễn vẽ.</p>
+
+<div id="CNX_UPhysics_02_01_hole"><figure>
+<span id="fs-id1167133464547">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/eb27b13121051b69a7a5d38d4158f47e7bf1f9d5" alt="Lều tại A, hồ tại B đông bắc; mũi tên thẳng A đến B và ba đường đứt nét quanh co." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.3 Vectơ độ dời điểm A (vị trí ban đầu khu cắm trại) điểm B (vị trí cuối lỗ câu cá) biểu thị mũi tên gốc điểm A cuối điểm B. Độ dời giống đường thực tế (đường cong đứt nét) lấy điểm A B.</figcaption></figure></div>
+
+<div id="CNX_UPhysics_02_01_vector01"><figure>
+<span id="fs-id1167133318847">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8c1a08cb72318250ea2c8c491707707084c75894" alt="Thước kẻ centimét và vectơ D dài 12 cm song song thước." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.4 Độ dời D→ độ lớn 6 km vẽ tỉ lệ vectơ chiều dài 12 cm chiều dài 2 cm biểu diễn 1 đơn vị độ dời (trường hợp 1 km).</figcaption></figure></div>
+
+<p id="fs-id1167133824259">Giả sử bạn đi khu cắm trại A ao câu cá B đi lại: ao câu cá B khu cắm trại A. Độ lớn vectơ độ dời D→AB A B giống độ lớn vectơ độ dời D→BA B A (bằng 6 km hai trường hợp), viết DAB=DBA. Tuy nhiên, vectơ D→AB không vectơ D→BA hai vectơ hướng khác: D→AB≠D→BA. Hình 2.3, vectơ D→BA biểu diễn vectơ gốc điểm B cuối điểm A, vectơ D→BA hướng tây nam, xác 180° đối hướng vectơ D→AB. Nói vectơ D→BA đối song song vectơ D→AB viết D→AB=−D→BA, dấu trừ hướng đối song song.</p>
+
+<p id="fs-id1167133579247">Hai vectơ hướng giống gọi vectơ song song — nghĩa song song nhau. Hai vectơ song song A→ B→ bằng, ký hiệu A→=B→, độ lớn |A→|=|B→|. Hai vectơ hướng vuông góc gọi vectơ trực giao. Mối quan hệ vectơ minh họa Hình 2.5.</p>
+
+<div id="CNX_UPhysics_02_01_vector02"><figure>
+<span id="fs-id1167132332563">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b82f588387208ba48921020256bbddb5538f7f0f" alt="Quan hệ vectơ: song song, đối song song, bằng nhau và trực giao." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.5 Mối quan hệ khác hai vectơ A→ B→. (a) A→≠B→ A≠B. (b) A→≠B→ không song song A≠B. (c) A→≠−A→ hướng khác ( |A→|=|−A→|=A). (d) A→=B→ song song độ lớn giống A = B. (e) A→≠B→ hướng khác (không song song); ở đây, hướng khác 90° — nghĩa trực giao.</figcaption></figure></div>
+
+<div id="fs-id1167132576708"><header><h3>Kiểm tra mức hiểu 2.1</h3></header><section>
+<div>
+<div id="fs-id1167132485087"><header/><section>
+<div id="fs-id1167132240816"><div>
+<p id="fs-id1167132539326">Hai thuyền máy tên Alice Bob di chuyển hồ. Cho thông tin vectơ vận tốc tình huống, cho biết vectơ vận tốc bằng khác. (a) Alice di chuyển bắc 6 hải lý Bob di chuyển tây 6 hải lý. (b) Alice di chuyển tây 6 hải lý Bob di chuyển tây 3 hải lý. (c) Alice di chuyển đông bắc 6 hải lý Bob di chuyển nam 3 hải lý. (d) Alice di chuyển đông bắc 6 hải lý Bob di chuyển tây nam 6 hải lý. (e) Alice di chuyển đông bắc 2 hải lý Bob di chuyển gần bờ đông bắc 2 hải lý.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<section id="fs-id1167132305565"><h3>Đại số vectơ một chiều</h3>
+<p id="fs-id1167132274736">Vectơ nhân đại lượng vô hướng, cộng vectơ khác, trừ vectơ khác. Minh họa khái niệm vectơ dùng ví dụ chuyến câu cá thấy Hình 2.6.</p>
+<div id="CNX_UPhysics_02_01_FishTrip"><figure>
+<span id="fs-id1167133792347">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4bdea90930046d769c6876336fdbd6f966ad4df7" alt="Lều A, hồ B, điểm nghỉ C và D; các vectơ độ dời DAB, DAC, DAD, DDB, DCD." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.6 Vectơ độ dời chuyến câu cá. (a) Dừng nghỉ điểm C đi trại (điểm A) ao (điểm B). (b) Quay lại hộp đồ câu rơi (điểm D). (c) Kết thúc ao câu cá.</figcaption></figure></div>
+<p id="fs-id1167133328285">Giả sử bạn khởi hành điểm A (khu cắm trại) đi hướng điểm B (ao câu cá), dọc đường, dừng nghỉ điểm C đặt ba phần tư khoảng cách A B, bắt đầu điểm A (Hình 2.6(a)). Vectơ độ dời D→AC đến điểm C là gì? Biết đi toàn B, vectơ độ dời tương đối A D→AB, độ lớn DAB=6km hướng đông bắc. Đi phần 0.75 tổng khoảng cách, duy trì hướng đông bắc, điểm C 0.75DAB=4.5km xa khu cắm trại A. Như vậy, vectơ độ dời điểm nghỉ C độ lớn DAC=4.5km=0.75DAB song song vectơ độ dời D→AB. Mọi nêu ngắn gọn dạng phương trình vectơ:</p>
+<div id="fs-id1167132497239"><p>D→AC=0.75D→AB.</p></div>
+<p id="fs-id1167132624842">Phương trình vectơ, hai phía phương trình vectơ. Phương trình trước ví dụ vectơ nhân đại lượng vô hướng dương (số) α=0.75. Kết quả, D→AC, phép nhân vectơ hướng song song hướng vectơ ban đầu D→AB.</p>
+<p id="fs-id1167133675760">Nói chung, vectơ A→ nhân đại lượng vô hướng dương α, kết vectơ B→ song song A→:</p>
+<div id="fs-id1167132262787"><header/><section>
+<div id="fs-id1167133686173"><p>B→=αA→.</p><div>
+  <p>2.1</p></div>
+</div>
+</section></div>
+<p id="fs-id1167133750753">Độ lớn |B→| vectơ thu nhân độ lớn |A→| vectơ ban đầu, biểu diễn phương trình vô hướng:</p>
+<div id="fs-id1167132320492"><header/><section>
+<div id="fs-id1167133394048"><p>B=|α|A.</p><div>
+  <p>2.2</p></div>
+</div>
+</section></div>
+<p id="fs-id1167132413817">Phương trình vô hướng, hai phía phương trình số. Phương trình 2.2 phương trình vô hướng độ lớn vectơ đại lượng vô hướng (số dương). Đại lượng vô hướng α âm phương trình vectơ Phương trình 2.1, độ lớn |B→| vectơ cho Phương trình 2.2, hướng vectơ B→ đối song song hướng A→. Nguyên lý minh họa Hình 2.7(a) hai ví dụ chiều dài vectơ A→ 1.5 đơn vị. α=2, vectơ B→=2A→ chiều dài B=2A=3.0đơn vị (gấp đôi chiều dài ban đầu) song song vectơ ban đầu. α=−2, vectơ C→=−2A→ chiều dài C=|−2|A=3.0đơn vị (gấp đôi chiều dài ban đầu) đối song song vectơ ban đầu.</p>
+<div id="CNX_UPhysics_02_01_vector03"><figure>
+<span id="fs-id1167132221972">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8c4fa8e644fa9a0255fabe7175afcaadcdc6a4da" alt="Đại số vectơ một chiều: nhân vô hướng, cộng hợp lực R và trừ hiệu D." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.7 Đại số vectơ một chiều. (a) Nhân đại lượng vô hướng. (b) Cộng hai vectơ (R→ gọi hợp vectơ A→ B→). (c) Trừ hai vectơ (D→ hiệu vectơ A→ B→). (d) Hiệu A B vẽ kiểu đuôi-đến-đuôi, vectơ lệch nhẹ. Hiệu nối đầu vectơ thứ hai (trừ) đầu vectơ thứ nhất.</figcaption></figure></div>
+<p id="fs-id1167133579584">Giờ giả sử bạn câu cá khởi hành điểm A (khu cắm trại), đi hướng điểm B (lỗ câu cá), nhận mất hộp đồ câu dừng nghỉ điểm C (đặt ba phần tư khoảng cách A B, bắt đầu điểm A). Như vậy, quay lại lần theo bước hướng khu cắm trại tìm hộp nằm đường điểm D 1.2 km xa điểm C (xem Hình 2.6(b)). Vectơ độ dời D→AD tìm hộp điểm D là gì? Vectơ độ dời D→DB điểm D lỗ là gì? Thiết lập điểm nghỉ C vectơ độ dời D→AC=0.75D→AB. Bắt đầu điểm C, đi tây nam (hướng khu cắm trại), nghĩa vectơ độ dời D→CD điểm C điểm D đối song song D→AB. Độ lớn |D→CD| DCD=1.2km=0.2DAB, vectơ độ dời thứ hai D→CD=−0.2D→AB. Tổng độ dời D→AD tương đối khu cắm trại tổng vectơ hai vectơ độ dời: vectơ D→AC (khu cắm trại điểm nghỉ) vectơ D→CD (điểm nghỉ điểm tìm hộp):</p>
+<div id="fs-id1167132225666"><header/><section>
+<div id="fs-id1167132476572"><p>D→AD=D→AC+D→CD.</p><div>
+  <p>2.3</p></div>
+</div>
+</section></div>
+<p id="fs-id1167132507760">Tổng vectơ hai (hoặc nhiều) vectơ gọi vectơ hợp lực, ngắn gọn, hợp lực. Vectơ phía phải Phương trình 2.3 biết, tìm hợp lực D→AD sau:</p>
+<div id="fs-id1167133527385"><p>D→AD=D→AC+D→CD=0.75D→AB−0.2D→AB=(0.75−0.2)D→AB=0.55D→AB.</p><div>
+  <p>2.4</p></div>
+</div>
+<p id="fs-id1167132416496">Bạn cuối đến ao B, vectơ độ dời D→AB điểm A tổng vectơ vectơ độ dời D→AD điểm A điểm D vectơ độ dời D→DB điểm D lỗ câu cá: D→AB=D→AD+D→DB (xem Hình 2.6(c)). Điều nghĩa vectơ độ dời D→DB hiệu hai vectơ:</p>
+<div id="fs-id1167132441548"><p>D→DB=D→AB−D→AD=D→AB+(−D→AD).</p><div>
+  <p>2.5</p></div>
+</div>
+<p id="fs-id1167132281683">Lưu ý hiệu hai vectơ không tổng vectơ hai vectơ số hạng thứ hai Phương trình 2.5 vectơ −D→AD (đối song song D→AD). Thay Phương trình 2.4 Phương trình 2.5, thu vectơ độ dời thứ hai:</p>
+<div id="fs-id1167133768313"><p>D→DB=D→AB−D→AD=D→AB−0.55D→AB=(1.0−0.55)D→AB=0.45D→AB.</p><div>
+  <p>2.6</p></div>
+</div>
+<p id="fs-id1167132499982">Kết nghĩa bạn đi DDB=0.45DAB=0.45(6.0km)=2.7km điểm tìm hộp đồ câu lỗ câu cá.</p>
+<p id="fs-id1167132237953">Vectơ A→ B→ nằm dọc đường thẳng (nghĩa chiều), ví dụ cắm trại, hợp lực R→=A→+B→ hiệu D→=A→−B→ nằm dọc cùng hướng. Minh họa cộng trừ vectơ vẽ vectơ tương ứng tỉ lệ chiều, thể hiện Hình 2.7.</p>
+<p id="fs-id1167132378007">Minh họa hợp lực A→ B→ hai vectơ song song, vẽ dọc đường thẳng đặt gốc vectơ cuối vectơ kiểu đầu-đến-đuôi (xem Hình 2.7(b)). Độ lớn hợp lực tổng độ lớn: R = A + B. Hướng hợp lực song song hai vectơ. Vectơ A→ đối song song vectơ B→, vẽ dọc đường thẳng kiểu đầu-đến-đầu (Hình 2.7(c)), đuôi-đến-đuôi, đầu-đến-đuôi. Độ lớn hiệu vectơ, khi đó, giá trị tuyệt đối D=|A−B| hiệu độ lớn. Hướng vectơ hiệu D→ song song hướng vectơ dài hơn.</p>
+<p id="fs-id1167132299184">Nói chung, chiều — chiều cao hơn, mặt phẳng không gian — cộng số vectơ làm thứ tự cộng vectơ giao hoán,</p>
+<div id="fs-id1167132463322"><header/><section>
+<div id="fs-id1167132501766"><p>A→+B→=B→+A→,</p><div>
+  <p>2.7</p></div>
+</div>
+</section></div>
+<p id="fs-id1167132569455">kết hợp,</p>
+<div id="fs-id1167132239544"><header/><section>
+<div id="fs-id1167133454633"><p>(A→+B→)+C→=A→+(B→+C→).</p><div>
+  <p>2.8</p></div>
+</div>
+</section></div>
+<p id="fs-id1167132342483">Hơn nữa, nhân đại lượng vô hướng phân phối:</p>
+<div id="fs-id1167132615617"><header/><section>
+<div id="fs-id1167132615620"><p>α1A→+α2A→=(α1+α2)A→.</p><div>
+  <p>2.9</p></div>
+</div>
+</section></div>
+<p id="fs-id1167132413323">Dùng tính chất phân phối Phương trình 2.4 Phương trình 2.6.</p>
+<p id="fs-id1167132397556">Cộng nhiều vectơ chiều, thuận tiện dùng khái niệm vectơ đơn vị. Vectơ đơn vị, ký hiệu ký hiệu chữ mũ, u^, độ lớn đơn vị không đơn vị vật lý |u^|≡u=1. Vai trò vectơ đơn vị xác định hướng. Ví dụ, thay nói vectơ D→AB độ lớn 6.0 km hướng đông bắc, giới thiệu vectơ đơn vị u^ hướng đông bắc nói ngắn gọn D→AB=(6.0km)u^. Khi đó hướng tây nam đơn giản cho vectơ đơn vị −u^. Cách này, độ dời 6.0 km hướng tây nam biểu diễn vectơ</p><div id="fs-id1167132499315"><p>D→BA=(−6.0km)u^.</p></div>
+<div id="fs-id1167132203045"><header><h3>Ví dụ 2.1</h3></header><section>
+<div>
+<p id="fs-id1167132203047"/><h4>Bọ rùa đi bộ</h4><p>Thước đo dài dựa tường phòng thí nghiệm vật lý đầu 200 cm sàn. Bọ rùa đậu mốc 100 cm bò ngẫu nhiên dọc thước. Trước đi 15 cm hướng sàn, đi 56 cm hướng tường, đi 3 cm hướng sàn lần nữa. Khi đó, sau dừng ngắn, tiếp tục 25 cm hướng sàn, lần nữa, bò lên 19 cm hướng tường trước nghỉ hoàn toàn (Hình 2.8). Tìm vectơ tổng độ dời vị trí nghỉ cuối thước.</p><p id="fs-id1167132688912"/><h4>Chiến lược</h4><p>Chọn hướng dọc thước hướng sàn hướng vectơ đơn vị u^, hướng sàn +u^ hướng tường −u^. Bọ rùa thực tổng năm độ dời:</p><div id="fs-id1167133508498"><p>D→1=(15cm)(+u^),D→2=(56cm)(−u^),D→3=(3cm)(+u^),D→4=(25cm)(+u^),vàD→5=(19cm)(−u^).</p></div>
+<p id="fs-id1167132241640">Tổng độ dời D→ hợp lực mọi vectơ độ dời.</p>
+<div id="CNX_UPhysics_02_01_ladybug"><figure><span id="fs-id1167133748196">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b459dcdaa21665d40c6139e4febaa39ab471fcfe" alt="Năm độ dời của bọ rùa trên thước dựa tường, hướng +u về sàn, −u lên thước." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.8 Năm độ dời bọ rùa. Lưu ý vẽ sơ đồ này, độ lớn độ dời không vẽ tỉ lệ. (ghi công "bọ rùa": sửa đổi công việc “Persian Poet Gal”/Wikimedia Commons)</figcaption></figure></div><p id="fs-id1167133826776"/><h4>Lời giải</h4><p>Hợp lực mọi vectơ độ dời là</p><div id="fs-id1167133826781"><p>D→=D→1+D→2+D→3+D→4+D→5=(15cm)(+u^)+(56cm)(−u^)+(3cm)(+u^)+(25cm)(+u^)+(19cm)(−u^)=(15−56+3+25−19)cmu^=−32cmu^.</p></div>
+<p id="fs-id1167132436133">Tính toán này, dùng định luật phân phối cho Phương trình 2.9. Kết đọc tổng vectơ độ dời hướng xa mốc 100 cm (vị trí đậu ban đầu) hướng đầu thước mét chạm tường. Đầu chạm tường đánh dấu 0 cm, vị trí cuối bọ rùa mốc (100 – 32)cm = 68 cm.</p>
+</div></section></div>
+<div id="fs-id1167133521609"><header><h3>Kiểm tra mức hiểu 2.2</h3></header><section>
+<div>
+<div id="fs-id1167132473641"><header/><section>
+<div id="fs-id1167132473643"><div>
+<p id="fs-id1167132473645">Thợ lặn hang vào đường hầm dài nước. Độ dời tương đối điểm vào 20 m, vô tình đánh rơi máy ảnh, không nhận thiếu 6 m xa đường hầm. Bơi lại 10 m không tìm máy ảnh, quyết định kết thúc lặn. Xa điểm vào bao nhiêu? Lấy hướng dương đường hầm, vectơ độ dời tương đối điểm vào là gì?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1167132371115"><h3>Đại số vectơ hai chiều</h3>
+<p id="fs-id1167132342179">Vectơ nằm mặt phẳng — nghĩa hai chiều — nhân đại lượng vô hướng, cộng vectơ khác, trừ vectơ khác theo định luật chung biểu diễn Phương trình 2.1, Phương trình 2.2, Phương trình 2.7, Phương trình 2.8. Tuy nhiên, quy tắc cộng hai vectơ mặt phẳng trở nên phức tạp quy tắc cộng vectơ chiều. Dùng định luật hình học xây dựng vectơ hợp lực, lượng giác tìm độ lớn hướng vectơ. Cách tiếp cận hình học thường dùng điều hướng (Hình 2.9). Mục này, cần tay hai thước kẻ, êke, thước đo góc, bút chì, tẩy vẽ vectơ tỉ lệ xây dựng hình học.</p>
+<div id="CNX_UPhysics_02_01_navigation"><figure>
+<span id="fs-id1167133541239">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7a915a68eac09f0fa59211c4b0367151b6a8fb54" alt="Ảnh đo khoảng cách trên bản đồ bằng compa và thước kẻ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.9 Điều hướng, định luật hình học dùng vẽ độ dời hợp lực đồ hàng hải.</figcaption></figure></div>
+<p id="fs-id1167132594682">Xây dựng hình học tổng hai vectơ mặt phẳng, theo quy tắc hình bình hành. Giả sử hai vectơ A→ B→ vị trí tùy ý thể hiện Hình 2.10. Tịnh tiến song song bắt đầu vectơ khác, sau tịnh tiến, hai vectơ gốc cùng điểm. Giờ, cuối vectơ A→ vẽ đường thẳng song song vectơ B→ cuối vectơ B→ vẽ đường thẳng song song vectơ A→ (đường đứt nét Hình 2.10). Cách này, thu hình bình hành. Gốc hai vectơ vẽ đường chéo hợp lực R→ hai vectơ: R→=A→+B→ (Hình 2.10(a)). Đường chéo khác hình bình hành hiệu vectơ hai vectơ D→=A→−B→, thể hiện Hình 2.10(b). Lưu ý cuối vectơ hiệu đặt cuối vectơ A→.</p>
+<div id="CNX_UPhysics_02_01_vector04"><figure>
+<span id="fs-id1167133635872">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/aea4d364f6152184d97a3b9c20ff52508b8c61ac" alt="Quy tắc hình bình hành: hợp lực R=A+B và hiệu D=A−B là hai đường chéo." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.10 Quy tắc hình bình hành cộng hai vectơ. Thực tịnh tiến song song vectơ điểm gốc (đánh dấu chấm) trùng xây dựng hình bình hành hai cạnh vectơ hai cạnh khác (biểu thị đường đứt nét) song song vectơ. (a) Vẽ vectơ hợp lực R→ dọc đường chéo hình bình hành điểm chung góc đối. Chiều dài R vectơ hợp lực không tổng độ lớn hai vectơ. (b) Vẽ vectơ hiệu D→=A→−B→ dọc đường chéo nối đầu vectơ. Đặt gốc vectơ D→ cuối vectơ B→ cuối (đầu mũi tên) vectơ D→ cuối vectơ A→. Chiều dài D vectơ hiệu không hiệu độ lớn hai vectơ.</figcaption></figure></div>
+<p id="fs-id1167132362973">Suy quy tắc hình bình hành độ lớn vectơ hợp lực độ lớn vectơ hiệu không biểu diễn tổng hiệu đơn giản độ lớn A B, chiều dài đường chéo không biểu diễn tổng đơn giản chiều dài cạnh. Dùng xây dựng hình học tìm độ lớn |R→| |D→|, dùng định luật lượng giác tam giác, dẫn đại số phức tạp. Hai cách tránh phức tạp đại số. Cách dùng phương pháp thành phần, kiểm tra mục tiếp theo. Cách vẽ vectơ tỉ lệ, thực điều hướng, đọc chiều dài vectơ góc gần đúng (hướng) đồ thị. Mục này kiểm tra cách tiếp cận thứ hai.</p>
+<p id="fs-id1167132501642">Cần cộng ba vectơ nhiều hơn, lặp lại quy tắc hình bình hành cặp vectơ tìm hợp lực mọi hợp lực. Ba vectơ, ví dụ, trước tìm hợp lực vectơ 1 vectơ 2, tìm hợp lực hợp lực vectơ 3. Thứ tự chọn cặp vectơ không quan trọng phép cộng vectơ giao hoán kết hợp (xem Phương trình 2.7 Phương trình 2.8). Trước nêu quy tắc chung suy ứng dụng lặp lại quy tắc hình bình hành, xem ví dụ.</p>
+<p id="fs-id1167132267118">Giả sử kế hoạch chuyến nghỉ Florida. Khởi hành Tallahassee, thủ phủ bang, kế hoạch thăm chú Joe Jacksonville, xem anh họ Vinny Daytona Beach, dừng vui Orlando, xem biểu diễn xiếc Tampa, thăm Đại học Florida Gainesville. Tuyến biểu diễn năm vectơ độ dời A→, B→, C→, D→, E→, biểu thị vectơ đỏ Hình 2.11. Tổng độ dời đến Gainesville là bao nhiêu? Tổng độ dời tổng vectơ năm vectơ độ dời, tìm dùng quy tắc hình bình hành bốn lần. Cách khác, nhớ vectơ độ dời bắt đầu vị trí ban đầu (Tallahassee) kết thúc vị trí cuối (Gainesville), tổng vectơ độ dời vẽ trực tiếp mũi tên nối Tallahassee Gainesville (xem vectơ xanh Hình 2.11). Dùng quy tắc hình bình hành bốn lần, hợp lực R→ thu xác vectơ xanh nối Tallahassee Gainesville: R→=A→+B→+C→+D→+E→.</p>
+<div id="CNX_UPhysics_02_01_vector05"><figure>
+<span id="fs-id1167132322121">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dc807ba8428762314bf2489f0ea371cde5ab4169" alt="Bản đồ Florida với năm vectơ độ dời đỏ A đến E và hợp lực xanh R." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.11 Dùng quy tắc hình bình hành bốn lần, thu vectơ hợp lực R→=A→+B→+C→+D→+E→, vectơ xanh nối Tallahassee Gainesville.</figcaption></figure></div>
+<p id="fs-id1167132444404">Vẽ vectơ hợp lực nhiều vectơ tổng quát hóa dùng xây dựng hình học đuôi-đến-đầu. Giả sử muốn vẽ vectơ hợp lực R→ bốn vectơ A→, B→, C→, D→ (Hình 2.12(a)). Chọn vectơ vectơ thực tịnh tiến song song vectơ thứ hai vị trí gốc (“đuôi”) vectơ thứ hai trùng cuối (“đầu”) vectơ thứ nhất. Khi đó, chọn vectơ thứ ba thực tịnh tiến song song vectơ thứ ba vị trí gốc vectơ thứ ba trùng cuối vectơ thứ hai. Lặp lại thủ tục mọi vectơ sắp xếp đầu-đến-đuôi thể hiện Hình 2.12. Vẽ vectơ hợp lực R→ nối gốc (“đuôi”) vectơ thứ nhất cuối (“đầu”) vectơ cuối. Cuối vectơ hợp lực cuối vectơ cuối. Cộng vectơ kết hợp giao hoán, thu cùng vectơ hợp lực bất kể vectơ chọn thứ nhất, thứ hai, thứ ba, thứ tư xây dựng.</p>
+<div id="CNX_UPhysics_02_01_vector06"><figure>
+<span id="fs-id1167132205226">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/90ed675f64af59059aa74c026c2675045fac1a43" alt="Phương pháp đuôi-đến-đầu cộng bốn vectơ A, B, C, D thành hợp lực R." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.12 Phương pháp đuôi-đến-đầu vẽ vectơ hợp lực R→=A→+B→+C→+D→. (a) Bốn vectơ độ lớn hướng khác. (b) Vectơ (a) tịnh tiến vị trí gốc (“đuôi”) vectơ cuối (“đầu”) vectơ khác. Vectơ hợp lực vẽ gốc (“đuôi”) vectơ thứ nhất cuối (“đầu”) vectơ cuối sắp xếp.</figcaption></figure></div>
+<div id="fs-id1167132310249"><header><h3>Ví dụ 2.2</h3></header><section>
+<div>
+<p id="fs-id1167132546290"/><h4>Xây dựng hình học hợp lực</h4><p>Ba vectơ độ dời A→, B→, C→ Hình 2.13 xác định độ lớn A = 10.0, B = 7.0, C = 8.0, tương ứng, góc hướng tương ứng hướng ngang α=35°, β=−110°, γ=30°. Đơn vị vật lý độ lớn centimét. Chọn tỉ lệ thuận tiện dùng thước kẻ thước đo góc tìm tổng vectơ: (a) R→=A→+B→, (b) D→=A→−B→, (c) S→=A→−3B→+C→.</p><div id="CNX_UPhysics_02_01_vector07"><figure>
+<span id="fs-id1167132361887">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/53e6e90c061e0ab600ccb1a95f2b60d389ea9a6f" alt="Vectơ A, B, C, F với độ lớn và góc hướng cho trước." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.13 Vectơ dùng Ví dụ 2.2 tính năng Kiểm tra mức hiểu theo.</figcaption></figure></div>
+<p id="fs-id1167132688124"/><h4>Chiến lược</h4><p>Xây dựng hình học, tìm vectơ nghĩa tìm độ lớn góc hướng hướng ngang. Chiến lược vẽ tỉ lệ vectơ xuất hiện phía phải phương trình xây dựng vectơ hợp lực. Khi đó, dùng thước kẻ thước đo góc đọc độ lớn hợp lực góc hướng. Phần (a) (b) dùng quy tắc hình bình hành. (c) dùng phương pháp đuôi-đến-đầu.</p><p id="fs-id1167132688134"/><h4>Lời giải</h4><p>Phần (a) (b), gắn gốc vectơ B→ gốc vectơ A→, thể hiện Hình 2.14, xây dựng hình bình hành. Đường chéo ngắn hình bình hành tổng A→+B→. Đường chéo dài hiệu A→−B→. Dùng thước kẻ đo chiều dài đường chéo, thước đo góc đo góc hướng ngang. Hợp lực R→, thu R = 5.8 cm θR≈0°. Hiệu D→, thu D = 16.2 cm θD=49.3°, thể hiện Hình 2.14.</p><div id="CNX_UPhysics_02_01_vector08"><figure>
+<span id="fs-id1167132685555">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/502286dafb735bc92bd98f7a26e8e2a5d2af9bfd" alt="Hình bình hành A và B: hợp lực R độ lớn 5.8, hiệu D độ lớn 16.2 góc 49.3°." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.14 Dùng quy tắc hình bình hành giải (a) (tìm hợp lực, đỏ) (b) (tìm hiệu, xanh).</figcaption></figure></div>
+<p id="fs-id1167132451912">(c), bắt đầu vectơ −3B→ vẽ vectơ lại đuôi-đến-đầu thể hiện Hình 2.15. Cộng vectơ, thứ tự vẽ vectơ không quan trọng, vẽ vectơ tỉ lệ quan trọng. Tiếp theo, vẽ vectơ S→ gốc vectơ thứ nhất cuối vectơ cuối đặt đầu mũi tên cuối S→. Dùng thước kẻ đo chiều dài S→, thấy độ lớn S = 36.9 cm. Dùng thước đo góc thấy góc hướng θS=52.9°. Giải thể hiện Hình 2.15.</p>
+<div id="CNX_UPhysics_02_01_vector09"><figure>
+<span id="fs-id1167132499445">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/daaae0fe41137f298679b3bdfa0621cda8916f22" alt="Cộng đuôi-đến-đầu −3B, A, C thành vectơ S độ lớn 36.9 góc 52.9°." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.15 Dùng phương pháp đuôi-đến-đầu giải (c) (tìm vectơ S→, xanh lá).</figcaption></figure></div>
+</div></section></div>
+<div id="fs-id1167132487190"><header><h3>Kiểm tra mức hiểu 2.3</h3></header><section>
+<div>
+<div id="fs-id1167132487194"><header/><section>
+<div id="fs-id1167132487196"><div>
+<p id="fs-id1167133787376">Dùng ba vectơ độ dời A→, B→, F→ Hình 2.13, chọn tỉ lệ thuận tiện, dùng thước kẻ thước đo góc tìm vectơ G→ cho phương trình vectơ G→=A→+2B→−F→.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1167133568457"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1167133568461">Quan sát cộng vectơ mặt phẳng thăm máy tính vectơ, tham gia mô phỏng Phet.</p><div id="eip-idm335872368">
+<div><p>Truy cập nội dung đa phương tiện</p></div>
+</div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_804f20ad-1292-404c-9289-cb39d0e990e4"><h2 id="page_804f20ad-1292-404c-9289-cb39d0e990e4_titlecreatedbycookbook">2.2 Hệ tọa độ và thành phần vectơ</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Mô tả vectơ hai và ba chiều theo thành phần, dùng vectơ đơn vị dọc trục.</li>
+<li>Phân biệt thành phần vectơ vectơ và thành phần vô hướng vectơ.</li>
+<li>Giải thích độ lớn vectơ định nghĩa theo thành phần vectơ nào.</li>
+<li>Xác định góc hướng vectơ mặt phẳng.</li>
+<li>Giải thích kết nối tọa độ cực và tọa độ Descartes mặt phẳng.</li>
+</ul></section></div>
+
+<p id="fs-id1167133446629">Vectơ thường mô tả theo thành phần hệ tọa độ. Ngay đời sống hàng ngày tự nhiên gọi khái niệm thành phần vectơ hệ tọa độ chữ nhật. Ví dụ, hỏi hướng địa điểm cụ thể, có khả năng nói đi 40 km đông 30 km bắc 50 km hướng 37° bắc đông.</p>
+
+<p id="fs-id1167133855194">Hệ tọa độ xy chữ nhật (Descartes) mặt phẳng, điểm mặt phẳng mô tả cặp tọa độ (x, y). Cách tương tự, vectơ A→ mặt phẳng mô tả cặp tọa độ vectơ. Tọa độ x vectơ A→ gọi thành phần x tọa độ y vectơ A→ gọi thành phần y. Thành phần x vectơ vectơ ký hiệu A→x. Thành phần y vectơ vectơ ký hiệu A→y. Hệ Descartes, thành phần vectơ x y vectơ hình chiếu trực giao, minh họa Hình 2.16, vectơ trục x- y-, tương ứng. Cách này, theo quy tắc hình bình hành cộng vectơ, vectơ mặt phẳng Descartes biểu diễn tổng vectơ thành phần vectơ:</p>
+
+<div id="fs-id1167133635848"><p>A→=A→x+A→y.</p><div>
+  <p>2.10</p></div>
+</div>
+
+<p id="fs-id1167132574978">Minh họa Hình 2.16, vectơ A→ đường chéo hình chữ nhật thành phần x A→x cạnh song song trục x thành phần y A→y cạnh song song trục y. Thành phần vectơ A→x trực giao thành phần vectơ A→y.</p>
+
+<div id="CNX_UPhysics_02_02_comp01"><figure>
+<span id="fs-id1167132569814">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2a19fdccaf5ea0a214e002ee5dc11ce2725a8cf6" alt="Vectơ A trong hệ xy, thành phần Ax và Ay là hình chiếu trực giao lên hai trục." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.16 Vectơ A→ mặt phẳng hệ tọa độ Descartes tổng vectơ thành phần x- y-vectơ. Thành phần x-vectơ A→x hình chiếu trực giao vectơ A→ trục x. Thành phần y-vectơ A→y hình chiếu trực giao vectơ A→ trục y. Số Ax Ay nhân vectơ đơn vị thành phần vô hướng vectơ.</figcaption></figure></div>
+
+<p id="fs-id1167132422244">Thông lệ ký hiệu hướng dương trục x vectơ đơn vị i^ hướng dương trục y vectơ đơn vị j^. Vectơ đơn vị trục, i^ j^, định nghĩa hai hướng trực giao mặt phẳng. Thể hiện Hình 2.16, thành phần x- y- vectơ viết theo vectơ đơn vị trục:</p>
+
+<div id="fs-id1167132230873"><p>{A→x=Axi^A→y=Ayj^.</p><div>
+  <p>2.11</p></div>
+</div>
+
+<p id="fs-id1167133345023">Vectơ A→x A→y định nghĩa Phương trình 2.11 thành phần vectơ vectơ A→. Số Ax Ay định nghĩa thành phần vectơ Phương trình 2.11 thành phần vô hướng vectơ A→. Kết hợp Phương trình 2.10 Phương trình 2.11, thu dạng thành phần vectơ:</p>
+
+<div id="fs-id1167132413666"><header/><section>
+<div id="fs-id1167132256590"><p>A→=Axi^+Ayj^.</p><div>
+  <p>2.12</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1167132689436">Biết tọa độ b(xb,yb) điểm gốc vectơ (b viết tắt “bắt đầu”) tọa độ e(xe,ye) điểm cuối vectơ (e viết tắt “kết thúc”), thu thành phần vô hướng vectơ đơn giản trừ tọa độ điểm gốc tọa độ điểm cuối:</p>
+
+<div id="fs-id1167132581667"><header/><section>
+<div id="fs-id1167132197498"><p>{Ax=xe−xbAy=ye−yb.</p><div>
+  <p>2.13</p></div>
+</div>
+</section></div>
+
+<div id="fs-id1167132341727"><header><h3>Ví dụ 2.3</h3></header><section>
+<div>
+<p id="fs-id1167132481511"/><h4>Độ dời con trỏ chuột</h4><p>Con trỏ chuột màn hình máy tính vị trí ban đầu điểm (6.0 cm, 1.6 cm) tương đối góc trái. Di chuyển con trỏ biểu tượng đặt điểm (2.0 cm, 4.5 cm), vectơ độ dời con trỏ là gì?</p><p id="fs-id1167132467105"/><h4>Chiến lược</h4><p>Gốc hệ tọa độ xy góc trái màn hình máy tính. Do đó, vectơ đơn vị i^ trục x hướng ngang phải vectơ đơn vị j^ trục y hướng dọc lên. Gốc vectơ độ dời đặt điểm b(6.0, 1.6) cuối vectơ độ dời đặt điểm e(2.0, 4.5). Thay tọa độ điểm Phương trình 2.13 tìm thành phần vô hướng Dx Dy vectơ độ dời D→. Cuối cùng, thay tọa độ Phương trình 2.12 viết vectơ độ dời dạng thành phần vectơ.</p><p id="fs-id1167132750241"/><h4>Lời giải</h4><p>Xác định xb=6.0, xe=2.0, yb=1.6, ye=4.5, đơn vị vật lý 1 cm. Thành phần vô hướng x- y- vectơ độ dời là</p><div id="fs-id1167132421063"><p>Dx=xe−xb=(2.0−6.0)cm=−4.0cm,Dy=ye−yb=(4.5−1.6)cm=+2.9cm.</p></div>
+<p id="fs-id1167133553723">Dạng thành phần vectơ vectơ độ dời là</p>
+<div id="fs-id1167132371006"><p>D→=Dxi^+Dyj^=(−4.0cm)i^+(2.9cm)j^=(−4.0i^+2.9j^)cm.</p><div>
+  <p>2.14</p></div>
+</div>
+<p id="fs-id1167133550452">Giải thể hiện Hình 2.17.</p>
+<div id="CNX_UPhysics_02_02_comp02"><figure>
+<span id="fs-id1167133456186">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6e71ca8a0d86b8d2ecf8cab8cef05b9ddd9401bd" alt="Vectơ độ dời D từ (6.0, 1.6) đến (2.0, 4.5), Dx=−4.0i^, Dy=+2.9j^." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.17 Đồ thị vectơ độ dời. Vectơ hướng điểm gốc b điểm cuối e.</figcaption></figure></div>
+<p id="fs-id1167132539226"/><h4>Ý nghĩa</h4><p>Lưu ý đơn vị vật lý — ở đây, 1 cm — đặt thành phần vectơ đơn vị toàn cục hai thành phần, Phương trình 2.14. Thường, cách thứ hai thuận tiện đơn giản.</p><p id="fs-id1167132354421">Thành phần x vectơ D→x=−4.0i^=4.0(−i^) vectơ độ dời độ lớn |D→x|=|−4.0||i^|=4.0 độ lớn vectơ đơn vị |i^|=1. Lưu ý, hướng thành phần x −i^, đối song song hướng trục +x; do đó, vectơ thành phần x D→x hướng trái, thể hiện Hình 2.17. Thành phần x vô hướng vectơ D→ Dx=−4.0.</p>
+<p id="fs-id1167132436291">Tương tự, thành phần y vectơ D→y=+2.9j^ vectơ độ dời độ lớn |D→y|=|2.9||j^|=2.9 độ lớn vectơ đơn vị |j^|=1. Hướng thành phần y +j^, song song hướng trục +y. Do đó, vectơ thành phần y D→y hướng lên, thấy Hình 2.17. Thành phần y vô hướng vectơ D→ Dy=+2.9. Vectơ độ dời D→ hợp lực hai thành phần vectơ.</p>
+<p id="fs-id1167132579136">Dạng thành phần vectơ vectơ độ dời Phương trình 2.14 cho biết con trỏ chuột di chuyển màn hình 4.0 cm trái 2.9 cm lên vị trí ban đầu.</p>
+</div></section></div>
+
+<div id="fs-id1167132557954"><header><h3>Kiểm tra mức hiểu 2.4</h3></header><section>
+<div>
+<div id="fs-id1167132406917"><header/><section>
+<div id="fs-id1167133364766"><div>
+<p id="fs-id1167133617871">Ruồi xanh đậu tờ giấy đồ thị điểm đặt 10.0 cm phải mép trái 8.0 cm mép đi chậm điểm đặt 5.0 cm mép trái 5.0 cm mép. Chọn hệ tọa độ chữ nhật gốc góc trái giấy tìm vectơ độ dời ruồi. Minh họa giải vẽ đồ thị.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<p id="fs-id1167132480350">Biết thành phần vô hướng Ax Ay vectơ A→, tìm độ lớn A góc hướng θA. Góc hướng — hướng, ngắn gọn — góc vectơ tạo hướng dương trục x. Góc θA đo hướng ngược chiều kim đồng hồ trục +x vectơ (Hình 2.18). Chiều dài A, Ax, Ay tạo tam giác vuông, liên quan định lý Pythagore:</p>
+
+<div id="fs-id1167132412442"><header/><section>
+<div id="fs-id1167132245160"><p>A2=Ax2+Ay2⇔A=Ax2+Ay2.</p><div>
+  <p>2.15</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1167132688313">Phương trình hoạt động thành phần vô hướng vectơ âm. Góc hướng θA vectơ định nghĩa qua hàm tang góc θA tam giác thể hiện Hình 2.18:</p>
+
+<div id="fs-id1167133610831"><header/><section>
+<div id="fs-id1167133377087"><p>tanθ=AyAx</p><div>
+  <p>2.16</p></div>
+</div></section></div>
+
+<div id="CNX_UPhysics_02_02_comp03"><figure><span id="fs-id1167132456373">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/eb970e1cd57a07708af29926fa26b13130a5b9d9" alt="Vectơ A và hai thành phần tạo tam giác vuông, góc hướng θA với trục x." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.18 Vectơ nằm góc phần tư thứ tư, thành phần Ax dương (Hình 2.19), góc hướng θA Phương trình 2.16 giống góc θ.</figcaption></figure></div><p id="fs-id1167132436720">Vectơ nằm góc phần tư thứ tư, thành phần Ax dương (Hình 2.19), góc θ Phương trình 2.16 giống góc hướng θA. Vectơ góc phần tư thứ tư, góc θ âm, nghĩa vectơ này, góc hướng θA đo theo chiều kim đồng hồ trục x dương. Tương tự, vectơ góc phần tư thứ hai, góc θ âm. Vectơ nằm góc phần tư thứ hai thứ ba, thành phần Ax âm, góc hướng θA=θ+180° (Hình 2.19).</p><div id="CNX_UPhysics_02_02_comp04"><figure><span id="fs-id1167133399074">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6e4ad23b01d9e5a0e71a1771bd115eb0c27a0af8" alt="Vectơ ở bốn góc phần tư, dấu thành phần và góc hướng θA tương ứng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.19 Thành phần vô hướng vectơ dương âm. Vectơ góc phần tư thứ nhất (I) hai thành phần vô hướng dương vectơ góc phần tư thứ ba hai thành phần vô hướng âm. Vectơ góc phần tư II III, góc hướng vectơ θA=θ+180°.</figcaption></figure></div><div id="fs-id1167133568370"><header><h3>Ví dụ 2.4</h3></header><section>
+<div>
+<p id="fs-id1167132606822"/><h4>Độ lớn và hướng vectơ độ dời</h4><p>Di chuyển con trỏ chuột màn hình vị trí ban đầu điểm (6.0 cm, 1.6 cm) biểu tượng đặt điểm (2.0 cm, 4.5 cm). Độ lớn hướng vectơ độ dời con trỏ là bao nhiêu?</p><p id="fs-id1167132501854"/><h4>Chiến lược</h4><p>Ví dụ 2.3, tìm vectơ độ dời D→ con trỏ chuột (xem Phương trình 2.14). Xác định thành phần vô hướng Dx=−4.0cm Dy=+2.9cm thay Phương trình 2.15 Phương trình 2.16 tìm độ lớn D hướng θD, tương ứng.</p><p id="fs-id1167132276264"/><h4>Lời giải</h4><p>Độ lớn vectơ D→ là</p><div id="fs-id1167133530158"><p>D=Dx2+Dy2=(−4.0cm)2+(2.9cm)2=(4.0)2+(2.9)2cm=4.9cm.</p></div>
+<p id="fs-id1167132460158">Góc hướng là</p>
+<div id="fs-id1167132460180"><p>tanθ=DyDx=+2.9cm−4.0cm=−0.725⇒θ=tan−1(−0.725)=−35.9°.</p></div>
+<p id="fs-id1167132476441">Vectơ D→ nằm góc phần tư thứ hai, góc hướng là</p>
+<div id="fs-id1167132743478"><p>θD=θ+180°=−35.9°+180°=144.1°.</p></div>
+</div></section></div>
+
+<div id="fs-id1167132438204"><header><h3>Kiểm tra mức hiểu 2.5</h3></header><section>
+<div>
+<div id="fs-id1167132502120"><header/><section>
+<div id="fs-id1167132502143"><div>
+<p id="fs-id1167132502219">Vectơ độ dời ruồi xanh đi tờ giấy đồ thị D→=(−5.00i^−3.00j^)cm, tìm độ lớn hướng.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<p id="fs-id1167132464780">Nhiều ứng dụng, độ lớn hướng đại lượng vectơ biết cần tìm hợp lực nhiều vectơ. Ví dụ, tưởng tượng 400 xe di chuyển cầu Golden Gate San Francisco gió mạnh. Mỗi xe cho cầu đẩy khác hướng khác muốn biết đẩy hợp lực lớn có thể. Thu số kinh nghiệm xây dựng hình học tổng vectơ, biết nhiệm vụ tìm hợp lực vẽ vectơ đo chiều dài góc trở nên khó xử lý nhanh, dẫn sai số khổng lồ. Lo lắng không xuất dùng phương pháp giải tích. Bước cách tiếp cận giải tích tìm thành phần vectơ hướng độ lớn vectơ biết.</p>
+
+<p id="fs-id1167132464805">Quay lại tam giác vuông Hình 2.18. Thương cạnh kề Ax cạnh huyền A hàm cosin góc hướng θA, Ax/A=cosθA, thương cạnh đối Ay cạnh huyền A hàm sin θA, Ay/A=sinθA. Độ lớn A hướng θA biết, giải mối quan hệ thành phần vô hướng:</p>
+
+<div id="fs-id1167133740682"><header/><section>
+<div id="fs-id1167133740741"><p>{Ax=AcosθAAy=AsinθA.</p><div>
+  <p>2.17</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1167132266496">Tính thành phần vectơ Phương trình 2.17, cẩn thận góc. Góc hướng θA vectơ góc đo ngược chiều kim đồng hồ hướng dương trục x vectơ. Đo theo chiều kim đồng hồ cho góc âm.</p>
+
+<div id="fs-id1167132576856"><header><h3>Ví dụ 2.5</h3></header><section>
+<div>
+<p id="fs-id1167132576917"/><h4>Thành phần vectơ độ dời</h4><p>Đội cứu hộ trẻ mất tích theo chó tìm kiếm tên Trooper. Trooper lang thang nhiều thực nhiều đánh hơi thử dọc đường khác. Trooper cuối tìm trẻ câu chuyện kết thúc hạnh phúc, độ dời chặng có vẻ thực sự phức tạp. Chặng đi 200.0 m đông nam, chạy bắc khoảng 300.0 m. Chặng thứ ba, kiểm tra mùi cẩn thận 50.0 m hướng 30° tây bắc. Chặng thứ tư, Trooper trực tiếp nam 80.0 m, nhặt mùi quay 23° tây nam 150.0 m. Tìm thành phần vô hướng vectơ độ dời Trooper vectơ độ dời dạng thành phần vectơ chặng.</p><p id="fs-id1167132411878"/><h4>Chiến lược</h4><p>Áp dụng hệ tọa độ chữ nhật trục x dương hướng đông địa lý, hướng y dương hướng bắc địa lý. Rõ ràng, vectơ đơn vị i^ trục x hướng đông vectơ đơn vị j^ trục y hướng bắc. Trooper thực năm chặng, năm vectơ độ dời. Bắt đầu xác định độ lớn góc hướng, dùng Phương trình 2.17 tìm thành phần vô hướng độ dời Phương trình 2.12 vectơ độ dời.</p><p id="fs-id1167132516072"/><h4>Lời giải</h4><p>Chặng thứ nhất, độ lớn độ dời L1=200.0m hướng đông nam. Góc hướng θ1 lấy 45° đo theo chiều kim đồng hồ hướng đông 45°+270° đo ngược chiều kim đồng hồ hướng đông. Lựa chọn thứ nhất, θ1=−45°. Lựa chọn thứ hai, θ1=+315°. Dùng hai góc. Thành phần là</p><div id="fs-id1167132433420"><p>L1x=L1cosθ1=(200.0m)cos315°=141.4m,L1y=L1sinθ1=(200.0m)sin315°=−141.4m.</p></div>
+<p id="fs-id1167133763578">Vectơ độ dời chặng thứ nhất là</p>
+<div id="fs-id1167133763683"><p>L→1=L1xi^+L1yj^=(141.4i^−141.4j^)m.</p></div>
+<p id="fs-id1167133658240">Chặng thứ hai lang thang Trooper, độ lớn độ dời L2=300.0m hướng bắc. Góc hướng θ2=+90°. Thu kết quả:</p>
+<div id="fs-id1167132541311"><p>L2x=L2cosθ2=(300.0m)cos90°=0.0,L2y=L2sinθ2=(300.0m)sin90°=300.0m,L→2=L2xi^+L2yj^=(300.0m)j^.</p></div>
+<p id="fs-id1167132349429">Chặng thứ ba, độ lớn độ dời L3=50.0m hướng 30° tây bắc. Góc hướng đo ngược chiều kim đồng hồ hướng đông θ3=30°+90°=+120°. Điều cho câu trả lời:</p>
+<div id="fs-id1167132595199"><p>L3x=L3cosθ3=(50.0m)cos120°=−25.0m,L3y=L3sinθ3=(50.0m)sin120°=+43.3m,L→3=L3xi^+L3yj^=(−25.0i^+43.3j^)m.</p></div>
+<p id="fs-id1167132295353">Chặng thứ tư chuyến đi, độ lớn độ dời L4=80.0m hướng nam. Góc hướng lấy θ4=−90° θ4=+270°. Thu</p>
+<div id="fs-id1167132408563"><p>L4x=L4cosθ4=(80.0m)cos(−90°)=0,L4y=L4sinθ4=(80.0m)sin(−90°)=−80.0m,L→4=L4xi^+L4yj^=(−80.0m)j^.</p></div>
+<p id="fs-id1167132544336">Chặng cuối, độ lớn L5=150.0m góc θ5=−23°+270°=+247° (23° tây nam), cho</p>
+<div id="fs-id1167132571427"><p>L5x=L5cosθ5=(150.0m)cos247°=−58.6m,L5y=L5sinθ5=(150.0m)sin247°=−138.1m,L→5=L5xi^+L5yj^=(−58.6i^−138.1j^)m.</p></div>
+</div></section></div>
+
+<div id="fs-id1167128918681"><header><h3>Kiểm tra mức hiểu 2.6</h3></header><section>
+<div>
+<div id="fs-id1167128918786"><header/><section>
+<div id="fs-id1167128918869"><div>
+<p id="fs-id1167128918893">Trooper chạy 20 m tây trước nghỉ, vectơ độ dời là gì?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<section id="fs-id1167128956776"><h3>Tọa độ cực</h3>
+<p id="fs-id1167132336599">Mô tả vị trí điểm vectơ mặt phẳng, cần hai hướng trực giao. Hệ tọa độ Descartes hướng cho vectơ đơn vị i^ j^ dọc trục x trục y, tương ứng. Hệ tọa độ Descartes thuận tiện dùng mô tả độ dời vận tốc vật lực tác dụng. Tuy nhiên, trở nên rườm rà cần mô tả quay vật. Mô tả quay, thường làm việc hệ tọa độ cực.</p>
+<p id="fs-id1167132747901">Hệ tọa độ cực, vị trí điểm P mặt phẳng cho hai tọa độ cực (Hình 2.20). Tọa độ cực thứ nhất tọa độ xuyên tâm r, khoảng cách điểm P gốc. Tọa độ cực thứ hai góc φ vectơ xuyên tâm tạo hướng chọn, thường hướng x dương. Tọa độ cực, góc đo radian, rad. Vectơ xuyên tâm gắn gốc hướng xa gốc điểm P. Hướng xuyên tâm mô tả vectơ đơn vị xuyên tâm r^. Vectơ đơn vị thứ hai t^ vectơ trực giao hướng xuyên tâm r^. Hướng +t^ dương cho biết góc φ thay đổi hướng ngược chiều kim đồng hồ. Cách này, điểm P tọa độ (x, y) hệ chữ nhật mô tả tương đương hệ tọa độ cực hai tọa độ cực (r,φ). Phương trình 2.17 hợp lệ bất kỳ vectơ, dùng biểu diễn tọa độ x- y- vectơ r→. Cách này, thu kết nối tọa độ cực tọa độ chữ nhật điểm P:</p>
+<div id="fs-id1167132575879"><header/><section>
+<div id="fs-id1167132575978"><p>{x=rcosφy=rsinφ.</p><div>
+  <p>2.18</p></div>
+</div>
+</section></div>
+<div id="CNX_UPhysics_02_02_polar"><figure>
+<span id="fs-id1167132506424">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d52e90433c55249e42bad2bef3e25ba3f750d7f6" alt="Tọa độ cực: vectơ r tới điểm P, góc φ, vectơ đơn vị r^ và t^ vuông góc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.20 Dùng tọa độ cực, vectơ đơn vị r^ định nghĩa hướng dương dọc bán kính r (hướng xuyên tâm) trực giao, vectơ đơn vị t^ định nghĩa hướng dương quay góc φ.</figcaption></figure></div>
+<div id="fs-id1167132451446"><header><h3>Ví dụ 2.6</h3></header><section>
+<div>
+<p id="fs-id1167128877008"/><h4>Tọa độ cực</h4><p>Thợ săn kho báu tìm đồng bạc vị trí 20.0 m xa giếng khô hướng 20° bắc đông tìm đồng vàng vị trí 10.0 m xa giếng hướng 20° bắc tây. Tọa độ cực chữ nhật phát tương đối giếng là bao nhiêu?</p><p id="fs-id1167132401405"/><h4>Chiến lược</h4><p>Giếng đánh dấu gốc hệ tọa độ đông hướng +x. Xác định khoảng cách xuyên tâm vị trí gốc, rS=20.0m (đồng bạc) rG=10.0m (đồng vàng). Tìm tọa độ góc, chuyển 20° radian: 20°=π20/180=π/9. Dùng Phương trình 2.18 tìm tọa độ x- y- đồng.</p><p id="fs-id1167132491818"/><h4>Lời giải</h4><p>Tọa độ góc đồng bạc φS=π/9, tọa độ góc đồng vàng φG=π−π/9=8π/9. Do đó, tọa độ cực đồng bạc (rS,φS)=(20.0m,π/9) đồng vàng (rG,φG)=(10.0m,8π/9). Thay tọa độ Phương trình 2.18 thu tọa độ chữ nhật. Đồng vàng, tọa độ là</p><div id="fs-id1167132685277"><p>{xG=rGcosφG=(10.0m)cos8π/9=−9.4myG=rGsinφG=(10.0m)sin8π/9=3.4m⇒(xG,yG)=(−9.4m,3.4m).</p></div>
+<p id="fs-id1167132684974">Đồng bạc, tọa độ là</p>
+<div id="fs-id1167132432966"><p>{xS=rScosφS=(20.0m)cosπ/9=18.9myS=rSsinφS=(20.0m)sinπ/9=6.8m⇒(xS,yS)=(18.9m,6.8m).</p></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1167132342866"><h3>Vectơ ba chiều</h3>
+<p id="fs-id1167132741874">Xác định vị trí điểm không gian, cần ba tọa độ (x, y, z), tọa độ x y xác định vị trí mặt phẳng, tọa độ z cho vị trí dọc mặt phẳng. Không gian ba chiều ba hướng trực giao, cần không hai ba vectơ đơn vị định nghĩa hệ tọa độ ba chiều. Hệ tọa độ Descartes, hai vectơ đơn vị vectơ đơn vị trục x i^ vectơ đơn vị trục y j^. Vectơ đơn vị thứ ba k^ hướng trục z (Hình 2.21). Thứ tự trục ghi nhãn, thứ tự ba vectơ đơn vị xuất hiện, quan trọng định nghĩa định hướng hệ tọa độ. Thứ tự x-y-z, tương đương thứ tự i^-j^-k^, định nghĩa hệ tọa độ tay phải tiêu chuẩn (định hướng dương). Lưu ý trước trục y dùng hướng lên, ba chiều thường chọn z biểu diễn dọc. Hệ tọa độ tay phải z lên trục lại hướng phải trục hướng trang phải trục y hướng phải x hướng trang, minh họa ở đây.</p><div id="CNX_UPhysics_02_02_ijknew"><figure>
+<span id="fs-id1167133636506">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/21208e1086f8fd4a78fb383c3024ea799cfbf467" alt="Hệ tọa độ xyz tay phải với vectơ đơn vị i^, j^, k^." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.21 Ba vectơ đơn vị định nghĩa hệ Descartes không gian ba chiều. Thứ tự vectơ đơn vị xuất hiện định nghĩa định hướng hệ tọa độ. Thứ tự thể hiện định nghĩa định hướng tay phải.</figcaption></figure></div>
+<p id="fs-id1167132688199">Không gian ba chiều, vectơ A→ ba thành phần vectơ: thành phần x A→x=Axi^, phần vectơ A→ dọc trục x; thành phần y A→y=Ayj^, phần A→ dọc trục y; thành phần z A→z=Azk^, phần vectơ dọc trục z. Vectơ không gian ba chiều tổng vectơ ba thành phần vectơ (Hình 2.22):</p>
+<div id="fs-id1167133745530"><header/><section>
+<div id="fs-id1167132278018"><p>A→=Axi^+Ayj^+Azk^.</p><div>
+  <p>2.19</p></div>
+</div>
+</section></div>
+<p id="fs-id1167132736522">Biết tọa độ gốc b(xb,yb,zb) cuối e(xe,ye,ze), thành phần vô hướng thu lấy hiệu: Ax Ay cho Phương trình 2.13 thành phần z cho bởi</p>
+<div id="fs-id1167132432269"><header/><section>
+<div id="fs-id1167133636864"><p>Az=ze−zb.</p><div>
+  <p>2.20</p></div>
+</div>
+</section></div>
+<p id="fs-id1167132436510">Độ lớn A thu tổng quát hóa Phương trình 2.15 ba chiều:</p>
+<div id="fs-id1167132451249"><header/><section>
+<div id="fs-id1167132468770"><p>A=Ax2+Ay2+Az2.</p><div>
+  <p>2.21</p></div>
+</div>
+</section></div>
+<p id="fs-id1167132716914">Biểu thức độ lớn vectơ áp dụng định lý Pythagore hai lần. Thấy Hình 2.22, đường chéo mặt phẳng xy chiều dài Ax2+Ay2 bình phương cộng bình phương Az2 cho A2. Lưu ý thành phần z không, vectơ nằm hoàn toàn mặt phẳng xy mô tả rút hai chiều.</p>
+<div id="CNX_UPhysics_02_02_vector3D"><figure>
+<span id="fs-id1167132275257">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/db29da782127346b7d812d2a3649319eae457d84" alt="Vectơ A trong không gian xyz là tổng ba thành phần Ax, Ay, Az tạo hộp chữ nhật." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.22 Vectơ không gian ba chiều tổng vectơ ba thành phần vectơ.</figcaption></figure></div>
+<div id="fs-id1167132572875"><header><h3>Ví dụ 2.7</h3></header><section>
+<div>
+<p id="fs-id1167133796456"/><h4>Cất cánh máy bay không người lái</h4><p>Cất cánh IAI Heron (Hình 2.23), vị trí tương đối tháp kiểm soát 100 m mặt đất, 300 m đông, 200 m bắc. Một phút sau, vị trí 250 m mặt đất, 1200 m đông, 2100 m bắc. Vectơ độ dời máy bay không người lái tương đối tháp kiểm soát là gì? Độ lớn vectơ độ dời là bao nhiêu?</p><div id="CNX_UPhysics_02_02_heron"><figure>
+<span id="fs-id1167132419821">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e9bf2a79852932a4ebbb63972c2aa2455a2961c0" alt="Ảnh máy bay không người lái." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.23 Máy bay không người lái IAI Heron bay. (ghi công: SSgt Reynaldo Ramon, USAF)</figcaption></figure></div>
+<p id="fs-id1167132316146"/><h4>Chiến lược</h4><p>Lấy gốc hệ tọa độ Descartes tháp kiểm soát. Hướng trục +x cho vectơ đơn vị i^ đông, hướng trục +y cho vectơ đơn vị j^ bắc, hướng trục +z cho vectơ đơn vị k^, hướng lên mặt đất. Vị trí thứ nhất máy bay không người lái gốc (hoặc, tương đương, bắt đầu) vectơ độ dời vị trí thứ hai cuối vectơ độ dời.</p><p id="fs-id1167132742913"/><h4>Lời giải</h4><p>Xác định b (300.0 m, 200.0 m, 100.0 m) e (1200 m, 2100 m, 250 m), dùng Phương trình 2.13 Phương trình 2.20 tìm thành phần vô hướng vectơ độ dời máy bay không người lái:</p><div id="fs-id1167132412113"><p>{Dx=xe−xb=1200.0m−300.0m=900.0m,Dy=ye−yb=2100.0m−200.0m=1900.0m,Dz=ze−zb=250.0m−100.0m=150.0m.</p></div>
+<p id="fs-id1167132389342">Thay thành phần Phương trình 2.19 tìm vectơ độ dời:</p>
+<div id="fs-id1167132237704"><p>D→=Dxi^+Dyj^+Dzk^=900.0mi^+1900.0mj^+150.0mk^=(0.90i^+1.90j^+0.15k^)km.</p></div>
+<p id="fs-id1167132507210">Thay Phương trình 2.21 tìm độ lớn độ dời:</p><div id="fs-id1167133544768"><p>D=Dx2+Dy2+Dz2=(0.90km)2+(1.90km)2+(0.15km)2=2.11km.</p></div></div></section></div>
+<div id="fs-id1167132218339"><header><h3>Kiểm tra mức hiểu 2.7</h3></header><section>
+<div>
+<div id="fs-id1167128919148"><header/><section>
+<div id="fs-id1167132230025"><div>
+<p id="fs-id1167132230028">Vectơ vận tốc trung bình máy bay không người lái độ dời Ví dụ 2.7 u→=(15.0i^+31.7j^+2.5k^)m/s, độ lớn vectơ vận tốc máy bay không người lái là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_7a906b36-a10a-4136-85c1-c17206afe34d"><h2 id="page_7a906b36-a10a-4136-85c1-c17206afe34d_titlecreatedbycookbook">2.3 Đại số vectơ</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Áp dụng phương pháp giải tích đại số vectơ tìm vectơ hợp lực giải phương trình vectơ vectơ chưa biết.</li>
+<li>Giải thích tình huống vật lý theo biểu thức vectơ.</li>
+</ul></section></div>
+
+<p id="fs-id1167133740940">Vectơ cộng nhân đại lượng vô hướng. Cộng vectơ kết hợp (Phương trình 2.8) giao hoán (Phương trình 2.7), nhân vectơ tổng đại lượng vô hướng phân phối (Phương trình 2.9). Ngoài ra, nhân vô hướng tổng vectơ phân phối:</p>
+
+<div id="fs-id1167133395302"><header/><section>
+<div id="fs-id1167132687909"><p>α(A→+B→)=αA→+αB→.</p><div>
+  <p>2.22</p></div>
+</div></section></div>
+
+<p id="fs-id1167132295151">Phương trình này, α số (đại lượng vô hướng). Ví dụ, vectơ đối song song vectơ A→=Axi^+Ayj^+Azk^ biểu diễn đơn giản nhân A→ đại lượng vô hướng α=−1:</p>
+
+<div id="fs-id1167132423305"><header/><section>
+<div id="fs-id1167132242786"><p>−A→=−Axi^−Ayj^−Azk^.</p><div>
+  <p>2.23</p></div>
+</div>
+</section></div>
+
+<div id="fs-id1167132274932"><header><h3>Ví dụ 2.8</h3></header><section>
+<div>
+<p id="fs-id1167133740637"/><h4>Hướng chuyển động</h4><p>Hệ tọa độ Descartes i^ ký hiệu đông địa lý, j^ ký hiệu bắc địa lý, k^ ký hiệu độ cao mực nước biển, đoàn xe quân sự tiến vị trí qua lãnh thổ chưa biết vận tốc v→=(4.0i^+3.0j^+0.1k^)km/h. Đoàn xe rút lui, hướng địa lý di chuyển?</p><p id="fs-id1167132686315"/><h4>Lời giải</h4><p>Vectơ vận tốc thành phần thứ ba v→z=(+0.1km/h)k^, nói đoàn xe leo tốc độ 100 m/h qua địa hình núi. Cùng thời gian, vận tốc 4.0 km/h đông 3.0 km/h bắc, di chuyển mặt đất hướng tan−1(3/4)≈37° bắc đông. Đoàn xe rút lui, vectơ vận tốc u→ đối song song v→ dạng u→=−αv→, α số dương. Như vậy, vận tốc rút lui u→=α(−4.0i^−3.0j^−0.1k^)km/h. Dấu âm thành phần thứ ba đoàn xe xuống. Góc hướng vận tốc rút lui tan−1(−3α/−4α)≈37° nam tây. Do đó, đoàn xe di chuyển mặt đất hướng 37° nam tây xuống đường trở lại.</p></div></section></div>
+
+<p id="fs-id1167132504881">Tổng quát hóa số không đại số vectơ gọi vectơ không, ký hiệu 0→. Mọi thành phần vectơ không không, 0→=0i^+0j^+0k^, vectơ không không chiều dài không hướng.</p>
+
+<p id="fs-id1167133485200">Hai vectơ A→ B→ vectơ hiệu vectơ không:</p>
+
+<div id="fs-id1167132536774"><p>0→=A→−B→=(Axi^+Ayj^+Azk^)−(Bxi^+Byj^+Bzk^)=(Ax−Bx)i^+(Ay−By)j^+(Az−Bz)k^.</p></div>
+
+<p id="fs-id1167132244398">Phương trình vectơ nghĩa đồng thời Ax−Bx=0, Ay−By=0, Az−Bz=0. Do đó, viết A→=B→ thành phần tương ứng vectơ A→ B→ bằng:</p>
+
+<div id="fs-id1167132546286"><header/><section>
+<div id="fs-id1167132237469"><p>A→=B→⇔{Ax=BxAy=ByAz=Bz.</p><div>
+  <p>2.24</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1167133466190">Hai vectơ thành phần vô hướng tương ứng bằng.</p>
+
+<p id="fs-id1167133321055">Phân giải vectơ thành phần vô hướng (nghĩa tìm thành phần vô hướng) biểu diễn giải tích dạng thành phần vectơ (cho Phương trình 2.19) cho phép dùng đại số vectơ tìm tổng hiệu nhiều vectơ giải tích (nghĩa không dùng phương pháp đồ họa). Ví dụ, tìm hợp lực hai vectơ A→ B→, đơn giản cộng thành phần thành phần, sau:</p>
+
+<div id="fs-id1167133513778"><p>R→=A→+B→=(Axi^+Ayj^+Azk^)+(Bxi^+Byj^+Bzk^)=(Ax+Bx)i^+(Ay+By)j^+(Az+Bz)k^.</p></div>
+
+<p id="fs-id1167133347194">Cách này, dùng Phương trình 2.24, thành phần vô hướng vectơ hợp lực R→=Rxi^+Ryj^+Rzk^ tổng thành phần vô hướng tương ứng vectơ A→ B→:</p>
+
+<div id="fs-id1167133374528"><p>{Rx=Ax+Bx,Ry=Ay+By,Rz=Az+Bz.</p></div>
+
+<p id="fs-id1167133651427">Phương pháp giải tích dùng tìm thành phần hợp lực nhiều vectơ. Ví dụ, tổng N vectơ F→1,F→2,F→3,…,F→N, vectơ F→k=Fkxi^+Fkyj^+Fkzk^, vectơ hợp lực F→R là</p>
+
+<div id="fs-id1167132606022"><p>F→R=F→1+F→2+F→3+…+F→N=∑k=1NF→k=∑k=1N(Fkxi^+Fkyj^+Fkzk^)=(∑k=1NFkx)i^+(∑k=1NFky)j^+(∑k=1NFkz)k^.</p></div>
+
+<p id="fs-id1167132248220">Do đó, thành phần vô hướng vectơ hợp lực là</p>
+
+<div id="fs-id1167132485087"><header/><section>
+<div id="fs-id1167133533252"><p>{FRx=∑k=1NFkx=F1x+F2x+…+FNxFRy=∑k=1NFky=F1y+F2y+…+FNyFRz=∑k=1NFkz=F1z+F2z+…+FNz.</p><div>
+  <p>2.25</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1167132688312">Tìm thành phần vô hướng, viết hợp lực dạng thành phần vectơ:</p>
+
+<div id="fs-id1167132581946"><p>F→R=FRxi^+FRyj^+FRzk^.</p></div>
+
+<p id="fs-id1167133773960">Phương pháp giải tích tìm hợp lực, nói chung, giải phương trình vectơ quan trọng vật lý nhiều đại lượng vật lý vectơ. Ví dụ, dùng phương pháp động học tìm vectơ độ dời hợp lực vectơ vận tốc hợp lực, học tìm vectơ lực hợp lực hợp lực nhiều đại lượng vectơ suy ra, điện từ học tìm trường vectơ điện từ hợp lực.</p>
+
+<div id="fs-id1167132261116"><header><h3>Ví dụ 2.9</h3></header><section>
+<div>
+<p id="fs-id1167133318880"/><h4>Tính giải tích hợp lực</h4><p>Ba vectơ độ dời A→, B→, C→ mặt phẳng (Hình 2.13) xác định độ lớn A = 10.0, B = 7.0, C = 8.0, tương ứng, góc hướng tương ứng hướng ngang α=35°, β=−110°, γ=30°. Đơn vị vật lý độ lớn centimét. Phân giải vectơ thành phần vô hướng tìm tổng vectơ: (a) R→=A→+B→+C→, (b) D→=A→−B→, (c) S→=A→−3B→+C→.</p><p id="fs-id1167132577246"/><h4>Chiến lược</h4><p>Trước, dùng Phương trình 2.17 tìm thành phần vô hướng vectơ biểu diễn vectơ dạng thành phần vectơ cho Phương trình 2.12. Khi đó, dùng phương pháp giải tích đại số vectơ tìm hợp lực.</p><p id="fs-id1167132242429"/><h4>Lời giải</h4><p>Phân giải vectơ cho thành phần vô hướng:</p><div id="fs-id1167134942988"><p>{Ax=Acosα=(10.0cm)cos35°=8.19cmAy=Asinα=(10.0cm)sin35°=5.73cm{Bx=Bcosβ=(7.0cm)cos(−110°)=−2.39cmBy=Bsinβ=(7.0cm)sin(−110°)=−6.58cm{Cx=Ccosγ=(8.0cm)cos30°=6.93cmCy=Csinγ=(8.0cm)sin30°=4.00cm.</p></div>
+<p id="fs-id1167132580326">(a) thay trực tiếp Phương trình 2.25 tìm thành phần vô hướng hợp lực:</p><div id="fs-id1167134510972"><p>{Rx=Ax+Bx+Cx=8.19cm−2.39cm+6.93cm=12.73cmRy=Ay+By+Cy=5.73cm−6.58cm+4.00cm=3.15cm.</p></div>
+<p id="fs-id1167133781100">Do đó, vectơ hợp lực R→=Rxi^+Ryj^=(12.7i^+3.1j^)cm.</p>
+<p id="fs-id1167133765957">(b), muốn viết hiệu vectơ là</p>
+<div id="fs-id1167132465504"><p>D→=A→−B→=(Axi^+Ayj^)−(Bxi^+Byj^)=(Ax−Bx)i^+(Ay−By)j^.</p></div>
+<p id="fs-id1167132460954">Khi đó, thành phần vô hướng hiệu vectơ là</p>
+<div id="fs-id1167131335132"><p>{Dx=Ax−Bx=8.19cm−(−2.39cm)=10.58cmDy=Ay−By=5.73cm−(−6.58cm)=12.31cm.</p></div>
+<p id="fs-id1167132709417">Do đó, vectơ hiệu D→=Dxi^+Dyj^=(10.6i^+12.3j^)cm.</p>
+<p id="fs-id1167132476430">(c), viết vectơ S→ dạng tường minh:</p>
+<div id="fs-id1167132371390"><p>S→=A→−3B→+C→=(Axi^+Ayj^)−3(Bxi^+Byj^)+(Cxi^+Cyj^)=(Ax−3Bx+Cx)i^+(Ay−3By+Cy)j^.</p></div>
+<p id="fs-id1167132513458">Khi đó, thành phần vô hướng S→ là</p>
+<div id="fs-id1167131490674"><p>{Sx=Ax−3Bx+Cx=8.19cm−3(−2.39cm)+6.93cm=22.29cmSy=Ay−3By+Cy=5.73cm−3(−6.58cm)+4.00cm=29.47cm.</p></div>
+<p id="fs-id1167132255700">Vectơ S→=Sxi^+Syj^=(22.3i^+29.5j^)cm.</p>
+<p id="fs-id1167132371257"/><h4>Ý nghĩa</h4><p>Tìm thành phần vectơ, minh họa vectơ vẽ đồ thị tính độ lớn góc hướng, thể hiện Hình 2.24. Kết độ lớn (b) (c) so sánh kết cùng bài toán thu phương pháp đồ họa, thể hiện Hình 2.14 Hình 2.15. Lưu ý phương pháp giải tích sản xuất kết xác độ xác không giới hạn độ phân giải thước kẻ thước đo góc, phương pháp đồ họa dùng Ví dụ 2.2 tìm cùng hợp lực.</p><div id="CNX_UPhysics_02_03_illustr"><figure>
+<span id="fs-id1167133617804">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ef7cda0c14384cfb6243cfe6f733350e36625c1d" alt="Vectơ R, D, S với độ lớn, góc hướng và thành phần x, y tương ứng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.24 Minh họa đồ họa giải thu giải tích Ví dụ 2.9.</figcaption></figure></div>
+</div></section></div>
+
+<div id="fs-id1167132614791"><header><h3>Kiểm tra mức hiểu 2.8</h3></header><section>
+<div>
+<div id="fs-id1167132518790"><header/><section>
+<div id="fs-id1167133603308"><div>
+<p id="fs-id1167133696937">Ba vectơ độ dời A→, B→, F→ (Hình 2.13) xác định độ lớn A = 10.00, B = 7.00, F = 20.00, tương ứng, góc hướng tương ứng hướng ngang α=35°, β=−110°, φ=110°. Đơn vị vật lý độ lớn centimét. Dùng phương pháp giải tích tìm vectơ G→=A→+2B→−F→. Xác minh G = 28.15 cm θG=−68.65°.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1167133638055"><header><h3>Ví dụ 2.10</h3></header><section>
+<div>
+<p id="fs-id1167132362974"/><h4>Trò chơi kéo co</h4><p>Bốn chó tên Astro, Balto, Clifford, Dug chơi trò kéo co đồ chơi (Hình 2.25). Astro kéo đồ chơi hướng α=55° nam đông, Balto kéo hướng β=60° đông bắc, Clifford kéo hướng γ=55° tây bắc. Astro kéo mạnh 160.0 đơn vị lực (N), viết tắt A = 160.0 N. Balto kéo mạnh Astro lực độ lớn B = 200.0 N, Clifford kéo lực độ lớn C = 140.0 N. Dug kéo đồ chơi cách lực cân bằng hợp lực ba lực khác, đồ chơi không di chuyển hướng. Lực lớn hướng Dug kéo đồ chơi điều xảy ra?</p><div id="CNX_UPhysics_02_03_dogs"><figure><span id="fs-id1167132503000">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/21b8705d85d4a55c28cfdf0b9599623bca0767b5" alt="Bốn chó kéo đồ chơi tại gốc tọa độ, +x hướng đông, +y hướng bắc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.25 Bốn chó chơi trò kéo co đồ chơi.</figcaption></figure></div><p id="fs-id1167132331444"/><h4>Chiến lược</h4><p>Giả thiết đông hướng trục x dương bắc hướng trục y dương. Ví dụ 2.9, phân giải ba lực cho — A→ (kéo Astro), B→ (kéo Balto), C→ (kéo Clifford) — thành phần vô hướng tìm thành phần vô hướng vectơ hợp lực R→=A→+B→+C→. Lực kéo D→ Dug cân bằng hợp lực này, tổng D→ R→ cho vectơ không D→+R→=0→. Điều nghĩa D→=−R→, kéo Dug đối song song R→.</p><p id="fs-id1167133668717"/><h4>Lời giải</h4><p>Góc hướng θA=−α=−55°, θB=90°−β=30°, θC=90°+γ=145°, thay Phương trình 2.17 cho thành phần vô hướng ba lực cho:</p><div id="fs-id1167134588205"><p>{Ax=AcosθA=(160.0N)cos(−55°)=+91.8NAy=AsinθA=(160.0N)sin(−55°)=−131.1N{Bx=BcosθB=(200.0N)cos30°=+173.2NBy=BsinθB=(200.0N)sin30°=+100.0N{Cx=CcosθC=(140.0N)cos145°=−114.7NCy=CsinθC=(140.0N)sin145°=+80.3N.</p></div>
+<p id="fs-id1167133687686">Giờ tính thành phần vô hướng vectơ hợp lực R→=A→+B→+C→:</p>
+<div id="fs-id1167131588822"><p>{Rx=Ax+Bx+Cx=+91.8N+173.2N−114.7N=+150.3NRy=Ay+By+Cy=−131.1N+100.0N+80.3N=+49.2N.</p></div>
+<p id="fs-id1167133807733">Vectơ đối song song hợp lực R→ là</p>
+<div id="fs-id1167133839040"><p>D→=−R→=−Rxi^−Ryj^=(−150.3i^−49.2j^)N.</p></div>
+<p id="fs-id1167132568158">Độ lớn lực kéo Dug là</p><div id="fs-id1167133872702"><p>D=Dx2+Dy2=(−150.3)2+(−49.2)2N=158.1N.</p></div>
+<p id="fs-id1167133772038">Hướng lực kéo Dug là</p><div id="fs-id1167132500508"><p>θ=tan−1(DyDx)=tan−1(−49.2N−150.3N)=tan−1(49.2150.3)=18.1°.</p></div>
+<p id="fs-id1167132322975">Dug kéo hướng 18.1° nam tây hai thành phần âm, nghĩa vectơ kéo nằm góc phần tư thứ ba (Hình 2.19).</p></div></section></div>
+
+<div id="fs-id1167132471545"><header><h3>Kiểm tra mức hiểu 2.9</h3></header><section>
+<div>
+<div id="fs-id1167132230399"><header/><section>
+<div id="fs-id1167132309789"><div>
+<p id="fs-id1167133844020">Giả sử Balto Ví dụ 2.10 rời trò chơi tham dự việc quan trọng hơn, Astro, Clifford, Dug tiếp tục chơi. Kéo Astro Clifford đồ chơi không thay đổi, Dug chạy quanh cắn đồ chơi nơi khác. Lực lớn hướng Dug kéo đồ chơi cân bằng kéo kết hợp Clifford Astro? Minh họa tình huống vẽ sơ đồ vectơ biểu thị mọi lực liên quan.</p></div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1167132578194"><header><h3>Ví dụ 2.11</h3></header><section>
+<div>
+<p id="fs-id1167132621518"/><h4>Đại số vectơ</h4><p>Tìm độ lớn vectơ C→ thỏa phương trình 2A→−6B→+3C→=2j^, A→=i^−2k^ B→=−j^+k^/2.</p><p id="fs-id1167132500806"/><h4>Chiến lược</h4><p>Trước giải phương trình cho vectơ chưa biết C→. Khi đó thay A→ B→; nhóm số hạng dọc ba hướng i^, j^, k^; xác định thành phần vô hướng Cx, Cy, Cz. Cuối cùng, thay Phương trình 2.21 tìm độ lớn C.</p><p id="fs-id1167132420314"/><h4>Lời giải</h4>
+<div id="fs-id1167133767973"><p>2A→−6B→+3C→=2j^3C→=2j^−2A→+6B→C→=23j^−23A→+2B→=23j^−23(i^−2k^)+2(−j^+k^2)=23j^−23i^+43k^−2j^+k^=−23i^+(23−2)j^+(43+1)k^=−23i^−43j^+73k^.</p></div>
+<p id="fs-id1167128855452">Thành phần Cx=−2/3, Cy=−4/3, Cz=7/3, thay Phương trình 2.21 cho</p>
+<div id="fs-id1167133864064"><p>C=Cx2+Cy2+Cz2=(−2/3)2+(−4/3)2+(7/3)2=23/3.</p></div>
+</div></section></div>
+
+<div id="fs-id1167133635676"><header><h3>Ví dụ 2.12</h3></header><section>
+<div>
+<p id="fs-id1167133635678"/><h4>Độ dời người trượt tuyết</h4><p>Bắt đầu nhà nghỉ trượt tuyết, người trượt tuyết băng đồng đi 5.0 km bắc, 3.0 km tây, cuối 4.0 km tây nam trước nghỉ. Tìm tổng vectơ độ dời tương đối nhà nghỉ điểm nghỉ. Xa hướng trượt điểm nghỉ trở lại trực tiếp nhà nghỉ?</p><p id="fs-id1167132706256"/><h4>Chiến lược</h4><p>Giả thiết hệ tọa độ chữ nhật gốc nhà nghỉ trượt tuyết vectơ đơn vị i^ hướng đông vectơ đơn vị j^ hướng bắc. Ba độ dời: D→1, D→2, D→3. Xác định độ lớn D1=5.0km, D2=3.0km, D3=4.0km. Xác định hướng góc θ1=90°, θ2=180°, θ3=180°+45°=225°. Phân giải vectơ độ dời thành phần vô hướng thay thành phần Phương trình 2.25 thu thành phần vô hướng độ dời hợp lực D→ nhà nghỉ điểm nghỉ. Đường trở lại điểm nghỉ nhà nghỉ, độ dời B→=−D→. Cuối cùng, tìm độ lớn hướng B→.</p><p id="fs-id1167132288864"/><h4>Lời giải</h4><p>Thành phần vô hướng vectơ độ dời là</p><div id="fs-id1167131361457"><p>{D1x=D1cosθ1=(5.0km)cos90°=0D1y=D1sinθ1=(5.0km)sin90°=5.0km{D2x=D2cosθ2=(3.0km)cos180°=−3.0kmD2y=D2sinθ2=(3.0km)sin180°=0{D3x=D3cosθ3=(4.0km)cos225°=−2.8kmD3y=D3sinθ3=(4.0km)sin225°=−2.8km.</p></div>
+<p id="fs-id1167132363135">Thành phần vô hướng vectơ độ dời ròng là</p>
+<div id="fs-id1167130045957"><p>{Dx=D1x+D2x+D3x=(0−3.0−2.8)km=−5.8kmDy=D1y+D2y+D3y=(5.0+0−2.8)km=+2.2km.</p></div>
+<p id="fs-id1167132465910">Do đó, vectơ độ dời ròng người trượt tuyết D→=Dxi^+Dyj^=(−5.8i^+2.2j^)km. Đường trở lại nhà nghỉ, độ dời B→=−D→=−(−5.8i^+2.2j^)km=(5.8i^−2.2j^)km. Độ lớn B=Bx2+By2=(5.8)2+(−2.2)2km=6.2km góc hướng θ=tan−1(−2.2/5.8)=−20.8°. Do đó, trở lại nhà nghỉ, đi 6.2 km hướng khoảng 21° nam đông.</p>
+<p id="fs-id1167132708034"/><h4>Ý nghĩa</h4><p>Lưu ý không hình cần giải bài toán phương pháp giải tích. Hình yêu cầu dùng phương pháp đồ họa; tuy nhiên, kiểm tra giải có ý nghĩa phác thảo, bước cuối hữu ích giải bất kỳ bài toán vectơ.</p></div></section></div>
+
+<div id="fs-id1167132541095"><header><h3>Ví dụ 2.13</h3></header><section>
+<div>
+<p id="fs-id1167132541097"/><h4>Độ dời người chạy bộ</h4><p>Người chạy bộ chạy lên chuyến 200 bậc giống đỉnh đồi chạy dọc đỉnh đồi 50.0 m trước dừng đài phun nước uống (Hình 2.26). Vectơ độ dời điểm A đáy bậc điểm B đài phun D→AB=(−90.0i^+30.0j^)m. Chiều cao chiều rộng bậc chuyến là bao nhiêu? Khoảng cách thực tế người chạy bộ bao phủ là bao nhiêu? Thực vòng trở lại điểm A, vectơ độ dời ròng là gì?</p><div id="CNX_UPhysics_02_03_jogger"><figure>
+<span id="fs-id1167132295012">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5de427512cae82f8f75f1bde4d0887e6abaef2ab" alt="Người chạy bộ tại A đáy bậc thang, đỉnh T, đài phun B cách T 50 m." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.26 Người chạy bộ chạy lên chuyến bậc.</figcaption></figure></div>
+<p id="fs-id1167133787000"/><h4>Chiến lược</h4><p>Vectơ độ dời D→AB tổng vectơ vectơ độ dời người chạy bộ D→AT dọc cầu thang (điểm A đáy cầu thang điểm T đỉnh cầu thang) vectơ độ dời D→TB đỉnh đồi (điểm T đỉnh cầu thang đài phun điểm B). Tìm thành phần ngang dọc D→AT. Mỗi bậc chiều rộng w chiều cao h, thành phần ngang D→AT chiều dài 200 w thành phần dọc chiều dài 200 h. Khoảng cách thực tế người chạy bộ bao phủ tổng khoảng cách chạy lên cầu thang khoảng cách 50.0 m chạy dọc đỉnh đồi.</p><p id="fs-id1167132540065"/><h4>Lời giải</h4><p>Hệ tọa độ biểu thị Hình 2.26, vectơ độ dời người chạy bộ đỉnh đồi D→TB=(−50.0m)i^. Vectơ độ dời ròng là</p><div id="fs-id1167133647263"><p>D→AB=D→AT+D→TB.</p></div>
+<p id="fs-id1167132266869">Do đó, vectơ độ dời D→AT dọc cầu thang là</p>
+<div id="fs-id1167133509479"><p>D→AT=D→AB−D→TB=(−90.0i^+30.0j^)m−(−50.0m)i^=[(−90.0+50.0)i^+30.0j^]m=(−40.0i^+30.0j^)m.</p></div>
+<p id="fs-id1167132273890">Thành phần vô hướng DATx=−40.0m DATy=30.0m. Do đó, ta có</p>
+<div id="fs-id1167132580739"><p>200w=|−40.0|mvà200h=30.0m.</p></div>
+<p id="fs-id1167132310636">Do đó, chiều rộng bậc w = 40.0 m/200 = 0.2 m = 20 cm, chiều cao bậc h = 30.0 m/200 = 0.15 m = 15 cm. Khoảng cách người chạy bộ bao phủ dọc cầu thang là</p><div id="fs-id1167132423126"><p>DAT=DATx2+DATy2=(−40.0)2+(30.0)2m=50.0m.</p></div>
+<p id="fs-id1167132436988">Như vậy, khoảng cách thực tế chạy DAT+DTB=50.0m+50.0m=100.0m. Thực vòng trở lại đài phun vị trí ban đầu điểm A, tổng khoảng cách bao phủ gấp đôi khoảng cách này, 200.0 m. Tuy nhiên, vectơ độ dời ròng không, vị trí cuối giống vị trí ban đầu, thành phần vô hướng vectơ độ dời ròng không (Phương trình 2.13).</p>
+</div></section></div>
+
+<p id="fs-id1167132505941">Nhiều tình huống vật lý, thường cần biết hướng vectơ. Ví dụ, muốn biết hướng vectơ trường từ điểm hướng chuyển động vật. Nói hướng cho vectơ đơn vị, thực thể không thứ nguyên — nghĩa không đơn vị vật lý liên quan. Vectơ câu hỏi nằm dọc trục hệ tọa độ Descartes, câu trả lời đơn giản, vectơ đơn vị hướng song song đối song song hướng vectơ đơn vị trục. Ví dụ, hướng vectơ d→=−5mi^ vectơ đơn vị d^=−i^. Quy tắc chung tìm vectơ đơn vị V^ hướng bất kỳ vectơ V→ chia độ lớn V:</p>
+
+<div id="fs-id1167132330927"><header/><section>
+<div id="fs-id1167133600621"><p>V^=V→V.</p><div>
+  <p>2.26</p></div>
+</div>
+</section></div>
+
+<p id="fs-id1167132419927">Thấy biểu thức vectơ đơn vị hướng thực sự không thứ nguyên tử số mẫu số Phương trình 2.26 cùng đơn vị vật lý. Cách này, Phương trình 2.26 cho phép biểu diễn vectơ đơn vị hướng theo vectơ đơn vị trục. Ví dụ minh họa nguyên lý.</p>
+
+<div id="fs-id1167133605840"><header><h3>Ví dụ 2.14</h3></header><section>
+<div>
+<p id="fs-id1167133605842"/><h4>Vectơ đơn vị hướng</h4><p>Vectơ vận tốc đoàn xe quân sự Ví dụ 2.8 v→=(4.000i^+3.000j^+0.100k^)km/h, vectơ đơn vị hướng chuyển động là gì?</p><p id="fs-id1167132573580"/><h4>Chiến lược</h4><p>Vectơ đơn vị hướng chuyển động đoàn xe vectơ đơn vị v^ song song vectơ vận tốc. Vectơ đơn vị thu chia vectơ độ lớn, theo Phương trình 2.26.</p><p id="fs-id1167132272177"/><h4>Lời giải</h4><p>Độ lớn vectơ v→ là</p><div id="fs-id1167132335522"><p>v=vx2+vy2+vz2=4.0002+3.0002+0.1002km/h=5.001km/h.</p></div>
+<p id="fs-id1167133339502">Thu vectơ đơn vị v^, chia v→ độ lớn:</p>
+<div id="fs-id1167132241816"><p>v^=v→v=(4.000i^+3.000j^+0.100k^)km/h5.001km/h=(4.000i^+3.000j^+0.100k^)5.001=4.0005.001i^+3.0005.001j^+0.1005.001k^=(79.98i^+59.99j^+2.00k^)×10−2.</p></div>
+<p id="fs-id1167133615061"/><h4>Ý nghĩa</h4><p>Lưu ý dùng phương pháp giải tích máy tính, khuyến nghị thực tính toán ba chữ số thập phân làm tròn câu trả lời cuối số chữ số có nghĩa yêu cầu, cách thực tính toán ví dụ này. Làm tròn câu trả lời phần sớm, rủi ro câu trả lời cuối sai số số khổng lồ, xa câu trả lời xác giá trị đo thí nghiệm.</p></div></section></div>
+
+<div id="fs-id1167132451672"><header><h3>Kiểm tra mức hiểu 2.10</h3></header><section>
+<div>
+<div id="fs-id1167132580836"><header/><section>
+<div id="fs-id1167132580838"><div>
+<p id="fs-id1167132580840">Xác minh vectơ v^ thu Ví dụ 2.14 thực sự vectơ đơn vị tính độ lớn. Đoàn xe Ví dụ 2.8 di chuyển qua đồng bằng sa mạc — nghĩa thành phần thứ ba vận tốc không — vectơ đơn vị hướng chuyển động là gì? Hướng địa lý biểu diễn?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_062a33ff-f006-4a59-a5ac-0ac8c9313483"><h2 id="page_062a33ff-f006-4a59-a5ac-0ac8c9313483_titlecreatedbycookbook">2.4 Tích vectơ</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Sau khi học xong mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích khác biệt tích vô hướng và tích vectơ hai vectơ.</li>
+<li>Xác định tích vô hướng hai vectơ.</li>
+<li>Xác định tích vectơ hai vectơ.</li>
+<li>Mô tả tích vectơ dùng vật lý nào.</li>
+</ul></section></div>
+
+<p id="fs-id1167131249217">Vectơ nhân vectơ khác không chia vectơ khác. Hai loại tích vectơ dùng rộng rãi vật lý kỹ thuật. Loại phép nhân nhân vô hướng hai vectơ. Lấy tích vô hướng hai vectơ kết số (đại lượng vô hướng), tên biểu thị. Tích vô hướng dùng định nghĩa mối quan hệ công lượng. Ví dụ, công lực (vectơ) thực vật gây độ dời (vectơ) định nghĩa tích vô hướng vectơ lực vectơ độ dời. Loại phép nhân khác nhân vectơ vectơ. Lấy tích vectơ hai vectơ trả kết vectơ, tên gợi ý. Tích vectơ dùng định nghĩa đại lượng vectơ suy ra khác. Ví dụ, mô tả quay, đại lượng vectơ gọi mô men lực định nghĩa tích vectơ lực áp dụng (vectơ) khoảng cách điểm tựa lực (vectơ). Quan trọng phân biệt hai loại nhân vectơ tích vô hướng đại lượng vô hướng tích vectơ đại lượng vectơ.</p><section id="fs-id1167131099995"><h3>Tích vô hướng hai vectơ (tích chấm)</h3>
+<p id="fs-id1167131534370">Nhân vô hướng hai vectơ cho tích vô hướng.</p>
+<div id="fs-id1167131530991"><header><h3>Tích vô hướng (tích chấm)</h3></header><section>
+<div>
+<p id="fs-id1167131499095">Tích vô hướng A→·B→ hai vectơ A→ B→ số định nghĩa phương trình</p>
+<div id="fs-id1167129962128"><p>A→·B→=ABcosφ,</p><div>
+  <p>2.27</p></div>
+</div>
+<p id="fs-id1167131191966">φ góc vectơ (thể hiện Hình 2.27). Tích vô hướng gọi tích chấm ký hiệu chấm biểu thị.</p>
+</div></section></div>
+<p id="fs-id1167131173040">Định nghĩa tích chấm, hướng góc φ không quan trọng, φ đo hai vectơ vectơ khác cosφ=cos(−φ)=cos(2π−φ). Tích chấm số âm 90°&lt;φ≤180° số dương 0°≤φ&lt;90°. Hơn nữa, tích chấm hai vectơ song song A→·B→=ABcos0°=AB, tích chấm hai vectơ đối song song A→·B→=ABcos180°=−AB. Tích vô hướng hai vectơ trực giao triệt tiêu: A→·B→=ABcos90°=0. Tích vô hướng vectơ bình phương độ lớn:</p>
+<div id="fs-id1167131608447"><p>A→2≡A→·A→=AAcos0°=A2.</p><div>
+  <p>2.28</p></div>
+</div>
+<div id="CNX_UPhysics_02_04_prod-S"><figure>
+<span id="fs-id1167131080315">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/40f791f87231927315dbc2303f3bd7057e66916f" alt="Tích vô hướng: hình chiếu trực giao của A lên B và của B lên A." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.27 Tích vô hướng hai vectơ. (a) Góc hai vectơ. (b) Hình chiếu trực giao A││ vectơ A→ hướng vectơ B→. (c) Hình chiếu trực giao B││ vectơ B→ hướng vectơ A→.</figcaption></figure></div>
+<div id="fs-id1167131141315"><header><h3>Ví dụ 2.15</h3></header><section>
+<div>
+<p id="fs-id1167134883839"/><h4>Tích vô hướng</h4><p>Vectơ thể hiện Hình 2.13, tìm tích vô hướng A→·F→.</p><p id="fs-id1167134435651"/><h4>Chiến lược</h4><p>Hình 2.13, độ lớn vectơ A→ F→ A = 10.0 F = 20.0. Góc θ, chúng, hiệu: θ=φ−α=110°−35°=75°. Thay giá trị Phương trình 2.27 cho tích vô hướng.</p><p id="fs-id1167131604681"/><h4>Lời giải</h4><p>Tính đơn giản cho</p><div id="fs-id1167134834955"><p>A→·F→=AFcosθ=(10.0)(20.0)cos75°=51.76.</p></div>
+</div></section></div>
+<div id="fs-id1167131599875"><header><h3>Kiểm tra mức hiểu 2.11</h3></header><section>
+<div>
+<div id="fs-id1167134912050"><header/><section>
+<div id="fs-id1167131567806"><div>
+<p id="fs-id1167131541846">Vectơ cho Hình 2.13, tìm tích vô hướng A→·B→ F→·C→.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1167134541337">Hệ tọa độ Descartes, tích vô hướng vectơ đơn vị trục vectơ đơn vị khác trục luôn triệt tiêu vectơ đơn vị trực giao:</p>
+<div id="fs-id1167131488937"><p>i^·j^=|i^||j^|cos90°=(1)(1)(0)=0,i^·k^=|i^||k^|cos90°=(1)(1)(0)=0,k^·j^=|k^||j^|cos90°=(1)(1)(0)=0.</p><div>
+  <p>2.29</p></div>
+</div>
+<p id="fs-id1167131113195">Phương trình này, dùng thực tế độ lớn mọi vectơ đơn vị một: |i^|=|j^|=|k^|=1. Vectơ đơn vị trục, Phương trình 2.28 cho đẳng thức:</p>
+<div id="fs-id1167134625856"><p>i^·i^=i2=j^·j^=j2=k^·k^=k2=1.</p><div>
+  <p>2.30</p></div>
+</div>
+<p id="fs-id1167131223969">Tích vô hướng A→·B→ giải thích tích B hình chiếu Aǁ vectơ A→ hướng vectơ B→ (Hình 2.27(b)) tích A hình chiếu Bǁ vectơ B→ hướng vectơ A→ (Hình 2.27(c)):</p>
+<div id="fs-id1167134451842"><p>A→·B→=ABcosφ=B(Acosφ)=BAǁ=A(Bcosφ)=ABǁ.</p></div>
+<p id="fs-id1167131403688">Ví dụ, hệ tọa độ chữ nhật mặt phẳng, thành phần x vô hướng vectơ tích chấm vectơ đơn vị i^, thành phần y vô hướng vectơ tích chấm vectơ đơn vị j^:</p>
+<div id="fs-id1167134686592"><p>{A→·i^=|A→||i^|cosθA=AcosθA=AxA→·j^=|A→||j^|cos(90°−θA)=AsinθA=Ay.</p></div>
+<p id="fs-id1167131502091">Nhân vô hướng vectơ giao hoán,</p>
+<div id="fs-id1167131500766"><header/><section>
+<div id="fs-id1167134952226"><p>A→·B→=B→·A→,</p><div>
+  <p>2.31</p></div>
+</div>
+</section></div>
+<p id="fs-id1167131331705">tuân định luật phân phối:</p>
+<div id="fs-id1167131618794"><header/><section>
+<div id="fs-id1167129968054"><p>A→·(B→+C→)=A→·B→+A→·C→.</p><div>
+  <p>2.32</p></div>
+</div>
+</section></div>
+<p id="fs-id1167131435344">Dùng định luật giao hoán phân phối suy mối quan hệ khác vectơ, biểu diễn tích chấm hai vectơ theo thành phần vô hướng.</p>
+<div id="fs-id1167131387446"><header><h3>Kiểm tra mức hiểu 2.12</h3></header><section>
+<div>
+<div id="fs-id1167131635553"><header/><section>
+<div id="fs-id1167131412797"><div>
+<p id="fs-id1167131389882">Vectơ A→=Axi^+Ayj^+Azk^ hệ tọa độ chữ nhật, dùng Phương trình 2.29 qua Phương trình 2.32 cho thấy A→·i^=Ax, A→·j^=Ay, A→·k^=Az.</p>
+</div></div>
+</section></div>
+</div></section></div>
+<p id="fs-id1167131121374">Vectơ Phương trình 2.27 cho dạng thành phần vectơ,</p>
+<div id="fs-id1167131586768"><p>A→=Axi^+Ayj^+Azk^vàB→=Bxi^+Byj^+Bzk^,</p></div>
+<p id="fs-id1167134888648">tính tích vô hướng sau:</p>
+<div id="fs-id1167134452024"><p>A→·B→=(Axi^+Ayj^+Azk^)·(Bxi^+Byj^+Bzk^)=AxBxi^·i^+AxByi^·j^+AxBzi^·k^+AyBxj^·i^+AyByj^·j^+AyBzj^·k^+AzBxk^·i^+AzByk^·j^+AzBzk^·k^.</p></div>
+<p id="fs-id1167134942868">Tích vô hướng hai vectơ đơn vị khác trục cho không, tích vô hướng vectơ đơn vị cho một (xem Phương trình 2.29 Phương trình 2.30), ba số hạng khác không biểu thức. Như vậy, tích vô hướng đơn giản thành</p>
+<div id="fs-id1167131444689"><header/><section>
+<div id="fs-id1167131115362"><p>A→·B→=AxBx+AyBy+AzBz.</p><div>
+  <p>2.33</p></div>
+</div>
+</section></div>
+<p id="fs-id1167134944381">Dùng Phương trình 2.33 tích vô hướng theo thành phần vô hướng vectơ tìm góc hai vectơ. Chia Phương trình 2.27 AB, thu phương trình cosφ, thay Phương trình 2.33:</p>
+<div id="fs-id1167131167094"><header/><section>
+<div id="fs-id1167134723856"><p>cosφ=A→·B→AB=AxBx+AyBy+AzBzAB.</p><div>
+  <p>2.34</p></div>
+</div>
+</section></div>
+<p id="fs-id1167131315724">Góc φ vectơ A→ B→ thu lấy cosin nghịch biểu thức Phương trình 2.34.</p>
+<div id="fs-id1167131510883"><header><h3>Ví dụ 2.16</h3></header><section>
+<div>
+<p id="fs-id1167131427380"/><h4>Góc hai lực</h4><p>Ba chó kéo gậy hướng khác, thể hiện Hình 2.28. Chó thứ nhất kéo lực F→1=(10.0i^−20.4j^+2.0k^)N, chó thứ hai kéo lực F→2=(−15.0i^−6.2k^)N, chó thứ ba kéo lực F→3=(5.0i^+12.5j^)N. Góc lực F→1 F→2 là bao nhiêu?</p><div id="CNX_UPhysics_02_04_dogs"><figure>
+<span id="fs-id1167134633268">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b04e26623f616b8ab537582d325d768faa291b7c" alt="Ba chó kéo một gậy." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.28 Ba chó chơi gậy.</figcaption></figure></div>
+<p id="fs-id1167131137756"/><h4>Chiến lược</h4><p>Thành phần vectơ lực F→1 F1x=10.0N, F1y=−20.4N, F1z=2.0N, vectơ lực F→2 F2x=−15.0N, F2y=0.0N, F2z=−6.2N. Tính tích vô hướng vectơ độ lớn, thay Phương trình 2.34 cho góc quan tâm.</p><p id="fs-id1167131406095"/><h4>Lời giải</h4><p>Độ lớn lực F→1 F→2 là</p><div id="fs-id1167134582570"><p>F1=F1x2+F1y2+F1z2=10.02+20.42+2.02N=22.8N</p></div>
+<p id="fs-id1167131182377">và</p>
+<div id="fs-id1167134671880"><p>F2=F2x2+F2y2+F2z2=15.02+6.22N=16.2N.</p></div>
+<p id="fs-id1167134889011">Thay thành phần vô hướng Phương trình 2.33 cho tích vô hướng</p>
+<div id="fs-id1167134678379"><p>F→1·F→2=F1xF2x+F1yF2y+F1zF2z=(10.0N)(−15.0N)+(−20.4N)(0.0N)+(2.0N)(−6.2N)=−162.4N2.</p></div>
+<p id="fs-id1167131134634">Cuối cùng, thay mọi Phương trình 2.34 cho góc</p>
+<div id="fs-id1167134888559"><p>cosφ=F→1·F→2F1F2=−162.4N2(22.8N)(16.2N)=−0.439⇒φ=cos−1(−0.439)=116.0°.</p></div>
+<p id="fs-id1167131332020"/><h4>Ý nghĩa</h4><p>Lưu ý vectơ cho theo vectơ đơn vị trục, tìm góc chúng không biết chi tiết hướng địa lý vectơ đơn vị biểu diễn. Ở đây, ví dụ, hướng +x đông hướng +y bắc. Tuy nhiên, góc lực bài toán giống hướng +x tây hướng +y nam.</p></div></section></div>
+<div id="fs-id1167131425839"><header><h3>Kiểm tra mức hiểu 2.13</h3></header><section>
+<div>
+<div id="fs-id1167131113534"><header/><section>
+<div id="fs-id1167131605141"><div>
+<p id="fs-id1167134835075">Tìm góc lực F→1 F→3 Ví dụ 2.16.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1167134592890"><header><h3>Ví dụ 2.17</h3></header><section>
+<div>
+<p id="fs-id1167131492737"/><h4>Công lực</h4><p>Lực F→ kéo vật gây độ dời D→, nói lực thực hiện công. Lượng công lực thực tích vô hướng F→·D→. Gậy Ví dụ 2.16 di chuyển tạm thời dời vectơ D→=(−7.9j^−4.2k^)cm, công thực hiện chó thứ ba Ví dụ 2.16 là bao nhiêu?</p><p id="fs-id1167134724891"/><h4>Chiến lược</h4><p>Tính tích vô hướng vectơ độ dời D→ vectơ lực F→3=(5.0i^+12.5j^)N, kéo chó thứ ba. Dùng W3 ký hiệu công thực hiện lực F→3 độ dời D→.</p><p id="fs-id1167130017393"/><h4>Lời giải</h4><p>Tính công ứng dụng đơn giản tích chấm:</p><div id="fs-id1167130017350"><p>W3=F→3·D→=F3xDx+F3yDy+F3zDz=(5.0N)(0.0cm)+(12.5N)(−7.9cm)+(0.0N)(−4.2cm)=−98.7N·cm.</p></div>
+<p id="fs-id1167131140176"/><h4>Ý nghĩa</h4><p>Đơn vị SI công gọi joule (J), 1 J = 1 N·m. Đơn vị cm·N viết 10−2m·N=10−2J, câu trả lời biểu diễn W3=−0.9875J≈−1.0J.</p></div></section></div>
+<div id="fs-id1167131341544"><header><h3>Kiểm tra mức hiểu 2.14</h3></header><section>
+<div>
+<div id="fs-id1167134863960"><header/><section>
+<div id="fs-id1167134940532"><div>
+<p id="fs-id1167131541164">Công thực hiện chó thứ nhất chó thứ hai Ví dụ 2.16 độ dời Ví dụ 2.17 là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1167131477358"><h3>Tích vectơ hai vectơ (tích chéo)</h3>
+<p id="fs-id1167129966341">Nhân vectơ hai vectơ cho tích vectơ.</p>
+<div id="fs-id1167131503527"><header><h3>Tích vectơ (tích chéo)</h3></header><section>
+<div>
+<p id="fs-id1167131078780">Tích vectơ hai vectơ A→ B→ ký hiệu A→×B→ thường gọi tích chéo. Tích vectơ vectơ hướng vuông góc hai vectơ A→ B→. Nói cách khác, vectơ A→×B→ vuông góc mặt phẳng chứa vectơ A→ B→, thể hiện Hình 2.29. Độ lớn tích vectơ định nghĩa là</p>
+<div id="fs-id1167131455204"><p>|A→×B→|=ABsinφ,</p><div>
+  <p>2.35</p></div>
+</div>
+<p id="fs-id1167131392214">góc φ, hai vectơ, đo vectơ A→ (vectơ thứ nhất tích) vectơ B→ (vectơ thứ hai tích), biểu thị Hình 2.29, 0° 180°.</p>
+</div></section></div>
+<p id="fs-id1167131267151">Theo Phương trình 2.35, tích vectơ triệt tiêu cặp vectơ song song (φ=0°) đối song song (φ=180°) sin0°=sin180°=0.</p>
+<div id="CNX_UPhysics_02_04_prod-V"><figure>
+<span id="fs-id1167131283530">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/09287ffc5ac02dcbe2e759f44e887dd64a79188b" alt="Tích chéo A×B hướng lên, B×A hướng xuống, đều vuông góc A và B." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.29 Tích vectơ hai vectơ vẽ không gian ba chiều. (a) Tích vectơ A→×B→ vectơ vuông góc mặt phẳng chứa vectơ A→ B→. Ô vuông nhỏ vẽ phối cảnh đánh dấu góc vuông A→ C→, B→ C→ A→ B→ nằm sàn, vectơ C→ hướng dọc lên trần. (b) Tích vectơ B→×A→ vectơ đối song song vectơ A→×B→.</figcaption></figure></div>
+<p id="fs-id1167134723544">Đường thẳng vuông góc mặt phẳng chứa vectơ A→ B→ hai hướng thay thế — lên xuống, thể hiện Hình 2.29 — hướng tích vectơ hai. Định hướng tay phải tiêu chuẩn, góc vectơ đo ngược chiều kim đồng hồ vectơ thứ nhất, vectơ A→×B→ hướng lên, thấy Hình 2.29(a). Đảo thứ tự nhân, B→ đến tích, vectơ B→×A→ hướng xuống, thấy Hình 2.29(b). Điều nghĩa vectơ A→×B→ B→×A→ đối song song nhân vectơ không giao hoán phản giao hoán. Tính chất phản giao hoán nghĩa tích vectơ đảo dấu thứ tự nhân đảo ngược:</p>
+<div id="fs-id1167131635409"><header/><section>
+<div id="fs-id1167130202099"><p>A→×B→=−B→×A→.</p><div>
+  <p>2.36</p></div>
+</div>
+</section></div>
+<p id="fs-id1167134991977">Quy tắc tay phải nút chai ghi nhớ phổ biến dùng xác định hướng tích vectơ. Thể hiện Hình 2.30, nút chai đặt hướng vuông góc mặt phẳng chứa vectơ A→ B→, tay cầm quay hướng vectơ thứ nhất vectơ thứ hai tích. Hướng tích chéo cho tiến triển nút chai.</p>
+<p id="para-00002">Dùng tay phải, không dùng nút chai, đặt tay phải ngón tay hướng A cuộn hướng B. Tích chéo vuông góc A B, chọn hai hướng có thể. Ngón tay hướng lựa chọn đúng.</p>
+<div id="CNX_UPhysics_02_04_corkscrew"><figure>
+<span id="fs-id1167131401672">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7237160aea8a3b31fca4fcbc16666fdd2c5664ca" alt="Quy tắc nút chai tay phải xác định hướng tích chéo A×B và B×A." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.30 Quy tắc tay phải nút chai dùng xác định hướng tích chéo A→×B→. Đặt nút chai hướng vuông góc mặt phẳng chứa vectơ A→ B→, quay hướng vectơ thứ nhất vectơ thứ hai tích. Hướng tích chéo cho tiến triển nút chai. (a) Di chuyển lên nghĩa vectơ tích chéo hướng lên. (b) Di chuyển xuống nghĩa vectơ tích chéo hướng xuống. (c) Tìm hướng C = A × B dùng tay phải (cẩn thận không dùng tay trái thu hướng đối!), A B đặt đuôi-đến-đuôi, đặt tay phải ngón tay hướng A cuộn hướng B. Ngón tay mở rộng hướng tích chéo. Đảm bảo ngón tay vuông góc mặt phẳng định nghĩa hai vectơ chéo, A B.</figcaption></figure></div>
+<div id="fs-id1167131452799"><header><h3>Ví dụ 2.18</h3></header><section>
+<div>
+<p id="fs-id1167134435037"/><h4>Mô men lực</h4><p>Lợi thế học công cụ quen thuộc gọi cờ lê cung cấp (Hình 2.31) phụ thuộc độ lớn F lực áp dụng, hướng tương đối tay cầm cờ lê, xa đai ốc lực áp dụng. Khoảng cách R đai ốc điểm vectơ lực F→ gắn biểu diễn vectơ xuyên tâm R→. Đại lượng vectơ vật lý làm đai ốc quay gọi mô men lực (ký hiệu τ→), tích vectơ khoảng cách điểm tựa lực lực: τ→=R→×F→.</p><p id="fs-id1167131550119">Nới lỏng đai ốc gỉ, lực 20.00 N áp dụng tay cầm cờ lê góc φ=40° khoảng cách 0.25 m đai ốc, thể hiện Hình 2.31(a). Tìm độ lớn hướng mô men lực áp dụng đai ốc. Độ lớn hướng mô men lực lực áp dụng góc φ=45°, thể hiện Hình 2.31(b) là bao nhiêu? Giá trị góc φ mô men lực độ lớn lớn nhất?</p>
+<div id="CNX_UPhysics_02_04_wrench"><figure>
+<span id="fs-id1167131513503">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/71b18a84c1ec9a347ae6c435fa65f619fca358bd" alt="Cờ lê siết đai ốc: lực F cách tâm R, góc φ đo từ vectơ R." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.31 Cờ lê cung cấp độ bám lợi thế học áp dụng mô men lực quay đai ốc. (a) Quay ngược chiều kim đồng hồ nới lỏng đai ốc. (b) Quay theo chiều kim đồng hồ siết đai ốc.</figcaption></figure></div>
+<p id="fs-id1167131481473"/><h4>Chiến lược</h4><p>Áp dụng hệ quy chiếu thể hiện Hình 2.31, vectơ R→ F→ nằm mặt phẳng xy gốc vị trí đai ốc. Hướng xuyên tâm dọc vectơ R→ (hướng xa gốc) hướng tham chiếu đo góc φ R→ vectơ thứ nhất tích vectơ τ→=R→×F→. Vectơ τ→ nằm dọc trục z trục vuông góc mặt phẳng xy, hai R→ F→ nằm. Tính độ lớn τ, dùng Phương trình 2.35. Tìm hướng τ→, dùng quy tắc tay phải nút chai (Hình 2.30).</p><p id="fs-id1167134664986"/><h4>Lời giải</h4><p>Tình huống (a), quy tắc nút chai cho hướng R→×F→ hướng dương trục z. Vật lý, nghĩa vectơ mô men lực τ→ hướng trang, vuông góc tay cầm cờ lê. Xác định F = 20.00 N R = 0.25 m, tính độ lớn dùng Phương trình 2.35:</p><div id="fs-id1167131184187"><p>τ=|R→×F→|=RFsinφ=(0.25m)(20.00N)sin40°=3.21N·m.</p></div>
+<p id="fs-id1167131490452">Tình huống (b), quy tắc nút chai cho hướng R→×F→ hướng âm trục z. Vật lý, nghĩa vectơ τ→ hướng trang, vuông góc tay cầm cờ lê. Độ lớn mô men lực này là</p>
+<div id="fs-id1167134860198"><p>τ=|R→×F→|=RFsinφ=(0.25m)(20.00N)sin45°=3.53N·m.</p></div>
+<p id="fs-id1167130056837">Mô men lực giá trị lớn sinφ=1, xảy φ=90°. Vật lý, nghĩa cờ lê hiệu quả — cho lợi thế học tốt — áp dụng lực vuông góc tay cầm cờ lê. Tình huống ví dụ này, giá trị mô men lực tốt τbest=RF=(0.25m)(20.00N)=5.00N·m.</p>
+<p id="fs-id1167131444370"/><h4>Ý nghĩa</h4><p>Giải bài toán học, thường không cần dùng quy tắc nút chai, thấy giải tương đương. Lưu ý xác định vectơ R→×F→ nằm dọc trục z, viết vectơ theo vectơ đơn vị k^ trục z:</p><div id="fs-id1167134633324"><p>R→×F→=RFsinφk^.</p></div>
+<p id="fs-id1167134966050">Phương trình này, số nhân k^ thành phần z vô hướng vectơ R→×F→. Tính thành phần này, cẩn thận góc φ đo ngược chiều kim đồng hồ R→ (vectơ thứ nhất) F→ (vectơ thứ hai). Theo nguyên lý góc, thu RFsin(+40°)=+3.2N·m tình huống (a), thu RFsin(−45°)=−3.5N·m tình huống (b). Trường hợp sau, góc âm đồ thị Hình 2.31 biểu thị góc đo theo chiều kim đồng hồ; tuy nhiên, cùng kết thu góc đo ngược chiều kim đồng hồ +(360°−45°)=+315° sin(+315°)=sin(−45°). Cách này, thu giải không tham chiếu quy tắc nút chai. Tình huống (a), giải R→×F→=+3.2N·mk^; tình huống (b), giải R→×F→=−3.5N·mk^.</p>
+</div></section></div>
+<div id="fs-id1167131119324"><header><h3>Kiểm tra mức hiểu 2.15</h3></header><section>
+<div>
+<div id="fs-id1167131331227"><header/><section>
+<div id="fs-id1167131553044"><div>
+<p id="fs-id1167131553046">Vectơ cho Hình 2.13, tìm tích vectơ A→×B→ C→×F→.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1167131113511">Tương tự tích chấm (Phương trình 2.32), tích chéo tính chất phân phối:</p><div id="fs-id1167134886923"><header/><section>
+<div id="fs-id1167134990693"><p>A→×(B→+C→)=A→×B→+A→×C→.</p><div>
+  <p>2.37</p></div>
+</div>
+</section></div>
+<p id="fs-id1167130034626">Tính chất phân phối áp dụng thường xuyên vectơ biểu diễn dạng thành phần, theo vectơ đơn vị trục Descartes.</p>
+<p id="fs-id1167131111221">Áp dụng định nghĩa tích chéo, Phương trình 2.35, vectơ đơn vị i^, j^, k^ định nghĩa hướng x-, y-, z-dương không gian, thấy</p>
+<div id="fs-id1167131180024"><p>i^×i^=j^×j^=k^×k^=0.</p><div>
+  <p>2.38</p></div>
+</div>
+<p id="fs-id1167131315889">Mọi tích chéo khác ba vectơ đơn vị vectơ độ lớn đơn vị i^, j^, k^ trực giao. Ví dụ, cặp i^ j^, độ lớn |i^×j^|=ijsin90°=(1)(1)(1)=1. Hướng tích vectơ i^×j^ trực giao mặt phẳng xy, nghĩa dọc trục z. Vectơ đơn vị dọc trục z −k^ +k^. Quy tắc nút chai, hướng vectơ i^×j^ song song trục z dương. Do đó, kết phép nhân i^×j^ giống +k^. Lặp lại lý luận tương tự cặp lại vectơ đơn vị. Kết phép nhân là</p>
+<div id="fs-id1167131615664"><header/><section>
+<div id="fs-id1167131615668"><p>{i^×j^=+k^,j^×k^=+i^,k^×i^=+j^.</p><div>
+  <p>2.39</p></div>
+</div>
+</section></div>
+<p id="fs-id1167131394505">Lưu ý Phương trình 2.39, ba vectơ đơn vị i^, j^, k^ xuất hiện thứ tự vòng thể hiện sơ đồ Hình 2.32(a). Thứ tự vòng nghĩa công thức tích, i^ theo k^ đến trước j^, k^ theo j^ đến trước i^, j^ theo i^ đến trước k^. Tích chéo hai vectơ đơn vị khác vectơ đơn vị thứ ba. Hai vectơ đơn vị tích chéo xuất hiện thứ tự vòng, kết phép nhân vectơ đơn vị lại, minh họa Hình 2.32(b). Vectơ đơn vị tích chéo xuất hiện thứ tự khác, kết vectơ đơn vị đối song song vectơ đơn vị lại (nghĩa kết dấu trừ, thể ví dụ Hình 2.32(c) Hình 2.32(d). Thực tế, nhiệm vụ tìm tích chéo vectơ cho dạng thành phần vectơ, quy tắc nhân chéo vectơ đơn vị hữu ích.</p>
+<div id="CNX_UPhysics_02_04_uniprod"><figure>
+<span id="fs-id1167131172660">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c230a29700d2e7243da1d79da0e6f5eeb3542dc8" alt="Thứ tự vòng i^, j^, k^ và tích chéo vectơ đơn vị trục." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 2.32 (a) Sơ đồ thứ tự vòng vectơ đơn vị trục. (b) Tích chéo vectơ đơn vị xuất hiện thứ tự vòng. Tích dấu dương. (c, d) Hai ví dụ tích chéo vectơ đơn vị không xuất hiện thứ tự vòng. Tích dấu âm.</figcaption></figure></div>
+<p id="fs-id1167131362435">Giả sử muốn tìm tích chéo A→×B→ vectơ A→=Axi^+Ayj^+Azk^ B→=Bxi^+Byj^+Bzk^. Dùng tính chất phân phối (Phương trình 2.37), tính chất phản giao hoán (Phương trình 2.36), kết Phương trình 2.38 Phương trình 2.39 vectơ đơn vị thực đại số:</p>
+<div id="fs-id1167131281752"><p>A→×B→=(Axi^+Ayj^+Azk^)×(Bxi^+Byj^+Bzk^)=Axi^×(Bxi^+Byj^+Bzk^)+Ayj^×(Bxi^+Byj^+Bzk^)+Azk^×(Bxi^+Byj^+Bzk^)=AxBxi^×i^+AxByi^×j^+AxBzi^×k^+AyBxj^×i^+AyByj^×j^+AyBzj^×k^+AzBxk^×i^+AzByk^×j^+AzBzk^×k^=AxBx(0)+AxBy(+k^)+AxBz(−j^)+AyBx(−k^)+AyBy(0)+AyBz(+i^)+AzBx(+j^)+AzBy(−i^)+AzBz(0).</p></div>
+<p id="fs-id1167131405683">Thực phép toán đại số liên quan tích chéo, cẩn thận giữ thứ tự nhân đúng tích chéo phản giao hoán. Hai bước cuối làm hoàn thành nhiệm vụ, trước, nhóm số hạng chứa vectơ đơn vị chung, thứ hai, phân tích nhân tử. Cách này thu biểu thức hữu ích tính tích chéo:</p>
+<div id="fs-id1167131238835"><header/><section>
+<div id="fs-id1167131238839"><p>C→=A→×B→=(AyBz−AzBy)i^+(AzBx−AxBz)j^+(AxBy−AyBx)k^.</p><div>
+  <p>2.40</p></div>
+</div>
+</section></div>
+<p id="fs-id1167130057299">Biểu thức này, thành phần vô hướng vectơ tích chéo là</p>
+<div id="fs-id1167131237590"><p>{Cx=AyBz−AzBy,Cy=AzBx−AxBz,Cz=AxBy−AyBx.</p><div>
+  <p>2.41</p></div>
+</div>
+<p id="fs-id1167131272392">Tìm tích chéo, thực tế, dùng Phương trình 2.35 Phương trình 2.40, phụ thuộc phức tạp tính toán. Cả dẫn cùng kết cuối. Cách đảm bảo kết cuối đúng dùng cả hai.</p>
+<div id="fs-id1167130051007"><header><h3>Ví dụ 2.19</h3></header><section>
+<div>
+<p id="fs-id1167131508482"/><h4>Hạt trường từ</h4><p>Di chuyển trường từ, số hạt trải nghiệm lực từ. Không đi chi tiết — nghiên cứu chi tiết hiện tượng từ chương sau — thừa nhận trường từ B→ vectơ, lực từ F→ vectơ, vận tốc u→ hạt vectơ. Vectơ lực từ tỉ lệ tích vectơ vectơ vận tốc vectơ trường từ, biểu diễn F→=ζu→×B→. Phương trình này, hằng số ζ chăm sóc nhất quán đơn vị vật lý, bỏ qua đơn vị vật lý vectơ u→ B→. Ví dụ này, giả thiết hằng số ζ dương.</p><p id="fs-id1167134632269">Hạt di chuyển không gian vectơ vận tốc u→=−5.0i^−2.0j^+3.5k^ vào vùng trường từ trải nghiệm lực từ. Tìm lực từ F→ hạt điểm vào vùng vectơ trường từ (a) B→=7.2i^−j^−2.4k^ (b) B→=4.5k^. Mỗi trường hợp, tìm độ lớn F lực từ góc θ vectơ lực F→ tạo vectơ trường từ cho B→.</p>
+<p id="fs-id1167134872956"/><h4>Chiến lược</h4><p>Trước, muốn tìm tích vectơ u→×B→, xác định lực từ dùng F→=ζu→×B→. Độ lớn F tìm dùng thành phần, F=Fx2+Fy2+Fz2, tính độ lớn |u→×B→| trực tiếp dùng Phương trình 2.35. Cách tiếp cận sau, tìm góc vectơ u→ B→. Có F→, phương pháp chung tìm góc hướng θ liên quan tính tích vô hướng F→·B→ thay Phương trình 2.34. Tính tích vectơ dùng Phương trình 2.40 tính tích trực tiếp, cách đơn giản hơn.</p><p id="fs-id1167131541788"/><h4>Lời giải</h4><p>Thành phần vectơ vận tốc ux=−5.0, uy=−2.0, uz=3.5.</p><p id="fs-id1167131448294">(a) Thành phần vectơ trường từ Bx=7.2, By=−1.0, Bz=−2.4. Thay Phương trình 2.41 cho thành phần vô hướng vectơ F→=ζu→×B→:</p>
+<div id="fs-id1167131526120"><p>{Fx=ζ(uyBz−uzBy)=ζ[(−2.0)(−2.4)−(3.5)(−1.0)]=8.3ζFy=ζ(uzBx−uxBz)=ζ[(3.5)(7.2)−(−5.0)(−2.4)]=13.2ζFz=ζ(uxBy−uyBx)=ζ[(−5.0)(−1.0)−(−2.0)(7.2)]=19.4ζ.</p></div>
+<p id="fs-id1167131620794">Như vậy, lực từ F→=ζ(8.3i^+13.2j^+19.4k^) độ lớn là</p>
+<div id="fs-id1167131140429"><p>F=Fx2+Fy2+Fz2=ζ(8.3)2+(13.2)2+(19.4)2=24.9ζ.</p></div>
+<p id="fs-id1167131387501">Tính góc θ, cần tìm độ lớn vectơ trường từ,</p>
+<div id="fs-id1167131360659"><p>B=Bx2+By2+Bz2=(7.2)2+(−1.0)2+(−2.4)2=7.6,</p></div>
+<p id="fs-id1167131540514">tích vô hướng F→·B→:</p>
+<div id="fs-id1167131495324"><p>F→·B→=FxBx+FyBy+FzBz=(8.3ζ)(7.2)+(13.2ζ)(−1.0)+(19.4ζ)(−2.4)=0.</p></div>
+<p id="fs-id1167131497760">Giờ, thay Phương trình 2.34 cho góc θ:</p>
+<div id="fs-id1167131105690"><p>cosθ=F→·B→FB=0(24.9ζ)(7.6)=0⇒θ=90°.</p></div>
+<p id="fs-id1167129988229">Do đó, vectơ lực từ vuông góc vectơ trường từ. (Tiết kiệm thời gian tính tích vô hướng sớm hơn.)</p>
+<p id="fs-id1167131553019">(b) Vectơ B→=4.5k^ thành phần, thực đại số nhanh tìm tích vectơ trực tiếp:</p>
+<div id="fs-id1167134909578"><p>F→=ζu→×B→=ζ(−5.0i^−2.0j^+3.5k^)×(4.5k^)=ζ[(−5.0)(4.5)i^×k^+(−2.0)(4.5)j^×k^+(3.5)(4.5)k^×k^]=ζ[−22.5(−j^)−9.0(+i^)+0]=ζ(−9.0i^+22.5j^).</p></div>
+<p id="fs-id1167134960151">Độ lớn lực từ là</p>
+<div id="fs-id1167131553630"><p>F=Fx2+Fy2+Fz2=ζ(−9.0)2+(22.5)2+(0.0)2=24.2ζ.</p></div>
+<p id="fs-id1167131492113">Tích vô hướng là</p>
+<div id="fs-id1167131152268"><p>F→·B→=FxBx+FyBy+FzBz=(−9.0ζ)(0)+(22.5ζ)(0)+(0)(4.5)=0,</p></div>
+<p id="fs-id1167131545489">vectơ lực từ F→ vuông góc vectơ trường từ B→.</p>
+<p id="fs-id1167131536015"/><h4>Ý nghĩa</h4><p>Ngay không thực tính tích vô hướng, dự đoán vectơ lực từ vuông góc vectơ trường từ cách vectơ xây dựng. Cụ thể, vectơ lực từ tích vectơ F→=ζu→×B→, định nghĩa tích vectơ (xem Hình 2.29), vectơ F→ vuông góc hai vectơ u→ B→.</p></div></section></div>
+<div id="fs-id1167134821180"><header><h3>Kiểm tra mức hiểu 2.16</h3></header><section>
+<div>
+<div id="fs-id1167131613173"><header/><section>
+<div id="fs-id1167131613175"><div>
+<p id="fs-id1167131613177">Cho hai vectơ A→=−i^+j^ B→=3i^−j^, tìm (a) A→×B→, (b) |A→×B→|, (c) góc A→ B→, (d) góc A→×B→ vectơ C→=i^+k^.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1167134912214">Kết luận mục này, nhấn mạnh “tích chấm” “tích chéo” đối tượng toán học hoàn toàn khác ý nghĩa khác. Tích chấm đại lượng vô hướng; tích chéo vectơ. Chương sau dùng thuật ngữ tích chấm tích vô hướng thay thế. Tương tự, thuật ngữ tích chéo tích vectơ dùng thay thế.</p>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0. Truy cập miễn phí tại openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Trang chủ</a> · <a style="color:#fff" href="../">Sách</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Sách giáo khoa</a> · <a style="color:#fff" href="../../../books/university-physics-volume-1/ch02.html">English</a></nav></body></html>
