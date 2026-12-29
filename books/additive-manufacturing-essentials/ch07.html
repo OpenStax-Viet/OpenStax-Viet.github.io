@@ -1,0 +1,746 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Additive Manufacturing Essentials — Chapter 7 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Additive Manufacturing Essentials — Chapter 7</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/additive-manufacturing-essentials/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 7 audio</h2><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1IsPXVZ60Br9w3Ogcyqe7mwDhzt4Teyi8"></audio></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_76d921d6-9aca-4f07-bc79-72397ec5a9ed"><div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8e9e5d7e74266c754b79ca625c6de37ac62a079b" alt="Two people view two different types of machines in a manufacturing facility. They are surrounded by additional machines as well as a desk with a laptop displaying a design. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+  
+<figcaption>
+  <span>Figure </span>
+<span>7.1</span>
+
+
+
+  <span> </span>
+  <span>The digital thread refers to the data that is associated with and required for the design, materials selection, build planning, build, post-processing, and quality assurance processes in additive manufacturing. The digital thread becomes very complex and may have compatibility issues as machines of different types and origin are integrated into one process, as is the case in this hybrid manufacturing system. (credit: Modification of “hybrid manufacturing system” by Oak Ridge National Laboratory/Flickr, CC BY 2.0)</span>
+</figcaption></figure></div>
+
+
+  
+  
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  <a href="7-1-digital-trends-throughout-manufacturing">
+    <span>7.1</span>
+    <span> </span>
+    <span>Digital Trends Throughout Manufacturing</span>
+  </a>
+</li>
+<li>
+  <a href="7-2-the-digital-thread-in-design-for-additive-manufacturing">
+    <span>7.2</span>
+    <span> </span>
+    <span>The Digital Thread in Design for Additive Manufacturing</span>
+  </a>
+</li>
+<li>
+  <a href="7-3-processing-a-file-for-3d-printing">
+    <span>7.3</span>
+    <span> </span>
+    <span>Processing a file for 3D printing</span>
+  </a>
+</li>
+<li>
+  <a href="7-4-simulation">
+    <span>7.4</span>
+    <span> </span>
+    <span>Simulation</span>
+  </a>
+</li>
+<li>
+  <a href="7-5-the-digital-thread-in-am-quality-assurance-post-processing-and-standards-alignment">
+    <span>7.5</span>
+    <span> </span>
+    <span>The Digital Thread in AM Quality Assurance, Post-Processing, and Standards Alignment</span>
+  </a>
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_76d921d6-9aca-4f07-bc79-72397ec5a9ed_titlecreatedbycookbook"><span>Introduction</span>
+</h2>
+    <p id="para-00001">The digital thread has come to represent a series of concepts throughout the manufacturing industry. Specific to additive manufacturing, it represents the accumulation of data that is generated at various steps of the 3D printing workflow. This not only includes the production of the part from an individual printer, but also the information that is generated at related steps including customer orders, design information, material details, and post-processing. The digital thread can be quite overwhelming and challenging to navigate given the fact that printing modalities and software solutions are continuing to evolve.</p>
+  </div>
+</div>
+</div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_88f68850-aa57-4992-9ceb-e98d9128c97e"><h2 id="page_88f68850-aa57-4992-9ceb-e98d9128c97e_titlecreatedbycookbook"><span>7.1</span>
+<span> </span>
+<span>Digital Trends Throughout Manufacturing</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Understand the importance and role of the digital thread in both conventional and additive manufacturing.</li>
+      <li>Describe the end-to-end digital requirements for additive manufacturing.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Additive manufacturing is a small piece of the overall manufacturing and production landscape. Within any manufacturing environment there will be multiple machines that in conjunction with the operators work together to produce physical goods. The interaction between machines, the facility, and the employees generate terabytes of data daily and insights through leveraging the digital thread have been transforming the manufacturing industry for many years.</p>
+
+<p id="para-00003">One of the principal trends moving the pace of development forward is that computing power, wireless connectivity, and the internet have allowed sensors and integration platforms to become less expensive. Functionally, the primary driver of any manufacturing organization is producing a physical product in a safe and efficient manner that allows the firm to make a profit. The systems within a manufacturing environment are oftentimes highly complex and rely on the integration of information from several processes and people over a sustained amount of time. Even the most optimized and high-tech manufacturing floor is rife with areas where sensors or increased data analysis could lead to efficiency gains that can influence the bottom line. Framing these questions and hypotheses is a central tenet to the digital thread because just capturing data at different points in the manufacturing process does not inherently add value. There needs to be some action or response tied to the outcome of this information. Listed below are some example hypotheses that manufacturing companies have sought to examine with increased digital connectivity:</p>
+
+<ul id="list-00002">
+<li>How efficiently are my machines operating?</li>
+<li>Are there machine optimizations that should be made to increase sustainability and decrease energy usage?</li>
+<li>Where are the errors in my manufacturing process occurring and can we fix or predict them?</li>
+<li>Can I predict when my machine is going to break down or when I have to replace a tool?</li>
+</ul>
+
+<p id="para-00004">Because the pace of development with sensors and wireless connectivity has accelerated more rapidly than most manufacturing plants have updated their machines, there are operational challenges to implementing digital strategies into an organization. Newer CNC equipment may have sensors already built in that allow easy downloading of analytics but older generation machines still perform their functional role very well but are not connected to any other parts of the plant. Now there are retrofit kits that enable users to install sensors on their legacy equipment in less than one hour. The functionality of the sensors varies, but users can typically select parameters that give them visibility into the machine status, heat generated from the machine, and operational statistics.</p>
+
+<div id="note-00001"><header/><section><div>
+<p id="para-00005">Perisense offers low-cost retro-fit sensors that help inform production decisions on manufacturing lines. The sensors keep track of runtime, part count, process repeatability, and maintenance indicators.</p>
+<p id="para-00006">The challenge of digital connectivity may start with the data that one might be trying to capture. For example, a data component might be some error or inconsistency in the build. However, there is an increasing disconnect between how long it takes to acquire the data and the window of time that the information is relevant or actionable. If the error data is discovered after the build, the entire build may be disqualified, wasting expensive material and time.</p>
+<p id="para-00007">In conventional manufacturing similar gaps persists, especially as it refers to quality assurance. Presumably most organizations have some quality metrics in place to ensure that the parts that are being produced fulfill the customer requirements. Most of these metric systems are able to pick out an individual part or batch of parts that are out of spec once the full part is built. Digital tools based on the machine can now identify problems earlier on in the part manufacturing process. Signal irregularities or even electrical disturbances can be gleaned from mundane machine sensors and relayed back to computer systems that aim to keep a long-term cumulative view of the machine performance.</p>
+</div></section></div>
+
+<section id="sect-00002"><h3>Key Digital Requirements for Additive Manufacturing</h3>
+<p id="para-00008">Additive manufacturing has many unique features that enable it to impact a wide variety of industrial applications. Fundamentally, the process is rooted in a digital ecosystem; no printing can take place without some sort of digital file as an input. The necessity of digital inputs avoids a major hurdle that faces other forming technologies where a 2-D drawing may suffice without any digital record. This has major implications for building a full-fledged digital thread capability within the process workflow but arguably just as important, it requires those that engage with the technology have at least some familiarity with operating in a digital ecosystem. The breadth of manufacturing sophistication and workforce training is something that should not be overlooked. Even 30 years into its existence, the AM industry faces limits on widespread adoption and operator/engineer training.</p>
+<p id="para-00009">Throughout this chapter, the AM digital thread will be evaluated at each step of the process workflow. As it pertains to the concept of the digital thread, we will try to maintain a consistent nomenclature; however, the nature of the additive manufacturing industry is that the acceleration of development and advances is ever increasing. The table below outlines the high-level concepts that will form the foundation of this chapter. We will cover five main sections of the digital thread: Design, File Processing, Simulation, Build Monitoring, and Quality Assurance. Within each of these sections, the methods that have been employed to retrieve data from the manufacturing ecosystem along with how end users can leverage the information to make meaningful advances in their business will be discussed.</p>
+<div id="table-00001"><table><thead>
+  <tr>
+    <th>Design</th>
+    <th>File Processing</th>
+    <th>Simulation</th>
+    <th>Build Monitoring</th>
+    <th>Quality Assurance</th>
+  </tr>
+</thead><tbody>
+  <tr>
+    <td>Production of the digital files for use in 3D printing including higher order operations</td>
+    <td>Transfer and dissemination of design files to the printer destination. This includes formatting individuals into a complete build with multiple components and designating printer settings</td>
+    <td>Digital simulation of the functional part, process simulation, and analysis of the final part, as well as part processing aspects such as support structures</td>
+    <td>Data generated from the printing and operation the machinery including yield/efficiency data, part production metrics, and quality reports</td>
+    <td>Data generated from various workflow steps, including materials processing and post-processing, which contribute to a complete view of the resulting parts.</td>
+  </tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>7.1</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+
+<p id="para-00010">When considering which 3D printing workflow components have a significant digital component, the obvious component is the fundamental design input – the STL and related files. However, several other elements have a significant digital footprint, including the following:</p>
+<ul id="list-00003">
+<li>Parts selection</li>
+<li>Materials profile</li>
+<li>Machine characteristics and requirements</li>
+<li>Post-processing steps and data</li>
+<li>Testing and inspection</li>
+</ul>
+
+<p id="para-00011">By using digital inputs, parts selection can be automated to assist with the evaluation of whether a part makes sense for a given AM printing system. Contained within the data of a digital part are things like geometry and part dimensions. As one progresses through the workflow the material inputs become another element of construction. Data can be generated on the type and caliber of material along with information that results in a more complete view of the operations in the facility such as usage and price.</p>
+<p id="para-00012">Next, the machine and process data provide a window into the actual operations that go into constructing the part. The exact <span id="term-00001">data stream</span> coming from this step will be highly variable depending on the type of process modality. Similar to traditional manufacturing, most early model 3D printers have limited ability to track and export build information to a coherent platform. Most of the time this information ends up residing in the machine and unconnected from other information generated in the full workflow. Aspects of the machine and process data that can be currently captured include build height, timing, cost as well as more fundamental machine performance details generated from data from embedded sensors. Many printers now have the ability to take a picture of each layer or provide user feedback on critical parameters such as the environmental conditions inside the build chamber.</p>
+<p id="para-00013">Once the parts are removed from the machine, there are a number of steps necessary to deem a production part completed. This could include support material removal, heat treatment, machining, or finishing. Most of these steps are conventional manufacturing processes that historically do not have a great deal of interconnectedness to digital documentation. Nevertheless, several printer modalities have very specific post-processing requirements and equipment that are being integrated into extensions of the printers themselves. This assists in the ability of the users to document a full digital transcript of all the activities that take place following the printing process. The reason that these steps become critical is two fold. First, since many of the processes can have a major impact on the final part properties, it is important that the end customer has visibility into the end-to-end process. Second, throughout the post-processing procedures there may be multiple employees or facilities handling each part. By documenting each part of that workflow errors can be minimized and long-term traceability preserved.</p>
+
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/945a78983ded01556baf7e77dcf47ee3ea3ec1b8" alt="A person wearing safety gloves inserts a part into a sintering machine. The machine opening resembles a circular portal and its hatch has a robust gasket. Above the opening is an alert symbol representing heat." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>7.2</span>
+
+
+
+  <span> </span>
+  <span>Operators and manufacturers may not consider post-processing steps, such as sintering as shown here, to have a significant digital component. However, some printers, processes, and end-users may require a detailed transcript of the precise conditions of sintering in order to undertake further steps. (credit: U.S. Marine Corps photo by Cpl. Jamin M. Powell on DVIDS, Public Domain)</span>
+</figcaption></figure></div>
+
+<p id="para-00014">The final stage of the AM digital workflow process is testing and inspection of the parts. There are multiple approaches to validating components and this is typically driven by the industry requirements. Many inspection methods are digital in nature whether it be dimensional analysis or material testing. Again, similar to traditional machine tools, the digital outputs may live on independent servers or platforms that are not obviously connected to a centralized repository. With all that in mind, the breadth of the 3D printing digital thread is expansive and is not uniform across even the same printing modalities.</p>
+</section>
+
+<section id="sect-00003"><h3>The Challenges of the Digital Thread for Additive Manufacturing</h3>
+<p id="para-00015">The AM digital thread is by no means mature. While certain technologies are well established, most manufacturing, logistics, and related organizations would admit that the technology as a whole remains a new entity for manufacturing. There are three primary challenges to adoption of the digital thread in the additive manufacturing sector:</p>
+      <ul id="list-00004">
+        <li>Stability of the AM Process and Technologies</li>
+        <li>Cost for Implementing End to End Solutions</li>
+        <li>Workforce that Can Build, Interact and Leverage the Digital Thread</li>
+      </ul>
+
+      <section id="sect-00004"><h4>Stability of the AM Process and Technologies</h4>
+<p id="para-00016">3D printers can be considered a platform technology that enables a wide range of applications for many industries. There are dozens of printer manufacturers accounting for thousands installations globally. The relative newness of the technology and the intensive research and development underway means that significant incremental improvements or capability expansions are represented by new machines and processes. As a result, many facilities may have multiple printer modalities. Each system may have a unique workflow with different part production and processing requirements. In an ideal world, these inputs would be centralized on a data stream where information could be connected from part to part. There are software tools that are starting to connect some of the machines to gain intelligence; however it is a significant challenge to adapt to such a wide array of technologies, materials and vendor platforms and do so in a way that makes sense for multiple industries.</p>
+</section>
+
+<section id="sect-00005"><h4>Costs for Implementing End-to-End Solutions</h4>
+<p id="para-00017">One of the biggest factors that has pushed the concept of the digital thread throughout a broad user base is the cost reductions for sensors, data storage, and high-quality internet connectivity. This set of parameters makes it possible for even the smallest manufacturer to add low cost solutions to their facility such as cameras or temperature sensors. Ultimately, this is a positive thing, but in many cases, additional data streams become unique islands of information that may not be connected to any other part of the manufacturing process. In order for the full concept of the digital thread to be realized, a significant amount of infrastructure needs to be put into place including either cloud or local databases, security protocols, and methodologies for maintaining the systems. Even more importantly, it may require manufacturing facilities to recruit different types of employees to manage these processes. Expertise in data science, machine learning, computer science, and artificial intelligence may be required alongside a fundamental understanding of how the mechanical and material aspects of the production processes work.</p>
+<p id="para-00018">Cost is measured not only by money but also by time for implementation. Depending on what sorts of legacy IT systems are in place at a given facility, it may take some time for facilities that are trying to modernize to integrate new platforms. This transfer becomes one of the biggest barriers to success and can push out time scales significantly. Finally, printing technology and the digital thread are not static. Things will continue to evolve and organizations can be slow in deciding when is the right time to make an investment that can pay real dividends but also not be obsolete in a few short years.</p>
+</section>
+
+<section id="sect-00006"><h4>Workforce that can Build, Interact, and Leverage the Digital Thread</h4>
+<p id="para-00019">Assuming an organization can build a platform that enables widespread data analytics on their manufacturing processes, success is not immediately guaranteed. Data is useless unless it has some contextual grounding. Certainly, interesting insights can be gained developing machine metrics but the higher order benefits of the digital thread will come from a close collaboration and translation of real life activities on the factory floor from employees partnered with new information that is coming from the digital thread. There is a risk that having too much information being generated during the manufacturing processes can be harmful or so confusing that the tools ultimately become ignored. In many ways, the reliance on just numbers to provide top-down insight on an additive manufacturing operation is likely not going to be successful. The hope of most organizations is that the digital thread augments a workforce that together can become more efficient. This may mean that the tools will have to be designed with the existing workforce in mind and additional training would be required to make the digital thread approaches worthwhile.</p>
+</section>
+</section>
+
+
+
+<section id="sect-00007"><h3>Long-Term Implications for Additive Manufacturing</h3>
+<p id="para-00020">As 3D printing technologies continue to evolve there will be many more platforms and even fundamentally new technologies that will continue to add tools to the manufacturers’ tool belt. It is likely that more capabilities that were once segmented (such as post-processing, digital inputs) would be more integrated into the machines themselves so that users starting new will have an easier time getting deploying a digital thread strategy. Ultimately, the potential for building a robust digital strategy around 3D printing is extremely powerful. The process is driven by digital designs that can be transferred around the world (or even out of this world) with the click of a button and can make supply chains much more robust through distributed manufacturing.</p>
+<p id="para-00021">The other hope for more digital engagement with the manual workflow of 3D printing is that the technology will become more repeatable and stable. This has enormous implications for enabling business models for 3D printing, whether it is customized part production or building a digital warehouse of files to support repair or replacement parts. These promises are still more fantasy than reality for the average manufacturer; to implement them, the operators, engineers, and customers will need to be engaged at a level to ground the possibilities in practical reality.</p>
+</section>
+
+
+
+
+
+
+
+
+
+  
+
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_7c24f7ed-5077-41eb-8df8-ce0ed337900f"><h2 id="page_7c24f7ed-5077-41eb-8df8-ce0ed337900f_titlecreatedbycookbook"><span>7.2</span>
+<span> </span>
+<span>The Digital Thread in Design for Additive Manufacturing</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Describe the opportunities presented by software solutions in part selection and management.</li>
+      <li>Understand the impact of design choices on the digital thread.</li>
+    </ul>
+</section>
+
+<p id="para-00002">The foundational step of any 3D printing operation is the creation of a digital design file. We covered the full process of design for additive manufacturing in detail in an earlier chapter. As we break down each step of the additive manufacturing workflow, we are going to discuss how each of these parts generate digital information that can be strung together as part of a global digital thread strategy.</p>
+
+<p id="para-00003">Digital design tools are not new for manufacturing. In fact, they have been around for the better part of several decades. What is different for AM is that they are a requirement for starting the process. A two-dimensional drawing, even if it is fully developed, will not suffice in the workflow process. Therefore, any user needs to be able to access a CAD tool to build a 3D model. This often becomes a hurdle for organizations who are building their additive manufacturing strategy because many or even most of their parts are generated for conventional manufacturing processes with 2-D drawings. Even if the part is a good business case for 3D printing (perhaps a low volume repair part or some high value component), the first step is building the model in three dimensions.</p>
+
+<p id="para-00004">Throughout this chapter, we are going to be touching on two main aspects of how design interacts with the AM digital thread. The first is through the creation of these digital files and the types of digital tools are required to do that. The second area that we will be discussing is how the design approach influences all aspects of the 3D printing process and ways that companies are trying to build tools specifically for 3D printing modalities.</p>
+
+
+
+<section id="sect-00002"><h3>Digital Design Creation</h3>
+<p id="para-00005">There are many different software tools available that allow a designer or engineer to construct a part in three dimensions. Typically, these approaches live in the realm of parameter-based modeling where a solid model is developed and once it is ready for export to the 3D printer the file is converted to a triangle mesh. There are certainly other types of modeling based on scanning (point clouds) and more surface based modeling approaches that can be utilized in 3D printing, however for the most part the majority of 3D printing files start in the region of solid modeling.</p>
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3017be09c62acad34829fb6d05450cefbca5b94b" alt="An autodesk software screen with a number of three dimensional shapes, most of which resemble small columns with a textured or bumpy surface on the top. Taller columns stand to the left, and a denser cluster of shorter items is on the right. Various software menus and displays appear around the main shape." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>7.3</span>
+
+
+
+  <span> </span>
+  <span>This model was made by 3D scanning an object with an ASUS XTION depth camera, then importing the scan data into an Autodesk software where it was made into a solid and captured as an STL file. (credit: Creative Tools/Flickr, CC BY 2.0)</span>
+</figcaption></figure></div>
+<p id="para-00006">Because the vast majority of traditionally manufactured parts are not 3D printed, the legacy CAD and solid modeling companies have a wide range of software options that can be adapted to 3D printing. Some of the most common industry stalwarts are SolidWorks (Dassault Systemes), Onshape, PTC, Autodesk, and Siemens NX. There are also numerous free or low cost CAD software systems on the market. The primary function as it relates to 3D printing for these tools is the creation of the digital model. However, the CAD design process is actually a very small portion of the capabilities of these software tools. Most CAD systems have the ability to create complex assemblies, do different levels of part or process simulation, and manage bill of materials.</p>
+<p id="para-00007">Many of the traditional CAD systems also have embedded workflows that are dedicated to specific industry applications. For instance, in the dental or medical space, imaging equipment is often used to create digital designs to assist with surgery or medical implants themselves. In these cases, point cloud data from various scanning platforms needs to be converted to STL but at the same time patient data and prescription information should be documented alongside this information. These types of workflows are where the current landscape in 3D printing is often limited because operators start to have multiple files that connect to the same patient. Manufacturers must then come up with a system to continue to manage that information as it goes into the printer and a subsequent database, ultimately landing back with the customer or patient.</p>
+<p id="para-00008">Something to keep in mind as we think about the digital thread is the way in which designs are built and disseminated amongst a team. In some cases, part designs are managed by a single individual that is enabled by their own single software platform. In many other cases there tends to be a sharing of CAD or design files between numerous people in an organization. This is often one of the big reasons that individual companies will tend to have a company wide policy of only using one brand of design software as it can be challenging to move design files between different CAD platforms.</p>
+<p id="para-00009">There is also a trend to deploy cloud-based CAD design tools that further enable collaboration within an organization. The principle advantage of having a cloud-based solution is that software tends to become obsolete over time without routine updates. Cloud-based systems are updated at a more regular basis, often with a subscription model for the user.</p>
+<p id="para-00010">It is important to always keep in mind that 3D printing is one of many tools in the manufacturer’s toolbelt, and that the use of the technology does not always guarantee improved outcomes on every dimension. We have discussed in earlier chapters the ability of 3D printers to produce parts that are highly complex with design features like internal passageways that may not be easily replicated in conventional manufacturing. The addition of these features may allow for lightweight parts that can improve overall performance. Typically, a complex structure may only be a portion of the overall part geometry, but can still cause challenges within existing CAD files because the geometry file becomes larger. Long term, it is also a consideration as most designs are not static. Users should consider how and who might be able to edit a part in the future for improvement or including advanced features.</p>
+<p id="para-00011">We have been discussing the basic tools for creating the digital files required for 3D printing. As you think about the application of the technology within an organization, a part design is not something that just materializes one day and is complete. Instead, any design file goes through numerous iterations through the prototyping process before it is finalized for production. The current STL file format does not offer an embedded iteration history in the file. A user can use an internal naming convention on the specific file to signify changes, but this is certainly a limitation of the file type. From a digital thread perspective, this does introduce potential version control issues into the process of production printing. In order for full traceability to be documented, there needs to be at minimum a process to ensure that a file is locked at a particular version signifying date and time of the last change. Not only is this important for internal organizations, but is important for organizations that are outsourcing their printing to service bureaus or contract manufacturers because there are limited controls to who can make changes to a design once they have the digital files.</p>
+
+</section>
+
+
+
+<section id="sect-00003"><h3>Part Selection and Management</h3>
+<p id="para-00012">We have covered throughout this text the mechanics of designing parts for AMalong with software tools that enable that process. Up until this point, we have neglected a discussion on the ways to digitize the selection of what parts should be 3D printed. We already know that there are good and bad part choices when it comes to the technology, but as the technology becomes more improved, the hope is that the combination of geometry, materials, cost, and performance of 3D printed parts becomes more comparable to traditional technologies.</p>
+<p id="para-00013">There are basic screening techniques that can be applied to help organizations decide what is a good candidate for 3D printing. Organizations must consider the digital design information such as part dimensions and features. They must also gather and assess costing and material requirements, which are critical elements of the 3D printing digital thread and ultimately help inform the pathway of production for many parts.</p>
+
+<div id="fig-00002"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b7fb266b989c9153d6a1dea646a5da2cad0e66e9" alt="An engine cylinder head, which appears as a curved rectangular structure with four large openings and a number of attachment points for other components. The substructures, angles, and details reveal a complex interior structure." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>7.4</span>
+
+
+
+  <span> </span>
+  <span>An engine cylinder head cast from a 3D printed mold. Deciding on whether such a critical part could be produced through AM – even indirectly – is a complex process that can more deeply associated with digitally supported decision making. (credit: Modification of “Automotive cylinder head cast from aluminum cerium alloy in a 3D printed mold” by Oak Ridge National Laboratory/Flickr, CC BY 2.0)</span>
+</figcaption></figure></div>
+
+<p id="para-00014">At the moment, the process of selecting suitable parts and design spaces for AM components is mostly a manual process. The process is relatively slow, and requires a team with expertise in the 3D printing technology space to evaluate all the potential options. Emerging digital decision approaches have been commercialized to streamline that process. For example, Castor is an automated part screening software that informs manufacturers when it is beneficial to use additive manufacturing.</p>
+</section>
+
+<section id="sect-00004"><h3>Design Implications that Impact the Digital Thread</h3>
+<p id="para-00015">We have emphasized the importance of contextualizing your 3D printing designs within the entire process workflow. Many of the elements involved in design approaches require a strong partnership between the user and the software tools to enable a successful thread of information. There are efforts to enhance the connection nodes between design variables with underlying file types like 3MF. However, the adoption rate of new fundamental approaches to replace files like STL will undoubtedly take time to iron out of the system.</p>
+<p id="para-00016">In the meantime, users should focus on best practices to engage the operators and technicians of the equipment to leverage the most appropriate software relevant to their industry. This may sound obvious, but some organizations may not need the most expensive or advanced design tools with all the latest features because they may only use a small subset of their capabilities. As with most applied elements of the manufacturing sector, a thorough understanding of the critical workflow elements, led by those who operate the equipment, typically gleans the most insight.</p>
+<p id="para-00017">The 3D printing sector should not be thought of as a static entity. There is a constant updating of processes and procedures in relation to the overall organization, facilities, and machinery. In some ways, the job of the user is never done in finding a way to optimize the process of structuring designs both for functionality in the real world but also in a digital sense to optimize the process for their construction. Part design is not only the foundation of the overarching 3D printing process, it is also the foundation upon which the 3D printing digital thread is built. The software platforms that are utilized in the beginning of the workflow to create a part underpin what decisions can be made with the digital thread later on in the process of part production.</p>
+<p id="para-00018">In some cases, all design tools will reside within a single operational platform. In other cases, the software tools used to perform one aspect of the design process may be incomplete for a future step, and we need to connect that information to another software platform. These connection points are what make the digital thread so “bumpy.” We rely on operators and engineers to know what data is meaningful to keep across the timeline of the part. But the body of knowledge is not always transferable to every printing platform, new material, or design need. Many organizations go through a painful growth stage where the nuances of each machine are mapped out over a period of several months or even years to identify what signals are strong and impactful for the process.</p>
+<p id="para-00019">Design factors that influence final parts and the digital thread include:</p>
+
+<ul id="list-00002">
+<li>Software platform</li>
+<li>Design approach (CAD, surface modeling, etc.)</li>
+<li>Build orientation</li>
+<li>Printer</li>
+<li>Materials</li>
+<li>Collaboration requirements</li>
+<li>Intellectual property considerations</li>
+</ul>
+<p id="para-00020">The creation of the digital file is only the first step in the printing workflow. As we build upon the subsequent steps we will continue to discuss how the data generated can influence the outcome of each 3D P\printed build but hopefully provide you with the tools to consider how best to construct your own AM digital thread that is most relevant to your industry and organization.</p>
+</section>
+
+
+
+  
+
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_2105e5cb-42d1-4116-8095-15c551baddb5"><h2 id="page_2105e5cb-42d1-4116-8095-15c551baddb5_titlecreatedbycookbook"><span>7.3</span>
+<span> </span>
+<span>Processing a file for 3D printing</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Describe and prioritize the impact of the digital thread in file processing.</li>
+      <li>Explore various software solutions for AM file management.</li>
+      <li>Identify opportunities and impacts of AM-based distributed manufacturing on the digital thread.</li>
+      <li>Understand the basic intellectual property and information security considerations of additive manufacturing.</li>
+    </ul>
+</section>
+
+<p id="para-00002">The previous section highlighted the process of producing 3D printing ready files and the data concepts that go into their production. As we move into the next part of the workflow, we want to focus more precisely on the connection that the file has to the broader 3D printing process and business model for the organization. While 3D printing has a heritage in prototyping, the fact remains that the push for most organizations, involved directly or indirectly with the industry, is for production. This means that the volumes of parts are going to be potentially higher (meaning more data loads) and higher stakes for data management throughout the lifecycle of the parts. For instance, medical device parts would require a lifelong traceability story that connects the part with the manufacturer and ultimately the patient. Also, those that are operating manufacturing facilities for 3D printing will certainly have multiple projects, customers, and part requirements. These elements need to be documented correctly to maintain operational stability but also to more fully understand the business of 3D printing. Data points such as printer up time, material usage, and reject rate are important for users to assess how well their operations are functioning.</p>
+
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3edf68aeb4d2c26cc1e641e49451ddb15ebacea6" alt="A person uses forceps to hold a semi-transparent three dimensional rectangle, which is about 4 centimeters long and about a centimeter wide. The surface of the object is grooved and textured." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>7.5</span>
+
+
+
+  <span> </span>
+  <span>This 3D printed implant has been developed to treat spinal cord injuries. Nerves would grow across the soft, textured surface to repair a break or gap in the spinal cord, healing injuries that are often difficult to treat. Because of the precision in size, shape, and materials, and because the part will “live” inside a person permanently, every aspect of the design, build, and post-build process must be deeply documented and traceable. (credit: Modification of “Chen_spinal_cord_implant-03109-8MP” by UC San Diego Jacobs School of Engineering/Flickr, CC BY 2.0).</span>
+</figcaption></figure></div>
+
+
+
+<section id="sect-00002"><h3>3D printing Job Management</h3>
+<p id="para-00003">One of the biggest advantages of 3D printing is the fact that no tooling is required to build an individual part. Conceptually, you are able to produce a set of parts every build that is produced on a given printer. This has many implications including the ability to customize components for several customers in a single job or do small batch production in a cost effective manner. However, as you start to think about the combinations of parts, build data, cost, material usage, and customers, it gets overwhelming quite quickly. As the industry moved along the transition from prototyping to production, many companies had built solutions by hand in spreadsheet software to document some of these values. However, more machines and builds makes some of these basic approaches challenging.</p>
+<p id="para-00004">One of the first steps for many production manufacturing operations is building in a tool to connect their printer usage and the cost of operations. This step is often required as part of basic operations for many companies because the upfront investment in equipment is on the order of several hundred thousand or even millions of dollars. The most common approach is to build a cost model for each printer that calculates the cost of each part in the build based on a set of variables such as material, recycling rate, build geometry, number of parts in the machine, machine cost, time, post-processing, and finishing requirements. Building an exact cost model can be quite challenging and even more complex at the organizational level because there may be several types of printers involved in the production process. The outputs from these cost models typically have two functions. One is to provide insight for the printer operator on how much usage the organization is getting out of the machine as well as to guide things like personnel required or material ordering. The other critical use is the understanding of how much to charge a customer.</p>
+<p id="para-00005">A good way to understand how some of these models work is by exploring the websites of service bureaus around the industry. These companies enable their customers to submit a digital design online and will print the part for a fee. There are large service bureaus that have multiple printers, materials, and technologies in which you can select the appropriate fit for your part. Pricing will often differ based on those selections along with the lead time required.</p>
+<p id="para-00006">AM is not a one-size-fits-all solution for every physical part. It is better to consider AM as one of several manufacturing processes. With that in mind, the cataloguing and management of parts and inventory already has a digital environment built around it. Database companies such as SAP, Oracle, Microsoft, Salesforce, JobBOSS, and IBM have created products that allow for end-to-end supply chain management for organizations to track customer orders and manufacturing. Many of those products were built prior to widespread AM integration into that industry or application, so the integration between these legacy platforms and the information generated during the AM process and customer requisitions was not always connected. It is also the case that the methods of production that are unique to AM don’t always align with traditional manufacturing tools or could quickly overwhelm the systems. The other challenge has been that there is limited software integration between the printers themselves and management software tools requiring manual entry of data.</p>
+<p id="para-00007">There are several companies in the additive manufacturing industry that have built solutions to address these problems. The companies are listed below along with links to their websites showing a more complete view of their feature set. Fundamentally, these companies are aiming to add another link in the additive manufacturing digital thread to connect the full story of the digital design with the business of operating a facility where manufacturing is taking place.</p>
+
+<div id="table-00001"><table><thead>  <tr>
+    <th>Company</th>
+    <th>Relation to digital thread</th>
+    <th>Application or use case</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>Link3D</td>
+    <td>Link3D helps organizations scale their manufacturing process and automate their workflows.</td>
+    <td>EOS North America performs benchmark studies for its customers to gauge how additive manufacturing can be used in a distributed manufacturing model. In an effort to enhance this process, EOS looked to Link3D’s AMES and Additive Workflow Software. The software helps speed up order turnaround time, maximize machine utilization, and allows for all engineers to gain access to the supply chain. EOS has also used Link3D’s Build Simulation software to provide quotes for clients.</td>
+  </tr>
+  <tr>
+    <td>3YOURMIND</td>
+    <td>3YOURMIND optimizes end-to-end AM processes and provides the tools for efficient scheduling and tracking.</td>
+    <td>Erpro 3D Factory has utilized 3YOURMIND to streamline their production of high quantity products, such as 17 million mascara brushes they produce for Chanel. Erpo was able to consolidate their various tracking systems into a single tool, helping reduce potential for human error that can arise with the complexity of organizing so many parts.</td>
+  </tr>
+  <tr>
+    <td>SAP</td>
+    <td>SAP enables collaboration, streamlining the entire process of part certification</td>
+    <td>US manufacturer Jabil has been using SAP to support its supply chain and manufacturing operations</td>
+  </tr>
+    <tr>
+    <td>Materialise</td>
+    <td>Materialise Stremics is a software system that helps to automate, centralize, and streamline the additive manufacturing workflow.</td>
+    <td>Nissan Motor Company uses 3D printing to prototype and experiment with new vehicle shapes. However, due to the print bed limitations, larger parts need to broken down into smaller, separate prints. The process of manually dividing parts into subparts was time consuming and inefficient. Using Materialise Magics, Nissan was able to reduce the time required for this process by over 50%. Magics comes with a feature that allows for the easy splitting of a part at a specified location, along with the ability to automatically create positioning pins, reducing the final assembly time.</td>
+  </tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>7.2</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+<section id="sect-00003"><h3>Distributed Manufacturing</h3>
+<p id="para-00008">The concept of <span id="term-00001">distributed manufacturing</span> states that a single product can be made in parallel from multiple manufacturing sites that are closer to the end customer. Thinking about this in the context of AM, we come to the definition of a single digital file being able to be manufactured at multiple locations on similar or the same equipment. This is in contrast to most conventional manufacturing approaches where a part is mass-produced at a singular location, then shipped to multiple customer or warehouse locations. The advantage of AMin this equation is that by having a series of locations that are able to produce 3D-printed products on demand is that supply chain challenges offered by traditional approaches such as high inventory costs and over producing products becomes more manageable. The model for 3D printing allows for a more nimble approach to manufacturing that could result in the product being closer to the end customer and leaves companies with flexibility to better manage their stream of product. From a digital thread perspective, this fully relies on the ability to transfer data between multiple organizations in a consistent manner without compromising the quality of the product.</p>
+<p id="para-00009">Some companies such as Fast Radius and UPS have teamed up to apply this model in a real-life context by having printing facilities near regional air distribution centers that give companies the ability to print a part during the day and ship it to anywhere in the US overnight. Ultimately this success of this model would require end-to-end connectivity with the digital design, printer, and material information but just as important is the communication between all the parties involved to manage quality along these dimensions to incorporate the approach into a sound business model.</p>
+
+<div id="fig-00002"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dfcca045d31ef71de4a926c6073bf00a653478bc" alt=" A metal cylinder sits on the printing bed in a metal 3d printer. The cylinder appears to be about forty centimeters in diameter. It’s outer surface is a textured, light metal. It’s inner surface is a solid color and appears to be polished smooth." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>7.6</span>
+
+
+
+  <span> </span>
+  <span>A Stratasys F900 3D printer manufactures a replacement part for an aircraft fuel mixing chamber on site at the airfield. Large aircraft rely on thousands of parts, and airlines and other organizations have can have significant logistical challenges to keep them in stock at every possible location they may be needed. Shipping them takes time and money, so distributed manufacturing is an efficient and effective means of repair. (credit: U.S. Air Force photo by Staff Sgt. Marquis Russel on DVIDS, Public Domain).</span>
+</figcaption></figure></div></section>
+
+<section id="sect-00004"><h3>Security and IP Considerations</h3>
+<p id="para-00010">The digital nature of the AM process has many positives that enable the flexibility in production approaches, rapid collaboration, and the ability to produce parts without costly tooling. However, one of the implications of this flexibility is the reliance on digital files that on the surface do not have much in the way of intelligence built into them. A standard CAD, STEP, or STL file may dictate geometric requirements, but other details such as materials, quantity, and who (or who is not) authorized to print the file are not controlled as a default. Compared to traditional manufacturing, this has profound implications for manufacturers as they think about AM as an end-to-end solution for production and how it relates to the security of their product designs as well as <span id="term-00002">intellectual property</span>.</p>
+<p id="para-00011">From a design security standpoint, we have to take a step back to understand the different models that organizations may use to produce 3D printed products. The first approach may be to have an internal 3D printing production capability that allows them to control the full process from start to finish. In this scenario, the main security considerations remain internal to the employees and systems of the organization. An alternative approach to fully internalized AM is the scenario where the printing is done externally at a contract manufacturer. This tends to organize itself in which the parent organization develops and owns the engineering designs and shares these digital files with a manufacturer. Users should make sure that they fully define the extent of these relationships and how much leeway the final manufacturer has in building the parts. For example, defining the full extent of the production process is very important. Aspects such as build orientation, printer, and material parameters should be well defined and documented in any relationship. It should also be made clear that there are strict limitations on production of the parts to the amount ordered.</p>
+<p id="para-00012">This brings us to a second and important consideration for the digital thread: intellectual property (IP). The wider availability of AM technologies, due to lowered costs and increased quality, has increased access to the machines and materials. The ability to produce an individual design is available to far more people and organizations. This means that control of the digital designs, especially those with critical IP design data, opens up new risks for manufacturers. One risk is that someone or a competitor may copy a design and produce it on their own 3D printing system. Additionally, someone may take a design and produce it in such a way that was not intended. For example, a part could be counterfeited or produced on a subpar printing process; if subsequently delivered to a customer, the lower-quality, knock-off part if it could cause injury or equipment damage. In such a case, it is not always clear where the liability or fault lies: Is it the design owner, the material supplier, or machine operator/manufacturer? While these are all serious concerns, there are companies such as Identify3D who are looking to enhance the security of the 3D printing file process.</p>
+<p id="para-00013">An alternative risk is the one posed by the technology capabilities itself. For example, 3D scanners were developed in part to capture the geometry of existing parts. When used within an organization, there is no IP risk. However, the same devices can be used to copy other designs and completed products in order to counterfeit them or repurpose the design. To counter some of these efforts, companies can use novel materials or create elements that show authenticity. For example, the geometric flexibility of 3D printing allows also unique markings to be made on the inside/outside of the part in such a way that it cannot be easily scanned or replicated. With other types of IP theft, such as copying the materials mix, companies may protect information and issue non-disclosure agreements among their employees, contractors, and suppliers. There are even practices of inserting tracer materials to show the authenticity of a build.</p>
+</section>
+
+
+
+
+  
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_091b6112-41b4-4788-8f84-553ed9d1c1db"><h2 id="page_091b6112-41b4-4788-8f84-553ed9d1c1db_titlecreatedbycookbook"><span>7.4</span>
+<span> </span>
+<span>Simulation</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Describe the use cases of simulation and their impact on the digital thread.</li>
+      <li>Differentiate between part simulation, build simulation, and other simulation types.</li>
+      <li>Understand the importance and several means of build monitoring.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Part simulation is a part of the additive manufacturing workflow that has been becoming increasingly more prevalent. Visualizing and analyzing the structural properties of a part is an integral step in producing high-quality, effective components with the hope to reduce iterations and failed builds. We discussed simulation approaches in earlier chapters and the aim of this section is to tie in the technical approaches we’ve covered with the digital thread structure. There are two main facets of simulation that will be considered for this context including part simulation and build/process simulation. Ultimately, these two approaches are heavily reliant on one another as well as the full context of the printing of a part.</p>
+
+<section id="sect-00002"><h3>Part simulation</h3>
+<p id="para-00003">Part simulation consists of evaluating a part’s mechanical performance when subjected to a variety of different conditions. The simulated introduction of different physical loads, temperatures, deformations, etc can help identify the structural integrity of the various geometries that make up a part. These processes are incredibly useful in finalizing the design of a part that will be efficient in terms of material usage (and therefore cost) as well as mechanically sound enough to withstand its intended use. An additional aspect of part simulation is design optimization. Many simulation softwares geared towards additive manufacturing include the capability to optimize a part’s design for 3D printing. Design optimized parts take advantage of unique capabilities of 3D printing, utilizing geometries that would not be possible with traditional manufacturing. The two main types of part optimization we will go over are lattice creation and generative design. Both of these design optimization techniques result in parts that require less material to print, while maintaining the same physical properties of the original design.</p>
+
+<section id="sect-00003"><h4>Lattice creation</h4>
+<p id="para-00004">Lattice structures are design configurations based on a repeated unit cell which can be a hexagonal, honeycomb, or other geometric pattern. Integrating lattice structures into a part’s design can help reduce the part’s mass, and therefore weight without compromising the structural integrity of the design. Many software programs are capable of automatically generating them into an existing part. Companies like Altair, Autodesk, and nTopology provide software that automatically integrate optimized lattice structures into your part designs, with options to change parameters such as the unit cell geometry or lattice density.</p>
+</section>
+
+<section id="sect-00004"><h4>Generative design</h4>
+<p id="para-00005">The second type of part optimization, generative design, achieves similar results to lattice structures in that it helps reduce a part’s weight without compromising strength. The generative design process is iterative, meaning that the simulation tool will attempt to meet a set of defined constraints through many different design options. The generative design software will identify the most integral geometries of a part and keep them as intact as possible, while removing any unnecessary mass that serves little to no purpose in terms of structural strength. Also similar to lattice structures, generative designs are unique to additive manufacturing and would be impossible to produce using traditional manufacturing methods.</p>
+</section>
+
+<section id="sect-00005"><h4>Build Simulation</h4>
+<p id="para-00006">Build simulation is another part of the additive manufacturing workflow and is used to visualize and obtain insight of the 3D printing process of a part. Build simulations can be used to predict the layer-by-layer results of a 3D printing process under specified machine parameters and can help ensure that 3D printing jobs will not fail. Mitigating possible print failures is a key aspect of maintaining the efficiency and cost effectiveness of an additive manufacturing operation.</p>
+<p id="para-00007"><em>Process optimization</em>: Simulating part builds helps identify all of the possible reasons for print failure, and will allow you to ensure that parts are printed at the best possible quality. Process simulation software will allow you to set the different parameters for the 3D printing process, and visualize how they will affect the final printed part.</p>
+<p id="para-00008"><em>Build speed</em>: Nearly all AM build simulation software will indicate the time in which it takes the specified printer to produce a part. This information is valuable not only for identifying the turnaround time on individual parts, but also for ensuring efficient machine utilization. Additionally, the mechanical properties of printed parts is affected by the orientation in which it was printed. Different orientations can result in different print times, as an orientation that requires more support will generally take longer than a print that does not. Build speed is a key element to track in an additive manufacturing production line, as it plays a notable role in optimizing machine uptime and ensuring that production is as efficient as possible.</p>
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dfec2d43a84094d755ceac0dc0598dbf9303e53f" alt="A software screen displays a complex part in the shape of a cylinder with external propeller or impellor fins. At one end of the cylinder an additional part tapers to a narrow opening, giving the appearance of a nozzle. Different components of the object have different colors and levels of transparency. A 3D printing head is visible near the top of the part. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>7.7</span>
+
+
+
+  <span> </span>
+  <span>This Siemens software can drive multiple printer heads along five axes, and incorporate multiple types of manufacturing in one design. Simulation is an important component prior to the build to understand sequence, timing, and overall process. (credit: “NX Cam Hybrid Additive Manufacturing” by Siemens PLS Software/Flickr, CC BY-ND 2.0)</span>
+</figcaption></figure></div>
+<p id="para-00009"><em>Part optimization</em>: The insights gained from process simulation can also be used to identify important mechanical properties of the part to be printed. Part deformation is one of the key factors you are able to simulate, and provides an accurate representation of how a 3D printed part will deform after being printed. Additionally, the temperature gradient of a printed part can be simulated to help identify areas where mechanical properties may be affected. Since this simulation can be quicker than the full deformation simulation, it is useful for locating places where deformation may occur.</p>
+<p id="para-00010"><em>Support Structures</em>: Support structures, generally, are needed when a part has overhanging features that are not supported by anything below them. These structures are usually printed at different settings (density, infill, etc) than the actual part, and are constructed so that they are easily removed from the final printed part. Most build simulation software will automatically generate supports based on the overhanging features of the part. The need for supports also varies from printer to printer, with some machines being capable of printing larger degree overhangs without any support structures. It is important to determine your printer’s capabilities before including support structures in your prints. This can be done with a number of “overhang tests” that can be found online. While including support structures will increase a part’s build time, and results in additional post-processing steps, it may be necessary to ensure that a part is properly printed.</p>
+<div id="table-00001"><table><thead>  <tr>
+    <th>Company</th>
+    <th>Relation to Digital Thread</th>
+    <th>Application or Use Case</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>Dassault Systemes</td>
+    <td>Dassault Systeme’s SIMULIA Portfolio offers software that can simulate structural mechanics, computational fluid dynamics, and electromagnetic fields.</td>
+    <td>Eviation Aircraft set out to create a nine-passenger, 100% electric-powered aircraft that could reach a cruising speed of 280 miles per hour. Utilizing Dassault Systemes’s software, Eviation was able to simulate the aerodynamic behavior of their design, and identify the dynamic and static loads that would occur during flight. The cloud capabilities of the software allowed the easy sharing of ideas and collaboration across different disciplines.</td>
+  </tr>
+  <tr>
+    <td>nTopology</td>
+    <td>nToplogy’s platform provides the tools to effectively lightweight part design, as well as automatically optimize the topology of the part’s geometry.</td>
+    <td>Cobra Aero, a US-based UAV designer, wanted to find a way to design and manufacture lighter engines in order to decrease drag on their UAVs and increase flying efficiency. Utilizing the nTop platform, Cobra Aero was able to introduce an internal lattice structure to their air-cooled engine cylinder, replacing the external fin structure which they used previously. In testing, the new design was more efficient at cooling in every possible case.</td>
+  </tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>7.3</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+</section>
+
+
+
+
+
+<section id="sect-00006"><h3><span id="term-00001">Build Monitoring</span></h3>
+<p id="para-00011">As we continue to build out a model of the digital thread that for the AM workflow the area that arguably has the most data (in terms of pure memory required) is monitoring of each layer in the build. Any 3D printing process is built on the concept of consolidating layers upon other layers to build a fully dense part. Most printing processes have a layer thickness somewhere in the range of 40-150 microns which translates to potentially thousands of build layers per part. This ultimately becomes the single biggest area for variability for a 3D Printed part. From a 3D printing digital thread perspective there are a few concepts that we will cover.</p>
+<p id="para-00012">The first area is simply being able to document process details about each build during the process of construction as well as compiling data from each individual layer. Depending on the printer modality there are different levels of detail that can and should be monitored during the process. In nearly all printers some elements of the machine operation should be documented (temperature, layer thickness, inert gas flow, energy inputs). For most machines, the operator has some levers to pull on this when they start the build. Lower cost printers generally do not have much in the way of sensors that can output to an accessible software data stream. This leaves the user in a trusting position to make sure that the part is constructed in a way that meets the requirements. As the industry targets more applications in the production environment, the demand from customers is that machine manufacturers allow access to a variety of sensors within the machines to enable full build visibility.</p>
+<p id="para-00013">Some examples of build monitoring platforms are shown in the following table. EOS and Renishaw enable build monitoring data through their DMLS Platforms. 3D Systems Examines the Build Process of Polymer Laser Sintering</p>
+
+<div id="table-00002"><table><thead>  <tr>
+    <th>Company</th>
+    <th>Relation to Digital Thread</th>
+    <th>Application or Use Case</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>EOS</td>
+    <td>EOSTATE is a modular solution for end-to-end build monitoring of all production and quality-relevant data in industrial 3D printing.</td>
+    <td>MTU Aero Engines has been using EOSTATE for process development and quality assurance in the additive series production of borescope bosses for Airbus A320neo engines. This has allowed them to completely eliminate any downstream quality assurance procedures.</td>
+  </tr>
+  <tr>
+    <td>Renishaw</td>
+    <td>Renishaw’s InifniAM enables near real-time insight into ongoing builds and allows for the in depth analyses of completed builds.</td>
+    <td>IMR, a Dublin-based manufacturing company that has been working with a variety of clients to explore the capabilities of 3D printing medical devices. Spinal implants was a device that was identified that could benefit from being additively manufactured. Metal AM would allow for the integration of lattice structures into the implant’s design. Using Renishaw’s RenAM 500M metal 3D printer, IMR was able to confirm that their AM spinal implants had mechanical properties greater than those of their traditionally manufactured counterparts.</td>
+  </tr>
+  <tr>
+    <td>3D Systems</td>
+    <td>3D Systems offers DMP Monitoring, a real-time process monitoring tool that allows the user to see, analyze, and fine-tune their metal additive manufacturing processes.</td>
+    <td>Node-Audio manufactures high-fidelity speakers with a distinct cabinet design that distinguishes itself from the rest of the hi-fi speakers on the market. Using a 3D Systems SLS printer and 3D audio simulation software, Node-Audio was able to design speakers that produced sound similar to that of a live experience.</td>
+  </tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>7.4</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00014">The second area that is important to consider due to the layer upon layer process is that any error in a single layer could potentially be catastrophic to the build process or render the part not usable. So while we have been talking about many aspects of the digital thread being historic in nature (recording data that has occurred) there is another forward-looking application: Manufacturers can use information during the build process to prevent or solve for error-prone directions in building a part. While this is an opportunity, it has a significant data load. Even a simple thermal scan of each layer of a build will result in terabytes of data that needs to be stored and analyzed. To do that at scale for multiple machines on every build is extremely challenging. However, there are tools that are being developed to quickly analyze this information use it to solve for issues in the build.</p>
+<p id="para-00015">Ultimately, all of this information could be documented and transferred for every part that is generated, allowing manufacturers and product companies to have a before, during, and after set of data for the construction of the component with the hope of providing a robust quality summary.</p>
+</section>
+    
+    
+
+
+  
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_232fce80-cc5f-48e3-9ee4-f136cf955adb"><h2 id="page_232fce80-cc5f-48e3-9ee4-f136cf955adb_titlecreatedbycookbook"><span>7.5</span>
+<span> </span>
+<span>The Digital Thread in AM Quality Assurance, Post-Processing, and Standards Alignment</span>
+</h2>
+  
+  <section id="sect-00001"><h3>Learning Objectives</h3>
+<p id="para-00001">By the end of this section, students will be able to:</p>
+    <ul id="list-00001">
+      <li>Describe the importance and impact of quality assurance on the additive manufacturing digital thread.</li>
+      <li>Identify post-processing steps and decisions that impact the additive manufacturing digital thread.</li>
+      <li>Discuss the was in which industry and related standards and external requirements impact the digital thread.</li>
+    </ul>
+</section>
+
+<p id="para-00002">One of the most exciting opportunities for the implementation of the digital thread into real world production applications in the 3D printing sector is for quality assurance. A digital data approach, as described above, can provide a deeper perspective on the end-to-end process of part development, which quality assurance personnel and software could incorporate into their efforts.</p>
+
+<p id="para-00003">With this opportunity, there also challenges, such as the following: 
+</p>
+      
+      <ul id="list-00002">
+        <li>Many variables, no consistent framework. Currently there are over 100 variables that need to be resolved, documented and stored for each production AM Part.</li>
+        <li>No centralized data source. Companies are having to build bespoke tools to track and store this information or are allowing teams to stand up siloed solutions, which may or may not map to industry standards.</li>
+        <li>Knowledge transfer and data retention is fragmented. Teams warehouse their own data and documentation is inconsistent – when people leave, so does the information.</li>
+      </ul>
+      
+      <div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/00198672e5f12d9a38b1ca9d7b52d3c2456911b4" alt="A metallic surface at high magnification appears textured with hundreds of irregularly shaped pits and variations. At one location to the right of the center, a very obvious dark groove appears, rising from the bottom and tapering to a point toward the top." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>
+  <span>Figure </span>
+<span>7.8</span>
+
+
+
+  <span> </span>
+  <span>This highly magnified view of a weld reveals a gap in the form of the darker region to the right of the center. Quality assurance personnel (or software) would need to assess whether or not this gap constitutes a risk, and whether it requires repair or a complete rebuild. Ideally, that quality assurance data – including the size and location of the gap itself – would be captured in the digital thread. (credit: Modification of “Art of Science 2023” by Oak Ridge National Laboratory/Flickr, CC-BY 2.0)</span>
+</figcaption></figure></div>
+
+<p id="para-00004">If we examine the full 3D printing workflow, we see that there are a number of entries that should be documented in order to maintain a traceability record on each component.</p>
+
+<div id="table-00001"><table><thead>  <tr>
+    <th>Design</th>
+    <th>Material</th>
+    <th>Process</th>
+    <th>Post-Process</th>
+    <th>Inspection</th>
+  </tr></thead><tbody>
+  <tr>
+    <td><ul id="list-00003"><li>File Name</li>
+    <li>File Format</li>
+    <li>Build Orientation</li>
+    <li>Desired Surface Finish</li></ul>
+    </td>
+    <td>
+          <ul id="list-00004">
+        <li>Feedstock Material</li>
+        <li>Material Vendor</li>
+        <li>Powder Blend</li>
+        <li>Batch Number</li>
+        <li>Production Method</li>
+        <li>Particle Size Distribution</li>
+        <li>Melting Temperature</li>
+      </ul>
+    </td>
+    <td>
+          <ul id="list-00005">
+        <li>Machine ID</li>
+        <li>Model</li>
+         <li>Serial Number</li>
+         <li>Configuration Date</li>
+         <li>Recoater Configuration</li>
+         <li>Build Plate Material</li>
+         <li>Preheat Temperature</li>
+         <li>Purge Gas</li>
+        <li>Ventilation Flow Rate</li>
+        <li>Oxygen/Temperature Limit</li>
+        <li>Layer Thickness</li>
+        <li>Build Date</li>
+        <li>Operator</li>
+</ul>
+    </td>
+    <td>
+          <ul id="list-00006">
+        <li>Material Used (Amount)</li>
+        <li>Restart Criteria</li>
+        <li>Post-Processing Steps</li>
+        <li>Date of Post-Processing</li>
+        <li>Post-Processing Technician</li>
+      </ul>
+    </td>
+    <td>
+          <ul id="list-00007">
+        <li>Non-Destructive Test Methods</li>
+        <li>Tensile Strength</li>
+        <li>Tensile Modulus</li>
+        <li>Yield Strength</li>
+        <li>Elongation at Break</li>
+        <li>Date of Inspection</li>
+
+      </ul>
+    </td>
+  </tr>
+ 
+</tbody></table><div>
+  <span>Table </span>
+  <span>7.5</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+
+
+
+<p id="para-00005">Organizations seek to address this issue and keep track of these variables. For example, TRACEam is a software tool that allows users to document and input all their production 3D printing data into a single platform, tied directly to the machine workflow that is most relevant.</p>
+
+<p id="para-00006">One of the greatest challenges with quality management for additive manufacturing approaches is the fact that each individual user of the technology may need or want to be presented with different data. This could be driven by a specific printer but also the user’s industry. For instance, the qualification requirements for the medical device industry differ greatly from that of aerospace or automotive. There are a handful of standards that are listed in the literature that provide a benchmark for these data sets and many can be found in the documents listed below:</p>
+
+<div id="table-00002"><table><thead>  <tr>
+    <th>Standard</th>
+    <th>Primary Focus</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>ANSI/AMSC</td>
+    <td>Roadmap for AM standards</td>
+  </tr>
+    <tr>
+    <td>ASTM Material Test Standards</td>
+    <td>Numerous standards materials testing and characterization</td>
+  </tr>
+    <tr>
+    <td>ASTM F42</td>
+    <td>AM specific testing procedures for limited subjects</td>
+  </tr>
+    <tr>
+    <td>FAA</td>
+    <td>Memo released covering the Engineering Considerations for Powder Bed Fusion Additively Manufactured Parts</td>
+  </tr>
+    <tr>
+    <td>SAE AMS 9001</td>
+    <td>Ni Base 625 Alloy for Add Mfg Machines</td>
+  </tr>
+    <tr>
+    <td>FDA</td>
+    <td>Technical Considerations for Additive Manufactured Medical Devices</td>
+  </tr>
+    <tr>
+    <td>NASA</td>
+    <td>Em20 MSFC Technical Standard Specification For Control And Qualification Of Laser Powder Bed Fusion Metallurgical Processes</td>
+  </tr>
+    <tr>
+    <td>NIST</td>
+    <td>Technical Note 1801</td>
+  </tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>7.6</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+
+<p id="para-00007">Another element of quality management is the warehousing of information that is pertinent to the materials and processes of the applications in the industry. There are several areas where this information is being stored for users to analyze and apply in their digital data ecosystems:</p>
+
+
+
+<section id="sect-00002"><h3>The Digital Thread in Post-Processing</h3>
+<p id="para-00008">Post-processing varies by the printing modality, and may include heat treatment or surface treatment of parts. The quality requirements most often documented are simple completed/non-completed. For some organizations, there are broader (and more expensive) end-to-end ecosystems where a series of machines for material and part inspection are all connected in the same software platform. This allows a single part to be transferred inside an existing database connected to a set of machines.</p>
+<p id="para-00009">Let’s work through an example for metal powder bed fusion. When a part is ready for production, a material needs to be selected. If this part is going to be produced to fit a specific standard or industry requirement, most likely there will be some documentation of the material characteristics of the feedstock going into the machine. In some cases, the material vendor shares a written Certificate of Conformance with the entity that is printing the part. This will include characterization details such as material composition, particle size distribution, and morphology details.</p>
+<p id="para-00010">For those organizations going beyond this specification, they may need to do additional screening on their in house equipment such as particle size analyzers, SEMs, flow meters, or DSC’s. Each of these tests typically take place on external test equipment (which is designed for all types of materials, not only AM materials), and the data can be outputted to a spreadsheet or test report. Even at this early stage, the team has created a substantial amount of data that may not be directly tied into an organization's digital thread. (Think of it like an island within the workflow.) Next, the material is processed in the machine and goes through a variety of thermal change before consolidating in its final shape. The machine and process data is another island of information.</p>
+<p id="para-00011">Finally, a third island of data is created during post-processing and inspection of the part once it is removed from the machine. This could take the form of part scanning like CMM or even CT Scanning to offer users a validated inspection record.</p>
+<p id="para-00012">In other words, the data can be analyzed after the fact but in-situ changes or trends are much more difficult to process because the amount of data that is connected in a standard additive manufacturing is a combination of data islands and operator intuition.</p>
+<p id="para-00013">An additional hurdle in quality management of 3D printed parts is the difficulty of achieving process repeatability and part-to-part reproducibility. The multitude of different process parameters, along with inconsistencies in buld-to-build job management, can make it difficult to 3D print identical parts across multiple build cycles.</p>
+
+<section id="sect-00003"><h4>Trends and Consolidation in the Quality Management Digital Thread</h4>
+<p id="para-00014">Inspection equipment of manufactured parts is becoming more digitized, which allows manufacturers and organizations to leverage machine learning and artificial intelligence. Since part inspection is not unique to the AM production process, the companies in the space have been looking to improve these tools for all manners of manufacturing. Some have taken the approach to build a suite of hardware and software systems that can talk to one another in a similar ecosystem. Others have approached the problem by applying lower cost scanning tools and matching them up with high powered data analysis tools.</p>
+<p id="para-00015">With inspection, one of the fundamental challenges is deciding what to inspect and to what degree. Part complexity, material, and size all come into play when thinking about approaches. Alongside our discussion of the digital thread is a conversation about automation. There are certainly inefficiencies in most current 3D printing workflows requiring heavy manual inputs, and part inspection is often one that relies the most heavily on this integration with the user.</p>
+<p id="para-00016">Overall, when considering the digital thread for quality management, manufacturers must think about the balance between how much data is being manually <em>captured</em> versus automatically captured, and, perhaps more importantly, how much is being <em>analyzed</em> by operators and engineers versus being automatically analyzed.</p>
+</section>
+
+</section>
+
+
+
+<section id="sect-00004"><h3>Applications of Standards in the 3D printing Digital Thread</h3>
+<p id="para-00017">Based upon the rapid pace of change throughout the sector, the addition of standards to benchmark and ground approaches to the technology has lagged behind. Most of the standards that have been generated in the industry have been rightly focused on the process and materials. The American Society for Testing and Materials has a working group dedicated specifically to additive manufacturing (ASTM F42). Collaborations between them and the international community, embodied by the International Organization for Standards (ISO), have produced a series of detailed documents to help guide users along their AM development cycle. Many of these standards do provide details on elements of vocabulary and structure for a consistent language across the various platforms but very few report on specific standards relative to the digital elements of 3D printing.</p>
+<p id="para-00018">In addition to the AMMD system architecture, the NIST team along with a series of collaborators have created a common dictionary to help users, machine producers, and software companies across the industry develop new tools to increase capabilities among the AM digital thread.</p>
+<p id="para-00019">As with many elements of the 3D printing sector, analogous efforts have been taking place in technologies such as machining for a number of years as well. The MTConnect platform is a device information model that helps organizations and teams define a series of structures within their machines that can be outputted to a common data structure. This is an effective tool for some aspects of manufacturing; however given the range of data streams that could be tapped for AM, the variable set can become much wider than a technology like machining. This has led to an approach by many machine manufacturers of 3D printing equipment to build their own software connectors (APIs) that can transfer data to partner software platforms. In some ways having a unique API is a competitive advantage for these organizations but the ability for software developers to have widespread interoperability is highly limited with this approach.</p>
+</section>
+
+
+
+
+
+<section id="sect-00005"><h3>Approaches to integrating the Digital Thread in an Organization</h3>
+<p id="para-00020">The opportunities presented by the potential of an end-to-end digital AM thread are enormous. We have discussed how the fundamental inputs (a 3D Digital CAD) start the process of 3D printing, and that through the workflow there are a number of interactions that reside both in the digital as well as the physical realm. As we think about how this ecosystem will have an impact on the additive manufacturing sector, it is useful to think about this question from three different perspectives: the printing machine manufacturer, the operator processes and support equipment, and the end user.</p>
+<p id="para-00021">The first is within the 3D printing machine manufacturer space. There are dozens of different machine manufacturers producing equipment for different materials, end uses, and customers. Most equipment manufacturers are focused on providing their customers with a stable platform that delivers parts on a repeatable basis. Historically, because many of the platforms were targeted towards the prototyping market, the necessity to have additional software integrations outputting machine analytics or costing was not really necessary. It was also the case that most printer manufacturers were not considering how the technology could relay data from other parts of the 3D printing workflow. That is slowly changing, and the ability to connect machines is coming down in price. WIth that said, the structure and format of these data flows remain at the early stages of usefulness. Efforts such as the MTconnect platform alongside third-party vendors in the AM software space are building that digital functionality space along with efforts from NIST and other standards organizations to structure the data for the end users.</p>
+<p id="para-00022">The second perspective is from the standpoint of support equipment and steps involved in the 3D printing workflow. There remain a number of steps that are not machine-centric and often rely on actions of people involved in the operations. This includes aspects such as those associated with the material and material characterization alongside all the post-processing and inspection elements that come with any build. These aspects are starting to get integrated into the digital thread and are critical elements for end-to-end quality assurance for the process.</p>
+<p id="para-00023">Finally, the third perspective is based upon the end user. There is a wide range in knowledge regarding AM technology throughout the greater manufacturing environment. Current manufacturers may not have deep experience with the technology, and personnel may not have had AM as a core part of their education or training. Also, there are so many technologies that it is hard for any one person or even one organization to be an expert at every single platform. Often, the adoption and investment in AM equipment and processes comes with high expectations and showing feasibility for a particular application is the first order of business. Ultimately, a mature digital thread that enables users to have an easy way to increase the effectiveness of their operations will help drive more usage and business models for the technology.</p>
+</section>
+
+
+
+
+
+
+  
+  
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Rice University. Licensed CC BY-NC-SA 4.0. Access for free at openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/additive-manufacturing-essentials/">Tiếng Việt</a></nav></body></html>

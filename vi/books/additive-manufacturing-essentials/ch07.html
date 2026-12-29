@@ -1,0 +1,635 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nền Tảng Sản Xuất Bồi Đắp — Chương 7 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nền Tảng Sản Xuất Bồi Đắp — Chương 7</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/additive-manufacturing-essentials/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 7</h2><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1QARadywFg-Q9kuZffXmWqmf0rl-9W5mJ"></audio></section><article class="card"><div id="main-content" style="--content-text-scale:1"><div id="page_76d921d6-9aca-4f07-bc79-72397ec5a9ed"><div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8e9e5d7e74266c754b79ca625c6de37ac62a079b" alt="Two people view two different types of machines in a manufacturing facility. They are surrounded by additional machines as well as a desk with a laptop displaying a design. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+  
+<figcaption>Hình 7.1 Sợi chỉ số đề cập dữ liệu gắn liền và cần thiết cho các quá trình thiết kế, lựa chọn vật liệu, lập kế hoạch chế tạo, chế tạo, hậu xử lý và bảo đảm chất lượng trong sản xuất bồi đắp. Sợi chỉ số trở nên rất phức tạp và có thể gặp vấn đề tương thích khi các máy thuộc nhiều loại và nguồn gốc khác nhau được tích hợp vào một quá trình, như trong hệ thống sản xuất lai này. (ghi công: Chỉnh sửa từ “hệ thống sản xuất lai” của Oak Ridge National Laboratory/Flickr, CC BY 2.0)</figcaption></figure></div>
+
+
+  
+  
+  <div>
+  <div>
+  <h2>Mục lục chương</h2>
+  <ul><li>7.1 Xu hướng số trong toàn bộ sản xuất</li>
+<li>7.2 Sợi chỉ số trong thiết kế cho sản xuất bồi đắp</li>
+<li>7.3 Xử lý tệp cho in 3D</li>
+<li>7.4 Mô phỏng</li>
+<li>7.5 Sợi chỉ số trong bảo đảm chất lượng, hậu xử lý và căn chỉnh tiêu chuẩn của sản xuất bồi đắp</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_76d921d6-9aca-4f07-bc79-72397ec5a9ed_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="para-00001">Sợi chỉ số đã trở thành đại diện cho một loạt khái niệm trong toàn ngành sản xuất. Riêng với sản xuất bồi đắp, nó đại diện cho sự tích lũy dữ liệu được tạo ra ở nhiều bước khác nhau của quy trình in 3D. Điều này không chỉ gồm việc sản xuất chi tiết từ một máy in riêng lẻ, mà còn gồm thông tin được tạo ra ở các bước liên quan như đơn đặt hàng của khách, thông tin thiết kế, chi tiết vật liệu và hậu xử lý. Sợi chỉ số có thể khá quá tải và khó điều hướng vì các phương thức in cùng giải pháp phần mềm vẫn tiếp tục phát triển.</p>
+  </div>
+</div>
+</div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_88f68850-aa57-4992-9ceb-e98d9128c97e"><h2 id="page_88f68850-aa57-4992-9ceb-e98d9128c97e_titlecreatedbycookbook">7.1 Xu hướng số trong toàn bộ sản xuất</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Sau khi học xong mục này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Hiểu tầm quan trọng và vai trò của sợi chỉ số trong cả sản xuất truyền thống lẫn sản xuất bồi đắp.</li>
+      <li>Mô tả các yêu cầu số từ đầu đến cuối cho sản xuất bồi đắp.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Sản xuất bồi đắp là một phần nhỏ trong bức tranh tổng thể về sản xuất và chế tạo. Trong bất kỳ môi trường sản xuất nào cũng có nhiều máy, phối hợp với người vận hành để cùng tạo ra hàng hóa vật chất. Sự tương tác giữa máy móc, cơ sở và nhân viên tạo ra hàng terabyte dữ liệu mỗi ngày, và những hiểu biết thu được nhờ khai thác sợi chỉ số đã và đang biến đổi ngành sản xuất trong nhiều năm.</p>
+
+<p id="para-00003">Một trong những xu hướng chính thúc đẩy nhịp phát triển là sức mạnh tính toán, kết nối không dây và internet đã khiến cảm biến cùng các nền tảng tích hợp trở nên rẻ hơn. Về chức năng, động lực chính của bất kỳ tổ chức sản xuất nào là tạo ra sản phẩm vật chất một cách an toàn, hiệu quả để doanh nghiệp có lợi nhuận. Các hệ thống trong môi trường sản xuất thường rất phức tạp và dựa vào việc tích hợp thông tin từ nhiều quá trình cùng nhiều con người trong thời gian dài. Ngay cả xưởng sản xuất tối ưu và công nghệ cao nhất cũng đầy những chỗ mà cảm biến hoặc phân tích dữ liệu tăng cường có thể mang lại hiệu quả ảnh hưởng tới kết quả kinh doanh. Việc đặt ra các câu hỏi và giả thuyết này là nguyên lý trung tâm của sợi chỉ số, vì chỉ thu thập dữ liệu ở các điểm khác nhau trong quá trình sản xuất tự nó không tạo thêm giá trị. Cần có hành động hoặc phản ứng gắn với kết quả của thông tin này. Dưới đây là một số giả thuyết ví dụ mà các công ty sản xuất đã tìm cách kiểm chứng bằng kết nối số tăng cường:</p>
+
+<ul id="list-00002">
+<li>Máy của tôi đang vận hành hiệu quả đến đâu?</li>
+<li>Có tối ưu hóa máy nào nên thực hiện để tăng tính bền vững và giảm tiêu thụ năng lượng không?</li>
+<li>Lỗi trong quá trình sản xuất của tôi xảy ra ở đâu, và chúng ta có thể sửa hoặc dự đoán chúng không?</li>
+<li>Tôi có thể dự đoán khi nào máy sẽ hỏng hoặc khi nào phải thay dụng cụ không?</li>
+</ul>
+
+<p id="para-00004">Vì nhịp phát triển của cảm biến và kết nối không dây tăng nhanh hơn tốc độ hầu hết nhà máy cập nhật máy móc, việc triển khai chiến lược số vào một tổ chức gặp nhiều thách thức vận hành. Thiết bị CNC mới hơn có thể đã tích hợp cảm biến cho phép tải dữ liệu phân tích dễ dàng, nhưng máy thế hệ cũ vẫn thực hiện tốt vai trò chức năng mà không kết nối với phần nào khác của nhà máy. Nay đã có bộ kit cải tạo cho phép người dùng lắp cảm biến lên thiết bị cũ trong chưa đầy một giờ. Chức năng của cảm biến đa dạng, nhưng người dùng thường có thể chọn các thông số giúp họ thấy trạng thái máy, nhiệt máy tạo ra và thống kê vận hành.</p>
+
+<div id="note-00001"><header/><section><div>
+<p id="para-00005">Perisense cung cấp cảm biến cải tạo chi phí thấp giúp định hướng quyết định sản xuất trên dây chuyền. Cảm biến theo dõi thời gian chạy, số lượng chi tiết, độ lặp lại của quá trình và các chỉ báo bảo trì.</p>
+<p id="para-00006">Thách thức của kết nối số có thể bắt đầu từ dữ liệu người ta đang cố thu thập. Ví dụ, một thành phần dữ liệu có thể là lỗi hoặc sự không nhất quán nào đó trong quá trình chế tạo. Tuy nhiên, khoảng cách ngày càng lớn giữa thời gian cần để thu thập dữ liệu và khoảng thời gian thông tin còn liên quan hoặc có thể hành động được. Nếu dữ liệu lỗi được phát hiện sau khi chế tạo, toàn bộ mẻ chế tạo có thể bị loại, lãng phí vật liệu đắt tiền và thời gian.</p>
+<p id="para-00007">Trong sản xuất truyền thống, những khoảng trống tương tự vẫn tồn tại, đặc biệt liên quan bảo đảm chất lượng. Có lẽ hầu hết tổ chức đều có một số chỉ số chất lượng để bảo đảm chi tiết sản xuất đáp ứng yêu cầu khách hàng. Hầu hết hệ thống chỉ số này có thể phát hiện một chi tiết riêng lẻ hoặc một lô chi tiết ngoài thông số sau khi chi tiết đã chế tạo xong. Các công cụ số dựa trên máy nay có thể nhận diện vấn đề sớm hơn trong quá trình sản xuất chi tiết. Bất thường tín hiệu, thậm chí nhiễu điện, có thể được thu từ những cảm biến máy thông thường và chuyển về hệ thống máy tính nhằm duy trì góc nhìn tích lũy dài hạn về hiệu năng máy.</p>
+</div></section></div>
+
+<section id="sect-00002"><h3>Các yêu cầu số chính cho sản xuất bồi đắp</h3>
+<p id="para-00008">Sản xuất bồi đắp có nhiều đặc điểm độc đáo giúp nó tác động tới nhiều ứng dụng công nghiệp. Về cơ bản, quá trình này bắt rễ trong một hệ sinh thái số; không thể in nếu không có một dạng tệp số nào đó làm đầu vào. Nhu cầu đầu vào số tránh được một rào cản lớn mà các công nghệ tạo hình khác gặp phải, nơi bản vẽ 2-D có thể đủ mà không cần hồ sơ số nào. Điều này có hàm ý lớn cho việc xây dựng năng lực sợi chỉ số đầy đủ trong quy trình, nhưng có thể cũng quan trọng không kém, nó đòi hỏi những người tham gia công nghệ ít nhất quen thuộc phần nào với vận hành trong hệ sinh thái số. Bề rộng về độ tinh vi sản xuất và đào tạo lực lượng lao động là điều không nên bỏ qua. Ngay cả sau 30 năm tồn tại, ngành sản xuất bồi đắp vẫn đối mặt giới hạn về mức độ áp dụng rộng rãi và đào tạo người vận hành/kỹ sư.</p>
+<p id="para-00009">Trong suốt chương này, sợi chỉ số của sản xuất bồi đắp sẽ được đánh giá ở mỗi bước của quy trình. Liên quan khái niệm sợi chỉ số, chúng ta sẽ cố duy trì thuật ngữ nhất quán; tuy nhiên, bản chất ngành sản xuất bồi đắp là nhịp phát triển và tiến bộ ngày càng tăng. Bảng dưới đây phác thảo các khái niệm cấp cao tạo nền tảng cho chương này. Chúng ta sẽ đề cập năm phần chính của sợi chỉ số: Thiết kế, Xử lý tệp, Mô phỏng, Giám sát chế tạo và Bảo đảm chất lượng. Trong mỗi phần, các phương pháp đã dùng để truy xuất dữ liệu từ hệ sinh thái sản xuất cùng cách người dùng cuối khai thác thông tin để tạo tiến bộ có ý nghĩa cho doanh nghiệp sẽ được thảo luận.</p>
+<div id="table-00001"><table><thead>
+  <tr>
+    <th>Thiết kế</th>
+    <th>Xử lý tệp</th>
+    <th>Mô phỏng</th>
+    <th>Giám sát chế tạo</th>
+    <th>Bảo đảm chất lượng</th>
+  </tr>
+</thead><tbody>
+  <tr>
+    <td>Sản xuất các tệp số để dùng trong in 3D, gồm các thao tác cấp cao hơn</td>
+    <td>Chuyển và phân phối tệp thiết kế tới đích máy in. Gồm định dạng các cá thể thành một mẻ chế tạo hoàn chỉnh với nhiều thành phần và chỉ định cài đặt máy in</td>
+    <td>Mô phỏng số chi tiết chức năng, mô phỏng quá trình và phân tích chi tiết cuối cùng, cũng như các khía cạnh xử lý chi tiết như cấu trúc đỡ</td>
+    <td>Dữ liệu tạo ra từ việc in và vận hành máy móc, gồm dữ liệu năng suất/hiệu quả, chỉ số sản xuất chi tiết và báo cáo chất lượng</td>
+    <td>Dữ liệu tạo ra từ nhiều bước quy trình, gồm xử lý vật liệu và hậu xử lý, góp phần tạo góc nhìn hoàn chỉnh về các chi tiết thu được.</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>7.1</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+
+<p id="para-00010">Khi xét thành phần quy trình in 3D nào có thành phần số đáng kể, thành phần hiển nhiên là đầu vào thiết kế cơ bản – tệp STL và các tệp liên quan. Tuy nhiên, nhiều yếu tố khác có dấu chân số đáng kể, gồm:</p>
+<ul id="list-00003">
+<li>Lựa chọn chi tiết</li>
+<li>Hồ sơ vật liệu</li>
+<li>Đặc tính và yêu cầu của máy</li>
+<li>Các bước và dữ liệu hậu xử lý</li>
+<li>Kiểm tra và thanh tra</li>
+</ul>
+
+<p id="para-00011">Bằng cách dùng đầu vào số, lựa chọn chi tiết có thể tự động hóa để hỗ trợ đánh giá liệu một chi tiết có hợp lý cho hệ thống in sản xuất bồi đắp nhất định không. Trong dữ liệu của một chi tiết số có những thứ như hình học và kích thước chi tiết. Khi tiến qua quy trình, đầu vào vật liệu trở thành một yếu tố cấu thành khác. Dữ liệu có thể được tạo về loại và chất lượng vật liệu cùng thông tin tạo góc nhìn hoàn chỉnh hơn về vận hành trong cơ sở, như mức sử dụng và giá.</p>
+<p id="para-00012">Tiếp theo, dữ liệu máy và quá trình cho thấy cửa sổ vào vận hành thực tế cấu thành chi tiết. Luồng dữ liệu chính xác từ bước này sẽ rất biến thiên tùy loại phương thức quá trình. Tương tự sản xuất truyền thống, hầu hết máy in 3D đời đầu có khả năng hạn chế trong theo dõi và xuất thông tin chế tạo tới nền tảng mạch lạc. Phần lớn thời gian, thông tin này nằm trong máy và không kết nối với thông tin khác tạo ra trong toàn quy trình. Các khía cạnh dữ liệu máy và quá trình hiện có thể thu gồm chiều cao chế tạo, thời gian, chi phí cũng như chi tiết hiệu năng máy cơ bản hơn từ dữ liệu cảm biến nhúng. Nhiều máy in nay có khả năng chụp ảnh mỗi lớp hoặc phản hồi cho người dùng về thông số quan trọng như điều kiện môi trường bên trong buồng chế tạo.</p>
+<p id="para-00013">Khi chi tiết được lấy ra khỏi máy, có một số bước cần thiết để coi một chi tiết sản xuất là hoàn thành. Điều này có thể gồm loại bỏ vật liệu đỡ, xử lý nhiệt, gia công hoặc hoàn thiện. Hầu hết các bước này là quá trình sản xuất truyền thống, về lịch sử không có nhiều liên kết với tài liệu số. Tuy vậy, nhiều phương thức máy in có yêu cầu và thiết bị hậu xử lý rất đặc thù đang được tích hợp thành phần mở rộng của chính máy in. Điều này hỗ trợ khả năng người dùng ghi lại bản ghi số đầy đủ về mọi hoạt động diễn ra sau quá trình in. Lý do các bước này trở nên quan trọng có hai mặt. Thứ nhất, vì nhiều quá trình có thể tác động lớn tới tính chất chi tiết cuối cùng, điều quan trọng là khách hàng cuối thấy được quá trình từ đầu đến cuối. Thứ hai, trong các thủ tục hậu xử lý có thể có nhiều nhân viên hoặc cơ sở xử lý mỗi chi tiết. Bằng cách ghi lại từng phần quy trình, lỗi có thể giảm thiểu và khả năng truy xuất dài hạn được bảo tồn.</p>
+
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/945a78983ded01556baf7e77dcf47ee3ea3ec1b8" alt="A person wearing safety gloves inserts a part into a sintering machine. The machine opening resembles a circular portal and its hatch has a robust gasket. Above the opening is an alert symbol representing heat." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 7.2 Người vận hành và nhà sản xuất có thể không coi các bước hậu xử lý, như thiêu kết thể hiện ở đây, là có thành phần số đáng kể. Tuy nhiên, một số máy in, quá trình và người dùng cuối có thể yêu cầu bản ghi chi tiết về điều kiện thiêu kết chính xác để thực hiện các bước tiếp theo. (ghi công: Ảnh Thủy quân lục chiến Hoa Kỳ của Cpl. Jamin M. Powell trên DVIDS, Phạm vi công cộng)</figcaption></figure></div>
+
+<p id="para-00014">Giai đoạn cuối của quá trình quy trình số sản xuất bồi đắp là kiểm tra và thanh tra chi tiết. Có nhiều cách tiếp cận xác thực thành phần và điều này thường do yêu cầu ngành quyết định. Nhiều phương pháp thanh tra mang tính số, dù là phân tích kích thước hay kiểm tra vật liệu. Một lần nữa, tương tự máy công cụ truyền thống, đầu ra số có thể nằm trên máy chủ hoặc nền tảng độc lập không kết nối rõ ràng với kho lưu trữ tập trung. Với tất cả điều đó, bề rộng của sợi chỉ số in 3D rất rộng và không đồng nhất ngay cả trong cùng phương thức in.</p>
+</section>
+
+<section id="sect-00003"><h3>Thách thức của sợi chỉ số đối với sản xuất bồi đắp</h3>
+<p id="para-00015">Sợi chỉ số của sản xuất bồi đắp hoàn toàn chưa trưởng thành. Trong khi một số công nghệ đã vững chắc, hầu hết tổ chức sản xuất, logistics và liên quan sẽ thừa nhận công nghệ nói chung vẫn là thực thể mới đối với sản xuất. Có ba thách thức chính đối với việc áp dụng sợi chỉ số trong lĩnh vực sản xuất bồi đắp:</p>
+      <ul id="list-00004">
+        <li>Ổn định của quá trình và công nghệ sản xuất bồi đắp</li>
+        <li>Chi phí triển khai giải pháp từ đầu đến cuối</li>
+        <li>Lực lượng lao động có thể xây dựng, tương tác và khai thác sợi chỉ số</li>
+      </ul>
+
+      <section id="sect-00004"><h4>Ổn định của quá trình và công nghệ sản xuất bồi đắp</h4>
+<p id="para-00016">Máy in 3D có thể coi là công nghệ nền tảng cho phép nhiều ứng dụng cho nhiều ngành. Có hàng chục nhà sản xuất máy in với hàng nghìn hệ thống lắp đặt trên toàn cầu. Tính tương đối mới của công nghệ và nghiên cứu phát triển sâu đang diễn ra nghĩa là cải tiến tăng dần đáng kể hoặc mở rộng năng lực được đại diện bởi máy và quá trình mới. Kết quả là nhiều cơ sở có thể có nhiều phương thức máy in. Mỗi hệ thống có thể có quy trình độc đáo với yêu cầu sản xuất và xử lý chi tiết khác nhau. Trong thế giới lý tưởng, các đầu vào này sẽ tập trung trên một luồng dữ liệu nơi thông tin có thể kết nối từ chi tiết này sang chi tiết khác. Có các công cụ phần mềm bắt đầu kết nối một số máy để thu thập trí tuệ; tuy nhiên, thích ứng với mảng công nghệ, vật liệu và nền tảng nhà cung cấp rộng như vậy theo cách hợp lý cho nhiều ngành là thách thức đáng kể.</p>
+</section>
+
+<section id="sect-00005"><h4>Chi phí triển khai giải pháp từ đầu đến cuối</h4>
+<p id="para-00017">Một trong những yếu tố lớn nhất thúc đẩy khái niệm sợi chỉ số tới cơ sở người dùng rộng là giảm chi phí cảm biến, lưu trữ dữ liệu và kết nối internet chất lượng cao. Tập thông số này giúp ngay cả nhà sản xuất nhỏ nhất cũng có thể thêm giải pháp chi phí thấp vào cơ sở, như camera hoặc cảm biến nhiệt độ. Cuối cùng, đây là điều tích cực, nhưng trong nhiều trường hợp, luồng dữ liệu bổ sung trở thành những đảo thông tin độc đáo có thể không kết nối với phần nào khác của quá trình sản xuất. Để khái niệm đầy đủ của sợi chỉ số thành hiện thực, cần đặt vào một lượng hạ tầng đáng kể, gồm cơ sở dữ liệu đám mây hoặc cục bộ, giao thức bảo mật và phương pháp duy trì hệ thống. Quan trọng hơn nữa, nó có thể đòi hỏi cơ sở sản xuất tuyển các loại nhân viên khác nhau để quản lý các quá trình này. Chuyên môn khoa học dữ liệu, học máy, khoa học máy tính và trí tuệ nhân tạo có thể cần thiết bên cạnh hiểu biết cơ bản về cách các khía cạnh cơ học và vật liệu của quá trình sản xuất vận hành.</p>
+<p id="para-00018">Chi phí đo không chỉ bằng tiền mà còn bằng thời gian triển khai. Tùy loại hệ thống công nghệ thông tin cũ đang có tại một cơ sở, các cơ sở đang cố hiện đại hóa có thể mất thời gian tích hợp nền tảng mới. Việc chuyển đổi này trở thành một trong những rào cản lớn nhất đối với thành công và có thể đẩy khung thời gian ra đáng kể. Cuối cùng, công nghệ in và sợi chỉ số không tĩnh. Mọi thứ sẽ tiếp tục phát triển và tổ chức có thể chậm quyết định khi nào là thời điểm đúng để đầu tư mang lại lợi ích thực nhưng cũng không lỗi thời trong vài năm ngắn.</p>
+</section>
+
+<section id="sect-00006"><h4>Lực lượng lao động có thể xây dựng, tương tác và khai thác sợi chỉ số</h4>
+<p id="para-00019">Giả sử một tổ chức có thể xây dựng nền tảng cho phép phân tích dữ liệu rộng rãi về quá trình sản xuất của họ, thành công không được bảo đảm ngay. Dữ liệu vô ích nếu không có nền tảng ngữ cảnh. Chắc chắn, hiểu biết thú vị có thể thu được khi phát triển chỉ số máy, nhưng lợi ích cấp cao hơn của sợi chỉ số sẽ đến từ hợp tác chặt chẽ và chuyển dịch hoạt động thực tế trên sàn nhà máy từ nhân viên hợp tác với thông tin mới đến từ sợi chỉ số. Có rủi ro rằng quá nhiều thông tin tạo ra trong quá trình sản xuất có thể gây hại hoặc gây nhầm lẫn đến mức công cụ cuối cùng bị bỏ qua. Theo nhiều cách, việc dựa chỉ vào con số để cung cấp hiểu biết từ trên xuống về vận hành sản xuất bồi đắp có lẽ sẽ không thành công. Hy vọng của hầu hết tổ chức là sợi chỉ số tăng cường lực lượng lao động để cùng nhau hiệu quả hơn. Điều này có thể nghĩa là công cụ phải thiết kế với lực lượng lao động hiện có trong tâm trí và cần đào tạo bổ sung để cách tiếp cận sợi chỉ số đáng giá.</p>
+</section>
+</section>
+
+
+
+<section id="sect-00007"><h3>Hàm ý dài hạn đối với sản xuất bồi đắp</h3>
+<p id="para-00020">Khi công nghệ in 3D tiếp tục phát triển, sẽ có nhiều nền tảng hơn và thậm chí công nghệ hoàn toàn mới tiếp tục thêm công cụ vào hộp đồ nghề của nhà sản xuất. Có khả năng nhiều năng lực từng phân đoạn (như hậu xử lý, đầu vào số) sẽ tích hợp hơn vào chính máy móc để người dùng mới bắt đầu dễ triển khai chiến lược sợi chỉ số hơn. Cuối cùng, tiềm năng xây dựng chiến lược số vững chắc quanh in 3D cực kỳ mạnh mẽ. Quá trình được thúc đẩy bởi thiết kế số có thể chuyển khắp thế giới (thậm chí ra ngoài thế giới này) bằng một cú nhấp chuột và có thể làm chuỗi cung ứng vững chắc hơn nhiều nhờ sản xuất phân tán.</p>
+<p id="para-00021">Hy vọng khác cho sự tham gia số nhiều hơn với quy trình thủ công của in 3D là công nghệ sẽ trở nên lặp lại được và ổn định hơn. Điều này có hàm ý to lớn cho việc cho phép mô hình kinh doanh in 3D, dù là sản xuất chi tiết tùy chỉnh hay xây dựng kho số các tệp hỗ trợ chi tiết sửa chữa hoặc thay thế. Những lời hứa này vẫn còn là ảo tưởng hơn thực tế đối với nhà sản xuất trung bình; để triển khai chúng, người vận hành, kỹ sư và khách hàng sẽ cần tham gia ở mức độ neo các khả năng vào thực tế thực tiễn.</p>
+</section>
+
+
+
+
+
+
+
+
+
+  
+
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_7c24f7ed-5077-41eb-8df8-ce0ed337900f"><h2 id="page_7c24f7ed-5077-41eb-8df8-ce0ed337900f_titlecreatedbycookbook">7.2 Sợi chỉ số trong thiết kế cho sản xuất bồi đắp</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Sau khi học xong mục này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Mô tả các cơ hội mà giải pháp phần mềm mang lại trong lựa chọn và quản lý chi tiết.</li>
+      <li>Hiểu tác động của lựa chọn thiết kế lên sợi chỉ số.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Bước nền tảng của bất kỳ hoạt động in 3D nào là tạo tệp thiết kế số. Chúng ta đã đề cập chi tiết toàn bộ quá trình thiết kế cho sản xuất bồi đắp trong một chương trước. Khi phân tích từng bước quy trình sản xuất bồi đắp, chúng ta sẽ thảo luận cách mỗi phần này tạo thông tin số có thể xâu chuỗi thành một phần của chiến lược sợi chỉ số toàn cục.</p>
+
+<p id="para-00003">Công cụ thiết kế số không mới đối với sản xuất. Thực tế, chúng đã tồn tại phần lớn vài thập kỷ qua. Điều khác biệt với sản xuất bồi đắp là chúng là yêu cầu để bắt đầu quá trình. Bản vẽ hai chiều, dù phát triển đầy đủ, sẽ không đủ trong quy trình. Do đó, bất kỳ người dùng nào cũng cần truy cập công cụ CAD để xây dựng mô hình 3D. Điều này thường trở thành rào cản cho tổ chức đang xây dựng chiến lược sản xuất bồi đắp vì nhiều, thậm chí hầu hết, chi tiết của họ được tạo cho quá trình sản xuất truyền thống bằng bản vẽ 2-D. Ngay cả khi chi tiết là trường hợp kinh doanh tốt cho in 3D (có thể là chi tiết sửa chữa số lượng thấp hoặc thành phần giá trị cao nào đó), bước đầu tiên là xây dựng mô hình ba chiều.</p>
+
+<p id="para-00004">Trong suốt chương này, chúng ta sẽ chạm tới hai khía cạnh chính về cách thiết kế tương tác với sợi chỉ số sản xuất bồi đắp. Thứ nhất là qua việc tạo các tệp số này và loại công cụ số cần thiết để làm điều đó. Lĩnh vực thứ hai chúng ta sẽ thảo luận là cách tiếp cận thiết kế ảnh hưởng mọi khía cạnh của quá trình in 3D và cách các công ty đang cố xây dựng công cụ riêng cho phương thức in 3D.</p>
+
+
+
+<section id="sect-00002"><h3>Tạo thiết kế số</h3>
+<p id="para-00005">Có nhiều công cụ phần mềm khác nhau cho phép nhà thiết kế hoặc kỹ sư cấu tạo chi tiết ba chiều. Thông thường, các cách tiếp cận này nằm trong lĩnh vực mô hình hóa dựa trên tham số, nơi mô hình khối được phát triển và khi sẵn sàng xuất sang máy in 3D, tệp được chuyển thành lưới tam giác. Chắc chắn có loại mô hình hóa khác dựa trên quét (đám mây điểm) và cách tiếp cận mô hình hóa bề mặt nhiều hơn có thể dùng trong in 3D, tuy nhiên phần lớn tệp in 3D bắt đầu trong vùng mô hình hóa khối.</p>
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3017be09c62acad34829fb6d05450cefbca5b94b" alt="An autodesk software screen with a number of three dimensional shapes, most of which resemble small columns with a textured or bumpy surface on the top. Taller columns stand to the left, and a denser cluster of shorter items is on the right. Various software menus and displays appear around the main shape." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 7.3 Mô hình này được tạo bằng cách quét 3D một vật thể bằng camera độ sâu ASUS XTION, rồi nhập dữ liệu quét vào phần mềm Autodesk nơi nó được tạo thành khối và ghi lại thành tệp STL. (ghi công: Creative Tools/Flickr, CC BY 2.0)</figcaption></figure></div>
+<p id="para-00006">Vì đại đa số chi tiết sản xuất truyền thống không được in 3D, các công ty CAD và mô hình hóa khối lâu đời có nhiều lựa chọn phần mềm có thể thích ứng với in 3D. Một số tên tuổi phổ biến nhất trong ngành là SolidWorks (Dassault Systemes), Onshape, PTC, Autodesk và Siemens NX. Cũng có nhiều hệ thống phần mềm CAD miễn phí hoặc chi phí thấp trên thị trường. Chức năng chính liên quan in 3D của các công cụ này là tạo mô hình số. Tuy nhiên, quá trình thiết kế CAD thực ra là phần rất nhỏ trong năng lực của các công cụ phần mềm này. Hầu hết hệ thống CAD có khả năng tạo cụm lắp phức tạp, thực hiện các mức mô phỏng chi tiết hoặc quá trình khác nhau, và quản lý danh mục vật liệu.</p>
+<p id="para-00007">Nhiều hệ thống CAD truyền thống cũng có quy trình nhúng dành riêng cho ứng dụng ngành cụ thể. Ví dụ, trong lĩnh vực nha khoa hoặc y tế, thiết bị hình ảnh thường được dùng để tạo thiết kế số hỗ trợ phẫu thuật hoặc chính mô cấy y tế. Trong các trường hợp này, dữ liệu đám mây điểm từ nhiều nền tảng quét cần chuyển thành STL nhưng đồng thời dữ liệu bệnh nhân và thông tin đơn thuốc nên được ghi lại bên cạnh thông tin này. Những loại quy trình này là nơi bối cảnh hiện tại trong in 3D thường bị hạn chế vì người vận hành bắt đầu có nhiều tệp kết nối với cùng bệnh nhân. Nhà sản xuất sau đó phải nghĩ ra hệ thống tiếp tục quản lý thông tin đó khi nó vào máy in và cơ sở dữ liệu tiếp theo, cuối cùng quay lại với khách hàng hoặc bệnh nhân.</p>
+<p id="para-00008">Điều cần ghi nhớ khi nghĩ về sợi chỉ số là cách thiết kế được xây dựng và phân phối trong một nhóm. Trong một số trường hợp, thiết kế chi tiết do một cá nhân quản lý, được hỗ trợ bởi nền tảng phần mềm riêng của họ. Trong nhiều trường hợp khác, thường có việc chia sẻ tệp CAD hoặc thiết kế giữa nhiều người trong tổ chức. Đây thường là một trong những lý do lớn khiến từng công ty có xu hướng có chính sách toàn công ty chỉ dùng một thương hiệu phần mềm thiết kế, vì chuyển tệp thiết kế giữa các nền tảng CAD khác nhau có thể khó khăn.</p>
+<p id="para-00009">Cũng có xu hướng triển khai công cụ thiết kế CAD dựa trên đám mây giúp tăng cường hợp tác trong tổ chức. Lợi thế nguyên lý của giải pháp dựa trên đám mây là phần mềm có xu hướng lỗi thời theo thời gian nếu không cập nhật thường xuyên. Hệ thống dựa trên đám mây được cập nhật đều đặn hơn, thường với mô hình đăng ký cho người dùng.</p>
+<p id="para-00010">Điều quan trọng là luôn ghi nhớ in 3D là một trong nhiều công cụ trong hộp đồ nghề của nhà sản xuất, và việc dùng công nghệ không luôn bảo đảm kết quả cải thiện trên mọi phương diện. Chúng ta đã thảo luận trong các chương trước khả năng máy in 3D sản xuất chi tiết rất phức tạp với đặc điểm thiết kế như đường dẫn bên trong có thể không dễ sao chép trong sản xuất truyền thống. Việc thêm các đặc điểm này có thể cho phép chi tiết nhẹ cải thiện hiệu năng tổng thể. Thông thường, cấu trúc phức tạp có thể chỉ là một phần hình học chi tiết tổng thể, nhưng vẫn có thể gây thách thức trong tệp CAD hiện có vì tệp hình học trở nên lớn hơn. Về dài hạn, đây cũng là cân nhắc vì hầu hết thiết kế không tĩnh. Người dùng nên cân nhắc cách thức và ai có thể chỉnh sửa chi tiết trong tương lai để cải tiến hoặc gồm đặc điểm tiên tiến.</p>
+<p id="para-00011">Chúng ta đã thảo luận công cụ cơ bản tạo tệp số cần cho in 3D. Khi nghĩ về ứng dụng công nghệ trong một tổ chức, thiết kế chi tiết không phải thứ chỉ xuất hiện một ngày và hoàn thành. Thay vào đó, bất kỳ tệp thiết kế nào cũng qua nhiều lần lặp trong quá trình tạo mẫu trước khi chốt cho sản xuất. Định dạng tệp STL hiện tại không cung cấp lịch sử lặp nhúng trong tệp. Người dùng có thể dùng quy ước đặt tên nội bộ trên tệp cụ thể để biểu thị thay đổi, nhưng đây chắc chắn là hạn chế của loại tệp. Từ góc nhìn sợi chỉ số, điều này đưa vào vấn đề kiểm soát phiên bản tiềm ẩn trong quá trình in sản xuất. Để tài liệu truy xuất đầy đủ được ghi lại, tối thiểu cần một quá trình bảo đảm tệp bị khóa ở phiên bản cụ thể biểu thị ngày và giờ thay đổi cuối. Điều này không chỉ quan trọng cho tổ chức nội bộ, mà còn quan trọng cho tổ chức thuê ngoài in ấn cho văn phòng dịch vụ hoặc nhà sản xuất hợp đồng vì kiểm soát hạn chế về ai có thể thay đổi thiết kế một khi họ có tệp số.</p>
+
+</section>
+
+
+
+<section id="sect-00003"><h3>Lựa chọn và quản lý chi tiết</h3>
+<p id="para-00012">Chúng ta đã đề cập trong suốt văn bản này cơ chế thiết kế chi tiết cho sản xuất bồi đắp cùng công cụ phần mềm cho phép quá trình đó. Tới điểm này, chúng ta đã bỏ qua thảo luận về cách số hóa việc lựa chọn chi tiết nào nên in 3D. Chúng ta đã biết có lựa chọn chi tiết tốt và xấu liên quan công nghệ, nhưng khi công nghệ cải thiện hơn, hy vọng là sự kết hợp hình học, vật liệu, chi phí và hiệu năng của chi tiết in 3D trở nên so sánh được hơn với công nghệ truyền thống.</p>
+<p id="para-00013">Có kỹ thuật sàng lọc cơ bản có thể áp dụng giúp tổ chức quyết định ứng viên tốt cho in 3D là gì. Tổ chức phải cân nhắc thông tin thiết kế số như kích thước và đặc điểm chi tiết. Họ cũng phải thu thập và đánh giá yêu cầu chi phí và vật liệu, là yếu tố quan trọng của sợi chỉ số in 3D và cuối cùng giúp định hướng lộ trình sản xuất cho nhiều chi tiết.</p>
+
+<div id="fig-00002"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b7fb266b989c9153d6a1dea646a5da2cad0e66e9" alt="An engine cylinder head, which appears as a curved rectangular structure with four large openings and a number of attachment points for other components. The substructures, angles, and details reveal a complex interior structure." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 7.4 Nắp xi lanh động cơ đúc từ khuôn in 3D. Quyết định liệu chi tiết quan trọng như vậy có thể sản xuất qua sản xuất bồi đắp – ngay cả gián tiếp – là quá trình phức tạp có thể gắn sâu hơn với ra quyết định được hỗ trợ số. (ghi công: Chỉnh sửa từ “Nắp xi lanh ô tô đúc từ hợp kim nhôm cerium trong khuôn in 3D” của Oak Ridge National Laboratory/Flickr, CC BY 2.0)</figcaption></figure></div>
+
+<p id="para-00014">Hiện tại, quá trình lựa chọn chi tiết và không gian thiết kế phù hợp cho thành phần sản xuất bồi đắp chủ yếu là quá trình thủ công. Quá trình tương đối chậm, và đòi hỏi nhóm có chuyên môn trong lĩnh vực công nghệ in 3D để đánh giá mọi lựa chọn tiềm ẩn. Cách tiếp cận quyết định số mới nổi đã được thương mại hóa để tinh gọn quá trình đó. Ví dụ, Castor là phần mềm sàng lọc chi tiết tự động thông báo nhà sản xuất khi dùng sản xuất bồi đắp có lợi.</p>
+</section>
+
+<section id="sect-00004"><h3>Hàm ý thiết kế tác động sợi chỉ số</h3>
+<p id="para-00015">Chúng ta đã nhấn mạnh tầm quan trọng của việc đặt thiết kế in 3D của bạn trong ngữ cảnh toàn bộ quy trình. Nhiều yếu tố liên quan cách tiếp cận thiết kế đòi hỏi quan hệ đối tác mạnh giữa người dùng và công cụ phần mềm để cho phép sợi thông tin thành công. Có nỗ lực tăng cường nút kết nối giữa biến thiết kế với loại tệp nền như 3MF. Tuy nhiên, tỷ lệ áp dụng cách tiếp cận cơ bản mới thay thế tệp như STL chắc chắn sẽ mất thời gian để hệ thống xử lý trơn tru.</p>
+<p id="para-00016">Trong lúc đó, người dùng nên tập trung vào thực hành tốt nhất để thu hút người vận hành và kỹ thuật viên thiết bị khai thác phần mềm phù hợp nhất liên quan ngành của họ. Điều này có thể nghe hiển nhiên, nhưng một số tổ chức có thể không cần công cụ thiết kế đắt nhất hoặc tiên tiến nhất với mọi tính năng mới nhất vì họ chỉ dùng một tập con nhỏ năng lực của chúng. Như với hầu hết yếu tố ứng dụng của lĩnh vực sản xuất, hiểu biết thấu đáo về yếu tố quy trình quan trọng, do những người vận hành thiết bị dẫn dắt, thường thu được hiểu biết sâu nhất.</p>
+<p id="para-00017">Lĩnh vực in 3D không nên được nghĩ là thực thể tĩnh. Có sự cập nhật liên tục quá trình và thủ tục liên quan tổ chức tổng thể, cơ sở và máy móc. Theo một số cách, công việc của người dùng không bao giờ xong trong việc tìm cách tối ưu quá trình cấu trúc thiết kế cả cho chức năng trong thế giới thực lẫn theo nghĩa số để tối ưu quá trình xây dựng chúng. Thiết kế chi tiết không chỉ là nền tảng của quá trình in 3D bao trùm, nó còn là nền tảng mà sợi chỉ số in 3D được xây dựng trên đó. Nền tảng phần mềm dùng ở đầu quy trình để tạo chi tiết nâng đỡ quyết định nào có thể đưa ra với sợi chỉ số sau này trong quá trình sản xuất chi tiết.</p>
+<p id="para-00018">Trong một số trường hợp, mọi công cụ thiết kế sẽ nằm trong một nền tảng vận hành duy nhất. Trong trường hợp khác, công cụ phần mềm dùng thực hiện một khía cạnh quá trình thiết kế có thể không đầy đủ cho bước tương lai, và chúng ta cần kết nối thông tin đó tới nền tảng phần mềm khác. Những điểm kết nối này là điều làm sợi chỉ số rất “gập ghềnh”. Chúng ta dựa vào người vận hành và kỹ sư biết dữ liệu nào có ý nghĩa để giữ qua dòng thời gian của chi tiết. Nhưng khối kiến thức không luôn chuyển giao được tới mọi nền tảng in, vật liệu mới hoặc nhu cầu thiết kế. Nhiều tổ chức qua giai đoạn tăng trưởng đau đớn nơi sắc thái của mỗi máy được lập bản đồ trong vài tháng, thậm chí vài năm, để nhận diện tín hiệu nào mạnh và có tác động cho quá trình.</p>
+<p id="para-00019">Yếu tố thiết kế ảnh hưởng chi tiết cuối cùng và sợi chỉ số gồm:</p>
+
+<ul id="list-00002">
+<li>Nền tảng phần mềm</li>
+<li>Cách tiếp cận thiết kế (CAD, mô hình hóa bề mặt, v.v.)</li>
+<li>Hướng chế tạo</li>
+<li>Máy in</li>
+<li>Vật liệu</li>
+<li>Yêu cầu hợp tác</li>
+<li>Cân nhắc sở hữu trí tuệ</li>
+</ul>
+<p id="para-00020">Việc tạo tệp số chỉ là bước đầu tiên trong quy trình in. Khi xây dựng trên các bước tiếp theo, chúng ta sẽ tiếp tục thảo luận cách dữ liệu tạo ra có thể ảnh hưởng kết quả của mỗi mẻ chế tạo in 3D nhưng hy vọng cung cấp cho bạn công cụ cân nhắc cách tốt nhất cấu tạo sợi chỉ số sản xuất bồi đắp của riêng bạn phù hợp nhất với ngành và tổ chức của bạn.</p>
+</section>
+
+
+
+  
+
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_2105e5cb-42d1-4116-8095-15c551baddb5"><h2 id="page_2105e5cb-42d1-4116-8095-15c551baddb5_titlecreatedbycookbook">7.3 Xử lý tệp cho in 3D</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Sau khi học xong mục này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Mô tả và ưu tiên tác động của sợi chỉ số trong xử lý tệp.</li>
+      <li>Khám phá nhiều giải pháp phần mềm quản lý tệp sản xuất bồi đắp.</li>
+      <li>Nhận diện cơ hội và tác động của sản xuất phân tán dựa trên sản xuất bồi đắp đối với sợi chỉ số.</li>
+      <li>Hiểu các cân nhắc cơ bản về sở hữu trí tuệ và bảo mật thông tin của sản xuất bồi đắp.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Mục trước đã nêu quá trình sản xuất tệp sẵn sàng in 3D và khái niệm dữ liệu đi vào sản xuất chúng. Khi chuyển sang phần tiếp theo của quy trình, chúng ta muốn tập trung chính xác hơn vào kết nối tệp có với quá trình in 3D rộng hơn và mô hình kinh doanh cho tổ chức. Trong khi in 3D có nguồn gốc trong tạo mẫu, thực tế vẫn là thúc đẩy đối với hầu hết tổ chức, liên quan trực tiếp hoặc gián tiếp ngành, là sản xuất. Điều này nghĩa là khối lượng chi tiết có thể cao hơn (nghĩa là tải dữ liệu nhiều hơn) và rủi ro cao hơn cho quản lý dữ liệu trong suốt vòng đời chi tiết. Ví dụ, chi tiết thiết bị y tế sẽ đòi hỏi câu chuyện truy xuất trọn đời kết nối chi tiết với nhà sản xuất và cuối cùng bệnh nhân. Ngoài ra, những người vận hành cơ sở sản xuất in 3D chắc chắn sẽ có nhiều dự án, khách hàng và yêu cầu chi tiết. Các yếu tố này cần ghi lại đúng để duy trì ổn định vận hành nhưng cũng để hiểu đầy đủ hơn kinh doanh in 3D. Điểm dữ liệu như thời gian hoạt động máy in, mức dùng vật liệu và tỷ lệ loại bỏ quan trọng để người dùng đánh giá vận hành của họ hoạt động tốt đến đâu.</p>
+
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3edf68aeb4d2c26cc1e641e49451ddb15ebacea6" alt="A person uses forceps to hold a semi-transparent three dimensional rectangle, which is about 4 centimeters long and about a centimeter wide. The surface of the object is grooved and textured." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 7.5 Mô cấy in 3D này đã phát triển để điều trị chấn thương tủy sống. Dây thần kinh sẽ mọc qua bề mặt mềm, có kết cấu để sửa chỗ đứt hoặc khoảng trống trong tủy sống, chữa lành chấn thương thường khó điều trị. Vì độ chính xác về kích thước, hình dạng và vật liệu, và vì chi tiết sẽ “sống” bên trong một người vĩnh viễn, mọi khía cạnh quá trình thiết kế, chế tạo và sau chế tạo phải được ghi lại sâu và truy xuất được. (ghi công: Chỉnh sửa từ “Chen_spinal_cord_implant-03109-8MP” của UC San Diego Jacobs School of Engineering/Flickr, CC BY 2.0).</figcaption></figure></div>
+
+
+
+<section id="sect-00002"><h3>Quản lý công việc in 3D</h3>
+<p id="para-00003">Một trong những lợi thế lớn nhất của in 3D là không cần dụng cụ để chế tạo một chi tiết riêng lẻ. Về khái niệm, bạn có thể sản xuất một tập chi tiết mỗi mẻ chế tạo được sản xuất trên một máy in nhất định. Điều này có nhiều hàm ý, gồm khả năng tùy chỉnh thành phần cho nhiều khách hàng trong một công việc duy nhất hoặc sản xuất lô nhỏ theo cách hiệu quả chi phí. Tuy nhiên, khi bắt đầu nghĩ về tổ hợp chi tiết, dữ liệu chế tạo, chi phí, mức dùng vật liệu và khách hàng, nó trở nên quá tải khá nhanh. Khi ngành chuyển từ tạo mẫu sang sản xuất, nhiều công ty đã xây dựng giải pháp thủ công trong phần mềm bảng tính để ghi lại một số giá trị này. Tuy nhiên, nhiều máy và mẻ chế tạo hơn khiến một số cách tiếp cận cơ bản này khó khăn.</p>
+<p id="para-00004">Một trong những bước đầu tiên cho nhiều hoạt động sản xuất chế tạo là xây dựng công cụ kết nối mức dùng máy in và chi phí vận hành của họ. Bước này thường cần thiết như một phần vận hành cơ bản cho nhiều công ty vì đầu tư ban đầu vào thiết bị ở mức vài trăm nghìn, thậm chí hàng triệu đô la. Cách tiếp cận phổ biến nhất là xây dựng mô hình chi phí cho mỗi máy in tính chi phí mỗi chi tiết trong mẻ chế tạo dựa trên tập biến như vật liệu, tỷ lệ tái chế, hình học chế tạo, số chi tiết trong máy, chi phí máy, thời gian, hậu xử lý và yêu cầu hoàn thiện. Xây dựng mô hình chi phí chính xác có thể khá khó và còn phức tạp hơn ở cấp tổ chức vì có thể có nhiều loại máy in liên quan quá trình sản xuất. Đầu ra từ các mô hình chi phí này thường có hai chức năng. Một là cung cấp hiểu biết cho người vận hành máy in về mức sử dụng tổ chức thu được từ máy cũng như hướng dẫn những thứ như nhân sự cần thiết hoặc đặt vật liệu. Công dụng quan trọng khác là hiểu phải tính khách hàng bao nhiêu.</p>
+<p id="para-00005">Cách tốt để hiểu một số mô hình này hoạt động là khám phá trang web của văn phòng dịch vụ quanh ngành. Các công ty này cho phép khách hàng gửi thiết kế số trực tuyến và sẽ in chi tiết với một khoản phí. Có văn phòng dịch vụ lớn có nhiều máy in, vật liệu và công nghệ nơi bạn có thể chọn phù hợp cho chi tiết của mình. Giá thường khác nhau dựa trên lựa chọn đó cùng thời gian chờ cần thiết.</p>
+<p id="para-00006">Sản xuất bồi đắp không phải giải pháp một kích thước vừa mọi chi tiết vật chất. Tốt hơn nên coi sản xuất bồi đắp là một trong nhiều quá trình sản xuất. Với điều đó trong tâm trí, việc lập danh mục và quản lý chi tiết cùng tồn kho đã có môi trường số xây dựng quanh nó. Công ty cơ sở dữ liệu như SAP, Oracle, Microsoft, Salesforce, JobBOSS và IBM đã tạo sản phẩm cho phép quản lý chuỗi cung ứng từ đầu đến cuối cho tổ chức theo dõi đơn khách hàng và sản xuất. Nhiều sản phẩm đó được xây dựng trước khi sản xuất bồi đắp tích hợp rộng rãi vào ngành hoặc ứng dụng đó, nên tích hợp giữa nền tảng cũ này và thông tin tạo ra trong quá trình sản xuất bồi đắp cùng yêu cầu khách hàng không luôn kết nối. Cũng đúng là phương pháp sản xuất độc đáo với sản xuất bồi đắp không luôn căn chỉnh với công cụ sản xuất truyền thống hoặc có thể nhanh chóng làm quá tải hệ thống. Thách thức khác là tích hợp phần mềm hạn chế giữa chính máy in và công cụ phần mềm quản lý đòi hỏi nhập dữ liệu thủ công.</p>
+<p id="para-00007">Có nhiều công ty trong ngành sản xuất bồi đắp đã xây dựng giải pháp giải quyết các vấn đề này. Các công ty được liệt kê dưới đây cùng liên kết trang web cho thấy góc nhìn đầy đủ hơn về tập tính năng của họ. Về cơ bản, các công ty này nhằm thêm một mắt xích khác trong sợi chỉ số sản xuất bồi đắp để kết nối câu chuyện đầy đủ của thiết kế số với kinh doanh vận hành cơ sở nơi sản xuất đang diễn ra.</p>
+
+<div id="table-00001"><table><thead>  <tr>
+    <th>Công ty</th>
+    <th>Quan hệ với sợi chỉ số</th>
+    <th>Ứng dụng hoặc trường hợp sử dụng</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>Link3D</td>
+    <td>Link3D giúp tổ chức mở rộng quá trình sản xuất và tự động hóa quy trình của họ.</td>
+    <td>EOS North America thực hiện nghiên cứu chuẩn cho khách hàng để đo cách sản xuất bồi đắp có thể dùng trong mô hình sản xuất phân tán. Trong nỗ lực tăng cường quá trình này, EOS tìm tới phần mềm AMES và Additive Workflow của Link3D. Phần mềm giúp tăng tốc thời gian quay vòng đơn hàng, tối đa hóa sử dụng máy, và cho phép mọi kỹ sư truy cập chuỗi cung ứng. EOS cũng đã dùng phần mềm Build Simulation của Link3D để cung cấp báo giá cho khách.</td>
+  </tr>
+  <tr>
+    <td>3YOURMIND</td>
+    <td>3YOURMIND tối ưu quá trình sản xuất bồi đắp từ đầu đến cuối và cung cấp công cụ lập lịch, theo dõi hiệu quả.</td>
+    <td>Erpro 3D Factory đã dùng 3YOURMIND để tinh gọn sản xuất sản phẩm số lượng cao, như 17 triệu cọ mascara họ sản xuất cho Chanel. Erpro có thể hợp nhất nhiều hệ thống theo dõi của họ thành một công cụ duy nhất, giúp giảm khả năng lỗi con người có thể phát sinh với phức tạp tổ chức quá nhiều chi tiết.</td>
+  </tr>
+  <tr>
+    <td>SAP</td>
+    <td>SAP cho phép hợp tác, tinh gọn toàn bộ quá trình chứng nhận chi tiết</td>
+    <td>Nhà sản xuất Hoa Kỳ Jabil đã dùng SAP hỗ trợ chuỗi cung ứng và vận hành sản xuất của mình</td>
+  </tr>
+    <tr>
+    <td>Materialise</td>
+    <td>Materialise Stremics là hệ thống phần mềm giúp tự động hóa, tập trung và tinh gọn quy trình sản xuất bồi đắp.</td>
+    <td>Công ty ô tô Nissan dùng in 3D để tạo mẫu và thử nghiệm hình dạng xe mới. Tuy nhiên, do hạn chế bàn in, chi tiết lớn cần chia thành bản in nhỏ, riêng. Quá trình chia thủ công chi tiết thành chi tiết con tốn thời gian và kém hiệu quả. Dùng Materialise Magics, Nissan có thể giảm thời gian cần cho quá trình này hơn 50%. Magics có tính năng cho phép chia dễ dàng chi tiết tại vị trí chỉ định, cùng khả năng tự động tạo chốt định vị, giảm thời gian lắp ráp cuối cùng.</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>7.2</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+<section id="sect-00003"><h3>Sản xuất phân tán</h3>
+<p id="para-00008">Khái niệm sản xuất phân tán nói một sản phẩm duy nhất có thể làm song song từ nhiều địa điểm sản xuất gần khách hàng cuối hơn. Nghĩ về điều này trong ngữ cảnh sản xuất bồi đắp, chúng ta tới định nghĩa một tệp số duy nhất có thể sản xuất tại nhiều địa điểm trên thiết bị tương tự hoặc cùng thiết bị. Điều này trái ngược hầu hết cách tiếp cận sản xuất truyền thống nơi chi tiết sản xuất hàng loạt tại một địa điểm duy nhất, rồi gửi tới nhiều địa điểm khách hàng hoặc kho. Lợi thế của sản xuất bồi đắp trong phương trình này là bằng cách có loạt địa điểm có thể sản xuất sản phẩm in 3D theo yêu cầu, thách thức chuỗi cung ứng cách tiếp cận truyền thống đưa ra như chi phí tồn kho cao và sản xuất thừa sản phẩm trở nên quản lý được hơn. Mô hình in 3D cho phép cách tiếp cận sản xuất linh hoạt hơn có thể dẫn tới sản phẩm gần khách hàng cuối hơn và để công ty linh hoạt quản lý luồng sản phẩm tốt hơn. Từ góc nhìn sợi chỉ số, điều này hoàn toàn dựa vào khả năng chuyển dữ liệu giữa nhiều tổ chức theo cách nhất quán mà không thỏa hiệp chất lượng sản phẩm.</p>
+<p id="para-00009">Một số công ty như Fast Radius và UPS đã hợp tác áp dụng mô hình này trong ngữ cảnh thực bằng cách có cơ sở in gần trung tâm phân phối hàng không khu vực cho công ty khả năng in chi tiết trong ngày và gửi tới bất cứ đâu ở Hoa Kỳ qua đêm. Cuối cùng thành công của mô hình này sẽ đòi hỏi kết nối từ đầu đến cuối với thiết kế số, máy in và thông tin vật liệu nhưng cũng quan trọng là giao tiếp giữa mọi bên liên quan quản lý chất lượng dọc các phương diện này để đưa cách tiếp cận vào mô hình kinh doanh vững chắc.</p>
+
+<div id="fig-00002"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dfcca045d31ef71de4a926c6073bf00a653478bc" alt=" A metal cylinder sits on the printing bed in a metal 3d printer. The cylinder appears to be about forty centimeters in diameter. It’s outer surface is a textured, light metal. It’s inner surface is a solid color and appears to be polished smooth." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 7.6 Máy in 3D Stratasys F900 sản xuất chi tiết thay thế cho buồng trộn nhiên liệu máy bay tại chỗ ở sân bay. Máy bay lớn dựa vào hàng nghìn chi tiết, và hãng hàng không cùng tổ chức khác có thể có thách thức logistics đáng kể để giữ chúng trong kho tại mọi địa điểm có thể cần. Gửi chúng tốn thời gian và tiền, nên sản xuất phân tán là phương tiện sửa chữa hiệu quả và hiệu lực. (ghi công: Ảnh Không quân Hoa Kỳ của Staff Sgt. Marquis Russel trên DVIDS, Phạm vi công cộng).</figcaption></figure></div></section>
+
+<section id="sect-00004"><h3>Cân nhắc bảo mật và sở hữu trí tuệ</h3>
+<p id="para-00010">Bản chất số của quá trình sản xuất bồi đắp có nhiều điểm tích cực cho phép linh hoạt trong cách tiếp cận sản xuất, hợp tác nhanh, và khả năng sản xuất chi tiết mà không cần dụng cụ đắt tiền. Tuy nhiên, một hàm ý của linh hoạt này là dựa vào tệp số bề mặt không có nhiều trí tuệ tích hợp trong chúng. Tệp CAD, STEP hoặc STL tiêu chuẩn có thể quy định yêu cầu hình học, nhưng chi tiết khác như vật liệu, số lượng, và ai (hoặc ai không) được phép in tệp không được kiểm soát mặc định. So với sản xuất truyền thống, điều này có hàm ý sâu sắc cho nhà sản xuất khi họ nghĩ về sản xuất bồi đắp như giải pháp từ đầu đến cuối cho sản xuất và cách nó liên quan bảo mật thiết kế sản phẩm cũng như sở hữu trí tuệ của họ.</p>
+<p id="para-00011">Từ quan điểm bảo mật thiết kế, chúng ta phải lùi lại hiểu các mô hình khác nhau tổ chức có thể dùng sản xuất sản phẩm in 3D. Cách tiếp cận đầu tiên có thể là có năng lực sản xuất in 3D nội bộ cho phép họ kiểm soát toàn bộ quá trình từ đầu đến cuối. Trong kịch bản này, cân nhắc bảo mật chính vẫn nội bộ với nhân viên và hệ thống của tổ chức. Cách tiếp cận thay thế cho sản xuất bồi đắp hoàn toàn nội bộ là kịch bản in được thực hiện bên ngoài tại nhà sản xuất hợp đồng. Điều này có xu hướng tổ chức trong đó tổ chức mẹ phát triển và sở hữu thiết kế kỹ thuật và chia sẻ tệp số này với nhà sản xuất. Người dùng nên bảo đảm họ định nghĩa đầy đủ phạm vi các quan hệ này và nhà sản xuất cuối có bao nhiêu quyền tự do xây dựng chi tiết. Ví dụ, định nghĩa đầy đủ phạm vi quá trình sản xuất rất quan trọng. Khía cạnh như hướng chế tạo, máy in và thông số vật liệu nên được định nghĩa tốt và ghi lại trong bất kỳ quan hệ nào. Cũng nên làm rõ có giới hạn nghiêm ngặt sản xuất chi tiết theo số lượng đặt.</p>
+<p id="para-00012">Điều này đưa chúng ta tới cân nhắc thứ hai và quan trọng cho sợi chỉ số: sở hữu trí tuệ (IP). Sự sẵn có rộng hơn của công nghệ sản xuất bồi đắp, do chi phí giảm và chất lượng tăng, đã tăng tiếp cận máy và vật liệu. Khả năng sản xuất thiết kế riêng lẻ sẵn có cho nhiều người và tổ chức hơn nhiều. Điều này nghĩa là kiểm soát thiết kế số, đặc biệt những thiết kế có dữ liệu thiết kế sở hữu trí tuệ quan trọng, mở ra rủi ro mới cho nhà sản xuất. Một rủi ro là ai đó hoặc đối thủ có thể sao chép thiết kế và sản xuất nó trên hệ thống in 3D của riêng họ. Ngoài ra, ai đó có thể lấy thiết kế và sản xuất nó theo cách không dự định. Ví dụ, chi tiết có thể bị làm giả hoặc sản xuất trên quá trình in dưới chuẩn; nếu sau đó giao cho khách hàng, chi tiết nhái chất lượng thấp hơn có thể gây thương tích hoặc hư hại thiết bị. Trong trường hợp như vậy, không luôn rõ trách nhiệm hoặc lỗi nằm ở đâu: Là chủ thiết kế, nhà cung cấp vật liệu, hay người vận hành/nhà sản xuất máy? Trong khi đây đều là lo ngại nghiêm trọng, có công ty như Identify3D đang tìm cách tăng cường bảo mật quá trình tệp in 3D.</p>
+<p id="para-00013">Rủi ro thay thế là rủi ro do chính năng lực công nghệ đặt ra. Ví dụ, máy quét 3D được phát triển một phần để ghi lại hình học chi tiết hiện có. Khi dùng trong tổ chức, không có rủi ro sở hữu trí tuệ. Tuy nhiên, cùng thiết bị có thể dùng sao chép thiết kế và sản phẩm hoàn thành khác để làm giả chúng hoặc tái sử dụng thiết kế. Để chống một số nỗ lực này, công ty có thể dùng vật liệu mới hoặc tạo yếu tố cho thấy tính xác thực. Ví dụ, linh hoạt hình học của in 3D cũng cho phép dấu hiệu độc đáo được tạo bên trong/bên ngoài chi tiết theo cách không thể dễ quét hoặc sao chép. Với loại trộm sở hữu trí tuệ khác, như sao chép hỗn hợp vật liệu, công ty có thể bảo vệ thông tin và ban hành thỏa thuận không tiết lộ giữa nhân viên, nhà thầu và nhà cung cấp của họ. Thậm chí có thực hành chèn vật liệu truy vết để cho thấy tính xác thực của mẻ chế tạo.</p>
+</section>
+
+
+
+
+  
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_091b6112-41b4-4788-8f84-553ed9d1c1db"><h2 id="page_091b6112-41b4-4788-8f84-553ed9d1c1db_titlecreatedbycookbook">7.4 Mô phỏng</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Sau khi học xong mục này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Mô tả trường hợp sử dụng mô phỏng và tác động của chúng lên sợi chỉ số.</li>
+      <li>Phân biệt mô phỏng chi tiết, mô phỏng chế tạo và loại mô phỏng khác.</li>
+      <li>Hiểu tầm quan trọng và nhiều phương tiện giám sát chế tạo.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Mô phỏng chi tiết là một phần quy trình sản xuất bồi đắp đang ngày càng phổ biến. Hình dung và phân tích tính chất cấu trúc của chi tiết là bước không thể thiếu trong sản xuất thành phần chất lượng cao, hiệu quả với hy vọng giảm lần lặp và mẻ chế tạo thất bại. Chúng ta đã thảo luận cách tiếp cận mô phỏng trong các chương trước và mục đích mục này là gắn cách tiếp cận kỹ thuật chúng ta đã đề cập với cấu trúc sợi chỉ số. Có hai khía cạnh chính của mô phỏng sẽ được xét cho ngữ cảnh này, gồm mô phỏng chi tiết và mô phỏng chế tạo/quá trình. Cuối cùng, hai cách tiếp cận này phụ thuộc nặng vào nhau cũng như toàn bộ ngữ cảnh in chi tiết.</p>
+
+<section id="sect-00002"><h3>Mô phỏng chi tiết</h3>
+<p id="para-00003">Mô phỏng chi tiết gồm đánh giá hiệu năng cơ học của chi tiết khi chịu nhiều điều kiện khác nhau. Việc đưa mô phỏng các tải vật lý, nhiệt độ, biến dạng khác nhau, v.v. có thể giúp nhận diện tính toàn vẹn cấu trúc của nhiều hình học cấu thành chi tiết. Các quá trình này cực kỳ hữu ích trong chốt thiết kế chi tiết hiệu quả về mức dùng vật liệu (và do đó chi phí) cũng như đủ vững cơ học chịu được mục đích sử dụng dự định. Khía cạnh bổ sung của mô phỏng chi tiết là tối ưu thiết kế. Nhiều phần mềm mô phỏng hướng tới sản xuất bồi đắp gồm khả năng tối ưu thiết kế chi tiết cho in 3D. Chi tiết tối ưu thiết kế tận dụng khả năng độc đáo của in 3D, dùng hình học không thể với sản xuất truyền thống. Hai loại tối ưu chi tiết chính chúng ta sẽ xem là tạo mạng lưới và thiết kế sinh thành. Cả hai kỹ thuật tối ưu thiết kế này dẫn tới chi tiết cần ít vật liệu hơn để in, trong khi duy trì cùng tính chất vật lý của thiết kế gốc.</p>
+
+<section id="sect-00003"><h4>Tạo mạng lưới</h4>
+<p id="para-00004">Cấu trúc mạng lưới là cấu hình thiết kế dựa trên ô đơn vị lặp lại có thể là lục giác, tổ ong hoặc mẫu hình học khác. Tích hợp cấu trúc mạng lưới vào thiết kế chi tiết có thể giúp giảm khối lượng chi tiết, và do đó trọng lượng, mà không thỏa hiệp tính toàn vẹn cấu trúc của thiết kế. Nhiều chương trình phần mềm có khả năng tự động tạo chúng vào chi tiết hiện có. Công ty như Altair, Autodesk và nTopology cung cấp phần mềm tự động tích hợp cấu trúc mạng lưới tối ưu vào thiết kế chi tiết của bạn, với lựa chọn thay đổi thông số như hình học ô đơn vị hoặc mật độ mạng lưới.</p>
+</section>
+
+<section id="sect-00004"><h4>Thiết kế sinh thành</h4>
+<p id="para-00005">Loại tối ưu chi tiết thứ hai, thiết kế sinh thành, đạt kết quả tương tự cấu trúc mạng lưới ở chỗ nó giúp giảm trọng lượng chi tiết mà không thỏa hiệp độ bền. Quá trình thiết kế sinh thành là lặp, nghĩa là công cụ mô phỏng sẽ cố đáp ứng tập ràng buộc định nghĩa qua nhiều lựa chọn thiết kế khác nhau. Phần mềm thiết kế sinh thành sẽ nhận diện hình học không thể thiếu nhất của chi tiết và giữ chúng nguyên vẹn nhất có thể, trong khi loại bỏ khối lượng không cần thiết ít hoặc không có mục đích về độ bền cấu trúc. Cũng tương tự cấu trúc mạng lưới, thiết kế sinh thành độc đáo với sản xuất bồi đắp và sẽ không thể sản xuất dùng phương pháp sản xuất truyền thống.</p>
+</section>
+
+<section id="sect-00005"><h4>Mô phỏng chế tạo</h4>
+<p id="para-00006">Mô phỏng chế tạo là một phần khác quy trình sản xuất bồi đắp và dùng để hình dung, thu hiểu biết về quá trình in 3D của chi tiết. Mô phỏng chế tạo có thể dùng dự đoán kết quả từng lớp của quá trình in 3D dưới thông số máy chỉ định và có thể giúp bảo đảm công việc in 3D sẽ không thất bại. Giảm thiểu thất bại in có thể là khía cạnh chính duy trì hiệu quả và hiệu quả chi phí của vận hành sản xuất bồi đắp.</p>
+<p id="para-00007">Tối ưu quá trình: Mô phỏng chế tạo chi tiết giúp nhận diện mọi lý do có thể gây thất bại in, và sẽ cho phép bạn bảo đảm chi tiết được in ở chất lượng tốt nhất có thể. Phần mềm mô phỏng quá trình sẽ cho phép bạn đặt thông số khác nhau cho quá trình in 3D, và hình dung cách chúng ảnh hưởng chi tiết in cuối cùng.</p>
+<p id="para-00008">Tốc độ chế tạo: Gần như mọi phần mềm mô phỏng chế tạo sản xuất bồi đắp sẽ chỉ thời gian máy in chỉ định sản xuất chi tiết. Thông tin này giá trị không chỉ nhận diện thời gian quay vòng trên chi tiết riêng lẻ, mà còn bảo đảm sử dụng máy hiệu quả. Ngoài ra, tính chất cơ học của chi tiết in bị ảnh hưởng bởi hướng nó được in. Hướng khác nhau có thể dẫn tới thời gian in khác nhau, vì hướng cần nhiều đỡ hơn thường mất lâu hơn bản in không cần. Tốc độ chế tạo là yếu tố chính theo dõi trong dây chuyền sản xuất sản xuất bồi đắp, vì nó đóng vai trò đáng chú ý tối ưu thời gian hoạt động máy và bảo đảm sản xuất hiệu quả nhất có thể.</p>
+<div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dfec2d43a84094d755ceac0dc0598dbf9303e53f" alt="A software screen displays a complex part in the shape of a cylinder with external propeller or impellor fins. At one end of the cylinder an additional part tapers to a narrow opening, giving the appearance of a nozzle. Different components of the object have different colors and levels of transparency. A 3D printing head is visible near the top of the part. " loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 7.7 Phần mềm Siemens này có thể điều khiển nhiều đầu máy in dọc năm trục, và tích hợp nhiều loại sản xuất trong một thiết kế. Mô phỏng là thành phần quan trọng trước chế tạo để hiểu trình tự, thời gian và quá trình tổng thể. (ghi công: “NX Cam Hybrid Additive Manufacturing” của Siemens PLS Software/Flickr, CC BY-ND 2.0)</figcaption></figure></div>
+<p id="para-00009">Tối ưu chi tiết: Hiểu biết thu từ mô phỏng quá trình cũng có thể dùng nhận diện tính chất cơ học quan trọng của chi tiết sẽ in. Biến dạng chi tiết là một yếu tố chính bạn có thể mô phỏng, và cung cấp đại diện chính xác cách chi tiết in 3D sẽ biến dạng sau khi in. Ngoài ra, gradient nhiệt độ của chi tiết in có thể mô phỏng giúp nhận diện vùng tính chất cơ học có thể bị ảnh hưởng. Vì mô phỏng này có thể nhanh hơn mô phỏng biến dạng đầy đủ, nó hữu ích định vị nơi biến dạng có thể xảy ra.</p>
+<p id="para-00010">Cấu trúc đỡ: Cấu trúc đỡ, nói chung, cần khi chi tiết có đặc điểm nhô ra không được đỡ bởi bất cứ thứ gì bên dưới chúng. Cấu trúc này thường in ở cài đặt khác (mật độ, lấp đầy, v.v.) so với chi tiết thực, và cấu tạo để dễ loại bỏ khỏi chi tiết in cuối cùng. Hầu hết phần mềm mô phỏng chế tạo sẽ tự động tạo đỡ dựa trên đặc điểm nhô ra của chi tiết. Nhu cầu đỡ cũng khác từ máy in này sang máy in khác, với một số máy có khả năng in độ nhô lớn hơn mà không cần cấu trúc đỡ nào. Điều quan trọng là xác định khả năng máy in của bạn trước khi gồm cấu trúc đỡ trong bản in. Điều này có thể thực hiện với một số “kiểm tra nhô ra” có thể tìm trực tuyến. Trong khi gồm cấu trúc đỡ sẽ tăng thời gian chế tạo chi tiết, và dẫn tới bước hậu xử lý bổ sung, nó có thể cần thiết bảo đảm chi tiết được in đúng.</p>
+<div id="table-00001"><table><thead>  <tr>
+    <th>Công ty</th>
+    <th>Quan hệ với sợi chỉ số</th>
+    <th>Ứng dụng hoặc trường hợp sử dụng</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>Dassault Systemes</td>
+    <td>Danh mục SIMULIA của Dassault Systemes cung cấp phần mềm có thể mô phỏng cơ học cấu trúc, động lực học chất lỏng tính toán và trường điện từ.</td>
+    <td>Eviation Aircraft đặt mục tiêu tạo máy bay chín hành khách, chạy 100% điện có thể đạt tốc độ hành trình 280 dặm mỗi giờ. Dùng phần mềm của Dassault Systemes, Eviation có thể mô phỏng hành vi khí động học thiết kế của họ, và nhận diện tải động, tĩnh sẽ xảy ra trong chuyến bay. Khả năng đám mây của phần mềm cho phép chia sẻ ý tưởng dễ dàng và hợp tác qua các ngành khác nhau.</td>
+  </tr>
+  <tr>
+    <td>nTopology</td>
+    <td>Nền tảng của nTopology cung cấp công cụ làm nhẹ thiết kế chi tiết hiệu quả, cũng như tự động tối ưu tôpô hình học chi tiết.</td>
+    <td>Cobra Aero, nhà thiết kế UAV có trụ sở Hoa Kỳ, muốn tìm cách thiết kế và sản xuất động cơ nhẹ hơn để giảm lực cản trên UAV của họ và tăng hiệu quả bay. Dùng nền tảng nTop, Cobra Aero có thể đưa cấu trúc mạng lưới bên trong vào xi lanh động cơ làm mát bằng không khí của họ, thay thế cấu trúc cánh bên ngoài họ dùng trước đây. Trong kiểm tra, thiết kế mới hiệu quả làm mát hơn trong mọi trường hợp có thể.</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>7.3</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+</section>
+
+
+
+
+
+<section id="sect-00006"><h3>Giám sát chế tạo</h3>
+<p id="para-00011">Khi tiếp tục xây dựng mô hình sợi chỉ số cho quy trình sản xuất bồi đắp, lĩnh vực có thể nói có nhiều dữ liệu nhất (về bộ nhớ thuần cần thiết) là giám sát mỗi lớp trong mẻ chế tạo. Bất kỳ quá trình in 3D nào cũng xây dựng trên khái niệm hợp nhất lớp trên lớp khác để chế tạo chi tiết đặc đầy đủ. Hầu hết quá trình in có độ dày lớp đâu đó trong khoảng 40-150 micron, chuyển thành có thể hàng nghìn lớp chế tạo mỗi chi tiết. Điều này cuối cùng trở thành lĩnh vực biến thiên lớn nhất duy nhất cho chi tiết in 3D. Từ góc nhìn sợi chỉ số in 3D, có vài khái niệm chúng ta sẽ đề cập.</p>
+<p id="para-00012">Lĩnh vực đầu tiên đơn giản là có thể ghi lại chi tiết quá trình về mỗi mẻ chế tạo trong quá trình xây dựng cũng như biên soạn dữ liệu từ mỗi lớp riêng lẻ. Tùy phương thức máy in, có mức chi tiết khác nhau có thể và nên giám sát trong quá trình. Trong gần như mọi máy in, một số yếu tố vận hành máy nên ghi lại (nhiệt độ, độ dày lớp, dòng khí trơ, đầu vào năng lượng). Đối với hầu hết máy, người vận hành có một số đòn bẩy kéo khi bắt đầu mẻ chế tạo. Máy in chi phí thấp hơn nói chung không có nhiều cảm biến có thể xuất tới luồng dữ liệu phần mềm truy cập được. Điều này để người dùng ở vị trí tin tưởng bảo đảm chi tiết được xây dựng theo cách đáp ứng yêu cầu. Khi ngành nhắm nhiều ứng dụng hơn trong môi trường sản xuất, nhu cầu từ khách hàng là nhà sản xuất máy cho phép truy cập nhiều cảm biến trong máy để cho phép thấy đầy đủ mẻ chế tạo.</p>
+<p id="para-00013">Một số ví dụ nền tảng giám sát chế tạo thể hiện trong bảng sau. EOS và Renishaw cho phép dữ liệu giám sát chế tạo qua nền tảng DMLS của họ. 3D Systems kiểm tra quá trình chế tạo thiêu kết laser polymer</p>
+
+<div id="table-00002"><table><thead>  <tr>
+    <th>Công ty</th>
+    <th>Quan hệ với sợi chỉ số</th>
+    <th>Ứng dụng hoặc trường hợp sử dụng</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>EOS</td>
+    <td>EOSTATE là giải pháp mô-đun giám sát chế tạo từ đầu đến cuối mọi dữ liệu sản xuất và liên quan chất lượng trong in 3D công nghiệp.</td>
+    <td>MTU Aero Engines đã dùng EOSTATE phát triển quá trình và bảo đảm chất lượng trong sản xuất hàng loạt bồi đắp các boss nội soi cho động cơ Airbus A320neo. Điều này cho phép họ loại bỏ hoàn toàn bất kỳ thủ tục bảo đảm chất lượng hạ nguồn nào.</td>
+  </tr>
+  <tr>
+    <td>Renishaw</td>
+    <td>InfiniAM của Renishaw cho phép hiểu biết gần thời gian thực vào mẻ chế tạo đang diễn ra và cho phép phân tích sâu mẻ chế tạo hoàn thành.</td>
+    <td>IMR, công ty sản xuất có trụ sở Dublin đã làm việc với nhiều khách hàng khám phá khả năng in 3D thiết bị y tế. Mô cấy cột sống là thiết bị được nhận diện có thể hưởng lợi từ sản xuất bồi đắp. Sản xuất bồi đắp kim loại sẽ cho phép tích hợp cấu trúc mạng lưới vào thiết kế mô cấy. Dùng máy in 3D kim loại RenAM 500M của Renishaw, IMR có thể xác nhận mô cấy cột sống sản xuất bồi đắp của họ có tính chất cơ học lớn hơn đối tác sản xuất truyền thống.</td>
+  </tr>
+  <tr>
+    <td>3D Systems</td>
+    <td>3D Systems cung cấp DMP Monitoring, công cụ giám sát quá trình thời gian thực cho phép người dùng thấy, phân tích và tinh chỉnh quá trình sản xuất bồi đắp kim loại của họ.</td>
+    <td>Node-Audio sản xuất loa độ trung thực cao với thiết kế thùng loa đặc biệt phân biệt nó với phần còn lại loa hi-fi trên thị trường. Dùng máy in SLS của 3D Systems và phần mềm mô phỏng âm thanh 3D, Node-Audio có thể thiết kế loa tạo âm thanh tương tự trải nghiệm trực tiếp.</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>7.4</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+<p id="para-00014">Lĩnh vực thứ hai quan trọng cân nhắc do quá trình lớp trên lớp là bất kỳ lỗi nào trong một lớp duy nhất có thể thảm họa cho quá trình chế tạo hoặc làm chi tiết không dùng được. Vì vậy, trong khi chúng ta đã nói nhiều khía cạnh sợi chỉ số mang tính lịch sử (ghi lại dữ liệu đã xảy ra), có ứng dụng hướng tương lai khác: Nhà sản xuất có thể dùng thông tin trong quá trình chế tạo ngăn ngừa hoặc giải quyết hướng dễ lỗi trong chế tạo chi tiết. Trong khi đây là cơ hội, nó có tải dữ liệu đáng kể. Ngay cả quét nhiệt đơn giản mỗi lớp mẻ chế tạo sẽ dẫn tới hàng terabyte dữ liệu cần lưu trữ và phân tích. Làm điều đó ở quy mô cho nhiều máy trên mọi mẻ chế tạo cực kỳ khó khăn. Tuy nhiên, có công cụ đang phát triển phân tích nhanh thông tin này, dùng nó giải quyết vấn đề trong mẻ chế tạo.</p>
+<p id="para-00015">Cuối cùng, mọi thông tin này có thể ghi lại và chuyển cho mọi chi tiết được tạo, cho phép nhà sản xuất và công ty sản phẩm có tập dữ liệu trước, trong và sau xây dựng thành phần với hy vọng cung cấp tóm tắt chất lượng vững chắc.</p>
+</section>
+    
+    
+
+
+  
+  
+  </div>
+  
+</div><div id="main-content" style="--content-text-scale:1"><div id="page_232fce80-cc5f-48e3-9ee4-f136cf955adb"><h2 id="page_232fce80-cc5f-48e3-9ee4-f136cf955adb_titlecreatedbycookbook">7.5 Sợi chỉ số trong bảo đảm chất lượng, hậu xử lý và căn chỉnh tiêu chuẩn của sản xuất bồi đắp</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+<p id="para-00001">Sau khi học xong mục này, sinh viên sẽ có thể:</p>
+    <ul id="list-00001">
+      <li>Mô tả tầm quan trọng và tác động của bảo đảm chất lượng lên sợi chỉ số sản xuất bồi đắp.</li>
+      <li>Nhận diện bước và quyết định hậu xử lý tác động sợi chỉ số sản xuất bồi đắp.</li>
+      <li>Thảo luận cách tiêu chuẩn ngành, liên quan và yêu cầu bên ngoài tác động sợi chỉ số.</li>
+    </ul>
+</section>
+
+<p id="para-00002">Một trong những cơ hội thú vị nhất triển khai sợi chỉ số vào ứng dụng sản xuất thế giới thực trong lĩnh vực in 3D là cho bảo đảm chất lượng. Cách tiếp cận dữ liệu số, như mô tả trên, có thể cung cấp góc nhìn sâu hơn về quá trình từ đầu đến cuối phát triển chi tiết, mà nhân sự bảo đảm chất lượng và phần mềm có thể đưa vào nỗ lực của họ.</p>
+
+<p id="para-00003">Với cơ hội này, cũng có thách thức, như sau:</p>
+      
+      <ul id="list-00002">
+        <li>Nhiều biến, không khung nhất quán. Hiện có hơn 100 biến cần giải quyết, ghi lại và lưu trữ cho mỗi chi tiết sản xuất bồi đắp sản xuất.</li>
+        <li>Không nguồn dữ liệu tập trung. Công ty phải xây dựng công cụ riêng theo dõi và lưu trữ thông tin này hoặc cho phép nhóm dựng giải pháp silo, có thể hoặc không ánh xạ tới tiêu chuẩn ngành.</li>
+        <li>Chuyển giao kiến thức và giữ dữ liệu phân mảnh. Nhóm lưu kho dữ liệu riêng và tài liệu không nhất quán – khi người rời đi, thông tin cũng vậy.</li>
+      </ul>
+      
+      <div id="fig-00001"><figure>
+  <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/00198672e5f12d9a38b1ca9d7b52d3c2456911b4" alt="A metallic surface at high magnification appears textured with hundreds of irregularly shaped pits and variations. At one location to the right of the center, a very obvious dark groove appears, rising from the bottom and tapering to a point toward the top." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+
+<figcaption>Hình 7.8 Góc nhìn phóng đại cao này của mối hàn cho thấy khoảng trống dạng vùng tối hơn bên phải trung tâm. Nhân sự bảo đảm chất lượng (hoặc phần mềm) sẽ cần đánh giá liệu khoảng trống này có cấu thành rủi ro không, và liệu nó đòi hỏi sửa chữa hoặc chế tạo lại hoàn toàn. Lý tưởng, dữ liệu bảo đảm chất lượng đó – gồm kích thước và vị trí chính khoảng trống – sẽ được ghi trong sợi chỉ số. (ghi công: Chỉnh sửa từ “Art of Science 2023” của Oak Ridge National Laboratory/Flickr, CC-BY 2.0)</figcaption></figure></div>
+
+<p id="para-00004">Nếu kiểm tra toàn bộ quy trình in 3D, chúng ta thấy có một số mục nên ghi lại để duy trì hồ sơ truy xuất trên mỗi thành phần.</p>
+
+<div id="table-00001"><table><thead>  <tr>
+    <th>Thiết kế</th>
+    <th>Vật liệu</th>
+    <th>Quá trình</th>
+    <th>Hậu xử lý</th>
+    <th>Thanh tra</th>
+  </tr></thead><tbody>
+  <tr>
+    <td><ul id="list-00003"><li>Tên tệp</li>
+    <li>Định dạng tệp</li>
+    <li>Hướng chế tạo</li>
+    <li>Hoàn thiện bề mặt mong muốn</li></ul>
+    </td>
+    <td>
+          <ul id="list-00004">
+        <li>Vật liệu nguyên liệu</li>
+        <li>Nhà cung cấp vật liệu</li>
+        <li>Hỗn hợp bột</li>
+        <li>Số lô</li>
+        <li>Phương pháp sản xuất</li>
+        <li>Phân bố kích thước hạt</li>
+        <li>Nhiệt độ nóng chảy</li>
+      </ul>
+    </td>
+    <td>
+          <ul id="list-00005">
+        <li>ID máy</li>
+        <li>Mẫu</li>
+         <li>Số sê-ri</li>
+         <li>Ngày cấu hình</li>
+         <li>Cấu hình bộ phủ lại</li>
+         <li>Vật liệu tấm chế tạo</li>
+         <li>Nhiệt độ gia nhiệt trước</li>
+         <li>Khí thanh lọc</li>
+        <li>Lưu lượng thông gió</li>
+        <li>Giới hạn oxy/nhiệt độ</li>
+        <li>Độ dày lớp</li>
+        <li>Ngày chế tạo</li>
+        <li>Người vận hành</li>
+</ul>
+    </td>
+    <td>
+          <ul id="list-00006">
+        <li>Vật liệu đã dùng (lượng)</li>
+        <li>Tiêu chí khởi động lại</li>
+        <li>Bước hậu xử lý</li>
+        <li>Ngày hậu xử lý</li>
+        <li>Kỹ thuật viên hậu xử lý</li>
+      </ul>
+    </td>
+    <td>
+          <ul id="list-00007">
+        <li>Phương pháp kiểm tra không phá hủy</li>
+        <li>Độ bền kéo</li>
+        <li>Mô-đun kéo</li>
+        <li>Giới hạn chảy</li>
+        <li>Độ giãn dài khi đứt</li>
+        <li>Ngày thanh tra</li>
+
+      </ul>
+    </td>
+  </tr>
+ 
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>7.5</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+
+
+
+<p id="para-00005">Tổ chức tìm cách giải quyết vấn đề này và theo dõi các biến này. Ví dụ, TRACEam là công cụ phần mềm cho phép người dùng ghi lại và nhập mọi dữ liệu in 3D sản xuất vào một nền tảng duy nhất, gắn trực tiếp quy trình máy liên quan nhất.</p>
+
+<p id="para-00006">Một trong những thách thức lớn nhất với quản lý chất lượng cho cách tiếp cận sản xuất bồi đắp là mỗi người dùng công nghệ riêng lẻ có thể cần hoặc muốn được trình bày dữ liệu khác nhau. Điều này có thể do máy in cụ thể nhưng cũng ngành của người dùng. Ví dụ, yêu cầu đánh giá năng lực cho ngành thiết bị y tế khác rất nhiều so với hàng không vũ trụ hoặc ô tô. Có một số ít tiêu chuẩn liệt kê trong tài liệu cung cấp chuẩn cho các tập dữ liệu này và nhiều tiêu chuẩn có thể tìm trong tài liệu liệt kê dưới đây:</p>
+
+<div id="table-00002"><table><thead>  <tr>
+    <th>Tiêu chuẩn</th>
+    <th>Trọng tâm chính</th>
+  </tr></thead><tbody>
+  <tr>
+    <td>ANSI/AMSC</td>
+    <td>Lộ trình tiêu chuẩn sản xuất bồi đắp</td>
+  </tr>
+    <tr>
+    <td>Tiêu chuẩn kiểm tra vật liệu ASTM</td>
+    <td>Nhiều tiêu chuẩn kiểm tra và đặc trưng hóa vật liệu</td>
+  </tr>
+    <tr>
+    <td>ASTM F42</td>
+    <td>Thủ tục kiểm tra riêng sản xuất bồi đắp cho chủ đề hạn chế</td>
+  </tr>
+    <tr>
+    <td>FAA</td>
+    <td>Bản ghi nhớ phát hành đề cập Cân nhắc kỹ thuật cho chi tiết sản xuất bồi đắp nung chảy giường bột</td>
+  </tr>
+    <tr>
+    <td>SAE AMS 9001</td>
+    <td>Hợp kim Ni Base 625 cho máy sản xuất bồi đắp</td>
+  </tr>
+    <tr>
+    <td>FDA</td>
+    <td>Cân nhắc kỹ thuật cho thiết bị y tế sản xuất bồi đắp</td>
+  </tr>
+    <tr>
+    <td>NASA</td>
+    <td>Em20 MSFC Tiêu chuẩn kỹ thuật Thông số kỹ thuật kiểm soát và đánh giá năng lực quá trình luyện kim nung chảy giường bột laser</td>
+  </tr>
+    <tr>
+    <td>NIST</td>
+    <td>Ghi chú kỹ thuật 1801</td>
+  </tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>7.6</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+
+<p id="para-00007">Yếu tố khác của quản lý chất lượng là lưu kho thông tin liên quan vật liệu và quá trình ứng dụng trong ngành. Có nhiều lĩnh vực thông tin này đang lưu trữ cho người dùng phân tích và áp dụng trong hệ sinh thái dữ liệu số của họ:</p>
+
+
+
+<section id="sect-00002"><h3>Sợi chỉ số trong hậu xử lý</h3>
+<p id="para-00008">Hậu xử lý khác nhau theo phương thức in, và có thể gồm xử lý nhiệt hoặc xử lý bề mặt chi tiết. Yêu cầu chất lượng thường ghi lại nhất là hoàn thành/chưa hoàn thành đơn giản. Đối với một số tổ chức, có hệ sinh thái từ đầu đến cuối rộng hơn (và đắt hơn) nơi loạt máy thanh tra vật liệu và chi tiết đều kết nối trong cùng nền tảng phần mềm. Điều này cho phép một chi tiết duy nhất chuyển bên trong cơ sở dữ liệu hiện có kết nối tập máy.</p>
+<p id="para-00009">Hãy làm qua ví dụ nung chảy giường bột kim loại. Khi chi tiết sẵn sàng sản xuất, vật liệu cần lựa chọn. Nếu chi tiết này sẽ sản xuất đáp ứng tiêu chuẩn hoặc yêu cầu ngành cụ thể, rất có khả năng sẽ có tài liệu nào đó về đặc tính vật liệu nguyên liệu vào máy. Trong một số trường hợp, nhà cung cấp vật liệu chia sẻ Giấy chứng nhận phù hợp bằng văn bản với thực thể in chi tiết. Điều này sẽ gồm chi tiết đặc trưng hóa như thành phần vật liệu, phân bố kích thước hạt và chi tiết hình thái.</p>
+<p id="para-00010">Đối với tổ chức đi xa hơn thông số này, họ có thể cần sàng lọc bổ sung trên thiết bị nội bộ như máy phân tích kích thước hạt, SEM, lưu lượng kế hoặc DSC. Mỗi kiểm tra này thường diễn ra trên thiết bị kiểm tra bên ngoài (thiết kế cho mọi loại vật liệu, không chỉ vật liệu sản xuất bồi đắp), và dữ liệu có thể xuất tới bảng tính hoặc báo cáo kiểm tra. Ngay cả ở giai đoạn sớm này, nhóm đã tạo lượng dữ liệu đáng kể có thể không gắn trực tiếp sợi chỉ số tổ chức. (Hãy nghĩ nó như đảo trong quy trình.) Tiếp theo, vật liệu được xử lý trong máy và qua nhiều thay đổi nhiệt trước khi hợp nhất hình dạng cuối. Dữ liệu máy và quá trình là đảo thông tin khác.</p>
+<p id="para-00011">Cuối cùng, đảo dữ liệu thứ ba được tạo trong hậu xử lý và thanh tra chi tiết một khi nó lấy ra khỏi máy. Điều này có thể dạng quét chi tiết như CMM hoặc thậm chí quét CT cung cấp người dùng hồ sơ thanh tra đã xác thực.</p>
+<p id="para-00012">Nói cách khác, dữ liệu có thể phân tích sau sự việc nhưng thay đổi tại chỗ hoặc xu hướng khó xử lý hơn nhiều vì lượng dữ liệu kết nối trong sản xuất bồi đắp tiêu chuẩn là tổ hợp đảo dữ liệu và trực giác người vận hành.</p>
+<p id="para-00013">Rào cản bổ sung trong quản lý chất lượng chi tiết in 3D là khó khăn đạt độ lặp lại quá trình và khả năng tái tạo chi tiết này sang chi tiết khác. Vô số thông số quá trình khác nhau, cùng không nhất quán trong quản lý công việc mẻ này sang mẻ khác, có thể khiến in 3D chi tiết giống hệt qua nhiều chu kỳ chế tạo khó khăn.</p>
+
+<section id="sect-00003"><h4>Xu hướng và hợp nhất trong sợi chỉ số quản lý chất lượng</h4>
+<p id="para-00014">Thiết bị thanh tra chi tiết sản xuất đang trở nên số hóa hơn, cho phép nhà sản xuất và tổ chức khai thác học máy và trí tuệ nhân tạo. Vì thanh tra chi tiết không độc đáo với quá trình sản xuất sản xuất bồi đắp, công ty trong lĩnh vực đã tìm cách cải thiện công cụ này cho mọi cách sản xuất. Một số đã tiếp cận xây dựng bộ hệ thống phần cứng và phần mềm có thể nói chuyện với nhau trong hệ sinh thái tương tự. Số khác tiếp cận vấn đề bằng áp dụng công cụ quét chi phí thấp hơn và ghép chúng với công cụ phân tích dữ liệu mạnh.</p>
+<p id="para-00015">Với thanh tra, một thách thức cơ bản là quyết định thanh tra gì và tới mức độ nào. Phức tạp chi tiết, vật liệu và kích thước đều đóng vai trò khi nghĩ về cách tiếp cận. Bên cạnh thảo luận sợi chỉ số của chúng ta là cuộc trò chuyện về tự động hóa. Chắc chắn có kém hiệu quả trong hầu hết quy trình in 3D hiện tại đòi hỏi đầu vào thủ công nặng, và thanh tra chi tiết thường là một trong những thứ dựa nặng nhất vào tích hợp này với người dùng.</p>
+<p id="para-00016">Nhìn chung, khi xét sợi chỉ số cho quản lý chất lượng, nhà sản xuất phải nghĩ về cân bằng giữa bao nhiêu dữ liệu thu thủ công so với tự động, và, có thể quan trọng hơn, bao nhiêu được phân tích bởi người vận hành và kỹ sư so với tự động phân tích.</p>
+</section>
+
+</section>
+
+
+
+<section id="sect-00004"><h3>Ứng dụng tiêu chuẩn trong sợi chỉ số in 3D</h3>
+<p id="para-00017">Dựa trên nhịp thay đổi nhanh trong toàn lĩnh vực, việc thêm tiêu chuẩn chuẩn hóa và neo cách tiếp cận công nghệ đã tụt lại. Hầu hết tiêu chuẩn đã tạo trong ngành đúng đắn tập trung quá trình và vật liệu. Hiệp hội Kiểm tra và Vật liệu Hoa Kỳ có nhóm công tác dành riêng sản xuất bồi đắp (ASTM F42). Hợp tác giữa họ và cộng đồng quốc tế, thể hiện bởi Tổ chức Tiêu chuẩn Quốc tế (ISO), đã sản xuất loạt tài liệu chi tiết giúp hướng dẫn người dùng dọc chu kỳ phát triển sản xuất bồi đắp của họ. Nhiều tiêu chuẩn này cung cấp chi tiết yếu tố từ vựng và cấu trúc cho ngôn ngữ nhất quán qua nhiều nền tảng nhưng rất ít báo cáo tiêu chuẩn cụ thể liên quan yếu tố số của in 3D.</p>
+<p id="para-00018">Ngoài kiến trúc hệ thống AMMD, nhóm NIST cùng loạt cộng tác viên đã tạo từ điển chung giúp người dùng, nhà sản xuất máy và công ty phần mềm trong toàn ngành phát triển công cụ mới tăng năng lực giữa sợi chỉ số sản xuất bồi đắp.</p>
+<p id="para-00019">Như với nhiều yếu tố lĩnh vực in 3D, nỗ lực tương tự cũng diễn ra trong công nghệ như gia công nhiều năm. Nền tảng MTConnect là mô hình thông tin thiết bị giúp tổ chức và nhóm định nghĩa loạt cấu trúc trong máy của họ có thể xuất tới cấu trúc dữ liệu chung. Đây là công cụ hiệu quả cho một số khía cạnh sản xuất; tuy nhiên, với khoảng luồng dữ liệu có thể khai thác cho sản xuất bồi đắp, tập biến có thể trở nên rộng hơn nhiều so với công nghệ như gia công. Điều này dẫn tới cách tiếp cận của nhiều nhà sản xuất máy thiết bị in 3D xây dựng đầu nối phần mềm riêng (API) có thể chuyển dữ liệu tới nền tảng phần mềm đối tác. Theo một số cách, có API độc đáo là lợi thế cạnh tranh cho các tổ chức này nhưng khả năng nhà phát triển phần mềm có khả năng tương tác rộng rãi rất hạn chế với cách tiếp cận này.</p>
+</section>
+
+
+
+
+
+<section id="sect-00005"><h3>Cách tiếp cận tích hợp sợi chỉ số trong tổ chức</h3>
+<p id="para-00020">Cơ hội tiềm năng sợi chỉ số sản xuất bồi đắp từ đầu đến cuối mang lại là to lớn. Chúng ta đã thảo luận cách đầu vào cơ bản (CAD số 3D) bắt đầu quá trình in 3D, và qua quy trình có một số tương tác nằm cả trong lĩnh vực số lẫn vật lý. Khi nghĩ cách hệ sinh thái này sẽ tác động lĩnh vực sản xuất bồi đắp, hữu ích nghĩ câu hỏi này từ ba góc nhìn khác nhau: nhà sản xuất máy in, quá trình người vận hành và thiết bị hỗ trợ, và người dùng cuối.</p>
+<p id="para-00021">Thứ nhất là trong không gian nhà sản xuất máy in 3D. Có hàng chục nhà sản xuất máy khác nhau sản xuất thiết bị cho vật liệu, mục đích cuối và khách hàng khác nhau. Hầu hết nhà sản xuất thiết bị tập trung cung cấp khách hàng nền tảng ổn định giao chi tiết trên cơ sở lặp lại. Về lịch sử, vì nhiều nền tảng nhắm thị trường tạo mẫu, nhu cầu tích hợp phần mềm bổ sung xuất phân tích máy hoặc chi phí thực sự không cần thiết. Cũng đúng là hầu hết nhà sản xuất máy in không xét cách công nghệ có thể chuyển dữ liệu từ phần khác quy trình in 3D. Điều đó đang thay đổi chậm, và khả năng kết nối máy đang giảm giá. Với điều đó nói, cấu trúc và định dạng các luồng dữ liệu này vẫn ở giai đoạn sớm hữu ích. Nỗ lực như nền tảng MTConnect bên cạnh nhà cung cấp bên thứ ba trong không gian phần mềm sản xuất bồi đắp đang xây dựng không gian chức năng số đó cùng nỗ lực từ NIST và tổ chức tiêu chuẩn khác cấu trúc dữ liệu cho người dùng cuối.</p>
+<p id="para-00022">Góc nhìn thứ hai là từ quan điểm thiết bị hỗ trợ và bước liên quan quy trình in 3D. Vẫn còn một số bước không tập trung máy và thường dựa vào hành động của người liên quan vận hành. Điều này gồm khía cạnh như những thứ gắn với vật liệu và đặc trưng hóa vật liệu bên cạnh mọi yếu tố hậu xử lý và thanh tra đi cùng bất kỳ mẻ chế tạo nào. Các khía cạnh này đang bắt đầu tích hợp vào sợi chỉ số và là yếu tố quan trọng bảo đảm chất lượng từ đầu đến cuối cho quá trình.</p>
+<p id="para-00023">Cuối cùng, góc nhìn thứ ba dựa trên người dùng cuối. Có khoảng kiến thức rộng liên quan công nghệ sản xuất bồi đắp trong toàn môi trường sản xuất lớn hơn. Nhà sản xuất hiện tại có thể không có kinh nghiệm sâu với công nghệ, và nhân sự có thể chưa có sản xuất bồi đắp như phần cốt lõi giáo dục hoặc đào tạo của họ. Ngoài ra, có quá nhiều công nghệ đến mức khó cho bất kỳ một người, thậm chí một tổ chức, là chuyên gia mọi nền tảng duy nhất. Thường, áp dụng và đầu tư thiết bị, quá trình sản xuất bồi đắp đi cùng kỳ vọng cao và cho thấy tính khả thi cho ứng dụng cụ thể là công việc đầu tiên. Cuối cùng, sợi chỉ số trưởng thành cho phép người dùng có cách dễ tăng hiệu quả vận hành của họ sẽ giúp thúc đẩy nhiều sử dụng và mô hình kinh doanh hơn cho công nghệ.</p>
+</section>
+
+
+
+
+
+
+  
+  
+  </div>
+  
+</div></article><section class="card"><p>OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0. Truy cập miễn phí tại openstax.org.</p></section></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/additive-manufacturing-essentials/">English</a></nav></body></html>
