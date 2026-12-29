@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 3 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 3</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 3</h2><p>py-ch03-3-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=10GxpsDdNrbKOOViiffe7aNuTHi-61vsR"></audio><p>py-ch03-3-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1iuJlPHdR9WQaCWAnz2TXoXGangVBg2Mn"></audio><p>py-ch03-3-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1_vGPUbImvCUrp5HQldEbuHHgSIHU6tjn"></audio><p>py-ch03-3-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1j0hpEB5OUgOybLz5NLAGaUBZQEBsoa1J"></audio><p>py-ch03-3-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1MtKDHsh-PiweEmatQQsOXT-4XAjQWXFR"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a10ef84ad066f4f0843e69ef9e38b2788dff51b2" alt="shipping containers at a port" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 3.1 ghi công: sửa đổi tác phẩm &quot;Port of Melbourne&quot;, của Chris Phutully/Flickr, CC BY 2.0</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>3.1 Chuỗi xem lại</li><li>3.2 Chuỗi định dạng</li><li>3.3 Biến xem lại</li><li>3.4 Kiến thức cơ bản về danh sách</li><li>3.5 Kiến thức cơ bản về tuple</li><li>3.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Đối tượng là một đơn vị dữ liệu duy nhất trong chương trình Python. Đến nay, cuốn sách này đã giới thiệu ba loại đối tượng: chuỗi, số nguyên và số thực. Chương này xem xét kỹ hơn cách chuỗi được biểu diễn và cách số nguyên và số thực có thể được định dạng. Để hiểu tốt hơn đối tượng thực sự là gì, mối quan hệ giữa biến và đối tượng được nhấn mạnh. Chương cũng giới thiệu hai loại vùng chứa: danh sách và tuple. Vùng chứa là đối tượng có thể giữ một số tùy ý các đối tượng khác. Cuối chương này, bạn sẽ có thể giải quyết các bài toán phức tạp hơn bằng ít biến hơn.</p>
+</div>
+<div>
+<h2>3.1 Chuỗi xem lại</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Trích xuất một ký tự cụ thể từ một chuỗi bằng chỉ số.</li><li>Sử dụng chuỗi thoát để biểu diễn ký tự đặc biệt.</li></ul>
+<h3>Chỉ số</h3>
+<p>Chuỗi là một dãy không hoặc nhiều ký tự. Mỗi ký tự có một chỉ số tham chiếu vị trí của ký tự. Chỉ số được đánh số từ trái sang phải, bắt đầu tại 0. Chỉ số cũng được đánh số từ phải sang trái, bắt đầu tại -1.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Chỉ số chuỗi</h4>
+<p>Chỉ số chuỗi; chương 3, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Chỉ số chuỗi</h4>
+<ul><li>1</li><li>2</li><li>-2</li><li>&quot;P!&quot;</li><li>&quot;y!&quot;</li><li>&quot;yn&quot;</li><li>ký tự</li><li>số nguyên</li><li>chuỗi</li></ul>
+<h3>Unicode</h3>
+<p>Python sử dụng Unicode, tiêu chuẩn quốc tế để biểu diễn văn bản trên máy tính. Unicode định nghĩa một số duy nhất, gọi là điểm mã, cho mỗi ký tự có thể. Ví dụ: &quot;P&quot; có điểm mã 80, và &quot;!&quot; có điểm mã 33.</p>
+<p>Hàm ord() tích hợp chuyển đổi một ký tự thành điểm mã. Ví dụ: ord(&quot;P&quot;) trả về số nguyên 80. Tương tự, hàm chr() tích hợp chuyển đổi điểm mã thành ký tự. Ví dụ: chr(33) trả về chuỗi &quot;!&quot;.</p>
+<p>Unicode là phần mở rộng của ASCII, Mã Tiêu chuẩn Hoa Kỳ cho Trao đổi Thông tin. Ban đầu, ASCII chỉ định nghĩa 128 điểm mã, đủ để hỗ trợ tiếng Anh. Unicode định nghĩa hơn một triệu điểm mã và hỗ trợ hầu hết ngôn ngữ viết của thế giới.</p>
+<table><tr><td>32 (khoảng trắng) 33 ! 34 &quot; 35 # 36 $ 37 % 38 &amp; 39 &#x27; 40 ( 41 ) 42 * 43 + 44 , 45 - 46 . 47 / 48 0 49 1 50 2 51 3 52 4 53 5 54 6 55 7 56 8 57 9 58 : 59 ; 60 &lt; 61 = 62 &gt; 63 ?</td><td>64 @ 65 A 66 B 67 C 68 D 69 E 70 F 71 G 72 H 73 I 74 J 75 K 76 L 77 M 78 N 79 O 80 P 81 Q 82 R 83 S 84 T 85 U 86 V 87 W 88 X 89 Y 90 Z 91 [ 92 \ 93 ] 94 ^ 95 _</td><td>96 ` 97 a 98 b 99 c 100 d 101 e 102 f 103 g 104 h 105 i 106 j 107 k 108 l 109 m 110 n 111 o 112 p 113 q 114 r 115 s 116 t 117 u 118 v 119 w 120 x 121 y 122 z 123 { 124</td><td>125 } 126 ~ 127 (xóa)</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>ord() và chr()</h4>
+<ul><li>1</li><li>65</li><li>97</li><li>0</li><li>48</li><li>Lỗi</li><li>~</li><li>&quot;~&quot;</li><li>Lỗi</li></ul>
+<h3>Ký tự đặc biệt</h3>
+<p>Chuỗi thoát sử dụng dấu gạch chéo ngược (\) để biểu diễn một ký tự đặc biệt bên trong một chuỗi.</p>
+<table><tr><td>Chuỗi thoát</td><td>Ý nghĩa</td><td>Ví dụ</td><td>Đầu ra màn hình</td></tr><tr><td>\n</td><td>Ký tự xuống dòng chỉ ra cuối một dòng văn bản.</td><td>print(&quot;Escape\nsequence!&quot;)</td><td>Escapesequence!</td></tr><tr><td>\t</td><td>Ký tự tab; hữu ích để thụt lề đoạn văn hoặc căn chỉnh văn bản trên nhiều dòng.</td><td>print(&quot;Escape\tsequence!&quot;)</td><td>Escape sequence!</td></tr><tr><td>\&#x27;</td><td>Dấu ngoặc đơn; thay thế cho bao chuỗi trong dấu ngoặc kép.</td><td>print(&#x27;I\&#x27;ll try my best!&#x27;)</td><td>I&#x27;ll try my best</td></tr><tr><td>\&quot;</td><td>Dấu ngoặc kép; thay thế cho bao chuỗi trong dấu ngoặc đơn.</td><td>print(&quot;I heard you said \&quot;Yes\&quot;&quot;)</td><td>I heard you said &quot;Yes&quot;</td></tr><tr><td>\\</td><td>Ký tự gạch chéo ngược.</td><td>print(&quot;This prints a \\&quot;)</td><td>This prints a \</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tab và xuống dòng</h4>
+<ul><li>t</li><li>/t</li><li>\t</li><li>print(\\)</li><li>print(\&quot;\&quot;)</li><li>print(&quot;\\&quot;)</li><li>print(&quot;Enter here&quot;)</li><li>print(&quot;Enter&quot; + \n + &quot;here&quot;)</li><li>print(&quot;Enter&quot; + &quot;\n&quot; + &quot;here&quot;)</li></ul>
+<h3>Thử xem</h3>
+<h4>Trích dẫn Hopper</h4>
+<p>Grace Hopper (1906–1992) là một nhà khoa học máy tính nổi tiếng (và chuẩn đô đốc trong Hải quân Hoa Kỳ!) người đưa ra ý tưởng ngôn ngữ lập trình độc lập máy. Bà hình dung một ngôn ngữ lập trình dựa trên tiếng Anh và đóng góp nhiều điều mở đường cho các ngôn ngữ lập trình hiện đại, gồm Python.</p>
+<p>Viết một chương trình in văn bản sau, gồm dấu ngoặc kép. Chương trình của bạn không được sử dụng dấu ngoặc đơn (&#x27;) bất cứ đâu trong mã. Dòng cuối phải được thụt lề bằng ký tự tab.</p>
+<pre>    &quot;To me programming is more than an important practical art.
+    It is also a gigantic undertaking in the foundations of knowledge.&quot;
+    	-- Grace Hopper</pre>
+<h3>Thử xem</h3>
+<h4>Mật mã dịch chuyển</h4>
+<p>Trong Đế chế La Mã, Julius Caesar (100–44 TCN) sử dụng một kỹ thuật đơn giản để mã hóa thông điệp riêng tư. Mỗi chữ cái của thông điệp được thay thế bằng chữ cái thứ ba tiếp theo của bảng chữ cái. Ví dụ: Nếu thông điệp là CAT, C trở thành F, A trở thành D, và T trở thành W, kết quả thông điệp FDW. Kỹ thuật này được gọi là mật mã dịch chuyển vì mỗi chữ cái được dịch chuyển một lượng nào đó. Trong trường hợp Caesar, lượng là ba, nhưng các lượng khác (ngoài 0) cũng sẽ hoạt động.</p>
+<p>Viết một chương trình nhắc người dùng nhập hai giá trị sau (đầu vào ví dụ in đậm):</p>
+<pre>    Enter a 3-letter word: CAT
+    Shift by how many letters? 3</pre>
+<p>Chương trình sau đó nên dịch chuyển mỗi chữ cái của từ theo lượng mong muốn. Dựa trên ví dụ trên, đầu ra sẽ là:</p>
+<pre>    The secret message is: FDW</pre>
+<p>Gợi ý: Sử dụng hàm ord() để chuyển đổi mỗi chữ cái thành số nguyên, thêm lượng dịch chuyển vào mỗi số nguyên, sử dụng hàm chr() để chuyển đổi mỗi số nguyên thành ký tự, và nối các ký tự kết quả.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Chỉ số của ký tự thứ hai trong chuỗi là gì?</li><li>Nếu s = &quot;Python!&quot;, giá trị của s[1] + s[-1] là gì?</li><li>Nếu s = &quot;Python!&quot;, s[0] là loại đối tượng nào?</li><li>Bảng này cho thấy điểm mã 32 đến 127 như được định nghĩa bởi ASCII và Unicode.</li><li>Điểm mã 0 đến 31 là ký tự không in được được sử dụng cho viễn thông.</li><li>Điểm mã cho chữ cái A là gì?</li><li>Giá trị nào ord(&quot;0&quot;) trả về?</li><li>chr(126) trả về gì?</li><li>Bảng 3.2 Chuỗi thoát phổ biến.</li><li>Điều nào sau đây là chuỗi thoát?</li><li>Câu lệnh nào in dấu gạch chéo ngược (\) lên màn hình?</li><li>Câu lệnh nào in Enter và here trên các dòng riêng biệt?</li></ul></div>
+<div>
+<h2>3.2 Chuỗi định dạng</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Sử dụng f-string để đơn giản hóa đầu ra với nhiều giá trị.</li><li>Định dạng số với số không dẫn đầu và độ chính xác cố định.</li></ul>
+<h3>F-string</h3>
+<p>Hằng chuỗi định dạng (hoặc f-string) là hằng chuỗi được tiền tố bằng &quot;f&quot; hoặc &quot;F&quot;. Trường thay thế là biểu thức trong dấu ngoặc nhọn ({}) bên trong f-string. Ví dụ: Chuỗi f&quot;Good morning, {first} {last}!&quot; có hai trường thay thế: một cho tên, và một cho họ. F-string cung cấp cách tiện lợi để kết hợp nhiều giá trị thành một chuỗi.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>In f-string</h4>
+<p>In f-string; chương 3, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>F-string cơ bản</h4>
+<pre>animal = &quot;dog&quot;
+says = &quot;bark&quot;
+print(f&quot;My {animal} says {says} {says} {says}&quot;)</pre>
+<ul><li>My dog bark bark bark bark</li><li>My dog says bark bark bark</li><li>Lỗi</li></ul>
+<pre>temp = &quot;hot&quot;
+food = &quot;potato&quot;
+print(&quot;{temp} {food}&quot;)</pre>
+<ul><li>{temp} {food}</li><li>hot potato</li><li>Lỗi</li></ul>
+<pre>print(x, &quot;+&quot;, y, &quot;=&quot;, x + y)</pre>
+<ul><li>print(f&quot;x + y = {x+y}&quot;)</li><li>print(f&quot;{x + y} = {x + y}&quot;)</li><li>print(f&quot;{x} + {y} = {x+y}&quot;)</li></ul>
+<h3>Định dạng số</h3>
+<p>Chương trình thường cần hiển thị số theo định dạng cụ thể. Ví dụ: Khi hiển thị thời gian, phút được định dạng dưới dạng số nguyên hai chữ số. Nếu giờ là 9 và phút là 5, thời gian là &quot;9:05&quot; (không phải &quot;9:5&quot;).</p>
+<p>Trong f-string, trường thay thế có thể gồm bộ chỉ định định dạng được giới thiệu bằng dấu hai chấm. Bộ chỉ định định dạng xác định cách giá trị nên được định dạng để hiển thị. Ví dụ: Trong chuỗi f&quot;{hour}:{minute:02d}&quot;, bộ chỉ định định dạng cho minute là 02d.</p>
+<table><tr><td>Định dạng</td><td>Mô tả</td><td>Ví dụ</td><td>Kết quả</td></tr><tr><td>d</td><td>Số nguyên thập phân (định dạng số nguyên mặc định).</td><td>f&quot;{12345678:d}&quot;</td><td>&#x27;12345678&#x27;</td></tr><tr><td>,d</td><td>Số nguyên thập phân, với dấu phẩy phân cách.</td><td>f&quot;{12345678:,d}&quot;</td><td>&#x27;12,345,678&#x27;</td></tr><tr><td>10d</td><td>Số nguyên thập phân, rộng ít nhất 10 ký tự.</td><td>f&quot;{12345678:10d}&quot;</td><td>&#x27; 12345678&#x27;</td></tr><tr><td>010d</td><td>Số nguyên thập phân, rộng ít nhất 10 ký tự, với số không dẫn đầu.</td><td>f&quot;{12345678:010d}&quot;</td><td>&#x27;0012345678&#x27;</td></tr><tr><td>f</td><td>Điểm cố định (mặc định 6 chữ số thập phân).</td><td>f&quot;{math.pi:f}&quot;</td><td>&#x27;3.141593&#x27;</td></tr><tr><td>.4f</td><td>Điểm cố định, làm tròn đến 4 chữ số thập phân.</td><td>f&quot;{math.pi:.4f}&quot;</td><td>&#x27;3.1416&#x27;</td></tr><tr><td>8.4f</td><td>Điểm cố định, làm tròn đến 4 chữ số thập phân, rộng ít nhất 8 ký tự.</td><td>f&quot;{math.pi:8.4f}&quot;</td><td>&#x27; 3.1416&#x27;</td></tr><tr><td>08.4f</td><td>Điểm cố định, làm tròn đến 4 chữ số thập phân, rộng ít nhất 8 ký tự, với số không dẫn đầu.</td><td>f&quot;{math.pi:08.4f}&quot;</td><td>&#x27;003.1416&#x27;</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Định dạng số</h4>
+<ul><li>f&quot;{month:02d}/{day:02d}/{year}&quot;</li><li>f&quot;{month:2d}/{day:2d}/{year}&quot;</li><li>f&quot;{month}/{day}/{year}&quot;</li><li>print(f&quot;{money:2d}&quot;)</li><li>print(f&quot;{money:2f}&quot;)</li><li>print(f&quot;{money:.2f}&quot;)</li><li>.2,f</li><li>,.2f</li><li>,d.2f</li></ul>
+<h3>Thử xem</h3>
+<h4>Mad lib (f-string)</h4>
+<p>Mad lib là câu chuyện vui sử dụng các từ do người dùng cung cấp. Mad lib sau dựa trên bốn từ (đầu vào người dùng in đậm):</p>
+<pre>    Enter a name: Buster
+    Enter a noun: dog
+    Enter an adjective: super
+    Verb ending in -ing: swimming
+    
+    Buster, the super dog, likes to go swimming.</pre>
+<p>Hầu hết mã cho mad lib này đã được viết. Hoàn thành mã dưới đây bằng cách viết f-string.</p>
+<h3>Thử xem</h3>
+<h4>Máy tính tiền lương</h4>
+<p>Bạn vừa có công việc bán thời gian và muốn tính bao nhiêu tiền bạn sẽ kiếm. Viết chương trình nhập thời gian bạn bắt đầu làm việc, thời gian bạn ngừng làm việc và mức lương theo giờ của bạn (đầu vào ví dụ in đậm):</p>
+<pre>    Starting hour: 9
+    Starting minute: 30
+    Stopping hour: 11
+    Stopping minute: 0
+    Hourly rate: 15</pre>
+<p>Dựa trên đầu vào người dùng, chương trình của bạn nên tính và hiển thị kết quả sau:</p>
+<pre>    Worked 9:30 to 11:00
+    Total hours: 1.5
+    Payment: $22.50</pre>
+<p>Đối với bài tập này, bạn cần viết mã (1) tính tổng thanh toán và (2) định dạng ba dòng đầu ra. Sử dụng f-string và bộ chỉ định định dạng để hiển thị phút hai chữ số, một chữ số thập phân cho giờ và hai chữ số thập phân cho thanh toán. Mã đầu vào đã được cung cấp làm điểm khởi đầu.</p>
+<p>Giả sử sử dụng đồng hồ 24 giờ. Ví dụ: 16:15 được sử dụng thay vì 4:15pm.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đầu ra của mã sau là gì?</li><li>Đầu ra của mã sau là gì?</li><li>Mã sau có thể viết lại bằng f-string như thế nào?</li><li>Bảng 3.3 Ví dụ bộ chỉ định định dạng.</li><li>Bảng cho thấy các cách phổ biến số có thể được định dạng.</li><li>Nhiều tùy chọn định dạng hơn có sẵn và được mô tả trong Ngôn ngữ mini đặc tả định dạng của Python.</li><li>F-string nào định dạng ngày thành MM/DD/YYYY?</li><li>Câu lệnh nào hiển thị biến money làm tròn đến hai chữ số thập phân?</li><li>Bộ chỉ định định dạng nào hiển thị số dấu phẩy động với dấu phẩy phân cách và làm tròn đến hai chữ số thập phân?</li></ul></div>
+<div>
+<h2>3.3 Biến xem lại</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Phân biệt giữa biến, đối tượng và tham chiếu.</li><li>Vẽ sơ đồ bộ nhớ với số nguyên, số thực và chuỗi.</li></ul>
+<h3>Tham chiếu đến đối tượng</h3>
+<p>Trong Python, mọi biến tham chiếu đến một đối tượng. Câu lệnh gán message = &quot;Hello&quot; làm biến message tham chiếu đến đối tượng &quot;Hello&quot;. Nhiều biến có thể tham chiếu đến cùng một đối tượng. Ví dụ: greeting = message làm greeting tham chiếu đến cùng đối tượng như message. Sơ đồ bộ nhớ cho thấy mối quan hệ giữa biến và đối tượng.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ sơ đồ bộ nhớ</h4>
+<p>Ví dụ sơ đồ bộ nhớ; chương 3, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Biến và đối tượng</h4>
+<ul><li>2</li><li>3</li><li>4</li><li>hai đối tượng float</li><li>hai đối tượng int, một đối tượng float</li><li>một đối tượng int, một đối tượng float</li><li>một mũi tên</li><li>một hộp đen nhỏ</li><li>một hộp bo tròn</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Python Tutor là công cụ trực tuyến miễn phí để trực quan hóa thực thi mã. Người dùng có thể nhập bất kỳ mã Python nào, nhấp Visualize Execution (Trực quan hóa thực thi), rồi nhấp nút Next (Tiếp theo) để chạy mã từng dòng một. Dưới đây là ví dụ đánh giá và điểm từ hoạt hình trên.</p>
+<p>Python Tutor cũng hữu ích để vẽ sơ đồ bộ nhớ tương tự như trong cuốn sách này. Trước khi nhấp Visualize Execution (Trực quan hóa thực thi), thay đổi tùy chọn giữa từ &quot;inline primitives, don&#x27;t nest objects [default]&quot; thành &quot;render all objects on the heap (Python/Java)&quot; như trình bày trong ảnh chụp màn hình sau:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/eedd7d770838ba63a746a4c163da0c8303ac7a99" alt="Screenshot of Python tutor settings, with the middle dropdown list open to the last setting." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 3.2</figcaption></figure>
+<h3>Thuộc tính của đối tượng</h3>
+<p>Mọi đối tượng có một danh tính, một kiểu và một giá trị:</p>
+<ul><li>Danh tính của đối tượng là số nguyên duy nhất liên kết với đối tượng. Nói chung, số nguyên này tham chiếu vị trí bộ nhớ nơi đối tượng được lưu trữ. Khi được tạo, danh tính của đối tượng không bao giờ thay đổi. Hàm id() tích hợp trả về danh tính của đối tượng.</li><li>Kiểu của đối tượng xác định các giá trị và thao tác có thể của đối tượng. Ví dụ: Số nguyên và số thực có thể &quot;chia&quot; bằng toán tử /, nhưng chuỗi không thể. Hàm type() tích hợp trả về kiểu của đối tượng.</li><li>Giá trị của đối tượng biểu diễn trạng thái hiện tại của đối tượng. Nhiều đối tượng, như số và chuỗi, không thể sửa đổi khi được tạo. Một số đối tượng, như danh sách (giới thiệu sau), được thiết kế để sửa đổi.</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Danh tính, kiểu và giá trị</h4>
+<p>Danh tính, kiểu và giá trị; chương 3, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>id() và type()</h4>
+<ul><li>9793344</li><li>&lt;class &#x27;float&#x27;&gt;</li><li>10.0</li><li>10.0</li><li>&quot;float&quot;</li><li>&lt;class &#x27;float&#x27;&gt;</li><li>value(rating)</li><li>rating</li><li>&quot;rating&quot;</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Như trình bày trong sơ đồ bộ nhớ, biến và đối tượng là hai ý tưởng riêng biệt. Gọi một hàm như id() hoặc type() trả về thông tin về một đối tượng, không phải biến. Thực tế, biến không có danh tính hoặc kiểu, như trình bày trong ví dụ này:</p>
+<pre>    &gt;&gt;&gt; rating = 10  # Integer object somewhere in memory.
+    &gt;&gt;&gt; type(rating)
+    &lt;class &#x27;int&#x27;&gt;
+    &gt;&gt;&gt; id(rating)
+    9793344
+    &gt;&gt;&gt; rating = &quot;ten&quot;  # String object somewhere else in memory.
+    &gt;&gt;&gt; type(rating)
+    &lt;class &#x27;str&#x27;&gt;
+    &gt;&gt;&gt; id(rating)
+    140690967388272</pre>
+<p>Người ta có thể nghĩ sai rằng kiểu hoặc danh tính của biến rating thay đổi. Tuy nhiên, điều duy nhất thay đổi là đối tượng nào biến rating tham chiếu đến.</p>
+<h3>Thử xem</h3>
+<h4>Ba biến</h4>
+<ul><li>Vẽ sơ đồ bộ nhớ cho mã sau: a = 1 b = 2 c = b b = a a = c</li><li>Chạy mã trên Python Tutor để kiểm tra đáp án của bạn.</li><li>Dựa trên sơ đồ của bạn, trả lời các câu hỏi này:</li><li>Giá trị cuối cùng của a, b và c là gì?</li><li>Bao nhiêu đối tượng số nguyên được tạo?</li></ul>
+<h3>Thử xem</h3>
+<h4>Kiểu khác nhau</h4>
+<ul><li>Vẽ sơ đồ bộ nhớ cho mã sau: name = &quot;Chocolate&quot; length = len(name) price = 1.99 lower = min(length, price) product = name name = name * 2</li><li>Chạy mã trên Python Tutor để kiểm tra đáp án của bạn.</li><li>Dựa trên sơ đồ của bạn, trả lời các câu hỏi này:</li><li>Kiểu và giá trị của mỗi đối tượng là gì?</li><li>Mỗi biến tham chiếu đối tượng nào?</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bao nhiêu câu lệnh gán trong hoạt hình trên?</li><li>Điều nào sau đây mô tả tốt nhất các đối tượng được gán?</li><li>Ký hiệu nào được sử dụng để cho thấy giá trị hiện tại của biến?</li><li>Giá trị nào có thể được trả về bởi id(rating)?</li><li>Giá trị nào có thể được trả về bởi type(rating)?</li><li>Biểu thức nào trả về giá trị của một đối tượng?</li></ul></div>
+<div>
+<h2>3.4 Kiến thức cơ bản về danh sách</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Sử dụng chỉ số để truy cập các phần tử riêng lẻ trong danh sách.</li><li>Sử dụng chỉ số để sửa đổi các phần tử riêng lẻ trong danh sách.</li><li>Sử dụng hàm len() để tìm độ dài của danh sách.</li><li>Chứng minh danh sách có thể thay đổi sau khi tạo.</li></ul>
+<h3>Danh sách</h3>
+<p>Đối tượng danh sách có thể được sử dụng để gói các phần tử lại với nhau trong Python. Danh sách được định nghĩa bằng dấu ngoặc vuông [] với các giá trị cách nhau bằng dấu phẩy bên trong dấu ngoặc vuông. Ví dụ: list_1 = [1, 2, 4].</p>
+<p>Danh sách rỗng có thể được định nghĩa theo hai cách:</p>
+<ul><li>list_1 = []</li><li>list_1 = list()</li></ul>
+<p>Danh sách có thể gồm các phần tử bất kỳ kiểu nào. Danh sách có thể chứa số nguyên, chuỗi, số thực hoặc bất kỳ kiểu nào khác. Danh sách cũng có thể chứa sự kết hợp các kiểu. Ví dụ: [2, &quot;Hello&quot;, 2.5] là danh sách hợp lệ.</p>
+<p>Danh sách Python cho phép lập trình viên thay đổi nội dung danh sách theo nhiều cách khác nhau.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Danh sách</h4>
+<p>Danh sách: chương 3, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Danh sách</h4>
+<ul><li>new_list == [3, 4, 5]</li><li>new_list = [3, 4, 5]</li><li>new_list = (3, 4, 5)</li><li>my_list = [2, 2 3, 23]</li><li>my_list = [&quot;Jimmy&quot;, 2, &quot;times&quot;]</li><li>my_list = [&quot;C&quot;, &quot;C++&quot;, &quot;Python&quot;, &quot;Java&quot;, &quot;Rust&quot;, &quot;Scala&quot;]</li></ul>
+<h3>Sử dụng chỉ số</h3>
+<p>Phần tử danh sách riêng lẻ có thể truy cập trực tiếp bằng chỉ số. Chỉ số bắt đầu tại 0 và kết thúc tại một ít hơn độ dài dãy. Ví dụ: Đối với dãy 50 phần tử, vị trí đầu tiên là 0, và vị trí cuối cùng là 49.</p>
+<p>Số chỉ số được đặt trong dấu ngoặc vuông [] và gắn vào cuối tên danh sách để truy cập phần tử yêu cầu. Ví dụ: new_list[3] truy cập phần tử thứ 4 trong new_list. Biểu thức đánh giá thành số nguyên cũng có thể sử dụng làm chỉ số. Tương tự chuỗi, lập chỉ số âm cũng có thể sử dụng để địa chỉ phần tử riêng lẻ. Ví dụ: Chỉ số -1 tham chiếu phần tử cuối cùng và -2 phần tử thứ hai từ cuối.</p>
+<p>Hàm len(), khi gọi trên danh sách, trả về độ dài danh sách.</p>
+<h3>Ví dụ 3.1</h3>
+<h4>Chỉ số danh sách và hàm len()</h4>
+<p>Mã sau chứng minh sử dụng chỉ số danh sách và hàm len(). Dòng 6 cho thấy sử dụng hàm len() để lấy độ dài danh sách. Dòng 10 cho thấy cách truy cập phần tử bằng chỉ số. Dòng 14 cho thấy cách sửa đổi phần tử danh sách bằng chỉ số.</p>
+<table><tr><td>1</td><td># Setup a list of numbers</td></tr><tr><td>2</td><td>num_list = [2, 3, 5, 9, 11]</td></tr><tr><td>3</td><td>print(num_list)</td></tr><tr><td>4</td><td></td></tr><tr><td>5</td><td># Print the length of the list</td></tr><tr><td>6</td><td>print(&quot;Length: &quot;, len(num_list))</td></tr><tr><td>7</td><td></td></tr><tr><td>8</td><td># Print the 4th element in the list</td></tr><tr><td>9</td><td># The number 3 is used to refer to the 4th element</td></tr><tr><td>10</td><td>print(&quot;4th element:&quot;, num_list[3])</td></tr><tr><td>11</td><td></td></tr><tr><td>12</td><td># The desired value of the 4th element is actually 7</td></tr><tr><td>13</td><td># Update the value of the 4th element to 7</td></tr><tr><td>14</td><td>num_list[3] = 7</td></tr><tr><td>15</td><td></td></tr><tr><td>16</td><td># The list of the first 5 prime numbers</td></tr><tr><td>17</td><td>print(num_list)</td></tr></table>
+<p>Đầu ra mã trên là:</p>
+<pre>    [2, 3, 5, 9, 11]
+    Length: 5
+    4th element: 9
+    [2, 3, 5, 7, 11]</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Chỉ số danh sách và hàm len()</h4>
+<ul><li>card_list[17]</li><li>16)card_list(16)</li><li>card_list[16]</li></ul>
+<pre>name_list = [&quot;Carla&quot;, &quot;Monique&quot;, &quot;Westin&quot;, &quot;Tom&quot;]</pre>
+<ul><li>name_list[-1] = &quot;Tim&quot;</li><li>name_list[4] = &quot;Tim&quot;</li><li>name_list[end] = &quot;Tim&quot;</li></ul>
+<h3>Thử xem</h3>
+<h4>Kiến thức cơ bản về danh sách</h4>
+<p>Viết chương trình để hoàn thành sau:</p>
+<ul><li>Tạo danh sách với các phần tử sau: 2, 23, 39, 6, -5.</li><li>Thay đổi phần tử thứ ba của danh sách (chỉ số 2) thành 35.</li><li>In danh sách kết quả và độ dài danh sách.</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Cách đúng để tạo danh sách các số 3, 4 và 5 là gì?</li><li>Điều nào sau đây không phải cách hợp lệ để chỉ định danh sách trong Python?</li><li>Cách đúng để truy cập phần tử thứ 17 trong danh sách tên cardList là gì?</li><li>Cách đúng để sửa đổi phần tử &quot;Tom&quot; thành &quot;Tim&quot; trong danh sách sau là gì?</li></ul></div>
+<div>
+<h2>3.5 Kiến thức cơ bản về tuple</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Mô tả tính năng và lợi ích của tuple.</li><li>Phát triển chương trình tạo và sử dụng tuple thành công.</li><li>Xác định và thảo luận tính khả biến của tuple.</li></ul>
+<h3>Tạo tuple và truy cập phần tử</h3>
+<p>Tuple là dãy các giá trị cách nhau bằng dấu phẩy có thể chứa phần tử các kiểu khác nhau. Tuple phải được tạo với dấu phẩy giữa các giá trị, và theo quy ước dãy được bao quanh bởi dấu ngoặc đơn. Mỗi phần tử được truy cập bằng chỉ số, bắt đầu với phần tử đầu tiên tại chỉ số 0.</p>
+<table><tr><td>tuple_1 = (2, 3, 4) print(f&#x27;tuple_1: {tuple_1}&#x27;) print(tuple_1[1]) print() data_13 = (&#x27;Aimee Perry&#x27;, 96, [94, 100, 97, 93]) print(f&#x27;data_13: {data_13}&#x27;) print(data_13[2])</td><td>tuple_1: (2, 3, 4) 3 data_13: (&#x27;Aimee Perry&#x27;, 96, [94, 100, 97, 93]) [94, 100, 97, 93]</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tạo tuple và truy cập phần tử</h4>
+<ul><li>tuple_1[0]</li><li>tuple_1[1]</li><li>tuple_1[2]</li><li>tuple_2 = (42, 26, 13)</li><li>tuple_3 = (42, 26, 13.5)</li><li>cả hai</li><li>my_tuple = &#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;</li><li>my_tuple = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]</li><li>my_tuple = (&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;)</li></ul>
+<h3>Thuộc tính tuple</h3>
+<p>Tuple so sánh với danh sách như thế nào? Tuple có thứ tự và cho phép trùng lặp, như danh sách, nhưng có tính khả biến khác. Đối tượng bất biến không thể sửa đổi sau khi tạo. Đối tượng khả biến có thể sửa đổi sau khi tạo. Tuple bất biến, trong khi danh sách khả biến.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tính khả biến của tuple so với danh sách</h4>
+<p>Tính khả biến của tuple so với danh sách; chương 3, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng tuple</h4>
+<ul><li>(0.693, 0.414, 3.142)</li><li>(0.693, 1.414, 3.142)</li><li>Lỗi</li></ul>
+<pre>tuple_1 = (&#x27;alpha&#x27;, &#x27;bravo&#x27;, &#x27;charlie&#x27;)
+tuple_1.append(&#x27;charlie&#x27;)</pre>
+<ul><li>Thêm vào cuối không được phép.</li><li>Trùng lặp không được phép.</li><li>Chuỗi không được phép</li><li>danh sách</li><li>tuple</li></ul>
+<h3>Tính khả biến và hiệu năng</h3>
+<p>Tuple bất biến và có kích thước cố định, vì vậy tuple sử dụng ít bộ nhớ hơn. Nhìn chung, tuple nhanh hơn để tạo và truy cập, dẫn đến hiệu năng tốt hơn có thể nhận thấy với lượng dữ liệu lớn.</p>
+<h3>Thử xem</h3>
+<h4>Tạo tuple từ danh sách</h4>
+<p>Giả sử lập trình viên muốn tạo tuple từ danh sách để ngăn thay đổi tương lai. Hàm tuple() tạo tuple từ đối tượng như danh sách. Ví dụ: my_tuple = tuple(my_list) tạo tuple từ danh sách my_list. Cập nhật chương trình dưới đây để tạo tuple final_grades từ danh sách grades.</p>
+<h3>Thử xem</h3>
+<h4>Tạo tuple với đầu vào người dùng</h4>
+<p>Viết chương trình đọc hai chuỗi và hai số nguyên từ đầu vào và tạo tuple, my_data, với bốn giá trị.</p>
+<p>Cho đầu vào:</p>
+<pre>    x
+    y
+    15
+    20</pre>
+<p>Đầu ra là:</p>
+<pre>    my_data: (&#x27;x&#x27;, &#x27;y&#x27;, 15, 20)</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Xem xét ví dụ trên.</li><li>Điều nào truy cập phần tử đầu tiên của tuple_1?</li><li>Điều nào tạo tuple hợp lệ?</li><li>Điều nào tạo tuple với ba phần tử?</li><li>Xem xét chương trình cuối cùng trong ví dụ trên. Giá trị của my_tuple là gì?</li><li>Tại sao mã sau tạo lỗi?</li><li>Lập trình viên muốn tạo dãy hằng để tham chiếu dễ dàng không thể thay đổi bất cứ đâu trong chương trình. Dãy nào phù hợp nhất?</li></ul></div>
+<div>
+<h2>3.6 Tóm tắt chương</h2>
+<p>Điểm nổi bật từ chương này gồm:</p>
+<ul><li>Chuỗi là dãy giá trị biểu diễn điểm mã Unicode.</li><li>Chỉ số tham chiếu vị trí của giá trị trong dãy (chuỗi, danh sách, tuple).</li><li>Chỉ số dương phạm vi từ 0 đến độ dài–1. Chỉ số âm phạm vi từ –1 đến –độ dài.</li><li>F-string là cách tiện lợi để in nhiều đầu ra và định dạng số nguyên và số thực.</li><li>Biến tham chiếu đối tượng. Sơ đồ bộ nhớ hữu ích để vẽ biến và đối tượng.</li><li>Đối tượng danh sách có thể được sử dụng để tham chiếu nhiều đối tượng, bằng chỉ số, sử dụng cùng một biến.</li><li>Tuple tương tự danh sách, nhưng sử dụng dấu ngoặc đơn và không thể thay đổi khi được tạo.</li></ul>
+<table><tr><td>Mã</td><td>Mô tả</td></tr><tr><td>ord(c)</td><td>Lấy số nguyên biểu diễn điểm mã Unicode của một ký tự.</td></tr><tr><td>chr(i)</td><td>Chuyển đổi điểm mã Unicode (số nguyên) thành chuỗi một ký tự.</td></tr><tr><td>&#x27;\n&#x27;</td><td>Chuỗi thoát cho ký tự xuống dòng.</td></tr><tr><td>&#x27;\t&#x27;</td><td>Chuỗi thoát cho ký tự tab.</td></tr><tr><td>f&quot;{number:.02d}&quot;</td><td>Tạo chuỗi bằng cách định dạng số nguyên ít nhất hai chữ số.</td></tr><tr><td>f&quot;{number:.2f}&quot;</td><td>Tạo chuỗi bằng cách định dạng số thực có hai chữ số thập phân.</td></tr><tr><td>id(object)</td><td>Lấy danh tính (vị trí bộ nhớ) của một đối tượng.</td></tr><tr><td>type(object)</td><td>Lấy kiểu (tên lớp) của một đối tượng.</td></tr><tr><td>my_list = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]</td><td>Tạo danh sách ba chuỗi.</td></tr><tr><td>my_tuple = (&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)</td><td>Tạo tuple ba chuỗi.</td></tr><tr><td>my_list[0]</td><td>Lấy phần tử đầu tiên (&quot;a&quot;) của my_tuple.</td></tr><tr><td>my_tuple[-1]</td><td>Lấy phần tử cuối cùng (&quot;c&quot;) của my_tuple.</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 3.5 Tham chiếu chương 3.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

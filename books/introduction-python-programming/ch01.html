@@ -1,0 +1,3153 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 1 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 1</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 1 audio</h2><p>py-ch01-1-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1-1FKn0whIHNXdch07_WDDQ-VLkgtJY8R"></audio><p>py-ch01-1-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1DCUM7ZgLd5ANWc4MJkIzEPda9YrtT6ta"></audio><p>py-ch01-1-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1LE2GMzL1mpWyGc5mOIOBZTKcgZphEl4K"></audio><p>py-ch01-1-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1S-HVRySLUsSkRKL8CfwYGipcLwPSjvIq"></audio><p>py-ch01-1-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=17rP96X9yYvFTF44IF4aCXEaIfFSRfF0Y"></audio><p>py-ch01-1-6-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1YtL5NjUCaxctCFQ9aJc0A4dM9ddprWvk"></audio><p>py-ch01-1-7-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1JGjNStnXZX0siucegDBlsnD5Rqw64yKv"></audio><p>py-ch01-1-8-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1xELOc4AIZM8xRSL6rcxWLxS1pupfC8Sb"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+  <span>
+  <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3452254f7dd5f9e5ce5b4ef6eb1c6418cdc52c6b" alt="Photo of a mechanical keyboard and a computer screen, with part of the Python specification document shown on the screen." loading="lazy" style="max-width:100%;height:auto"/>
+  </span>
+  
+<figcaption>
+  <span>Figure </span>
+<span>1.1</span>
+
+
+
+  <span> </span>
+  <span>credit: Larissa Chu, CC BY 4.0</span>
+</figcaption></figure></div>
+
+
+
+
+
+
+
+
+
+
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>1.1</span>
+    <span> </span>
+    <span>Background</span>
+  
+</li>
+<li>
+  
+    <span>1.2</span>
+    <span> </span>
+    <span>Input/output</span>
+  
+</li>
+<li>
+  
+    <span>1.3</span>
+    <span> </span>
+    <span>Variables</span>
+  
+</li>
+<li>
+  
+    <span>1.4</span>
+    <span> </span>
+    <span>String basics</span>
+  
+</li>
+<li>
+  
+    <span>1.5</span>
+    <span> </span>
+    <span>Number basics</span>
+  
+</li>
+<li>
+  
+    <span>1.6</span>
+    <span> </span>
+    <span>Error messages</span>
+  
+</li>
+<li>
+  
+    <span>1.7</span>
+    <span> </span>
+    <span>Comments</span>
+  
+</li>
+<li>
+  
+    <span>1.8</span>
+    <span> </span>
+    <span>Why Python?</span>
+  
+</li>
+<li>
+  
+    <span>1.9</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>Computers and programs are everywhere in today's world. Programs affect many aspects of daily life and society as a whole. People depend on programs for communication, shopping, entertainment, health care, and countless other needs. Learning how to program computers opens the door to many careers and opportunities for building a better world.</p><p>Programs consist of statements to be run one after the other. A <span>statement</span> describes some action to be carried out.</p><p>The statement <code>print(<span>"Good morning"</span>)</code> instructs Python to output the message <code><span>"Good morning"</span></code> to the user. The statement <code>count = <span>0</span></code> instructs Python to assign the integer <code><span>0</span></code> to the variable <code>count</code>.</p><p>This chapter introduces statements for input and output, assigning variables, and basic arithmetic. Making mistakes is a normal part of programming, and the chapter includes advice on understanding error messages. The chapter ends with a short history of Python and discusses why Python has become so popular today.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>1.1</span>
+<span> </span>
+<span>Background</span>
+</h2>
+  
+  <section><h3>Learning Objectives</h3>
+<p>By the end of this section you should be able to</p>
+<ul>
+<li>Name two examples of computer programs in everyday life.</li>
+<li>Explain why Python is a good programming language to learn.</li>
+</ul>
+</section>
+
+<section><h3>Computer programs</h3>
+<p>A <span>computer</span> is an electronic device that stores and processes information. Examples of computers include smartphones, tablets, laptops, desktops, and servers. Technically, a <span>program</span> is a sequence of instructions that a computer can run. Programs help people accomplish everyday tasks, create new technology, and have fun.</p>
+<p>The goal of this book is to teach introductory programming and problem solving. Writing programs is a creative activity, inherently useful, and rewarding!
+No prior background in computer science is necessary to read this book. Many different types of programs exist, as shown in the illustration below.
+This book will focus on general purpose programs that typically run "behind the scenes."</p>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Online music streaming</span>
+</h4>
+<p><a href="https://www.openstax.org/r/music-streaming">Online music streaming; ch 1, video 1</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Computers and programs</span>
+</h4>
+<div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>How many types of programs were described in the animation?</div>
+  <ol>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            <li>
+                <div>5</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What type of program will this book explain how to write?</div>
+  <ol>
+            <li>
+                <div>a tool that summarizes an individual's music preferences</div>
+                
+            </li>
+            <li>
+                <div>a mobile app for managing and sharing playlists of songs</div>
+                
+            </li>
+            <li>
+                <div>a website that shows the top artists for the past five years</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following devices is an example of a computer?</div>
+  <ol>
+            <li>
+                <div>wired headphones that plug into a smartphone</div>
+                
+            </li>
+            <li>
+                <div>remote control that pauses or skips the current song</div>
+                
+            </li>
+            <li>
+                <div>wi-fi speaker that streams music from Amazon</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Reading this book requires a strong background in mathematics.</div>
+  <ol>
+            <li>
+                <div>true</div>
+                
+            </li>
+            <li>
+                <div>false</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+<div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+<p>Later chapters of this book show how to write analysis programs using real data. Example libraries that provide access to online streaming services include <a href="https://openstax.org/r/100spotipy"><strong>Spotipy</strong></a>, <a href="https://openstax.org/r/100pytube"><strong>Pytube</strong></a>, and <a href="https://openstax.org/r/100pydora"><strong>Pydora</strong></a>. Python-related tools often have the letters "py" in their name.</p>
+</div></section></div>
+</section>
+
+<section><h3>The Python language</h3>
+<p>This book introduces <a href="https://openstax.org/r/100python">Python</a>, one of the top programming languages today. Leading tech giants like Google, Apple, NASA, Instagram, Pixar, and others use Python extensively.</p>
+<p>One reason why Python is popular is because many libraries exist for doing real work. A <span>library</span> is a collection of code that can be used in other programs. Python comes with an extensive <a href="https://openstax.org/r/100pythlibrary">Standard Library</a> for solving everyday computing problems like extracting data from files and creating summary reports. In addition, the community develops many other libraries for Python. Ex: <a href="https://openstax.org/r/100pandas">Pandas</a> is a widely used library for data analysis.</p>
+<p>Another reason why Python is popular is because the syntax is concise and straightforward. The <span>syntax</span> of a language defines how code must be structured. Syntax rules define the keywords, symbols, and formatting used in programs. Compared to other programming languages, Python is more concise and straightforward.</p>
+<div><header><h3>
+  <span>Example </span>
+  <span>1.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Hello world in Python and Java</h4>
+<p>By tradition, <a href="https://openstax.org/r/100helloworld">Hello World</a> is the first program to write when learning a new language. This program simply displays the message <code><span>"Hello, World!"</span></code> to the user. The hello world program is only one line in Python:</p>
+<pre>print(<span>"Hello, World!"</span>)</pre>
+<p>In contrast, the hello world program is five lines in Java (a different language).</p>
+<pre>public class Hello {
+  public static void main(String[] args) {
+   System.out.println("Hello, World!");
+  }
+}
+</pre>
+<p>However, conciseness is not the only consideration for which language is used. In different situations different languages may be more appropriate. Ex: Java is often used in Android development. </p>
+</div></section></div>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Counting lines in a file</span>
+</h4>
+<p><a href="https://www.openstax.org/r/counting-lines">Counting lines in a file; ch 1, video 2</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Python vs Java syntax</span>
+</h4>
+<div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>In general, Python programs are _____ than Java programs.</div>
+  <ol>
+            <li>
+                <div>faster</div>
+                
+            </li>
+            <li>
+                <div>longer</div>
+                
+            </li>
+            <li>
+                <div>shorter</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>In the example programs above, what syntax required by Java is not required by Python?</div>
+  <ol>
+            <li>
+                <div>semicolons</div>
+                
+            </li>
+            <li>
+                <div>parentheses</div>
+                
+            </li>
+            <li>
+                <div>quote marks</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Favorite song</span>
+</h4>
+<p>The program below asks for your name and displays a friendly greeting. Run the program and see what happens. In the error message, EOF stands for End of File.</p>
+<ul>
+<li>Many of the programs in this chapter expect input from the user. Enter your name in the Input box below the code. Run the program again, and see what changes.</li>
+<li>Copy the following lines to the end of the program:
+<p><code><span><br/></span>
+song = input()<span><br/></span>
+print("Cool! I like", song, "too.")<span><br/></span>
+print(<span>"What is your favorite song?"</span>)
+song = <span>input</span>()
+print(<span>"Cool! I like"</span>, song, <span>"too."</span>)
+</code></p></li>
+<li>The modified program reads two lines of input: <code>name</code> and <code>song</code>. Add your favorite song to the Input box below your name, and run the program again.</li>
+</ul>
+<p>The next section of the book will explain how <code>print()</code> and <code><span>input</span>()</code> work. Feel free to experiment with this code until you are ready to move on.</p>
+<div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/1-1-background">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_02_01_Favorite-song.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+
+  </div>
+  
+
+<div><h2><span>1.2</span>
+<span> </span>
+<span>Input/output</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Display output using the <code>print()</code> function.</li>
+    <li>Obtain user input using the <code><span>input</span>()</code> function.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Basic output</h3>
+    <p>The <span><code>print()</code></span> function displays output to the user. <span>Output</span> is the information or result produced by a program. The <code>sep</code> and <code>end</code> options can be used to customize the output. Table 1.1 shows examples of <code>sep</code> and <code>end</code>.</p>
+    <p>Multiple values, separated by commas, can be printed in the same statement. By default, each value is separated by a space character in the output. The <code>sep</code> option can be used to change this behavior.</p>
+    <p>By default, the <code>print()</code> function adds a newline character at the end of the output. A <span>newline</span> character tells the display to move to the next line. The <code>end</code> option can be used to continue printing on the same line.</p>
+    <div><table><thead>
+    <tr>
+    <th>Code</th>
+    <th>Output</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code>print(<span>"Today is Monday."</span>)</code><span><br/></span>
+    <code>print(<span>"I like string beans."</span>)</code></p></td>
+    <td><p><code>Today <span>is</span> Monday.</code><span><br/></span>
+    <code>I like string beans.</code></p></td>
+    </tr>
+    <tr>
+    <td><p><code>print(<span>"Today"</span>, <span>"is"</span>, <span>"Monday"</span>)</code><span><br/></span>
+    <code>print(<span>"Today"</span>, <span>"is"</span>, <span>"Monday"</span>, sep=<span>"..."</span>)</code></p></td>
+    <td><p><code>Today <span>is</span> Monday</code><span><br/></span>
+    <code>Today...<span>is</span>...Monday</code></p></td>
+    </tr>
+    <tr>
+    <td><p><code>print(<span>"Today is Monday, "</span>, end=<span>""</span>)</code><span><br/></span>
+    <code>print(<span>"I like string beans."</span>)</code></p></td>
+    <td><p><code>Today <span>is</span> Monday, I like string beans.</code></p></td>
+    </tr>
+    <tr>
+    <td><p><code>print(<span>"Today"</span>, <span>"is"</span>, <span>"Monday"</span>, sep=<span>"? "</span>, end=<span>"!!"</span>)</code><span><br/></span>
+    <code>print(<span>"I like string beans."</span>)</code></p></td>
+    <td><p><code>Today? is? Monday!!I like string beans.</code></p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>1.1</span>
+  <span> </span>
+<span>Example uses of <pre>print()</pre>.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Displaying output to the user</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/displaying-output">1 3 1  Displaying output to the user</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>The print() function</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which line of code prints <code>Hello world!</code> as one line of output?</div>
+  <ol>
+            <li>
+                <div><code>print(Hello world!)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"Hello"</span>, <span>"world"</span>, <span>"!"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"Hello world!"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which lines of code prints <code>Hello world!</code> as one line of output?</div>
+  <ol>
+            <li>
+                <div><pre>print(<span>"Hello"</span>)
+print(<span>" world!"</span>)
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>print(<span>"Hello"</span>)
+print(<span>" world!"</span>, end=<span>""</span>)
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>print(<span>"Hello"</span>, end=<span>""</span>)
+print(<span>" world!"</span>)
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What output is produced by the following statement?<br/>
+<pre>print(<span>"555"</span>, <span>"0123"</span>, sep=<span>"-"</span>)</pre>
+
+</div>
+  <ol>
+            <li>
+                <div><code><span>555</span> 0123</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5550123</span>-</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>555</span>-0123</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Do spaces really matter?</span>
+</h3></header><section>
+<div>
+    <p>Spaces and newline characters are not inherently important. However, learning to be precise is an essential skill for programming. Noticing little details, like how words are separated and how lines end, helps new programmers become better.</p>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Basic input</h3>
+    <p>Computer programs often receive input from the user. <span>Input</span> is what a user enters into a program. An input statement, <code>variable = <span>input</span>(<span>"prompt"</span>)</code>, has three parts:</p>
+    <ol>
+    <li>A <span>variable</span> refers to a value stored in memory. In the statement above, <em>variable</em> can be replaced with any name the programmer chooses.</li>
+    <li>The <span>input()</span> function reads one line of input from the user. A function is a named, reusable block of code that performs a task when called. The input is stored in the computer's memory and can be accessed later using the variable.</li>
+    <li>A <span>prompt</span> is a short message that indicates the program is waiting for input. In the statement above, <em>"prompt"</em> can be omitted or replaced with any message.</li>
+    </ol>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Obtaining input from the user</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/obtaining-input">Displaying output to the user; ch 1, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>The input() function</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which line of code correctly obtains and stores user input?</div>
+  <ol>
+            <li>
+                <div><code><span>input</span>()</code></div>
+                
+            </li>
+            <li>
+                <div><code>today_is = <span>input</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>today_is = <span>input</span>()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Someone named Sophia enters their name when prompted with
+<pre>print(<span>"Please enter your name: "</span>)
+name = <span>input</span>()
+</pre>
+
+What is displayed by <code>print(<span>"You entered:"</span>, name)</code>?</div>
+  <ol>
+            <li>
+                <div><code>You entered: name</code></div>
+                
+            </li>
+            <li>
+                <div><code>You entered: Sophia</code></div>
+                
+            </li>
+            <li>
+                <div><code>You entered:, Sophia</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output if the user enters "six" as the input?
+<pre>print(<span>"Please enter a number: "</span>)
+number = <span>input</span>()
+print(<span>"Value ="</span>, number)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Value = six</code></div>
+                
+            </li>
+            <li>
+                <div><code>Value = <span>6</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Value = number</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+ 
+    
+ 
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Frost poem</span>
+</h4>
+    <p>Write a program that uses multiple <code>print()</code> statements to output the following poem by <a href="https://openstax.org/r/100robertfrost">Robert Frost</a>. Each <code>print()</code> statement should correspond to one line of output.</p>
+    <p><em>Tip:</em> You don't need to write the entire program all at once. Try writing the first <code>print()</code> statement, and then click the Run button. Then write the next <code>print()</code> statement, and click the Run button again. Continue writing and testing the code incrementally until you finish the program.</p>
+    <pre>    I shall be telling this with a sigh
+    Somewhere ages and ages hence:
+    Two roads diverged in a wood, and I--
+    I took the one less traveled by,
+    And that has made all the difference.</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/1-2-input-output">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_03_02_Frost-poem.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Name and likes</span>
+</h4>
+    <p>Write a program that asks the following two questions (example input in bold):</p>
+    <pre>    What is your name? <strong>Shakira</strong>
+    What do you like? <strong>singing</strong></pre>
+    <p>Output a blank line after reading the input. Then output the following message based on the input:</p>
+    <pre>    <strong>Shakira</strong> likes <strong>singing</strong></pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/1-2-input-output">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_03_03_Name-likes.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>1.3</span>
+<span> </span>
+<span>Variables</span>
+</h2>
+
+<section><h3>Learning objectives</h3>
+<p>By the end of this section you should be able to</p>
+<ul>
+<li>Assign variables and print variables.</li>
+<li>Explain rules for naming variables.</li>
+</ul>
+</section>
+
+<section><h3>Assignment statement</h3>
+<p>Variables allow programs to refer to values using names rather than memory locations. Ex: <code>age</code> refers to a person's age, and <code>birth</code> refers to a person's date of birth.</p>
+<p>A statement can set a variable to a value using the <span>assignment operator</span> (<span>=</span>). Note that this is different from the equal sign of mathematics. Ex: <code>age = <span>6</span></code> or <code>birth = <span>"May 15"</span></code>. The left side of the assignment statement is a variable, and the right side is the value the variable is assigned. </p>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Assigning and using variables</span>
+</h4>
+<p><a href="https://www.openstax.org/r/using-variables">Assigning and using variables; ch 1, video 5</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Assigning and using variables</span>
+</h4>
+<!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which line of code correctly retrieves the value of the variable, <code>city</code>, after the following assignment?<br/>
+<pre>city = <span>"Chicago"</span></pre></div>
+  <ol>
+            <li>
+                <div><code>print(<span>"In which city do you live?"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>city = <span>"London"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"The city where you live is"</span>, city)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which program stores and retrieves a variable correctly?</div>
+  <ol>
+            <li>
+                <div><pre>print(<span>"Total ="</span>, total)
+total = <span>6</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>total = <span>6</span>
+print(<span>"Total ="</span>, total)
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>print(<span>"Total ="</span>, total)
+total = <span>input</span>()
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which is the assignment operator?</div>
+  <ol>
+            <li>
+                <div><code>:</code></div>
+                
+            </li>
+            <li>
+                <div><code>==</code></div>
+                
+            </li>
+            <li>
+                <div><code>=</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a valid assignment?</div>
+  <ol>
+            <li>
+                <div><code>temperature = <span>98.5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>98.5</span> = temperature</code></div>
+                
+            </li>
+            <li>
+                <div><code>temperature - <span>23.2</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<section><h3>Variable naming rules</h3>
+<p>A variable name can consist of letters, digits, and underscores and be of any length. The name cannot start with a digit. Ex: <code>101class</code> is invalid. Also, letter case matters. Ex: <code>Total</code> is different from <code>total</code>. Python's style guide recommends writing variable names in <span>snake case</span>, which is all lowercase with underscores in between each word, such as <code>first_name</code> or <code>total_price</code>.</p>
+<p>A name should be short and descriptive, so words are preferred over single characters in programs for readability. Ex: A variable named <code>count</code> indicates the variable's purpose better than a variable named <code>c</code>.</p>
+<p>Python has reserved words, known as <span>keywords</span>, which have special functions and cannot be used as names for variables (or other objects).</p>
+<div><table><tbody>
+    <tr>
+    <td><pre><span>False</span></pre></td>
+    <td><pre><span>await</span></pre></td>
+    <td><pre><span>else</span></pre></td>
+    <td><pre><span>import</span></pre></td>
+    <td><pre><span>pass</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>None</span></pre></td>
+    <td><pre><span>break</span></pre></td>
+    <td><pre><span>except</span></pre></td>
+    <td><pre><span>in</span></pre></td>
+    <td><pre><span>raise</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>True</span></pre></td>
+    <td><pre><span><span>class</span></span></pre></td>
+    <td><pre><span>finally</span></pre></td>
+    <td><pre><span>is</span></pre></td>
+    <td><pre><span>return</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>and</span></pre></td>
+    <td><pre><span>continue</span></pre></td>
+    <td><pre><span>for</span></pre></td>
+    <td><pre><span>lambda</span></pre></td>
+    <td><pre><span>try</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>as</span></pre></td>
+    <td><pre><span><span>def</span></span></pre></td>
+    <td><pre><span>from</span></pre></td>
+    <td><pre><span>nonlocal</span></pre></td>
+    <td><pre><span>while</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre><span>assert</span></pre></td>
+    <td><pre><span>del</span></pre></td>
+    <td><pre><span>global</span></pre></td>
+    <td><pre><span>not</span></pre></td>
+    <td><pre><span>with</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre>asynch</pre></td>
+    <td><pre><span>elif</span></pre></td>
+    <td><pre><span>if</span></pre></td>
+    <td><pre><span>or</span></pre></td>
+    <td><pre><span>yield</span></pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>1.2</span>
+  <span> </span>
+<span>Keywords</span>
+
+  <span> </span>
+</div>
+</div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Valid variable names</span>
+</h4>
+<div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which can be used as a variable name?</div>
+  <ol>
+            <li>
+                <div>median</div>
+                
+            </li>
+            <li>
+                <div>class</div>
+                
+            </li>
+            <li>
+                <div>import</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Why is the name, <code>2nd_input</code>, not a valid variable name?</div>
+  <ol>
+            <li>
+                <div>contains an underscore</div>
+                
+            </li>
+            <li>
+                <div>starts with a digit</div>
+                
+            </li>
+            <li>
+                <div>is a keyword</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Which would be a good name for a variable storing a zip code?</div>
+  <ol>
+            <li>
+                <div><code>z</code></div>
+                
+            </li>
+            <li>
+                <div><code>var_2</code></div>
+                
+            </li>
+            <li>
+                <div><code>zip_code</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Given the variable name, <code>DogBreed</code>, which improvement conforms to Python's style guide?</div>
+  <ol>
+            <li>
+                <div><code>dog_breed</code></div>
+                
+            </li>
+            <li>
+                <div><code>dogBreed</code></div>
+                
+            </li>
+            <li>
+                <div><code>dog-breed</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Final score</span>
+</h4>
+<p>Write a Python computer program that:
+</p><ul>
+<li>Creates a variable, <code>team1</code>, assigned with the value <code><span>"Liverpool"</span></code>.</li>
+<li>Creates a variable, <code>team2</code>, assigned with the value <code><span>"Chelsea"</span></code>.</li>
+<li>Creates a variable <code>score1</code>, assigned with the value <code><span>4</span></code>.</li>
+<li>Creates a variable, <code>score2</code>, assigned with the value <code><span>3</span></code>.</li>
+<li>Prints <code>team1</code>, <code><span>"versus"</span></code>, and <code>team2</code> as a single line of output.</li>
+<li>Prints <code><span>"Final score: "</span></code>, <code>score1</code>, <code><span>"to"</span></code>, <code>score2</code> as a single line of output.</li>
+</ul>
+<div>
+<div><a href="http://openstax.org/books/introduction-python-programming/pages/1-3-variables">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_04_04_Final-score.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+
+  </div>
+  
+
+<div><h2><span>1.4</span>
+<span> </span>
+<span>String basics</span>
+</h2>
+
+<section><h3>Learning objectives</h3>
+<p>By the end of this section you should be able to</p>
+<ul>
+<li>Use the built-in <code><span>len</span>()</code> function to get a string's length.</li>
+<li>Concatenate string literals and variables using the + operator.</li>
+
+</ul>
+</section>
+
+<section><h3>Quote marks</h3>
+<p>A string is a sequence of characters enclosed by matching single (') or double (") quotes. Ex: <code><span>"Happy birthday!"</span></code> and <code><span>'21'</span></code> are both strings.</p>
+<p>To include a single quote (') in a string, enclose the string with matching double quotes ("). Ex: <code><span>"Won't this work?"</span></code> To include a double quote ("), enclose the string with matching single quotes ('). Ex: <code><span>'They said "Try it!", so I did'</span></code>.</p>
+<div><table><thead>
+<tr>
+<th>Valid string</th>
+<th>Invalid string</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><pre><span>"17"</span> <span>or</span> <span>'17'</span></pre></td>
+<td><pre><span>17</span></pre></td>
+</tr>
+<tr>
+<td><pre><span>"seventeen"</span> <span>or</span> <span>'seventeen'</span></pre></td>
+<td><pre>seventeen</pre></td>
+</tr>
+<tr>
+<td><pre><span>"Where?"</span> <span>or</span> <span>'Where?'</span></pre></td>
+<td><pre><span>"Where?'</span></pre></td>
+</tr>
+<tr>
+<td><pre><span>"I hope you aren't sad."</span></pre></td>
+<td><pre><span>'I hope you aren'</span>t sad.<span>'</span></pre></td>
+</tr>
+<tr>
+<td><pre><span>'The teacher said "Correct!" '</span></pre></td>
+<td><pre><span>"The teacher said "</span>Correct!<span>" "</span></pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>1.3</span>
+  <span> </span>
+<span>Rules for strings.</span>
+
+  <span> </span>
+</div>
+</div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Valid and invalid strings</span>
+</h4>
+<div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is a string?</div>
+  <ol>
+            <li>
+                <div><code>Hello!</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>29</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"7 days"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which line of code assigns a string to the variable <code>email?</code></div>
+  <ol>
+            <li>
+                <div><code><span>"fred78@gmail.com"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"email = fred78@gmail.com"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>email = <span>"fred78@gmail.com"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a <span>valid</span> string?</div>
+  <ol>
+            <li>
+                <div><code>I know yo<span>u'll answer correctly!</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>'I know you'</span>ll answer correctly!<span>'</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"I know you'll answer correctly!"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which is a valid string?</div>
+  <ol>
+            <li>
+                <div><code>You say <span>"Please"</span> to be polite</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"You say "</span>Please<span>" to be polite"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>'You say "Please" to be polite'</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<section><h3>len() function</h3>
+  <p>A common operation on a string object is to get the string length, or the number of characters in the string. The <span>len()</span> function, when called on a string value, returns the string length.</p>
+  
+  <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using len() to get the length of a string</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/length-of-string">Using len() to get the length of a string; ch 1, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Applying len() function to string values</span>
+</h4>
+    <div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the return value for <code><span>len</span>(<span>"Hi Ali"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>6</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the length of an empty string variable <code>(<span>""</span>)</code>?</div>
+  <ol>
+            <li>
+                <div>undefined</div>
+                
+            </li>
+            <li>
+                <div>0</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>number = <span>"12"</span>
+number_of_digits = <span>len</span>(number)
+print(<span>"Number"</span>, number, <span>"has"</span>, number_of_digits, <span>"digits."</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>Number <span>12</span> has <span>12</span> digits.</code></div>
+                
+            </li>
+            <li>
+                <div><code>Number <span>12</span> has <span>2</span> digits.</code></div>
+                
+            </li>
+            <li>
+                <div><code>Number <span>12</span> has number_of_digits digits.</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<section><h3>Concatenation</h3>
+<p>Concatenation is an operation that combines two or more strings sequentially with the concatenation operator (+). Ex: <code><span>"A"</span></code> + <code><span>"part"</span></code> produces the string <code><span>"Apart"</span></code>.</p>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Concatenating multiple strings</span>
+</h4>
+<p><a href="https://www.openstax.org/r/concatenating-strings">Concatenating multiple strings; ch 1, video 7</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>String concatenation</span>
+</h4>
+<div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Which produces the string <code><span>"10"</span></code>?</div>
+  <ol>
+            <li>
+                <div><code><span>1</span> + <span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"1 + 0"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"1"</span> + <span>"0"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Which produces the string <code>"Awake"?</code></div>
+  <ol>
+            <li>
+                <div><code><span>"wake"</span> + <span>"A"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"A + wake"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"A"</span> + <span>"wake"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>10<span>. </span>
+
+<div>
+  
+  
+  <div>A user enters <code><span>"red"</span></code> after the following line of code.
+<pre>color = <span>input</span>(<span>"What is your favorite color?"</span>)</pre>
+Which produces the output <code><span>"Your favorite color is red!"</span></code>?</div>
+  <ol>
+            <li>
+                <div><code>print(<span>"Your favorite color is "</span> + color + !)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"Your favorite color is "</span> + <span>"color"</span> + <span>"!"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"Your favorite color is "</span> + color + <span>"!"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>11<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following assigns <code><span>"one-sided"</span></code> to the variable <code>holiday</code>?</div>
+  <ol>
+            <li>
+                <div><code>holiday = <span>"one"</span> + <span>"sided"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>holiday = one-sided</code></div>
+                
+            </li>
+            <li>
+                <div><code>holiday = <span>"one-"</span> + <span>"sided"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Name length</span>
+</h4>
+  <p>Write a program that asks the user to input their first and last name separately. Use the following prompts (example input in bold):</p>
+  <pre>  What is your first name? Alan
+  What is your last name? Turing</pre> 
+  <p>The program should then output the length of each name. Based on the example input above, the output would be:  </p> 
+  <pre>  Your first name is 4 letters long
+  Your last name is 6 letters long</pre> 
+  <div>
+  <div><a href="http://openstax.org/books/introduction-python-programming/pages/1-4-string-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_05_06_Name-length.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+  </div>
+  </div></section></div>
+
+
+
+
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Punctuation</span>
+</h4>
+<p>Write a Python computer program that:
+</p><ul>
+<li>Assigns the string <code><span>"Freda"</span></code> to a variable, <code>name</code>.</li>
+<li>Assigns the string <code><span>"happy"</span></code> to a variable, <code>feel</code>.</li>
+<li>Prints the string <code><span>"Hi Freda!"</span></code> with a single <code>print()</code> function using the variable <code>name</code>.</li>
+<li>Prints the string <code><span>"I'm glad you feel happy."</span></code> with a single <code>print()</code> function using the variable <code>feel</code>.</li>
+</ul>
+<div>
+<div><a href="http://openstax.org/books/introduction-python-programming/pages/1-4-string-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_05_05_Punctuation.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+
+
+
+
+
+  </div>
+  
+
+<div><h2><span>1.5</span>
+<span> </span>
+<span>Number basics</span>
+</h2>
+
+<section><h3>Learning objectives</h3>
+<p>By the end of this section you should be able to</p>
+<ul>
+<li>Use arithmetic operators to perform calculations.</li>
+<li>Explain the precedence of arithmetic operators.</li>
+</ul>
+</section>
+
+<section><h3>Numeric data types</h3>
+<p>Python supports two basic number formats, integer and floating-point. An integer represents a whole number, and a floating-point format represents a decimal number. The format a language uses to represent data is called a <span>data type</span>. In addition to integer and floating-point types, programming languages typically have a string type for representing text.</p>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Integer and floating-point</span>
+</h4>
+<p><a href="https://www.openstax.org/r/integer-and-floating-point">Integer and floating point; ch 1, video 8</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Integers, floats, and strings</span>
+</h4>
+<p>Assume that <code>x = <span>1</span></code>, <code>y = <span>2.0</span></code>, and <code>s = <span>"32"</span></code>.</p>
+<div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>print(x, <span>type</span>(x))</pre></div>
+  <ol>
+            <li>
+                <div><code><span>1</span> <span>'int'</span></code>.</div>
+                
+            </li>
+            <li>
+                <div><code><span>1.0</span> &lt;<span><span>class</span> '<span>float</span>'&gt;</span></code>.</div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span> &lt;<span><span>class</span> '<span>int</span>'&gt;</span></code>.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>print(y, <span>type</span>(y))</pre></div>
+  <ol>
+            <li>
+                <div><code><span>2.0</span> &lt;<span><span>class</span> '<span>int</span>'&gt;</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2.0</span> &lt;<span><span>class</span> '<span>float</span>'&gt;</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span> &lt;<span><span>class</span> '<span>int</span>'&gt;</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the type of the following value?
+<pre><span>"12.0"</span></pre></div>
+  <ol>
+            <li>
+                <div><code>string</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>int</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>float</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<section><h3>Basic arithmetic</h3>
+<p><span>Arithmetic operators</span> are used to perform mathematical operations like addition, subtraction, multiplication, and division.</p>
+<p>Four basic arithmetic operators exist in Python:
+</p><ol>
+<li>Addition (+)</li>
+<li>Subtraction (-)</li>
+<li>Multiplication (*)</li>
+<li>Division (/)</li>
+</ol>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Examples of arithmetic operators</span>
+</h4>
+<p><a href="https://www.openstax.org/r/arithmetic-operators">Examples of arithmetic operators; ch 1, video 9</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Applying arithmetic operators</span>
+</h4>
+<p>Assume that <code>x = <span>7</span></code>, <code>y = <span>20</span></code>, and <code>z = <span>2</span></code>.</p>
+<div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following lines of code, what is the output of the code?
+<pre>c = <span>0</span>
+c = x - z
+c = c + <span>1</span>
+print(c) </pre></div>
+  <ol>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>6</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code>a</code>?
+<pre>a = <span>3.5</span> - <span>1.5</span></pre></div>
+  <ol>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2.0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2.5</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(x / z)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3.0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3.5</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(y / z)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>10</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>10.0</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of <code>print(z * <span>1.5</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>3.0</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<section><h3>Operator precedence</h3>
+<p>When a calculation has multiple operators, each operator is evaluated in order of <span>precedence</span>. Ex: <code><span>1</span> + <span>2</span> * <span>3</span></code> is <code><span>7</span></code> because multiplication takes precedence over addition. However, <code>(<span>1</span> + <span>2</span>) * <span>3</span></code> is <code><span>9</span></code> because parentheses take precedence over multiplication.</p>
+<div><table><thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><p><code>()</code></p></td>
+<td>Parentheses</td>
+<td><p><code>(<span>1</span> + <span>2</span>) * <span>3</span></code></p></td>
+<td><p><code><span>9</span></code></p></td>
+</tr>
+<tr>
+<td><p><code>**</code></p></td>
+<td>Exponentiation</td>
+<td><p><code><span>2</span> ** <span>4</span></code></p></td>
+<td><p><code><span>16</span></code></p></td>
+</tr>
+<tr>
+<td><p><code>+</code>, <code>-</code></p></td>
+<td>Positive, negative</td>
+<td><p><code>-math.pi</code></p></td>
+<td><p><code>-<span>3.14159</span></code></p></td>
+</tr>
+<tr>
+<td><p><code>*</code>, <code>/</code></p></td>
+<td>Multiplication, division</td>
+<td><p><code><span>2</span> * <span>3</span></code></p></td>
+<td><p><code><span>6</span></code></p></td>
+</tr>
+<tr>
+<td><p><code>+</code>, <code>-</code></p></td>
+<td>Addition, subtraction</td>
+<td><p><code><span>1</span> + <span>2</span></code></p></td>
+<td><p><code><span>3</span></code></p></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>1.4</span>
+  <span> </span>
+<span>Operator precedence from highest to lowest.</span>
+
+  <span> </span>
+</div>
+</div>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Order of operations in an arithmetic expression</span>
+</h4>
+<p><a href="https://www.openstax.org/r/order-of-operations">Order of operations in an arithmetic expression; ch 1, video 10</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Multiple arithmetic operators</span>
+</h4>
+<div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code><span>4</span> * <span>3</span> ** <span>2</span> + <span>1</span></code>?</div>
+  <ol>
+            <li>
+                <div><code><span>37</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>40</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>145</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>10<span>. </span>
+
+<div>
+  
+  
+  <div>Which part of <code>(<span>1</span> + <span>3</span>) ** <span>2</span> / <span>4</span></code> evaluates first?</div>
+  <ol>
+            <li>
+                <div><code><span>4</span> ** <span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>1</span> + <span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span> / <span>4</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>11<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code>-<span>4</span> ** <span>2</span></code>?</div>
+  <ol>
+            <li>
+                <div><code>-<span>16</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>16</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>12<span>. </span>
+
+<div>
+  
+  
+  <div>How many operators are in the following statement?
+<pre>result = -<span>2</span> ** <span>3</span></pre>
+</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Values and types</span>
+</h4>
+<p>Write a Python computer program that:
+</p><ol>
+<li>Defines an integer variable named <code><span>'int_a'</span></code> and assigns <code><span>'int_a'</span></code> with the value <code><span>10</span></code>.</li>
+<li>Defines a floating-point variable named <code><span>'float_a'</span></code> and assigns <code><span>'float_a'</span></code> with the value <code><span>10.0</span></code>.</li>
+<li>Defines a string variable named <code><span>'string_a'</span></code> and assigns <code><span>'string_a'</span></code> with the string value <code><span>"10"</span></code>.</li>
+<li>Prints the value of each of the three variables along with their type.</li>
+</ol>
+<div>
+<div><a href="http://openstax.org/books/introduction-python-programming/pages/1-5-number-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_06_07_Values-and-types.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Meters to feet</span>
+</h4>
+<p>Write a Python computer program that:
+</p><ol>
+<li>Assigns the integer value <code><span>10</span></code> to a variable, <code>meters</code>.</li>
+<li>Assigns the floating-point value <code><span>3.28</span></code> to a variable, <code>meter2feet</code>.</li>
+<li>Calculates 10 meters in feet by multiplying <code>meter</code> by <code>meter2feet</code>. Store the result in a variable, <code>feet</code>.</li>
+<li>Prints the content of variable <code>feet</code> in the output.</li>
+</ol>
+<div>
+<div><a href="http://openstax.org/books/introduction-python-programming/pages/1-5-number-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_06_08_Meters-to-feet.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+
+  </div>
+  
+
+<div><h2><span>1.6</span>
+<span> </span>
+<span>Error messages</span>
+</h2>
+
+<section><h3>Learning objectives</h3>
+<p>By the end of this section you should be able to</p>
+<ul>
+<li>Identify the error type and line number in error messages.</li>
+<li>Correct syntax errors, name errors, and indentation errors.</li>
+</ul>
+</section>
+
+<section><h3>How to read errors</h3>
+<p>A natural part of programming is making mistakes. Even experienced programmers make mistakes when writing code. Errors may result when mistakes are made when writing code. The computer requires very specific instructions telling the computer what to do. If the instructions are not clear, then the computer does not know what to do and gives back an error.</p>
+<p>When an error occurs, Python displays a message with the following information:</p>
+<ol>
+<li>The line number of the error.</li>
+<li>The type of error (Ex: <code>SyntaxError</code>).</li>
+<li>Additional details about the error.</li>
+</ol>
+<p>Ex: Typing <code><span>print</span> <span>"Hello!"</span></code> without parentheses is a syntax error. In Python, parentheses are required to use <code><span>print</span></code>. When attempting to run <code><span>print</span> <span>"Hello!"</span></code>, Python displays the following error:</p>
+<pre>Traceback (most recent call last):
+  File "/home/student/Desktop/example.py", line 1
+    print "Hello"
+                ^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print("Hello")?
+</pre>
+<p>The caret character (<code>^</code>) shows where Python found the error. Sometimes the error may be located one or two lines before where the caret symbol is shown because Python may not have discovered the error until then. <span>Traceback</span> is a Python report of the location and type of error. The word traceback suggests a programmer trace back in the code to find the error if the error is not seen right away.</p>
+<p>Learning to read error messages carefully is an important skill. The amount of technical jargon can be overwhelming at first. But this information can be very helpful.</p>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Incorrect variable name</span>
+</h4>
+<p><a href="https://www.openstax.org/r/incorrect-variable-name">Incorrect variable name; ch 1, video 11</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Parts of an error</span>
+</h4>
+<p>Given the following error message:</p>
+<pre>Traceback (most recent call last):
+  File "/home/student/Desktop/example.py", line 2
+    print "test"
+        ^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print("test")?</pre>
+<div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the filename of the program?</div>
+  <ol>
+            <li>
+                <div>Desktop</div>
+                
+            </li>
+            <li>
+                <div>example.py</div>
+                
+            </li>
+            <li>
+                <div>test</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>On which line was the error found?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What type of error was found?</div>
+  <ol>
+            <li>
+                <div>missing parentheses</div>
+                
+            </li>
+            <li>
+                <div><code>SyntaxError</code></div>
+                
+            </li>
+            <li>
+                <div>traceback</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<section><h3>Common types of errors</h3>
+<p>Different types of errors may occur when running Python programs. When an error occurs, knowing the type of error gives insight about how to correct the error. The following table shows examples of mistakes that anyone could make when programming.</p>
+<div><table><thead>
+<tr>
+<th>Mistake</th>
+<th>Error message</th>
+<th>Explanation</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><p><code>print(<span>"Have a nice day!"</span></code></p></td>
+<td><pre>SyntaxError: unexpected EOF <span>while</span> parsing</pre></td>
+<td>The closing parenthesis is missing. Python is surprised to reach the end of file (EOF) before this line is complete.</td>
+</tr>
+<tr>
+<td><p><code>word = <span>input</span>(<span>"Type a word: )</span></code></p></td>
+<td><pre>SyntaxError: EOL <span>while</span> scanning string literal</pre></td>
+<td>The closing quote marks are missing. As a result, the string does not terminate before the end of line (EOL).</td>
+</tr>
+<tr>
+<td><p><code>print("You typed:", w<strong>i</strong>rd)</code></p></td>
+<td><pre>NameError: name <span>'wird'</span> <span>is</span> <span>not</span> defined</pre></td>
+<td><p>The spelling of <code>word</code> is incorrect. The programmer accidentally typed the wrong key.</p></td>
+</tr>
+<tr>
+<td><p><code>print<strong>s</strong>("You typed:", word)</code></p></td>
+<td><pre>NameError: name <span>'prints'</span> <span>is</span> <span>not</span> defined</pre></td>
+<td><p>The spelling of <code><span>print</span></code> is incorrect. The programmer accidentally typed an extra letter.</p></td>
+</tr>
+<tr>
+<td>
+<pre>  print(<span>"Hello"</span>)
+</pre></td>
+<td><pre>IndentationError: unexpected indent</pre></td>
+<td>The programmer accidentally typed a space at the start of the line.</td>
+</tr>
+<tr>
+<td>
+<pre>    print(<span>"Goodbye"</span>)
+</pre></td>
+<td><pre>IndentationError: unexpected indent</pre></td>
+<td>The programmer accidentally pressed the Tab key at the start of the line.</td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>1.5</span>
+  <span> </span>
+<span>Simple mistakes.</span>
+
+  <span> </span>
+</div>
+</div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Types of errors</span>
+</h4>
+<p>For each program below, what type of error will occur?</p>
+<!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div><pre>print(<span>"Breakfast options:"</span>)
+ print(<span>"A. Cereal"</span>)
+ print(<span>"B. Eggs"</span>)
+ print(<span>"C. Yogurt"</span>)
+choice = <span>input</span>(<span>"What would you like? "</span>)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>IndentationError</code></div>
+                
+            </li>
+            <li>
+                <div><code>NameError</code></div>
+                
+            </li>
+            <li>
+                <div><code>SyntaxError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>birth = input("Enter your birth date: )
+print("Happy birthday on ", birth)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>IndentationError</code></div>
+                
+            </li>
+            <li>
+                <div><code>NameError</code></div>
+                
+            </li>
+            <li>
+                <div><code>SyntaxError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>print(<span>"Breakfast options:"</span>)
+print(<span>" A. Cereal"</span>)
+print(<span>" B. Eggs"</span>)
+print(<span>" C. Yogurt"</span>)
+choice = intput(<span>"What would you like? "</span>)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>IndentationError</code></div>
+                
+            </li>
+            <li>
+                <div><code>NameError</code></div>
+                
+            </li>
+            <li>
+                <div><code>SyntaxError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Three errors</span>
+</h4>
+<p>The following program has three errors.</p>
+<ul>
+<li>Run the program to find the first error, and correct the corresponding line of code.</li>
+<li>Then run the program again to find and correct the second error.</li>
+<li>Keep running and correcting the program until no errors are found.</li>
+</ul>
+<div>
+<div><a href="http://openstax.org/books/introduction-python-programming/pages/1-6-error-messages">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_07_09_Three-errors.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Wrong symbols</span>
+</h4>
+<p>This code is based on an earlier example, but the code contains several mistakes.</p>
+<ul>
+<li>One line is missing required punctuation, and another line uses incorrect symbols.</li>
+<li>Run the program to find the first error, and correct the corresponding line of code.</li>
+<li>Keep running and correcting the program until no errors are found.</li>
+</ul>
+<div>
+<div><a href="http://openstax.org/books/introduction-python-programming/pages/1-6-error-messages">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_07_10_Wrong-symbols.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+
+  </div>
+  
+
+<div><h2><span>1.7</span>
+<span> </span>
+<span>Comments</span>
+</h2>
+
+<section><h3>Learning objectives</h3>
+<p>By the end of this section you should be able to</p>
+<ul>
+<li>Write concise, meaningful comments that explain intended functionality of the code.</li>
+<li>Write a docstring (more verbose comment) that describes the program functionality.</li>
+</ul>
+</section>
+
+<section><h3>The hash character</h3>
+<p><span>Comments</span> are short phrases that explain what the code is doing. Ex: Lines 1, 8, and 10 in the following program contain comments. Each comment begins with a hash character (<code><span>#</span></code>). All text from the hash character to the end of the line is ignored when running the program. In contrast, hash characters inside of strings are treated as regular text. Ex: The string <code><span>"Item #1: "</span></code> does not contain a comment.</p>
+<p>When writing comments:</p>
+<ul>
+<li>The <code><span>#</span></code> character should be followed by a single space.
+Ex: <code><span># End of menu</span></code> is easier to read than <code><span>#End of menu</span></code>.</li>
+<li>Comments should explain the purpose of the code, not just repeat the code itself.
+Ex: <code><span># Get the user's preferences</span></code> is more descriptive than <code><span># Input item1 and item2</span></code>.</li>
+</ul>
+<div><header><h3>
+  <span>Example </span>
+  <span>1.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Program with three comments</h4>
+<table><tbody><tr><td><div>1</div></td><td><span># Display the menu options</span></td></tr><tr><td><div>2</div></td><td>print(<span>"Lunch Menu"</span>)</td></tr><tr><td><div>3</div></td><td>print(<span>"----------"</span>)</td></tr><tr><td><div>4</div></td><td>print(<span>"Burrito"</span>)</td></tr><tr><td><div>5</div></td><td>print(<span>"Enchilada"</span>)</td></tr><tr><td><div>6</div></td><td>print(<span>"Taco"</span>)</td></tr><tr><td><div>7</div></td><td>print(<span>"Salad"</span>)</td></tr><tr><td><div>8</div></td><td>print() <span># End of menu</span></td></tr><tr><td><div>9</div></td><td> </td></tr><tr><td><div>10</div></td><td><span># Get the user's preferences</span></td></tr><tr><td><div>11</div></td><td>item1 = <span>input</span>(<span>"Item #1: "</span>)</td></tr><tr><td><div>12</div></td><td>item2 = <span>input</span>(<span>"Item #2: "</span>)</td></tr></tbody></table>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Simple comments</span>
+</h4>
+<div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>The main purpose of writing comments is to <span>_____</span>.</div>
+  <ol>
+            <li>
+                <div>avoid writing syntax errors</div>
+                
+            </li>
+            <li>
+                <div>explain what the code does</div>
+                
+            </li>
+            <li>
+                <div>make the code run faster</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which symbol is used for comments in Python?</div>
+  <ol>
+            <li>
+                <div>#</div>
+                
+            </li>
+            <li>
+                <div>/*</div>
+                
+            </li>
+            <li>
+                <div>//</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which comment is formatted correctly?</div>
+  <ol>
+            <li>
+                <div>0 spaces:<br/>
+<code><span>#Get the user input</span></code>
+</div>
+                
+            </li>
+            <li>
+                <div>1 space:<br/>
+<code><span># Get the user input</span></code></div>
+                
+            </li>
+            <li>
+                <div>2 spaces:<br/>
+<code><span>#  Get the user input</span></code>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<section><h3>Code quality</h3>
+<p>The example program above had two parts: (1) display the menu options, and (2) get the user's preferences. Together, the blank lines and comments show the overall structure of the program.</p>
+<p>Programmers spend more time reading code than writing code. Therefore, making code easier for others to read and understand is important. Two ways to improve code quality include:</p>
+<ul>
+<li>Separate each part (lines that have a similar purpose) with a blank line.</li>
+<li>Write a comment before each part. Not every line needs a comment.</li>
+</ul>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Comments in a program</span>
+</h4>
+<p><a href="https://www.openstax.org/r/comments">Comments in a program; ch 1, video 12</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Code quality</span>
+</h4>
+<div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which comment is most useful for the following code?
+<pre>print(<span>"You said:"</span>, adj1 + <span>" "</span> + noun1)</pre>
+</div>
+  <ol>
+            <li>
+                <div><code><span># Append adj1 and noun1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span># Print out a bunch of stuff</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span># Show the resulting phrase</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Where should a blank line be inserted?
+<table><tbody><tr><td><div>1</div></td><td>name = <span>input</span>(<span>"Whose birthday is today? "</span>)</td></tr><tr><td><div>2</div></td><td>print(<span>"Happy birthday to"</span>, name)</td></tr><tr><td><div>3</div></td><td>print(<span>"Everyone cheer for"</span>, name)</td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>After line 1</div>
+                
+            </li>
+            <li>
+                <div>After line 2</div>
+                
+            </li>
+            <li>
+                <div>After line 3</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>To temporarily prevent a line from being run, one might . . . </div>
+  <ol>
+            <li>
+                <div>introduce a syntax error in the line.</div>
+                
+            </li>
+            <li>
+                <div>remove the line from the program.</div>
+                
+            </li>
+            <li>
+                <div>insert a # at the beginning of the line.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+<section><h3>Documentation</h3>
+<p>Python programs may optionally begin with a string known as a docstring. A <span>docstring</span> is documentation written for others who will use the program but not necessarily read the source code. Most of the official documentation at <a href="https://openstax.org/r/100docstrings">docs.python.org</a> is generated from docstrings.</p>
+<p>Documentation can be long, so docstrings are generally written as multi-line strings <code>(<span>""")</span></code>. Common elements of a docstring include a one-line summary, a blank line, and a longer description.</p>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Vacations docstring</span>
+</h4>
+<p><a href="https://www.openstax.org/r/docstring">Vacations docstring; ch 1, video 13</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Documentation</span>
+</h4>
+<div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>The main purpose of writing docstrings is to . . . </div>
+  <ol>
+            <li>
+                <div>summarize the program's purpose or usage.</div>
+                
+            </li>
+            <li>
+                <div>explain how each part of the code works.</div>
+                
+            </li>
+            <li>
+                <div>maintain a list of ideas for new features.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is NOT a docstring?</div>
+  <ol>
+            <li>
+                <div><pre><span>"""Vacations Madlib."""</span></pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>"""Vacations Madlib.
+This program asks the user for two adjectives
+and two nouns, which are then used to print
+a funny story about a vacation.
+"""</span></pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span># Vacations Madlib.</span>
+<span>#</span>
+<span># This program asks the user for two adjectives</span>
+<span># and two nouns, which are then used to print</span>
+<span># a funny story about a vacation.</span></pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Which docstring is most useful for this program?</div>
+  <ol>
+            <li>
+                <div><pre><span>"""Vacations Madlib."""</span></pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>"""Vacations Madlib. 
+
+This program asks the user for two adjectives
+and two nouns, which are then used to print
+a funny story about a vacation.
+"""</span></pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span>"""Vacations Madlib.
+
+This program asks the user for two adjectives
+and two nouns, which are then used to print
+a funny story about a vacation. The code uses
+four variables to store the user input: two for
+the adjectives, and two for the nouns. The
+output is displayed on seven lines, beginning
+with a blank line after the input.
+"""</span></pre>
+</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Whose birthday</span>
+</h4>
+<p>Add two comments to the following program: one for the input, and one for the output. Separate the input and output with a blank line. Then, compare your comments with the sample solution, and ask yourself the following questions:</p>
+<ul>
+<li>Are your comments longer or shorter? Why?</li>
+<li>Is the formatting of your comments correct?</li>
+</ul>
+<div>
+<div><a href="http://openstax.org/books/introduction-python-programming/pages/1-7-comments">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_08_11_Whose-birthday.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+<div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Gravity calculation</span>
+</h4>
+<p>Write a docstring for the following program. The first line of the docstring should explain, in one short sentence, what the program is. The second line of the docstring should be blank. The third and subsequent lines should include a longer explanation of what the program does. At the end of the docstring, add a line that says <code><span>"Author: "</span></code> followed by your name.</p>
+<div>
+<div><a href="http://openstax.org/books/introduction-python-programming/pages/1-7-comments">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_08_12_Gravity-calculation.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+
+  </div>
+  
+
+<div><h2><span>1.8</span>
+<span> </span>
+<span>Why Python?</span>
+</h2>
+
+<section><h3>Learning objectives</h3>
+<p>By the end of this section you should be able to</p>
+<ul>
+<li>Name two historical facts about how Python was first created.</li>
+<li>Describe two ways Python is considered a popular language.</li>
+</ul>
+</section>
+
+<section><h3>Historical background</h3>
+<p>Python has an interesting history. In 1982, <a href="https://openstax.org/r/100vanRossum">Guido van Rossum</a>, the creator of Python, started working at <a href="https://openstax.org/r/100CWI">CWI</a>, a Dutch national research institute. He joined a team that was designing a new programming language, named ABC, for teaching and prototyping. ABC's simplicity was ideal for beginners, but the language lacked features required to write advanced programs.</p>
+<p>Several years later, van Rossum joined a different team at CWI working on an operating system. The team needed an easier way to write programs for monitoring computers and analyzing data. Languages common in the 1980's were (and still are) difficult to use for these kinds of programs. van Rossum envisioned a new language that would have a simple syntax, like ABC, but also provide advanced features that professionals would need.</p>
+<p>At first, van Rossum started working on this new language as a hobby during his free time. He named the language Python because he was a fan of the British comedy group <a href="https://openstax.org/r/100MontyPython">Monty Python</a>. Over the next year, he and his colleagues successfully used Python many times for real work. van Rossum eventually decided to share Python with the broader programming community online. He freely shared Python's entire source code so that anyone could write and run Python programs.</p>
+<p>Python's first release, known as Version 0.9.0, appeared in 1991, about six years after C++ and four years before Java. van Rossum's decisions to make the language simple yet advanced, suitable for everyday tasks, and freely available online contributed to Python's long-term success.</p>
+<div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Key decisions</span>
+</h4>
+<p><a href="https://www.openstax.org/r/key-decisions">Key decisions; ch 1, video 14</a></p>
+</div></section></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Python history</span>
+</h4>
+<div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>The Python programming language was named after a _____.</div>
+  <ol>
+            <li>
+                <div>British comedy group</div>
+                
+            </li>
+            <li>
+                <div>Dutch programmer</div>
+                
+            </li>
+            <li>
+                <div>non-venomous snake</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which programming language came first?</div>
+  <ol>
+            <li>
+                <div>Java</div>
+                
+            </li>
+            <li>
+                <div>Python</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which sentence best describes the beginning of Python?</div>
+  <ol>
+            <li>
+                <div>CWI hired Guido van Rossum to design a new programming language to compete with C++.</div>
+                
+            </li>
+            <li>
+                <div>Python started out as a hobby and became open source after several years of development.</div>
+                
+            </li>
+            <li>
+                <div>van Rossum posted Python's source code online after working on the language for one year.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+<div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+<p>For more details about Python's history, see "<a href="https://openstax.org/r/100history">A brief history of Python</a>" by Vasilisa Sheromova, and "<a href="https://openstax.org/r/100sheromova">History and Philosophy of Python</a>" by Bernd Klein.</p>
+</div></section></div>
+</section>
+
+<section><h3>Popularity of Python</h3>
+<p>Over the years, Python has become a nonprofit organization with a thriving community. Millions of programmers around the world use Python for all kinds of interesting projects. Hundreds of thousands of Python libraries have been released as open source software. The Python community is very active and supportive online, answering questions and sharing code.</p>
+<p>One way to see Python's popularity is the <a href="https://openstax.org/r/100TIOBE">TIOBE index</a>. TIOBE is a Dutch company that provides products and services for measuring software code quality. Since 2001, TIOBE has tracked the popularity of programming languages and posted the results online. Figure 1.2 shows the TIOBE index over time for five of the most popular languages.</p>
+<p>The TIOBE index is based on the number of search engine results for each language. The percentage refers to how many results belong to that language. Python has been among the top 10 languages every year since 2004. In October 2021, Python became the #1 language on the TIOBE index. No other language but C and Java had been #1 for the previous 20 years.</p>
+<p>Another way to see Python's popularity is to analyze how frequently Python is discussed online. <a href="https://openstax.org/r/100overflow">Stack Overflow</a> is a question-and-answer website for programmers. Figure 1.3 shows the number of questions asked each month that were tagged with Python, JavaScript, and so forth. In recent years, Python has become the most asked about language in programming forums.</p>
+<div><figure>
+<span>
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/64e95ceed56e0ed5efc44ed23772f6207bc20ebf" alt="Scatterplot with five lines representing the popularity of Python, JavaScript, Java, C++, and C. The x-axis spans the years 2016 to 2023. The y-axis ranges from 0% to 20% and represents the percentage of search engine results. The line for JavaScript is mostly flat and hovers around 2% to 4%. The line for C++ is also relatively flat and ranges from 4% to 8% until 2022, when C++ increases to 14% by 2023. The line for C starts around 12%, drops to 8% in mid 2017, rises back to 17% in 2021, but then falls to 12% by 2022. The line for Java starts at 21% in 2016, falls to 12% by 2018, remains on top until mid 2020, and then falls to 12%. The line for Python hovers around 4% from 2016 to 2018, but then steadily increases to 16% by 2022." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>
+  <span>Figure </span>
+<span>1.2</span>
+
+
+
+  <span> </span>
+  <span><strong>TIOBE programming community index</strong>. Source: <a href="https://www.tiobe.com/tiobe-index/">www.tiobe.com</a></span>
+</figcaption></figure></div>
+<div><figure>
+<span>
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b8f304e949700c31c5d2ecefa52c7da99e68389d" alt="Scatterplot with five lines representing the popularity of Python, JavaScript, Java, C++, and C. The x-axis spans the years 2016 to 2023. The y-axis ranges from 0% to 20% and represents the percentage of questions asked. C and C++ are on bottom, hovering around 2% and 4% respectively. Java starts around 8% but steadily decreases to about 5% in 2023. JavaScript hovers between 12% and 8% and is the top language until Python crosses in 2018. Python starts at 7%, climbs steadily to 17% in 2022, and tapers off at 14% in 2023." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>
+  <span>Figure </span>
+<span>1.3</span>
+
+
+
+  <span> </span>
+  <span><strong>Stack Overflow questions per month</strong>. Source: <a href="https://data.stackexchange.com/">data.stackexchange.com</a></span>
+</figcaption></figure></div>
+<div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Python popularity</span>
+</h4>
+<div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>According to the TIOBE Index, which two languages were most popular from 2001 to 2021?</div>
+  <ol>
+            <li>
+                <div>C and C++</div>
+                
+            </li>
+            <li>
+                <div>Java and C</div>
+                
+            </li>
+            <li>
+                <div>Python and JavaScript</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>In what year did Python become the most asked about language on Stack Overflow?</div>
+  <ol>
+            <li>
+                <div>2018</div>
+                
+            </li>
+            <li>
+                <div>2019</div>
+                
+            </li>
+            <li>
+                <div>2020</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>How long has TIOBE been tracking programming language popularity?</div>
+  <ol>
+            <li>
+                <div>since 1991</div>
+                
+            </li>
+            <li>
+                <div>since 2001</div>
+                
+            </li>
+            <li>
+                <div>since 2015</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+</section>
+
+
+
+
+  </div>
+  
+
+<div><h2><span>1.9</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <section><h3><!-- no-selfclose --></h3>
+      <p>This chapter introduced the basics of programming in Python, including:</p>
+      <ul>
+      <li><code>print()</code> and <code><span>input</span>()</code>.</li>
+      <li>Variables and assignment.</li>
+      <li>Strings, integers, and floats.</li>
+      <li>Arithmetic, concatenation.</li>
+      <li>Common error messages.</li>
+      <li>Comments and docstrings.</li>
+      </ul>
+      <p>At this point, you should be able to write programs that ask for input, perform simple calculations, and output the results. The programming practice below ties together most topics presented in the chapter.</p>
+      <div><table><thead>
+      <tr>
+      <th>Function</th>
+      <th>Description</th>
+      </tr>
+      </thead><tbody>
+      <tr>
+      <td><pre>print(values)</pre></td>
+      <td>Outputs one or more values, each separated by a space, to the user.</td>
+      </tr>
+      <tr>
+      <td><pre><span>input</span>(prompt)</pre></td>
+      <td><p>If present, <code>prompt</code> is output to the user. The function then reads a line of input from the user.</p></td>
+      </tr>
+      <tr>
+      <td><pre><span>len</span>(string)</pre></td>
+      <td>Returns the length (the number of characters) of a string.</td>
+      </tr>
+      <tr>
+      <td><pre><span>type</span>(value)</pre></td>
+      <td><p>Returns the type (or class) of a value. Ex: <code><span>type</span>(<span>123</span>)</code> is <code>&lt;<span><span>class</span> '<span>int</span>'&gt;</span></code>.</p></td>
+      </tr>
+      <tr>
+      <td><strong>Operator</strong></td>
+      <td><strong>Description</strong></td>
+      </tr>
+      <tr>
+      <td><p><code>=</code><span><br/></span>
+      (Assignment)</p></td>
+      <td>Assigns (or updates) the value of a variable. In Python, variables begin to exist when assigned for the first time.</td>
+      </tr>
+      <tr>
+      <td><p><code>+</code><span><br/></span>
+      (Concatenation)</p></td>
+      <td>Appends the contents of two strings, resulting in a new string.</td>
+      </tr>
+      <tr>
+      <td><p><code>+</code><span><br/></span>
+      (Addition)</p></td>
+      <td>Adds the values of two numbers.</td>
+      </tr>
+      <tr>
+      <td><p><code>-</code><span><br/></span>
+      (Subtraction)</p></td>
+      <td>Subtracts the value of one number from another.</td>
+      </tr>
+      <tr>
+      <td><p><code>*</code><span><br/></span>
+      (Multiplication)</p></td>
+      <td>Multiplies the values of two numbers.</td>
+      </tr>
+      <tr>
+      <td><p><code>/</code><span><br/></span>
+      (Division)</p></td>
+      <td>Divides the value of one number by another.</td>
+      </tr>
+      <tr>
+      <td><p><code>**</code><span><br/></span>
+      (Exponentiation)</p></td>
+      <td><p>Raises a number to a power. Ex: <code><span>3</span>**<span>2</span></code> is three squared.</p></td>
+      </tr>
+      <tr>
+      <td><strong>Syntax</strong></td>
+      <td><strong>Description</strong></td>
+      </tr>
+      <tr>
+      <td><p><code><span>#</span></code><span><br/></span>
+      (Comment)</p></td>
+      <td>All text is ignored from the # symbol to the end of the line.</td>
+      </tr>
+      <tr>
+      <td><p><code><span>'</span></code> or <code><span>"</span></code><span><br/></span>
+      (String)</p></td>
+      <td><p>Strings may be written using either kind of quote. Ex: <code><span>'A'</span></code> and <code><span>"A"</span></code> represent the same string. By convention, this book uses double quotes (<code><span>"</span></code>) for most strings.</p></td>
+      </tr>
+      <tr>
+      <td><p><code><span>"""</span></code><span><br/></span>
+      (Docstring)</p></td>
+      <td><p>Used for documentation, often in multi-line strings, to summarize a program's purpose or usage.</p></td>
+      </tr>
+      </tbody></table><div>
+  <span>Table </span>
+  <span>1.6</span>
+  <span> </span>
+<span>Chapter 1 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+      </section>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Fun facts</span>
+</h4>
+    <p>Write a program that assigns a variable named <code>number</code> to any integer of your choice. Ex: <code>number = <span>74</span></code>. Then, use this variable to calculate and output the following results:</p>
+    <pre>    74 squared is 5476
+    74 cubed is 405224
+    One tenth of 74 is 7.4
+    74 plus 123 is 197
+    74 minus 456 is -382</pre>
+    <p>Run the program multiple times, using a different integer each time. Your output should be mathematically correct for any integer that you choose.</p>
+    <p>The point of this exercise is to perform basic arithmetic within a print statement. Do not use any other variables besides <code>number</code>. Your program should have only one assignment statement (at the beginning).</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/1-9-chapter-summary">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_10_13_Fun-facts.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Mad lib</span>
+</h4>
+    <p>A mad lib is a word game in which one person asks others for words to substitute into a pre-written story. The story is then read aloud with the goal of making people laugh.</p>
+    <p>This exercise is based the <a href="https://openstax.org/r/100madlibs">Vacations Mad Lib</a> available on the <a href="https://openstax.org/r/100printable">Printables</a> section of MadLibs.com. Write a program that asks the user to input two adjectives and two nouns (user input in bold):</p>
+    <pre>    Adjective: <strong>tranquil</strong>
+    Adjective: <strong>scandalous</strong>
+    Noun: <strong>pancake</strong>
+    Noun: <strong>field</strong></pre>
+    <p>Use <code><span>input</span>()</code> to display each prompt exactly as shown. The user's input should be on the same line as the prompt. Each colon must be followed by exactly one space. After reading the input, the program should output the following three lines:</p>
+    <pre>    A vacation is when you take a trip to some <strong>tranquil</strong> place with your <strong>scandalous</strong> family.
+    Usually you go to some place that is near a/an <strong>pancake</strong> or up on a/an <strong>field</strong>.</pre>
+    <p>Notice that the first line should be completely blank.  Replace the bold words (from the above example) with the actual words input by the user.</p>
+    <p>Your final program should have four input statements, three print statements, and at least two comments. For completeness, write an appropriate docstring at the top of the program.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/1-9-chapter-summary">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch1/CodeRunner_01_10_14_Mad-lib.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+
+  
+    
+
+  
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

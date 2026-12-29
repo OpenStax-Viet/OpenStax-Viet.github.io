@@ -1,0 +1,1788 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 3 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 3</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 3 audio</h2><p>py-ch03-3-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Sbx_4QIzlmWnR_-0L_kOkJF6dZIJA5Kl"></audio><p>py-ch03-3-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1WJsMBANl2fuTOhWTqLe18IDbfu1eLoHR"></audio><p>py-ch03-3-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1eZoqz8v0D4c419f5Fwn_psyPAo8WG5tZ"></audio><p>py-ch03-3-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1mBarjpLgdIkSQq9BMSFfSiL4_RWV4Yln"></audio><p>py-ch03-3-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Bj6kuZcJw2lYvH7a_-SHH27t_uSJs0RF"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a10ef84ad066f4f0843e69ef9e38b2788dff51b2" alt="shipping containers at a port" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>3.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Port of Melbourne", by Chris Phutully/Flickr, CC BY 2.0</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>3.1</span>
+    <span> </span>
+    <span>Strings revisited</span>
+  
+</li>
+<li>
+  
+    <span>3.2</span>
+    <span> </span>
+    <span>Formatted strings</span>
+  
+</li>
+<li>
+  
+    <span>3.3</span>
+    <span> </span>
+    <span>Variables revisited</span>
+  
+</li>
+<li>
+  
+    <span>3.4</span>
+    <span> </span>
+    <span>List basics</span>
+  
+</li>
+<li>
+  
+    <span>3.5</span>
+    <span> </span>
+    <span>Tuple basics</span>
+  
+</li>
+<li>
+  
+    <span>3.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>An <span>object</span> is a single unit of data in a Python program. So far, this book has introduced three types of objects: strings, integers, and floats. This chapter takes a closer look at how strings are represented and how integers and floats can be formatted. To better understand what an object actually is, the relationship between variables and objects is emphasized. The chapter also introduces two types of containers: lists and tuples. A <span>container</span> is an object that can hold an arbitrary number of other objects. At the end of this chapter, you will be able to solve more complex problems using fewer variables.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>3.1</span>
+<span> </span>
+<span>Strings revisited</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Extract a specific character from a string using an index.</li>
+    <li>Use escape sequences to represent special characters.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Indexes</h3>
+    <p>A string is a sequence of zero or more characters. Each character has an index that refers to the character's position. Indexes are numbered from left to right, starting at 0. Indexes are also numbered from right to left, starting at -1.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>String indexes</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/string-indexes">String indexes; ch 3, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>String indexes</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the index of the second character in a string?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>-2</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>If <code>s = <span>"Python!"</span></code>, what is the value of <code>s[<span>1</span>] + s[-<span>1</span>]</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>"P!"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"y!"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"yn"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>If <code>s = <span>"Python!"</span></code>, what type of object is <code>s[<span>0</span>]</code>?</div>
+  <ol>
+            <li>
+                <div>character</div>
+                
+            </li>
+            <li>
+                <div>integer</div>
+                
+            </li>
+            <li>
+                <div>string</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Unicode</h3>
+    <p>Python uses <span>Unicode</span>, the international standard for representing text on computers. Unicode defines a unique number, called a <span>code point</span>, for each possible character. Ex: <code><span>"P"</span></code> has the code point 80, and <code><span>"!"</span></code> has the code point 33.</p>
+    <p>The built-in <code><span>ord</span>()</code> function converts a character to a code point. Ex: <code><span>ord</span>(<span>"P"</span>)</code> returns the integer 80. Similarly, the built-in <code><span>chr</span>()</code> function converts a code point to a character. Ex: <code><span>chr</span>(<span>33</span>)</code> returns the string <code><span>"!"</span></code>.</p>
+    <p>Unicode is an extension of <span>ASCII</span>, the American Standard Code for Information Interchange. Originally, ASCII defined only 128 code points, enough to support the English language. Unicode defines over one million code points and supports most of the world's written languages.</p>
+    <div><table><tbody>
+    <tr>
+    <td><pre>      32  (space)  
+      33  !
+      34  "
+      35  #
+      36  $
+      37  %
+      38  &amp;
+      39  '
+      40  (
+      41  )
+      42  *
+      43  +
+      44  ,
+      45  -
+      46  .
+      47  /
+      48  0
+      49  1
+      50  2
+      51  3
+      52  4
+      53  5
+      54  6
+      55  7
+      56  8
+      57  9
+      58  :
+      59  ;
+      60  &lt;
+      61  =
+      62  &gt;
+      63  ?</pre></td>
+    <td>
+      <pre>        <span>64</span>  @        
+        <span>65</span>  A
+        <span>66</span>  B
+        <span>67</span>  C
+        <span>68</span>  D
+        <span>69</span>  E
+        <span>70</span>  F
+        <span>71</span>  G
+        <span>72</span>  H
+        <span>73</span>  I
+        <span>74</span>  J
+        <span>75</span>  K
+        <span>76</span>  L
+        <span>77</span>  M
+        <span>78</span>  N
+        <span>79</span>  O
+        <span>80</span>  P
+        <span>81</span>  Q
+        <span>82</span>  R
+        <span>83</span>  S
+        <span>84</span>  T
+        <span>85</span>  U
+        <span>86</span>  V
+        <span>87</span>  W
+        <span>88</span>  X
+        <span>89</span>  Y
+        <span>90</span>  Z
+        <span>91</span>  [
+        <span>92</span>  \
+        <span>93</span>  ]
+        <span>94</span>  ^
+        <span>95</span>  _</pre></td>
+    <td>
+    <pre>      <span>96</span>  `
+      <span>97</span>  a
+      <span>98</span>  b
+      <span>99</span>  c
+     <span>100</span>  d
+     <span>101</span>  e
+     <span>102</span>  f
+     <span>103</span>  g
+     <span>104</span>  h
+     <span>105</span>  i
+     <span>106</span>  j
+     <span>107</span>  k
+     <span>108</span>  l
+     <span>109</span>  m
+     <span>110</span>  n
+     <span>111</span>  o
+     <span>112</span>  p
+     <span>113</span>  q
+     <span>114</span>  r
+     <span>115</span>  s
+     <span>116</span>  t
+     <span>117</span>  u
+     <span>118</span>  v
+     <span>119</span>  w
+     <span>120</span>  x
+     <span>121</span>  y
+     <span>122</span>  z
+     <span>123</span>  {
+     <span>124</span>  |
+     <span>125</span>  }
+     <span>126</span>  ~
+     <span>127</span>  (delete)</pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>3.1</span>
+  <span> </span>
+<span>Character values.</span>
+
+  <span> </span>
+<span>This table shows code points 32 to 127 as defined by ASCII and Unicode. Code points 0 to 31 are non-printable characters that were used for telecommunications.</span>
+
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>ord() and chr()</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the code point for the letter A?</div>
+  <ol>
+            <li>
+                <div>1</div>
+                
+            </li>
+            <li>
+                <div>65</div>
+                
+            </li>
+            <li>
+                <div>97</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What value does <code><span>ord</span>(<span>"0"</span>)</code> return?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>48</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What does <code><span>chr</span>(<span>126</span>)</code> return?</div>
+  <ol>
+            <li>
+                <div><code>~</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"~"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Special characters</h3>
+    <p>An <span>escape sequence</span> uses a backslash (\) to represent a special character within a string.</p>
+    <div><table><thead>
+    <tr>
+    <th>Escape sequence</th>
+    <th>Meaning</th>
+    <th>Example</th>
+    <th>Screen output</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><pre>\n</pre></td>
+    <td>A newline character that indicates the end of a line of text.</td>
+    <td><pre>print(<span>"Escape\nsequence!"</span>)</pre></td>
+    <td><p><code>Escape</code><span><br/></span><code>sequence!</code></p></td>
+    </tr>
+    <tr>
+    <td><pre>\t</pre></td>
+    <td>A tab character; useful for indenting paragraphs or aligning text on multiple lines.</td>
+    <td><pre>print(<span>"Escape\tsequence!"</span>)</pre></td>
+    <td><pre>Escape    sequence!</pre></td>
+    </tr>
+    <tr>
+    <td><pre>\<span>'</span></pre></td>
+    <td>A single quote; an alternative to enclosing the string in double quotes.</td>
+    <td><pre>print(<span>'I\'ll try my best!'</span>)</pre></td>
+    <td><pre>I<span>'ll try my best</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre>\<span>"</span></pre></td>
+    <td>A double quote; an alternative to enclosing the string in single quotes.</td>
+    <td><pre>print(<span>"I heard you said \"Yes\""</span>)</pre></td>
+    <td><pre>I heard you said <span>"Yes"</span></pre></td>
+    </tr>
+    <tr>
+    <td><pre>\\</pre></td>
+    <td>A backslash character.</td>
+    <td><pre>print(<span>"This prints a \\"</span>)</pre></td>
+    <td><pre>This prints a \</pre></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>3.2</span>
+  <span> </span>
+<span>Common escape sequences.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Tabs and newlines</span>
+</h4>
+    <div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is an escape sequence?</div>
+  <ol>
+            <li>
+                <div><code>t</code></div>
+                
+            </li>
+            <li>
+                <div><code>/t</code></div>
+                
+            </li>
+            <li>
+                <div><code>\t</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Which statement prints a backslash (\) to the screen?</div>
+  <ol>
+            <li>
+                <div><code>print(\\)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(\<span>"\")</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"\\"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Which statement prints <samp>Enter</samp> and <samp>here</samp> on separate lines?</div>
+  <ol>
+            <li>
+                <div><code>print(<span>"Enter here"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"Enter"</span> + \n + <span>"here"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>"Enter"</span> + <span>"\n"</span> + <span>"here"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Hopper quote</span>
+</h4>
+    <p><a href="https://openstax.org/r/100gracehopper">Grace Hopper</a> (1906–1992) was a famous computer scientist (and rear admiral in the US Navy!) who came up with the idea of machine-independent programming languages. She envisioned a programming language based on English and made many contributions that paved the way for modern programming languages, including Python.</p>
+    <p>Write a program that prints the following text, including the quotation marks. Your program may not use single quotes (') anywhere in the code. The last line must be indented with a tab character.</p>
+    <pre>    "To me programming is more than an important practical art.
+    It is also a gigantic undertaking in the foundations of knowledge."
+    	-- Grace Hopper</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/3-1-strings-revisited">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch3/CodeRunner_03_02_01_Hopper-quote.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Shift cipher</span>
+</h4>
+    <p>During the Roman Empire, Julius Caesar (100–44 BCE) used a simple technique to encrypt private messages. Each letter of the message was replaced with the third next letter of the alphabet. Ex: If the message was CAT, the C became F, the A became D, and the T became W, resulting in the message FDW. This technique is known as a shift cipher because each letter is shifted by some amount. In Caesar's case, the amount was three, but other amounts (besides 0) would work too.</p>
+    <p>Write a program that prompts the user to input the following two values (example input in bold):</p>
+    <pre>    Enter a 3-letter word: <strong>CAT</strong>
+    Shift by how many letters? <strong>3</strong></pre>
+    <p>The program should then shift each letter of the word by the desired amount. Based on the example above, the output would be:</p>
+    <pre>    The secret message is: FDW</pre>
+    <p>Hint: Use the <code><span>ord</span>()</code> function to convert each letter to an integer, add the shift amount to each integer, use the <code><span>chr</span>()</code> function to convert each integer to a character, and concatenate the resulting characters.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/3-1-strings-revisited">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch3/CodeRunner_03_02_02_Shift-cipher.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>3.2</span>
+<span> </span>
+<span>Formatted strings</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use f-strings to simplify output with multiple values.</li>
+    <li>Format numbers with leading zeros and fixed precision.</li>
+    </ul>
+    </section>
+    
+    <section><h3>F-strings</h3>
+    <p>A <span>formatted string literal</span> (or <span>f-string</span>) is a string literal that is prefixed with <code><span>"f"</span></code> or <code><span>"F"</span></code>. A <span>replacement field</span> is an expression in curly braces (<code>{}</code>) inside an f-string. Ex: The string <code><span>f"Good morning, <span>{first}</span> <span>{last}</span>!"</span></code> has two replacement fields: one for a first name, and one for a last name. F-strings provide a convenient way to combine multiple values into one string.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Printing an f-string</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/printing-f-string">Printing an f-string; ch 3, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Basic f-strings</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>animal = <span>"dog"</span>
+says = <span>"bark"</span>
+print(<span>f"My <span>{animal}</span> says <span>{says}</span> <span>{says}</span> <span>{says}</span>"</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>My dog bark bark bark bark</code></div>
+                
+            </li>
+            <li>
+                <div><code>My dog says bark bark bark</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code?
+<pre>temp = <span>"hot"</span>
+food = <span>"potato"</span>
+print(<span>"{temp} {food}"</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>{temp} {food}</code></div>
+                
+            </li>
+            <li>
+                <div><code>hot potato</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>How can the following code be rewritten using an f-string?
+<pre>print(x, <span>"+"</span>, y, <span>"="</span>, x + y)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>print(<span>f"x + y = <span>{x+y}</span>"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>f"<span>{x + y}</span> = <span>{x + y}</span>"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>f"<span>{x}</span> + <span>{y}</span> = <span>{x+y}</span>"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Formatting numbers</h3>
+    <p>Programs often need to display numbers in a specific format. Ex: When displaying the time, minutes are formatted as two-digit integers. If the hour is 9 and the minute is 5, then the time is "9:05" (not "9:5").</p>
+    <p>In an f-string, a replacement field may include a format specifier introduced by a colon. A <span>format specifier</span> defines how a value should be formatted for display. Ex: In the string <code><span>f"<span>{hour}</span>:<span>{minute:02d}</span>"</span></code>, the format specifier for <code>minute</code> is <code>02d</code>.</p>
+    <div><table><thead>
+    <tr>
+    <th>Format</th>
+    <th>Description</th>
+    <th>Example</th>
+    <th>Result</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><p><code>d</code></p></td>
+    <td>Decimal integer (default integer format).</td>
+    <td><p><code><span>f"<span>{<span>12345678</span>:d}</span>"</span></code></p></td>
+    <td><p><code><span>'12345678'</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code>,d</code></p></td>
+    <td>Decimal integer, with comma separators.</td>
+    <td><p><code><span>f"<span>{<span>12345678</span>:,d}</span>"</span></code></p></td>
+    <td><p><code><span>'12,345,678'</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code>10d</code></p></td>
+    <td>Decimal integer, at least 10 characters wide.</td>
+    <td><p><code><span>f"<span>{<span>12345678</span>:10d}</span>"</span></code></p></td>
+    <td><p><code><span>'  12345678'</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code>010d</code></p></td>
+    <td>Decimal integer, at least 10 characters wide, with leading zeros.</td>
+    <td><p><code><span>f"<span>{<span>12345678</span>:010d}</span>"</span></code></p></td>
+    <td><p><code><span>'0012345678'</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code>f</code></p></td>
+    <td>Fixed-point (default is 6 decimal places).</td>
+    <td><p><code><span>f"<span>{math.pi:f}</span>"</span></code></p></td>
+    <td><p><code><span>'3.141593'</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>.4</span>f</code></p></td>
+    <td>Fixed-point, rounded to 4 decimal places.</td>
+    <td><p><code><span>f"<span>{math.pi:<span>.4</span>f}</span>"</span></code></p></td>
+    <td><p><code><span>'3.1416'</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>8.4</span>f</code></p></td>
+    <td>Fixed-point, rounded to 4 decimal places, at least 8 characters wide.</td>
+    <td><p><code><span>f"<span>{math.pi:<span>8.4</span>f}</span>"</span></code></p></td>
+    <td><p><code><span>'  3.1416'</span></code></p></td>
+    </tr>
+    <tr>
+    <td><p><code><span>08.4</span>f</code></p></td>
+    <td>Fixed-point, rounded to 4 decimal places, at least 8 characters wide, with leading zeros.</td>
+    <td><p><code><span>f"<span>{math.pi:<span>08.4</span>f}</span>"</span></code></p></td>
+    <td><p><code><span>'003.1416'</span></code></p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>3.3</span>
+  <span> </span>
+<span>Example format specifiers.</span>
+
+  <span> </span>
+<span>The table shows common ways that numbers can be formatted. Many more formatting options are available and described in Python's <a href="https://docs.python.org/3/library/string.html#formatspec">Format Specification Mini-Language</a>.</span>
+
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Formatting numbers</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What f-string formats a date as <code>MM/DD/YYYY</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>f"<span>{month:02d}</span>/<span>{day:02d}</span>/<span>{year}</span>"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>f"<span>{month:2d}</span>/<span>{day:2d}</span>/<span>{year}</span>"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>f"<span>{month}</span>/<span>{day}</span>/<span>{year}</span>"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What statement displays the variable <code>money</code> rounded to two decimal places?</div>
+  <ol>
+            <li>
+                <div><code>print(<span>f"<span>{money:2d}</span>"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>f"<span>{money:2f}</span>"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>f"<span>{money:<span>.2</span>f}</span>"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What format specifier displays a floating-point number with comma separators and rounded to two decimal places?</div>
+  <ol>
+            <li>
+                <div><code><span>.2</span>,f</code></div>
+                
+            </li>
+            <li>
+                <div><code>,<span>.2</span>f</code></div>
+                
+            </li>
+            <li>
+                <div><code>,d<span>.2</span>f</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Mad lib (f-string)</span>
+</h4>
+    <p>A <a href="https://openstax.org/r/100fstring">mad lib</a> is a funny story that uses words provided by a user. The following mad lib is based on four words (user input in bold):</p>
+    <pre>    Enter a name: <strong>Buster</strong>
+    Enter a noun: <strong>dog</strong>
+    Enter an adjective: <strong>super</strong>
+    Verb ending in -ing: <strong>swimming</strong>
+    
+    Buster, the super dog, likes to go swimming.</pre>
+    <p>Most of the code for this mad lib is already written. Complete the code below by writing the f-string.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/3-2-formatted-strings">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch3/CodeRunner_03_03_03_Mad-lib-(f-string).html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Wage calculator</span>
+</h4>
+    <p>You just landed a part-time job and would like to calculate how much money you will earn. Write a program that inputs the time you start working, the time you stop working, and your hourly pay rate (example input in bold):</p>
+    <pre>    Starting hour: <strong>9</strong>
+    Starting minute: <strong>30</strong>
+    Stopping hour: <strong>11</strong>
+    Stopping minute: <strong>0</strong>
+    Hourly rate: <strong>15</strong></pre>
+    <p>Based on the user input, your program should calculate and display the following results:</p>
+    <pre>    Worked 9:30 to 11:00
+    Total hours: 1.5
+    Payment: $22.50</pre>
+    <p>For this exercise, you need to write code that (1) calculates the total payment and (2) formats the three output lines. Use f-strings and format specifiers to display two-digit minutes, one decimal place for hours, and two decimal places for payment. The input code has been provided as a starting point.</p>
+    <p>Assume the use of a 24-hour clock. Ex: 16:15 is used instead of 4:15pm.</p>
+    
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/3-2-formatted-strings">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch3/CodeRunner_03_03_04_Wage-calculator.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>3.3</span>
+<span> </span>
+<span>Variables revisited</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Distinguish between variables, objects, and references.</li>
+    <li>Draw memory diagrams with integers, floats, and strings.</li>
+    </ul>
+    </section>
+    
+    <section><h3>References to objects</h3>
+    <p>In Python, every variable refers to an object. The assignment statement <code>message = <span>"Hello"</span></code> makes the variable <code>message</code> refer to the object <code><span>"Hello"</span></code>. Multiple variables may refer to the same object. Ex: <code>greeting = message</code> makes <code>greeting</code> refer to the same object as <code>message</code>. A <span>memory diagram</span> shows the relationship between variables and objects.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Example memory diagram</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/memory-diagram">Example memory diagram; ch 3, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Variables and objects</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>How many assignment statements are in the above animation?</div>
+  <ol>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>3</div>
+                
+            </li>
+            <li>
+                <div>4</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following best describes the objects assigned?</div>
+  <ol>
+            <li>
+                <div>two float objects</div>
+                
+            </li>
+            <li>
+                <div>two int objects, one float object</div>
+                
+            </li>
+            <li>
+                <div>one int object, one float object</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What symbol is used to show a variable's current value?</div>
+  <ol>
+            <li>
+                <div><span>a</span>n arrow</div>
+                
+            </li>
+            <li>
+                <div><span>a</span> small black box</div>
+                
+            </li>
+            <li>
+                <div><span>a</span> rounded box</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+    <p><a href="https://openstax.org/r/100pythontutor">Python Tutor</a> is a free online tool for visualizing code execution. A user can enter any Python code, click Visualize Execution, and then click the Next button to run the code one line at a time. Here is the <a href="https://openstax.org/r/100ratingscore">rating and score example</a> from the animation above.</p>
+    <p>Python Tutor is also useful for drawing memory diagrams similar to the ones in this book. Before clicking Visualize Execution, change the middle option from "inline primitives, don't nest objects [default]" to "render all objects on the heap (Python/Java)" as shown in the following screenshot:</p>
+    <div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/eedd7d770838ba63a746a4c163da0c8303ac7a99" alt="Screenshot of Python tutor settings, with the middle dropdown list open to the last setting." loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>3.2</span>
+
+
+
+  <span> </span>
+  <span>
+  <!-- no-selfclose -->
+</span>
+</figcaption></figure></div>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Properties of objects</h3>
+    <p>Every object has an identity, a type, and a value:</p>
+    <ul>
+    <li><p>An object's <span>identity</span> is a unique integer associated with the object. Generally, this integer refers to the memory location where the object is stored. Once created, an object's identity never changes. The built-in <code><span>id</span>()</code> function returns the object's identity.</p></li>
+    <li><p>An object's <span>type</span> determines the possible values and operations of an object. Ex: Integers and floats can be "divided" using the <code>/</code> operator, but strings cannot. The built-in <code><span>type</span>()</code> function returns the object's type.</p></li>
+    <li><p>An object's <span>value</span> represents the current state of the object. Many objects, such as numbers and strings, cannot be modified once created. Some objects, such as lists (introduced later), are designed to be modified.</p></li>
+    </ul>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Identity, type, and value</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/identity-type-value">Identity, type, and value; ch 3, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>id() and type()</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which value might be returned by <code><span>id</span>(rating)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>9793344</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>&lt;<span><span>class</span> '<span>float</span>'&gt;</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>10.0</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which value might be returned by <code><span>type</span>(rating)</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>10.0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"float"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>&lt;<span><span>class</span> '<span>float</span>'&gt;</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What expression returns the value of an object?</div>
+  <ol>
+            <li>
+                <div><code>value(rating)</code></div>
+                
+            </li>
+            <li>
+                <div><code>rating</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>"rating"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+    <p>As shown in a memory diagram, variables and objects are two separate ideas. Calling a function like <code><span>id</span>()</code> or <code><span>type</span>()</code> returns information about an object, not a variable. In fact, a variable doesn't have an identity or a type, as shown in this example:</p>
+    <pre>    &gt;&gt;&gt; rating = 10  # Integer object somewhere in memory.
+    &gt;&gt;&gt; type(rating)
+    &lt;class 'int'&gt;
+    &gt;&gt;&gt; id(rating)
+    9793344
+    &gt;&gt;&gt; rating = "ten"  # String object somewhere else in memory.
+    &gt;&gt;&gt; type(rating)
+    &lt;class 'str'&gt;
+    &gt;&gt;&gt; id(rating)
+    140690967388272</pre>
+    <p>One might incorrectly think that the rating variable's type or identity changes. However, the only thing that changes is which object the rating variable refers to.</p>
+    </div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Three variables</span>
+</h4>
+    <ol>
+    <li>Draw a memory diagram for the following code:
+    <code>
+    a = <span>1</span>
+    b = <span>2</span>
+    c = b
+    b = a
+    a = c</code></li>
+    <li>Run the code on <a href="https://openstax.org/r/100pythruncode">Python Tutor</a> to check your answer.</li>
+    <li>Based on your diagram, answer these questions:
+    <ul>
+    <li>What is the final value of <code>a</code>, <code>b</code>, and <code>c</code>?</li>
+    <li>How many integer objects are created?</li>
+    </ul></li>
+    </ol>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Different types</span>
+</h4>
+    <ol>
+    <li>Draw a memory diagram for the following code:
+    <code>
+    name = <span>"Chocolate"</span>
+    length = <span>len</span>(name)
+    price = <span>1.99</span>
+    lower = <span>min</span>(length, price)
+    product = name
+    name = name * <span>2</span></code></li>
+    <li>Run the code on <a href="https://openstax.org/r/100pythruncode">Python Tutor</a> to check your answer.</li>
+    <li>Based on your diagram, answer these questions:
+    <ul>
+    <li>What is the type and value of each object?</li>
+    <li>Which object does each variable reference?</li>
+    </ul></li>
+    </ol>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>3.4</span>
+<span> </span>
+<span>List basics</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use indexes to access individual elements in a list.</li>
+    <li>Use indexes to modify individual elements in a list.</li>
+    <li>Use <code><span>len</span>()</code> function to find the length of a list.</li>
+    <li>Demonstrate that lists can be changed after creation.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Lists</h3>
+    <p>A list object can be used to bundle elements together in Python. A list is defined by using square brackets <code>[]</code> with comma separated values within the square brackets. Ex: <code>list_1 = [<span>1</span>, <span>2</span>, <span>4</span>]</code>.</p>
+    <p>Empty lists can be defined in two ways:
+    </p><ul>
+    <li><code>list_1 = []</code></li>
+    <li><code>list_1 = <span>list</span>()</code></li>
+    </ul>
+    <p>Lists can be made of elements of any type. Lists can contain integers, strings, floats, or any other type. Lists can also contain a combination of types. Ex: <code>[<span>2</span>, <span>"Hello"</span>, <span>2.5</span>]</code> is a valid list.</p>
+    <p>Python lists allow programmers to change the contents of the list in various ways.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Lists</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/lists">Lists: ch 3, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Lists</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which is the correct way to make a list of the numbers 3, 4, and 5?</div>
+  <ol>
+            <li>
+                <div><code>new_list == [<span>3</span>, <span>4</span>, <span>5</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>new_list = [<span>3</span>, <span>4</span>, <span>5</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>new_list = (<span>3</span>, <span>4</span>, <span>5</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which of the following is not a valid way to specify a list in Python?</div>
+  <ol>
+            <li>
+                <div><code>my_list = [<span>2</span>, <span>2</span> <span>3</span>, <span>23</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_list = [<span>"Jimmy"</span>, <span>2</span>, <span>"times"</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_list = [<span>"C"</span>, <span>"C++"</span>, <span>"Python"</span>, <span>"Java"</span>, <span>"Rust"</span>, <span>"Scala"</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using indexes</h3>
+    <p>Individual list elements can be accessed directly using an index. Indexes begin at 0 and end at one less than the length of the sequence. Ex: For a sequence of 50 elements, the first position is 0, and the last position is 49.</p>
+    <p>The index number is put in square brackets <code>[]</code> and attached to the end of the name of the list to access the required element. Ex: <code>new_list[<span>3</span>]</code> accesses the 4th element in <code>new_list</code>. An expression that evaluates to an integer number can also be used as an index. Similar to strings, negative indexing can also be used to address individual elements. Ex: Index -1 refers to the last element and -2 the second-to-last element.</p>
+    <p>The <code><span>len</span>()</code> function, when called on a list, returns the length of the list.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>3.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>List indexes and len() function</h4>
+    <p>The following code demonstrates the use of list indexes and the <code><span>len</span>()</code> function. Line 6 shows the use of the <code><span>len</span>()</code> function to get the length of the list. Line 10 shows how to access an element using an index. Line 14 shows how to modify a list element using an index.</p>
+    <table><tbody><tr><td><div>1</div></td><td><span># Setup a list of numbers</span></td></tr><tr><td><div>2</div></td><td>    num_list = [<span>2</span>, <span>3</span>, <span>5</span>, <span>9</span>, <span>11</span>]</td></tr><tr><td><div>3</div></td><td>    print(num_list)</td></tr><tr><td><div>4</div></td><td> </td></tr><tr><td><div>5</div></td><td>    <span># Print the length of the list</span></td></tr><tr><td><div>6</div></td><td>    print(<span>"Length: "</span>, <span>len</span>(num_list))</td></tr><tr><td><div>7</div></td><td> </td></tr><tr><td><div>8</div></td><td>    <span># Print the 4th element in the list</span></td></tr><tr><td><div>9</div></td><td>    <span># The number 3 is used to refer to the 4th element</span></td></tr><tr><td><div>10</div></td><td>    print(<span>"4th element:"</span>, num_list[<span>3</span>])</td></tr><tr><td><div>11</div></td><td> </td></tr><tr><td><div>12</div></td><td>    <span># The desired value of the 4th element is actually 7</span></td></tr><tr><td><div>13</div></td><td>    <span># Update the value of the 4th element to 7</span></td></tr><tr><td><div>14</div></td><td>    num_list[<span>3</span>] = <span>7</span></td></tr><tr><td><div>15</div></td><td> </td></tr><tr><td><div>16</div></td><td>    <span># The list of the first 5 prime numbers</span></td></tr><tr><td><div>17</div></td><td>    print(num_list)</td></tr></tbody></table>
+    <p>The above code's output is:</p>
+    <pre>    [2, 3, 5, 9, 11]
+    Length: 5
+    4th element: 9
+    [2, 3, 5, 7, 11]</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>List indexes and the len() function</span>
+</h4>
+    <div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which is the correct way to access the 17th element in a list called <code>cardList</code>?</div>
+  <ol>
+            <li>
+                <div><code>card_list[<span>17</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>16</span>)card_list(<span>16</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>card_list[<span>16</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct way to modify the element <code><span>"Tom"</span></code> to <code><span>"Tim"</span></code> in the following list?
+<pre>name_list = ["Carla", "Monique", "Westin", "Tom"]
+</pre></div>
+  <ol>
+            <li>
+                <div><code>name_list[-<span>1</span>] = <span>"Tim"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>name_list[<span>4</span>] = <span>"Tim"</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>name_list[end] = <span>"Tim"</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>List basics</span>
+</h4>
+    <p>Write a program to complete the following:
+    </p><ol>
+    <li>Create a list with the following elements: 2, 23, 39, 6, -5. </li>
+    <li>Change the third element of the list (index 2) to 35. </li>
+    <li>Print the resulting list and the list's length.</li>
+    </ol>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/3-4-list-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch3/CodeRunner_03_05_05_List-basics.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>3.5</span>
+<span> </span>
+<span>Tuple basics</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Describe the features and benefits of a tuple.</li>
+    <li>Develop a program that creates and uses a tuple successfully.</li>
+    <li>Identify and discuss the mutability of a tuple.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Creating tuples and accessing elements</h3>
+    <p>A <span>tuple</span> is a sequence of comma separated values that can contain elements of different types. A tuple must be created with commas between values, and conventionally the sequence is surrounded by parentheses. Each element is accessed by index, starting with the first element at index 0.</p>    
+<div><table><tbody>
+<tr>
+<td>
+<pre>tuple_1 = (<span>2</span>, <span>3</span>, <span>4</span>)
+print(<span>f'tuple_1: <span>{tuple_1}</span>'</span>)
+print(tuple_1[<span>1</span>])
+print()
+data_13 = (<span>'Aimee Perry'</span>, <span>96</span>, [<span>94</span>, <span>100</span>, <span>97</span>, <span>93</span>])
+print(<span>f'data_13: <span>{data_13}</span>'</span>)
+print(data_13[<span>2</span>])
+</pre>
+</td>
+<td>
+<pre>  
+tuple_1: (<span>2</span>, <span>3</span>, <span>4</span>)
+<span>3</span>
+
+data_13: (<span>'Aimee Perry'</span>, <span>96</span>, [<span>94</span>, <span>100</span>, <span>97</span>, <span>93</span>])
+[<span>94</span>, <span>100</span>, <span>97</span>, <span>93</span>]
+</pre>
+</td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>3.4</span>
+  <span> </span>
+<span>Example tuples.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating tuples and accessing elements</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example above. Which accesses <code>tuple_1<span>'</span></code>s first element?</div>
+  <ol>
+            <li>
+                <div><code>tuple_1[<span>0</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>tuple_1[<span>1</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>tuple_1[<span>2</span>]</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which creates a valid tuple?</div>
+  <ol>
+            <li>
+                <div><code>tuple_2 = (<span>42</span>, <span>26</span>, <span>13</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>tuple_3 = (<span>42</span>, <span>26</span>, <span>13.5</span>)</code></div>
+                
+            </li>
+            <li>
+                <div>both</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Which creates a tuple with three elements?</div>
+  <ol>
+            <li>
+                <div><code>my_tuple = <span>'a'</span>, <span>'b'</span>, <span>'c'</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>my_tuple = [<span>'a'</span>, <span>'b'</span>, <span>'c'</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>my_tuple = (<span>'a'</span>, <span>'b'</span>, <span>'c'</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Tuple properties</h3>
+    <p>How do tuples compare to lists? Tuples are ordered and allow duplicates, like lists, but have different mutability. An <span>immutable</span> object cannot be modified after creation. A <span>mutable</span> object can be modified after creation. Tuples are immutable, whereas lists are mutable.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Mutability of a tuple vs. a list</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/mutability-tuple-list">Mutability of a tuple vs. a list; ch 3, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using tuples</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the final program in the example above. What is the value of <code>my_tuple</code>?</div>
+  <ol>
+            <li>
+                <div><code>(<span>0.693</span>, <span>0.414</span>, <span>3.142</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>(<span>0.693</span>, <span>1.414</span>, <span>3.142</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Why does the following code produce an error?
+<pre>tuple_1 = (<span>'alpha'</span>, <span>'bravo'</span>, <span>'charlie'</span>)
+tuple_1.append(<span>'charlie'</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div>Append isn't allowed.</div>
+                
+            </li>
+            <li>
+                <div>Duplicates aren't allowed.</div>
+                
+            </li>
+            <li>
+                <div>Strings aren't allowed</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>A programmer wants to create a sequence of constants for easy reference that can't be changed anywhere in the program. Which sequence would be the most appropriate?</div>
+  <ol>
+            <li>
+                <div>list</div>
+                
+            </li>
+            <li>
+                <div>tuple</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Mutability and performance</span>
+</h3></header><section>
+<div>
+    <p>Tuples are immutable and have a fixed size, so tuples use less memory. Overall, tuples are faster to create and access, resulting in better performance that can be noticeable with large amounts of data.</p>
+    </div></section></div>
+    </section>
+  
+    
+  
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating a tuple from a list</span>
+</h4>
+    <p>Suppose a programmer wants to create a tuple from a list to prevent future changes. The <code><span>tuple</span>()</code> function creates a tuple from an object like a list. Ex: <code>my_tuple = <span>tuple</span>(my_list)</code> creates a tuple from the list <code>my_list</code>. Update the program below to create a tuple <code>final_grades</code> from the list grades.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/3-5-tuple-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch3/CodeRunner_03_06_06_Creating-a-tuple-from-a-list.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>  
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating a tuple with user input</span>
+</h4>
+    <p>Write a program that reads in two strings and two integers from input and creates a tuple, <code>my_data</code>, with the four values.</p>
+    <p>Given input:</p>
+    <pre>    x
+    y
+    15
+    20</pre>
+    <p>The output is:</p>
+    <pre>    my_data: ('x', 'y', 15, 20)</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/3-5-tuple-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch3/CodeRunner_03_06_07_Creating-a-tuple-with-user-input.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>3.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <p>Highlights from this chapter include:</p>
+    
+    <ul>
+    <li>A <span>string</span> is a sequence of values that represents Unicode code points.</li>
+    <li>An <span>index</span> refers to the position of a value in a sequence (string, list, tuple).</li>
+    <li>Positive indexes range from 0 to length–1. Negative indexes range from –1 to –length.</li>
+    <li>F-strings are a convenient way to print multiple outputs and format integers and floats.</li>
+    <li>Variables refer to objects. Memory diagrams are useful for drawing variables and objects.</li>
+    <li>A list object can be used to refer to multiple objects, by index, using the same variable.</li>
+    <li>A tuple is similar to a list, but uses parentheses and cannot be changed once created.</li>
+    </ul>
+    
+    <div><table><thead>
+    <tr>
+    <th>Code</th>
+    <th>Description</th>
+    </tr>
+    </thead><tbody>
+      <tr>
+      <td><pre><span>ord</span>(c)</pre></td>
+      <td>Gets an integer representing the Unicode code point of a character.</td>
+      </tr>
+      <tr>
+      <td><pre><span>chr</span>(i)</pre></td>
+      <td>Converts a Unicode code point (integer) into a One-character string.</td>
+      </tr>
+      <tr>
+      <td><pre><span>'\n'</span></pre></td>
+      <td>Escape sequence for the newline character.</td>
+      </tr>
+      <tr>
+      <td><pre><span>'\t'</span></pre></td>
+      <td>Escape sequence for the tab character.</td>
+      </tr>
+      <tr>
+      <td><pre><span>f"<span>{number:<span>.02</span>d}</span>"</span></pre></td>
+      <td>Creates a string by formatting an integer to be at least two digits.</td>
+      </tr>
+      <tr>
+      <td><pre><span>f"<span>{number:<span>.2</span>f}</span>"</span></pre></td>
+      <td>Creates a string by formatting a float to have two decimal places.</td>
+      </tr>
+      <tr>
+      <td><pre><span>id</span>(<span>object</span>)</pre></td>
+      <td>Gets the identity (memory location) of an object.</td>
+      </tr>
+      <tr>
+      <td><pre><span>type</span>(<span>object</span>)</pre></td>
+      <td>Gets the type (class name) of an object.</td>
+      </tr>
+      <tr>
+      <td><pre>my_list = [<span>"a"</span>, <span>"b"</span>, <span>"c"</span>]</pre></td>
+      <td>Creates a list of three strings.</td>
+      </tr>
+      <tr>
+      <td><pre>my_tuple = (<span>"a"</span>, <span>"b"</span>, <span>"c"</span>)</pre></td>
+      <td>Creates a tuple of three strings.</td>
+      </tr>
+      <tr>
+      <td><pre>my_list[<span>0</span>]</pre></td>
+      <td><p>Gets the first element <code>(<span>"a"</span>)</code> of <code>my_tuple</code>.</p></td>
+      </tr>
+      <tr>
+      <td><pre>my_tuple[-<span>1</span>]</pre></td>
+      <td><p>Gets the last element <code>(<span>"c"</span>)</code> of <code>my_tuple</code>.</p></td>
+      </tr>
+      </tbody></table><div>
+  <span>Table </span>
+  <span>3.5</span>
+  <span> </span>
+<span>Chapter 3 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+    
+    
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

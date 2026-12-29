@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 2 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 2</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 2</h2><p>py-ch02-2-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1WlpTkQC8JTCfp9BVaUiAEHUUcgfLBt3a"></audio><p>py-ch02-2-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=17XSI5dvC6hiUme4tZjKJopt-aj1arAVY"></audio><p>py-ch02-2-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1-Y5Lz1crH5FijrSrNezrbMmzYe4rklTU"></audio><p>py-ch02-2-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1-zBazOsyYdseiF5e4TyE4g4UuClzLaN2"></audio><p>py-ch02-2-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1MU65mVXAu4rOSH9wHKvAvEl_5dJDoHfy"></audio><p>py-ch02-2-6-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1mokhOLSdQSbZ64Ey-prgF84MecL-5-hb"></audio><p>py-ch02-2-7-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1mFO0L-gd1czhIvuW8OxCKXPzD6iAApKq"></audio><p>py-ch02-2-8-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1H0CivHvYFZML8PzalErfAJ0NSQuAjc5b"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/97ea3dc65a9e603399085e51863d8b7eab102e1d" alt="Grace Murray Hopper at the UNIVAC keyboard" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 2.1 ghi công: sửa đổi tác phẩm &quot;Grace Hopper at Univac I console&quot;, do Bảo tàng Lịch sử Máy tính cung cấp</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>2.1 Shell Python</li><li>2.2 Chuyển đổi kiểu</li><li>2.3 Kiểu dữ liệu hỗn hợp</li><li>2.4 Lỗi dấu phẩy động</li><li>2.5 Chia số nguyên</li><li>2.6 Mô-đun math</li><li>2.7 Định dạng mã</li><li>2.8 Nghề nghiệp Python</li><li>2.9 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Chương trình máy tính là một dãy các câu lệnh chạy lần lượt, câu này sau câu kia. Trong Python, nhiều câu lệnh bao gồm một hoặc nhiều biểu thức. Biểu thức biểu diễn một giá trị duy nhất cần tính. Ví dụ: Biểu thức 3*x - 5 đánh giá thành 7 khi x là 4. Học nhận diện biểu thức mở ra cánh cửa lập trình mọi loại tính toán thú vị.</p>
+<p>Biểu thức thường là sự kết hợp của hằng, biến và toán tử. Trong ví dụ trước, 3 và 5 là hằng, x là biến, và * và - là toán tử. Biểu thức có thể dài tùy ý, bao gồm nhiều phép tính. Biểu thức cũng có thể ngắn chỉ một giá trị. Ví dụ: Trong câu lệnh gán x = 5, hằng 5 là một biểu thức.</p>
+<p>Chương Câu lệnh đã giới thiệu các biểu thức đơn giản như 1 * 2 và &quot;Hi &quot; + &quot;there&quot;. Chương này khám phá các loại biểu thức khác để làm việc với số và chuỗi. Mục đầu tiên cho thấy một cách tuyệt vời để thử nghiệm với biểu thức bằng shell Python. Các mục sau trình bày thêm chi tiết về số nguyên và số dấu phẩy động, giải thích cách nhập và sử dụng mô-đun math, và cho thấy cách làm các dòng mã dài dễ đọc hơn.</p>
+</div>
+<div>
+<h2>2.1 Shell Python</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Sử dụng shell Python để chạy câu lệnh và biểu thức tương tác.</li><li>Giải thích chức năng của các phím tắt mũi tên lên và xuống trên bàn phím.</li></ul>
+<h3>Trình thông dịch</h3>
+<p>Python là ngôn ngữ cấp cao, nghĩa là mã nguồn dành cho con người hiểu. Máy tính, ngược lại, chỉ hiểu mã máy cấp thấp gồm các số 1 và 0. Chương trình viết bằng ngôn ngữ cấp cao phải được dịch thành mã máy để chạy. Quá trình dịch này có thể xảy ra tất cả cùng lúc, hoặc từng chút một, tùy thuộc vào ngôn ngữ.</p>
+<p>Python là ngôn ngữ thông dịch: mã nguồn được dịch từng dòng một trong khi chương trình đang chạy. Trình thông dịch Python dịch mã nguồn thành mã máy và chạy chương trình kết quả. Nếu và khi một lỗi xảy ra, trình thông dịch ngừng dịch mã nguồn và hiển thị thông báo lỗi.</p>
+<p>Hầu hết môi trường phát triển gồm một shell Python để thử nghiệm mã tương tác. Shell, còn gọi là console hoặc terminal, là một chương trình cho phép tương tác trực tiếp với trình thông dịch. Trình thông dịch thường chạy toàn bộ chương trình cùng lúc. Nhưng trình thông dịch có thể chạy từng dòng mã một trong shell Python.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Chạy shell Python</h4>
+<p>Chạy shell Python; chương 2, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng shell Python</h4>
+<ul><li>cấp cao</li><li>cấp thấp</li><li>print(1 + 1)</li><li>1 + 1</li><li>1</li><li>tên đã được nhập</li><li>không có gì (ngoại trừ &gt;&gt;&gt;)</li></ul>
+<h3>Phím mũi tên</h3>
+<p>Shell Python tiện lợi để khám phá và khắc phục sự cố mã. Người dùng có thể thử điều gì đó, xem kết quả, rồi thử điều khác. Khi một lỗi xảy ra, thông báo lỗi được hiển thị, nhưng chương trình tiếp tục chạy. Bằng cách đó, người dùng có thể sửa dòng trước và sửa lỗi tương tác.</p>
+<p>Từ viết tắt REPL (phát âm &quot;rep ul&quot;) thường được sử dụng khi đề cập đến shell. REPL là viết tắt của &quot;read-eval-print loop&quot; (vòng lặp đọc-đánh giá-in), mô tả tính lặp lại của shell:</p>
+<ul><li>Đọc/nhập một số mã</li><li>Đánh giá/chạy mã</li><li>In bất kỳ kết quả nào</li><li>Quay lại bước 1</li></ul>
+<p>Hầu hết shell duy trì lịch sử mọi dòng mã người dùng gõ. Nhấn phím mũi tên lên hoặc xuống trên bàn phím hiển thị lịch sử. Mũi tên lên hiển thị dòng trước; mũi tên xuống hiển thị dòng tiếp theo. Bằng cách đó, người dùng có thể lặp lại một dòng mà không phải gõ lại dòng đó.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Sửa lỗi gõ</h4>
+<p>Sửa lỗi gõ; chương 2, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng phím mũi tên</h4>
+<ul><li>chỉ phím mũi tên lên</li><li>mũi tên lên và xuống</li><li>mũi tên lên và trái</li><li>nhấn mũi tên lên hai lần</li><li>nhấn mũi tên xuống hai lần</li><li>nhấn mũi tên trái hai lần</li></ul>
+<h3>Thử xem</h3>
+<h4>Khám phá shell</h4>
+<p>Chạy mã tương tác là một cách tuyệt vời để học cách Python hoạt động. Mở shell Python trên máy tính của bạn, hoặc sử dụng shell tại python.org/shell. Sau đó nhập bất kỳ mã Python nào, từng dòng một, để xem kết quả. Dưới đây là vài biểu thức để thử:</p>
+<ul><li>x = 5</li><li>3*x - 5</li><li>3 * (x-5)</li><li>x</li><li>type(1)</li><li>type(&#x27;1&#x27;)</li><li>str(1)</li><li>int(&#x27;1&#x27;)</li><li>abs(-5)</li><li>abs(5)</li><li>len(&quot;Yo&quot;)</li><li>len(&quot;HoHo&quot;)</li><li>round(9.49)</li><li>round(9.50)</li></ul>
+<p>Lưu ý: Các hàm này (type, str, int, len và round) sẽ được khám phá chi tiết hơn sau trong chương. Bạn có thể đọc thêm về các hàm tích hợp trong tài liệu Python.</p>
+<h3>Thử xem</h3>
+<h4>Sửa lỗi</h4>
+<p>Mở shell Python trên máy tính của bạn, hoặc sử dụng shell tại python.org/shell. Chạy hai câu lệnh sau trong shell:</p>
+<ul><li>x = 123</li><li>y = 456</li></ul>
+<p>Mắc lỗi là phổ biến khi gõ trong shell. Các dòng sau gồm lỗi gõ và lỗi khác. Đối với mỗi dòng: (1) chạy dòng trong shell để xem kết quả, (2) nhấn mũi tên lên để lặp lại dòng, và (3) sửa dòng để có kết quả đúng.</p>
+<ul><li>print(&quot;Easy as&quot;, X)</li><li>print(&quot;y divided by 2 is&quot;, y / 0)</li><li>name = intput(&quot;What is your name? &quot;)</li><li>print(name, &quot;is&quot;, int(name), &quot;letters long.&quot;)</li><li>print(&quot;That&#x27;s all folks!)</li></ul>
+<p>Đầu ra mong đợi, sau khi sửa lỗi gõ, nên trông như:</p>
+<ul><li>Easy as 123</li><li>y divided by 2 is 228.0</li><li>(không lỗi/đầu ra)</li><li>Stacie is 6 letters long.</li><li>That&#x27;s all folks!</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Python là ngôn ngữ _____.</li><li>Điều nào sau đây là dòng mã cơ bản nhất trình thông dịch có thể chạy?</li><li>Kết quả nào shell hiển thị sau khi chạy dòng name = input()?</li><li>Phím mũi tên nào cần thiết để sửa lỗi gõ?</li><li>Phím nào người dùng sẽ nhấn để quay lại hai dòng?</li></ul></div>
+<div>
+<h2>2.2 Chuyển đổi kiểu</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Giải thích cách trình thông dịch sử dụng chuyển đổi kiểu ngầm.</li><li>Sử dụng chuyển đổi kiểu rõ ràng với int(), float() và str().</li></ul>
+<h3>Chuyển đổi kiểu ngầm</h3>
+<p>Các thao tác phổ biến cập nhật một biến sao cho kiểu dữ liệu của biến cần được thay đổi. Ví dụ: GPS đầu tiên gán distance với 250, một số nguyên. Sau một lần rẽ sai, GPS gán distance với 252.5, một số thực. Trình thông dịch Python sử dụng chuyển đổi kiểu ngầm để tự động chuyển đổi một kiểu dữ liệu thành kiểu khác. Khi distance được gán với 252.5, trình thông dịch sẽ chuyển distance từ số nguyên thành số thực mà lập trình viên không cần chỉ định chuyển đổi.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Đánh giá sách</h4>
+<p>Ví dụ: Đánh giá sách; chương 2, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Chuyển đổi kiểu ngầm trong thực hành</h4>
+<p>Xem xét ví dụ trên.</p>
+<ul><li>float</li><li>số nguyên</li><li>float</li><li>số nguyên</li></ul>
+<pre>x = 42.0
+x = x * 1</pre>
+<ul><li>float</li><li>số nguyên</li></ul>
+<h3>Chuyển đổi kiểu rõ ràng</h3>
+<p>Lập trình viên thường cần thay đổi kiểu dữ liệu để thực hiện một thao tác. Ví dụ: Một chương trình nên đọc hai giá trị bằng input() và cộng các giá trị. Nhớ input() đọc giá trị dưới dạng chuỗi. Lập trình viên có thể sử dụng chuyển đổi kiểu rõ ràng để chuyển đổi một kiểu dữ liệu thành kiểu khác.</p>
+<ul><li>int() chuyển đổi một kiểu dữ liệu thành số nguyên. Bất kỳ phần phân số nào bị loại bỏ. Ví dụ: int(5.9) tạo ra 5.</li><li>float() chuyển đổi một kiểu dữ liệu thành số thực. Ví dụ: float(2) tạo ra 2.0.</li><li>str() chuyển đổi một kiểu dữ liệu thành chuỗi. Ví dụ: str(3.14) tạo ra &quot;3.14&quot;.</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ: Đặt pizza</h4>
+<p>Ví dụ: Đặt pizza; chương 2, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ví dụ: Đặt pizza</h4>
+<p>Xem xét ví dụ trên.</p>
+<ul><li>float()</li><li>input()</li><li>int()</li><li>Sử dụng float() thay vì int().</li><li>Thêm 1 vào kết quả của int().</li><li>Thêm str() quanh int().</li></ul>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng int(), float() và str()</h4>
+<p>Cho x = 4.5 và y = int(x), giá trị của mỗi biểu thức là gì?</p>
+<ul><li>4</li><li>5</li><li>4.5</li><li>&quot;4.5&quot;</li><li>4.0</li><li>4.5</li></ul>
+<h3>Thử xem</h3>
+<h4>Điểm trung bình</h4>
+<p>Chương trình sau tính trung bình của ba điểm thi định trước và in trung bình hai lần. Cải thiện chương trình để đọc ba điểm từ đầu vào và in trung bình đầu tiên dưới dạng số thực, rồi dưới dạng số nguyên, sử dụng chuyển đổi kiểu rõ ràng. Bỏ qua bất kỳ khác biệt nào xảy ra do làm tròn.</p>
+<h3>Thử xem</h3>
+<h4>Cốc nước</h4>
+<p>Chương trình sau nên đọc số ounce nước người dùng uống hôm nay và tính số cốc đã uống và số cốc còn phải uống dựa trên mục tiêu hằng ngày. Giả sử một cốc chứa 8 ounce. Sửa mã để tính cups_drank và cups_left và khớp với sau:</p>
+<ul><li>ounces là số nguyên biểu diễn số ounce người dùng đã uống.</li><li>cups_drank là số thực biểu diễn số cốc nước đã uống.</li><li>cups_left là số nguyên biểu diễn số cốc nước còn phải uống (làm tròn xuống) trong mục tiêu hằng ngày 8 cốc.</li></ul>
+<h3>Thử xem</h3>
+<h4>Tích dưới dạng số thực</h4>
+<p>Chương trình sau đọc hai số nguyên dưới dạng chuỗi. Tính tích của hai số nguyên, và in kết quả dưới dạng số thực.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Kiểu dữ liệu của book_rating trên dòng 7 là gì?</li><li>Kiểu dữ liệu của book_rating sẽ là gì nếu update = 1.0 thay vì 0.5?</li><li>Kiểu dữ liệu của x sau khi mã sau thực thi là gì?</li><li>Hàm nào chuyển đổi số lát đầu vào thành kiểu dữ liệu có thể sử dụng trong tính toán?</li><li>Dòng 3 có thể thay đổi như thế nào để cải thiện chương trình tổng thể?</li></ul></div>
+<div>
+<h2>2.3 Kiểu dữ liệu hỗn hợp</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Xác định các kiểu dữ liệu được tạo bởi các thao tác với số nguyên, số thực và chuỗi.</li><li>Sử dụng toán tử và chuyển đổi kiểu để kết hợp số nguyên, số thực và chuỗi.</li></ul>
+<h3>Kết hợp số nguyên và số thực</h3>
+<p>Lập trình viên thường cần kết hợp các số có kiểu dữ liệu khác nhau. Ví dụ: Một chương trình tính tổng cho một đơn hàng mua sắm trực tuyến:</p>
+<pre>    quantity = int(input())
+    price = float(input())
+    total = quantity * price
+    print(total)</pre>
+<p>quantity là số nguyên, và price là số thực. Vậy kiểu dữ liệu của total là gì? Đối với đầu vào 3 và 5.0, total là số thực, và chương trình in 15.0.</p>
+<p>Kết hợp số nguyên và số thực tạo ra số thực. Số thực theo mặc định được in với ít nhất một chữ số sau dấu thập phân và có bao nhiêu chữ số cần thiết để biểu diễn giá trị. Lưu ý: Phép chia sử dụng toán tử / luôn tạo ra số thực.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Thao tác kết hợp số nguyên và số thực</h4>
+<p>Thao tác kết hợp số nguyên và số thực; chương 2, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Thao tác kết hợp số nguyên và số thực</h4>
+<ul><li>2</li><li>2.0</li><li>18</li><li>18.0</li><li>10</li><li>10.0</li><li>3.0</li><li>3.5</li><li>3</li><li>3.0</li><li>7.0</li><li>7</li><li>4.5</li><li>4.75</li></ul>
+<h3>Kết hợp kiểu số và chuỗi</h3>
+<p>Chuyển đổi kiểu dễ dàng trong Python có thể dẫn lập trình viên giả định bất kỳ kiểu dữ liệu nào có thể kết hợp với kiểu khác. Ví dụ: Chương trình của Noor đọc một số từ đầu vào và sử dụng số trong một phép tính. Điều này dẫn đến lỗi trong chương trình vì hàm input() theo mặc định lưu số dưới dạng chuỗi. Chuỗi và kiểu dữ liệu số không tương thích cho phép cộng, trừ và chia. Một trong các toán hạng cần được chuyển đổi rõ ràng tùy thuộc vào mục tiêu số học hoặc nối chuỗi.</p>
+<p>Toán tử * cũng đóng vai trò toán tử lặp, chấp nhận một toán hạng chuỗi và một toán hạng số nguyên và lặp lại chuỗi. Ví dụ: &quot;banjo&quot; * 3 tạo ra &quot;banjobanjobanjo&quot;.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Cộng chuỗi và số nguyên</h4>
+<p>Cộng chuỗi và số nguyên; chương 2, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Thao tác kết hợp kiểu số và chuỗi</h4>
+<ul><li>&#x27;3456&#x27;</li><li>90</li><li>&#x27;90&#x27;</li><li>&#x27;12 red roses&#x27;</li><li>&#x27;12&#x27;</li><li>Lỗi</li><li>&#x27;150&#x27;</li><li>150</li><li>&#x27;505050&#x27;</li><li>12.2</li><li>&#x27;12.2&#x27;</li><li>Lỗi</li><li>180</li><li>180.0</li><li>&#x27;180&#x27;</li><li>162.14</li><li>&#x27;3.14159&#x27;</li><li>Lỗi</li><li>&#x27;this&#x27;</li><li>&#x27;thisthis&#x27;</li><li>Lỗi</li></ul>
+<h3>Thử xem</h3>
+<h4>Sau dấu thập phân</h4>
+<p>Viết một chương trình đọc một chuỗi chữ số biểu diễn các chữ số sau dấu thập phân của một số, num. Nối chuỗi đầu vào cùng với &#x27;.&#x27; và num, và in kết quả. Ví dụ: Nếu đầu vào là 345, chương trình sẽ in 2.345.</p>
+<h3>Thử xem</h3>
+<h4>In n lần</h4>
+<p>Viết một chương trình đọc hai chuỗi, str1 và str2, và một số nguyên, count. Nối hai chuỗi với một khoảng trắng ở giữa và một ký tự xuống dòng (&quot;\n&quot;) ở cuối. In chuỗi kết quả count lần.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>int(&#x27;34&#x27;) + 56</li><li>str(12) + &#x27; red roses&#x27;</li><li>&#x27;50&#x27; * 3</li><li>str(5.2) + 7</li><li>80.0 + int(&#x27;100&#x27;)</li><li>str(3.14) + &#x27;159&#x27;</li><li>2.0 * &#x27;this&#x27;</li></ul></div>
+<div>
+<h2>2.4 Lỗi dấu phẩy động</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Giải thích các không chính xác số liên quan đến biểu diễn dấu phẩy động.</li><li>Sử dụng hàm round() để giảm thiểu lỗi dấu phẩy động trong đầu ra.</li></ul>
+<h3>Lỗi dấu phẩy động</h3>
+<p>Máy tính lưu trữ thông tin bằng các số 0 và 1. Mọi thông tin phải được chuyển đổi thành một chuỗi các số 0 và 1. Ví dụ: 5 được chuyển đổi thành 101. Vì chỉ hai giá trị, 0 hoặc 1, được phép, định dạng được gọi là nhị phân.</p>
+<p>Giá trị dấu phẩy động được lưu trữ dưới dạng nhị phân bởi Python. Việc chuyển đổi một số dấu phẩy động thành nhị phân cơ bản dẫn đến các loại lỗi dấu phẩy động cụ thể.</p>
+<p>Lỗi làm tròn xảy ra khi giá trị dấu phẩy động được lưu trữ sai dưới dạng xấp xỉ. Sự khác biệt giữa một xấp xỉ của một giá trị được sử dụng trong tính toán và giá trị đúng (thật) được gọi là lỗi làm tròn.</p>
+<p>Ví dụ: Lưu trữ số thực (0.1)10 dẫn đến các giá trị nhị phân thực sự tạo ra (0.1000000000000000055511151231257827021181583404541015625)10 khi chuyển đổi ngược lại, không chính xác bằng (0.1)10.</p>
+<table><tr><td># Print floats with 30 decimal places print(f&#x27;{0.1:.30f}&#x27;) # prints 0.1 print(f&#x27;{0.2:.30f}&#x27;) # prints 0.2 print(f&#x27;{0.4:.30f}&#x27;) # prints 0.4</td><td>0.100000000000000005551115123126 0.200000000000000011102230246252 0.400000000000000022204460492503</td></tr></table>
+<p>Lỗi tràn xảy ra khi một giá trị quá lớn để lưu trữ. Giá trị dấu phẩy động tối đa và tối thiểu có thể biểu diễn là 1.8×103081.8×10308 và −1.8×10308−1.8×10308, tương ứng. Cố lưu trữ một giá trị dấu phẩy động ngoài phạm vi (−1.8×10308,1.8×10308)(−1.8×10308,1.8×10308) dẫn đến lỗi tràn.</p>
+<p>Dưới đây, 3.02563.0256 và 3.05123.0512 có thể biểu diễn, nhưng 3.010243.01024 quá lớn và gây lỗi tràn.</p>
+<table><tr><td>print(&#x27;3.0 to the power of 256 =&#x27;, 3.0**256) print(&#x27;3.0 to the power of 512 = &#x27;, 3.0**512) print(&#x27;3.0 to the power of 1024 = &#x27;, 3.0**1024)</td><td>3.0 to the power of 256 = 1.3900845237714473e+122 3.0 to the power of 512 = 1.9323349832288915e+244 3.0 to the power of 1024 = Traceback (most recent call last): File &quot;&lt;stdin&gt;&quot;, line 3, in &lt;module&gt; print(&#x27;3.0 to the power of 1024 = &#x27;, 3.0**1024) OverflowError: (34, &#x27;Numerical result out of range&#x27;)</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lỗi dấu phẩy động</h4>
+<p>Đối với mỗi tình huống, lỗi nào xảy ra?</p>
+<ul><li>làm tròn</li><li>tràn</li><li>làm tròn</li><li>tràn</li></ul>
+<h3>Hàm round() dấu phẩy động</h3>
+<p>Hàm round() của Python được sử dụng để làm tròn một số dấu phẩy động đến một số chữ số thập phân cho trước. Hàm yêu cầu hai đối số. Đối số đầu tiên là số cần làm tròn. Đối số thứ hai quyết định số chữ số thập phân mà số được làm tròn đến. Nếu đối số thứ hai không được cung cấp, số sẽ được làm tròn đến số nguyên gần nhất. Hàm round() có thể được sử dụng để giảm thiểu lỗi dấu phẩy động.</p>
+<p>Ví dụ:</p>
+<ul><li>round(2.451, 2) = 2.45</li><li>round(2.451) = 2</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Ví dụ về hàm round()</h4>
+<p>Ví dụ về hàm round (); chương 2, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ví dụ về hàm round()</h4>
+<ul><li>6</li><li>6.6</li><li>7</li><li>3</li><li>3.5</li><li>3.50</li><li>12.0</li><li>12</li><li>12.00</li><li>0.1</li><li>0.10</li><li>0.1000000000000000055511151231257827021181583404541015625</li></ul>
+<h3>Thử xem</h3>
+<h4>Tiền boa không chính xác</h4>
+<p>Mã sau tính số tiền boa, cho số tiền hóa đơn và tỷ lệ boa. Thử nghiệm với các số tiền hóa đơn và tỷ lệ boa sau và xem liệu bất kỳ không chính xác nào có thể xảy ra trong tính số tiền boa.</p>
+<ul><li>số tiền hóa đơn: 22.70 và 33.33</li><li>tỷ lệ boa: 0.15, 0.18 và 0.20</li></ul>
+<h3>Thử xem</h3>
+<h4>Diện tích tam giác</h4>
+<p>Hoàn thành các bước sau để tính diện tích tam giác, và in kết quả của mỗi bước. Diện tích tam giác là bh2bh2, trong đó b là đáy và h là chiều cao.</p>
+<ul><li>Tính diện tích tam giác với đáy = 7 và chiều cao = 3.5.</li><li>Làm tròn diện tích tam giác đến một chữ số thập phân.</li><li>Làm tròn diện tích tam giác đến giá trị số nguyên gần nhất.</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>(Ví dụ trên cho thấy chuỗi định dạng hoặc f-string, được giới thiệu trong chương Đối tượng.)</li><li>Câu lệnh result = 2.0 * (10.0 ** 500) gán biến result với giá trị quá lớn.</li><li>0.123456789012345678901234567890 * 0.1 tạo ra 0.012345678901234568430878013601.</li><li>Đối với mỗi tình huống, lỗi nào xảy ra?</li><li>Đầu ra của round(6.6) là gì?</li><li>Đầu ra của round(3.5, 2) là gì?</li><li>Đầu ra của round(12) là gì?</li><li>Đầu ra của round(0.1, 1) là gì?</li></ul></div>
+<div>
+<h2>2.5 Chia số nguyên</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Đánh giá các biểu thức liên quan đến phép chia sàn và modulo.</li><li>Sử dụng toán tử modulo để chuyển đổi giữa các đơn vị đo.</li></ul>
+<h3>Phép chia và modulo</h3>
+<p>Python cung cấp hai cách chia số:</p>
+<ul><li>Phép chia thực (/) chuyển đổi số thành số thực trước khi chia. Ví dụ: 7 / 4 trở thành 7.0 / 4.0, kết quả 1.75.</li><li>Phép chia sàn (//) tính thương, hay số lần chia. Ví dụ: 7 // 4 là 1 vì 4 vào 7 một lần, dư 3. Toán tử modulo (%) tính số dư. Ví dụ: 7 % 4 là 3.</li></ul>
+<p>Lưu ý: Toán tử % theo truyền thống được phát âm &quot;mod&quot; (viết tắt của &quot;modulo&quot;). Ví dụ: Khi đọc 7 % 4 thành tiếng, lập trình viên sẽ nói &quot;seven mod four.&quot;</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Thương và số dư</h4>
+<p>Thương và số dư; chương 2, video 8</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Phép chia và modulo</h4>
+<p>Giá trị của mỗi biểu thức là gì?</p>
+<ul><li>2</li><li>2.6</li><li>3</li><li>2</li><li>2.6</li><li>3</li><li>0</li><li>0.25</li><li>1</li><li>0</li><li>2</li><li>Lỗi</li></ul>
+<h3>Chuyển đổi đơn vị</h3>
+<p>Phép chia hữu ích để chuyển đổi một đơn vị đo thành đơn vị khác. Để chuyển centimét thành mét, một biến được chia cho 100. Ví dụ: 300 centimét chia cho 100 là 3 mét.</p>
+<p>Số lượng thường không chia đều dưới dạng số nguyên. 193 centimét là 1.93 mét, hoặc 1 mét và 93 centimét. Một chương trình có thể sử dụng phép chia sàn và modulo để tách các đơn vị:</p>
+<ul><li>Thương, 1 mét, là 193 // 100.</li><li>Số dư, 93 centimét, là 193 % 100.</li></ul>
+<p>Chương trình thường sử dụng phép chia sàn và modulo cùng nhau. Nếu một dòng mã chia sàn cho m, dòng tiếp theo có thể modulo cho m. Đơn vị m mà một số lượng được chia được gọi là mô-đun. Ví dụ: Khi chuyển centimét thành mét, mô-đun là 100.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tiền và thời gian</h4>
+<p>Tiền và thời gian; chương 2, video 9</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Chuyển đổi đơn vị</h4>
+<ul><li>40</li><li>60</li><li>280</li><li>ounces = ounces % 16</li><li>pounds = ounces % 16</li><li>ounces = ounces - pounds * 16</li></ul>
+<h3>Thử xem</h3>
+<h4>Thời gian đến</h4>
+<p>Có một thiết bị di động có thể là cứu cánh trên các chuyến đi đường dài. Các chương trình như Google Maps tìm tuyến đường ngắn nhất và ước tính thời gian đến. Thời gian đến dựa trên thời gian hiện tại cộng với thời gian chuyến đi sẽ mất.</p>
+<p>Viết một chương trình (1) nhập thời gian hiện tại và độ dài ước tính của một chuyến đi, (2) tính thời gian đến, và (3) xuất kết quả theo giờ và phút. Chương trình của bạn nên sử dụng các lời nhắc sau (đầu vào người dùng in đậm):</p>
+<pre>13
+    Current minute (0-59)? 25
+    Trip time (in minutes)? 340
+    Current hour (0-23)? 13
+    Current minute (0-59)? 25
+    Trip time (in minutes)? 340</pre>
+<p>Trong ví dụ này, thời gian hiện tại là 13:25 (1:25pm). Thời gian chuyến đi là 340 phút (5 giờ và 40 phút). 340 phút sau 13:25 là 19:05 (7:05pm). Chương trình của bạn nên xuất kết quả theo định dạng này:</p>
+<pre>    Arrival hour is 19
+    Arrival minute is 5</pre>
+<p>Giờ đến phải nằm giữa 0 và 23. Ví dụ: Thêm 120 phút vào 23:00 nên là 1:00, không phải 25:00. Phút đến phải nằm giữa 0 và 59. Ví dụ: Thêm 20 phút vào 8:55 nên là 9:15, không phải 8:75.</p>
+<p>Gợi ý: Nhân giờ hiện tại với 60 để chuyển giờ thành phút. Sau đó, tính thời gian đến, theo tổng số phút, dưới dạng số nguyên.</p>
+<p>Mã của bạn không được sử dụng từ khóa Python từ các chương sau, chẳng hạn if hoặc while. Lời giải chỉ yêu cầu phép cộng, nhân, chia và modulo.</p>
+<h3>Thử xem</h3>
+<h4>Máy đổi tiền</h4>
+<p>Lối tự thanh toán đang ngày càng phổ biến tại các cửa hàng tạp hóa. Khách hàng quét các mặt hàng của họ, và một máy tính xác định tổng số tiền mua. Khách hàng trả bằng tiền mặt chèn tiền giấy đô la, và một máy tự động nhả tiền thừa bằng xu.</p>
+<p>Đó là nơi chương trình này đi vào câu chuyện. Nhiệm vụ của bạn là tính bao nhiêu mỗi loại xu cần nhả. Chương trình của bạn nên sử dụng các lời nhắc sau (đầu vào người dùng in đậm):</p>
+<pre>    Total amount? 18.76
+    Cash payment? 20</pre>
+<p>Bạn có thể giả sử tiền mặt trả sẽ luôn là một số nguyên (biểu diễn tiền giấy đô la) lớn hơn hoặc bằng tổng số tiền. Chương trình nên tính và xuất số tiền thừa và bao nhiêu đô la, quarter, dime, nickel và penny nên được nhả:</p>
+<pre>    Change Due $1.24
+    
+     Dollars: 1
+    Quarters: 0
+       Dimes: 2
+     Nickels: 0
+     Pennies: 4</pre>
+<p>Gợi ý: Tính tổng tiền thừa, theo cent, dưới dạng số nguyên. Sử dụng hàm round() để tránh lỗi dấu phẩy động.</p>
+<p>Mã của bạn không được sử dụng từ khóa Python từ các chương sau, chẳng hạn if hoặc while. Lời giải chỉ yêu cầu phép trừ, nhân, chia và modulo.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>2 % 0</li><li>Mô-đun để chuyển phút thành giờ là gì?</li><li>Chương trình có dòng pounds = ounces // 16. Dòng mã tiếp theo có thể là gì?</li></ul></div>
+<div>
+<h2>2.6 Mô-đun math</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Phân biệt giữa hàm tích hợp và hàm toán học.</li><li>Sử dụng các hàm và hằng được định nghĩa trong mô-đun math.</li></ul>
+<h3>Nhập mô-đun</h3>
+<p>Python đi kèm một thư viện chuẩn phong phú các mô-đun. Mô-đun là mã đã viết trước có thể được nhập trong một chương trình. Câu lệnh import định nghĩa một biến để truy cập mã trong một mô-đun. Câu lệnh import thường xuất hiện ở đầu chương trình.</p>
+<p>Thư viện chuẩn cũng định nghĩa các hàm tích hợp như print(), input() và float(). Hàm tích hợp luôn có sẵn và không cần được nhập. Danh sách đầy đủ các hàm tích hợp có sẵn trong tài liệu chính thức của Python.</p>
+<p>Một mô-đun thường dùng trong thư viện chuẩn là mô-đun math. Mô-đun này định nghĩa các hàm như sqrt() (căn bậc hai). Để gọi sqrt(), một chương trình phải nhập math và sử dụng biến math kết quả theo sau là dấu chấm. Ví dụ: math.sqrt(25) đánh giá thành 5.0.</p>
+<p>Chương trình sau nhập và sử dụng mô-đun math, và sử dụng các hàm tích hợp cho đầu vào và đầu ra.</p>
+<h3>Ví dụ 2.1</h3>
+<h4>Tính khoảng cách giữa hai điểm</h4>
+<pre>    import math
+    
+    x1 = float(input(&quot;Enter x1: &quot;))
+    y1 = float(input(&quot;Enter y1: &quot;))
+    x2 = float(input(&quot;Enter x2: &quot;))
+    y2 = float(input(&quot;Enter y2: &quot;))
+    
+    distance = math.sqrt((x2-x1)**2 + (y2-y1)**2)
+    print(&quot;The distance is&quot;, distance)</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Nhập math trong shell Python</h4>
+<p>Nhập math trong shell Python; chương 2, video 10</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Hàm tích hợp và mô-đun math</h4>
+<ul><li>Mô-đun math không có sẵn.</li><li>Biến pie bị viết sai chính tả.</li><li>Mô-đun math chưa được nhập.</li><li>log()</li><li>round()</li><li>sqrt()</li><li>math.abs(1)</li><li>math.log(1)</li><li>math.sqrt(1)</li></ul>
+<h3>Hàm toán học</h3>
+<p>Các hàm và hằng toán học thường dùng được trình bày dưới đây. Danh sách mô-đun math đầy đủ có sẵn trong tài liệu chính thức của Python.</p>
+<table><tr><td>Hằng</td><td>Giá trị</td><td>Mô tả</td></tr><tr><td>math.e</td><td>e=2.71828…e=2.71828…</td><td>Số Euler: cơ số của logarit tự nhiên.</td></tr><tr><td>math.pi</td><td>π=3.14159…π=3.14159…</td><td>Tỷ lệ chu vi với đường kính của một vòng tròn.</td></tr><tr><td>math.tau</td><td>τ=6.28318…τ=6.28318…</td><td>Tỷ lệ chu vi với bán kính của một vòng tròn. Tau bằng 2π.</td></tr></table>
+<table><tr><td>Hàm</td><td>Mô tả</td><td>Ví dụ</td></tr><tr><td>Lý thuyết số</td></tr><tr><td>math.ceil(x)</td><td>Trần của x: số nguyên nhỏ nhất lớn hơn hoặc bằng x.</td><td>math.ceil(7.4) →→ 8 math.ceil(-7.4) →→ -7</td></tr><tr><td>math.floor(x)</td><td>Sàn của x: số nguyên lớn nhất nhỏ hơn hoặc bằng x.</td><td>math.floor(7.4) →→ 7 math.floor(-7.4) →→ -8</td></tr><tr><td>Lũy thừa và logarit</td></tr><tr><td>math.log(x)</td><td>Logarit tự nhiên của x (cơ số e).</td><td>math.log(math.e) →→ 1.0 math.log(0) →→ ValueError: math domain error</td></tr><tr><td>math.log(x, base)</td><td>Logarit của x theo cơ số cho trước.</td><td>math.log(8, 2) →→ 3.0 math.log(10000, 10) →→ 4.0</td></tr><tr><td>math.pow(x, y)</td><td>x nâng lên lũy thừa y. Không giống toán tử **, math.pow() chuyển đổi x và y thành kiểu float.</td><td>math.pow(3, 0) →→ 1.0 math.pow(3, 3) →→ 27.0</td></tr><tr><td>math.sqrt(x)</td><td>Căn bậc hai của x.</td><td>math.sqrt(9) →→ 3.0 math.sqrt(-9) →→ ValueError: math domain error</td></tr><tr><td>Lượng giác</td></tr><tr><td>math.cos(x)</td><td>Cosin của x radian.</td><td>math.cos(0) →→ 1.0 math.cos(math.pi) →→ -1.0</td></tr><tr><td>math.sin(x)</td><td>Sin của x radian.</td><td>math.sin(0) →→ 0.0 math.sin(math.pi/2) →→ 1.0</td></tr><tr><td>math.tan(x)</td><td>Tang của x radian.</td><td>math.tan(0) →→ 0.0 math.tan(math.pi/4) →→ 0.999 (Lỗi làm tròn; kết quả nên là 1.0.)</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Sử dụng hàm và hằng toán học</h4>
+<ul><li>xấp xỉ 2.718</li><li>xấp xỉ 3.142</li><li>xấp xỉ 6.283</li><li>số thực 10.0</li><li>số nguyên 10</li><li>ValueError: math domain error</li><li>pi * r**2</li><li>math.pi * r**2</li><li>math.pi * r*2</li><li>3 ** 3</li><li>3.0 ** 3</li><li>math.pow(3, 3)</li></ul>
+<h3>Thử xem</h3>
+<h4>Công thức bậc hai</h4>
+<p>Trong đại số, một phương trình bậc hai được viết là ax2+bx+c=0ax2+bx+c=0. Các hệ số a, b và c là các giá trị đã biết. Biến x biểu diễn một giá trị chưa biết. Ví dụ: 2x2+3x−5=02x2+3x−5=0 có các hệ số a=2a=2, b=3b=3 và c=−5c=−5. Công thức bậc hai cung cấp một cách nhanh và dễ để giải phương trình bậc hai cho x:</p>
+<p>Ký hiệu cộng-trừ chỉ ra phương trình có hai nghiệm. Tuy nhiên, Python không có toán tử cộng-trừ. Để sử dụng công thức này trong Python, công thức phải được tách ra:</p>
+<p>Viết mã cho công thức bậc hai trong chương trình dưới đây. Kiểm tra chương trình của bạn sử dụng các giá trị sau cho a, b và c:</p>
+<table><tr><td>Đầu vào cung cấp</td><td>Đầu ra mong đợi</td></tr><tr><td>a</td><td>b</td><td>c</td><td>x1</td><td>x2</td></tr><tr><td>1</td><td>0</td><td>-4</td><td>2.0</td><td>-2.0</td></tr><tr><td>1</td><td>2</td><td>-3</td><td>1.0</td><td>-3.0</td></tr><tr><td>2</td><td>1</td><td>-1</td><td>0.5</td><td>-1.0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>chia cho không</td></tr><tr><td>1</td><td>0</td><td>1</td><td>lỗi miền toán học</td></tr></table>
+<h3>Thử xem</h3>
+<h4>Công thức hình trụ</h4>
+<p>Trong hình học, diện tích bề mặt và thể tích của một hình trụ tròn thẳng có thể được tính như sau:</p>
+<p>Viết mã cho hai công thức này trong chương trình dưới đây. Gợi ý: Lời giải của bạn nên sử dụng cả math.pi và math.tau. Kiểm tra chương trình của bạn sử dụng các giá trị sau cho r và h:</p>
+<table><tr><td>Đầu vào cung cấp</td><td>Đầu ra mong đợi</td></tr><tr><td>r</td><td>h</td><td>diện tích</td><td>thể tích</td></tr><tr><td>0</td><td>0</td><td>0.0</td><td>0.0</td></tr><tr><td>1</td><td>1</td><td>12.57</td><td>3.14</td></tr><tr><td>1</td><td>2</td><td>18.85</td><td>6.28</td></tr><tr><td>2.5</td><td>4.8</td><td>114.67</td><td>94.25</td></tr><tr><td>3.1</td><td>7.0</td><td>196.73</td><td>211.33</td></tr></table>
+<p>Nếu bạn nhận được một lỗi, hãy thử tra cứu lỗi đó có nghĩa là gì.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Trong ví dụ trên, khi đánh giá math, tại sao trình thông dịch gây NameError?</li><li>Hàm nào trong số này là tích hợp và không cần nhập?</li><li>Biểu thức nào dẫn đến lỗi?</li><li>Bảng 2.3 Ví dụ hằng trong mô-đun math.</li><li>Giá trị của math.tau/2 là gì?</li><li>Giá trị của math.sqrt(100) là gì?</li><li>πr2 trong cú pháp Python là gì?</li><li>Biểu thức nào trả về số nguyên 27?</li><li>Bảng 2.5.</li><li>Bảng 2.6.</li></ul></div>
+<div>
+<h2>2.7 Định dạng mã</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Xác định khoảng cách tốt cho biểu thức và câu lệnh.</li><li>Viết câu lệnh nhiều dòng bằng nối dòng ngầm.</li></ul>
+<h3>Khoảng cách khuyến nghị</h3>
+<p>Hầu hết khoảng trắng trong mã Python bị bỏ qua khi chạy chương trình; tuy nhiên, khoảng trắng ở đầu dòng rất quan trọng. Hai chương trình sau tương đương:</p>
+<ul><li>Khoảng cách tốt: name = input(&quot;Enter someone&#x27;s name: &quot;) place = input(&quot;Enter a famous place: &quot;) print(name, &quot;should visit&quot;, place + &quot;!&quot;)</li><li>Khoảng cách kém: name=input (&quot;Enter someone&#x27;s name: &quot; ) place =input(&quot;Enter a famous place: &quot;) print( name,&quot;should visit&quot; , place+ &quot;!&quot;)</li></ul>
+<p>Người ta có thể lập luận khoảng trắng thiếu hoặc thừa không quan trọng. Sau tất cả, hai chương trình trên chạy chính xác cùng cách. Tuy nhiên, phiên bản &quot;khoảng cách kém&quot; khó đọc hơn. Mã như name=input và place+ có thể dẫn đến nhầm lẫn.</p>
+<p>Lập trình viên giỏi viết mã dễ đọc nhất có thể. Bằng cách đó, các lập trình viên khác có nhiều khả năng hiểu mã. Để khuyến khích nhất quán, cộng đồng Python có một bộ hướng dẫn về nơi đặt khoảng trắng và dòng trống, đặt tên biến gì, cách chia dòng dài và các chủ đề quan trọng khác.</p>
+<h3>Hướng dẫn phong cách Python</h3>
+<p>PEP 8 là hướng dẫn phong cách chính thức cho Python. PEP là viết tắt của Python Enhancement Proposal (Đề xuất cải tiến Python). Thành viên cộng đồng Python viết PEP để ghi chép các thực hành tốt nhất và đề xuất tính năng mới. Bảng dưới đây dựa trên hướng dẫn từ PEP 8 dưới tiêu đề Whitespace in Expressions and Statements (Khoảng trắng trong biểu thức và câu lệnh).</p>
+<table><tr><td>Hướng dẫn</td><td>Ví dụ</td><td>Lỗi phổ biến</td></tr><tr><td>Dấu ngoặc đơn: không khoảng trắng trước hoặc sau.</td><td>print(&quot;Go team!&quot;)</td><td>print (&quot;Go team!&quot;) print( &quot;Go team!&quot; )</td></tr><tr><td>Dấu phẩy: không khoảng trắng trước, một khoảng trắng sau.</td><td>print(&quot;Hello&quot;, name)</td><td>print(&quot;Hello&quot; , name) print(&quot;Hello&quot;,name)</td></tr><tr><td>Phép gán: một khoảng trắng trước và sau =.</td><td>name = input(&quot;Your name? &quot;)</td><td>name=input(&quot;Your name? &quot;) name= input(&quot;Your name? &quot;) name =input(&quot;Your name? &quot;)</td></tr><tr><td>Nối chuỗi: một khoảng trắng trước và sau +.</td><td>print(&quot;Hi&quot;, name + &quot;!&quot;)</td><td>print(&quot;Hi&quot;, name+&quot;!&quot;) print(&quot;Hi&quot;, name+ &quot;!&quot;) print(&quot;Hi&quot;, name +&quot;!&quot;)</td></tr><tr><td>Số học: sử dụng khoảng trắng để cho thấy ưu tiên thấp hơn.</td><td>x**2 + 5*x - 8</td><td>x ** 2 + 5 * x - 8 x ** 2+5 * x-8 x**2+5*x-8</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Khoảng cách khuyến nghị</h4>
+<ul><li>name = input(&quot;What is your name? &quot;)</li><li>name = input (&quot;What is your name? &quot;)</li><li>name = input( &quot;What is your name? &quot; )</li><li>name=name+&quot;!&quot;</li><li>name = name+&quot;!&quot;</li><li>name = name + &quot;!&quot;</li><li>print(&quot;Hello&quot;,name)</li><li>print(&quot;Hello&quot;, name)</li><li>print(&quot;Hello &quot; , name)</li><li>b**2 - 4*a*c</li><li>b ** 2 - 4 * a * c</li><li>b**2 - 4*a * c</li></ul>
+<h3>Nối tự động</h3>
+<p>Chuỗi dài làm chương trình Python khó đọc. Ví dụ: Chương trình này in câu đầu tiên của Tuyên ngôn Độc lập Hoa Kỳ:</p>
+<p>print(&quot;The unanimous Declaration of the thirteen united States of America, When in the Course of human events, it becomes necessary for one people to dissolve the political bands which have connected them with another, and to assume among the powers of the earth, the separate and equal station to which the Laws of Nature and of Nature&#x27;s God entitle them, a decent respect to the opinions of mankind requires that they should declare the causes which impel them to the separation.&quot;)</p>
+<p>PEP 8 khuyến nghị mỗi dòng mã ngắn hơn 80 ký tự. Bằng cách đó, lập trình viên sẽ không cần cuộn ngang để đọc mã. Chương trình trên có thể được viết lại bằng cách chia chuỗi gốc:</p>
+<pre>     print(&quot;The unanimous Declaration of the thirteen united States of &quot;
+           &quot;America, When in the Course of human events, it becomes &quot;
+           &quot;necessary for one people to dissolve the political bands &quot;
+           &quot;which have connected them with another, and to assume among &quot;
+           &quot;the powers of the earth, the separate and equal station to &quot;
+           &quot;which the Laws of Nature and of Nature&#x27;s God entitle them, a &quot;
+           &quot;decent respect to the opinions of mankind requires that they &quot;
+           &quot;should declare the causes which impel them to the separation.&quot;)</pre>
+<p>Để tiện lợi, Python tự động nối nhiều chuỗi. Toán tử + không bắt buộc trong tình huống này.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Nối chuỗi</h4>
+<p>Nối chuỗi; chương 2, video 11</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Nối hằng chuỗi</h4>
+<ul><li>print(grandmother)</li><li>print(&quot;grand&quot; &quot;mother&quot;)</li><li>print(&quot;grand&quot;, &quot;mother&quot;)</li><li>&#x27;Today isa holiday&#x27;</li><li>&#x27;Today is a holiday&#x27;</li><li>&#x27;Today is&quot; &quot;a holiday&#x27;</li><li>Hello,Ada</li><li>Hello, Ada</li><li>SyntaxError</li></ul>
+<h3>Câu lệnh nhiều dòng</h3>
+<p>Hầu hết câu lệnh trong chương trình Python chỉ cần một dòng mã. Nhưng đôi khi câu lệnh dài hơn cần trải nhiều dòng. Python cung cấp hai cách viết câu lệnh nhiều dòng:</p>
+<ul><li>Nối dòng rõ ràng, sử dụng ký tự \: decl = &quot;The unanimous Declaration of the thirteen united States of &quot; \ &quot;America, When in the Course of human events, it becomes &quot; \ &quot;necessary for one people to dissolve the political bands...&quot;</li><li>Nối dòng ngầm, sử dụng dấu ngoặc đơn: decl = (&quot;The unanimous Declaration of the thirteen united States of &quot; &quot;America, When in the Course of human events, it becomes &quot; &quot;necessary for one people to dissolve the political bands...&quot;)</li></ul>
+<p>Nối dòng ngầm phổ biến hơn, vì nhiều câu lệnh và biểu thức sử dụng dấu ngoặc đơn dù sao. PEP 8 khuyến nghị tránh sử dụng nối dòng rõ ràng bất cứ khi nào có thể.</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Câu lệnh nhiều dòng</h4>
+<ul><li>/</li><li>\</li><li>|</li><li>Chia chuỗi thành nhiều chuỗi nhỏ hơn. print(&quot;...&quot; # first part of string &quot;...&quot; # next part of string &quot;...&quot;)</li><li>In chuỗi bằng nhiều câu lệnh print. print(&quot;...&quot;) # first part of string print(&quot;...&quot;) # next part of string print(&quot;...&quot;)</li><li>Gán chuỗi cho một biến và in biến. text = &quot;...&quot; # the entire string print(text)</li><li>print(&quot;Happy &quot; &quot;New Year&quot;)</li><li>saying = (&quot;Happy &quot; &quot;New Year&quot;)</li><li>saying= &quot;Happy &quot; &quot;New Year&quot;</li></ul>
+<h3>Thử xem</h3>
+<h4>Khoảng cách</h4>
+<p>Mã sau hoạt động đúng nhưng được định dạng kém. Đặc biệt, mã không gồm khoảng trắng được PEP 8 khuyến nghị. Hơn nữa, hai dòng dài khoảng 90 ký tự. Định dạng lại mã để tuân theo hướng dẫn trong mục này. Cẩn thận không thay đổi hành vi của chính mã.</p>
+<h3>Thử xem</h3>
+<h4>Năm trích dẫn</h4>
+<p>Viết một chương trình in năm trích dẫn sau (nguồn: BrainyQuote) từ Guido van Rossum, người tạo ra Python. Chương trình của bạn nên có chính xác năm câu lệnh print, một cho mỗi trích dẫn:</p>
+<pre>    1. &quot;If you&#x27;re talking about Java in particular, Python is about the best fit you can get amongst all the other languages. Yet the funny thing is, from a language point of view, JavaScript has a lot in common with Python, but it is sort of a restricted subset.&quot;
+    2. &quot;The second stream of material that is going to come out of this project is a programming environment and a set of programming tools where we really want to focus again on the needs of the newbie. This environment is going to have to be extremely user-friendly.&quot;
+    3. &quot;I have this hope that there is a better way. Higher-level tools that actually let you see the structure of the software more clearly will be of tremendous value.&quot;
+    4. &quot;Now, it&#x27;s my belief that Python is a lot easier than to teach to students programming and teach them C or C++ or Java at the same time because all the details of the languages are so much harder. Other scripting languages really don&#x27;t work very well there either.&quot;
+    5. &quot;I would guess that the decision to create a small special purpose language or use an existing general purpose language is one of the toughest decisions that anyone facing the need for a new language must make.&quot;</pre>
+<p>Lưu ý mọi dòng này dài hơn 80 ký tự, và một số chứa dấu ngoặc đơn. Định dạng mã bằng câu lệnh nhiều dòng và chuỗi thoát khi cần thiết.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 2.7 Hướng dẫn cho khoảng trắng.</li><li>Câu lệnh nào được định dạng đúng?</li><li>Câu lệnh nào được định dạng đúng?</li><li>Câu lệnh nào được định dạng đúng?</li><li>Biểu thức nào được định dạng đúng?</li><li>Dòng nào in từ &quot;grandmother&quot;?</li><li>Chuỗi nào tương đương với &quot;Today is&quot; &quot;a holiday&quot;?</li><li>Nếu name là &quot;Ada&quot;, print(&quot;Hello,&quot; name) xuất gì?</li><li>Ký tự nào được sử dụng cho nối dòng rõ ràng?</li><li>Cách tốt nhất để in chuỗi rất dài là gì?</li><li>Ví dụ nào bao gồm hai câu lệnh?</li></ul></div>
+<div>
+<h2>2.8 Nghề nghiệp Python</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Tóm tắt cách Python được sử dụng trong các lĩnh vực ngoài khoa học máy tính và công nghệ thông tin.</li><li>Mô tả hai loại ứng dụng khác nhau được tạo bằng Python.</li></ul>
+<h3>Lĩnh vực và ứng dụng</h3>
+<p>Học Python mở ra cánh cửa đến nhiều nghề nghiệp liên quan đến lập trình. Ví dụ chức danh công việc gồm kỹ sư phần mềm, nhà khoa học dữ liệu, nhà phát triển web và nhà phân tích hệ thống. Các công việc này thường yêu cầu bằng cấp khoa học máy tính (CS), công nghệ thông tin (IT) hoặc lĩnh vực liên quan. Tuy nhiên, lập trình không giới hạn ở các lĩnh vực và nghề nghiệp này.</p>
+<p>Nhiều chuyên gia sử dụng Python để hỗ trợ công việc họ làm. Chương trình Python có thể tự động hóa nhiệm vụ và giải quyết bài toán nhanh chóng. Bảng 2.8 cho thấy vài ví dụ Python ngoài lĩnh vực tính toán. Biết lập trình là kỹ năng hữu ích có thể nâng cao bất kỳ nghề nghiệp nào.</p>
+<p>Python là ngôn ngữ linh hoạt hỗ trợ nhiều loại ứng dụng. Bảng 2.9 cho thấy vài ví dụ chương trình có thể viết bằng Python. Với tính hữu ích và phổ biến của Python, Python là ngôn ngữ tuyệt vời để học. Một cộng đồng hỗ trợ gồm các chuyên gia và người đam mê sẵn sàng giúp đỡ.</p>
+<table><tr><td>Lĩnh vực</td><td>Ví dụ sử dụng Python</td></tr><tr><td>Kinh doanh</td><td>Một kế toán viết chương trình Python để tạo báo cáo bán hàng tùy chỉnh.</td></tr><tr><td>Giáo dục</td><td>Một giáo viên viết chương trình Python để tổ chức bài nộp bài tập về nhà.</td></tr><tr><td>Mỹ thuật</td><td>Một nghệ sĩ viết chương trình Python để vận hành một trưng bày nghệ thuật tương tác.</td></tr><tr><td>Nhân văn</td><td>Một nhà ngôn ngữ học viết chương trình Python để phân tích thay đổi trong sử dụng từ lóng.</td></tr><tr><td>Khoa học</td><td>Một nhà sinh học viết chương trình Python để phân tích chuỗi DNA cho ung thư.</td></tr></table>
+<table><tr><td>Ứng dụng</td><td>Ví dụ sử dụng Python</td></tr><tr><td>Trí tuệ nhân tạo</td><td>Một kỹ sư phát triển mô hình để hỗ trợ nhận diện hình ảnh và giọng nói. Ví dụ: Thư viện TensorFlow.</td></tr><tr><td>Trực quan hóa dữ liệu</td><td>Một nhà thống kê tạo biểu đồ để hiểu lượng dữ liệu lớn. Ví dụ: Thư viện Matplotlib.</td></tr><tr><td>Mục đích chung</td><td>Hầu hết chương trình trong cuốn sách này là chung. Ví dụ: Đọc đầu vào, thực hiện tính toán, in kết quả.</td></tr><tr><td>Tính toán khoa học</td><td>Python rất hữu ích để tiến hành thí nghiệm và phân tích dữ liệu. Ví dụ: Dự án SciPy.</td></tr><tr><td>Phát triển web</td><td>Python có thể chạy trang web tương tác. Ví dụ: Instagram được xây dựng bằng Django, một khung Python.</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lĩnh vực và ứng dụng</h4>
+<ul><li>địa lý</li><li>chăm sóc sức khỏe</li><li>khoa học chính trị</li><li>tất cả các điều trên</li><li>Matplotlib</li><li>SciPy</li><li>TensorFlow</li><li>Facebook</li><li>Instagram</li><li>WhatsApp</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Để biết thêm ví dụ ứng dụng có thể xây dựng bằng Python, xem &quot;Top 12 Fascinating Python Applications in Real-World&quot; của Rohit Sharma. Để biết thêm thông tin về nghề nghiệp liên quan Python, xem &quot;What Does a Python Developer Do?&quot; trong hướng dẫn nghề nghiệp của BrainStation.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 2.8 Python ngoài khoa học máy tính và công nghệ thông tin.</li><li>Bảng 2.9 Ứng dụng được xây dựng bằng Python.</li><li>Lĩnh vực nào sau đây sử dụng Python để hỗ trợ công việc của họ?</li><li>Thư viện Python nào sau đây tạo biểu đồ và đồ thị?</li><li>Ứng dụng nào sau đây được xây dựng bằng Python?</li></ul></div>
+<div>
+<h2>2.9 Tóm tắt chương</h2>
+<p>Điểm nổi bật từ chương này gồm:</p>
+<ul><li>Biểu thức và câu lệnh có thể chạy tương tác bằng shell.</li><li>Chuỗi đầu vào có thể chuyển đổi thành kiểu khác. Ví dụ: int(input()).</li><li>Chuỗi có thể nối với kiểu khác. Ví dụ: &quot;$&quot; + str(cost).</li><li>Số thực chịu lỗi làm tròn và tràn.</li><li>Số nguyên có thể chia chính xác bằng // và %.</li><li>Mô-đun như math cung cấp nhiều hàm hữu ích.</li><li>Định dạng dòng dài giúp cải thiện khả năng đọc.</li></ul>
+<p>Tại thời điểm này, bạn sẽ có thể viết chương trình hỏi đầu vào kiểu hỗn hợp, thực hiện tính toán toán học và xuất kết quả với định dạng tốt hơn. Bài tập lập trình dưới đây kết nối hầu hết chủ đề được trình bày trong chương.</p>
+<table><tr><td>Hàm</td><td>Mô tả</td></tr><tr><td>abs(x)</td><td>Trả về giá trị tuyệt đối của x.</td></tr><tr><td>int(x)</td><td>Chuyển đổi x (chuỗi hoặc số thực) thành số nguyên.</td></tr><tr><td>float(x)</td><td>Chuyển đổi x (chuỗi hoặc số nguyên) thành số thực.</td></tr><tr><td>str(x)</td><td>Chuyển đổi x (số thực hoặc số nguyên) thành chuỗi.</td></tr><tr><td>round(x, ndigits)</td><td>Làm tròn x đến ndigits vị trí sau dấu thập phân. Nếu ndigits bị bỏ qua, trả về số nguyên gần nhất với x.</td></tr><tr><td>Toán tử</td><td>Mô tả</td></tr><tr><td>s * n (Lặp)</td><td>Tạo chuỗi với n bản sao của s. Ví dụ: &quot;Ha&quot; * 3 là &quot;HaHaHa&quot;.</td></tr><tr><td>x / y (Chia thực)</td><td>Chia x cho y và trả về toàn bộ kết quả dưới dạng số thực. Ví dụ: 7 / 4 là 1.75.</td></tr><tr><td>x // y (Chia sàn)</td><td>Chia x cho y và trả về thương dưới dạng số nguyên. Ví dụ: 7 // 4 là 1.</td></tr><tr><td>x % y (Modulo)</td><td>Chia x cho y và trả về số dư dưới dạng số nguyên. Ví dụ: 7 % 4 là 3.</td></tr></table>
+<h3>Thử xem</h3>
+<h4>Nướng bánh mì</h4>
+<p>Kỳ nghỉ đang đến gần, và bạn cần mua nguyên liệu để nướng nhiều ổ bánh mì. Theo công thức của King Arthur Flour, bạn sẽ cần các nguyên liệu sau cho mỗi ổ:</p>
+<ul><li>1 1/2 thìa cà phê men tức thì</li><li>1 1/2 thìa cà phê muối</li><li>1 1/2 thìa cà phê đường</li><li>2 1/2 cốc bột mì đa dụng</li><li>2 cốc men chua</li><li>1/2 cốc nước ấm</li></ul>
+<p>Viết một chương trình nhập các biến sau: bread_weight (float), serving_size (float) và num_guests (int). Đầu ra sẽ trông như sau:</p>
+<p>Lưu ý: Các đo lường chương trình đưa ra là chính xác, nhưng để nướng, thợ nướng sẽ phải sử dụng một số xấp xỉ. Ví dụ: 9.765625 cốc bột mì đa dụng thực sự nghĩa là 9 và 3/4 cốc.</p>
+<pre>    For 25 people, you will need 3.90625 loaves of bread:
+
+      5.859375 teaspoons instant yeast
+      5.859375 teaspoons salt
+      5.859375 teaspoons sugar
+      9.765625 cups all-purpose flour
+      7.8125 cups sourdough starter
+      1.953125 cups lukewarm water</pre>
+<p>Trong đầu ra trên, bread_weight là 16.0 ounce, serving_size là 2.5 ounce, và num_guests là 25 người. Sử dụng ba biến này để tính số ổ cần thiết.</p>
+<p>Đảm bảo đầu ra của bạn khớp chính xác ví dụ trên. Lưu ý mỗi dòng nguyên liệu bắt đầu bằng hai khoảng trắng.</p>
+<h3>Thử xem</h3>
+<h4>Máy tính tiền boa</h4>
+<p>Google có nhiều mẹo tìm kiếm trình bày cho người dùng kết quả tức thì. Nếu bạn tìm kiếm trên Google máy tính tiền boa, một công cụ tương tác được gồm ở đầu kết quả. Mục tiêu bài tập này là triển khai một máy tính tiền boa tương tự.</p>
+<p>Bắt đầu bằng cách nhắc người dùng nhập các giá trị sau (đầu vào người dùng in đậm):</p>
+<pre>43.21
+    Percentage to tip: 18
+    Number of people: 2
+    Enter bill amount: 43.21
+    Percentage to tip: 18
+    Number of people: 2</pre>
+<p>Sau đó tính số tiền boa và tổng số tiền hóa đơn, dựa trên đầu vào người dùng. Xuất kết quả bằng định dạng này:</p>
+<pre>    Tip amount: $7.78
+    Total amount: $50.99
+    
+    Tip per person: $3.89
+    Total per person: $25.49</pre>
+<p>Chương trình của bạn nên xuất mọi số tiền đô la làm tròn đến hai chữ số thập phân. Đầu ra nên chính xác sáu dòng, như trình bày trên. Lưu ý dòng trống trước mỗi phần đầu ra. Cũng lưu ý khoảng trắng trước nhưng không sau dấu đô la.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 2.10 Tham chiếu chương 2.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>
