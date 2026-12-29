@@ -1,0 +1,604 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên Lý Khoa Học Dữ Liệu — Chương 5 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nguyên Lý Khoa Học Dữ Liệu — Chương 5</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/principles-data-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 5</h2><p>pds-ch05-5-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1yYyYqaX-l2DVyeyM1x6FsfHEF239-A-V"></audio><p>pds-ch05-5-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1CIHQIIIvMoXvoN676C9BMvNN2MSoqot7"></audio><p>pds-ch05-5-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1i6WfcMjO3myJzABxihSkNRLvKbwXWSCF"></audio><p>pds-ch05-5-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=10gieSR_cazMqOsVsa38SqPbCrEzyZZj4"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c2c702f14583772f0901806bd68303f3730c45d0" alt="Stacks of coins in front of a computer screen with a green arrow rising from left to right." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.1 Phân tích chuỗi thời gian liên quan đến việc xem xét các điểm dữ liệu được thu thập tại các khoảng thời gian cụ thể; nó rất quan trọng để xác định các xu hướng và mẫu hình cung cấp thông tin cho các dự đoán và quyết định chiến lược. (ghi công: bản chỉnh sửa từ tác phẩm “Bitcoin steigend” của Tim Reckmann/Flickr, CC BY 2.0)</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>5.1 Giới thiệu về phân tích chuỗi thời gian</li><li>5.2 Các thành phần của phân tích chuỗi thời gian</li><li>5.3 Các phương pháp dự báo chuỗi thời gian</li><li>5.4 Các phương pháp đánh giá dự báo</li></ul>
+<h2>Giới thiệu</h2>
+<p>Tương lai có thể rất khó đoán. Sẽ tuyệt vời biết bao nếu biết liệu một giá cổ phiếu nhất định sẽ tăng hay giảm giá trị trong năm tới, đội bóng chày nào sẽ thắng World Series tiếp theo, hoặc liệu trời có mưa vào ngày cụ thể mà bạn tình cờ lên kế hoạch đi biển hay không? Một nhà sản xuất có thể muốn biết nhu cầu đối với sản phẩm của họ thay đổi như thế nào theo thời gian. Các chính trị gia muốn biết mức độ ủng hộ của cử tri dành cho họ sẽ cao đến đâu vào ngày bầu cử. Mặc dù chúng ta không thể nhìn thấy tương lai, có thể có những mẫu hình chỉ ra một số kết quả nhất định có khả năng xảy ra cao hơn những kết quả khác. Trong chương này, chúng ta khám phá khái niệm chuỗi thời gian và phát triển các công cụ cần thiết để khám phá các xu hướng và mẫu hình lặp lại ẩn trong dữ liệu chuỗi thời gian nhằm dự báo các giá trị tương lai của chuỗi và định lượng sự không chắc chắn của những dự đoán đó.</p>
+</div>
+<div>
+<h2>5.1 Giới thiệu về phân tích chuỗi thời gian</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>5.1.1 Định nghĩa dữ liệu chuỗi thời gian.</li><li>5.1.2 Xác định các ví dụ về dữ liệu chuỗi thời gian trong các ứng dụng thực tế.</li></ul>
+<p>Dữ liệu có thể thay đổi theo thời gian, và điều quan trọng là có thể xác định các cách dữ liệu có thể thay đổi để đưa ra dự báo hợp lý về dữ liệu tương lai. Dữ liệu có vẻ tăng hoặc giảm đều đặn tổng thể không? Có những thăng trầm xảy ra ở các khoảng thời gian đều đặn không? Có thể có những biến động có thể dự đoán được trong dữ liệu gắn chặt với các mùa trong năm hoặc các chu kỳ kinh doanh nhiều năm.</p>
+<p>Phân tích chuỗi thời gian cho phép xem xét các điểm dữ liệu được thu thập hoặc ghi lại tại các khoảng thời gian cụ thể, cho phép xác định các xu hướng, mẫu hình và biến thiên theo mùa quan trọng để đưa ra dự đoán và quyết định có thông tin trên nhiều ngành khác nhau. Nó được sử dụng rộng rãi trong các lĩnh vực như kinh doanh, tài chính, kinh tế, khoa học môi trường và thời tiết, khoa học thông tin, và nhiều lĩnh vực khác trong đó dữ liệu được thu thập theo thời gian.</p>
+<p>Một số ví dụ về các lĩnh vực trong đó phân tích chuỗi thời gian được sử dụng để giải quyết các bài toán thực tế bao gồm những điều sau:</p>
+<ul><li>Dự báo và dự đoán. Đưa ra dự đoán về dữ liệu tương lai (chưa biết) dựa trên dữ liệu hiện tại và lịch sử có thể là việc sử dụng quan trọng nhất của phân tích chuỗi thời gian. Các doanh nghiệp sử dụng các phương pháp như vậy để thúc đẩy quyết định chiến lược và tăng doanh thu tương lai. Các nhà hoạch định chính sách dựa vào dự báo để dự đoán những thay đổi nhân khẩu học có thể ảnh hưởng đến bầu cử và nhu cầu dịch vụ công.</li><li>Quản lý rủi ro. Phân tích chuỗi thời gian có thể giúp định lượng rủi ro. Ví dụ, các công ty bảo hiểm có thể dự báo các xu hướng ảnh hưởng đến số lượng và tổng số tiền đô la của các yêu cầu bồi thường mà chủ nhà có thể đưa ra trong tương lai, điều này ảnh hưởng trực tiếp đến phí bảo hiểm.</li><li>Phát hiện bất thường. Nếu dữ liệu dường như lệch mạnh khỏi dự đoán, thì điều này có thể chỉ ra một thay đổi lớn trong một số đặc điểm của dữ liệu hoặc phát hiện một yếu tố ẩn cần được phân tích cẩn thận hơn. Ví dụ, nếu mẫu chi tiêu của một gia đình tăng đáng kể vượt quá mức dự đoán, điều này có thể cho thấy thu nhập hộ gia đình tăng đột ngột hoặc gian lận tiềm ẩn.</li><li>Chăm sóc sức khỏe và dịch tễ học. Phân tích chuỗi thời gian thường được sử dụng để theo dõi các dấu hiệu sinh tồn của bệnh nhân, nghiên cứu cách ung thư tiến triển ở các cá nhân từ nhiều quần thể khác nhau, theo dõi các đợt bùng phát bệnh, và dự đoán nhu cầu tương lai về các nguồn lực chăm sóc sức khỏe như vắc-xin hoặc giường bổ sung trong bệnh viện, cùng những điều khác.</li></ul>
+<p>Phân tích chuỗi thời gian liên quan đến một số kỹ thuật thống kê và tính toán để xác định mẫu hình, đưa ra dự đoán, hoặc thu được hiểu biết về dữ liệu. Các bước cơ bản trong phân tích chuỗi thời gian tuân theo chặt chẽ chu trình khoa học dữ liệu như mô tả trong Dữ liệu và khoa học dữ liệu là gì? và như sau:</p>
+<ul><li>Xác định/Định nghĩa bài toán. Bạn cần biết điều gì? Bạn có muốn dự đoán doanh số của một sản phẩm trong vài năm tới không? Bạn có quan tâm đến việc nghiên cứu các mẫu hình của vết đen mặt trời theo thời gian không? Khoản đầu tư của bạn vào một cổ phiếu có khả năng dẫn đến lợi nhuận hay thua lỗ?</li><li>Thu thập dữ liệu. Khi bạn đã có một câu hỏi trong đầu, giờ bạn cần dữ liệu để phân tích. Bước này có thể rất tốn thời gian nếu một tập dữ liệu phù hợp chưa tồn tại. Trong kịch bản tốt nhất, người khác đã thu thập dữ liệu mà bạn có thể sử dụng. Trong kịch bản xấu nhất, bạn sẽ cần sắp xếp việc thu thập dữ liệu bằng khảo sát, thí nghiệm, quan sát, hoặc các phương tiện khác. Lưu ý rằng thu thập dữ liệu được đề cập khá chi tiết trong Tổng quan về các phương pháp thu thập dữ liệu.</li><li>Làm sạch dữ liệu. Dữ liệu thực tế hiếm khi đến ở dạng có thể phân tích ngay lập tức. Thông thường nhất, dữ liệu phải được làm sạch, bao gồm xử lý dữ liệu thiếu theo cách nào đó và định dạng dữ liệu một cách phù hợp để máy tính có thể hiểu nó. Chủ đề này được đề cập trong Cào web và thu thập dữ liệu mạng xã hội.</li><li>Lựa chọn mô hình. Bước tiếp theo là khớp dữ liệu với một mô hình. Thật vậy, bạn có thể thấy rằng bạn phải tạo nhiều mô hình và biến thể trên các mô hình đó trước khi bạn hài lòng với kết quả.</li><li>Đánh giá mô hình. Đây có lẽ là bước quan trọng nhất. Bất kỳ mô hình nào bạn tạo sẽ bị giới hạn tính hữu ích nếu nó không đủ chính xác. Mô hình nên bao gồm một số chỉ báo về mức độ tin cậy bạn có thể có vào các dự đoán của nó. Hơn nữa, khi các quan sát mới trở nên có sẵn, dự báo của mô hình nên được kiểm tra so với chúng và điều chỉnh khi cần thiết để khớp dữ liệu tốt hơn.</li></ul>
+<h3>Chuỗi thời gian là gì?</h3>
+<p>Bất kỳ tập dữ liệu nào bao gồm các phép đo số của cùng một biến được thu thập và tổ chức theo các khoảng thời gian đều đặn đều có thể được coi là dữ liệu chuỗi thời gian. Ví dụ, xem Bảng 5.1 về S&amp;P 500, một chỉ số tổng hợp của 500 công ty giao dịch công khai hàng đầu trên thị trường chứng khoán, trong vài năm qua. Ở đây, biến là giá trị chỉ số S&amp;P vào ngày giao dịch cuối cùng của năm (dữ liệu tại một thời điểm).</p>
+<table><tr><td>Năm</td><td>Chỉ số S&amp;P vào cuối năm</td></tr><tr><td>2013</td><td>1848,36</td></tr><tr><td>2014</td><td>2058,90</td></tr><tr><td>2015</td><td>2043,94</td></tr><tr><td>2016</td><td>2238,83</td></tr><tr><td>2017</td><td>2673,61</td></tr><tr><td>2018</td><td>2506,85</td></tr><tr><td>2019</td><td>3230,78</td></tr><tr><td>2020</td><td>3756,07</td></tr><tr><td>2021</td><td>4766,18</td></tr><tr><td>2022</td><td>3839,50</td></tr><tr><td>2023</td><td>4769,83</td></tr></table>
+<p>Mặc dù bảng cung cấp thông tin, nó không đặc biệt dễ sử dụng để tìm xu hướng hoặc đưa ra dự đoán. Một trực quan hóa sẽ tốt hơn. Hình 5.2 hiển thị dữ liệu chuỗi thời gian bằng biểu đồ chuỗi thời gian (về cơ bản là biểu đồ đường). Lưu ý rằng mặc dù xu hướng chung đang tăng, cũng có những lần giảm vào các năm 2018 và 2022.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ad268fe9d5c8db3643745f55fd4cff050a55c54d" alt="A line chart titled S&amp;P Index at the End of Year 2013-2023. The X axis has years from 2013 to 2023 and the Y axis ranges from 1,000 to 6,000. A blue line represents a general upward trend over the past decade. The index starts at around 1,900 in 2013, rises to around 2,200 in 2016, then fluctuates between 2,000 and 4,000 until 2021, when it rises more sharply to 4,800 in 2021, drops to below 4,000 in 2002, then rises again to about 4,800 in 2023." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.2 Biểu đồ đường (hay biểu đồ chuỗi thời gian) của chỉ số S&amp;P 500. Biểu đồ giúp dễ dàng nhận ra xu hướng tăng chung trong thập kỷ qua. (nguồn dữ liệu: phỏng theo Dữ liệu lịch sử S&amp;P 500 [SPX])</figcaption></figure>
+<p>Ví dụ trình bày trong Hình 5.3 là một chuỗi thời gian đơn giản chỉ với một phép đo duy nhất (giá trị chỉ số S&amp;P 500) được theo dõi theo thời gian. Miễn là chúng ta nhớ rằng dữ liệu này đại diện cho các giá trị hàng năm của chỉ số S&amp;P 500 bắt đầu từ năm 2013, việc xem xét các giá trị một mình dưới dạng một danh sách có thứ tự sẽ hiệu quả hơn.</p>
+<p>1848,36, 2058,9, 2043,94, 2238,83, 2673,61, 2506,85, 3230,78, 3756,07, 4766,18, 3839,5, 4769,83</p>
+<p>Trong toán học, một danh sách số có thứ tự được gọi là một dãy. Các giá trị riêng lẻ của dãy được gọi là các số hạng. Một dãy trừu tượng có thể được ký hiệu bằng (xn)(xn) hoặc (xn)1≤n≤N(xn)1≤n≤N. Trong cả hai ký hiệu, nn đại diện cho chỉ số của mỗi giá trị của dãy, trong khi ký hiệu sau cũng chỉ định phạm vi các giá trị chỉ số cho dãy (nn nhận mọi giá trị chỉ số từ 1 đến NN). Tức là,</p>
+<p>Chúng ta sẽ sử dụng thuật ngữ tiêu chuẩn chuỗi thời gian để đề cập đến một dãy dữ liệu được gắn nhãn thời gian và sử dụng thuật ngữ dãy khi thảo luận các số hạng của chuỗi thời gian dưới dạng một danh sách giá trị có thứ tự.</p>
+<p>Tuy nhiên, không phải mọi dãy điểm dữ liệu đều là chuỗi thời gian. Tập hợp dân số hiện tại của các quốc gia trên thế giới không phải là chuỗi thời gian vì dữ liệu không được đo tại các thời điểm khác nhau. Tuy nhiên, nếu chúng ta tập trung vào một quốc gia duy nhất và theo dõi dân số của nó năm này qua năm khác, thì đó sẽ là một chuỗi thời gian. Còn danh sách các tên em bé phổ biến nhất theo năm thì sao? Mặc dù có thành phần thời gian, dữ liệu không phải là số, và vì vậy điều này sẽ không thuộc loại chuỗi thời gian. Mặt khác, thông tin về có bao nhiêu em bé được đặt tên “Jennifer” mỗi năm sẽ cấu thành dữ liệu chuỗi thời gian.</p>
+<p>Thông thường, chúng ta giả định rằng dữ liệu chuỗi thời gian được lấy tại các khoảng thời gian bằng nhau và không có giá trị thiếu. Các số hạng của một chuỗi thời gian có xu hướng phụ thuộc vào các số hạng trước theo cách nào đó; nếu không, có thể không thể đưa ra bất kỳ dự đoán nào về các số hạng tương lai.</p>
+<h4>Mô hình chuỗi thời gian</h4>
+<p>Mô hình chuỗi thời gian là một hàm, thuật toán hoặc phương pháp để tìm, xấp xỉ hoặc dự đoán các giá trị của một chuỗi thời gian cho trước. Ý tưởng cơ bản đằng sau các mô hình chuỗi thời gian là các giá trị trước nên cung cấp một số chỉ báo về cách các giá trị tương lai hành xử. Nói cách khác, có một loại hàm nào đó lấy các giá trị trước của chuỗi thời gian làm đầu vào và tạo ra giá trị tiếp theo làm đầu ra:</p>
+<p>Tuy nhiên, trong mọi tình huống trừ những tình huống lý tưởng nhất, một hàm dự đoán giá trị tiếp theo của chuỗi thời gian với độ chính xác hoàn hảo không tồn tại. Biến thiên ngẫu nhiên và các yếu tố khác không được tính đến trong mô hình sẽ tạo ra sai số, được định nghĩa là mức độ dự đoán khác với quan sát thực tế. Do đó, chúng ta luôn nên kết hợp một số hạng sai số (thường được ký hiệu bằng chữ cái Hy Lạp εε, gọi là “epsilon”) vào mô hình. Hơn nữa, thay vì kỳ vọng mô hình tạo ra số hạng tiếp theo chính xác, mô hình tạo ra các giá trị dự đoán. Thường thì, các giá trị dự đoán của một chuỗi thời gian được ký hiệu bằng (x^n)(x^n) để phân biệt chúng với các giá trị thực tế (xn)(xn). Do đó,</p>
+<p>Trong Các phương pháp dự báo chuỗi thời gian và Các phương pháp đánh giá dự báo, chúng ta sẽ đi sâu vào chi tiết xây dựng các mô hình chuỗi thời gian và tính đến sai số.</p>
+<h4>Dự báo chuỗi thời gian</h4>
+<p>Thông thường, mục tiêu của phân tích chuỗi thời gian là đưa ra dự đoán, hay ngoại suy, về các giá trị tương lai của chuỗi thời gian, một quá trình được gọi là dự báo. Theo quy tắc chung, độ chính xác của một dự báo giảm khi dự đoán được đưa ra xa hơn vào tương lai. Khi dự đoán tương lai trở nên không chính xác hơn việc tung đồng xu hoặc lăn xúc xắc, thì dự báo tại điểm đó hoặc xa hơn trở nên không hiệu quả. Trong thực tế, các mô hình chuỗi thời gian được cập nhật thường xuyên để thích ứng với dữ liệu mới.</p>
+<p>Tùy thuộc vào tình huống và bản chất của dữ liệu, có nhiều cách khác nhau để dự báo dữ liệu tương lai. Phương pháp đơn giản nhất trong tất cả, được gọi là phương pháp dự báo ngây thơ hoặc phẳng, là sử dụng giá trị gần đây nhất làm phỏng đoán tốt nhất cho giá trị tiếp theo. Ví dụ, vì S&amp;P 500 có giá trị 3.839,5 vào cuối năm 2022, hợp lý khi giả định rằng giá trị sẽ tương đối gần với 3.839,5 vào cuối năm 2023. Lưu ý, điều này sẽ tương ứng với mô hình chuỗi thời gian, x^n+1=xnx^n+1=xn. Phương pháp ngây thơ chỉ có việc sử dụng hạn chế trong thực tế.</p>
+<p>Thay vì chỉ sử dụng giá trị quan sát cuối cùng để dự đoán giá trị tiếp theo, một cách tiếp cận tốt hơn có thể là xem xét một số giá trị, xn,xn−1,xn−2,…,xn,xn−1,xn−2,…, để tìm ước lượng x^n+1x^n+1. Người ta có thể lấy trung bình các giá trị TT cuối cùng với nhau (đối với một giá trị TT được xác định trước nào đó). Điều này được gọi là trung bình động đơn giản, sẽ được định nghĩa rõ ràng trong Các thành phần của phân tích chuỗi thời gian. Bây giờ, hãy minh họa ý tưởng một cách trực quan. Giả sử chúng ta sử dụng trung bình của các số hạng T=3T=3 gần đây nhất để ước lượng số hạng tiếp theo. Mô hình chuỗi thời gian sẽ là:</p>
+<p>Dựa trên dữ liệu trong Bảng 5.1, dự đoán cho giá trị chỉ số S&amp;P vào cuối năm 2023 sẽ diễn ra như sau.</p>
+<p>Một phương pháp dự báo đơn giản khác là khớp dữ liệu với một mô hình hồi quy tuyến tính và sau đó sử dụng mô hình hồi quy để dự đoán các giá trị tương lai. (Xem Hồi quy tuyến tính để biết chi tiết về hồi quy tuyến tính.) Hồi quy tuyến tính làm tốt hơn trong việc nắm bắt hướng tổng thể của dữ liệu so với chỉ sử dụng điểm dữ liệu cuối cùng. Mặt khác, hồi quy tuyến tính sẽ không thể mô hình hóa các cấu trúc tinh tế hơn trong dữ liệu như mẫu hình chu kỳ. Hơn nữa, có một giả định ẩn rằng dữ liệu tăng hoặc giảm ít nhiều đồng đều trong suốt khoảng thời gian chúng ta muốn dự đoán, điều này thường không phải là giả định hợp lệ để đưa ra.</p>
+<h3>Ví dụ 5.1</h3>
+<h4>Bài toán</h4>
+<p>Tìm một mô hình hồi quy tuyến tính cho dữ liệu từ Bảng 5.1 và sử dụng nó để dự báo giá trị của S&amp;P vào cuối các năm 2024 và 2025.</p>
+<h4>Lời giải</h4>
+<p>Sử dụng phần mềm thống kê tiêu chuẩn, hồi quy tuyến tính được tìm thấy là y^=304,437t−611.288y^=304,437t−611.288, trong đó tt là năm. Ngoài ra, trong Excel, đường hồi quy có thể được thêm vào biểu đồ đường bằng tính năng “Trendline”, với tùy chọn “Linear.” Đồ thị của đường hồi quy được trình bày trong Hình 5.3.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/576b242b9c62c02db508ddf75fed04cb786cec7c" alt="A line chart  titled S&amp;P Index at the End of Year 2013-2023. The X axis has years from 2013 to 2023 and the Y axis ranges from 0 to 6,000.  A blue line represents the actual index values, starting at around 1,800 in 2013, rising to around 2,200 in 2016, then fluctuating between 2,000 and 3,000 until 2019, when it rises sharply to nearly 5,000 in 2021, then falls and rises again to close to 5,000 in 2023. The orange line represents a linear trendline, showing a steady upward trend over the same period." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.3 Biểu đồ đường của chỉ số S&amp;P 500 với hồi quy tuyến tính (nguồn dữ liệu: phỏng theo Dữ liệu lịch sử S&amp;P 500 [SPX])</figcaption></figure>
+<p>Dự báo cho cuối năm 2024 là y^=304,437(2024)−611.288=4.892,5y^=304,437(2024)−611.288=4.892,5.</p>
+<p>Tương tự, dự đoán cho năm 2025 là y^=304,437(2025)−611.288=5.196,9y^=304,437(2025)−611.288=5.196,9.</p>
+<p>Trong chương này, chúng ta sẽ phát triển các công cụ tinh vi hơn có thể phát hiện các mẫu hình mà trung bình hoặc mô hình tuyến tính đơn giản không thể tìm thấy, bao gồm các mô hình tự hồi quy, trung bình động, và mô hình trung bình động tích hợp tự hồi quy (ARIMA). Tuy nhiên, việc tạo một mô hình cầu kỳ cho dữ liệu chuỗi thời gian chỉ là một phần của quá trình. Một phần thiết yếu của quá trình là kiểm tra và đánh giá mô hình của bạn. Do đó, chúng ta cũng sẽ khám phá các đo lường sai số và sự không chắc chắn có thể xác định mô hình tốt đến đâu và dự báo của nó có thể chính xác đến đâu.</p>
+<h3>Các ví dụ về dữ liệu chuỗi thời gian</h3>
+<p>Dữ liệu chuỗi thời gian thường được đo hoặc quan sát tại các khoảng thời gian đều đặn, chẳng hạn như hàng ngày, hàng tuần, hàng tháng hoặc hàng năm. Mặc dù chúng ta hy vọng tìm thấy một số cấu trúc, mẫu hình hoặc xu hướng tổng thể trong dữ liệu, không có yêu cầu nào rằng dữ liệu chuỗi thời gian tuân theo một mẫu hình đơn giản, có thể dự đoán được. Do đó, chúng ta luôn nên cẩn thận khi sử dụng bất kỳ mô hình thống kê hoặc dự đoán nào để phân tích dữ liệu chuỗi thời gian. Việc xác thực và kiểm tra thường xuyên các mô hình đã chọn so với dữ liệu mới là thiết yếu để đảm bảo độ tin cậy và hiệu quả của chúng, là những khái niệm chúng ta sẽ khám phá trong các mục sau.</p>
+<p>Dữ liệu chuỗi thời gian có thể đại diện cho các quan sát ngắn hạn, thường xuyên, chẳng hạn như theo dõi giá cổ phiếu từng phút. Việc đo giá cổ phiếu tại các khoảng thời gian rất ngắn có ý nghĩa vì chúng có xu hướng rất biến động. Dữ liệu được coi là biến động hoặc thể hiện độ biến động cao nếu các điểm dữ liệu riêng lẻ trình bày biến động đáng kể khỏi trung bình, thường do các yếu tố khó phân tích hoặc dự đoán. Độ biến động có thể được đo bằng các thống kê như phương sai và độ lệch chuẩn; tuy nhiên, điều quan trọng cần nhận ra là ngay cả mức độ biến động cũng có thể thay đổi theo thời gian. Việc đo dữ liệu tại các khoảng thời gian thường xuyên hơn giúp giảm hoặc kiểm soát độ biến động, nhưng vẫn khó dự báo dữ liệu biến động để đưa ra dự đoán tương lai.</p>
+<p>Các tập dữ liệu khác đại diện cho các phép đo dài hạn hơn. Ví dụ, các nhà khí tượng học có thể thu thập dữ liệu thời tiết, bao gồm nhiệt độ, áp suất khí quyển, lượng mưa, tốc độ và hướng gió, tại một địa điểm cụ thể trên cơ sở hàng ngày. Trong nhiều năm, các mẫu hình theo mùa xuất hiện. Phân tích chuỗi thời gian có thể được sử dụng để nhận ra các biến thiên theo mùa và sau đó, sau khi tính đến những biến thiên đó, có thể thấy rằng xu hướng tổng thể cho nhiệt độ đang tăng hoặc giảm trong dài hạn.</p>
+<p>Dữ liệu doanh số có thể được đo hàng tuần hoặc hàng tháng. Loại dữ liệu này hữu ích trong việc xác định các giai đoạn doanh số cao điểm và suy giảm khi khách hàng không mua nhiều. Các quyết định kinh doanh quan trọng thường được thúc đẩy bởi phân tích dữ liệu chuỗi thời gian.</p>
+<p>Cuối cùng, chuỗi thời gian rất dài hạn có thể hữu ích trong khoa học. Việc theo dõi mức carbon trong khí quyển theo thời gian và so sánh các phép đo này với mức tìm thấy bằng cách trích xuất lõi băng từ Nam Cực có thể chứng tỏ một thay đổi có ý nghĩa thống kê đối với các chu kỳ và mẫu hình dài hạn.</p>
+<h4>Làm việc với và trực quan hóa dữ liệu chuỗi thời gian trong Excel</h4>
+<p>Bạn có thể nhớ lại từ Dữ liệu và khoa học dữ liệu là gì? rằng các ứng dụng bảng tính rất phù hợp cho phân tích cơ bản và trực quan hóa dữ liệu chuỗi thời gian. Chỉ cần tạo hai cột, một cho các khoảng thời gian và cột kia cho dữ liệu. Đánh dấu cả hai cột (cùng với tiêu đề của chúng) và chèn một biểu đồ đường bằng tính năng “Recommended Charts” trong Excel1, cho kết quả biểu đồ như trình bày trong Hình 5.4.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d49668a5933b2dfe42c36d25c1624fcf388ade53" alt="A screenshot of an Excel worksheet with two columns of text labeled Year and S&amp;P Index at the end of the year. In the menu, Recommended Charts is highlighted with a red box. A Recommended Charts popup menu shows four options for line charts." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.4 Sử dụng Excel để tạo biểu đồ đường. Thay vì sử dụng “Recommended Charts,” bạn cũng có thể chọn biểu đồ đường từ bảng lựa chọn nằm trên cùng một tab. (Được sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<h4>Làm việc với và trực quan hóa dữ liệu chuỗi thời gian trong Python</h4>
+<p>Trong Python, thư viện pandas vô cùng hữu ích để đọc các tệp CSV và quản lý chúng dưới dạng các cấu trúc dữ liệu gọi là DataFrames. Nó cũng bao gồm một lệnh đơn giản để trực quan hóa chuỗi thời gian, plot(). Đây là cách tạo biểu đồ đường của các giá trị hàng ngày của chỉ số S &amp; P 500 từ 2014 đến 2024 từ tập dữ liệu SP500.csv.</p>
+<h3>Mã Python</h3>
+<pre>      import pandas as pd
+      import matplotlib.pyplot as plt
+      import matplotlib.ticker as ticker
+      
+      # Read the CSV file into a Pandas DataFrame
+      df = pd.read_csv(&#x27;SP500.csv&#x27;)
+      
+      # Create a plot
+      fig, ax = plt.subplots()
+      df.plot(ax=ax)
+      
+      # Use FuncFormatter to add commas to the y-axis
+      ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, pos: &#x27;{:,}&#x27;.format(int(x))))
+      
+      # Display the plot
+      plt.show()
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/161135ebd7d52271e20891c1da21b2a106f97222" alt="A screenshot of a line graph Python output. The X axis ranges from 0 to 2,500 and the Y axis ranges from 0 to 5,000. A jagged blue line representing the SP 500 shows a general upward trend." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý rằng tính năng vẽ đơn giản không gắn nhãn trục xx hoặc yy. Hơn nữa, trục x không trình bày ngày thực tế, mà thay vào đó là số bước thời gian. Đối với các trực quan hóa đơn giản mà bạn không định chia sẻ với khán giả rộng hơn, điều này có thể ổn, nhưng nếu bạn muốn tạo đồ thị đẹp hơn và nhiều thông tin hơn, hãy sử dụng một thư viện như matplotlib.pyplot. Trong tập mã Python tiếp theo, bạn sẽ thấy cùng một tập dữ liệu được trực quan hóa bằng matplotlib. (Lưu ý rằng có một dòng mã sử dụng lệnh to_datatime(). Ngày và giờ nổi tiếng không nhất quán từ tập dữ liệu này sang tập dữ liệu khác, và các gói phần mềm có thể không diễn giải chúng chính xác nếu không có một chút trợ giúp.)</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd ## for dataset management
+      import matplotlib.pyplot as plt ## for visualizations
+      from matplotlib.ticker import FuncFormatter ## formatting Y-axis values
+      
+      # Read the CSV file into a Pandas DataFrame
+      df = pd.read_csv(&#x27;SP500.csv&#x27;)
+      
+      # Convert the &#x27;DATE&#x27; column to datetime format
+      df[&#x27;Date&#x27;] = pd.to_datetime(df[&#x27;Date&#x27;], errors=&#x27;coerce&#x27;)
+      
+      # Function to format the Y-axis values
+      def y_format(value, tick_number):
+        return f&#x27;{value:,.0f}&#x27;
+      
+      # Plotting the time series data using Matplotlib
+      plt.figure(figsize=(10, 6))
+      plt.plot(df[&#x27;Date&#x27;], df[&#x27;SP500&#x27;], marker=&#x27;&#x27;, linestyle=&#x27;-&#x27;, color=&#x27;b&#x27;)
+      plt.title(&#x27;S&amp;P 500 Time Series&#x27;)
+      plt.xlabel(&#x27;Date&#x27;)
+      plt.ylabel(&#x27;S&amp;P 500 Value&#x27;)
+      plt.grid(True)
+      
+      # Apply the formatter to the Y-axis
+      plt.gca().yaxis.set_major_formatter(FuncFormatter(y_format))
+      
+      plt.show()
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/67414fce6e0c2094d1507290aef0a4e2fba8da4d" alt="A screenshot of a line graph Python output labeled S&amp;P 500 Time Series. The X is labeled Data and ranges from 2014 to 2024. The Y axis is labeled S&amp;P 500 Value and ranges from 2,000 to 5,000. A jagged blue line representing the SP 500 shows a general upward trend." loading="lazy" style="max-width:100%;height:auto"/></figure>
+</div>
+<div>
+<h2>5.2 Các thành phần của phân tích chuỗi thời gian</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>5.2.1 Định nghĩa đường cong xu hướng của một chuỗi thời gian.</li><li>5.2.2 Định nghĩa và xác định các biến thiên theo mùa và chu kỳ trong dữ liệu chuỗi thời gian.</li><li>5.2.3 Thảo luận cách nhiễu và sai số ảnh hưởng đến một chuỗi thời gian.</li></ul>
+<p>Dữ liệu chuỗi thời gian có thể được phân rã, hoặc chia thành một số thành phần then chốt. Có thể có một hướng tổng thể (lên hoặc xuống) mà dữ liệu dường như đang tuân theo, còn được gọi là xu hướng. Các chu kỳ và mẫu hình theo mùa có thể hiện diện. Cuối cùng, nhiễu hoặc biến thiên ngẫu nhiên thường có thể được tách khỏi phần còn lại của dữ liệu. Phân tích chuỗi thời gian bắt đầu bằng việc xác định và trích xuất các thành phần đóng góp vào cấu trúc của dữ liệu.</p>
+<p>Tóm lại, bốn thành phần chính của một chuỗi thời gian được định nghĩa như sau:</p>
+<ul><li>Xu hướng. Hướng dài hạn của dữ liệu chuỗi thời gian khi không có bất kỳ biến thiên nào khác.</li><li>Thành phần chu kỳ. Các biến thiên lớn trong dữ liệu tái diễn trong các khoảng thời gian dài hơn biến động theo mùa nhưng không với tần suất cố định.</li><li>Thành phần theo mùa (thường được gọi là tính mùa vụ). Biến thiên trong dữ liệu xảy ra tại các khoảng thời gian cố định, chẳng hạn như mỗi năm vào cùng các tháng hoặc mỗi tuần vào cùng các ngày.</li><li>Nhiễu/Sai số ngẫu nhiên. Các biến thiên ngẫu nhiên, không thể dự đoán xảy ra trong chuỗi thời gian không thể quy cho bất kỳ thành phần nào khác đã liệt kê trước đó. (Lưu ý, thuật ngữ “ngẫu nhiên” không giống với độc lập về mặt thống kê.)</li></ul>
+<p>Trong thực tế, thành phần chu kỳ thường được bao gồm cùng với xu hướng, được gọi là thành phần xu hướng-chu kỳ, vì thành phần chu kỳ không thể được dự đoán theo cách tương tự như thành phần theo mùa có thể. Do đó, dữ liệu chuỗi thời gian có thể được coi là bao gồm ba thành phần: thành phần xu hướng (hoặc xu hướng-chu kỳ), thành phần theo mùa (hoặc các thành phần), và nhiễu hoặc sai số ngẫu nhiên. Thật vậy, bạn có thể coi rằng các thành phần xu hướng, theo mùa và nhiễu là ba chuỗi thời gian riêng biệt đều đóng góp vào dữ liệu chuỗi thời gian. Mặc dù chúng ta vẫn muốn nghĩ về mỗi thành phần dưới dạng một dãy giá trị, thông lệ là bỏ dấu ngoặc đơn trong ký hiệu. Do đó, chuỗi thời gian sẽ được ký hiệu đơn giản bằng xnxn thay vì (xn)(xn), và ba thành phần sẽ được ký hiệu theo cách tương tự.</p>
+<p>Giờ các cách các thành phần được kết hợp trong phân tích chuỗi thời gian thay đổi. Có phân rã cộng, phân rã nhân và phân rã lai.</p>
+<p>Trong một phân rã cộng đơn giản, chuỗi thời gian được phân rã thành tổng của ba thành phần của nó, tntn cho xu hướng, snsn cho biến thiên theo mùa, và εnεn cho số hạng sai số, như trình bày:</p>
+<p>Trong một phân rã nhân nghiêm ngặt, chuỗi thời gian được phân rã thành tích của các thành phần của nó (sẽ trông khá khác với các đối tác cộng của chúng, và vì vậy chữ cái viết hoa được sử dụng để phân biệt chúng).</p>
+<p>Cuối cùng, một phân rã lai trong đó các thành phần xu hướng-chu kỳ và theo mùa được nhân trong khi số hạng sai số vẫn là một thành phần cộng thường hữu ích. Trong trường hợp này, chúng ta có thể viết:</p>
+<p>Phân rã nhân và lai có thể hữu ích hơn nếu biến thiên phía trên và phía dưới đường cong xu hướng dường như tỷ lệ với mức của chính xu hướng. Nói cách khác, khi xu hướng cao hơn, biến thiên quanh xu hướng cũng lớn hơn. Chúng ta sẽ chỉ tập trung vào phân rã cộng trong văn bản này. Thật vậy, có một phép biến đổi đơn giản sử dụng các tính chất của logarit thay đổi một phân rã nhân nghiêm ngặt thành phân rã cộng miễn là tất cả các thành phần bao gồm các giá trị dương.</p>
+<p>Lưu ý rằng các phương pháp hồi quy có thể được sử dụng kết hợp với phân rã. Mục này sẽ đề cập các kiến thức cơ bản về phân rã và hồi quy cho phân tích chuỗi thời gian.</p>
+<h3>Đường cong xu hướng và thành phần xu hướng-chu kỳ</h3>
+<p>Như đã định nghĩa trước đó, xu hướng là hướng dữ liệu tuân theo khi các biến thiên như thăng trầm theo mùa và nhiễu, sai số ngẫu nhiên bị bỏ qua. Đường cong xu hướng (hoặc đường xu hướng) mô hình hóa xu hướng bằng một đường thẳng hoặc đường cong, đại diện cho điều gì đó như giá trị trung bình cho chuỗi thời gian trong bất kỳ khung thời gian nhất định nào. Theo định nghĩa này, hồi quy tuyến tính trình bày trong Ví dụ 5.1 sẽ là một đường cong xu hướng cho các giá trị chỉ số S&amp;P 500. Nếu không có sự tăng hoặc giảm đáng kể trong dài hạn (tức là, chỉ tồn tại các biến động hoặc mẫu hình ngắn hạn), thì xu hướng có thể được ước lượng bằng một hằng số gọi là mức, là trung bình của tất cả dữ liệu chuỗi thời gian.</p>
+<h4>Trực quan hóa một đường cong xu hướng</h4>
+<p>Không có một cách tiếp cận thống nhất duy nhất để tìm xu hướng của một chuỗi thời gian. Cơ chế cô lập một đường cong xu hướng hoặc thành phần xu hướng-chu kỳ được đề cập chi tiết trong Các phương pháp dự báo chuỗi thời gian. Bây giờ, chúng ta sẽ thấy qua ví dụ một đường cong xu hướng có thể trông như thế nào trong một tập dữ liệu.</p>
+<p>Hình 5.5 trình bày lượng tiêu thụ than hàng tháng để phát điện ở Hoa Kỳ từ 2016 đến 2022, như cung cấp trong tập dữ liệu MonthlyCoalConsumption.xlsx (nguồn: https://www.statista.com/statistics/1170053/monthly-coal-energy-consumption-in-the-us/. Lưu ý: Dữ liệu đã được làm sạch theo các cách sau: Tháng được chuyển đổi sang định dạng ngày tiêu chuẩn từ định dạng chuỗi; Giá trị được chuyển đổi sang dữ liệu số từ định dạng chuỗi.)</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/537bcc4c7b5174a51c8115c874610fe266d6df33" alt="A line chart titled Monthly consumption of coal for electricity generation in the United States from 2016 to 2022. The X axis has months from January 2016 to May 2022. The Y axis ranges from 0 to 80,000. A jagged blue line shows ups and downs with a generally downward trend over time." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.5 Lượng tiêu thụ than hàng tháng để phát điện ở Hoa Kỳ từ 2016 đến 2022, theo nghìn tấn (nguồn dữ liệu: https://www.statista.com/statistics/1170053/monthly-coal-energy-consumption-in-the-us/)</figcaption></figure>
+<p>Mặc dù có nhiều thăng trầm, rõ ràng có một quỹ đạo tổng thể của dữ liệu. Nếu bạn được giao nhiệm vụ vẽ một đường cong nắm bắt tốt nhất xu hướng cơ bản, bạn có thể vẽ điều gì đó như đường cong trình bày trong Hình 5.6. (Đây là điều chúng ta gọi là đường xu hướng hoặc đường cong xu hướng.)</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7a54ef327b4cb5b34ace5836c5ffd44901c6e64a" alt="A line chart titled Monthly consumption of coal for electricity generation in the United States from 2016 to 2022. The X axis has months from January 2016 to May 2022. The Y axis ranges from 0 to 80,000. The blue line represents the actual coal consumption, which fluctuates seasonally with peaks in winter and valleys in summer. The orange line represents the trend of coal consumption over time, showing a general downward trend from around 60,000 tons per month in 2016 to around 40,000 tons per month in 2022." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.6 Lượng tiêu thụ than hàng tháng để phát điện ở Hoa Kỳ từ 2016 đến 2022, theo nghìn tấn với đường cong xu hướng được trình bày (nguồn dữ liệu: https://www.statista.com/statistics/1170053/monthly-coal-energy-consumption-in-the-us/)</figcaption></figure>
+<h4>Đường xu hướng trong Excel</h4>
+<p>Excel có một số tính năng tích hợp giúp dễ dàng bao gồm các đường cong xu hướng trực tiếp lên đồ thị của một chuỗi thời gian. Đầu tiên, tạo biểu đồ đường của dữ liệu theo cách tương tự như trình bày trong Giới thiệu về phân tích chuỗi thời gian. (Lưu ý: Nếu “Recommended Charts” không hiển thị loại biểu đồ bạn muốn, bạn có thể nhấp vào tab “All Charts” và chọn một loại khác. Đối với Hình 5.7, chúng ta đã chọn biểu đồ đường thay vì biểu đồ cột mặc định.) Tiếp theo, bạn có thể nhấp vào “Add Chart Element” trong khu vực “Chart Design” của Excel. Một trong các tùy chọn là “Trendline” (xem Hình 5.7). Để có đường xu hướng như trong Hình 5.6, chọn “More Options” và điều chỉnh chu kỳ của đường xu hướng thành 12. Sau khi thêm đường xu hướng, bạn có thể thay đổi màu sắc và thiết kế của nó nếu muốn.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9719f1523ddd588ab662183f08d1bff4c161534e" alt="A screenshot of an Excel worksheet showing how to add a trend line to a chart. The Chart Elements popup menu is highlighted and Trendline is highlighted in a red rectangle in that menu. In the submenu, More Options is highlighted in a red rectangle." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.7 Thêm đường xu hướng vào biểu đồ đường trong Excel (Được sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<h3>Biến thiên theo mùa</h3>
+<p>Chúng ta đã thấy rằng tính mùa vụ, hay biến thiên theo mùa, là những thay đổi có thể dự đoán được trong dữ liệu xảy ra ở các khoảng thời gian đều đặn. Khoảng thời gian nhỏ nhất mà mẫu hình dường như lặp lại (ít nhất xấp xỉ như vậy) được gọi là chu kỳ của nó.</p>
+<p>Ví dụ, giả sử bạn sống trong khí hậu ôn hòa ở bán cầu bắc và bạn ghi lại nhiệt độ mỗi ngày trong khoảng thời gian nhiều năm. Bạn sẽ thấy rằng nhiệt độ ấm hơn vào các tháng mùa hè và lạnh hơn vào các tháng mùa đông. Có một mẫu hình tăng và giảm tự nhiên và có thể dự đoán được trên thang thời gian lặp lại mỗi năm. Đây là một ví dụ cổ điển về biến thiên theo mùa với chu kỳ 1 năm.</p>
+<p>Tuy nhiên, chu kỳ của biến thiên theo mùa có thể dài hơn hoặc ngắn hơn nhiều so với một năm. Giả sử bạn ghi lại nhiệt độ gần nhà bạn mỗi giờ trong khoảng một tuần. Sau đó bạn sẽ nhận thấy một chu kỳ lặp lại rõ ràng của nhiệt độ tăng và giảm mỗi ngày — ấm hơn vào ban ngày và lạnh hơn mỗi đêm. Chu kỳ hàng ngày này của nhiệt độ tăng và giảm cũng là một biến thiên theo mùa trong chuỗi thời gian với chu kỳ 24 giờ. Thật vậy, bất kỳ chuỗi thời gian nhất định nào cũng có thể có nhiều mẫu hình biến thiên theo mùa ở các chu kỳ khác nhau.</p>
+<h3>Ví dụ 5.2</h3>
+<h4>Bài toán</h4>
+<p>Walt’s Water Adventures là một công ty địa phương cho thuê thuyền kayak và ca-nô cho các chuyến du ngoạn trên sông. Do mùa đông ôn hòa trong khu vực, WWA có thể cho thuê các mặt hàng này quanh năm. Doanh thu hàng quý từ việc cho thuê đã được ghi lại trong ba năm liên tiếp và cũng trình bày trong Bảng 5.2. Có biến thiên theo mùa rõ ràng trong tập dữ liệu hay không, và nếu có, chu kỳ của biến thiên theo mùa là gì? Các điểm cao và điểm thấp thường xảy ra khi nào trong mỗi mẫu hình theo mùa?</p>
+<table><tr><td>Quý</td><td>Doanh thu (đô la)</td></tr><tr><td>Mùa xuân 2021</td><td>1799</td></tr><tr><td>Mùa hè 2021</td><td>3304</td></tr><tr><td>Mùa thu 2021</td><td>1279</td></tr><tr><td>Mùa đông 2021</td><td>999</td></tr><tr><td>Mùa xuân 2022</td><td>2284</td></tr><tr><td>Mùa hè 2022</td><td>3459</td></tr><tr><td>Mùa thu 2022</td><td>1964</td></tr><tr><td>Mùa đông 2022</td><td>1594</td></tr><tr><td>Mùa xuân 2023</td><td>2704</td></tr><tr><td>Mùa hè 2023</td><td>3849</td></tr><tr><td>Mùa thu 2023</td><td>2131</td></tr><tr><td>Mùa đông 2023</td><td>1939</td></tr></table>
+<h4>Lời giải</h4>
+<p>Chu kỳ là 1 năm, hoặc 4 quý, với các giá trị cao xảy ra vào mùa hè mỗi năm và các giá trị thấp xảy ra vào mùa đông mỗi năm như trình bày trong Hình 5.8.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/644a1057be6bcbda0837e4da6fdb01714e17cfcd" alt="A line chart titled Revenues. The X axis has dates from Spring 2021 to Winter 2023. The Y axis ranges from $0 to $4,500. A jagged blue line shows ups and downs with peaks in the summers and lows in the winters. Revenues fluctuate between $1,000 and $4,000 per quarter. There is a general upward trend from 2021 to 2023, with the highest revenue in the summer of 2023." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.8 Doanh thu hàng quý cho việc cho thuê thuyền kayak và ca-nô</figcaption></figure>
+<h3>Nhiễu và biến thiên ngẫu nhiên</h3>
+<p>Mọi dữ liệu đều có nhiễu. Thường có các yếu tố phức tạp ảnh hưởng đến dữ liệu theo những cách khó hoặc không thể dự đoán. Ngay cả khi mọi yếu tố có thể được tính đến, chắc chắn sẽ có một số sai số trong dữ liệu do sai lầm, phép đo không chính xác, hoặc thậm chí cách các giá trị được làm tròn.</p>
+<p>Nhiễu xuất hiện trong dữ liệu chuỗi thời gian dưới dạng những thăng trầm ngẫu nhiên nhỏ mà không có mẫu hình có thể xác định được. Khi trực quan hóa chuỗi thời gian, nhiễu là thành phần của dữ liệu khiến biểu đồ đường trông lởm chởm. Khi không có nhiễu hoặc biến thiên ngẫu nhiên, đồ thị của một chuỗi thời gian sẽ trông khá mượt.</p>
+<p>Trong một chuỗi thời gian, khi xu hướng, biến thiên chu kỳ và biến thiên theo mùa đều đã được định lượng, bất cứ thứ gì “còn lại” trong dữ liệu thường sẽ là nhiễu hoặc biến động ngẫu nhiên. Nói cách khác, khi thành phần xu hướng (hoặc xu hướng-chu kỳ) tntn và biến thiên theo mùa snsn đã được tính đến, thì thành phần nhiễu chỉ là thành phần còn lại:</p>
+<p>Trong thế giới thực, chúng ta hiếm khi có quyền truy cập trực tiếp vào chuỗi tntn hoặc snsn thực tế. Thay vào đó, hầu như mọi phương pháp dự báo chuỗi thời gian đều tạo ra một mô hình (x^n)(x^n) cố gắng nắm bắt đường cong xu hướng-chu kỳ và biến thiên theo mùa. Các phần dư, là chuỗi thời gian của các hiệu số giữa chuỗi thời gian cho trước (xn)(xn) và mô hình, cung cấp một đo lường sai số của mô hình đối với chuỗi gốc. Nếu mô hình tốt, theo nghĩa nó nắm bắt càng nhiều khía cạnh có thể dự đoán được của chuỗi thời gian càng tốt, thì các phần dư nên cho một ước lượng của thành phần nhiễu của chuỗi thời gian. Do đó, thông lệ là sử dụng cùng ký hiệu cho phần dư như cho số hạng nhiễu. Do đó,</p>
+<p>Các phần dư nên có các đặc tính của một chuỗi thời gian thực sự ngẫu nhiên, được gọi là nhiễu trắng, có các đặc tính then chốt sau:</p>
+<ul><li>Trung bình không đổi bằng không. Trung bình nên gần bằng không ở bất kỳ đâu trong chuỗi.</li><li>Phương sai không đổi. Phương sai nên xấp xỉ giống nhau ở bất kỳ đâu trong chuỗi. (Lưu ý: Phương sai được định nghĩa trong Các đo lường biến thiên.)</li><li>Không tương quan. Dãy giá trị tại một điểm trong chuỗi nên có tương quan gần bằng không khi so sánh với bất kỳ dãy giá trị nào có cùng kích thước ở bất kỳ đâu khác trong chuỗi. (Lưu ý: Tương quan được đề cập trong Phân tích tương quan và hồi quy tuyến tính.)</li></ul>
+<p>Trong các định nghĩa đã cho, cụm từ ở bất kỳ đâu trong chuỗi đề cập đến một mẫu các số hạng liên tiếp lấy từ chuỗi (xk,xk+1,xk+2,xk+3,…,xk+r)(xk,xk+1,xk+2,xk+3,…,xk+r), cũng được gọi là một cửa sổ. Có bao nhiêu số hạng được bao gồm trong một cửa sổ? Điều đó phụ thuộc vào chuỗi thời gian, nhưng hãy nhớ rằng cửa sổ nên đủ lớn để phản ánh chính xác trung bình và phương sai của các điểm gần đó trong khi không quá lớn đến mức không phát hiện được những thăng trầm thực tế hiện diện trong dữ liệu. Phần mềm thống kê có thể được sử dụng để kiểm tra xem một chuỗi thời gian có các đặc tính của nhiễu trắng hay không, và chúng ta sẽ thảo luận chủ đề này thêm trong mục tiếp theo. Bây giờ, hãy xem Hình 5.9, hiển thị một chuỗi thời gian của nhiễu trắng.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0f419862a7c01fa539491c4172220d5c5cccf3c8" alt="A time series graph of white noise. The X axis ranges from 0 to 250 and the Y axis ranges from -3 to 3. The mean is constantly near zero. Variance is pretty constant everywhere in the series, close to a value of 1. There are no observable patterns that repeat. " loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.9 Nhiễu trắng. Nhiễu trắng là một loại nhiễu ngẫu nhiên. Trung bình liên tục gần bằng không. Phương sai khá không đổi ở mọi nơi trong chuỗi, gần với giá trị 1. Không có mẫu hình quan sát được nào lặp lại.</figcaption></figure>
+</div>
+<div>
+<h2>5.3 Các phương pháp dự báo chuỗi thời gian</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>5.3.1 Phân tích một chuỗi thời gian bằng cách phân rã nó thành các thành phần của nó, bao gồm xu hướng, biến thiên theo mùa và chu kỳ, và nhiễu phần dư.</li><li>5.3.2 Tính các loại trung bình động khác nhau, trung bình động có trọng số và các kỹ thuật làm mượt liên quan.</li><li>5.3.3 Mô tả quy trình ARIMA và cách các hàm tự tương quan có thể được sử dụng để tìm các tham số phù hợp.</li><li>5.3.4 Sử dụng ARIMA để đưa ra dự báo, với sự trợ giúp của Python.</li></ul>
+<p>Mục này tập trung vào phân tích một chuỗi thời gian thành các thành phần của nó nhằm mục đích xây dựng một mô hình mạnh mẽ cho dự báo. Mặc dù phần lớn phân tích có thể được thực hiện bằng tay, nhiều ứng dụng phần mềm máy tính đã được phát triển để xử lý nhiệm vụ này. Cuối cùng, chúng ta sẽ thấy cách Python có thể được sử dụng để phân rã một chuỗi thời gian và tạo một mô hình đa dụng gọi là mô hình trung bình động tích hợp tự hồi quy (thường được gọi là ARIMA) để đưa ra dự báo.</p>
+<h3>Loại bỏ xu hướng khỏi dữ liệu và các kỹ thuật làm mượt</h3>
+<p>Loại bỏ xu hướng khỏi một chuỗi thời gian đề cập đến quá trình tách thành phần xu hướng cơ bản tntn khỏi chuỗi thời gian tổng thể thông qua một trong hai thao tác bổ sung: cô lập xu hướng và sau đó loại bỏ nó hoặc làm mượt xu hướng chỉ để lại các thành phần theo mùa và sai số. Các phương pháp giảm số hạng sai số và làm phẳng các biến thiên theo mùa cho kết quả một thành phần xu hướng-chu kỳ tntn vẫn theo sát những thăng trầm dài hạn trong chuỗi thời gian. Trong trường hợp này, các thành phần khác của chuỗi thời gian có thể được tìm bằng cách loại bỏ thành phần xu hướng:</p>
+<p>Mặt khác, có các phương pháp loại bỏ xu hướng biến đổi dữ liệu thành một chuỗi thời gian mới với đường xu hướng gần hơn với một đường hằng số ở mức 0. Nói cách khác, sau khi áp dụng một phép biến đổi như vậy, chuỗi thời gian mới, znzn, sẽ chỉ bao gồm các thành phần theo mùa và nhiễu:</p>
+<p>Các phương pháp phổ biến để cô lập hoặc loại bỏ thành phần xu hướng hoặc xu hướng-chu kỳ bao gồm những điều sau:</p>
+<ul><li>Trung bình động đơn giản (SMA). Trung bình động đơn giản (SMA) được tìm bằng cách lấy trung bình (trung bình số học) của một số cố định các điểm dữ liệu liên tiếp. Điều này có tác dụng làm mượt các biến thiên ngắn hạn trong dữ liệu và cô lập xu hướng. Nếu dữ liệu có biến thiên theo mùa, thì một SMA có cùng độ dài có thể loại bỏ hiệu quả thành phần theo mùa hoàn toàn — có thêm thông tin về điều này trong Các phương pháp dự báo chuỗi thời gian.</li><li>Trung bình động có trọng số (WMA). Có một số biến thể trên ý tưởng trung bình động, trong đó các số hạng trước của chuỗi được cho các trọng số khác nhau, do đó được gọi là trung bình động có trọng số (WMA). Một trong những trung bình động có trọng số phổ biến nhất là trung bình động hàm mũ (EMA), trong đó các trọng số tuân theo suy giảm hàm mũ, cho các điểm dữ liệu gần đây hơn trọng số nhiều hơn nhiều so với những điểm xa hơn về thời gian. Các kỹ thuật này thường được sử dụng trong dự báo như thảo luận sau trong mục này, nhưng chúng cũng có thể được sử dụng như một phương pháp làm mượt để cô lập một xu hướng trong dữ liệu.</li><li>Lấy sai phân. Sai phân (bậc nhất) của một chuỗi thời gian được tìm bằng cách lấy sai phân, hoặc lấy hiệu số của các số hạng liên tiếp — tức là, số hạng thứ n của sai phân sẽ là xn+1−xnxn+1−xn. Nếu chuỗi thời gian gốc có xu hướng tuyến tính, thì sai phân sẽ thể hiện một xu hướng tương đối không đổi chỉ với nhiễu và biến thiên theo mùa hiện diện. Tương tự, sai phân của sai phân, hay sai phân bậc hai, có thể biến đổi một xu hướng bậc hai thành một xu hướng không đổi. Các xu hướng đa thức bậc cao hơn có thể được xác định bằng các sai phân bậc cao hơn. Do đó, chúng ta có thể sử dụng lấy sai phân để kiểm tra xu hướng tổng thể của một loại nhất định (tuyến tính, bậc hai, v.v.) đồng thời loại bỏ xu hướng gốc khỏi chuỗi thời gian.</li><li>Hồi quy. Như đã đề cập trong Ví dụ 5.1, hồi quy tuyến tính có thể được áp dụng cho một chuỗi thời gian dường như thể hiện xu hướng tăng hoặc giảm đồng đều. Sử dụng lấy sai phân để xác định xem có xu hướng của một bậc cụ thể nào đó hay không, sau đó hồi quy đa thức tuyến tính, bậc hai hoặc bậc cao hơn có thể được sử dụng để tìm xu hướng đó.</li><li>Phân rã theo mùa-xu hướng sử dụng LOESS (STL). Phân rã theo mùa-xu hướng sử dụng LOESS (STL) là một công cụ mạnh mẽ phân rã một chuỗi thời gian thành các thành phần xu hướng-chu kỳ, theo mùa và nhiễu. Sau trong mục này chúng ta sẽ tìm hiểu cách thực hiện STL bằng Python. (Lưu ý: LOESS là một kỹ thuật hồi quy khớp một đa thức bậc thấp — thường là tuyến tính hoặc bậc hai — với các phần nhỏ của dữ liệu tại một thời điểm. Hiểu biết đầy đủ về LOESS không cần thiết để sử dụng STL.)</li></ul>
+<p>Tất nhiên, có các phương pháp phức tạp hơn để phân tích và cô lập các xu hướng của chuỗi thời gian, nhưng trong văn bản này chúng ta sẽ bám vào các kiến thức cơ bản và sử dụng công nghệ khi phù hợp.</p>
+<h4>Trung bình động đơn giản (SMA)</h4>
+<p>Hãy nhớ lại rằng chúng ta sử dụng thuật ngữ cửa sổ để đề cập đến các số hạng liên tiếp của một chuỗi thời gian. Trong phần sau, giả sử kích thước của cửa sổ là một hằng số, TT. Cho một chuỗi thời gian với các giá trị (xn)(xn), tức là, một dãy (x1, x2, x3,x4,…,xN)(x1,x2,x3,x4,…,xN), trung bình động đơn giản với kích thước cửa sổ TT được định nghĩa là một chuỗi mới (yn)(yn) với các giá trị cho bởi công thức</p>
+<p>Công thức này không khó như vẻ ngoài của nó. Chỉ cần nghĩ về nó như trung bình của các số hạng TT cuối cùng. Ví dụ, cho dãy (5, 4, 2, 6, 2, 3, 1, 7), SMA độ dài 4 sẽ được tìm bằng cách lấy trung bình 4 số hạng liên tiếp tại một thời điểm. Lưu ý rằng số hạng đầu tiên của SMA là y4y4 vì cần ít nhất 4 số hạng trong trung bình.</p>
+<p>Số hạng k=4k=4:(5,4,2,6,2,3,1,7)→y4=5+4+2+64=174=4,25(5,4,2,6,2,3,1,7)→y4=5+4+2+64=174=4,25</p>
+<p>Số hạng k=5k=5:(5,4,2,6,2,3,1,7)→y5=4+2+6+24=144=3,5(5,4,2,6,2,3,1,7)→y5=4+2+6+24=144=3,5</p>
+<p>Số hạng k=6k=6: (5,4,2,6,2,3,1,7)→y6=2+6+2+34=134=3,25(5,4,2,6,2,3,1,7)→y6=2+6+2+34=134=3,25</p>
+<p>Số hạng k=7k=7: (5,4,2,6,2,3,1,7)→y7=6+2+3+14=124=3(5,4,2,6,2,3,1,7)→y7=6+2+3+14=124=3</p>
+<p>Số hạng k=8k=8: (5,4,2,6,2,3,1,7)→y8=2+3+1+74=134=3,25(5,4,2,6,2,3,1,7)→y8=2+3+1+74=134=3,25</p>
+<p>Do đó, SMA độ dài 4 là dãy (4,25; 3,5; 3,25; 3; 3,25). Lưu ý cách các giá trị của SMA không nhảy quanh nhiều như các giá trị của dãy gốc.</p>
+<p>Số số hạng cần sử dụng trong một trung bình động đơn giản phụ thuộc vào tập dữ liệu và kết quả mong muốn. Nếu ý định là giảm nhiễu, thì một số lượng nhỏ các số hạng (chẳng hạn, 3 đến 5) có thể đủ. Đôi khi sự không nhất quán trong thu thập dữ liệu có thể được giảm thiểu bằng việc sử dụng SMA một cách khôn ngoan. Ví dụ, giả sử dữ liệu được thu thập về số khách hàng đến trực tiếp tại sở xe cơ giới, chỉ hoạt động từ thứ Hai đến thứ Sáu. Không có dữ liệu nào được thu thập vào cuối tuần, trong khi số người đến trực tiếp vào thứ Hai có thể cao không tương xứng vì mọi người đã phải chờ đến thứ Hai để sử dụng dịch vụ của họ. Ở đây, một SMA 7 ngày sẽ làm mượt dữ liệu, trải dữ liệu người đến trực tiếp hàng tuần đều hơn trên tất cả các ngày trong tuần.</p>
+<h3>Ví dụ 5.3</h3>
+<h4>Bài toán</h4>
+<p>Tìm trung bình động đơn giản có kích thước cửa sổ 3 cho dữ liệu từ Bảng 5.1 và so sánh với biểu đồ đường gốc.</p>
+<h4>Lời giải</h4>
+<p>SMA sẽ bắt đầu tại chỉ số k=3k=3.</p>
+<p>SMA được vẽ đồ thị cùng với chuỗi thời gian gốc trong Hình 5.10.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/920f2a3a26ca5cc587b28111b79292eaa99dabbd" alt="A line chart titled S&amp;P Index at the End of Year 2013-2023. The X axis has years from 2013 to 2023 and the Y axis ranges from 0 to 6,000. A jagged blue line representing the SP 500 shows a general upward trend  over the past decade. An orange line representing the simple moving average of length 3 starts at 2015 and rises along with the SP 500 line. Both lines show an upward trend, with the S&amp;P 500 experiencing greater volatility. The S&amp;P 500 starts at around 1,500 in 2013, rises to around 2,500 in 2016, then fluctuates between 2,000 and 3,000 until 2021, when it rises sharply to 5,000 in 2023. The SMA (3) line shows a smoother upward trend, starting at around 1,500 in 2013 and reaching around 4,500 in 2023." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.10 Biểu đồ đường của chỉ số S&amp;P 500 cùng với trung bình động đơn giản độ dài 3 (nguồn dữ liệu: phỏng theo Dữ liệu lịch sử S&amp;P 500 [SPX])</figcaption></figure>
+<p>Trung bình động đơn giản cung cấp một cách dễ dàng để xác định một đường cong xu hướng-chu kỳ trong chuỗi thời gian. Thực tế, SMA có thể đóng vai trò là một ước lượng của thành phần tntn của chuỗi thời gian. Trong thực tế, khi sử dụng SMA để cô lập thành phần xu hướng-chu kỳ, các số hạng của SMA được đặt ở trung tâm, có nghĩa là khi tính các số hạng của SMA, ykyk, số hạng xkxk xuất hiện ngay ở giữa cửa sổ, với cùng số số hạng ở bên trái và bên phải.</p>
+<p>Ví dụ, SMA tìm thấy trong Ví dụ 5.3 có thể được dịch chuyển sao cho yk=xk−1+xk+xk+13yk=xk−1+xk+xk+13. Điều này có tác dụng dịch chuyển chỉ số của các số hạng SMA lùi lại 1 sao cho SMA bắt đầu tại chỉ số k=2k=2.</p>
+<p>Quy trình này hoạt động tốt khi kích thước cửa sổ là số lẻ, nhưng khi nó là số chẵn, một thực hành phổ biến là tính hai SMA trong đó xkxk rất gần ở giữa dãy và sau đó lấy trung bình kết quả của chúng. Ví dụ, sử dụng cùng dữ liệu như trong Ví dụ 5.3, nếu chúng ta muốn tính một SMA đặt ở trung tâm độ dài 4, thì số hạng đầu tiên sẽ là y3y3, và chúng ta sẽ tìm hai trung bình.</p>
+<p>Trung bình của hai trung bình tương đương với công thức hiệu quả hơn sau đây. Đầu tiên xem xét ví dụ trước.</p>
+<p>Điều này gợi ý một mẫu hình chung cho kích thước cửa sổ chẵn. Tóm lại, chúng ta có hai công thức liên quan chặt chẽ cho SMA đặt ở trung tâm, tùy thuộc vào việc TT là chẵn hay lẻ.</p>
+<p>Tất nhiên, có các hàm trong phần mềm thống kê có thể tính SMA đặt ở trung tâm tự động cho bạn.</p>
+<h4>Lấy sai phân</h4>
+<p>Trong toán học, sai phân bậc nhất của một dãy (xn)=(x1,x2,x3,x4,…,xN)(xn)=(x1,x2,x3,x4,…,xN) là một dãy khác, ký hiệu Δ(xk)Δ(xk), bao gồm các hiệu số của các số hạng liên tiếp. Tức là,</p>
+<p>Lưu ý rằng có ít hơn một số hạng trong sai phân Δ(xn)Δ(xn) so với chuỗi thời gian gốc (xn)(xn). Lấy sai phân có tác dụng làm phẳng một xu hướng tăng hoặc giảm đồng đều mà không ảnh hưởng đến các yếu tố khác như biến thiên theo mùa và nhiễu.</p>
+<p>Hơn nữa, trung bình (trung bình số học) của các số hạng của chuỗi sai phân đo tốc độ thay đổi của chuỗi thời gian gốc, giống như độ dốc của hồi quy tuyến tính. (Thật vậy, nếu bạn đã thấy một số giải tích, bạn có thể nhận thấy rằng có một mối liên hệ mạnh mẽ giữa lấy sai phân và tính đạo hàm của một hàm liên tục.)</p>
+<h3>Ví dụ 5.4</h3>
+<h4>Bài toán</h4>
+<p>Tìm chuỗi thời gian sai phân bậc nhất cho dữ liệu từ Bảng 5.1 và so sánh với biểu đồ đường gốc. Tìm trung bình của chuỗi sai phân và so sánh giá trị với độ dốc của hồi quy tuyến tính tìm thấy trong Ví dụ 5.1.</p>
+<h4>Lời giải</h4>
+<p>Vì chuỗi thời gian gốc từ Bảng 5.1 có N=10N=10 số hạng, sai phân sẽ chỉ có 9 số hạng, như trình bày trong Bảng 5.3.</p>
+<table><tr><td>Số hạng n</td><td>Số hạng chỉ số S&amp;P xnxn</td><td>Số hạng thứ n của Δ(xn)Δ(xn)</td></tr><tr><td>1</td><td>1848,36</td><td>Không áp dụng</td></tr><tr><td>2</td><td>2058,9</td><td>2058,9−1848,36=210,542058,9−1848,36=210,54</td></tr><tr><td>3</td><td>2043,94</td><td>2043,94−2058,9=−14,962043,94−2058,9=−14,96</td></tr><tr><td>4</td><td>2238,83</td><td>2238,83−2043,94=194,892238,83−2043,94=194,89</td></tr><tr><td>5</td><td>2673,61</td><td>2673,61−2238,84=434,782673,61−2238,84=434,78</td></tr><tr><td>6</td><td>2506,85</td><td>2506,85−2673,61=−166,762506,85−2673,61=−166,76</td></tr><tr><td>7</td><td>3230,78</td><td>3230,78−2506,85=723,933230,78−2506,85=723,93</td></tr><tr><td>8</td><td>3756,07</td><td>3756,07−3230,78=525,293756,07−3230,78=525,29</td></tr><tr><td>9</td><td>4766,18</td><td>4766,18−3756,07=1010,114766,18−3756,07=1010,11</td></tr><tr><td>10</td><td>3839,5</td><td>3839,5−4766,18=−926,683839,5−4766,18=−926,68</td></tr><tr><td>11</td><td>4769,83</td><td>4769,83−3839,5=930,334769,83−3839,5=930,33</td></tr></table>
+<p>Hình 5.11 trình bày đồ thị của dữ liệu gốc cùng với chuỗi sai phân của nó.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4033f192360d7a8f6307cc9ab1d21cf22279cbea" alt="A line chart titled S&amp;P Index at the End of Year 2013-2023. The X axis has years from 2013 to 2023 and the Y axis ranges from -2,000 to 6,000. The S&amp;P 500 index starts at around 1,900 in 2013, rises to around 2,200 in 2016, then fluctuates between 2,000 and 4,000 until 2020; it rises  to 4,800 in 2021, falls back down to 4,000 in 2022, and rises again to 4,800 in 2023. The first-order difference shows the change in the S&amp;P 500 index from one year to the next, with positive values indicating an increase and negative values indicating a decrease. The first-order difference fluctuates between -2,000 and 1,000, with a general trend of increasing volatility over time." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.11 So sánh các giá trị chỉ số S&amp;P và chuỗi sai phân của chúng (nguồn dữ liệu: phỏng theo Dữ liệu lịch sử S&amp;P 500 [SPX])</figcaption></figure>
+<p>Giá trị trung bình của Δ(xn)Δ(xn) là:</p>
+<p>So sánh với độ dốc của hồi quy tuyến tính, khoảng 304 (hãy nhớ Ví dụ 5.1), chúng ta thấy hai giá trị tương đối gần nhau.</p>
+<p>Lấy sai phân có thể được sử dụng để kiểm tra xem đường cong xu hướng chuỗi thời gian về cơ bản là tuyến tính, bậc hai hay đa thức bậc cao hơn. Đầu tiên, chúng ta cần nhớ lại một định nghĩa từ đại số thường được áp dụng cho các hàm đa thức nhưng cũng có thể được áp dụng cho các dãy. Nếu một dãy (xn)(xn) được cho bởi một công thức đa thức có dạng</p>
+<p>trong đó rr là một số nguyên, mỗi hệ số akak (cho k=1,2,3,…,nk=1,2,3,…,n) là một hằng số, và số hạng dẫn đầu khác không (ar≠0ar≠0), thì dãy có bậc rr. (Bậc đề cập đến số số hạng hoặc độ trễ được sử dụng trong một mô hình để mô tả chuỗi thời gian.)</p>
+<p>Ví dụ, bất kỳ dãy nào có dạng xn=an+bxn=an+b có bậc 1 (và có thể được gọi là tuyến tính). Một dãy có dạng xn=an2+bn+cxn=an2+bn+c có bậc 2 (và được gọi là bậc hai). Dữ liệu bậc hai khớp tốt với một parabol, điều này sẽ cho thấy một xu hướng cong trong dữ liệu.</p>
+<p>Nếu một dãy (xn)(xn) có bậc r&gt;0r&gt;0, thì dãy sai phân Δ(xn)Δ(xn) có bậc r−1r−1. Nếu dãy gốc đã có bậc 0, có nghĩa là dãy là một dãy hằng số (mọi số hạng đều là cùng một hằng số), thì dãy sai phân đơn giản tạo ra một dãy hằng số khác (bậc 0) trong đó mọi số hạng đều bằng 0. Kết quả quan trọng này có thể được chứng minh bằng toán học, nhưng chúng ta sẽ không trình bày chứng minh trong văn bản này.</p>
+<p>Ví dụ, xem xét dãy (xn)=(2,5,8,11,14,17,20)(xn)=(2,5,8,11,14,17,20), có bậc 1, vì bạn có thể tìm các giá trị bằng công thức xn=3n−1xn=3n−1. Dãy sai phân là Δ(xn)=(3,3,3,3,3,3)Δ(xn)=(3,3,3,3,3,3), là một dãy hằng số, vì vậy nó có bậc 0. Lưu ý rằng lấy sai phân một lần nữa cho dãy hằng số 0, Δ(Δ(xn))=(0,0,0,0,0)Δ(Δ(xn))=(0,0,0,0,0), và lấy các sai phân tiếp theo sẽ chỉ giảm số số hạng, nhưng mỗi số hạng sẽ vẫn ở giá trị 0. (Để đơn giản, chúng ta sẽ giả định rằng luôn có đủ số hạng trong một dãy để sai phân cũng là một dãy không rỗng.)</p>
+<p>Sai phân bậc hai, Δ2(xn)=Δ(Δ(xn))Δ2(xn)=Δ(Δ(xn)), hay sai phân của sai phân, sẽ giảm bậc của một dãy bậc rr hai lần thành r−2r−2 nếu r≥2r≥2 hoặc thành dãy hằng số không nếu r≤1r≤1. Nói chung, một sai phân bậc dd, được định nghĩa bởi Δd(xn)=Δ(Δd−1(xn))Δd(xn)=Δ(Δd−1(xn)), giảm bậc của một dãy bậc rr thành r−dr−d nếu r≥dr≥d hoặc thành bậc 0 nếu không. Với một chút suy nghĩ, bạn có thể nhận ra rằng giờ chúng ta có một quy trình đơn giản để xác định bậc của một dãy không yêu cầu chúng ta phải có công thức cho xnxn trong tay.</p>
+<p>Nếu một dãy (xn)(xn) có một bậc được định nghĩa rõ ràng (nói cách khác, có một công thức đa thức là một mô hình tốt cho các số hạng của dãy, ngay cả khi chúng ta chưa biết công thức đó là gì), thì bậc rr là số nguyên nhỏ nhất sao cho sai phân bậc rr, Δr+1(xn)Δr+1(xn), bằng một dãy hằng số 0 hoặc nhiễu trắng.</p>
+<h3>Ví dụ 5.5</h3>
+<h4>Bài toán</h4>
+<p>Xác định bậc của dãy (10, 9, 6, 7, 18, 45, 94, 171) bằng cách lấy sai phân.</p>
+<h4>Lời giải</h4>
+<p>Đặt (xn)(xn) đại diện cho dãy cho trước.</p>
+<p>Sai phân bậc nhất: Δ(xn)=(−1,−3,1,11,27,49,77)Δ(xn)=(−1,−3,1,11,27,49,77)</p>
+<p>Sai phân bậc hai: Δ2(xn)=(−2,4,10,16,22,28)Δ2(xn)=(−2,4,10,16,22,28)</p>
+<p>Sai phân bậc ba: Δ3(xn)=(6,6,6,6,6)Δ3(xn)=(6,6,6,6,6)</p>
+<p>Sai phân bậc bốn: Δ4(xn)=(0,0,0,0)Δ4(xn)=(0,0,0,0)</p>
+<p>Dãy cho trước có bậc 3 vì sai phân bậc (3+1)(3+1) cho kết quả toàn số không.</p>
+<p>Chúng ta không thể hy vọng gặp dữ liệu chuỗi thời gian thực tế chính xác tuyến tính, bậc hai, hoặc bất kỳ bậc cho trước nào. Mọi chuỗi thời gian sẽ có một số nhiễu ngoài các mẫu hình theo mùa có thể có. Tuy nhiên, đường cong xu hướng-chu kỳ vẫn có thể được xấp xỉ tốt bằng một mô hình đa thức của một bậc nào đó.</p>
+<h4>SMA và lấy sai phân trong Excel</h4>
+<p>Excel có thể dễ dàng thực hiện trung bình động đơn giản và lấy sai phân. Khả năng viết một phương trình trong một ô và sau đó kéo nó xuống để nó hoạt động trên mọi hàng dữ liệu là một tính năng rất mạnh mẽ và thuận tiện. Ví dụ, hãy khám phá tập dữ liệu MonthlyCoalConsumption.xlsx. Đầu tiên, bạn sẽ cần lưu tệp dưới dạng một bảng tính Excel, vì các tệp CSV không hỗ trợ phương trình.</p>
+<p>Hãy bao gồm một SMA cửa sổ 13 số hạng đặt ở trung tâm (xem Hình 5.12). Trong ô C8, gõ “=AVERAGE(B2:B14)” như trình bày trong Hình 5.12. Lưu ý: Nên có chính xác 6 hàng phía trên và 6 hàng phía dưới hàng trung tâm nơi công thức được nhập.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/db3da32d35ba519ceff3929234ce91e68e0985ef" alt="A screenshot of an Excel worksheet with two columns of text labeled Month and Value. 13 data points in the Value column (B) are selected and the formula =AVERAGE(B2:B14) is applied in the formula bar." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.12 Ảnh chụp màn hình của một SMA cửa sổ Excel 13 số hạng (Được sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<p>Tiếp theo, nhấp vào ô vuông ở góc dưới bên phải của ô C8 và kéo nó xuống tận ô C173, là 6 hàng trước giá trị dữ liệu cuối cùng. Cột C giờ chứa chuỗi thời gian SMA cho dữ liệu của bạn, như trình bày trong Hình 5.13.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cb3debf0be7016d1a0a5116d27db0a59a05f8e25" alt="A screenshot of an Excel worksheet with three columns of text labeled Month, Value, and SMA. Columns A and B have 19 rows of data. Column C, starting in row 8, shows the SMA time series." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.13 Ảnh chụp màn hình trình bày chuỗi thời gian SMA trong cột C (Được sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<p>Bạn có thể tạo đồ thị của chuỗi thời gian và SMA cùng nhau, được trình bày trong Hình 5.14. So sánh SMA đã tính của bạn với đường xu hướng được tạo bởi Excel trong Hình 5.7.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/055b117452fc0ef3ef929a65c50eefa5be41479f" alt="A line chart titled Monthly consumption of coal for electricity generation in the United States from 2016 to 2022. The X axis has months from January 2016 to May 2022. The Y axis ranges from 0 to 80,000. The blue line represents the actual coal consumption, which fluctuates seasonally with peaks in winter and valleys in summer. The orange line represents the trend of coal consumption over time, showing a general downward trend from around 80,000 tons per month in 2016 to around 40,000 tons per month in 2022." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.14 Lượng tiêu thụ than hàng tháng để phát điện ở Hoa Kỳ từ 2016 đến 2022. SMA có độ dài cửa sổ 13 đã được thêm vào đồ thị màu cam. (nguồn dữ liệu: https://www.statista.com/statistics/1170053/monthly-coal-energy-consumption-in-the-us/)</figcaption></figure>
+<p>Giờ hãy tính sai phân bậc nhất. Ý tưởng rất tương tự. Đặt công thức cho sai phân, không gì hơn “=B3-B2,” vào ô D3, như trong Hình 5.15.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/82a8978d5e6aff38367f5fe9f22aa99dbc39008a" alt="A screenshot of an Excel worksheet with four columns labeled Month, Value, SMA, and Difference. Cells B2 and B3 are selected and the Difference formula =B3-B2 is applied in the formula bar." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.15 Ảnh chụp màn hình Excel trình bày công thức sai phân trong cột D (Được sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<p>Sau đó kéo công thức xuống cuối cột. Kết quả được trình bày trong Hình 5.16.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2969a20b13b6fdb44a6f29287d5dad7b0e523f8a" alt="A screenshot of an Excel worksheet with four columns labeled Month, Value, SMA, and Difference. Row D shows that the Difference formula =B3-B2 has been applied to the whole column." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.16 Ảnh chụp màn hình Excel trình bày sai phân trong cột D (Được sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<p>Nếu bạn cần tính các sai phân bậc hai, chỉ cần thực hiện cùng quy trình để tìm sai phân của cột D. Các sai phân bậc cao hơn có thể dễ dàng được tính theo cách tương tự.</p>
+<h4>SMA và lấy sai phân trong Python</h4>
+<p>Tính một SMA trong Python chỉ cần một dòng mã duy nhất. Đây là cách nó hoạt động trên tập dữ liệu tiêu thụ than (tìm thấy trong MonthlyCoalConsumption.xlsx), sử dụng kích thước cửa sổ 12. (Trước đây, chúng ta đã sử dụng cửa sổ 13 vì cửa sổ độ dài lẻ dễ làm việc hơn cửa sổ độ dài chẵn. Tuy nhiên, Python dễ dàng xử lý mọi trường hợp tự động.) Chìa khóa ở đây là hàm rolling() tạo một DataFrame các cửa sổ trượt có độ dài được chỉ định. Sau đó lệnh mean() tính trung bình của mỗi cửa sổ dữ liệu. Tính sai phân bậc nhất cũng dễ dàng như vậy, sử dụng lệnh diff().</p>
+<h3>Mã Python</h3>
+<pre>    
+    # Import libraries
+    import pandas as pd # for dataset management
+    import matplotlib.pyplot as plt # for visualizations
+    from matplotlib.ticker import MaxNLocator, FuncFormatter # for graph formatting and y-axis formatting
+    import matplotlib.dates as mdates # for date formatting
+    
+    # Read the Excel file into a Pandas DataFrame
+    df = pd.read_excel(&#x27;MonthlyCoalConsumption.xlsx&#x27;)
+    
+    # Convert &#x27;Month&#x27; column to datetime format
+    df[&#x27;Month&#x27;] = pd.to_datetime(df[&#x27;Month&#x27;], format=&#x27;%m/%d/%Y&#x27;)
+    
+    # Calculate a simple moving average with a window size of 12
+    df[&#x27;SMA&#x27;] = df[&#x27;Value&#x27;].rolling(window=12).mean()
+    
+    # Calculate the first-order difference
+    df[&#x27;Diff&#x27;] = df[&#x27;Value&#x27;].diff()
+    
+    # Function to format the Y-axis values
+    def y_format(value, tick_number):
+      return f&#x27;{int(round(value)):,}&#x27;
+    
+    # Create the plot
+    plt.figure(figsize=(12, 6))
+    
+    # Plot the time series, SMA, and difference
+    plt.plot(df[&#x27;Month&#x27;], df[&#x27;Value&#x27;], marker=&#x27;&#x27;, linestyle=&#x27;-&#x27;, color=&#x27;b&#x27;, label=&#x27;Value&#x27;)
+    plt.plot(df[&#x27;Month&#x27;], df[&#x27;SMA&#x27;], marker=&#x27;&#x27;, linestyle=&#x27;-&#x27;, color=&#x27;r&#x27;, label=&#x27;SMA&#x27;)
+    plt.plot(df[&#x27;Month&#x27;], df[&#x27;Diff&#x27;], marker=&#x27;&#x27;, linestyle=&#x27;-&#x27;, color=&#x27;g&#x27;, label=&#x27;Diff&#x27;)
+    
+    # Set the x-axis limits to start from the first date and end at the maximum date in the data
+    plt.xlim(pd.to_datetime(&#x27;01/01/2016&#x27;, format=&#x27;%m/%d/%Y&#x27;), df[&#x27;Month&#x27;].max())
+    
+    # Format the x-axis to show dates as MM/DD/YYYY and set the locator for a fixed number of ticks
+    ax = plt.gca()
+    ax.xaxis.set_major_formatter(mdates.DateFormatter(&#x27;%m/%d/%Y&#x27;))
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=12)) # Set the number of ticks to a reasonable value
+    
+    # Manually set the rotation of date labels to 45 degrees
+    plt.xticks(rotation=45)
+    
+    # Title and labels
+    plt.title(&#x27;Monthly Consumption of Coal for Electricity Generation in the United States from 2016 to 2022&#x27;)
+    plt.xlabel(&#x27;Month&#x27;)
+    plt.legend()
+    
+    # Apply the formatter to the Y-axis
+    ax.yaxis.set_major_formatter(FuncFormatter(y_format))
+    
+    plt.tight_layout() # Adjust layout to ensure labels fit well
+    plt.show() 
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/80835c4d71d7a586ee66093f80e6ec3e37e2cd4d" alt="A screenshot of a line graph Python output labeled A line chart titled Monthly consumption of coal for electricity generation in the United States from 2016 to 2022. The X axis has months from July 2016 to January 2022. The Y axis ranges from -20,000 to 60,000. The blue line represents the actual coal consumption, which fluctuates seasonally. The red line represents the 3-month simple moving average (SMA) of coal consumption, which smooths out the seasonal fluctuations. The green line represents the difference between the actual consumption and the 3-month SMA, highlighting the seasonal variations. Coal consumption shows a general downward trend from around 80,000 tons per month in 2016 to around 40,000 tons per month in 2022." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h3>Phân tích tính mùa vụ</h3>
+<p>Khi chuỗi thời gian đã được loại bỏ xu hướng bằng một trong các phương pháp đã thảo luận (hoặc các phương pháp khác, tinh vi hơn), những gì còn lại nên đại diện chỉ cho tính mùa vụ, hay biến thiên theo mùa, snsn, và số hạng sai số, εnεn.</p>
+<p>Chúng ta có thể phân tích và mô hình hóa snsn như thế nào? Giả sử không có số hạng sai số nào cả (εn=0)(εn=0) và vì vậy chúng ta đang xem một chuỗi thời gian với biến thiên theo mùa thuần túy và không có yếu tố nào khác. Trong trường hợp này, thành phần snsn sẽ trông như một mẫu hình lặp lại, như mẫu hình trình bày trong Hình 5.17. Như đã đề cập trong Các thành phần của phân tích chuỗi thời gian, khoảng thời gian cần trước khi mẫu hình hoàn thành một lần và bắt đầu lặp lại được gọi là chu kỳ. Trong một thành phần theo mùa thuần túy, chúng ta sẽ kỳ vọng sn+P=snsn+P=sn, trong đó PP là chu kỳ, đối với mọi giá trị của nn.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7811a51706086e786874cb1fa2dae14bb07ff055" alt="A line chart. The X axis ranges from 1 to 225. The Y axis ranges from -5 to 5. A blue line shows ups and downs representing a pure seasonal variation. The same pattern repeats after 64 time steps." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.17 Biến thiên theo mùa thuần túy. Cùng một mẫu hình lặp lại sau 64 bước thời gian, và vì vậy chu kỳ là 64.</figcaption></figure>
+<p>Mặc dù dễ dàng nhận ra mẫu hình lặp lại trong một chuỗi thời gian không có nhiễu, điều tương tự không thể nói cho trường hợp chung. Có một số công cụ có sẵn để cô lập thành phần theo mùa của một chuỗi thời gian đã loại bỏ xu hướng.</p>
+<h4>Xác định chu kỳ</h4>
+<p>Đầu tiên chúng ta cần xác định chu kỳ của dữ liệu theo mùa. Phương pháp đơn giản nhất là sử dụng kiến thức trước về dữ liệu chuỗi thời gian, cùng với kiểm tra trực quan. Thường thì, một mẫu hình theo mùa chính xác là như vậy — một mẫu hình lặp lại trong suốt một năm. Do đó, chu kỳ sẽ là P=1P=1 năm (hoặc 12 tháng, 52 tuần, 365 ngày, v.v., tùy thuộc vào các bước thời gian của chuỗi thời gian của bạn). Ví dụ, ngay cả khi không loại bỏ xu hướng dữ liệu, việc xác định chu kỳ 4 quý (1 năm) trong dữ liệu trong Ví dụ 5.2 là dễ dàng.</p>
+<p>Nếu sự lặp lại của một mẫu hình theo mùa không rõ ràng từ dữ liệu, thì nó có thể được phát hiện bằng các đo lường thống kê tiêu chuẩn như tự tương quan. Tự tương quan là đo lường tương quan giữa một chuỗi thời gian và cùng chuỗi thời gian đó được dịch chuyển một số bước thời gian nào đó. (Phân tích tương quan và hồi quy tuyến tính đã thảo luận tương quan giữa hai tập dữ liệu. Tự tương quan là cùng ý tưởng áp dụng cho cùng tập dữ liệu với một bản sao đã dịch chuyển của chính nó.) Độ lớn của sự dịch chuyển được gọi là độ trễ.</p>
+<p>Hàm tự tương quan (ACF) đo tương quan tại mỗi độ trễ bắt đầu từ 0 hoặc 1. Lưu ý, độ trễ 0 luôn tạo ra tự tương quan bằng 1 vì chuỗi thời gian đang được so sánh với một bản sao chính xác của chính nó. Do đó, chúng ta chỉ quan tâm đến hệ số tương quan tại các độ trễ dương. Tuy nhiên, các độ trễ nhỏ thường cũng trình bày tương quan cao với chuỗi thời gian gốc, đơn giản vì dữ liệu được đo trong các khoảng thời gian ngắn hơn thường tương tự nhau. Vì vậy, ngay cả khi ACF trình bày tương quan tương đối lớn tại các độ trễ 1, 2, 3, v.v., có thể không có thành phần theo mùa thực sự hiện diện. Độ trễ dương tương ứng với đỉnh đáng kể đầu tiên, hay giá trị tự tương quan lớn hơn nhiều so với các giá trị trước, có thể cho thấy một thành phần theo mùa với chu kỳ đó.</p>
+<p>Sau, chúng ta sẽ thấy cách tính ACF của một chuỗi thời gian bằng Python, nhưng trước tiên hãy khám phá thêm các chủ đề về các thành phần theo mùa.</p>
+<h4>Dữ liệu đã điều chỉnh theo mùa</h4>
+<p>Khi bạn đã xác định chu kỳ của thành phần theo mùa, bạn sau đó có thể trích xuất snsn khỏi chuỗi thời gian. Như thường lệ, có một số cách khác nhau để tiến hành.</p>
+<p>Hãy giả định rằng bạn đã loại bỏ xu hướng chuỗi thời gian sao cho những gì còn lại bao gồm một thành phần theo mùa và số hạng nhiễu:</p>
+<p>Hơn nữa, giả sử chu kỳ của snsn là PP. Tất nhiên, với số hạng nhiễu vẫn hiện diện trong chuỗi thời gian, chúng ta không thể kỳ vọng sn+P=snsn+P=sn đúng, nhưng nên là trường hợp sn+P≈snsn+P≈sn đối với mọi nn. Nói cách khác, dữ liệu nên trông xấp xỉ giống nhau khi được dịch chuyển PP bước thời gian. Công việc của chúng ta giờ là cô lập một chu kỳ dữ liệu hoàn chỉnh mô hình hóa biến thiên theo mùa trong suốt chuỗi thời gian. Nói cách khác, chúng ta muốn tạo một ước lượng s^ns^n chính xác tuần hoàn (s^n+P=s^ns^n+P=s^n, đối với mọi nn) và mô hình hóa thành phần theo mùa cơ bản càng gần càng tốt.</p>
+<p>Đối với bất kỳ chỉ số cho trước nào n&lt;Pn&lt;P, chúng ta kỳ vọng các điểm dữ liệu (zn,zn+P,zn+2P,zn+3P,…)(zn,zn+P,zn+2P,zn+3P,…) lơ lửng quanh cùng một giá trị hoặc, bằng ngôn ngữ thống kê, có phương sai khá thấp (thấp hơn nhiều so với chuỗi thời gian tổng thể, tức là). Vì vậy dường như hợp lý khi sử dụng trung bình của lát dữ liệu này để định nghĩa giá trị của s^ns^n. Để đơn giản, giả sử chuỗi thời gian có chính xác M·PM·P điểm dữ liệu (nếu không, thì dữ liệu có thể được đệm theo cách phù hợp). Sau đó ước lượng cho thành phần theo mùa sẽ được định nghĩa cho 1≤n&lt;P1≤n&lt;P bằng công thức</p>
+<p>Như thường lệ, công thức trông đáng sợ hơn khái niệm mà nó dựa trên. Như đã đề cập trước đó, điều này đại diện không gì hơn trung bình của mọi giá trị của chuỗi thời gian xảy ra mỗi PP bước thời gian.</p>
+<p>Khi s^ns^n được tính trong phạm vi 1≤n&lt;P1≤n&lt;P, mở rộng nó bằng cách lặp lại cùng các giá trị trong mỗi chu kỳ cho đến khi bạn đạt chỉ số cuối cùng của chuỗi gốc (n=MP)(n=MP). (Lưu ý: Số hạng nhiễu giờ có thể được ước lượng dưới dạng chuỗi các phần dư, εn≈sn−s^nεn≈sn−s^n, sẽ chiếm sự quan tâm của chúng ta trong Các phương pháp đánh giá dự báo.)</p>
+<p>Cuối cùng, ước lượng s^ns^n sau đó có thể được sử dụng kết hợp với chuỗi thời gian gốc (xn)(xn) để làm mượt biến thiên theo mùa. Lưu ý rằng s^ns^n về cơ bản đo các biến động của dữ liệu quan sát xnxn phía trên hoặc phía dưới xu hướng. Chúng ta kỳ vọng trung bình của s^ns^n gần bằng không trong bất kỳ cửa sổ thời gian nào. Định nghĩa dữ liệu đã điều chỉnh theo mùa là chuỗi thời gian</p>
+<p>Một chuỗi thời gian đã điều chỉnh theo mùa liên quan chặt chẽ đến đường cong xu hướng-chu kỳ cơ bản, tntn, mặc dù thường nó chứa nhiễu và các yếu tố ngẫu nhiên khác mà tntn thường không bao gồm.</p>
+<h3>Ví dụ 5.6</h3>
+<h4>Bài toán</h4>
+<p>Dữ liệu doanh thu từ Walt’s Water Adventures (xem Bảng 5.2) dường như thể hiện tính mùa vụ chu kỳ 4. Sử dụng mức làm xu hướng, loại bỏ xu hướng dữ liệu, tính thành phần theo mùa s^ns^n, và tìm chuỗi thời gian đã điều chỉnh theo mùa.</p>
+<h4>Lời giải</h4>
+<p>Đầu tiên, chúng ta cần loại bỏ xu hướng dữ liệu. Mức là trung bình của mọi 12 quan sát. Sử dụng máy tính hoặc phần mềm, mức được tìm thấy là L=2.275,42L=2.275,42. Trừ xn−Lxn−L để loại bỏ xu hướng dữ liệu (xem Bảng 5.4). Ví dụ, số hạng đầu tiên của dữ liệu đã loại bỏ xu hướng sẽ là z1=x1−L=1.799−2.275,42=−476,42z1=x1−L=1.799−2.275,42=−476,42.</p>
+<p>Có tổng cộng 12 quan sát, vì vậy sẽ có M=12/4=3M=12/4=3 chu kỳ kích thước P=4P=4. Sử dụng các giá trị của znzn trong công thức cho s^ns^n, chúng ta tìm thấy:</p>
+<p>Sau đó lặp lại khối 4 giá trị này khi cần thiết để thu được toàn bộ thành phần theo mùa. Cuối cùng, chuỗi thời gian đã điều chỉnh theo mùa là hiệu số giữa dữ liệu quan sát và thành phần theo mùa (xem Bảng 5.4).</p>
+<table><tr><td>k</td><td>Quý</td><td>Doanh thu</td><td>Đã loại bỏ xu hướng zkzk</td><td>Thành phần theo mùa s^ks^k</td><td>Đã điều chỉnh theo mùa xn−s^nxn−s^n</td></tr><tr><td>1</td><td>Mùa xuân 2021</td><td>1799</td><td>−­476,42</td><td>−­13,08</td><td>1812,08</td></tr><tr><td>2</td><td>Mùa hè 2021</td><td>3304</td><td>1028,58</td><td>1261,92</td><td>2042,08</td></tr><tr><td>3</td><td>Mùa thu 2021</td><td>1279</td><td>−­996,42</td><td>−­484,08</td><td>1763,08</td></tr><tr><td>4</td><td>Mùa đông 2021</td><td>999</td><td>−­1276,42</td><td>­−764,75</td><td>1763,75</td></tr><tr><td>5</td><td>Mùa xuân 2022</td><td>2284</td><td>8,58</td><td>−­13,08</td><td>2297,08</td></tr><tr><td>6</td><td>Mùa hè 2022</td><td>3459</td><td>1183,58</td><td>1261,92</td><td>2197,08</td></tr><tr><td>7</td><td>Mùa thu 2022</td><td>1964</td><td>­−311,42</td><td>­−484,08</td><td>2448,08</td></tr><tr><td>8</td><td>Mùa đông 2022</td><td>1594</td><td>−­681,42</td><td>­−764,75</td><td>2358,75</td></tr><tr><td>9</td><td>Mùa xuân 2023</td><td>2704</td><td>428,58</td><td>−­13,08</td><td>2717,08</td></tr><tr><td>10</td><td>Mùa hè 2023</td><td>3849</td><td>1573,58</td><td>1261,92</td><td>2587,08</td></tr><tr><td>11</td><td>Mùa thu 2023</td><td>2131</td><td>­−144,42</td><td>­−484,08</td><td>2615,08</td></tr><tr><td>12</td><td>Mùa đông 2023</td><td>1939</td><td>­−336,42</td><td>­−764,75</td><td>2703,75</td></tr></table>
+<p>Hình 5.18 trình bày dữ liệu cùng với thành phần theo mùa và dữ liệu đã điều chỉnh theo mùa.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e153336cd2ac9a2175a0bd8a6de92d850c1de9b5" alt="A line chart titled Quarterly Revenues for Kayak and Canoe Rentals. The X axis has dates from Spring 2021 to Winter 2023. The Y axis ranges from -$1,000 to $5,000. A blue revenues line shows ups and downs from $1,000 to $4,000 with peaks in the summers. A green line with the same shape as the blue line represents the seasonal component, from -$1,000 to a $1,000. An orange seasonal adjustment line is relatively flat from $2,000 to $3,000." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.18 Doanh thu hàng quý cho việc cho thuê thuyền kayak và ca-nô. Thành phần theo mùa và chuỗi thời gian đã điều chỉnh theo mùa được bao gồm trên đồ thị.</figcaption></figure>
+<h4>Phân rã một chuỗi thời gian thành các thành phần bằng Python</h4>
+<p>Có một thư viện Python mạnh mẽ được gọi là statsmodels tập hợp nhiều hàm thống kê hữu ích lại với nhau. Chúng ta sẽ sử dụng mô-đun STL để phân rã chuỗi thời gian MonthlyCoalConsumption.xlsx thành các thành phần của nó. Đầu tiên, chúng ta vẽ một ACF (hàm tự tương quan) để xác định giá trị tốt nhất cho tính tuần hoàn.</p>
+<h3>Mã Python</h3>
+<pre>    # Import libraries
+    from statsmodels.graphics.tsaplots import plot_acf
+    
+    # Read the Excel file into a Pandas Dataframe
+    df = pd.read_excel(&#x27;MonthlyCoalConsumption.xlsx&#x27;)
+    
+    # Plot the ACF
+    plot_acf(df[&#x27;Value&#x27;], lags=20, title=&#x27;ACF&#x27;);
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2296673c0b457a9260253dc59a66101deaf39ce1" alt="ACF plot with 21 lags. The y-axis ranges from -1 to 1 and the x-axis from 0 to 20. The plot shows autocorrelation values for each lag, with confidence intervals indicated by shaded areas." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Các điểm nằm trong khu vực bóng mờ màu xanh tương ứng với các độ trễ mà tự tương quan không có ý nghĩa thống kê. Các độ trễ trình bày ý nghĩa nhất là tại 0, 1, 6 và 12. Độ trễ=0Độ trễ=0 luôn cho tự tương quan 100% vì chúng ta đang so sánh chuỗi không dịch chuyển với chính nó. Tại độ trễ=1độ trễ=1, tự tương quan cao tương ứng với thực tế rằng các điểm dữ liệu liên tiếp tương đối gần nhau (điều này cũng được kỳ vọng trong hầu hết các tập dữ liệu). Đáng chú ý đặc biệt là các độ trễ tại 6 và 12, tương ứng với một chu kỳ theo mùa có thể có là 6 hoặc 12 trong dữ liệu. Chúng ta sẽ sử dụng chu kỳ 12 trong phân rã STL của chúng ta.</p>
+<h3>Mã Python</h3>
+<pre>    # Import libraries
+    from statsmodels.tsa.seasonal import STL
+    import matplotlib.pyplot as plt ## for data visualization
+    
+    # Perform seasonal decomposition using STL
+    stl = STL(df[&#x27;Value&#x27;], period=12)
+    result = stl.fit()
+    
+    # Plot components and format the y-axis labels
+    fig = result.plot()
+    for ax in fig.axes:
+      ax.yaxis.set_major_formatter(FuncFormatter(y_format))
+    
+    plt.show()
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c676f2416fea5089db71d34648237714fffe83b0" alt="A time series decomposition plot labeled Value with four subplots: original data is on the X axis (0 to 75). On the Y axis are trend (40,000 to 60,000), seasonal component (-10,000 to 10,000), and residuals (-5,000 to 5,000)." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Các thành phần xu hướng, biến thiên theo mùa và phần dư (nhiễu) đều được vẽ đồ thị trong các biểu đồ riêng biệt. Để xem tất cả chúng trên cùng một tập trục, chúng ta có thể sử dụng matplotlib (nhiễu bị bỏ qua).</p>
+<h3>Mã Python</h3>
+<pre>    import matplotlib.pyplot as plt ## for data visualization
+    
+    # Extract the trend and seasonal components
+    trend = result.trend
+    seasonal = result.seasonal
+    
+    # Plot the original data, trend, and seasonally adjusted data
+    plt.plot(df[&#x27;Value&#x27;], label=&#x27;Original Data&#x27;)
+    plt.plot(trend, label=&#x27;Trend&#x27;)
+    plt.plot(seasonal, label=&#x27;Seasonal&#x27;)
+    plt.legend()
+    
+    # Apply the formatter to the Y-axis
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(y_format))
+    plt.show()
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/918bdeff6e4846327b49d84cd50183f182f1471d" alt="A time series plot showing original data, trend, and seasonal components. Y-axis ranges from 0 to 70,000, x-axis from 0 to 80. Trend line is sloping downward and seasonal component fluctuates around zero." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h3>Trung bình động có trọng số và trung bình động hàm mũ</h3>
+<p>Trung bình động đơn giản đã được thảo luận chi tiết ở đầu mục này. Giờ chúng ta mở rộng thảo luận để bao gồm các trung bình động có trọng số tinh vi hơn và việc sử dụng chúng trong làm mượt dữ liệu và dự báo. Hãy nhớ lại từ thảo luận của chúng ta trong Các phương pháp dự báo chuỗi thời gian rằng trung bình động có trọng số là trung bình động trong đó các số hạng được cho trọng số theo một công thức hoặc quy tắc nào đó.</p>
+<p>Giả sử một chuỗi thời gian (xn)(xn) không có thành phần theo mùa đáng kể (hoặc thành phần theo mùa đã bị loại bỏ sao cho chuỗi còn lại đã điều chỉnh theo mùa). Do đó, chuỗi chỉ có các thành phần xu hướng-chu kỳ và nhiễu:</p>
+<p>Như đã thảo luận, một trung bình động đơn giản (SMA) có tác dụng làm mượt dữ liệu và cung cấp một phương pháp dễ dàng để dự đoán số hạng tiếp theo của dãy. Để tham khảo, đây là mô hình dự đoán SMA, với cửa sổ TT số hạng:</p>
+<p>Mô hình này có thể được coi là một mô hình trung bình động có trọng số (WMA) trong đó trọng số của các số hạng TT gần đây nhất đều bằng 1T1T, trong khi mọi trọng số khác được đặt thành 0. Ví dụ, trong một mô hình SMA với T=3T=3, các trọng số sẽ là 13,13,13,0,0,0,0,…13,13,13,0,0,0,0,…</p>
+<p>Ngay cả mô hình ngây thơ, x^n+1=xnx^n+1=xn, cũng được tính là một WMA, với các trọng số 1, 0, 0, …</p>
+<p>Về nguyên tắc, một mô hình trung bình động có trọng số có thể được xây dựng bằng bất kỳ hệ số nào, cho dạng chung cho bất kỳ WMA nào:</p>
+<p>Tất nhiên, nếu chúng ta muốn mô hình làm tốt trong dự báo các giá trị mới của chuỗi thời gian, thì các hệ số phải được chọn một cách khôn ngoan. Thông thường, các trọng số phải được chuẩn hóa, có nghĩa là chúng cộng lại bằng 1.</p>
+<p>Tuy nhiên, không có yêu cầu cứng nhắc nào rằng tổng phải bằng 1.</p>
+<p>Thay vì cho cùng trọng số cho một số số hạng trước như mô hình SMA làm, bạn có thể chọn cho trọng số lớn hơn cho các số hạng gần đây hơn. Ví dụ, người ta có thể sử dụng lũy thừa của 1212 làm trọng số.</p>
+<p>Phương pháp này cho phép số hạng gần đây nhất chiếm ưu thế trong tổng, và mỗi số hạng tiếp theo đóng góp một nửa lần lượt. (Lưu ý: Dãy 1212, 1414, 1818, 116,…116,… sẽ là một dãy đã chuẩn hóa nếu vô số số hạng được bao gồm, nhưng ngay cả một số lượng hữu hạn nhỏ các số hạng, như khoảng 5, cộng lại thành một tổng khá gần với 1.)</p>
+<p>Đây là một ví dụ về trung bình động hàm mũ, hay EMA. Công thức chung nhất cho mô hình EMA được trình bày. (Lưu ý rằng ví dụ trước tương ứng với một mô hình EMA với α=12α=12).</p>
+<h3>Ví dụ 5.7</h3>
+<h4>Bài toán</h4>
+<p>Sử dụng các mô hình EMA với α=12α=12 (tương đương, 0,5) và α=0,7α=0,7 cho dữ liệu chỉ số S&amp;P từ Bảng 5.1 để ước lượng giá trị của chỉ số S&amp;P vào cuối năm 2023.</p>
+<h4>Lời giải</h4>
+<p>Đầu tiên, đối với α=12α=12, mô hình là:</p>
+<p>Giờ thay dữ liệu vào (hãy nhớ sử dụng điểm dữ liệu gần đây nhất trước và làm ngược lại). Tám số hạng đã được sử dụng, vì các số hạng vượt quá điểm đó khá gần với 0. Bảng 5.2 ghi lại kết quả.</p>
+<p>Đối với α=0,7α=0,7, sử dụng công thức cho các trọng số,</p>
+<p>α=0,7α=0,7, α(1−α)=0,7(1−0,7)=0,7(0,3)=0,21α(1−α)=0,7(1−0,7)=0,7(0,3)=0,21, α(1−α)2=0,7(0,3)2=0,063α(1−α)2=0,7(0,3)2=0,063, v.v. Lần này, các hệ số giảm nhanh hơn trường hợp α=12α=12, vì vậy chỉ 5 số hạng là đáng kể. Bảng 5.5 trình bày kết quả.</p>
+<table><tr><td>Năm</td><td>Chỉ số S&amp;P vào cuối năm</td><td>Có trọng số hàm mũ α=12α=12</td><td>Có trọng số hàm mũ α=0,7α=0,7</td></tr><tr><td>2013</td><td>1848,36</td><td>≈0≈0</td><td>≈0≈0</td></tr><tr><td>2014</td><td>2058,9</td><td>≈0≈0</td><td>≈0≈0</td></tr><tr><td>2015</td><td>2043,94</td><td>1512·2043,94=3,991512·2043,94=3,99</td><td>≈0≈0</td></tr><tr><td>2016</td><td>2238,83</td><td>1256·2238,83=8,751256·2238,83=8,75</td><td>≈0≈0</td></tr><tr><td>2017</td><td>2673,61</td><td>1128·2673,61=20,891128·2673,61=20,89</td><td>≈0≈0</td></tr><tr><td>2018</td><td>2506,85</td><td>164·2506,85=39,17164·2506,85=39,17</td><td>0,00567·2506,9=4,260,00567·2506,9=4,26</td></tr><tr><td>2019</td><td>3230,78</td><td>132·3230,78=100,96132·3230,78=100,96</td><td>0,00567·3230,78=18,320,00567·3230,78=18,32</td></tr><tr><td>2020</td><td>3756,07</td><td>116·3756,07=234,75116·3756,07=234,75</td><td>0,0189·3756,07=70,990,0189·3756,07=70,99</td></tr><tr><td>2021</td><td>4766,18</td><td>18·4766,18=595,7718·4766,18=595,77</td><td>0,063·4766,18=300,270,063·4766,18=300,27</td></tr><tr><td>2022</td><td>3839,5</td><td>14·3839,5=959,8814·3839,5=959,88</td><td>0,21·3839,5=806,300,21·3839,5=806,30</td></tr><tr><td>2023</td><td>4769,83</td><td>12·4769,83=2384,9212·4769,83=2384,92</td><td>0,7·4769,83=3338,880,7·4769,83=3338,88</td></tr><tr><td>2024</td><td></td><td>TỔNG=4349TỔNG=4349</td><td>TỔNG=4541TỔNG=4541</td></tr></table>
+<p>Do đó, chúng ta tìm thấy các ước lượng 4.349 và 4.541 cho giá trị S&amp;P vào cuối năm 2024, bằng các mô hình EMA với α=12α=12 và α=0,7α=0,7, tương ứng. Lưu ý rằng các giá trị lớn hơn của αα nhấn mạnh dữ liệu gần đây nhất, trong khi các giá trị nhỏ hơn cho phép nhiều điểm dữ liệu quá khứ hơn ảnh hưởng đến trung bình. Nếu xu hướng chuỗi thời gian trải qua nhiều biến thiên hơn (do các yếu tố bên ngoài mà chúng ta không kiểm soát được), thì một EMA với giá trị αα tương đối lớn sẽ phù hợp hơn một EMA với giá trị αα nhỏ.</p>
+<p>Các mô hình EMA cũng có thể đóng vai trò là kỹ thuật làm mượt, cô lập thành phần xu hướng-chu kỳ. Trong bối cảnh này, tốt hơn là sử dụng một dạng tương đương của mô hình EMA:</p>
+<p>Trong dạng này, chúng ta xây dựng một chuỗi các ước lượng (x^n)(x^n) một cách đệ quy bằng cách kết hợp các số hạng của chuỗi thời gian gốc từng cái một. Ý tưởng là ước lượng tiếp theo, x^n+1x^n+1, được tìm bằng trung bình có trọng số của điểm dữ liệu hiện tại, xnxn, và ước lượng hiện tại, x^nx^n. Lưu ý, chúng ta có thể đặt x^1=x1x^1=x1 vì chúng ta cần bắt đầu quá trình ở đâu đó. Có thể chứng minh bằng toán học rằng quy trình này về cơ bản giống như tính tổng các số hạng có trọng số hàm mũ trực tiếp và hiệu quả hơn nhiều.</p>
+<h3>Ví dụ 5.8</h3>
+<h4>Bài toán</h4>
+<p>Sử dụng công thức EMA đệ quy với α=0,75α=0,75 để làm mượt chuỗi thời gian chỉ số S&amp;P (Bảng 5.1), và sau đó sử dụng mô hình EMA để ước lượng giá trị của chỉ số S&amp;P vào cuối năm 2024. Vẽ EMA cùng với chuỗi thời gian gốc.</p>
+<h4>Lời giải</h4>
+<p>Với α=0,75α=0,75, công thức EMA đệ quy trở thành: x^n+1=0,75xn+0,25x^nx^n+1=0,75xn+0,25x^n. Bảng 5.6 trình bày kết quả tính toán.</p>
+<table><tr><td>Năm</td><td>Chỉ số S&amp;P vào cuối năm</td><td>Ước lượng EMA</td></tr><tr><td>2013</td><td>x1=1848.36x1=1848.36</td><td>x^1=x1=1848.36x^1=x1=1848.36</td></tr><tr><td>2014</td><td>x2=2058.9x2=2058.9</td><td>x^2=0.75x1+0.25x^1=0.75(1848.36)+0.25(1848.36)=1848.36x^2=0.75x1+0.25x^1=0.75(1848.36)+0.25(1848.36)=1848.36</td></tr><tr><td>2015</td><td>x3=2043.94x3=2043.94</td><td>x^3=0.75x2+0.25x^2=0.75(2058.9)+0.25(1848.36)=2006.27x^3=0.75x2+0.25x^2=0.75(2058.9)+0.25(1848.36)=2006.27</td></tr><tr><td>2016</td><td>x4=2238.83x4=2238.83</td><td>x^4=0.75x3+0.25x^3=0.75(2043.94)+0.25(2006.27)=2034.52x^4=0.75x3+0.25x^3=0.75(2043.94)+0.25(2006.27)=2034.52</td></tr><tr><td>2017</td><td>x5=2673.61x5=2673.61</td><td>x^5=0.75x4+0.25x^4=0.75(2238.83)+0.25(2034.52)=2187.75x^5=0.75x4+0.25x^4=0.75(2238.83)+0.25(2034.52)=2187.75</td></tr><tr><td>2018</td><td>x6=2506.85x6=2506.85</td><td>x^6=0.75x5+0.25x^5=0.75(2673.61)+0.25(2187.75)=2552.15x^6=0.75x5+0.25x^5=0.75(2673.61)+0.25(2187.75)=2552.15</td></tr><tr><td>2019</td><td>x7=3230.78x7=3230.78</td><td>x^7=0.75x6+0.25x^6=0.75(2506.85)+0.25(2552.15)=2518.17x^7=0.75x6+0.25x^6=0.75(2506.85)+0.25(2552.15)=2518.17</td></tr><tr><td>2020</td><td>x8=3756.07x8=3756.07</td><td>x^8=0.75x7+0.25x^7=0.75(3230.78)+0.25(2518.17)=3052.63x^8=0.75x7+0.25x^7=0.75(3230.78)+0.25(2518.17)=3052.63</td></tr><tr><td>2021</td><td>x9=4766.18x9=4766.18</td><td>x^9=0.75x8+0.25x^8=0.75(3756.07)+0.25(3052.63)=3580.21x^9=0.75x8+0.25x^8=0.75(3756.07)+0.25(3052.63)=3580.21</td></tr><tr><td>2022</td><td>x10=3839.5x10=3839.5</td><td>x^10=0.75x9+0.25x^9=0.75(4766.18)+0.25(3580.21)=4469.69x^10=0.75x9+0.25x^9=0.75(4766.18)+0.25(3580.21)=4469.69</td></tr><tr><td>2023</td><td>x11=4769.83x11=4769.83</td><td>x^11=0.75x10+0.25x^10=0.75(3839.5)+0.25(4469.69)=3997.05x^11=0.75x10+0.25x^10=0.75(3839.5)+0.25(4469.69)=3997.05</td></tr><tr><td>2024</td><td>Không áp dụng</td><td>x^12=0.75x11+0.25x^11=0.75(4769.83)+0.25)3997.05)=4576.63x^12=0.75x11+0.25x^11=0.75(4769.83)+0.25)3997.05)=4576.63</td></tr></table>
+<p>Theo mô hình này, chỉ số S&amp;P sẽ khoảng 4577 vào cuối năm 2024. Hình 5.19 trình bày chuỗi thời gian cùng với mô hình làm mượt hàm mũ.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/055ef7250895a558fdd71189c900ec7af0d80815" alt="A line chart titled S&amp;P Index at the End of Year 2013-2023. The X axis has years from 2013 to 2024 and the Y axis ranges from 0 to 6,000. A blue line representing the SP 500 shows a general upward trend  over the past decade. An orange line representing the exponential smoothing model follows a similar but slightly delayed track." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 5.19 Mô hình làm mượt hàm mũ cho chỉ số S&amp;P (nguồn dữ liệu: phỏng theo Dữ liệu lịch sử S&amp;P 500 [SPX])</figcaption></figure>
+<p>Lưu ý, làm mượt EMA có thể được thực hiện rất dễ dàng trong Excel. Chỉ cần gõ các công thức =B2 vào ô C2 và =0,75*B2+0,25*C2 vào ô C3. Sau đó kéo ô C3 xuống cuối dữ liệu để tính EMA. Bạn cũng có thể thực hiện làm mượt EMA trong Python bằng hàm ewm() áp dụng cho một tập dữ liệu. Lưu ý, giá trị “span” nên được đặt thành 2α−12α−1, như trình bày trong mã này.</p>
+<h3>Mã Python</h3>
+<pre>    # Import libraries
+    import pandas as pd ## for dataset management
+    
+    # Creating a dictionary with the given data
+    data = {
+      &#x27;Year&#x27;: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023],
+      &#x27;SP500&#x27;: [1848.36, 2058.9, 2043.94, 2238.83, 2673.61, 2506.85, 3230.78, 3756.07, 4766.18, 3839.5, 4769.83]
+    }
+    # Creating DataFrame
+    df = pd.DataFrame(data)
+    
+    alpha = 0.75
+    df[&#x27;ema&#x27;]=df[&#x27;SP500&#x27;].ewm(span=2/alpha-1, adjust=False).mean()
+    
+    print(df[&#x27;ema&#x27;])
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0   1848.3600001   2006.2650002   2034.5212503   2187.7528124   2552.1457035   2518.1739266   3052.6284817   3580.2096208   4469.6874059   3997.04685110  4576.634213Name: ema, dtype: float64</pre>
+<h3>Trung bình động tích hợp tự hồi quy (ARIMA)</h3>
+<p>Trong mục này, chúng ta phát triển một công cụ rất mạnh mẽ kết hợp nhiều mô hình lại với nhau và có thể nắm bắt xu hướng và tính mùa vụ. Phương pháp được gọi là trung bình động tích hợp tự hồi quy, hay ARIMA viết tắt, và nó bao gồm ba thành phần chính:</p>
+<ul><li>Mô hình tự hồi quy (AR). Thành phần này nắm bắt các mẫu hình trong chuỗi thời gian được lặp lại, bao gồm các thành phần theo mùa cũng như tương quan với các giá trị gần đây.</li><li>Thành phần tích hợp (I). Thành phần này đại diện cho thao tác lấy sai phân đã thảo luận trong mục về loại bỏ xu hướng một chuỗi thời gian.</li><li>Mô hình trung bình động (MA). Mặc dù có tên như vậy, thành phần này không giống trung bình động đã thảo luận trước đó, mặc dù có một mối liên hệ toán học. Thay vì tập trung vào trung bình của các điểm dữ liệu hiện có, các mô hình MA kết hợp ảnh hưởng của các sai số dự báo quá khứ để dự đoán giá trị tiếp theo của chuỗi thời gian.</li></ul>
+<p>Trước khi đi vào chi tiết của mỗi thành phần của ARIMA, chúng ta cần nói về thuật ngữ dừng, đề cập đến một chuỗi thời gian trong đó phương sai tương đối không đổi theo thời gian, không thể tìm thấy xu hướng tăng hoặc giảm tổng thể, và không tồn tại mẫu hình theo mùa. Nhiễu trắng là một ví dụ về chuỗi thời gian dừng; tuy nhiên, thuật ngữ dừng tổng quát hơn một chút, vì nó bao gồm khả năng có một thành phần chu kỳ trong dữ liệu. Hãy nhớ lại, một thành phần chu kỳ (mặc dù có tên như vậy) là sự tăng hoặc giảm dài hạn hơn trong các giá trị của một chuỗi thời gian có thể xảy ra thỉnh thoảng, nhưng các lần xuất hiện là không thể dự đoán.</p>
+<p>Các mô hình AR và MA hoạt động tốt nhất trên các chuỗi thời gian dừng. Thành phần tích hợp là công cụ có thể loại bỏ xu hướng dữ liệu, biến đổi một chuỗi thời gian không dừng thành một chuỗi dừng để AR và/hoặc MA có thể được sử dụng.</p>
+<h4>Các mô hình tự hồi quy</h4>
+<p>Các mô hình tự hồi quy tính đến một số cố định các giá trị trước của chuỗi thời gian để dự đoán giá trị tiếp theo. Theo cách này, các mô hình AR rất giống các mô hình WMA đã thảo luận trước đó, theo nghĩa số hạng tiếp theo của chuỗi thời gian phụ thuộc vào một tổng các số hạng có trọng số của các giá trị trước; tuy nhiên, trong mô hình AR, các số hạng được sử dụng là các số hạng của chính mô hình.</p>
+<p>Giả sử chúng ta muốn mô hình hóa một chuỗi thời gian, (xn)(xn), bằng một mô hình AR. Đầu tiên, chúng ta nên chọn một giá trị pp, gọi là bậc của mô hình, chỉ định có bao nhiêu số hạng trước cần bao gồm trong mô hình. Sau đó chúng ta có thể gọi mô hình là một mô hình AR(p)AR(p). Nếu có một thành phần theo mùa mạnh với chu kỳ pp, thì việc chọn giá trị đó làm bậc là có ý nghĩa.</p>
+<p>Một mô hình AR(p)AR(p) là một công thức đệ quy có dạng</p>
+<p>Ở đây, các tham số hoặc trọng số, w1,w2,w3,…wpw1,w2,w3,…wp, là các hằng số phải được chọn sao cho các giá trị của chuỗi thời gian (yn)(yn) khớp dữ liệu đã biết càng gần càng tốt (tức là, yn≈xnyn≈xn đối với mọi quan sát đã biết). Cũng có một số hạn chế nhất định đối với các giá trị có thể có của mỗi trọng số c, nhưng chúng ta không cần đi sâu vào những chi tiết đó trong văn bản này vì chúng ta sẽ dựa vào phần mềm để thực hiện công việc tìm các tham số cho chúng ta.</p>
+<h4>Thành phần tích hợp</h4>
+<p>Chữ “I” trong ARIMA đại diện cho tích hợp, liên quan chặt chẽ đến từ tích phân trong giải tích. Giờ nếu bạn đã thấy một số giải tích, bạn có thể nhớ lại rằng tích phân chỉ là đối ngược của đạo hàm. Đạo hàm, đến lượt nó, liên quan chặt chẽ đến ý tưởng lấy sai phân trong một chuỗi thời gian. Tất nhiên, bạn không cần biết giải tích để hiểu ý tưởng của một mô hình tích hợp.</p>
+<p>Thay vì tạo ra một thành phần khác của chuỗi thời gian, thành phần tích hợp của ARIMA đại diện cho quy trình lấy sai phân, Δd(xn)Δd(xn) (lên đến một bậc cụ thể nào đó dd), cho đến khi chuỗi thời gian trở nên dừng. Thường thì, chỉ cần sai phân bậc nhất, và bạn có thể kiểm tra tính dừng bằng trực quan. Một phương pháp tinh vi hơn, gọi là kiểm định Augmented Dickey-Fuller (ADF), thiết lập một thống kê kiểm định đo sự hiện diện của tính không dừng trong một chuỗi thời gian. Sử dụng ADF, một giá trị p được tính. Nếu giá trị p dưới một ngưỡng đặt ra (chẳng hạn như p&lt;0,01p&lt;0,01), thì giả thuyết không về tính không dừng có thể bị bác bỏ. Tiếp theo, chúng ta sẽ trình bày cách chạy kiểm định ADF trên một chuỗi thời gian và các sai phân của nó Δd(xn)Δd(xn) để tìm giá trị tốt nhất cho dd trong ARIMA.</p>
+<p>Sau đó các mô hình AR và MA có thể được tạo trên chuỗi thời gian dừng kết quả. Việc tích hợp (đối ngược của lấy sai phân) xây dựng mô hình trở lại để nó cuối cùng có thể được sử dụng để dự đoán các giá trị của chuỗi thời gian gốc (xn)(xn).</p>
+<h4>Các mô hình trung bình động</h4>
+<p>Một mô hình MA bậc qq, hay MA(q)MA(q), có dạng</p>
+<p>Ở đây, các số hạng εnεn là các phần dư (sai số dự báo), và LL là mức của chuỗi thời gian (giá trị trung bình của mọi số hạng). Một lần nữa, có vô số tham số cần được chọn để mô hình có ý nghĩa. Chúng ta sẽ dựa vào phần mềm để xử lý điều này nói chung.</p>
+<h4>Mô hình ARIMA trong Python</h4>
+<p>Mô hình ARIMA đầy đủ, ARIMA(p,d,q)ARIMA(p,d,q), kết hợp cả ba thành phần — tự hồi quy bậc pp, tích hợp với lấy sai phân bậc d, và trung bình động bậc qq. Đối với chuỗi thời gian MonthlyCoalConsumption.xlsx, hóa ra sai phân bậc hai là dừng, như trình bày bởi một loạt kiểm định ADF.</p>
+<h3>Mã Python</h3>
+<pre>    # Import libraries
+    import pandas as pd ## for dataset management
+    # Import adfuller from the statsmodels library
+    from statsmodels.tsa.stattools import adfuller
+    
+    # Read data
+    df = pd.read_excel(&#x27;MonthlyCoalConsumption.xlsx&#x27;)
+    
+    print(&#x27;d = 0&#x27;)
+    result = adfuller(df[&#x27;Value&#x27;])
+    print(&#x27;ADF Statistic:&#x27;, result[0])
+    print(&#x27;p-value:&#x27;, result[1])
+    
+    ## Get the first difference
+    print(&#x27;\n d = 1&#x27;)
+    df1 = df[&#x27;Value&#x27;].diff().dropna()
+    result = adfuller(df1)
+    print(&#x27;ADF Statistic:&#x27;, result[0])
+    print(&#x27;p-value:&#x27;, result[1])
+    
+    ## Get the second difference
+    print(&#x27;\n d = 2&#x27;)
+    df2 = df1.diff().dropna()
+    result = adfuller(df2)
+    print(&#x27;ADF Statistic:&#x27;, result[0])
+    print(&#x27;p-value:&#x27;, result[1])
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>d = 0ADF Statistic: -1.174289795062662p-value: 0.6845566772896323d = 1ADF Statistic: -1.7838215415905252p-value: 0.38852291349101137d = 2ADF Statistic: -8.578323839498081p-value: 7.852009937900099e-14</pre>
+<p>Ở đây, giá trị p là 7,852×10−147,852×10−14 cho thấy sai phân bậc hai là dừng, vì vậy chúng ta sẽ đặt d=2d=2 trong mô hình ARIMA. Một biểu đồ ACF của sai phân thứ hai có thể được sử dụng để xác định pp.</p>
+<h3>Mã Python</h3>
+<pre>    # Import libraries
+    from statsmodels.graphics.tsaplots import plot_acf
+    
+    # Plot the ACF of the second difference
+    plot_acf(df2, lags=20, title=&#x27;ACF for d = 2 Difference&#x27;);
+     </pre>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f4d113b70d26420110878724c78bddd4ccc8c02c" alt="ACF plot labeled ACF for d = 2 Difference with 21 lags showing autocorrelation values for differenced data. The y-axis ranges from -1 to 1 and the x-axis from 0 to 20. Confidence intervals are indicated by shaded areas." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Chúng ta thấy một đỉnh tại độ trễ 12, tương ứng với biến thiên theo mùa hàng năm kỳ vọng, vì vậy chúng ta sẽ đặt p=12p=12 trong mô hình ARIMA. Đối với chuỗi thời gian này, các giá trị dương của qq không thay đổi độ chính xác của mô hình chút nào, vì vậy chúng ta đặt q=0q=0 (thành phần mô hình MA không cần thiết). Mô hình đã được sử dụng để dự báo 24 bước thời gian (2 năm) vào tương lai. Chúng ta đang sử dụng thư viện Python statsmodels.tsa.arima.model để tạo mô hình ARIMA.</p>
+<h3>Mã Python</h3>
+<pre>    # Import ARIMA model from statsmodels.tsa library
+    from statsmodels.tsa.arima.model import ARIMA
+    import matplotlib.pyplot as plt ## for plotting graphs
+    from matplotlib.ticker import MaxNLocator ## for graph formatting
+    from matplotlib.ticker import FuncFormatter ## for formatting y-axis
+    
+    # Fit an ARIMA model
+    p = 12; d = 2; q = 0 # ARIMA component orders
+    model = ARIMA(df[&#x27;Value&#x27;], order=(p, d, q))
+    results = model.fit()
+    
+    # Make forecasts
+    fc = results.forecast(steps=24)
+    
+    # Plot the results
+    plt.figure(figsize=(10, 6))
+    
+    # Plot original time series
+    plt.plot(df[&#x27;Value&#x27;], label=&#x27;Original Time Series&#x27;)
+    
+    # Plot fitted and forecasted values
+    plt.plot(results.fittedvalues, color=&#x27;red&#x27;, label=&#x27;Fitted Values&#x27;)
+    plt.plot(fc, color=&#x27;red&#x27;, linestyle=&#x27;dashed&#x27;, label=&#x27;Forecasted Values&#x27;) ## Forecasted values
+    
+    # Set labels and legend
+    plt.xlabel(&#x27;Months&#x27;)
+    plt.title(&#x27;Monthly Consumption of Coal for Electricity Generation in the United States from 2016 to 2022&#x27;)
+    plt.legend()
+    
+    # Function to format the Y-axis values
+    def y_format(value, tick_number):
+      return f&#x27;{value:,.0f}&#x27;
+    
+    # Apply the formatter to the Y-axis
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(y_format))
+    plt.show() 
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a9eaf92766a087ab988f7b5309ac20f7744603d3" alt="Time series plot titled Monthly consumption of coal for electricity generation in the United States from 2016 to 2022. Y-axis ranges from 0 to 100,000, x-axis from 0 to 100. Original data, fitted values, and forecasted values are plotted. The blue line represents the actual coal consumption, which fluctuates seasonally. The red line represents the fitted values, which smooth out the seasonal fluctuations, and the dashed red line represents the forecasted values. Coal consumption shows a general downward trend from around 100,000 tons per month in 2016 to around 20,000 tons per month in 2022." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Ở đây, đường cong màu xanh là chuỗi thời gian gốc, và đường cong màu đỏ đại diện cho mô hình ARIMA, với các giá trị dự báo được chỉ ra bằng phần nét đứt của đường cong. Mặc dù có sai số đáng kể gần đầu khoảng thời gian, mô hình dường như khớp các giá trị đã biết của dữ liệu khá tốt, và vì vậy chúng ta kỳ vọng rằng các dự báo tương lai là hợp lý.</p>
+</div>
+<div>
+<h2>5.4 Các phương pháp đánh giá dự báo</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>5.4.1 Giải thích bản chất của sai số trong dự báo một chuỗi thời gian.</li><li>5.4.2 Tính các đo lường sai số phổ biến cho các mô hình chuỗi thời gian.</li><li>5.4.3 Tạo các khoảng dự đoán trong một ví dụ dự báo.</li></ul>
+<p>Một dự báo chuỗi thời gian về cơ bản dự đoán các giá trị giữa đường cho các số hạng tương lai của chuỗi. Cho mục đích dự đoán, mô hình chỉ xem xét xu hướng và bất kỳ biến thiên chu kỳ hoặc theo mùa nào có thể được phát hiện trong dữ liệu đã biết. Mặc dù nhiễu và biến thiên ngẫu nhiên chắc chắn ảnh hưởng đến các giá trị tương lai của chuỗi thời gian, các hiệu ứng chính xác của chúng không thể được dự đoán (do chính bản chất của chúng). Do đó, một giá trị dự báo là phỏng đoán tốt nhất của mô hình khi không có số hạng sai số. Mặt khác, sai số ảnh hưởng đến mức độ chắc chắn chúng ta có thể có về dự báo của mô hình. Trong mục này, chúng ta tập trung vào việc định lượng sai số trong dự báo bằng các công cụ thống kê như khoảng dự đoán.</p>
+<h3>Sai số dự báo</h3>
+<p>Giả sử bạn có một mô hình (x^n)(x^n) cho một chuỗi thời gian cho trước (xn)(xn). Hãy nhớ lại từ Các thành phần của phân tích chuỗi thời gian rằng các phần dư định lượng sai số giữa chuỗi thời gian và mô hình và đóng vai trò là một ước lượng của nhiễu hoặc biến thiên ngẫu nhiên.</p>
+<p>Mô hình khớp dữ liệu quan sát càng tốt, các giá trị của εnεn sẽ càng nhỏ. Tuy nhiên, ngay cả các mô hình rất tốt cũng có thể hóa ra là những dự báo kém về các giá trị tương lai của chuỗi thời gian. Trớ trêu thay, một mô hình càng làm tốt trong việc khớp dữ liệu đã biết, nó càng có thể tệ hơn trong việc dự đoán dữ liệu tương lai. Có một nguy cơ khớp quá mức. (Thuật ngữ này được định nghĩa chi tiết trong Ra quyết định bằng các kiến thức cơ bản về học máy, nhưng bây giờ chúng ta không cần đi sâu vào chủ đề này.) Một kỹ thuật phổ biến để tránh khớp quá mức là xây dựng mô hình chỉ sử dụng một phần dữ liệu đã biết, và sau đó độ chính xác của mô hình có thể được kiểm tra trên dữ liệu còn lại đã được giữ lại.</p>
+<p>Để thảo luận độ chính xác của một mô hình, chúng ta nên hỏi câu hỏi bổ sung: Các dự đoán cách xa các giá trị thực sự bao nhiêu? Nói cách khác, chúng ta nên cố gắng định lượng tổng sai số. Có một số đo lường sai số, hay đo lường độ khớp, các chỉ số được sử dụng để đánh giá dự đoán của một mô hình phù hợp với dữ liệu quan sát tốt đến đâu. Chúng ta sẽ chỉ thảo luận một số ít trong số chúng ở đây hữu ích nhất cho chuỗi thời gian. Trong mỗi công thức, xixi đề cập đến số hạng thứ i của chuỗi thời gian, và εiεi là sai số giữa số hạng thứ i thực tế và số hạng thứ i dự đoán của chuỗi.</p>
+<ul><li>Sai số tuyệt đối trung bình (MAE): 1n∑i=1n|εi|1n∑i=1n|εi|. Một đo lường độ lớn trung bình của các sai số.</li><li>Sai số bình phương trung bình gốc (RMSE): 1n∑i=1n(εi2)1n∑i=1n(εi2). Một đo lường độ lệch chuẩn của các sai số, phạt các sai số lớn hơn nặng hơn MAE.</li><li>Sai số phần trăm tuyệt đối trung bình (MAPE): 1n∑i=1n|εixi|1n∑i=1n|εixi|. Một đo lường các sai số tương đối trung bình — tức là, một phần trăm giữa các giá trị dự đoán và các giá trị thực tế (trung bình).</li><li>Sai số phần trăm tuyệt đối trung bình đối xứng (sMAPE): 1n∑i=1n2|εi||xi|+|x^i|1n∑i=1n2|εi||xi|+|x^i|. Tương tự MAPE, một đo lường các sai số tương đối trung bình, nhưng được tỷ lệ sao cho các sai số được đo liên quan đến cả giá trị thực tế và giá trị dự đoán.</li></ul>
+<p>Trong số các đo lường sai số này, MAE và RMSE phụ thuộc vào thang đo, có nghĩa là sai số tỷ lệ trực tiếp với chính dữ liệu. Nói cách khác, nếu mọi số hạng của chuỗi thời gian và mô hình được tỷ lệ theo một hệ số kk, thì MAE và RMSE đều sẽ được nhân với kk. Mặt khác, MAPE và sMAPE không phụ thuộc vào thang đo. Các đo lường sai số này thường được biểu diễn dưới dạng phần trăm (bằng cách nhân kết quả của công thức với 100%). Tuy nhiên, cả MAPE và sMAPE đều không nên được sử dụng cho dữ liệu được đo trên một thang đo chứa 0 và các số âm. Ví dụ, sẽ không khôn ngoan khi sử dụng MAPE hoặc sMAPE làm đo lường sai số cho một mô hình chuỗi thời gian của các số đo nhiệt độ Celsius. Đối với mọi đo lường sai số này, các giá trị thấp hơn cho thấy ít sai số hơn và do đó độ chính xác của mô hình cao hơn. Điều này hữu ích khi so sánh hai hoặc nhiều mô hình.</p>
+<h3>Ví dụ 5.9</h3>
+<h4>Bài toán</h4>
+<p>Tính MAE, RMSE, MAPE và sMAPE cho mô hình làm mượt EMA cho chuỗi thời gian chỉ số S&amp;P, trình bày trong Bảng 5.3.</p>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên là tìm các phần dư, εnεn, và lấy các giá trị tuyệt đối của chúng. Đối với RMSE, chúng ta sẽ cần các phần dư bình phương, bao gồm trong Bảng 5.7. Chúng ta cũng bao gồm các số hạng |εixi||εixi| và 2|εi||xi|+|x^i|2|εi||xi|+|x^i|, được sử dụng để tính MAPE và sMAPE, tương ứng. Lưu ý mọi công thức đều là một loại trung bình nào đó, nhưng RMSE yêu cầu một bước bổ sung lấy căn bậc hai.</p>
+<table><tr><td>Năm</td><td>Chỉ số S&amp;P vào cuối năm</td><td>Ước lượng EMA</td><td>Phần dư tuyệt đối</td><td>εn</td><td>=</td><td>xn−x^n</td><td></td><td>εn</td><td>=</td><td>xn−x^n</td><td></td><td>(εn)2(εn)2</td><td></td><td>εixi</td><td></td><td>εixi</td><td></td><td>2</td><td>εi</td><td></td><td>xi</td><td>+</td><td>x^i</td><td>2</td><td>εi</td><td></td><td>xi</td><td>+</td><td>x^i</td><td></td></tr><tr><td>2013</td><td>1848.36</td><td>1848.36</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2014</td><td>2058.9</td><td>1848.36</td><td>210.54</td><td>44327.09</td><td>0.102</td><td>0.108</td></tr><tr><td>2015</td><td>2043.94</td><td>2006.27</td><td>37.67</td><td>1419.03</td><td>0.018</td><td>0.019</td></tr><tr><td>2016</td><td>2238.83</td><td>2034.52</td><td>204.31</td><td>41742.58</td><td>0.091</td><td>0.096</td></tr><tr><td>2017</td><td>2673.61</td><td>2187.75</td><td>485.86</td><td>236059.94</td><td>0.182</td><td>0.2</td></tr><tr><td>2018</td><td>2506.85</td><td>2552.15</td><td>45.3</td><td>2052.09</td><td>0.018</td><td>0.018</td></tr><tr><td>2019</td><td>3230.78</td><td>2518.17</td><td>712.61</td><td>507813.01</td><td>0.221</td><td>0.248</td></tr><tr><td>2020</td><td>3756.07</td><td>3052.63</td><td>703.44</td><td>494827.83</td><td>0.187</td><td>0.207</td></tr><tr><td>2021</td><td>4766.18</td><td>3580.21</td><td>1185.97</td><td>1406524.84</td><td>0.249</td><td>0.284</td></tr><tr><td>2022</td><td>3839.5</td><td>4469.69</td><td>630.19</td><td>397139.44</td><td>0.164</td><td>0.152</td></tr><tr><td>2023</td><td>4769.83</td><td>3997.05</td><td>772.78</td><td>597188.93</td><td>0.162</td><td>0.176</td></tr><tr><td>Không áp dụng</td><td>Không áp dụng</td><td>Trung bình:</td><td>453.52</td><td>339008.62</td><td>0.127</td><td>0.137</td></tr></table>
+<p>MAE=453,52MAE=453,52. (Các giá trị dự đoán [trung bình] cách các giá trị thực sự khoảng 450 đơn vị.)</p>
+<p>RMSE=339008,62=582,24RMSE=339008,62=582,24. (Các sai số giữa các giá trị dự đoán và trung bình có độ lệch chuẩn khoảng 580 so với sai số lý tưởng 0.)</p>
+<p>MAPE=0,127,hoặc 12,7%MAPE=0,127,hoặc 12,7%. (Các giá trị dự đoán [trung bình] nằm trong khoảng 13% giá trị thực sự của chúng.)</p>
+<p>sMAPE=0,137,hoặc 13,7%sMAPE=0,137,hoặc 13,7%. (Khi xem cả giá trị dự đoán và giá trị thực sự, các hiệu số của chúng trung bình khoảng 14% so với nhau.)</p>
+<p>Các kết quả này có thể được sử dụng để so sánh ước lượng EMA với một phương pháp ước lượng/dự đoán khác để tìm ra phương pháp nào chính xác hơn. Sai số càng thấp, phương pháp càng chính xác.</p>
+<h3>Khoảng dự đoán</h3>
+<p>Một dự báo thường đi kèm với một khoảng dự đoán cho một phạm vi giá trị biến có thể nhận với một mức xác suất nào đó. Ví dụ, nếu khoảng dự đoán của một dự báo được chỉ ra là 80%, thì khoảng dự đoán chứa một phạm vi giá trị nên bao gồm giá trị tương lai thực tế với xác suất 0,8. Khoảng dự đoán đã được giới thiệu trong Phân tích phương sai (ANOVA) trong bối cảnh hồi quy tuyến tính, vì vậy chúng ta sẽ không đi vào chi tiết toán học ở đây. Điểm then chốt là chúng ta muốn một đo lường biên độ sai số, EnEn (phụ thuộc vào nn), sao cho các quan sát tương lai của dữ liệu sẽ nằm trong khoảng x^n±Enx^n±En với xác suất αα, trong đó αα là một mức độ tin cậy đã chọn.</p>
+<p>Ở đây, chúng ta sẽ chứng minh cách sử dụng Python để thu được khoảng dự đoán.</p>
+<p>Thư viện Python statsmodels.tsa.arima.model chứa các hàm để tìm khoảng tin cậy. Lưu ý rằng lệnh get_forecast() được sử dụng ở đây thay vì forecast(), vì lệnh trước chứa nhiều chức năng hơn.</p>
+<h3>Mã Python</h3>
+<pre>    ### Please run all code from previous section before running this ###
+    
+    # Set alpha to 0.2 for 80% confidence interval
+    forecast_steps = 24
+    forecast_results = results.get_forecast(steps=forecast_steps, alpha=0.2) 
+    
+    # Extract forecast values and confidence intervals
+    forecast_values = forecast_results.predicted_mean
+    confidence_intervals = forecast_results.conf_int()
+    
+    # Plot the results
+    plt.figure(figsize=(10, 6))
+    
+    # Plot original time series
+    plt.plot(df[&#x27;Value&#x27;], label=&#x27;Original Time Series&#x27;)
+    
+    # Plot fitted values
+    plt.plot(results.fittedvalues, color=&#x27;red&#x27;, label=&#x27;Fitted Values&#x27;)
+    
+    # Plot forecasted values with confidence intervals
+    plt.plot(forecast_values, color=&#x27;red&#x27;, linestyle=&#x27;dashed&#x27;, label=&#x27;Forecasted Values&#x27;)
+    plt.fill_between(
+      range(len(df), len(df) + forecast_steps),
+      confidence_intervals.iloc[:, 0],
+      confidence_intervals.iloc[:, 1],
+      color=&#x27;red&#x27;, alpha=0.2,
+      label=&#x27;80% Confidence Interval&#x27; 
+    )
+    
+    # Set labels and legend
+    plt.xlabel(&#x27;Months&#x27;)
+    plt.title(&#x27;Monthly Consumption of Coal for Electricity Generation in the United States from 2016 to 2022&#x27;)
+    plt.legend()
+    
+    # Apply the formatter to the Y-axis
+    plt.gca().yaxis.set_major_formatter(FuncFormatter(y_format))
+    plt.show()
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/80f08f4d031ae88f3e842a4e073afc45b448106a" alt="Time series plot titled Monthly consumption of coal for electricity generation in the United States from 2016 to 2022. Y-axis ranges from -50,000 to 125,000, x-axis from 0 to 100. The blue line represents the actual coal consumption, which fluctuates seasonally. The red line represents the fitted values, which smooth out the seasonal fluctuations, and the dashed red line represents the forecasted values. The shaded area represents the 80% confidence interval for the forecasted values. Coal consumption shows a general downward trend from around 125,000 tons per month in 2016 to around 0 tons per month in 2022." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Dữ liệu dự báo (đường cong nét đứt) giờ được bao quanh bởi một khu vực bóng mờ. Với xác suất 80%, mọi quan sát tương lai nên khớp vào khu vực bóng mờ. Tất nhiên, chúng ta càng cố gắng đi xa vào tương lai, dự báo của chúng ta sẽ càng không chắc chắn, điều này được chỉ ra bởi khu vực khoảng tin cậy ngày càng rộng hơn.</p>
+<p>Các tập dữ liệu</p>
+<p>Lưu ý: Các tập dữ liệu chính được đề cập trong mã chương cũng có thể được tải xuống tại đây.</p>
+</div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/principles-data-science/">English</a></nav></body></html>

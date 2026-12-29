@@ -1,0 +1,941 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên Lý Khoa Học Dữ Liệu — Chương 4 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nguyên Lý Khoa Học Dữ Liệu — Chương 4</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/principles-data-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 4</h2><p>pds-ch04-4-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1pHCyAfcKWzbSj7YpqswplrilOsOD-ySb"></audio><p>pds-ch04-4-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1SJnD2IRwmLkg6JQODhi-KtuyceWc8pzB"></audio><p>pds-ch04-4-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1YfcviHo9Gaq3LkkMxPdj5DGBvdrtAfE1"></audio><p>pds-ch04-4-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1HLySHzBXscgQRSAYnTz8tsOD0W-GFYSk"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/32a245de577d00609a3cb87a3ce0ce25ecd9e8d4" alt="An analyst examines statistics on a computer and paper printout." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.1 Thống kê suy luận được sử dụng rộng rãi trong khoa học dữ liệu để rút ra kết luận về một quần thể lớn hơn — và thúc đẩy việc ra quyết định. (ghi công: bản chỉnh sửa từ tác phẩm “Compiling Health Statistics” của Ernie Branson/Wikimedia Commons, Phạm vi công cộng)</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>4.1 Suy luận thống kê và khoảng tin cậy</li><li>4.2 Kiểm định giả thuyết</li><li>4.3 Phân tích tương quan và hồi quy tuyến tính</li><li>4.4 Phân tích phương sai (ANOVA)</li></ul>
+<h2>Giới thiệu</h2>
+<p>Thống kê suy luận đóng vai trò then chốt trong các ứng dụng khoa học dữ liệu, vì các kỹ thuật của nó cho phép nhà nghiên cứu suy luận hoặc khái quát hóa các quan sát từ mẫu lên quần thể lớn hơn mà chúng được chọn từ đó. Nếu nhà nghiên cứu có quyền truy cập vào toàn bộ dữ liệu quần thể thì các phương pháp này sẽ không cần thiết. Nhưng trong hầu hết các kịch bản thực tế, dữ liệu quần thể không thể thu được hoặc không thực tế để thu được, khiến phân tích suy luận trở nên thiết yếu. Chương này sẽ khám phá các kỹ thuật của thống kê suy luận và ứng dụng của chúng trong khoa học dữ liệu.</p>
+<p>Khoảng tin cậy và kiểm định giả thuyết cho phép nhà khoa học dữ liệu hình thành kết luận về các tham số quần thể dựa trên dữ liệu mẫu.</p>
+<p>Một kỹ thuật, phân tích tương quan, cho phép xác định mối quan hệ thống kê giữa hai đại lượng số, thường được gọi là biến. Biến là một đặc tính hoặc thuộc tính có thể đo lường hoặc quan sát được. Tương quan giữa hai biến được cho là tồn tại khi có sự liên hệ giữa chúng. Các chuyên gia tài chính thường sử dụng phân tích tương quan để dự đoán xu hướng tương lai và giảm thiểu rủi ro trong danh mục cổ phiếu. Ví dụ, nếu hai khoản đầu tư có tương quan mạnh, nhà đầu tư có thể không muốn có cả hai khoản đầu tư trong một danh mục nhất định vì hai khoản đầu tư sẽ có xu hướng di chuyển cùng hướng khi giá thị trường tăng hoặc giảm. Để đa dạng hóa danh mục, nhà đầu tư có thể tìm kiếm các khoản đầu tư không tương quan mạnh với nhau.</p>
+<p>Phân tích hồi quy đưa phân tích tương quan tiến thêm một bước bằng cách mô hình hóa mối quan hệ giữa hai đại lượng số hoặc biến khi tồn tại tương quan. Trong thống kê, mô hình hóa đề cập cụ thể đến quá trình tạo ra một biểu diễn toán học mô tả mối quan hệ giữa các biến khác nhau trong một tập dữ liệu. Mô hình sau đó được sử dụng để hiểu, giải thích và dự đoán hành vi của dữ liệu.</p>
+<p>Chương này tập trung vào hồi quy tuyến tính, là phân tích mối quan hệ giữa một biến phụ thuộc và một biến độc lập, trong đó mối quan hệ có thể được mô hình hóa bằng một phương trình tuyến tính. Nền tảng của phân tích hồi quy có nhiều ứng dụng trong khoa học dữ liệu, bao gồm trong các mô hình học máy nơi một mô hình toán học được tạo ra để xác định mối quan hệ giữa các biến đầu vào và đầu ra của một tập dữ liệu. Một số ứng dụng như vậy của phân tích hồi quy trong học máy được khám phá thêm trong Ra quyết định bằng các kiến thức cơ bản về học máy. Trong Chuỗi thời gian và dự báo, chúng ta sẽ sử dụng các mô hình chuỗi thời gian để phân tích và dự đoán các điểm dữ liệu cho dữ liệu được thu thập tại các thời điểm khác nhau.</p>
+</div>
+<div>
+<h2>4.1 Suy luận thống kê và khoảng tin cậy</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>4.1.1 Ước lượng tham số, tạo khoảng tin cậy và tính toán yêu cầu về kích thước mẫu.</li><li>4.1.2 Áp dụng các phương pháp bootstrap để ước lượng tham số.</li><li>4.1.3 Sử dụng Python để tính khoảng tin cậy và tiến hành kiểm định giả thuyết.</li></ul>
+<p>Các nhà khoa học dữ liệu quan tâm đến việc suy luận giá trị của một sự thật hoặc tham số quần thể như trung bình quần thể hoặc tỷ lệ quần thể sẽ tìm đến thống kê suy luận. Nhà khoa học dữ liệu thường quan tâm đến việc khái quát hóa về một quần thể dựa trên các đặc tính suy ra từ một mẫu; thống kê suy luận cho phép nhà khoa học dữ liệu rút ra kết luận về một quần thể dựa trên dữ liệu mẫu. Ngoài ra, thống kê suy luận được các nhà khoa học dữ liệu sử dụng để đánh giá hiệu năng mô hình và so sánh các thuật toán khác nhau trong ứng dụng học máy. Thống kê suy luận cung cấp các phương pháp tạo mô hình dự báo, và điều này cho phép các nhà khoa học dữ liệu tạo ra dự đoán và xu hướng để hỗ trợ việc ra quyết định hiệu quả và chính xác. Trong mục này, chúng ta khám phá việc sử dụng khoảng tin cậy, vốn được sử dụng rộng rãi trong phân tích thống kê suy luận.</p>
+<p>Chúng ta bắt đầu bằng cách giới thiệu khoảng tin cậy, được sử dụng để ước lượng khoảng mà một tham số quần thể có khả năng nằm trong đó. Chúng ta thảo luận việc ước lượng tham số cho trung bình cả khi độ lệch chuẩn đã biết và khi chưa biết. Chúng ta thảo luận việc xác định kích thước mẫu, dựa trên các kỹ thuật lấy mẫu được trình bày trong Thu thập và chuẩn bị dữ liệu. Và chúng ta thảo luận bootstrap, một phương pháp được sử dụng để xây dựng khoảng tin cậy dựa trên việc lấy mẫu lặp lại. Kiểm định giả thuyết sẽ chuyển sang kiểm định giả thuyết, được sử dụng để suy luận về các tham số chưa biết.</p>
+<h3>Ước lượng tham số bằng khoảng tin cậy</h3>
+<p>Ước lượng điểm là một giá trị duy nhất được sử dụng để ước lượng một tham số quần thể. Ví dụ, trung bình mẫu là một ước lượng điểm đại diện cho trung bình quần thể thực sự ở chỗ trung bình mẫu được sử dụng làm ước lượng cho trung bình quần thể chưa biết. Khi nhà nghiên cứu thu thập dữ liệu từ một mẫu để suy luận về một quần thể, họ tính một ước lượng điểm dựa trên dữ liệu mẫu quan sát được. (Xem Thiết kế và triển khai khảo sát để biết về các kỹ thuật lấy mẫu.) Ước lượng điểm đóng vai trò là phỏng đoán hoặc xấp xỉ tốt nhất cho giá trị thực tế của tham số.</p>
+<p>Khoảng tin cậy ước lượng khoảng mà một tham số quần thể, như trung bình hoặc tỷ lệ, có khả năng nằm trong đó. Khoảng tin cậy cung cấp một mức độ không chắc chắn liên quan đến ước lượng và được biểu diễn dưới dạng một khoảng giá trị. Khoảng tin cậy sẽ cung cấp cả cận dưới và cận trên cho tham số quần thể, trong đó ước lượng điểm nằm ở trung tâm của khoảng.</p>
+<p>Bảng 4.1 mô tả các ước lượng điểm và tham số quần thể tương ứng cho trung bình và tỷ lệ.</p>
+<table><tr><td></td><td>Tham số quần thể</td><td>Ước lượng điểm</td></tr><tr><td>Trung bình</td><td>Trung bình quần thể được ký hiệu là µµ.</td><td>Ước lượng điểm là trung bình mẫu x–x–.</td></tr><tr><td>Tỷ lệ</td><td>Tỷ lệ quần thể được ký hiệu là pp.</td><td>Ước lượng điểm là tỷ lệ mẫu p^p^.</td></tr></table>
+<p>Giả sử một nhà nghiên cứu quan tâm đến việc ước lượng thu nhập trung bình của tất cả cư dân California. Vì không khả thi để thu thập dữ liệu từ mọi cư dân California, nhà nghiên cứu chọn một mẫu ngẫu nhiên gồm 1.000 cư dân và tính thu nhập trung bình mẫu của 1.000 người này. Ước lượng thu nhập trung bình này từ mẫu sau đó cung cấp một ước lượng cho thu nhập trung bình quần thể của tất cả cư dân California. Trung bình mẫu được chọn làm ước lượng điểm cho trung bình quần thể ở chỗ trung bình mẫu cung cấp ước lượng không thiên vị nhất cho trung bình quần thể. Tương tự, tỷ lệ mẫu cung cấp ước lượng không thiên vị nhất cho tỷ lệ quần thể. Ước lượng không thiên vị là một thống kê cung cấp ước lượng chính xác cho tham số quần thể tương ứng mà không ước lượng quá cao hoặc quá thấp tham số.</p>
+<p>Để tính một khoảng tin cậy, cần hai đại lượng:</p>
+<ul><li>Ước lượng điểm</li><li>Biên độ sai số</li></ul>
+<p>Như đã lưu ý, ước lượng điểm là một con số duy nhất được sử dụng để ước lượng tham số quần thể. Biên độ sai số (thường được ký hiệu là E) cho biết sai số tối đa của ước lượng. Biên độ sai số có thể được xem là khoảng cách tối đa quanh ước lượng điểm nơi tham số quần thể tồn tại dựa trên một độ tin cậy được chỉ định.</p>
+<p>Khi ước lượng điểm và biên độ sai số đã được xác định, khoảng tin cậy được tính như sau:</p>
+<p>Biên độ sai số phản ánh mức độ tin cậy mong muốn của nhà nghiên cứu. Mức độ tin cậy là xác suất mà ước lượng khoảng sẽ chứa tham số quần thể, với điều kiện quá trình ước lượng trên tham số được lặp đi lặp lại. Mức độ tin cậy thường dao động từ 80% đến 95% độ tin cậy.</p>
+<p>Ngoài mức độ tin cậy, cả tính biến thiên của mẫu và kích thước mẫu sẽ ảnh hưởng đến biên độ sai số.</p>
+<p>Khi khoảng tin cậy đã được tính, một tuyên bố kết luận được đưa ra phản ánh cả mức độ tin cậy và tham số quần thể chưa biết. Tuyên bố kết luận cho biết có một mức độ tin cậy nhất định rằng tham số quần thể nằm trong các cận của khoảng tin cậy.</p>
+<p>Ví dụ, hãy xem xét một nhà khoa học dữ liệu quan tâm đến việc dự báo thu nhập trung vị của tất cả cư dân California. Dữ liệu thu nhập được thu thập từ một mẫu gồm 1.000 cư dân, và mức thu nhập trung vị là 68.500 đô la. Cũng giả sử biên độ sai số cho khoảng tin cậy 95% là 4.500 đô la (chi tiết hơn về cách tính biên độ sai số được cung cấp tiếp theo). Giờ nhà khoa học dữ liệu có thể xây dựng khoảng tin cậy 95% để dự báo mức thu nhập như sau:</p>
+<p>Sau đó nhà khoa học dữ liệu có thể nêu kết luận sau: Có 95% độ tin cậy rằng dự báo thu nhập trung vị của tất cả cư dân California nằm trong khoảng từ 64.000 đến 73.000 đô la.</p>
+<h3>Ví dụ 4.1</h3>
+<h4>Bài toán</h4>
+<p>Một nhà nghiên cứu y tế quan tâm đến việc ước lượng tuổi trung bình quần thể của bệnh nhân mắc viêm khớp. Một mẫu gồm 100 bệnh nhân được lấy, và trung bình mẫu được xác định là 64 tuổi. Giả sử biên độ sai số tương ứng cho khoảng tin cậy 95% được tính là 4 năm.</p>
+<p>Tính khoảng tin cậy và đưa ra kết luận về khoảng tin cậy.</p>
+<h4>Lời giải</h4>
+<p>Ước lượng điểm là trung bình mẫu, bằng 64, và biên độ sai số được cho là 4 năm.</p>
+<p>Khoảng tin cậy 95% có thể được tính như sau:</p>
+<p>Tuyên bố kết luận: Nhà nghiên cứu tin cậy 95% rằng tuổi trung bình quần thể của bệnh nhân mắc viêm khớp nằm trong khoảng từ 60 đến 68 tuổi.</p>
+<h4>Phân phối lấy mẫu cho trung bình</h4>
+<p>Một nhà nghiên cứu lấy các mẫu lặp lại có kích thước 1.000 từ cư dân New York để thu thập dữ liệu về thu nhập trung bình của cư dân New York.</p>
+<p>Đối với mỗi mẫu có kích thước 1.000, chúng ta có thể tính một trung bình mẫu, x–x–. Nếu nhà nghiên cứu lấy 50 mẫu như vậy (mỗi mẫu có kích thước 1.000), một chuỗi các trung bình mẫu có thể được tính:</p>
+<p>Một phân phối xác suất dựa trên tất cả các mẫu ngẫu nhiên có thể có của một kích thước nhất định từ một quần thể — hay phân phối lấy mẫu (hoặc mẫu) — sau đó có thể được phân tích. Ví dụ, chúng ta có thể tính trung bình của các trung bình mẫu này, và chúng ta có thể tính độ lệch chuẩn của các trung bình mẫu này.</p>
+<p>Có hai tính chất quan trọng của phân phối mẫu của các trung bình mẫu này:</p>
+<ul><li>Trung bình của các trung bình mẫu (ký hiệu là µx–µx– ) bằng trung bình quần thể µµ .</li><li>Viết theo toán học: µx–=µµx–=µ</li><li>Độ lệch chuẩn của các trung bình mẫu (ký hiệu là σx–σx– ) bằng độ lệch chuẩn quần thể σσ chia cho căn bậc hai của kích thước mẫu nn .</li><li>Viết theo toán học: σx–=σnσx–=σn</li></ul>
+<p>Định lý giới hạn trung tâm mô tả mối quan hệ giữa phân phối mẫu của các trung bình mẫu và quần thể cơ bản. Định lý này là một công cụ quan trọng cho phép các nhà khoa học dữ liệu và nhà nghiên cứu sử dụng dữ liệu mẫu để tạo suy luận cho các tham số quần thể.</p>
+<p>Các điều kiện của định lý giới hạn trung tâm:</p>
+<ul><li>Nếu các mẫu ngẫu nhiên được lấy từ bất kỳ quần thể nào có trung bình µµ và độ lệch chuẩn, trong đó kích thước mẫu ít nhất là 30, thì phân phối của các trung bình mẫu xấp xỉ một phân phối chuẩn (hình chuông).</li><li>Nếu các mẫu ngẫu nhiên được lấy từ một quần thể có phân phối chuẩn với trung bình µµ và độ lệch chuẩn σσ, thì phân phối của các trung bình mẫu xấp xỉ một phân phối chuẩn (hình chuông) đối với bất kỳ kích thước mẫu nào</li></ul>
+<h3>Ví dụ 4.2</h3>
+<h4>Bài toán</h4>
+<p>Một nhà kinh tế học lấy các mẫu ngẫu nhiên có kích thước 50 để ước lượng lương trung bình của các kỹ sư hóa học. Giả sử lương trung bình quần thể là 85.000 đô la và độ lệch chuẩn quần thể là 9.000 đô la. Không biết liệu phân phối lương có tuân theo phân phối chuẩn hay không.</p>
+<p>Tính trung bình và độ lệch chuẩn của phân phối lấy mẫu của các trung bình mẫu và nhận xét về hình dạng của phân phối đối với các trung bình mẫu.</p>
+<h4>Lời giải</h4>
+<p>Trung bình của các trung bình mẫu bằng trung bình quần thể µµ.</p>
+<p>Độ lệch chuẩn của các trung bình mẫu bằng độ lệch chuẩn quần thể σσ chia cho căn bậc hai của kích thước mẫu nn.</p>
+<p>Vì kích thước mẫu 50 lớn hơn 30, phân phối của các trung bình mẫu xấp xỉ một phân phối chuẩn (hình chuông).</p>
+<h4>Khoảng tin cậy cho trung bình khi độ lệch chuẩn quần thể đã biết</h4>
+<p>Mặc dù trong nhiều tình huống độ lệch chuẩn quần thể chưa biết, trong một số trường hợp một ước lượng hợp lý cho độ lệch chuẩn quần thể có thể thu được từ các nghiên cứu trước đây hoặc dữ liệu lịch sử.</p>
+<p>Đây là những gì cần thiết để tính khoảng tin cậy cho trung bình khi độ lệch chuẩn quần thể đã biết:</p>
+<ul><li>Một mẫu ngẫu nhiên được chọn từ quần thể.</li><li>Kích thước mẫu ít nhất là 30, hoặc quần thể cơ bản được biết là tuân theo phân phối chuẩn.</li><li>Độ lệch chuẩn quần thể (σσ) đã biết.</li></ul>
+<p>Khi các điều kiện này được đáp ứng, biên độ sai số EE được tính theo công thức sau:</p>
+<p>Trong đó:</p>
+<p>zczc được gọi là giá trị tới hạn của phân phối chuẩn và được tính là điểm z, bao gồm diện tích tương ứng với mức độ tin cậy giữa −zc−zc và +zc+zc. Ví dụ, đối với khoảng tin cậy 95%, giá trị tới hạn tương ứng là zc=1,96zc=1,96 vì diện tích 0,95 dưới đường cong chuẩn nằm giữa các điểm z -1,96-1,96 và +1,96+1,96.</p>
+<p>σσ là độ lệch chuẩn quần thể.</p>
+<p>nn là kích thước mẫu.</p>
+<p>Lưu ý: σnσn được gọi là sai số chuẩn của trung bình.</p>
+<p>Các giá trị điển hình của zczc cho các mức độ tin cậy khác nhau được trình bày trong Bảng 4.2.</p>
+<table><tr><td>Mức độ tin cậy</td><td>Giá trị của zczc</td></tr><tr><td>Độ tin cậy 80%</td><td>1,280</td></tr><tr><td>Độ tin cậy 90%</td><td>1,645</td></tr><tr><td>Độ tin cậy 95%</td><td>1,960</td></tr><tr><td>Độ tin cậy 99%</td><td>2,575</td></tr></table>
+<p>Về mặt đồ thị, các giá trị tới hạn có thể được đánh dấu trên đường cong phân phối chuẩn, như trình bày trong Hình 4.2. (Xem Phân phối xác suất rời rạc và liên tục để ôn lại đường cong phân phối chuẩn.) Hình 4.2 là một ví dụ cho khoảng tin cậy 95% trong đó diện tích 0,95 được đặt ở trung tâm là diện tích dưới đường cong chuẩn tắc trình bày các giá trị −zc−zc và +zc+zc. Vì đường cong chuẩn tắc đối xứng, và vì tổng diện tích dưới đường cong được biết là 1, diện tích ở mỗi đuôi trong hai đuôi có thể được tính là 0,025. Do đó, giá trị tới hạn là điểm z cắt bỏ diện tích 0,025 ở đuôi trên của đường cong chuẩn tắc.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ad2b6bdf869eb7aa5ce18107ab06a49f47186b95" alt="A standard normal curve for 95 percent confidence interval with area under the curve shaded blue. Critical values of negative z_c and z_c, labeled negative 1.96 and 1.96, respectively." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.2 Các giá trị tới hạn của zc được đánh dấu trên đường cong chuẩn tắc cho khoảng tin cậy 95%</figcaption></figure>
+<p>Khi biên độ sai số đã được tính, khoảng tin cậy có thể được tính như sau:</p>
+<p>Trung bình mẫu ± Biên độ sai sốTrung bình mẫu ± Biên độ sai số</p>
+<p>Lưu ý rằng đây là định dạng chung để xây dựng bất kỳ khoảng tin cậy nào, cụ thể là biên độ sai số được cộng và trừ vào thống kê mẫu để tạo ra cận trên và cận dưới của khoảng tin cậy, tương ứng. Thống kê mẫu mô tả một khía cạnh nào đó của mẫu, chẳng hạn như trung bình mẫu hoặc tỷ lệ mẫu.</p>
+<p>Dạng chung của một khoảng tin cậy: Thống kê mẫu ± Biên độ sai sốThống kê mẫu ± Biên độ sai số</p>
+<h3>Ví dụ 4.3</h3>
+<h4>Bài toán</h4>
+<p>Một giáo sư đại học thu thập dữ liệu về lượng thời gian dành cho bài tập về nhà mỗi tuần cho một mẫu gồm 50 sinh viên trong một khóa học thống kê. Từ mẫu gồm 50 sinh viên, lượng thời gian trung bình dành cho bài tập về nhà mỗi tuần là 12,5 giờ. Độ lệch chuẩn quần thể được biết là 6,3 giờ.</p>
+<p>Giáo sư muốn dự báo lượng thời gian dành cho bài tập về nhà trong các học kỳ tương lai. Hãy tạo một khoảng tin cậy dự báo sử dụng cả khoảng tin cậy 90% và 95% và đưa ra kết luận về khoảng tin cậy. Cũng so sánh độ rộng của hai khoảng tin cậy. Khoảng tin cậy nào rộng hơn?</p>
+<h4>Lời giải</h4>
+<p>Tính toán cho khoảng tin cậy 90%</p>
+<p>Đối với khoảng tin cậy 90%, giá trị tới hạn tương ứng là zc=1,645zc=1,645.</p>
+<p>Biên độ sai số được tính như sau:</p>
+<p>Khoảng tin cậy 90% được tính như sau:</p>
+<p>Tuyên bố kết luận:</p>
+<p>Giáo sư đại học có thể dự báo với độ tin cậy 90% rằng lượng thời gian trung bình dành cho bài tập về nhà trong một học kỳ tương lai là khoảng từ 11,03 đến 13,97 giờ mỗi tuần.</p>
+<p>Tính toán cho khoảng tin cậy 95%</p>
+<p>Đối với khoảng tin cậy 95%, giá trị tới hạn tương ứng là zc=1,960zc=1,960.</p>
+<p>Biên độ sai số được tính như sau:</p>
+<p>Khoảng tin cậy 95% được tính như sau:</p>
+<p>Tuyên bố kết luận:</p>
+<p>Giáo sư đại học có thể dự báo với độ tin cậy 95% rằng lượng thời gian trung bình dành cho bài tập về nhà trong một học kỳ tương lai là khoảng từ 10,75 đến 14,25 giờ mỗi tuần.</p>
+<p>So sánh khoảng tin cậy 90% và 95%:</p>
+<p>Khoảng tin cậy 90% kéo dài từ 11,03 đến 13,97. Khoảng tin cậy 95% kéo dài từ 10,75 đến 14,25.</p>
+<p>Lưu ý rằng khoảng tin cậy 95% rộng hơn. Nếu mức độ tin cậy được tăng lên, với mọi tham số khác giữ nguyên, chúng ta nên kỳ vọng khoảng tin cậy sẽ trở nên rộng hơn. Một cách khác để xem xét điều này: khoảng tin cậy càng rộng, khoảng càng có khả năng chứa trung bình quần thể thực sự. Điều này có ý nghĩa trực quan ở chỗ nếu bạn muốn chắc chắn hơn rằng giá trị thực sự của tham số nằm trong một khoảng, thì khoảng cần rộng hơn để tính đến một phạm vi giá trị tiềm năng lớn hơn. Như một phép tương tự, hãy xem xét một người đang cố bắt một con cá. Lưới được sử dụng càng rộng, xác suất bắt được cá càng cao.</p>
+<p>Bạn có thể nhận thấy kích thước mẫu nn nằm ở mẫu số của công thức biên độ sai số. Điều này cho thấy khi kích thước mẫu tăng, biên độ sai số sẽ giảm, điều này sau đó sẽ dẫn đến khoảng tin cậy hẹp hơn. Mặt khác, khi kích thước mẫu giảm, biên độ sai số tăng và khoảng tin cậy trở nên rộng hơn.</p>
+<h4>Khoảng tin cậy cho trung bình khi độ lệch chuẩn quần thể chưa biết</h4>
+<p>Khoảng tin cậy vẫn có thể được xác định khi độ lệch chuẩn quần thể chưa biết bằng cách tính độ lệch chuẩn mẫu dựa trên dữ liệu mẫu. Đây thực sự là ứng dụng phổ biến hơn của khoảng tin cậy.</p>
+<p>Đây là các điều kiện cần thiết để sử dụng quy trình này:</p>
+<ul><li>Một mẫu ngẫu nhiên được chọn từ quần thể.</li><li>Kích thước mẫu ít nhất là 30, hoặc quần thể cơ bản được biết là tuân theo phân phối chuẩn.</li><li>Độ lệch chuẩn quần thể (σσ) chưa biết; độ lệch chuẩn mẫu (s)(s) có thể được tính.</li></ul>
+<p>Khi các yêu cầu này được đáp ứng, biên độ sai số (E) được tính theo công thức sau:</p>
+<p>tctc được gọi là giá trị tới hạn của phân phối t. Phân phối t là một phân phối hình chuông, đối xứng tương tự phân phối chuẩn, mặc dù phân phối t có “đuôi dày hơn” so với phân phối chuẩn. Sự so sánh các đường cong phân phối chuẩn và phân phối t được trình bày trong Hình 4.3.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d56b7f1c0da2eef8920b49bac8f65a217d0b0db3" alt="Graph showing a normal distribution curve with a peak at zero, compared to two t-distributions with degrees of freedom v=30 and v=10, both also centered at zero." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.3 So sánh các đường cong phân phối t và phân phối chuẩn</figcaption></figure>
+<p>Phân phối t thực sự là một họ đường cong, được xác định bởi một tham số gọi là bậc tự do (df), trong đó df bằng n−1n−1. Giá trị tới hạn tctc tương tự điểm z và chỉ định diện tích dưới đường cong phân phối t tương ứng với mức độ tin cậy giữa −tc−tc và +tc+tc. Các giá trị của tctc có thể thu được bằng bảng tra cứu hoặc công nghệ.</p>
+<p>Ví dụ, đối với khoảng tin cậy 95% và kích thước mẫu 30, giá trị tới hạn tương ứng là tc=2,045tc=2,045 vì diện tích 0,95 dưới đường cong phân phối t nằm giữa các điểm t -2,045-2,045 và +2,045+2,045.</p>
+<p>ss là độ lệch chuẩn mẫu.</p>
+<p>nn là kích thước mẫu.</p>
+<p>df là bậc tự do, trong đó df=n−1df=n−1.</p>
+<p>Các giá trị điển hình của tctc cho các mức độ tin cậy và bậc tự do khác nhau được trình bày trong Bảng 4.3.</p>
+<table><tr><td></td><td>Mức độ tin cậy</td></tr><tr><td>Bậc tự do (df)</td><td>Độ tin cậy 90%</td><td>Độ tin cậy 95%</td><td>Độ tin cậy 99%</td></tr><tr><td>1</td><td>6,314</td><td>12,706</td><td>63,657</td></tr><tr><td>2</td><td>2,920</td><td>4,203</td><td>9,925</td></tr><tr><td>3</td><td>2,353</td><td>3,182</td><td>5,841</td></tr><tr><td>4</td><td>2,132</td><td>2,776</td><td>4,604</td></tr><tr><td>5</td><td>2,015</td><td>2,571</td><td>4,032</td></tr><tr><td>10</td><td>1,812</td><td>2,228</td><td>3,169</td></tr><tr><td>15</td><td>1,753</td><td>2,131</td><td>2,947</td></tr><tr><td>20</td><td>1,725</td><td>2,086</td><td>2,845</td></tr><tr><td>25</td><td>1,708</td><td>2,060</td><td>2,787</td></tr><tr><td>30</td><td>1,697</td><td>2,042</td><td>2,750</td></tr></table>
+<p>Lưu ý rằng Python có thể được sử dụng để tính các giá trị tới hạn này. Python cung cấp một hàm gọi là t.ppf() tạo ra giá trị của phân phối t tương ứng với một diện tích được chỉ định dưới đường cong phân phối t và bậc tự do được chỉ định. Hàm này là một phần của thư viện scipy.stats.</p>
+<p>Cú pháp cho hàm là: t.ppf(diện tích bên trái, bậc tự do)</p>
+<p>Ví dụ, đối với khoảng tin cậy 95%, có diện tích 0,95 ở trung tâm dưới đường cong phân phối t, điều này để lại diện tích còn lại 0,05 cho hai đuôi của phân phối, điều này ngụ ý diện tích 0,025 ở mỗi đuôi. Để tìm giá trị tới hạn tương ứng với diện tích phía trên 0,025, lưu ý rằng diện tích bên trái của giá trị tới hạn này sau đó sẽ là 0,975.</p>
+<p>Đây là một ví dụ về mã Python để tạo giá trị tới hạn tctc cho khoảng tin cậy 95% và 15 bậc tự do.</p>
+<h3>Mã Python</h3>
+<pre>    # import function from scipy.stats library
+    from scipy.stats import t
+    
+    # define parameters called area to left and degrees of freedom df
+    Area_to_left = 0.975
+    df = 15
+    
+    # use t.ppf function to calculate critical values associated with t-
+    # use round function to round answer to 3 decimal places
+    round (t.ppf(Area_to_left, df), 3)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>2.131</pre>
+<p>Khi biên độ sai số được tính, khoảng tin cậy được hình thành theo cách tương tự như mục trước, cụ thể là:</p>
+<h3>Ví dụ 4.4</h3>
+<h4>Bài toán</h4>
+<p>Quản trị viên nhân sự của một công ty muốn ước lượng khoảng cách đi lại trung bình của tất cả 5.000 nhân viên tại công ty. Vì không thực tế để thu thập khoảng cách đi lại từ tất cả 5.000 nhân viên, quản trị viên quyết định lấy mẫu 16 nhân viên và thu thập dữ liệu về khoảng cách đi lại từ mỗi nhân viên trong mẫu. Dữ liệu mẫu cho thấy trung bình mẫu là 15,8 dặm với độ lệch chuẩn 3,2 dặm. Tính khoảng tin cậy 99% và đưa ra kết luận về khoảng tin cậy.</p>
+<h4>Lời giải</h4>
+<p>Vì kích thước mẫu là 16 nhân viên, bậc tự do ít hơn kích thước mẫu một, tức là df=15df=15. Đối với khoảng tin cậy 99%, giá trị tới hạn tương ứng là tc=2,947tc=2,947.</p>
+<p>Biên độ sai số được tính như sau:</p>
+<p>Khoảng tin cậy 99% được tính như sau:</p>
+<p>Tuyên bố kết luận:</p>
+<p>Quản trị viên có thể tin cậy 99% rằng khoảng cách đi lại trung bình quần thể thực sự của tất cả nhân viên nằm trong khoảng từ 13,44 đến 18,16 dặm.</p>
+<h4>Khoảng tin cậy cho tỷ lệ</h4>
+<p>Chúng ta cũng có thể tính khoảng tin cậy cho một tỷ lệ quần thể dựa trên việc sử dụng dữ liệu mẫu. Cơ sở cho khoảng tin cậy sẽ là việc áp dụng xấp xỉ chuẩn cho phân phối nhị thức. Hãy nhớ lại từ Phân phối xác suất rời rạc và liên tục rằng phân phối nhị thức là một phân phối xác suất cho một biến ngẫu nhiên rời rạc trong đó chỉ có hai kết quả có thể có của một thí nghiệm. Tỷ lệ đo số lần thành công trong một mẫu. Ví dụ, nếu 10 người trả lời khảo sát trong số 50 cho biết họ đang lên kế hoạch du lịch quốc tế trong 12 tháng tới, thì tỷ lệ là 10 trên 50, tức là 0,2, hoặc 20%. Lưu ý rằng thuật ngữ thành công không nhất thiết ngụ ý một kết quả tích cực. Ví dụ, một nhà nghiên cứu có thể quan tâm đến tỷ lệ người hút thuốc trong số người trưởng thành ở Hoa Kỳ, và số người hút thuốc sẽ được coi là số lần thành công.</p>
+<p>Một số thuật ngữ sẽ hữu ích: pp đại diện cho tỷ lệ quần thể, thường chưa biết. p^p^ đại diện cho tỷ lệ mẫu. xx đại diện cho số lần thành công trong mẫu. nn đại diện cho kích thước mẫu.</p>
+<p>Đây là các yêu cầu để sử dụng quy trình này:</p>
+<ul><li>Một mẫu ngẫu nhiên được chọn từ quần thể.</li><li>Xác minh rằng xấp xỉ chuẩn cho phân phối nhị thức là phù hợp bằng cách đảm bảo cả np^np^ và n(1−p^)n(1−p^) đều ít nhất là 5, trong đó p^p^ đại diện cho tỷ lệ mẫu.</li></ul>
+<p>Tỷ lệ mẫu p^p^ được tính là số lần thành công chia cho kích thước mẫu:</p>
+<p>Khi các yêu cầu này được đáp ứng, biên độ sai số (E) cho khoảng tin cậy cho tỷ lệ được tính theo công thức sau:</p>
+<p>Trong đó:</p>
+<p>zczc được gọi là giá trị tới hạn của phân phối chuẩn và được tính là điểm z, bao gồm diện tích tương ứng với mức độ tin cậy giữa −zc−zc và +zc+zc.</p>
+<p>p^p^ đại diện cho tỷ lệ mẫu.</p>
+<p>nn là kích thước mẫu.</p>
+<p>Khi biên độ sai số được tính, khoảng tin cậy được hình thành theo cách tương tự như mục trước. Trong trường hợp này, ước lượng điểm là tỷ lệ mẫu p^p^:</p>
+<h3>Ví dụ 4.5</h3>
+<h4>Bài toán</h4>
+<p>Một nhà nghiên cứu y tế muốn biết liệu có sự thay đổi có ý nghĩa thống kê trong tỷ lệ người hút thuốc so với năm năm trước hay không, khi tỷ lệ người trưởng thành hút thuốc ở Hoa Kỳ là khoảng 28%. Nhà nghiên cứu chọn một mẫu ngẫu nhiên gồm 1.500 người trưởng thành, và trong số đó, 360 người trả lời rằng họ là người hút thuốc. Tính khoảng tin cậy 95% cho tỷ lệ quần thể thực sự của người trưởng thành hút thuốc. Ngoài ra, xác định liệu có sự thay đổi có ý nghĩa thống kê trong tỷ lệ người hút thuốc so với năm năm trước hay không.</p>
+<h4>Lời giải</h4>
+<p>Đối với khoảng tin cậy 95%, giá trị tới hạn tương ứng là zc=1,960zc=1,960.</p>
+<p>Bắt đầu bằng cách tính tỷ lệ mẫu p^p^:</p>
+<p>Xác minh rằng xấp xỉ chuẩn cho phân phối nhị thức là phù hợp bằng cách đảm bảo cả np^np^ và n(1−p^)n(1−p^) đều ít nhất là 5, trong đó p^p^ đại diện cho tỷ lệ mẫu.</p>
+<p>Đối với ví dụ này, np^=(1.500)(0,24)=360np^=(1.500)(0,24)=360, và n(1−p^)=(1.500)(1−0,24)=1.140n(1−p^)=(1.500)(1−0,24)=1.140. Cả hai kết quả này đều ít nhất là 5, điều này xác minh rằng xấp xỉ chuẩn cho phân phối nhị thức là phù hợp.</p>
+<p>Biên độ sai số sau đó được tính như sau:</p>
+<p>Khoảng tin cậy 95% được tính như sau:</p>
+<p>Tuyên bố kết luận:</p>
+<p>Nhà nghiên cứu có thể tin cậy 95% rằng quần thể thực sự của người trưởng thành hút thuốc ở Hoa Kỳ nằm trong khoảng từ 0,218 đến 0,262, cũng có thể viết là 21,8% đến 26,2%. Vì khoảng tin cậy 95% này loại trừ giá trị trước đó là 28% từ năm năm trước, nhà nghiên cứu có thể tuyên bố rằng đã có sự giảm có ý nghĩa thống kê trong tỷ lệ người hút thuốc so với năm năm trước.</p>
+<h3>Xác định kích thước mẫu</h3>
+<p>Khi thu thập dữ liệu mẫu để xây dựng khoảng tin cậy cho một trung bình hoặc tỷ lệ, nhà nghiên cứu xác định kích thước mẫu tối ưu như thế nào? Kích thước mẫu quá nhỏ có thể dẫn đến khoảng tin cậy rộng không hữu ích lắm. Kích thước mẫu quá lớn có thể dẫn đến lãng phí nguồn lực nếu kích thước mẫu nhỏ hơn là đủ. Lấy mẫu được đề cập khá sâu trong Xử lý các tập dữ liệu lớn. Ở đây, chúng ta ôn lại các phương pháp xác định yêu cầu kích thước mẫu tối thiểu khi xây dựng khoảng tin cậy cho trung bình hoặc tỷ lệ. Lưu ý rằng biên độ sai số mong muốn đóng vai trò then chốt trong việc xác định kích thước mẫu này.</p>
+<h4>Kích thước mẫu cho khoảng tin cậy cho trung bình</h4>
+<p>Khi xác định khoảng tin cậy cho một trung bình, nhà nghiên cứu có thể sử dụng công thức biên độ sai số cho trung bình; giải công thức này theo đại số cho kích thước mẫu (nn), công thức kích thước mẫu tối thiểu sau đây có thể được sử dụng để xác định kích thước mẫu tối thiểu cần thiết để đạt được một biên độ sai số nhất định:</p>
+<p>Công thức kích thước mẫu cho khoảng tin cậy cho trung bình:</p>
+<p>Trong đó: zczc là giá trị tới hạn của phân phối chuẩn. σσ là độ lệch chuẩn quần thể. EE là biên độ sai số mong muốn.</p>
+<p>Lưu ý rằng đối với các tính toán kích thước mẫu, kết quả kích thước mẫu được làm tròn lên số nguyên cao hơn tiếp theo. Ví dụ, nếu công thức trình bày trước đó cho kết quả kích thước mẫu là 59,2, thì kích thước mẫu sẽ được làm tròn thành 60.</p>
+<h3>Ví dụ 4.6</h3>
+<h4>Bài toán</h4>
+<p>Một nhà phân tích phúc lợi quan tâm đến khoảng tin cậy 90% cho lương trung bình của các kỹ sư hóa học. Nhà phân tích nên sử dụng kích thước mẫu nào nếu muốn biên độ sai số là 1.000 đô la? Giả sử độ lệch chuẩn quần thể là 8.000 đô la.</p>
+<h4>Lời giải</h4>
+<p>Đối với khoảng tin cậy 90%, giá trị tới hạn tương ứng là zc=1,645zc=1,645. Độ lệch chuẩn quần thể được cho là 8.000 đô la, và biên độ sai số được cho là 1.000 đô la.</p>
+<p>Sử dụng công thức kích thước mẫu:</p>
+<p>Làm tròn lên số nguyên cao hơn tiếp theo, vậy kích thước mẫu mong muốn là 174.</p>
+<p>Nhà phân tích nên nhắm đến kích thước mẫu gồm 174 kỹ sư hóa học cho một khảo sát liên quan đến lương để họ tính khoảng tin cậy 90% cho lương trung bình của các kỹ sư hóa học.</p>
+<h4>Kích thước mẫu cho khoảng tin cậy cho một tỷ lệ</h4>
+<p>Trong Ví dụ 4.5, nhà nghiên cứu sẽ biết kích thước mẫu tối ưu để sử dụng để thu thập dữ liệu mẫu về tỷ lệ người trưởng thành hút thuốc như thế nào? Công thức biên độ sai số có thể được sử dụng để suy ra kích thước mẫu cho một tỷ lệ như sau:</p>
+<p>Trong đó: zczc là giá trị tới hạn của phân phối chuẩn. p^p^ là tỷ lệ mẫu. EE là biên độ sai số mong muốn.</p>
+<p>Lưu ý trong công thức này, giả định rằng một ước lượng trước đó nào đó cho tỷ lệ mẫu p^p^ là có sẵn, có lẽ từ dữ liệu lịch sử hoặc các nghiên cứu trước đó. Nếu ước lượng trước đó cho tỷ lệ mẫu không có sẵn, thì sử dụng giá trị 0,5 cho p^p^.</p>
+<h3>Xác định kích thước mẫu</h3>
+<p>Khi xác định kích thước mẫu cần thiết cho khoảng tin cậy cho một tỷ lệ:</p>
+<p>Nếu ước lượng trước đó cho tỷ lệ mẫu có sẵn, thì ước lượng trước đó đó nên được sử dụng.</p>
+<ul><li>Nếu ước lượng trước đó cho tỷ lệ mẫu không có sẵn, thì sử dụng p^=0,5p^=0,5.</li></ul>
+<h3>Ví dụ 4.7</h3>
+<h4>Bài toán</h4>
+<p>Ứng cử viên chính trị Smith đang lên kế hoạch một khảo sát để xác định khoảng tin cậy 95% cho tỷ lệ cử tri dự định bỏ phiếu cho Smith. Cần khảo sát bao nhiêu người? Giả sử biên độ sai số là 3%.</p>
+<ul><li>Giả sử không có ước lượng trước đó cho tỷ lệ cử tri dự định bỏ phiếu cho ứng cử viên Smith.</li><li>Giả sử từ kết quả bầu cử trước đó, khoảng 42% người trước đây đã bỏ phiếu cho ứng cử viên Smith.</li></ul>
+<h4>Lời giải</h4>
+<ul><li>Đối với khoảng tin cậy 95%, giá trị tới hạn tương ứng là zc=1,960zc=1,960. Biên độ sai số được chỉ định là 0,03. Vì ước lượng trước đó cho tỷ lệ mẫu chưa biết, sử dụng giá trị 0,5 cho p^p^. Sử dụng công thức kích thước mẫu: n=p^(1−p^)(zcE)2=0,5(1−0,5)(1,9600,03)2=1.067,1n=p^(1−p^)(zcE)2=0,5(1−0,5)(1,9600,03)2=1.067,1 Làm tròn lên số nguyên cao hơn tiếp theo, vậy kích thước mẫu mong muốn là 1.068 người cần khảo sát.</li><li>Vì ước lượng trước đó cho tỷ lệ mẫu có sẵn, sử dụng giá trị 0,42 cho p^p^. Sử dụng công thức kích thước mẫu: n=p^(1−p^)(zcE)2=0,42(1−0,42)(1,9600,03)2=1039,8n=p^(1−p^)(zcE)2=0,42(1−0,42)(1,9600,03)2=1039,8 Làm tròn lên số nguyên cao hơn tiếp theo, vậy kích thước mẫu mong muốn là 1.040 người cần khảo sát. Lưu ý rằng việc có ước lượng trước đó về tỷ lệ mẫu sẽ dẫn đến yêu cầu kích thước mẫu nhỏ hơn. Đây là một kết luận chung, vậy nếu nhà nghiên cứu có ước lượng trước đó cho tỷ lệ quần thể, điều này sẽ dẫn đến yêu cầu kích thước mẫu nhỏ hơn so với tình huống không có ước lượng trước đó.</li></ul>
+<h3>Các phương pháp bootstrap</h3>
+<p>Trong thảo luận trước đó về khoảng tin cậy, một số yêu cầu nhất định cần được đáp ứng để sử dụng các phương pháp ước lượng. Ví dụ, khi tính khoảng tin cậy cho một trung bình, yêu cầu này đã được chỉ ra:</p>
+<ul><li>Kích thước mẫu ít nhất là 30, hoặc quần thể cơ bản được biết là tuân theo phân phối chuẩn.</li></ul>
+<p>Khi tính khoảng tin cậy cho một tỷ lệ, yêu cầu này đã được lưu ý:</p>
+<ul><li>Xác minh rằng xấp xỉ chuẩn cho phân phối nhị thức là phù hợp bằng cách đảm bảo cả np^np^ và n(1−p^)n(1−p^) đều ít nhất là 5.</li></ul>
+<p>Nhà nghiên cứu nên làm gì khi các yêu cầu này không được đáp ứng? May mắn thay, có một lựa chọn khác gọi là “bootstrap” có thể được sử dụng để tìm khoảng tin cậy khi phân phối cơ bản chưa biết hoặc nếu một trong các điều kiện không được đáp ứng. Phương pháp bootstrap này liên quan đến việc lấy mẫu lặp lại có hoàn lại.</p>
+<p>Lấy mẫu có hoàn lại có nghĩa là khi một mẫu được chọn, mẫu được đưa trở lại tập dữ liệu trước khi chọn mẫu tiếp theo. Ví dụ, một người chia bài sòng bạc lên kế hoạch lấy một mẫu gồm hai lá bài từ một bộ bài 52 lá tiêu chuẩn. Nếu việc lấy mẫu được thực hiện có hoàn lại, thì sau khi chọn mẫu lá bài đầu tiên, lá bài này sau đó được trả lại bộ bài trước khi lá bài thứ hai được chọn. Điều này ngụ ý rằng cùng một giá trị dữ liệu có thể xuất hiện nhiều lần trong một mẫu nhất định vì một khi một giá trị dữ liệu được chọn cho mẫu, nó được đưa trở lại tập dữ liệu và đủ điều kiện được chọn lại cho mẫu.</p>
+<p>Ví dụ, một nhà nghiên cứu đã thu thập 100 mẫu để sử dụng cho suy luận có thể muốn ước lượng khoảng tin cậy cho trung bình quần thể. Nhà nghiên cứu sau đó có thể lấy mẫu lại, có hoàn lại, từ tập hợp giới hạn gồm 100 quan sát này. Họ sẽ lấy mẫu lặp lại 100 và tính trung bình mẫu. Các trung bình này sau đó sẽ đại diện cho phân phối của các trung bình (hãy nhớ thảo luận về phân phối lấy mẫu). Thông thường, đối với bootstrap, các mẫu lặp lại được lấy hàng trăm hoặc hàng nghìn lần và sau đó trung bình mẫu được tính cho mỗi mẫu.</p>
+<p>Thuật ngữ “bootstrap” xuất phát từ câu nói cũ “tự kéo mình lên bằng dây giày của mình” để ngụ ý một nhiệm vụ được hoàn thành mà không cần bất kỳ sự giúp đỡ bên ngoài nào. Theo nghĩa thống kê, bootstrap đề cập đến khả năng ước lượng tham số chỉ dựa trên một mẫu dữ liệu từ quần thể mà không cần bất kỳ giả định nào khác.</p>
+<p>Phương pháp bootstrap được coi là một phương pháp phi tham số vì kỹ thuật này không đưa ra giả định nào về phân phối xác suất mà dữ liệu được lấy mẫu từ đó. (Ngược lại, các phương pháp tham số giả định một dạng cụ thể cho phân phối cơ bản và yêu cầu ước lượng tham số.)</p>
+<p>Vì bootstrap yêu cầu một số lượng lớn các mẫu lặp lại, phần mềm (như Excel, Python hoặc R) thường được sử dụng để tự động hóa các quy trình lấy mẫu lặp lại và xây dựng khoảng tin cậy.</p>
+<p>Quy trình bootstrap để ước lượng khoảng tin cậy cho một trung bình hoặc tỷ lệ như sau:</p>
+<ul><li>Bắt đầu với một mẫu ngẫu nhiên có kích thước nn. Thu thập nhiều mẫu bootstrap ngẫu nhiên có kích thước nn — ví dụ, hàng trăm hoặc hàng nghìn mẫu như vậy. Hãy nhớ rằng việc lấy mẫu được thực hiện có hoàn lại.</li><li>Đối với mỗi mẫu, tính thống kê mẫu, là trung bình mẫu x–x– hoặc tỷ lệ mẫu p^p^.</li><li>Xếp hạng các thống kê mẫu từ nhỏ nhất đến lớn nhất.</li><li>Đối với khoảng tin cậy 95%, tìm các phân vị P2,5 và P97,5 trong dữ liệu đã xếp hạng. Các giá trị này thiết lập khoảng tin cậy 95%.</li><li>Đối với khoảng tin cậy 90%, tìm các phân vị P5 và P95. Các giá trị này thiết lập khoảng tin cậy 90%.</li></ul>
+<h3>Ví dụ 4.8</h3>
+<h4>Bài toán</h4>
+<p>Một quản trị viên đại học đang phát triển tài liệu tiếp thị mới để tăng tuyển sinh tại trường đại học, và quản trị viên quan tâm đến khoảng tin cậy 90% cho tuổi trung bình của sinh viên theo học tại trường đại học.</p>
+<p>Quản trị viên tin rằng phân phối cơ bản của tuổi bị lệch (không tuân theo phân phối chuẩn), vì vậy phương pháp bootstrap sẽ được sử dụng để xây dựng khoảng tin cậy. Quản trị viên chọn một mẫu ngẫu nhiên gồm 20 sinh viên và ghi lại tuổi của họ như trình bày trong Bảng 4.4. Sử dụng phương pháp bootstrap để xây dựng khoảng tin cậy 90% bằng cách lấy các mẫu lặp lại có kích thước 10.</p>
+<table><tr><td>Mã sinh viên</td><td>Tuổi sinh viên</td></tr><tr><td>001</td><td>22</td></tr><tr><td>002</td><td>24</td></tr><tr><td>003</td><td>21</td></tr><tr><td>004</td><td>34</td></tr><tr><td>005</td><td>29</td></tr><tr><td>006</td><td>23</td></tr><tr><td>007</td><td>21</td></tr><tr><td>008</td><td>20</td></tr><tr><td>009</td><td>19</td></tr><tr><td>010</td><td>21</td></tr><tr><td>011</td><td>25</td></tr><tr><td>012</td><td>28</td></tr><tr><td>013</td><td>22</td></tr><tr><td>014</td><td>37</td></tr><tr><td>015</td><td>24</td></tr><tr><td>016</td><td>31</td></tr><tr><td>017</td><td>23</td></tr><tr><td>018</td><td>19</td></tr><tr><td>019</td><td>26</td></tr><tr><td>020</td><td>20</td></tr></table>
+<h4>Lời giải</h4>
+<p>Đối với quá trình bootstrap, chúng ta sẽ hình thành các mẫu có kích thước 10 để thuận tiện. Lưu ý rằng việc lấy mẫu có hoàn lại, vì vậy một khi một tuổi được chọn, tuổi được đưa trở lại tập dữ liệu và sau đó tuổi cụ thể đó có thể được chọn lại như một phần của mẫu.</p>
+<p>Hãy tưởng tượng hình thành hàng trăm hoặc hàng nghìn mẫu như vậy, mỗi mẫu có kích thước mẫu 10. Đối với mỗi mẫu trong số này, tính trung bình mẫu (xem cột có nhãn “Trung bình mẫu”).</p>
+<p>Trong ví dụ trình bày trong Hình 4.4, chỉ 20 mẫu được lấy vì lý do không gian vì việc trình bày kết quả của hàng nghìn mẫu là không thực tế đối với văn bản này. Tuy nhiên, thông thường một quá trình bootstrap liên quan đến nhiều mẫu như vậy — theo thứ tự hàng nghìn mẫu — có thể thực hiện được bằng cách sử dụng phần mềm (như Excel, Python hoặc R).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bd7bb66c96a5d1b7adc5b96a8205af0fb896892e" alt="A table with four columns labeled Sample Number, Random Samples of Size 10, Sample Means, and Sorted Sample Means from left to right. Column 1 contains sample numbers starting from 1 to 20 from top to bottom. Column 2 has 10 random numbers corresponding to each sample. Columns 3 and 4 have the corresponding sample means and sorted sample means of the random numbers in each row." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.4 Các mẫu bootstrap và trung bình mẫu tương ứng</figcaption></figure>
+<p>Tiếp theo, sắp xếp các trung bình mẫu từ nhỏ nhất đến lớn nhất (xem cột có nhãn “Trung bình mẫu đã sắp xếp”).</p>
+<p>Bước cuối cùng là tính khoảng tin cậy 90% dựa trên các trung bình mẫu đã sắp xếp này. Đối với khoảng tin cậy 90%, tìm các phân vị P5 và P95. Các giá trị này thiết lập khoảng tin cậy 90%.</p>
+<p>Để tìm phân vị thứ 5 (P5), nhân phân vị (5%) với số giá trị dữ liệu, là 20. Kết quả là 1, vì vậy để tìm phân vị thứ 5, cộng giá trị dữ liệu thứ nhất và thứ hai với nhau và chia cho 2. Đối với ví dụ này, cộng 21,9 với 22,2 và chia cho 2. Kết quả là 22,05.</p>
+<p>Để tìm phân vị thứ 95 (P95), nhân phân vị (95%) với số giá trị dữ liệu, là 20. Kết quả là 19, vì vậy để tìm phân vị thứ 95, cộng giá trị dữ liệu thứ 19 và thứ 20 với nhau và chia cho 2. Đối với ví dụ này, cộng 28,5 với 28,6 và chia cho 2. Kết quả là 28,6.</p>
+<p>Dựa trên phương pháp bootstrap, khoảng tin cậy 90% là (22,05; 28,6).</p>
+<p>Python cung cấp một hàm gọi là bootstrap() như một phần của thư viện scipy.stats để tự động hóa quá trình bootstrap này.</p>
+<p>Trong hàm bootstrap(), người dùng có thể chỉ định số lần lấy mẫu lại cần thực hiện như một phần của quá trình bootstrap. Trong ví dụ này, chúng ta sẽ sử dụng 50.000 mẫu thông qua tham số nn_resample.</p>
+<h3>Mã Python</h3>
+<pre>    from scipy.stats import bootstrap
+    import numpy as np
+    
+    #define random sample of ages
+    ages = [22, 23, 25, 31, 24, 21, 28, 23, 21, 20, 22, 19, 34, 19, 37, 26, 29, 21, 24, 20]
+    
+    #convert ages to sequence
+    ages = (ages,)
+    
+    #use bootstrap function for confidence interval for the mean
+    conf_interval = bootstrap(ages, np.mean, confidence_level=0.95,
+                             random_state=1, n_resamples = 50000, method=&#x27;percentile&#x27;)
+    
+    #print the confidence interval
+    print(conf_interval.confidence_interval)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>ConfidenceInterval(low=22.45, high=26.7)</pre>
+<p>Sử dụng 50.000 mẫu bootstrap, khoảng tin cậy 95% được tạo là (22,45; 26,7).</p>
+<h3>Khám phá thêm</h3>
+<h4>Mô phỏng khoảng tin cậy</h4>
+<p>Một số trang web và tài nguyên, chẳng hạn như sách giáo khoa trực tuyến Online Statistics Education: A Multimedia Course of Study (http://onlinestatbook.com/) (trưởng dự án: David M. Lane, Đại học Rice), cho phép người dùng mô phỏng khoảng tin cậy cho trung bình hoặc tỷ lệ sử dụng dữ liệu mẫu mô phỏng. Việc quan sát có bao nhiêu khoảng chứa một giá trị giả định cho trung bình quần thể hoặc tỷ lệ quần thể là hữu ích. Trang web Stapplet cung cấp một công cụ tương tự.</p>
+<h3>Sử dụng Python để tính khoảng tin cậy</h3>
+<p>Khi tính khoảng tin cậy, các nhà khoa học dữ liệu thường sử dụng công nghệ để giúp hợp lý hóa và tự động hóa phân tích. Python cung cấp các hàm tích hợp cho các tính toán khoảng tin cậy, và một số ví dụ được trình bày trong Bảng 4.5. Sinh viên được khuyến khích tự thử các ví dụ và thử nghiệm sử dụng Python để hỗ trợ các tính toán này.</p>
+<p>Bảng 4.5 cung cấp tóm tắt các hàm khác nhau có sẵn trong thư viện SciPy cho các tính toán khoảng tin cậy:</p>
+<table><tr><td>Cách sử dụng</td><td>Tên hàm Python</td><td>Cú pháp</td></tr><tr><td>Tính khoảng tin cậy cho trung bình khi độ lệch chuẩn quần thể đã biết, với trung bình mẫu, độ lệch chuẩn quần thể và kích thước mẫu cho trước (sử dụng phân phối chuẩn).</td><td>norm.interval()</td><td>norm.interval(conf_level, sample_mean,standard_dev/sqrt(n))</td></tr><tr><td>Tính khoảng tin cậy cho trung bình khi độ lệch chuẩn quần thể chưa biết, với trung bình mẫu, độ lệch chuẩn mẫu và kích thước mẫu cho trước (sử dụng phân phối t).</td><td>t.interval()</td><td>t.interval(conf_level, degrees_freedom, sample_mean,standard_dev/sqrt(n))</td></tr><tr><td>Tính khoảng tin cậy cho một tỷ lệ (sử dụng phân phối chuẩn).</td><td>proportion_confint()</td><td>proportion_confint(success, sample_size, 1 – confidence_level)</td></tr></table>
+<h3>Ví dụ 4.9</h3>
+<h4>Bài toán</h4>
+<p>Lặp lại Ví dụ 4.3 để tính khoảng tin cậy 90%, nhưng sử dụng các hàm Python để tính khoảng tin cậy.</p>
+<p>Hãy nhớ lại từ Ví dụ 4.3, trung bình mẫu là 12,5 giờ với độ lệch chuẩn quần thể là 6,3 giờ. Kích thước mẫu là 50 sinh viên, và chúng ta quan tâm đến việc tính khoảng tin cậy 90%.</p>
+<h4>Lời giải</h4>
+<p>Sử dụng hàm Python norm.interval() như trình bày:</p>
+<h3>Mã Python</h3>
+<pre>    import scipy.stats as stats
+    import numpy as np
+    import math
+    
+    # Enter sample mean, population standard deviation and sample size
+    sample_mean = 12.5
+    population_standard_deviation = 6.3
+    sample_size = 50 
+    
+    # Confidence level 
+    confidence_level = 0.90
+    
+    # standard error
+    standard_error = population_standard_deviation / math.sqrt(sample_size)
+    
+    # Calculate confidence interval using norm.interval function
+    stats.norm.interval(confidence_level, sample_mean, standard_error)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>(11.03451018636739, 13.965489813632608)</pre>
+<h3>Ví dụ 4.10</h3>
+<h4>Bài toán</h4>
+<p>Lặp lại Ví dụ 4.4 để tính khoảng tin cậy 99%, nhưng sử dụng các hàm Python để tính khoảng tin cậy.</p>
+<p>Hãy nhớ lại từ Ví dụ 4.4, trung bình mẫu là 15,8 dặm với độ lệch chuẩn là 3,2 dặm. Kích thước mẫu là 26 nhân viên, và chúng ta quan tâm đến việc tính khoảng tin cậy 99%.</p>
+<h4>Lời giải</h4>
+<p>Sử dụng hàm Python t.interval() như trình bày:</p>
+<h3>Mã Python</h3>
+<pre>    # Enter sample mean, sample standard deviation, and sample size
+    sample_mean = 15.8
+    sample_standard_deviation = 3.2
+    sample_size = 26 
+    
+    # Degrees of freedom (sample size - 1)
+    degrees_of_freedom = sample_size - 1
+    
+    # Confidence level 
+    confidence_level = 0.99
+    
+    # standard error
+    standard_error = sample_standard_deviation / math.sqrt(sample_size)
+    
+    # Calculate confidence interval using t.interval function
+    t.interval(confidence_level, degrees_of_freedom, sample_mean, standard_error)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>(14.050684356083625, 17.549315643916376)</pre>
+</div>
+<div>
+<h2>4.2 Kiểm định giả thuyết</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>4.2.1 Áp dụng các phương pháp kiểm định giả thuyết để kiểm định các tuyên bố thống kê liên quan đến một mẫu.</li><li>4.2.2 Sử dụng Python để hỗ trợ các tính toán kiểm định giả thuyết.</li><li>4.2.3 Tiến hành kiểm định giả thuyết để so sánh hai trung bình, hai tỷ lệ và dữ liệu cặp ghép đôi.</li></ul>
+<p>Xây dựng khoảng tin cậy là một phương pháp được sử dụng để ước lượng tham số quần thể. Một phương pháp thống kê quan trọng khác để kiểm định các tuyên bố về tham số quần thể được gọi là kiểm định giả thuyết.</p>
+<p>Kiểm định giả thuyết là một công cụ quan trọng đối với các nhà khoa học dữ liệu ở chỗ nó được sử dụng để rút ra kết luận bằng dữ liệu mẫu, và nó cũng được sử dụng để định lượng sự không chắc chắn liên quan đến các kết luận này.</p>
+<p>Ví dụ để minh họa việc sử dụng kiểm định giả thuyết trong ứng dụng khoa học dữ liệu, hãy xem xét một nhà bán lẻ trực tuyến đang tìm cách tăng doanh thu thông qua một chiến dịch quảng cáo tin nhắn văn bản. Nhà bán lẻ quan tâm đến việc xem xét giả thuyết rằng chiến dịch quảng cáo tin nhắn văn bản dẫn đến sự tăng doanh thu tương ứng. Để kiểm định giả thuyết, nhà bán lẻ gửi tin nhắn văn bản có mục tiêu đến một số khách hàng nhất định nhưng không gửi tin nhắn văn bản đến một nhóm khách hàng khác. Sau đó nhà bán lẻ thu thập dữ liệu về các giao dịch mua hàng của khách hàng nhận được quảng cáo tin nhắn văn bản so với khách hàng không nhận được quảng cáo. Sử dụng các phương pháp kiểm định giả thuyết, nhà bán lẻ trực tuyến có thể đi đến kết luận về chiến dịch tiếp thị truyền quảng cáo qua tin nhắn văn bản. Kiểm định giả thuyết liên quan đến việc thiết lập một giả thuyết không và các giả thuyết đối dựa trên một tuyên bố cần kiểm định và sau đó thu thập dữ liệu mẫu. Giả thuyết không đại diện cho một tuyên bố về không có hiệu ứng hoặc không có thay đổi trong quần thể; giả thuyết không cung cấp một tuyên bố rằng giá trị của một tham số quần thể bằng một giá trị. Giả thuyết đối là một tuyên bố bổ sung cho giả thuyết không và đưa ra tuyên bố rằng tham số quần thể có giá trị khác với giả thuyết không.</p>
+<p>Kiểm định giả thuyết cho phép nhà khoa học dữ liệu đánh giá khả năng quan sát kết quả dưới giả định của giả thuyết không và đưa ra phán đoán về sức mạnh của bằng chứng chống lại giả thuyết không. Nó cung cấp nền tảng cho nhiều cuộc điều tra khoa học dữ liệu khác nhau và đóng vai trò ở các giai đoạn khác nhau của phân tích như thu thập và xác thực dữ liệu, các nhiệm vụ liên quan đến mô hình hóa, và xác định ý nghĩa thống kê.</p>
+<p>Ví dụ, một nhà hàng địa phương có thể tuyên bố rằng thời gian giao hàng trung bình cho các đơn đặt món ăn là 30 phút hoặc ít hơn. Để kiểm định tuyên bố, có thể đặt món ăn và ghi lại thời gian giao hàng tương ứng. Nếu dữ liệu mẫu dường như không nhất quán với giả thuyết không, thì quyết định là bác bỏ giả thuyết không.</p>
+<h3>Kiểm định các tuyên bố dựa trên một mẫu</h3>
+<p>Đối với thảo luận của chúng ta, chúng ta sẽ xem xét các phương pháp kiểm định giả thuyết cho các tuyên bố liên quan đến trung bình hoặc tỷ lệ. (Kiểm định giả thuyết cũng có thể được thực hiện cho độ lệch chuẩn hoặc phương sai, mặc dù điều đó nằm ngoài phạm vi của văn bản này.)</p>
+<p>Các bước kiểm định giả thuyết như sau:</p>
+<ul><li>Thiết lập một giả thuyết không và giả thuyết đối dựa trên tuyên bố. Xác định xem giả thuyết không hay giả thuyết đối đại diện cho tuyên bố.</li><li>Thu thập dữ liệu mẫu liên quan để điều tra tuyên bố.</li><li>Xác định phân phối chính xác cần sử dụng để phân tích kiểm định giả thuyết (ví dụ: phân phối chuẩn hoặc phân phối t).</li><li>Phân tích dữ liệu mẫu để xác định xem dữ liệu mẫu có nhất quán với giả thuyết không hay không. Điều này sẽ liên quan đến các tính toán thống kê liên quan đến cái được gọi là thống kê kiểm định và giá trị p (được thảo luận trong mục tiếp theo).</li><li>Nếu dữ liệu mẫu không nhất quán với giả thuyết không, thì quyết định là “bác bỏ giả thuyết không.” Nếu dữ liệu mẫu nhất quán với giả thuyết không, thì quyết định là “không bác bỏ giả thuyết không.”</li></ul>
+<p>Bước đầu tiên trong quá trình kiểm định giả thuyết là viết cái được gọi là giả thuyết “không” và giả thuyết “đối”. Các giả thuyết này sẽ là các tuyên bố về một tham số quần thể chưa biết, chẳng hạn như trung bình quần thể hoặc tỷ lệ quần thể. Hai giả thuyết này dựa trên tuyên bố đang nghiên cứu và sẽ được viết dưới dạng các tuyên bố bổ sung cho nhau. Khi một trong các giả thuyết đúng, giả thuyết kia phải sai (vì chúng là phần bổ sung của nhau). Lưu ý rằng giả thuyết không hoặc giả thuyết đối đều có thể đại diện cho tuyên bố.</p>
+<p>Giả thuyết không được ký hiệu là H0H0 và là một tuyên bố về sự bằng nhau — ví dụ, giả thuyết không có thể tuyên bố rằng thời gian trung bình để hoàn thành một bài thi là 42 phút. Đối với ví dụ này, giả thuyết không sẽ được viết như sau:</p>
+<p>Trong đó ký hiệu µµ đề cập đến thời gian trung bình quần thể để hoàn thành một bài thi. Giả thuyết không sẽ luôn chứa một trong ba ký hiệu sau: =,≤,hoặc≥=,≤,hoặc≥.</p>
+<p>Giả thuyết đối được ký hiệu là HaHa và sẽ là phần bổ sung của giả thuyết không. Ví dụ, nếu giả thuyết không chứa ký hiệu bằng, thì giả thuyết đối sẽ chứa ký hiệu không bằng.</p>
+<p>Nếu giả thuyết không chứa ký hiệu ≥≥, thì giả thuyết đối sẽ chứa ký hiệu &lt;&lt;. Nếu giả thuyết không chứa ký hiệu ≤≤, thì giả thuyết đối sẽ chứa ký hiệu &gt;&gt;.</p>
+<p>Lưu ý rằng giả thuyết đối sẽ luôn chứa một trong ba ký hiệu sau: ≠,&lt;,hoặc&gt;≠,&lt;,hoặc&gt;.</p>
+<p>Để viết giả thuyết không và giả thuyết đối, hãy bắt đầu bằng cách dịch tuyên bố thành một tuyên bố toán học liên quan đến tham số quần thể chưa biết. Tùy thuộc vào cách diễn đạt, tuyên bố có thể được đặt trong giả thuyết không hoặc giả thuyết đối. Sau đó viết phần bổ sung của tuyên bố này làm giả thuyết kia (xem Bảng 4.6).</p>
+<p>Khi dịch các tuyên bố về trung bình quần thể, sử dụng ký hiệu µµ như một phần của giả thuyết không và giả thuyết đối. Khi dịch các tuyên bố về tỷ lệ quần thể, sử dụng ký hiệu p như một phần của giả thuyết không và giả thuyết đối.</p>
+<p>Bảng 4.6 cung cấp ba cách thiết lập có thể có cho giả thuyết không và giả thuyết đối khi tiến hành kiểm định giả thuyết một mẫu cho trung bình quần thể. Lưu ý rằng đối với mỗi cách thiết lập, giả thuyết không và giả thuyết đối là phần bổ sung của nhau. Lưu ý rằng giá trị của “kk” sẽ được thay thế bằng một hằng số số nào đó lấy từ tuyên bố đã nêu.</p>
+<table><tr><td>Thiết lập A</td><td>Thiết lập B</td><td>Thiết lập C</td></tr><tr><td>Ho:µ=kHo:µ=k</td><td>Ho:µ≤kHo:µ≤k</td><td>Ho:µ≥kHo:µ≥k</td></tr><tr><td>Ha:μ≠kHa:μ≠k</td><td>Ha:µ&gt;kHa:µ&gt;k</td><td>Ha:µ&lt;kHa:µ&lt;k</td></tr></table>
+<p>Bảng 4.7 cung cấp ba cách thiết lập có thể có cho giả thuyết không và giả thuyết đối khi tiến hành kiểm định giả thuyết một mẫu cho tỷ lệ quần thể. Lưu ý rằng giá trị của “kk” sẽ được thay thế bằng một hằng số số nào đó lấy từ tuyên bố đã nêu.</p>
+<table><tr><td>Thiết lập D</td><td>Thiết lập E</td><td>Thiết lập F</td></tr><tr><td>Ho:p=kHo:p=k</td><td>Ho:p≤kHo:p≤k</td><td>Ho:p≥kHo:p≥k</td></tr><tr><td>Ha:p≠kHa:p≠k</td><td>Ha:p&gt;kHa:p&gt;k</td><td>Ha:p&lt;kHa:p&lt;k</td></tr></table>
+<p>Thực hiện các bước này để xác định cách thiết lập nào trong số này cần sử dụng cho một kiểm định giả thuyết nhất định:</p>
+<ul><li>Xác định xem kiểm định giả thuyết có liên quan đến tuyên bố về trung bình quần thể hay tỷ lệ quần thể hay không. Nếu kiểm định giả thuyết liên quan đến trung bình quần thể, sử dụng Thiết lập A, B hoặc C.</li><li>Nếu kiểm định giả thuyết liên quan đến tỷ lệ quần thể, sử dụng Thiết lập D, E hoặc F.</li><li>Dịch một cụm từ từ tuyên bố thành một ký hiệu toán học và sau đó khớp ký hiệu toán học này với một trong các cách thiết lập trong Bảng 4.6 và Bảng 4.7.</li></ul>
+<p>Ví dụ, nếu một tuyên bố cho kiểm định giả thuyết cho trung bình đề cập đến cụm từ “ít nhất”, lưu ý rằng cụm từ “ít nhất” tương ứng với ký hiệu lớn hơn hoặc bằng. Ký hiệu lớn hơn hoặc bằng xuất hiện trong Thiết lập C trong Bảng 4.6, vì vậy đó sẽ là cách thiết lập chính xác cần sử dụng.</p>
+<p>Nếu một tuyên bố cho kiểm định giả thuyết cho tỷ lệ đề cập đến cụm từ “khác với”, lưu ý rằng cụm từ “khác với” tương ứng với ký hiệu không bằng. Ký hiệu không bằng xuất hiện trong Thiết lập D trong Bảng 4.6, vì vậy đó sẽ là cách thiết lập chính xác cần sử dụng.</p>
+<h3>Ví dụ 4.11</h3>
+<h4>Bài toán</h4>
+<p>Viết giả thuyết không và giả thuyết đối cho tuyên bố sau: Một cơ sở sửa chữa ô tô tuyên bố thời gian trung bình cho việc thay dầu là ít hơn 20 phút.</p>
+<h4>Lời giải</h4>
+<p>Lưu ý rằng tuyên bố liên quan đến cụm từ “ít hơn”, dịch thành ký hiệu nhỏ hơn. Ký hiệu nhỏ hơn phải được sử dụng trong giả thuyết đối. Phần bổ sung của nhỏ hơn là ký hiệu lớn hơn hoặc bằng, sẽ được sử dụng trong giả thuyết không. Tuyên bố đề cập đến thời gian trung bình quần thể cho việc thay dầu, vì vậy ký hiệu µµ sẽ được sử dụng. Lưu ý rằng cách thiết lập này sẽ tương ứng với Thiết lập C từ Bảng 4.6. Do đó cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<h3>Ví dụ 4.12</h3>
+<h4>Bài toán</h4>
+<p>Viết giả thuyết không và giả thuyết đối cho tuyên bố sau:</p>
+<p>Một nhà nghiên cứu y tế tuyên bố rằng tỷ lệ người trưởng thành ở Hoa Kỳ hút thuốc là tối đa 25%.</p>
+<h4>Lời giải</h4>
+<p>Lưu ý rằng tuyên bố liên quan đến cụm từ “tối đa”, dịch thành ký hiệu nhỏ hơn hoặc bằng. Ký hiệu nhỏ hơn hoặc bằng phải được sử dụng trong giả thuyết không. Phần bổ sung của nhỏ hơn hoặc bằng là ký hiệu lớn hơn, sẽ được sử dụng trong giả thuyết đối. Tuyên bố đề cập đến tỷ lệ quần thể người hút thuốc, vì vậy ký hiệu pp sẽ được sử dụng. Lưu ý rằng cách thiết lập này sẽ tương ứng với Thiết lập E từ Bảng 4.7. Do đó, cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<p>Cơ sở của quy trình kiểm định giả thuyết là giả định rằng giả thuyết không đúng ngay từ đầu và sau đó xem xét dữ liệu mẫu để xác định xem dữ liệu mẫu có nhất quán với giả thuyết không hay không. Dựa trên phân tích này, bạn sẽ quyết định bác bỏ giả thuyết không hoặc không bác bỏ giả thuyết không.</p>
+<p>Điều quan trọng cần lưu ý là đây là hai quyết định có thể có duy nhất cho bất kỳ kiểm định giả thuyết nào, cụ thể là:</p>
+<ul><li>Bác bỏ giả thuyết không, hoặc</li><li>Không bác bỏ giả thuyết không.</li></ul>
+<p>Hãy nhớ rằng quyết định này sẽ dựa trên phân tích thống kê dữ liệu mẫu, vì vậy có một khả năng nhỏ đưa ra quyết định sai. Cách duy nhất để hoàn toàn chắc chắn về quyết định của bạn là kiểm định toàn bộ quần thể, điều này thường không khả thi. Vì quyết định kiểm định giả thuyết dựa trên một mẫu, có hai sai lầm có thể có mà nhà nghiên cứu có thể mắc phải:</p>
+<ul><li>Nhà nghiên cứu bác bỏ giả thuyết không trong khi thực tế giả thuyết không thực sự đúng, hay sai lầm loại I.</li><li>Nhà nghiên cứu không bác bỏ giả thuyết không khi giả thuyết không thực sự sai, hay sai lầm loại II.</li></ul>
+<p>Trong kiểm định giả thuyết, xác suất tối đa cho phép mắc sai lầm loại I được gọi là mức ý nghĩa, ký hiệu bằng chữ cái Hy Lạp alpha, αα. Từ quan điểm thực tế, mức ý nghĩa là giá trị xác suất được sử dụng để xác định khi dữ liệu mẫu cho thấy bằng chứng đáng kể chống lại giả thuyết không. Mức ý nghĩa này thường được đặt thành một giá trị nhỏ, điều này cho thấy nhà nghiên cứu muốn xác suất bác bỏ một giả thuyết không đúng là nhỏ. Các giá trị điển hình của mức ý nghĩa được sử dụng trong kiểm định giả thuyết như sau: α=0,01α=0,01, α=0,05α=0,05, hoặc α=0,10α=0,10.</p>
+<p>Khi giả thuyết không và giả thuyết đối đã được viết và mức ý nghĩa đã được chọn, bước tiếp theo là nhà nghiên cứu thu thập dữ liệu mẫu liên quan từ quần thể đang nghiên cứu. Điều quan trọng là một mẫu ngẫu nhiên đại diện được chọn, như đã thảo luận trong Xử lý các tập dữ liệu lớn. Sau khi dữ liệu mẫu được thu thập, hai tính toán được thực hiện: thống kê kiểm định và giá trị p.</p>
+<p>Thống kê kiểm định là một giá trị số được sử dụng để đánh giá sức mạnh của bằng chứng chống lại một giả thuyết không và được tính từ dữ liệu mẫu được sử dụng trong kiểm định giả thuyết. Như đã lưu ý trong Ước lượng tham số bằng khoảng tin cậy, thống kê mẫu là một giá trị số được tính từ một mẫu quan sát rút ra từ một quần thể lớn hơn như trung bình mẫu hoặc tỷ lệ mẫu. Thống kê mẫu được chuyển đổi thành thống kê kiểm định đã chuẩn hóa như điểm z hoặc điểm t dựa trên giả định rằng giả thuyết không đúng.</p>
+<p>Khi thống kê kiểm định đã được xác định, một xác suất, hay giá trị p, được tạo ra. Giá trị p là xác suất thu được một thống kê mẫu có giá trị cực đoan như (hoặc cực đoan hơn) giá trị được xác định bởi dữ liệu mẫu dưới giả định rằng giả thuyết không đúng. Để tính giá trị p, chúng ta sẽ tìm diện tích dưới phân phối xác suất liên quan, chẳng hạn như tìm diện tích dưới đường cong phân phối chuẩn hoặc diện tích dưới đường cong phân phối t. Vì giá trị p là một xác suất, bất kỳ giá trị p nào cũng phải luôn là một giá trị số nằm trong khoảng từ 0 đến 1 bao gồm cả hai đầu.</p>
+<p>Khi tính giá trị p là diện tích dưới đường cong phân phối xác suất, diện tích tương ứng sẽ được xác định bằng vị trí dưới đường cong, ủng hộ việc bác bỏ giả thuyết không như sau:</p>
+<ul><li>Nếu giả thuyết đối chứa ký hiệu “nhỏ hơn”, kiểm định giả thuyết được gọi là kiểm định “đuôi trái” và giá trị p sẽ được tính là diện tích bên trái của thống kê kiểm định.</li><li>Nếu giả thuyết đối chứa ký hiệu “lớn hơn”, kiểm định giả thuyết được gọi là kiểm định “đuôi phải” và giá trị p sẽ được tính là diện tích bên phải của thống kê kiểm định.</li><li>Nếu giả thuyết đối chứa ký hiệu “không bằng”, kiểm định giả thuyết được gọi là kiểm định “hai đuôi” và giá trị p sẽ được tính là tổng diện tích bên trái của thống kê kiểm định âm và diện tích bên phải của thống kê kiểm định dương.</li></ul>
+<p>Giá trị p càng nhỏ, dữ liệu mẫu càng lệch khỏi giả thuyết không, và đây càng là bằng chứng cho thấy giả thuyết không nên bị bác bỏ.</p>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa và áp dụng quy tắc sau:</p>
+<ul><li>Nếu giá trị p ≤≤ mức ý nghĩa, thì quyết định là “bác bỏ giả thuyết không.”</li><li>Nếu giá trị p &gt;&gt; mức ý nghĩa, thì quyết định là “không bác bỏ giả thuyết không.”</li></ul>
+<p>Hãy nhớ rằng đây là hai quyết định có thể có duy nhất mà nhà nghiên cứu có thể suy ra khi tiến hành kiểm định giả thuyết.</p>
+<p>Thường thì, chúng ta muốn dịch các quyết định này thành một kết luận dễ diễn giải hơn cho người không có nền tảng thống kê. Ví dụ, quyết định “không bác bỏ giả thuyết không” có thể khó diễn giải đối với những người không quen thuộc với thuật ngữ kiểm định giả thuyết. Các quyết định này có thể được dịch thành các tuyên bố kết luận như trình bày trong Bảng 4.8.</p>
+<table><tr><td></td><td>Chọn quyết định từ kiểm định giả thuyết:</td><td>Tuyên bố nằm trong giả thuyết không hay giả thuyết đối?</td><td>Sau đó, sử dụng tuyên bố kết luận này:</td></tr><tr><td>Hàng 1</td><td>Bác bỏ giả thuyết không</td><td>Tuyên bố là giả thuyết không</td><td>Có đủ bằng chứng để bác bỏ tuyên bố.</td></tr><tr><td>Hàng 2</td><td>Bác bỏ giả thuyết không</td><td>Tuyên bố là giả thuyết đối</td><td>Có đủ bằng chứng để ủng hộ tuyên bố.</td></tr><tr><td>Hàng 3</td><td>Không bác bỏ giả thuyết không</td><td>Tuyên bố là giả thuyết không</td><td>Không có đủ bằng chứng để bác bỏ tuyên bố.</td></tr><tr><td>Hàng 4</td><td>Không bác bỏ giả thuyết không</td><td>Tuyên bố là giả thuyết đối</td><td>Không có đủ bằng chứng để ủng hộ tuyên bố.</td></tr></table>
+<h4>Kiểm định các tuyên bố cho trung bình khi độ lệch chuẩn quần thể đã biết</h4>
+<p>Hãy nhớ lại rằng trong thảo luận về khoảng tin cậy, chúng ta đã xem xét khoảng tin cậy cho trung bình quần thể khi độ lệch chuẩn quần thể đã biết (phân phối chuẩn được sử dụng) hoặc khi độ lệch chuẩn quần thể chưa biết (phân phối t được sử dụng). Chúng ta tuân theo quy trình tương tự khi tiến hành kiểm định giả thuyết.</p>
+<p>Trong mục này, chúng ta thảo luận kiểm định giả thuyết cho trung bình khi độ lệch chuẩn quần thể đã biết. Mặc dù độ lệch chuẩn quần thể thường chưa biết, trong một số trường hợp một ước lượng hợp lý cho độ lệch chuẩn quần thể có thể thu được từ các nghiên cứu trước đây hoặc dữ liệu lịch sử.</p>
+<p>Đây là các yêu cầu để sử dụng quy trình này:</p>
+<ul><li>Một mẫu ngẫu nhiên được chọn từ quần thể.</li><li>Kích thước mẫu ít nhất là 30, hoặc quần thể cơ bản được biết là tuân theo phân phối chuẩn.</li><li>Độ lệch chuẩn quần thể (σσ) đã biết.</li></ul>
+<p>Khi các yêu cầu này được đáp ứng, phân phối chuẩn được sử dụng làm cơ sở để tiến hành kiểm định giả thuyết.</p>
+<p>Đối với quy trình này, thống kê kiểm định sẽ là điểm z và thống kê kiểm định đã chuẩn hóa được tính như sau:</p>
+<p>Trong đó: x–x– là trung bình mẫu. µµ là giá trị giả thuyết của trung bình quần thể, xuất phát từ giả thuyết không. σσ là độ lệch chuẩn quần thể. nn là kích thước mẫu.</p>
+<p>Ví dụ 4.13 cung cấp một ví dụ từng bước để minh họa quá trình kiểm định giả thuyết.</p>
+<h3>Ví dụ 4.13</h3>
+<h4>Bài toán</h4>
+<p>Một mẫu ngẫu nhiên gồm 100 sinh viên đại học cho thấy sinh viên dành trung bình 14,4 giờ mỗi tuần cho mạng xã hội. Sử dụng dữ liệu mẫu này để kiểm định tuyên bố rằng sinh viên đại học dành ít nhất 15 giờ mỗi tuần cho mạng xã hội. Sử dụng mức ý nghĩa 0,05 và giả sử độ lệch chuẩn quần thể là 3,25 giờ.</p>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên trong quy trình kiểm định giả thuyết là viết giả thuyết không và giả thuyết đối dựa trên tuyên bố. Lưu ý rằng tuyên bố liên quan đến cụm từ “ít nhất”, dịch thành ký hiệu lớn hơn hoặc bằng. Ký hiệu lớn hơn hoặc bằng phải được sử dụng trong giả thuyết không. Phần bổ sung của lớn hơn hoặc bằng là ký hiệu nhỏ hơn, sẽ được sử dụng trong giả thuyết đối. Tuyên bố đề cập đến thời gian trung bình quần thể mà sinh viên đại học dành cho mạng xã hội, vì vậy ký hiệu µµ sẽ được sử dụng. Tuyên bố tương ứng với giả thuyết không.</p>
+<p>Lưu ý rằng cách thiết lập này sẽ tương ứng với Thiết lập C từ Bảng 4.6. Do đó cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<p>Vì độ lệch chuẩn quần thể đã biết trong ví dụ này, phân phối chuẩn sẽ được sử dụng để tiến hành kiểm định giả thuyết.</p>
+<p>Tiếp theo, tính thống kê kiểm định đã chuẩn hóa:</p>
+<p>Lưu ý rằng vì giả thuyết đối chứa ký hiệu “nhỏ hơn”, kiểm định giả thuyết được gọi là kiểm định “đuôi trái” và giá trị p sẽ được tính là diện tích bên trái của thống kê kiểm định. Diện tích dưới đường cong chuẩn tắc bên trái của điểm z -1,846-1,846 là khoảng 0,0324. Do đó, giá trị p cho kiểm định giả thuyết này là 0,0324.</p>
+<p>Diện tích dưới đường cong chuẩn tắc có thể được tìm bằng phần mềm như Excel, Python hoặc R.</p>
+<p>Ví dụ, trong Python, diện tích dưới đường cong chuẩn bên trái của điểm z -1,846-1,846 có thể thu được bằng hàm norm.cdf().</p>
+<p>Cú pháp sử dụng hàm này là norm.cdf(x, mean, standard_deviation)</p>
+<p>Trong đó: x là phép đo quan tâm — trong trường hợp này, đây sẽ là thống kê kiểm định -1,846-1,846. mean là trung bình của phân phối chuẩn tắc, bằng 0. standard_deviation là độ lệch chuẩn của phân phối chuẩn tắc, bằng 1.</p>
+<p>Đây là mã Python để tính giá trị p cho ví dụ này:</p>
+<h3>Mã Python</h3>
+<pre>    # from scipy.stats import norm
+    from scipy.stats import norm
+    
+    # define parameters x, mean and standard_deviation:
+    x = -1.846
+    mean = 0
+    standard_deviation = 1
+    # use norm.cdf function to calculate normal probability - note this is the area to the left of the x-value
+    # subtract this result from 1 to obtain area to the right of the x-value
+    # use round function to round answer to 4 decimal places
+    round (norm.cdf(x, mean, standard_deviation), 4)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0.0324</pre>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa. Trong ví dụ này, giá trị p là 0,032 và mức ý nghĩa là 0,05: vì giá trị p ≤≤ mức ý nghĩa, nên quyết định là “bác bỏ giả thuyết không.”</p>
+<p>Kết luận: Quyết định là bác bỏ giả thuyết không; tuyên bố tương ứng với giả thuyết không. Kịch bản này tương ứng với Hàng 1 trong Bảng 4.8, có nghĩa là “có đủ bằng chứng để bác bỏ tuyên bố” rằng sinh viên đại học dành ít nhất 15 giờ mỗi tuần cho mạng xã hội.</p>
+<h4>Kiểm định các tuyên bố cho trung bình khi độ lệch chuẩn quần thể chưa biết</h4>
+<p>Trong mục này, chúng ta thảo luận kiểm định giả thuyết một mẫu cho trung bình khi độ lệch chuẩn quần thể chưa biết. Đây là một ứng dụng phổ biến hơn của kiểm định giả thuyết cho trung bình ở chỗ độ lệch chuẩn quần thể thường chưa biết; tuy nhiên, độ lệch chuẩn mẫu có thể được tính dựa trên dữ liệu mẫu.</p>
+<p>Đây là các yêu cầu để sử dụng quy trình này:</p>
+<ul><li>Một mẫu ngẫu nhiên được chọn từ quần thể.</li><li>Kích thước mẫu ít nhất là 30, hoặc quần thể cơ bản được biết là tuân theo phân phối chuẩn.</li><li>Độ lệch chuẩn quần thể (σσ) chưa biết; độ lệch chuẩn mẫu (ss) đã biết.</li></ul>
+<p>Khi các yêu cầu này được đáp ứng, phân phối t được sử dụng làm cơ sở để tiến hành kiểm định giả thuyết.</p>
+<p>Đối với quy trình này, thống kê kiểm định sẽ là điểm t và thống kê kiểm định đã chuẩn hóa được tính như sau:</p>
+<p>Trong đó: x–x– là trung bình mẫu. µµ là giá trị giả thuyết của trung bình quần thể, xuất phát từ giả thuyết không. ss là độ lệch chuẩn mẫu. nn là kích thước mẫu.</p>
+<p>Ví dụ 4.14 cung cấp một ví dụ từng bước để minh họa quá trình này.</p>
+<h3>Ví dụ 4.14</h3>
+<h4>Bài toán</h4>
+<p>Một nhà sản xuất điện thoại thông minh tuyên bố rằng thời lượng pin trung bình của mẫu điện thoại thông minh mới nhất của họ là 25 giờ. Một nhóm người tiêu dùng quyết định kiểm định giả thuyết này và thu thập một mẫu gồm 50 điện thoại thông minh và xác định rằng thời lượng pin trung bình của mẫu là 24,1 giờ với độ lệch chuẩn mẫu là 4,1 giờ. Sử dụng dữ liệu mẫu này để kiểm định tuyên bố của nhà sản xuất điện thoại thông minh. Sử dụng mức ý nghĩa 0,10 cho phân tích này.</p>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên trong quy trình kiểm định giả thuyết là viết giả thuyết không và giả thuyết đối dựa trên tuyên bố. Lưu ý rằng tuyên bố liên quan đến cụm từ “là 25 giờ”, trong đó “là” sẽ dịch thành ký hiệu bằng. Ký hiệu bằng phải được sử dụng trong giả thuyết không. Phần bổ sung của ký hiệu “bằng” là ký hiệu “không bằng”, sẽ được sử dụng trong giả thuyết đối. Tuyên bố đề cập đến thời lượng pin trung bình quần thể của điện thoại thông minh, vì vậy ký hiệu µµ sẽ được sử dụng. Tuyên bố tương ứng với giả thuyết không. Lưu ý rằng cách thiết lập này sẽ tương ứng với Thiết lập A từ Bảng 4.6. Do đó cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<p>Vì độ lệch chuẩn quần thể chưa biết trong ví dụ này, phân phối t sẽ được sử dụng để tiến hành kiểm định giả thuyết.</p>
+<p>Tiếp theo, tính thống kê kiểm định đã chuẩn hóa như sau:</p>
+<p>Lưu ý rằng vì giả thuyết đối chứa ký hiệu “không bằng”, kiểm định giả thuyết được gọi là kiểm định “hai đuôi” và giá trị p sẽ được tính là diện tích bên trái của thống kê kiểm định âm cộng với diện tích bên phải của thống kê kiểm định dương. Diện tích dưới đường cong phân phối t bên trái của điểm t -1,552-1,552 là khoảng 0,0635 (sử dụng bậc tự do df=49df=49). Diện tích dưới đường cong phân phối t bên phải của điểm t 1,552 là khoảng 0,0635. Do đó, giá trị p cho kiểm định giả thuyết này là tổng các diện tích, bằng 0,127.</p>
+<p>Diện tích dưới đường cong phân phối t có thể được tìm bằng phần mềm.</p>
+<p>Ví dụ, trong Python, diện tích dưới đường cong phân phối t bên trái của điểm t -1,552-1,552 có thể thu được bằng hàm t.cdf()</p>
+<p>Cú pháp sử dụng hàm này là t.cdf(x, df)</p>
+<p>Trong đó: x là phép đo quan tâm — trong trường hợp này, đây sẽ là thống kê kiểm định -1,846. df là bậc tự do.</p>
+<p>Đây là mã Python để tính giá trị p cho ví dụ này:</p>
+<h3>Mã Python</h3>
+<pre>    # from scipy.stats import t
+    from scipy.stats import t
+    
+    # define parameters test_statistic and degrees of freedom df
+    x = -1.552
+    df = 49
+    
+    # use t.cdf function to calculate area under t-distribution curve - note this is the area to the left of the x-value
+    # subtract this result from 1 to obtain area to the right of the x-value
+    # use round function to round answer to 4 decimal places
+    round (t.cdf(x, df=49), 4)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0.0635</pre>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa. Trong ví dụ này, giá trị p là 0,127 và mức ý nghĩa là 0,10: vì giá trị p &gt;&gt; mức ý nghĩa, nên quyết định là “không bác bỏ giả thuyết không.”</p>
+<p>Kết luận: Quyết định là không bác bỏ giả thuyết không; tuyên bố tương ứng với giả thuyết không. Kịch bản này tương ứng với Hàng 3 trong Bảng 4.8, có nghĩa là “không có đủ bằng chứng để bác bỏ tuyên bố” rằng thời lượng pin trung bình của mẫu điện thoại thông minh mới nhất của họ là 25 giờ.</p>
+<h4>Kiểm định các tuyên bố cho tỷ lệ</h4>
+<p>Trong mục này, chúng ta thảo luận kiểm định giả thuyết một mẫu cho tỷ lệ. Hãy nhớ lại rằng tỷ lệ mẫu đo “bao nhiêu trong tổng số”. Ví dụ, một nhà nghiên cứu y tế có thể quan tâm đến việc kiểm định tuyên bố rằng tỷ lệ bệnh nhân gặp tác dụng phụ từ một loại thuốc hạ huyết áp mới là ít hơn 4%.</p>
+<p>Đây là các yêu cầu để sử dụng quy trình này:</p>
+<ul><li>Một mẫu ngẫu nhiên được chọn từ quần thể.</li><li>Xác minh rằng xấp xỉ chuẩn cho phân phối nhị thức là phù hợp bằng cách đảm bảo cả np^np^ và n(1−p^)n(1−p^) đều ít nhất là 5.</li></ul>
+<p>Tỷ lệ mẫu p^p^ được tính là số lần thành công chia cho kích thước mẫu:</p>
+<p>Khi các yêu cầu này được đáp ứng, phân phối chuẩn được sử dụng làm cơ sở để tiến hành kiểm định giả thuyết.</p>
+<p>Đối với quy trình này, thống kê kiểm định sẽ là điểm z và thống kê kiểm định đã chuẩn hóa được tính như sau:</p>
+<p>Trong đó: p^p^ đại diện cho tỷ lệ mẫu. pp là giá trị giả thuyết của tỷ lệ quần thể, được lấy từ giả thuyết không. nn là kích thước mẫu.</p>
+<p>Đây là một ví dụ từng bước để minh họa quá trình kiểm định giả thuyết này.</p>
+<h3>Ví dụ 4.15</h3>
+<h4>Bài toán</h4>
+<p>Một giáo sư đại học tuyên bố rằng tỷ lệ sinh viên sử dụng các công cụ trí tuệ nhân tạo (AI) như một phần của bài tập khóa học của họ là ít hơn 45%. Để kiểm định tuyên bố, giáo sư chọn một mẫu gồm 200 sinh viên và khảo sát sinh viên để xác định xem họ có sử dụng công cụ AI như một phần của bài tập khóa học hay không. Kết quả từ khảo sát cho thấy 74 trong số 200 sinh viên sử dụng công cụ AI. Sử dụng dữ liệu mẫu này để kiểm định tuyên bố của giáo sư đại học. Sử dụng mức ý nghĩa 0,05 cho phân tích này.</p>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên trong quy trình kiểm định giả thuyết là viết giả thuyết không và giả thuyết đối dựa trên tuyên bố. Lưu ý rằng tuyên bố liên quan đến cụm từ “ít hơn”, sẽ dịch thành ký hiệu nhỏ hơn. Ký hiệu nhỏ hơn phải được sử dụng trong giả thuyết đối. Phần bổ sung của ký hiệu “nhỏ hơn” là ký hiệu “lớn hơn hoặc bằng”, sẽ được sử dụng trong giả thuyết không. Tuyên bố đề cập đến tỷ lệ quần thể sinh viên sử dụng công cụ AI, vì vậy ký hiệu p sẽ được sử dụng. Lưu ý rằng cách thiết lập này sẽ tương ứng với Thiết lập F từ Bảng 4.7. Do đó, cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<p>Tỷ lệ mẫu có thể được tính như sau:</p>
+<p>Xác minh rằng xấp xỉ chuẩn cho phân phối nhị thức là phù hợp bằng cách đảm bảo cả np^np^ và n(1−p^)n(1−p^) đều ít nhất là 5, trong đó p^p^ đại diện cho tỷ lệ mẫu.</p>
+<p>Đối với ví dụ này, np^=(200)0,37=74np^=(200)0,37=74, và n(1−p^)=(200)(1−0,37)=126n(1−p^)=(200)(1−0,37)=126. Cả hai kết quả này đều ít nhất là 5, điều này xác minh rằng xấp xỉ chuẩn cho phân phối nhị thức là phù hợp.</p>
+<p>Vì các yêu cầu cho kiểm định giả thuyết cho một tỷ lệ đã được đáp ứng, phân phối chuẩn sẽ được sử dụng để tiến hành kiểm định giả thuyết.</p>
+<p>Tiếp theo, tính thống kê kiểm định đã chuẩn hóa như sau:</p>
+<p>Lưu ý rằng vì giả thuyết đối chứa ký hiệu “không bằng”, kiểm định giả thuyết được gọi là kiểm định “đuôi trái” và giá trị p sẽ được tính là diện tích bên trái của thống kê kiểm định. Diện tích dưới đường cong chuẩn bên trái của điểm z -2,274-2,274 là khoảng 0,012. Do đó, giá trị p cho kiểm định giả thuyết này là 0,012.</p>
+<p>Đây là mã Python để tính giá trị p cho ví dụ này:</p>
+<h3>Mã Python</h3>
+<pre>    
+    # from scipy.stats import norm
+    from scipy.stats import norm
+    
+    # define parameters x, mean, and standard_deviation:
+    x = -2.274
+    mean = 0
+    standard_deviation = 1
+    # use norm.cdf function to calculate normal probability - note this is the area to the left of the x-value
+    # subtract this result from 1 to obtain area to the right of the x-value
+    # use round function to round answer to 3 decimal places
+    round (norm.cdf(x, mean, standard_deviation), 4)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0.0115</pre>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa. Trong ví dụ này, giá trị p là 0,012 và mức ý nghĩa là 0,05: vì giá trị p &lt;&lt; mức ý nghĩa, nên quyết định là “bác bỏ giả thuyết không.”</p>
+<p>Kết luận: Quyết định là bác bỏ giả thuyết không; tuyên bố tương ứng với giả thuyết đối. Kịch bản này tương ứng với Hàng 2 trong Bảng 4.8, có nghĩa là “có đủ bằng chứng để ủng hộ tuyên bố” rằng tỷ lệ sinh viên sử dụng các công cụ trí tuệ nhân tạo (AI) như một phần của bài tập khóa học của họ là ít hơn 45%.</p>
+<h3>Sử dụng Python để tiến hành kiểm định giả thuyết</h3>
+<p>Python cung cấp một số hàm để hỗ trợ kiểm định giả thuyết, vì ztest() có thể được sử dụng cho kiểm định giả thuyết cho trung bình khi độ lệch chuẩn quần thể đã biết và một hàm Python khác gọi là ttest_1samp() có thể được sử dụng cho kiểm định giả thuyết cho trung bình khi độ lệch chuẩn quần thể chưa biết. Xem ví dụ:</p>
+<h3>Ví dụ 4.16</h3>
+<h4>Bài toán</h4>
+<p>Một nhà nghiên cứu y tế muốn kiểm định tuyên bố rằng mức oxy trung bình cho nữ lớn hơn 75 mm Hg. Để kiểm định tuyên bố, một mẫu gồm 15 bệnh nhân nữ được chọn và các mức oxy sau được ghi lại:</p>
+<p>76, 75, 74, 81, 76, 77, 71, 74, 73, 79</p>
+<p>Sử dụng hàm ttest_1samp() trong Python để tiến hành kiểm định giả thuyết nhằm kiểm định tuyên bố. Giả sử mức ý nghĩa là 0,05.</p>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên trong quy trình kiểm định giả thuyết là viết giả thuyết không và giả thuyết đối dựa trên tuyên bố. Lưu ý rằng tuyên bố liên quan đến cụm từ “lớn hơn 75 mm Hg”, trong đó “lớn hơn” sẽ dịch thành ký hiệu lớn hơn. Ký hiệu lớn hơn phải được sử dụng trong giả thuyết đối. Phần bổ sung của ký hiệu “lớn hơn” là ký hiệu “nhỏ hơn hoặc bằng”, sẽ được sử dụng trong giả thuyết không. Tuyên bố đề cập đến mức oxy trung bình quần thể, vì vậy ký hiệu µµ sẽ được sử dụng. Tuyên bố tương ứng với giả thuyết đối. Lưu ý rằng cách thiết lập này sẽ tương ứng với Thiết lập B từ Bảng 4.6. Do đó cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<p>Vì độ lệch chuẩn quần thể chưa biết trong ví dụ này, phân phối t sẽ được sử dụng để tiến hành kiểm định giả thuyết.</p>
+<p>Để sử dụng hàm ttest_1samp() trong Python, cú pháp như sau: Ttest_1samp(data_array, null_hypothesis_mean)</p>
+<p>Hàm sau đó sẽ trả về giá trị của thống kê kiểm định và giá trị p hai đuôi.</p>
+<p>Trong ví dụ này chúng ta quan tâm đến giá trị p đuôi phải, vì vậy chương trình Python sẽ tính một nửa giá trị p được trả về bởi hàm.</p>
+<p>Đây là mã Python cho ví dụ này:</p>
+<h3>Mã Python</h3>
+<pre>    import scipy.stats as stats
+    import numpy as np
+    
+    # Enter data array
+    oxygen_level = np.array([76, 75, 74, 81, 76, 77, 71, 74, 73, 79])
+    
+    # Hypothesized population mean
+    null_hypothesis_mean = 75
+    
+    # Perform one-sample t-test
+    test_stat, two_tailed_p_value = stats.ttest_1samp(oxygen_level, null_hypothesis_mean)
+    
+    # Obtain the one tailed p-value
+    one_tailed_p_value = two_tailed_p_value / 2
+    
+    # print out test statistic and p-value and round to 3 decimal places
+    print(&quot;Test Statistic = &quot;, test_stat)
+    print(&quot;p-value = &quot;, one_tailed_p_value)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Test Statistic = 0.6512171447631733p-value = 0.2655900985964262</pre>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa. Trong ví dụ này, giá trị p là 0,266 và mức ý nghĩa là 0,05: vì giá trị p &gt;&gt; mức ý nghĩa, quyết định là “không bác bỏ giả thuyết không.”</p>
+<p>Kết luận: Quyết định là không bác bỏ giả thuyết không; tuyên bố tương ứng với giả thuyết đối. Kịch bản này tương ứng với Hàng 4 trong Bảng 4.8, có nghĩa là “không có đủ bằng chứng để ủng hộ tuyên bố” rằng mức oxy trung bình cho bệnh nhân nữ lớn hơn 75 mm Hg.</p>
+<h3>Kiểm định giả thuyết cho hai mẫu</h3>
+<p>Trong mục trước, chúng ta đã xem xét các phương pháp tiến hành kiểm định giả thuyết cho một mẫu. Các nhà nghiên cứu và nhà khoa học dữ liệu cũng thường quan tâm đến việc tiến hành kiểm định giả thuyết cho hai mẫu. Một nhà nghiên cứu có thể muốn so sánh hai trung bình hoặc hai tỷ lệ để xác định xem hai nhóm có khác nhau đáng kể với nhau hay không. Ví dụ, một nhà nghiên cứu y tế có thể quan tâm đến việc so sánh huyết áp trung bình giữa hai nhóm cá nhân: một nhóm đang dùng thuốc hạ huyết áp và một nhóm khác đang dùng giả dược. Một nhà nghiên cứu chính phủ có thể quan tâm đến việc so sánh tỷ lệ người hút thuốc cho người trưởng thành nam so với nữ.</p>
+<p>Quy trình kiểm định giả thuyết chung tương tự sẽ được sử dụng cho hai mẫu, nhưng cách thiết lập giả thuyết không và giả thuyết đối sẽ được cấu trúc để phản ánh việc so sánh hai trung bình hoặc hai tỷ lệ.</p>
+<p>Để nhắc lại, phương pháp kiểm định giả thuyết chung được giới thiệu trong mục trước bao gồm các bước sau:</p>
+<ul><li>Thiết lập một giả thuyết không và một giả thuyết đối dựa trên tuyên bố.</li><li>Thu thập dữ liệu mẫu liên quan để điều tra tuyên bố.</li><li>Xác định phân phối chính xác cần sử dụng để phân tích kiểm định giả thuyết (ví dụ: phân phối chuẩn hoặc phân phối t).</li><li>Phân tích dữ liệu mẫu để xác định xem dữ liệu mẫu có nhất quán với giả thuyết không hay không. Điều này sẽ liên quan đến các tính toán thống kê liên quan đến thống kê kiểm định và giá trị p, được thảo luận tiếp theo.</li><li>Nếu dữ liệu mẫu không nhất quán với giả thuyết không, thì quyết định là “bác bỏ giả thuyết không.” Nếu dữ liệu mẫu nhất quán với giả thuyết không, thì quyết định là “không bác bỏ giả thuyết không.”</li></ul>
+<p>Như đã thảo luận cho kiểm định giả thuyết một mẫu, khi viết giả thuyết không và giả thuyết đối, hãy bắt đầu bằng cách dịch tuyên bố thành một tuyên bố toán học liên quan đến các tham số quần thể chưa biết. Tuyên bố có thể tương ứng với giả thuyết không hoặc giả thuyết đối. Sau đó viết phần bổ sung của tuyên bố này để viết giả thuyết kia. Sự khác biệt bây giờ so với mục trước là các giả thuyết sẽ so sánh hai trung bình hoặc hai tỷ lệ thay vì chỉ một trung bình hoặc một tỷ lệ.</p>
+<p>Khi dịch các tuyên bố về trung bình quần thể, sử dụng các ký hiệu µ1µ1 và µ2µ2 như một phần của giả thuyết không và giả thuyết đối để đại diện cho hai trung bình quần thể chưa biết. Khi dịch các tuyên bố về tỷ lệ quần thể, sử dụng các ký hiệu p1 và p2 như một phần của giả thuyết không và giả thuyết đối để đại diện cho hai tỷ lệ quần thể chưa biết. Tham khảo Bảng 4.9 và Bảng 4.10 cho các cách thiết lập khác nhau để xây dựng giả thuyết không và giả thuyết đối cho kiểm định giả thuyết hai mẫu.</p>
+<table><tr><td>Thiết lập A</td><td>Thiết lập B</td><td>Thiết lập C</td></tr><tr><td>H0:μ1=μ2Ha:μ1≠μ2H0:μ1=μ2Ha:μ1≠μ2</td><td>H0:µ1≤µ2Ha:µ1&gt;µ2H0:µ1≤µ2Ha:µ1&gt;µ2</td><td>H0:µ1≥µ2Ha:µ1&lt;µ2H0:µ1≥µ2Ha:µ1&lt;µ2</td></tr></table>
+<table><tr><td>Thiết lập D</td><td>Thiết lập E</td><td>Thiết lập F</td></tr><tr><td>H0:p1=p2Ha:p1≠p2H0:p1=p2Ha:p1≠p2</td><td>H0:p1≤p2Ha:p1&gt;p2H0:p1≤p2Ha:p1&gt;p2</td><td>H0:p1≥p2Ha:p1&lt;p2H0:p1≥p2Ha:p1&lt;p2</td></tr></table>
+<h3>So sánh hai trung bình</h3>
+<p>Trong mục này, chúng ta thảo luận kiểm định giả thuyết hai mẫu cho trung bình khi độ lệch chuẩn quần thể chưa biết. Thông thường, trong các ứng dụng thực tế, độ lệch chuẩn quần thể chưa biết, vì vậy phương pháp này có sức hấp dẫn thực tế đáng kể.</p>
+<p>Một cân nhắc khác khi tiến hành kiểm định giả thuyết cho hai mẫu là xác định xem hai mẫu phụ thuộc hay độc lập. Hai mẫu được coi là mẫu độc lập khi các giá trị mẫu từ một quần thể không liên quan đến các giá trị mẫu lấy từ quần thể thứ hai. Nói cách khác, không có mối quan hệ ghép cặp hoặc khớp nối cố hữu giữa hai mẫu. Hai mẫu được coi là mẫu phụ thuộc nếu các mẫu từ một quần thể có thể được ghép cặp hoặc khớp nối với các mẫu lấy từ quần thể thứ hai. Mẫu phụ thuộc đôi khi cũng được gọi là mẫu ghép cặp.</p>
+<p>Ví dụ, nếu một nhà nghiên cứu thu thập dữ liệu về tuổi cho một mẫu ngẫu nhiên gồm 15 nam giới và một mẫu ngẫu nhiên gồm 15 phụ nữ, sẽ không có mối quan hệ cố hữu giữa hai mẫu này, và vì vậy các mẫu này được coi là mẫu độc lập.</p>
+<p>Mặt khác, giả sử một nhà nghiên cứu thu thập dữ liệu về tuổi của một mẫu ngẫu nhiên gồm 15 người trưởng thành và cũng thu thập dữ liệu về tuổi của (15) vợ/chồng/bạn đời tương ứng của những người trưởng thành đó; những mẫu này sẽ được coi là mẫu phụ thuộc ở chỗ có sự ghép cặp cố hữu của các bạn đời sống chung.</p>
+<h3>Ví dụ 4.17</h3>
+<h4>Bài toán</h4>
+<p>Xác định xem các mẫu sau là mẫu phụ thuộc hay độc lập:</p>
+<p>Mẫu số 1: Điểm thi thống kê của 40 nữ sinh viên đại học</p>
+<p>Mẫu số 2: Điểm thi thống kê của 35 nam sinh viên đại học</p>
+<h4>Lời giải</h4>
+<p>Hai mẫu này độc lập vì không có sự khớp nối cố hữu giữa các nữ sinh viên từ Mẫu số 1 và các nam sinh viên từ Mẫu số 2; không thể phân tích bất kỳ mẫu nào trong hai mẫu dưới dạng mẫu phụ thuộc, hay ghép cặp.</p>
+<h3>Ví dụ 4.18</h3>
+<h4>Bài toán</h4>
+<p>Xác định xem các mẫu sau là mẫu phụ thuộc hay độc lập:</p>
+<p>Mẫu số 1: Số đo huyết áp trên một mẫu gồm 50 bệnh nhân trong một thử nghiệm lâm sàng trước khi dùng bất kỳ loại thuốc nào. Mẫu số 2: Số đo huyết áp trên cùng một nhóm gồm 50 bệnh nhân sau khi dùng thuốc hạ huyết áp.</p>
+<h4>Lời giải</h4>
+<p>Hai mẫu này phụ thuộc. Các mẫu có thể được ghép cặp dưới dạng số đo huyết áp trước/sau cho cùng một bệnh nhân.</p>
+<p>Đây là các yêu cầu để sử dụng quy trình này:</p>
+<ul><li>Các mẫu ngẫu nhiên và độc lập.</li><li>Đối với mỗi mẫu, kích thước mẫu đều ít nhất là 30, hoặc các quần thể cơ bản được biết là tuân theo phân phối chuẩn.</li><li>Độ lệch chuẩn quần thể (σσ) chưa biết; độ lệch chuẩn mẫu (ss) đã biết.</li></ul>
+<p>Khi các yêu cầu này được đáp ứng, phân phối t được sử dụng làm cơ sở để tiến hành kiểm định giả thuyết.</p>
+<p>Trong thảo luận này, chúng ta giả định rằng phương sai quần thể không bằng nhau, điều này dẫn đến công thức sau cho thống kê kiểm định.</p>
+<p>Đối với quy trình này, thống kê kiểm định sẽ là điểm t và thống kê kiểm định đã chuẩn hóa được tính như sau:</p>
+<p>Trong đó:</p>
+<p>x–1x–1, x–2x–2 là các trung bình mẫu.</p>
+<p>µ1µ1, µ2µ2 là các giá trị giả thuyết của trung bình quần thể.</p>
+<p>s1,sss1,ss là các độ lệch chuẩn mẫu.</p>
+<p>n1,n2n1,n2 là các kích thước mẫu.</p>
+<p>Lưu ý: Đối với phân phối t, bậc tự do sẽ là giá trị nhỏ hơn trong n1−1n1−1 và n2−1n2−1.</p>
+<p>Ví dụ 4.19 minh họa quá trình kiểm định giả thuyết này.</p>
+<h3>Ví dụ 4.19</h3>
+<h4>Bài toán</h4>
+<p>Một kỹ sư phần mềm tại một công ty truyền thông tuyên bố rằng lương trung bình của các nữ kỹ sư ít hơn lương của các nam kỹ sư. Để kiểm định tuyên bố, một quản trị viên nhân sự chọn một mẫu ngẫu nhiên gồm 45 nữ kỹ sư và 50 nam kỹ sư và thu thập dữ liệu thống kê như trình bày trong Bảng 4.11. (Số tiền đô la tính theo nghìn đô la.)</p>
+<table><tr><td></td><td>Nữ kỹ sư</td><td>Nam kỹ sư</td></tr><tr><td>Trung bình mẫu</td><td>x–1=72700x–1=72700</td><td>x–2=76900x–2=76900</td></tr><tr><td>Độ lệch chuẩn mẫu</td><td>s1=9800s1=9800</td><td>s2=10700s2=10700</td></tr><tr><td>Kích thước mẫu</td><td>n1=45n1=45</td><td>n2=50n2=50</td></tr></table>
+<p>Sử dụng dữ liệu mẫu này để kiểm định tuyên bố của kỹ sư phần mềm. Sử dụng mức ý nghĩa 0,05 cho phân tích này.</p>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên trong quy trình kiểm định giả thuyết là viết giả thuyết không và giả thuyết đối dựa trên tuyên bố. Lưu ý rằng tuyên bố đề cập đến “lương trung bình của các nữ kỹ sư ít hơn lương của các nam kỹ sư, trong đó “ít hơn” sẽ dịch thành ký hiệu nhỏ hơn. Ký hiệu nhỏ hơn phải được sử dụng trong giả thuyết đối. Phần bổ sung của ký hiệu “nhỏ hơn” là ký hiệu “lớn hơn hoặc bằng”, sẽ được sử dụng trong giả thuyết không. Đặt µ1µ1 đại diện cho lương trung bình quần thể cho nữ kỹ sư và đặt µ2µ2 đại diện cho lương trung bình quần thể cho nam kỹ sư. Giả thuyết không có thể được coi là đại diện cho việc chúng ta kỳ vọng “không có sự khác biệt” giữa lương của nữ và nam kỹ sư. Lưu ý rằng cách thiết lập này sẽ tương ứng với Thiết lập C từ Bảng 4.9. Tuyên bố tương ứng với giả thuyết đối. Do đó, cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<p>Vì độ lệch chuẩn quần thể chưa biết trong ví dụ này, phân phối t sẽ được sử dụng để tiến hành kiểm định giả thuyết.</p>
+<p>Tiếp theo, tính thống kê kiểm định đã chuẩn hóa như sau:</p>
+<p>Lưu ý rằng vì giả thuyết đối chứa ký hiệu “nhỏ hơn”, kiểm định giả thuyết được gọi là kiểm định “đuôi trái” và giá trị p sẽ được tính là diện tích dưới đường cong phân phối t bên trái của thống kê kiểm định. Diện tích dưới đường cong phân phối t bên trái của điểm t -1,997-1,997 (sử dụng bậc tự do df=44df=44) là khoảng 0,025. Do đó, giá trị p cho kiểm định giả thuyết này là 0,025.</p>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa. Trong ví dụ này, giá trị p là 0,025 và mức ý nghĩa là 0,04: vì giá trị p &lt;&lt; mức ý nghĩa, nên quyết định là “bác bỏ giả thuyết không.”</p>
+<p>Kết luận: Quyết định là bác bỏ giả thuyết không; tuyên bố tương ứng với giả thuyết đối. Kịch bản này tương ứng với Hàng 2 trong Bảng 4.8, và do đó “có đủ bằng chứng để ủng hộ tuyên bố” rằng lương trung bình của các nữ kỹ sư ít hơn lương của các nam kỹ sư.</p>
+<p>Bài toán này cũng có thể được giải bằng hàm Python gọi là ttest_ind_from_stats().</p>
+<p>Cũng có một hàm Python để thực hiện kiểm định t hai mẫu với dữ liệu thô cho hai nhóm, và hàm Python này là ttest_ind().</p>
+<p>Đối với hàm ttest_ind_from_stats(), cú pháp như sau:</p>
+<h3>Mã Python</h3>
+<pre>    stats.ttest_ind_from_stats(sample_mean1, sample_standard_deviation1, sample_size1, sample_mean2, sample_standard_deviation2, sample_size2)
+    </pre>
+<p>Đây là mã Python có thể được sử dụng để giải Ví dụ 4.19. Lưu ý rằng hàm này trả về giá trị p hai đuôi. Vì Ví dụ 4.19 liên quan đến kiểm định đuôi trái, giá trị p mong muốn là một nửa giá trị p hai đuôi.</p>
+<h3>Mã Python</h3>
+<pre>    import scipy.stats as stats
+    import numpy as np
+     
+    #Example 4.19 - Two Sample t-test given sample means, sample standard deviations
+    
+    sample_mean1 = 72700
+    sample_standard_deviation1 = 9800
+    sample_size1 = 45
+    
+    sample_mean2 = 76900
+    sample_standard_deviation2 = 10700
+    sample_size2 = 50
+    
+    test_statistic, two_tailed_p_value = stats.ttest_ind_from_stats(sample_mean1, sample_standard_deviation1, sample_size1, sample_mean2, sample_standard_deviation2, sample_size2)
+    
+    left_tailed_p_value = two_tailed_p_value / 2
+    
+    print(&quot;test statistic = &quot;, &quot;%.3f&quot; % test_statistic)
+    print(&quot;p-value = &quot;, &quot;%.3f&quot; % left_tailed_p_value)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>test statistic = -1.988p-value = 0.025</pre>
+<h3>So sánh dữ liệu cặp ghép đôi</h3>
+<p>Kiểm định giả thuyết cho hai mẫu đã thảo luận kiểm định giả thuyết cho hai mẫu độc lập. Trong mục này, chúng ta chuyển sự chú ý sang kiểm định giả thuyết cho mẫu phụ thuộc, thường được gọi là cặp ghép đôi, mẫu ghép cặp hoặc dữ liệu ghép cặp.</p>
+<p>Hãy nhớ lại rằng hai mẫu được coi là phụ thuộc nếu các mẫu từ một quần thể có thể được ghép cặp, hoặc khớp nối, với các mẫu lấy từ quần thể thứ hai.</p>
+<p>Phương pháp phân tích này thường được sử dụng để phân tích dữ liệu trước/sau để xác định xem có sự thay đổi đáng kể đã xảy ra hay không. Trong một thử nghiệm lâm sàng, một nhà nghiên cứu y tế có thể quan tâm đến việc so sánh số đo huyết áp trước và sau trên một bệnh nhân để đánh giá hiệu quả của thuốc hạ huyết áp. Hoặc một nhà tuyển dụng có thể so sánh điểm thi an toàn cho một mẫu nhân viên trước và sau khi nhân viên đã tham gia một khóa học về quy trình và thực hành an toàn. Một phụ huynh có thể muốn so sánh điểm SAT trước/sau cho học sinh đã tham gia khóa học luyện thi SAT. Loại phân tích này có thể giúp đánh giá hiệu quả và giá trị của việc đào tạo như vậy.</p>
+<p>Khi tiến hành kiểm định giả thuyết cho dữ liệu ghép cặp như dữ liệu trước/sau, một bước then chốt sẽ là tính “hiệu số” cho mỗi cặp giá trị dữ liệu, như sau:</p>
+<p>Lưu ý rằng khi tính các hiệu số này, kết quả có thể là giá trị dương hoặc âm.</p>
+<p>Đây là các yêu cầu để sử dụng quy trình này:</p>
+<ul><li>Các mẫu ngẫu nhiên và phụ thuộc (tức là dữ liệu ghép cặp).</li><li>Các quần thể có phân phối chuẩn hoặc số cặp dữ liệu ít nhất là 30.</li></ul>
+<p>Khi các yêu cầu này được đáp ứng, phân phối t được sử dụng làm cơ sở để tiến hành kiểm định giả thuyết.</p>
+<p>Thống kê kiểm định sẽ là trung bình của các hiệu số trên các cặp dữ liệu (ký hiệu là d–d–), trong đó:</p>
+<p>Đối với quy trình này, thống kê kiểm định đã chuẩn hóa được tính như sau:</p>
+<p>Trong đó:</p>
+<p>d–d– là trung bình của các hiệu số giữa dữ liệu ghép cặp.</p>
+<p>µdµd là trung bình quần thể giả thuyết của các hiệu số.</p>
+<p>sdsd là độ lệch chuẩn của các hiệu số giữa dữ liệu ghép cặp.</p>
+<p>nn là số cặp dữ liệu.</p>
+<p>Lưu ý: Đối với phân phối t, bậc tự do sẽ là n−1n−1, trong đó nn là số cặp dữ liệu.</p>
+<p>Cách thiết lập giả thuyết không và giả thuyết đối sẽ tuân theo một trong các cách thiết lập trình bày trong Bảng 4.12:</p>
+<table><tr><td>Thiết lập A</td><td>Thiết lập B</td><td>Thiết lập C</td></tr><tr><td>H0:μd=kHa:μd≠kH0:μd=kHa:μd≠k</td><td>H0:µd≤kHa:µd&gt;kH0:µd≤kHa:µd&gt;k</td><td>H0:µd≥kHa:µd&lt;kH0:µd≥kHa:µd&lt;k</td></tr></table>
+<p>Ví dụ 4.20 minh họa quá trình kiểm định giả thuyết này.</p>
+<h3>Ví dụ 4.20</h3>
+<h4>Bài toán</h4>
+<p>Một công ty dược phẩm đang thử nghiệm một loại thuốc hạ cholesterol trong một thử nghiệm lâm sàng. Công ty tuyên bố rằng thuốc giúp hạ mức cholesterol. Để kiểm định tuyên bố, một nhóm gồm 10 bệnh nhân được chọn cho một thử nghiệm lâm sàng. Các phép đo cholesterol trước và sau được thực hiện trên cùng bệnh nhân, trong đó phép đo “sau” được ghi lại sau khi bệnh nhân đã dùng thuốc trong thời gian sáu tháng như trình bày trong Bảng 4.13.</p>
+<table><tr><td>Bệnh nhân</td><td>Mức cholesterol trước khi dùng thuốc</td><td>Mức cholesterol sau khi dùng thuốc</td><td>Hiệu số (Số đo trước - Số đo sau)</td></tr><tr><td>1</td><td>218</td><td>210</td><td>8</td></tr><tr><td>2</td><td>232</td><td>241</td><td>-9</td></tr><tr><td>3</td><td>259</td><td>223</td><td>36</td></tr><tr><td>4</td><td>265</td><td>244</td><td>21</td></tr><tr><td>5</td><td>248</td><td>227</td><td>21</td></tr><tr><td>6</td><td>298</td><td>273</td><td>25</td></tr><tr><td>7</td><td>263</td><td>252</td><td>11</td></tr><tr><td>8</td><td>281</td><td>276</td><td>5</td></tr><tr><td>9</td><td>290</td><td>281</td><td>9</td></tr><tr><td>10</td><td>271</td><td>259</td><td>12</td></tr><tr><td></td><td></td><td></td><td>d–=13,9sd=12,414d–=13,9sd=12,414</td></tr></table>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên trong quy trình kiểm định giả thuyết là viết giả thuyết không và giả thuyết đối dựa trên tuyên bố. Lưu ý rằng công ty tuyên bố thuốc giúp hạ mức cholesterol. Nếu thuốc thực sự làm giảm mức cholesterol, thì chúng ta sẽ kỳ vọng dữ liệu sau ít hơn dữ liệu trước. Trong trường hợp này, hiệu số cho “trước - sau” sẽ là một giá trị dương, lớn hơn không. Ký hiệu lớn hơn phải được sử dụng trong giả thuyết đối. Phần bổ sung của ký hiệu “lớn hơn” là ký hiệu “nhỏ hơn hoặc bằng”, sẽ được sử dụng trong giả thuyết không. Cách thiết lập này sẽ tương ứng với Thiết lập C từ Bảng 4.12. Tuyên bố tương ứng với giả thuyết đối. Do đó cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<p>Trung bình của các hiệu số là trung bình của cột hiệu số trình bày trong Bảng 4.13. Trung bình của cột hiệu số là 13,9, và độ lệch chuẩn của cột hiệu số là 12,414.</p>
+<p>Tiếp theo, tính thống kê kiểm định đã chuẩn hóa như sau:</p>
+<p>Lưu ý rằng vì giả thuyết đối chứa ký hiệu “lớn hơn”, kiểm định giả thuyết được gọi là kiểm định “đuôi phải” và giá trị p sẽ được tính là diện tích dưới đường cong phân phối t bên phải của thống kê kiểm định. Diện tích dưới đường cong phân phối t bên phải của điểm t 3,541 (sử dụng bậc tự do df=9df=9) là khoảng 0,003. Do đó, giá trị p cho kiểm định giả thuyết này là 0,003.</p>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa. Trong ví dụ này, giá trị p là 0,003 và mức ý nghĩa là 0,05: vì giá trị p &lt;&lt; mức ý nghĩa, nên quyết định là “bác bỏ giả thuyết không.”</p>
+<p>Kết luận: Quyết định là bác bỏ giả thuyết không; tuyên bố tương ứng với giả thuyết đối. Kịch bản này tương ứng với Hàng 2 trong Bảng 4.8, và “có đủ bằng chứng để ủng hộ tuyên bố rằng thuốc giúp hạ mức cholesterol.”</p>
+<h3>Kiểm định các tuyên bố cho hai tỷ lệ</h3>
+<p>Các nhà khoa học dữ liệu và nhà nghiên cứu thường quan tâm đến việc so sánh hai tỷ lệ. Ví dụ, một nhà nghiên cứu y tế có thể quan tâm đến việc so sánh tỷ lệ phần trăm người mắc vi-rút hô hấp đối với những người tiêm vắc-xin so với không tiêm vắc-xin.</p>
+<p>Trong mục này, chúng ta thảo luận kiểm định giả thuyết hai mẫu cho tỷ lệ, trong đó ký hiệu p1p1 đề cập đến tỷ lệ quần thể cho nhóm thứ nhất và p2p2 đề cập đến tỷ lệ quần thể cho nhóm thứ hai.</p>
+<p>Nhà nghiên cứu sẽ lấy mẫu từ hai quần thể và sau đó tính hai tỷ lệ mẫu (p^p^) như sau:</p>
+<p>Trong đó: x1x1 là số lần thành công trong mẫu thứ nhất. n1n1 là kích thước mẫu cho mẫu thứ nhất.</p>
+<p>x2x2 là số lần thành công trong mẫu thứ hai. n2n2 là kích thước mẫu cho mẫu thứ hai.</p>
+<p>p^1p^1 là tỷ lệ mẫu cho mẫu thứ nhất. p^2p^2 là tỷ lệ mẫu cho mẫu thứ hai.</p>
+<p>Việc tính một ước lượng có trọng số (p–p–) cho p^1p^1 và p^2p^2 cũng hữu ích, như sau:</p>
+<p>Đây là các yêu cầu để sử dụng quy trình này:</p>
+<ul><li>Các mẫu ngẫu nhiên và độc lập.</li><li>Kích thước mẫu đủ lớn để sử dụng phân phối chuẩn làm xấp xỉ cho phân phối nhị thức. Để xác nhận điều này, đảm bảo bốn đại lượng sau đều ít nhất là 5: n1p–n1p–, n1(1−p–)n1(1−p–), n2p–n2p–, n2(1−p–)n2(1−p–)</li></ul>
+<p>Khi các yêu cầu này được đáp ứng, phân phối chuẩn được sử dụng làm cơ sở để tiến hành kiểm định giả thuyết.</p>
+<p>Đối với quy trình này, thống kê kiểm định sẽ là điểm z, và thống kê kiểm định đã chuẩn hóa được tính như sau:</p>
+<p>Đây là một ví dụ từng bước để minh họa quá trình kiểm định giả thuyết này.</p>
+<h3>Ví dụ 4.21</h3>
+<h4>Bài toán</h4>
+<p>Một loại thuốc đang được điều tra để giải quyết ung thư phổi. Là một phần của thử nghiệm lâm sàng, 250 người dùng thuốc và 230 người dùng giả dược (một chất không có hiệu quả điều trị). Từ kết quả nghiên cứu, 211 người dùng thuốc không còn ung thư, và 172 người dùng giả dược không còn ung thư. Ở mức ý nghĩa 0,01, bạn có thể ủng hộ tuyên bố của công ty dược phẩm rằng tỷ lệ đối tượng không còn ung thư sau khi dùng thuốc ung thư thực sự lớn hơn tỷ lệ đối với những người dùng giả dược hay không?</p>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên trong quy trình kiểm định giả thuyết là viết giả thuyết không và giả thuyết đối dựa trên tuyên bố. Lưu ý rằng tuyên bố đề cập đến “tỷ lệ đối tượng không còn ung thư sau khi dùng thuốc ung thư thực sự lớn hơn tỷ lệ đối với những người dùng giả dược”, trong đó “lớn hơn” sẽ dịch thành ký hiệu lớn hơn. Ký hiệu lớn hơn phải được sử dụng trong giả thuyết đối. Phần bổ sung của ký hiệu “lớn hơn” là ký hiệu “nhỏ hơn hoặc bằng”, sẽ được sử dụng trong giả thuyết không. Đặt p1p1 đại diện cho tỷ lệ người dùng thuốc và không còn ung thư, và đặt p2p2 đại diện cho tỷ lệ người dùng giả dược và không còn ung thư. Giả thuyết không giả định không có sự khác biệt trong hai tỷ lệ sao cho p1p1 bằng p2p2 (cũng có thể được coi là p1−p2=0p1−p2=0). Cách thiết lập này sẽ tương ứng với Thiết lập E từ Bảng 4.10. Tuyên bố tương ứng với giả thuyết đối. Do đó cách thiết lập giả thuyết không và giả thuyết đối sẽ như sau:</p>
+<p>Đầu tiên, kiểm tra các yêu cầu cho kiểm định giả thuyết này được đáp ứng.</p>
+<p>Tính ước lượng có trọng số (p–p–) cho p1p1 và p2p2, như sau:</p>
+<p>Kiểm tra bốn đại lượng sau đều ít nhất là 5: n1p–n1p–, n1(1−p–)n1(1−p–), n2p–n2p–,n2(1−p–)n2(1−p–).</p>
+<p>Vì các kết quả này ít nhất là 5, các yêu cầu được đáp ứng.</p>
+<p>Tính các tỷ lệ mẫu như sau:</p>
+<p>Tiếp theo, tính thống kê kiểm định đã chuẩn hóa như sau:</p>
+<p>Lưu ý rằng vì giả thuyết đối chứa ký hiệu “lớn hơn”, kiểm định giả thuyết được gọi là kiểm định “đuôi phải” và giá trị p sẽ được tính là diện tích dưới đường cong phân phối chuẩn bên phải của thống kê kiểm định. Diện tích dưới đường cong phân phối chuẩn bên phải của điểm z 2,621 là khoảng 0,004. Do đó, giá trị p cho kiểm định giả thuyết này là 0,004.</p>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa. Trong ví dụ này, giá trị p là 0,004 và mức ý nghĩa là 0,01: vì giá trị p &lt;&lt; mức ý nghĩa, nên quyết định là “bác bỏ giả thuyết không.”</p>
+<p>Kết luận: Quyết định là bác bỏ giả thuyết không; tuyên bố tương ứng với giả thuyết đối. Kịch bản này tương ứng với hàng số 2 trong Bảng 4.8, và “có đủ bằng chứng để ủng hộ tuyên bố” rằng tỷ lệ đối tượng không còn ung thư sau khi dùng thuốc ung thư thực sự lớn hơn tỷ lệ đối với những người dùng giả dược. Điều này cho thấy thuốc hiệu quả trong việc giải quyết ung thư phổi.</p>
+</div>
+<div>
+<h2>4.3 Phân tích tương quan và hồi quy tuyến tính</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>4.3.1 Tạo biểu đồ phân tán và tính toán, diễn giải hệ số tương quan.</li><li>4.3.2 Thực hiện hồi quy tuyến tính và xác định phương trình tuyến tính phù hợp nhất.</li><li>4.3.3 Sử dụng Python để tính hệ số tương quan và xác định phương trình của các mô hình hồi quy tuyến tính.</li></ul>
+<p>Chúng ta đã giới thiệu ngắn gọn phân tích tương quan ở đầu chương này, nhưng giờ chúng ta muốn đi sâu hơn một chút. Các nhà khoa học dữ liệu thường quan tâm đến việc biết liệu có mối quan hệ, hay tương quan, giữa hai đại lượng số hay không. Ví dụ, một nhà nghiên cứu y tế có thể quan tâm đến việc điều tra liệu có mối quan hệ giữa tuổi và huyết áp hay không. Một giáo sư đại học có thể quan tâm đến việc biết liệu có mối quan hệ giữa thời gian sinh viên dành cho mạng xã hội và điểm học tập tương ứng hay không.</p>
+<p>Phân tích tương quan cho phép xác định mối quan hệ thống kê giữa hai đại lượng số, hay biến — một biến độc lập và một biến phụ thuộc. Biến độc lập là biến bạn có thể thay đổi hoặc kiểm soát, trong khi biến phụ thuộc là thứ bạn đo lường hoặc quan sát để xem nó phản ứng như thế nào với những thay đổi đó. Phân tích hồi quy đưa điều này tiến thêm một bước bằng cách định lượng mối quan hệ giữa hai biến, và nó có thể được sử dụng để dự đoán một đại lượng dựa trên một đại lượng thứ hai, giả định có tương quan đáng kể giữa hai đại lượng. Ví dụ, giá trị của một chiếc ô tô có thể được dự đoán dựa trên tuổi của ô tô.</p>
+<p>Trước đó chúng ta đã lưu ý nhiều ứng dụng liên quan đến kinh doanh nơi phân tích tương quan và hồi quy được sử dụng. Ví dụ, phân tích hồi quy có thể được sử dụng để thiết lập một phương trình toán học liên hệ một biến phụ thuộc (như doanh số) với một biến độc lập (như chi tiêu quảng cáo). Nhưng nó cũng có nhiều ứng dụng ngoài kinh doanh. Một kỹ sư ô tô quan tâm đến tương quan giữa nhiệt độ bên ngoài và tuổi thọ pin cho một xe điện, chẳng hạn.</p>
+<p>Thảo luận của chúng ta ở đây sẽ tập trung vào hồi quy tuyến tính — phân tích mối quan hệ giữa một biến phụ thuộc và một biến độc lập, trong đó mối quan hệ có thể được mô hình hóa bằng một phương trình tuyến tính.</p>
+<h3>Biểu đồ phân tán và tương quan</h3>
+<p>Trong phân tích tương quan, chúng ta nghiên cứu mối quan hệ giữa dữ liệu hai biến, là dữ liệu được thu thập trên hai biến trong đó các giá trị dữ liệu được ghép cặp với nhau. Tương quan đo sự liên hệ giữa hai biến số. Chúng ta có thể quan tâm đến việc biết liệu có tương quan giữa giá trái phiếu và lãi suất hay giữa tuổi của một chiếc ô tô và giá trị của ô tô hay không. Để điều tra tương quan giữa hai đại lượng số, bước đầu tiên là thu thập dữ liệu (x,y)(x,y) cho hai đại lượng số quan tâm và sau đó tạo một biểu đồ phân tán sẽ vẽ đồ thị các cặp có thứ tự (x,y)(x,y). Đại lượng độc lập, hay giải thích, được ký hiệu là biến xx, và đại lượng phụ thuộc, hay phản ứng, được ký hiệu là biến yy.</p>
+<p>Ví dụ, giả sử một nhà phân tích tài chính muốn biết liệu giá cổ phiếu Nike có tương quan với giá trị của S&amp;P 500 (chỉ số thị trường chứng khoán Standard &amp; Poor’s 500) hay không. Để điều tra điều này, dữ liệu hàng tháng có thể được thu thập cho giá cổ phiếu Nike và giá trị của S&amp;P 500 trong một khoảng thời gian, và một biểu đồ phân tán có thể được tạo và xem xét. Biểu đồ phân tán, hay sơ đồ phân tán, là một hiển thị đồ họa nhằm trình bày mối quan hệ giữa hai biến. Cách thiết lập biểu đồ phân tán là một biến được vẽ trên trục ngang và biến còn lại được vẽ trên trục dọc. Mỗi cặp giá trị dữ liệu được coi là một điểm (x,y)(x,y), và các điểm khác nhau được vẽ trên sơ đồ. Sau đó việc kiểm tra trực quan biểu đồ được thực hiện để phát hiện bất kỳ mẫu hình hoặc xu hướng nào trên sơ đồ phân tán. Bảng 4.14 trình bày mối quan hệ giữa giá cổ phiếu Nike và giá trị S&amp;P của nó trên cơ sở hàng tháng trong khoảng thời gian một năm.</p>
+<table><tr><td>Ngày</td><td>S&amp;P 500 (xx)</td><td>Giá cổ phiếu Nike (yy)</td></tr><tr><td>Tháng 1</td><td>2912,43</td><td>87,18</td></tr><tr><td>Tháng 2</td><td>3044,31</td><td>98,58</td></tr><tr><td>Tháng 3</td><td>3100,29</td><td>98,05</td></tr><tr><td>Tháng 4</td><td>3271,12</td><td>97,61</td></tr><tr><td>Tháng 5</td><td>3500,31</td><td>111,89</td></tr><tr><td>Tháng 6</td><td>3363,00</td><td>125,54</td></tr><tr><td>Tháng 7</td><td>3269,96</td><td>120,08</td></tr><tr><td>Tháng 8</td><td>3621,63</td><td>134,70</td></tr><tr><td>Tháng 9</td><td>3756,07</td><td>141,47</td></tr><tr><td>Tháng 10</td><td>3714,24</td><td>133,59</td></tr><tr><td>Tháng 11</td><td>3811,15</td><td>134,78</td></tr><tr><td>Tháng 12</td><td>3943,34</td><td>140,45</td></tr></table>
+<p>Để đánh giá tương quan tuyến tính, xem xét xu hướng đồ họa của các điểm dữ liệu trên biểu đồ phân tán để xác định xem mẫu hình đường thẳng có tồn tại hay không (xem Hình 4.5). Nếu mẫu hình tuyến tính tồn tại, tương quan có thể cho thấy tương quan dương hoặc âm. Tương quan dương cho thấy khi biến độc lập tăng, biến phụ thuộc có xu hướng tăng theo, hoặc khi biến độc lập giảm, biến phụ thuộc có xu hướng giảm (hai đại lượng di chuyển cùng hướng). Tương quan âm cho thấy khi biến độc lập tăng, biến phụ thuộc giảm, hoặc khi biến độc lập giảm, biến phụ thuộc tăng (hai đại lượng di chuyển ngược hướng). Nếu không có mối quan hệ hoặc liên hệ giữa hai đại lượng, trong đó một đại lượng thay đổi không ảnh hưởng đến đại lượng kia, chúng ta kết luận rằng không có tương quan giữa hai biến.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e6ca8ea21a3e3990fee7093902af286f503ba47f" alt="A scatter plot for Nike stock against S&amp;P 500. The diagram shows that the Nike stock price rises from approximately 85 to 140 as the S&amp;P 500 rises from approximately 2900 to 4000. The data points generally align along an upwardly sloping line." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.5 Biểu đồ phân tán của giá cổ phiếu Nike (đô la) và giá trị của S&amp;P 500 (nguồn: Yahoo! Finance)</figcaption></figure>
+<p>Từ biểu đồ phân tán trong ví dụ cổ phiếu Nike so với S&amp;P 500, chúng ta lưu ý rằng xu hướng phản ánh tương quan dương ở chỗ khi giá trị của S&amp;P 500 tăng, giá cổ phiếu Nike có xu hướng tăng theo.</p>
+<p>Khi kiểm tra một biểu đồ phân tán, có thể khó đánh giá tương quan chỉ dựa trên việc kiểm tra trực quan đồ thị. Một đánh giá chính xác hơn về tương quan giữa hai đại lượng có thể thu được bằng cách tính hệ số tương quan số (được đề cập bằng ký hiệu rr).</p>
+<p>Hệ số tương quan là một đo lường về sức mạnh và hướng của tương quan giữa biến độc lập xx và biến phụ thuộc yy.</p>
+<p>Công thức cho rr được trình bày; tuy nhiên, phần mềm thường được sử dụng để tính hệ số tương quan.</p>
+<p>trong đó nn đề cập đến số cặp dữ liệu và ký hiệu ΣxΣx cho biết cộng các giá trị x.</p>
+<p>Lưu ý rằng giá trị này của “rr” đôi khi được gọi là “hệ số tương quan Pearson.”</p>
+<p>Bảng 4.15 cung cấp quy trình từng bước về cách tính hệ số tương quan rr.</p>
+<table><tr><td>Bước</td><td>Biểu diễn bằng ký hiệu</td></tr><tr><td>1. Tính tổng các giá trị x.</td><td>ΣxΣx</td></tr><tr><td>2. Tính tổng các giá trị y.</td><td>ΣyΣy</td></tr><tr><td>3. Nhân mỗi giá trị x với giá trị y tương ứng và tính tổng các tích xyxy này.</td><td>ΣxyΣxy</td></tr><tr><td>4. Bình phương mỗi giá trị x và sau đó tính tổng các giá trị bình phương này.</td><td>Σx2Σx2</td></tr><tr><td>5. Bình phương mỗi giá trị y và sau đó tính tổng các giá trị bình phương này.</td><td>Σy2Σy2</td></tr><tr><td>6. Xác định giá trị của nn, là số cặp dữ liệu.</td><td>n</td></tr><tr><td>7. Sử dụng các kết quả này để thay vào công thức hệ số tương quan.</td><td>r=nΣxy−(Σx)(Σy)nΣx2−(Σx)2nΣy2−(Σy)2r=nΣxy−(Σx)(Σy)nΣx2−(Σx)2nΣy2−(Σy)2</td></tr></table>
+<p>Lưu ý rằng vì rr được tính bằng dữ liệu mẫu, rr được coi là thống kê mẫu và được sử dụng để đo sức mạnh của tương quan cho hai biến quần thể. Hãy nhớ lại rằng dữ liệu mẫu cho biết dữ liệu dựa trên một tập con của toàn bộ quần thể.</p>
+<p>Như đã đề cập, với độ phức tạp của tính toán này, phần mềm thường được sử dụng để tính hệ số tương quan. Có một số lựa chọn để tính hệ số tương quan trong Python. Ví dụ trình bày sử dụng thư viện scipy.stats trong Python bao gồm hàm pearsonr() để tính hệ số tương quan Pearson (rr).</p>
+<p>Chúng ta sẽ tạo hai mảng số trong Python bằng hàm np.array() và sau đó sử dụng hàm pearsonr() để tính hệ số tương quan Pearson cho dữ liệu (x,y)(x,y) trình bày trong Bảng 4.15.</p>
+<p>Mã Python sau cung cấp hệ số tương quan cho tập dữ liệu giá cổ phiếu Nike là 0,923.</p>
+<h3>Mã Python</h3>
+<pre>        
+        # import libraries
+        import numpy as np
+        from scipy.stats  import pearsonr
+         
+        # establish x and y data, x-data is S&amp;P500 value, y-data is Nike Stock Price
+        
+        SP500 = np.array([2912.43, 3044.31, 3100.29, 3271.12, 3500.31, 3363.00, 3269.96, 3621.63, 3756.07, 3714.24, 3811.15, 3943.34])
+        
+        Nike = np.array([87.18, 98.58, 98.05, 97.61, 111.89, 125.54, 120.08, 134.70, 141.47, 133.59, 134.78, 140.45])
+        
+        #pearson r returns both value of r and corresponding p-value
+        r, p = pearsonr(SP500, Nike)
+        
+        #print value of r , rounded to 3 decimal places
+        
+        print(&quot;Correlation coefficient: &quot;, round(r, 3))
+        </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Correlation coefficient: 0.923</pre>
+<h4>Diễn giải hệ số tương quan</h4>
+<p>Khi giá trị của rr được tính, đo lường này cung cấp hai chỉ báo cho tương quan:</p>
+<ul><li>sức mạnh của tương quan dựa trên giá trị của rr</li><li>hướng của tương quan dựa trên dấu của rr</li></ul>
+<p>Giá trị của rr cho chúng ta thông tin này:</p>
+<ul><li>Giá trị của rr luôn nằm trong khoảng từ -1-1 đến +1+1: −1≤r≤1−1≤r≤1.</li><li>Độ lớn của tương quan rr cho thấy sức mạnh của mối quan hệ tuyến tính giữa hai biến. Các giá trị của rr gần -1-1 hoặc +1+1 cho thấy mối quan hệ tuyến tính mạnh hơn.</li><li>Nếu r=0r=0, không có mối quan hệ tuyến tính giữa hai biến (không có tương quan tuyến tính).</li><li>Nếu r=1r=1, có tương quan dương hoàn hảo. Nếu r=−1r=−1, có tương quan âm hoàn hảo. Trong cả hai trường hợp này, tất cả các điểm dữ liệu gốc nằm trên một đường thẳng.</li></ul>
+<p>Dấu của rr cho chúng ta thông tin này:</p>
+<ul><li>Giá trị dương của rr có nghĩa là khi xx tăng, yy có xu hướng tăng, và khi xx giảm, yy có xu hướng giảm (tương quan dương).</li><li>Giá trị âm của rr có nghĩa là khi xx tăng, yy có xu hướng giảm, và khi xx giảm, yy có xu hướng tăng (tương quan âm).</li></ul>
+<p>Từ kết quả thống kê trình bày trong đầu ra Python, hệ số tương quan rr là 0,923, điều này cho thấy mối quan hệ giữa cổ phiếu Nike và giá trị của S&amp;P 500 trong khoảng thời gian này đại diện cho tương quan dương mạnh.</p>
+<h4>Kiểm định hệ số tương quan về ý nghĩa</h4>
+<p>Hệ số tương quan, rr, cho chúng ta biết về sức mạnh và hướng của mối quan hệ tuyến tính giữa xx và yy. Dữ liệu mẫu được sử dụng để tính rr, hệ số tương quan cho mẫu. Nếu chúng ta có dữ liệu cho toàn bộ quần thể (tức là tất cả các phép đo quan tâm), chúng ta có thể tìm hệ số tương quan quần thể, được ký hiệu là chữ cái Hy Lạp ρρ (phát âm là “rho”). Nhưng vì chúng ta chỉ có dữ liệu mẫu, chúng ta không thể tính hệ số tương quan quần thể. Hệ số tương quan mẫu, rr, là ước lượng của chúng ta về hệ số tương quan quần thể chưa biết.</p>
+<ul><li>ρ=hệ số tương quan quần thể (chưa biết)ρ=hệ số tương quan quần thể (chưa biết)</li><li>r=hệ số tương quan mẫu (đã biết; tính từ dữ liệu mẫu)r=hệ số tương quan mẫu (đã biết; tính từ dữ liệu mẫu)</li></ul>
+<p>Một bước quan trọng trong phân tích tương quan là xác định xem tương quan có ý nghĩa hay không. Bằng điều này, chúng ta đang hỏi liệu tương quan có đủ mạnh để cho phép dự đoán có ý nghĩa cho yy dựa trên các giá trị của xx hay không. Một phương pháp kiểm định ý nghĩa của tương quan là sử dụng kiểm định giả thuyết. Kiểm định giả thuyết cho phép chúng ta quyết định liệu giá trị của hệ số tương quan quần thể ρρ gần bằng không hay khác đáng kể so với không. Chúng ta quyết định điều này dựa trên hệ số tương quan mẫu rr và kích thước mẫu n.</p>
+<p>Nếu kiểm định kết luận rằng hệ số tương quan khác đáng kể so với không, chúng ta nói rằng hệ số tương quan có ý nghĩa.</p>
+<ul><li>Kết luận: Có đủ bằng chứng để kết luận rằng có mối quan hệ tuyến tính có ý nghĩa giữa hai biến vì hệ số tương quan khác đáng kể so với không.</li><li>Ý nghĩa của kết luận: Có mối quan hệ tuyến tính có ý nghĩa giữa hai biến. Nếu kiểm định kết luận rằng hệ số tương quan không khác đáng kể so với không (nó gần bằng không), chúng ta nói rằng hệ số tương quan không có ý nghĩa.</li></ul>
+<p>Kiểm định giả thuyết có thể được thực hiện để kiểm định xem tương quan có ý nghĩa hay không. Kiểm định giả thuyết là một phương pháp thống kê sử dụng dữ liệu mẫu để kiểm định một tuyên bố về giá trị của một tham số quần thể. Trong trường hợp này, kiểm định giả thuyết sẽ được sử dụng để kiểm định tuyên bố rằng hệ số tương quan quần thể ρρ bằng không.</p>
+<p>Sử dụng các giả thuyết này khi thực hiện kiểm định giả thuyết:</p>
+<ul><li>Giả thuyết không: H0:ρ=0H0:ρ=0</li><li>Giả thuyết đối: Ha:ρ≠0Ha:ρ≠0</li></ul>
+<p>Các giả thuyết có thể được nêu bằng lời như sau:</p>
+<ul><li>Giả thuyết không H0H0: Hệ số tương quan quần thể không khác đáng kể so với không. Không có mối quan hệ tuyến tính (tương quan) có ý nghĩa giữa xx và yy trong quần thể.</li><li>Giả thuyết đối HaHa: Hệ số tương quan quần thể khác đáng kể so với không. Có mối quan hệ tuyến tính (tương quan) có ý nghĩa giữa xx và yy trong quần thể.</li></ul>
+<p>Một cách viết tắt nhanh để kiểm định tương quan là mối quan hệ giữa kích thước mẫu và tương quan. Nếu |r|≥2n|r|≥2n, thì điều này ngụ ý rằng tương quan giữa hai biến chứng tỏ mối quan hệ tuyến tính tồn tại và có ý nghĩa thống kê ở mức ý nghĩa khoảng 0,05. Như công thức cho thấy, có mối quan hệ nghịch giữa kích thước mẫu và tương quan yêu cầu cho ý nghĩa của mối quan hệ tuyến tính. Chỉ với 10 quan sát, tương quan yêu cầu cho ý nghĩa là 0,6325; đối với 30 quan sát, tương quan yêu cầu cho ý nghĩa giảm xuống 0,3651; và ở 100 quan sát, mức yêu cầu chỉ là 0,2000.</p>
+<h3>Diễn giải ý nghĩa của hệ số tương quan mẫu</h3>
+<ul><li>Nếu rr có ý nghĩa và biểu đồ phân tán trình bày xu hướng tuyến tính, đường thẳng có thể được sử dụng để dự đoán giá trị của yy cho các giá trị của xx nằm trong miền các giá trị x quan sát được.</li><li>Nếu rr không có ý nghĩa HOẶC nếu biểu đồ phân tán không trình bày xu hướng tuyến tính, đường thẳng không nên được sử dụng cho dự đoán.</li><li>Nếu rr có ý nghĩa và biểu đồ phân tán trình bày xu hướng tuyến tính, đường thẳng có thể không phù hợp hoặc đáng tin cậy cho dự đoán ngoài miền các giá trị x quan sát được trong dữ liệu.</li></ul>
+<h3>Ví dụ 4.22</h3>
+<h4>Bài toán</h4>
+<p>Giả sử giám đốc tài chính (CFO) của một tập đoàn đang điều tra tương quan giữa giá cổ phiếu và tỷ lệ thất nghiệp trong khoảng thời gian 10 năm và thấy hệ số tương quan là -0,68-0,68. Có 10 điểm dữ liệu (x,y)(x,y) trong tập dữ liệu. CFO có nên kết luận rằng tương quan có ý nghĩa cho mối quan hệ giữa giá cổ phiếu và tỷ lệ thất nghiệp dựa trên mức ý nghĩa 0,05 hay không?</p>
+<h4>Lời giải</h4>
+<p>Khi sử dụng mức ý nghĩa 0,05, nếu |r|≥2n|r|≥2n, thì điều này ngụ ý rằng tương quan giữa hai biến chứng tỏ mối quan hệ tuyến tính có ý nghĩa thống kê ở mức ý nghĩa khoảng 0,05. Trong ví dụ này, chúng ta kiểm tra xem |−0,68||−0,68| có lớn hơn hoặc bằng 2n2n trong đó n=10n=10 hay không. Vì 210210 là khoảng 0,632, điều này cho thấy giá trị r -0,68-0,68 lớn hơn 2n2n, và do đó tương quan được coi là có ý nghĩa.</p>
+<h3>Hồi quy tuyến tính</h3>
+<p>Mô hình hồi quy thường được phát triển khi hệ số tương quan đã được tính và một xác định đã được thực hiện rằng tương quan có ý nghĩa. Mô hình hồi quy sau đó có thể được sử dụng để dự đoán một đại lượng (biến phụ thuộc) dựa trên đại lượng kia (biến độc lập). Ví dụ, một doanh nghiệp có thể muốn thiết lập tương quan giữa số tiền công ty chi cho quảng cáo (biến độc lập) so với doanh số ghi nhận của nó (biến phụ thuộc). Nếu tương quan đủ mạnh được thiết lập, thì người quản lý doanh nghiệp có thể dự đoán doanh số dựa trên số tiền chi cho quảng cáo trong một khoảng thời gian nhất định. Trong thảo luận này, chúng ta sẽ tập trung vào hồi quy tuyến tính, trong đó một đường thẳng được sử dụng để mô hình hóa mối quan hệ giữa hai biến. Khi một mô hình đường thẳng được phát triển, mô hình này sau đó có thể được sử dụng để dự đoán giá trị của biến phụ thuộc cho một giá trị cụ thể của biến độc lập.</p>
+<h4>Phương pháp bình phương tối thiểu và phần dư</h4>
+<p>Để tạo một mô hình tuyến tính phù hợp nhất với các điểm (x,y)(x,y) trên biểu đồ phân tán, các nhà nghiên cứu thường sử dụng phương pháp bình phương tối thiểu dựa trên một thuật toán toán học được thiết kế để giảm thiểu các khoảng cách bình phương từ các điểm dữ liệu (x,y)(x,y) đến đường phù hợp.</p>
+<p>Hãy nhớ lại từ đại số rằng phương trình của một đường thẳng được cho bởi:</p>
+<p>trong đó mm là độ dốc của đường thẳng và bb là giao điểm y của đường thẳng.</p>
+<p>Độ dốc đo độ dốc của đường thẳng, và giao điểm y là điểm đó trên trục yy nơi đồ thị cắt, hoặc giao, trục yy.</p>
+<p>Trong phân tích hồi quy tuyến tính, phương trình của đường thẳng được viết theo cách hơi khác sử dụng mô hình</p>
+<p>Trong định dạng này, bb là độ dốc của đường thẳng, và aa là giao điểm y của đường thẳng. Ký hiệu y^y^ được gọi là yy-mũ và được sử dụng để chỉ giá trị dự đoán của biến phụ thuộc yy cho một giá trị nhất định của biến độc lập xx.</p>
+<p>Nếu một đường thẳng kéo dài lên dốc từ trái sang phải, độ dốc là giá trị dương (xem Hình 4.6; nếu đường thẳng kéo dài xuống dốc từ trái sang phải, độ dốc là giá trị âm).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/56a1f5fbd92a2f37abc28ac749fce96a57f37b5f" alt="Three separate boxes show line graphs labeled a, b, and c, respectively. Graph a shows a line sloping upward to the right. Graph b shows a horizontal line. Graph c shows a line sloping downward to the right." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.6 Ba ví dụ về đồ thị của y^=a+bxy^=a+bx. (a) Nếu b&gt;0b&gt;0, đường thẳng dốc lên sang phải. (b) Nếu b=0b=0, đường thẳng nằm ngang. (c) Nếu b&lt;0b&lt;0, đường thẳng dốc xuống sang phải.</figcaption></figure>
+<p>Khi tạo phương trình của một đường thẳng trong đại số sử dụng y=mx+by=mx+b, cần hai điểm (x,y)(x,y) để tạo phương trình. Tuy nhiên, trong phân tích hồi quy, tất cả các điểm (x,y)(x,y) trong tập dữ liệu sẽ được sử dụng để phát triển mô hình hồi quy tuyến tính.</p>
+<p>Bước đầu tiên trong bất kỳ phân tích hồi quy nào là tạo biểu đồ phân tán. Sau đó tiến hành tính hệ số tương quan rr và kiểm tra giá trị này về ý nghĩa. Nếu chúng ta nghĩ rằng các điểm trình bày mối quan hệ tuyến tính, chúng ta muốn vẽ một đường thẳng trên biểu đồ phân tán. Đường thẳng này có thể được tính thông qua một quá trình gọi là hồi quy tuyến tính. Tuy nhiên, chúng ta chỉ tính một đường hồi quy nếu một trong các biến giúp giải thích hoặc dự đoán biến kia. Nếu xx là biến độc lập và yy là biến phụ thuộc, thì chúng ta có thể sử dụng một đường hồi quy để dự đoán yy cho một giá trị cho trước của xx.</p>
+<p>Ví dụ về một phương trình hồi quy, giả sử tương quan tồn tại giữa số tiền hàng tháng chi cho quảng cáo và doanh thu hàng tháng cho một công ty Fortune 500. Sau khi thu thập dữ liệu (x,y)(x,y) trong một khoảng thời gian nhất định, công ty xác định phương trình hồi quy có dạng</p>
+<p>trong đó xx đại diện cho số tiền hàng tháng chi cho quảng cáo (theo nghìn đô la), y^y^ đại diện cho doanh thu hàng tháng của công ty (theo nghìn đô la), độ dốc là 61,8, và giao điểm y là 9376,7.</p>
+<p>Biểu đồ phân tán của dữ liệu (x,y)(x,y) được trình bày trong Hình 4.7.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/54525316b529822ac6d727c436d8bc58c286a265" alt="A scatter plot of revenue against ad spend. The diagram shows revenue increasing from approximately 12 million dollars to 19 million dollars as advertising spend increases from approximately 50,000 dollars to 150,000 dollars." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.7 Biểu đồ phân tán của doanh thu so với quảng cáo cho một công ty Fortune 500 (nghìn đô la)</figcaption></figure>
+<p>Công ty muốn dự đoán doanh thu hàng tháng nếu các giám đốc điều hành của họ quyết định chi 150.000 đô la cho quảng cáo vào tháng tới. Để xác định ước lượng doanh thu hàng tháng, đặt x=150x=150 trong phương trình hồi quy và tính một giá trị tương ứng cho y^y^:</p>
+<p>Giá trị dự đoán này của yy cho thấy doanh thu dự kiến sẽ là 18.646.700 đô la, với chi tiêu quảng cáo là 150.000 đô la.</p>
+<p>Lưu ý rằng từ dữ liệu quá khứ, có thể đã có một tháng công ty thực sự chi 150.000 đô la cho quảng cáo, và do đó công ty có thể có kết quả thực tế cho doanh thu hàng tháng. Số tiền thực tế, hay quan sát được, này có thể được so sánh với dự đoán từ mô hình hồi quy tuyến tính để tính cái được gọi là phần dư.</p>
+<p>Phần dư là hiệu số giữa giá trị y quan sát được và giá trị y dự đoán thu được từ phương trình hồi quy tuyến tính. Ví dụ, giả sử trong một tháng trước, doanh thu hàng tháng thực tế cho chi tiêu quảng cáo 150.000 đô la là 19.200.000 đô la, và do đó y=19.200y=19.200. Phần dư cho điểm dữ liệu này có thể được tính như sau:</p>
+<p>Lưu ý rằng phần dư có thể dương, âm hoặc bằng không. Nếu giá trị y quan sát được khớp chính xác với giá trị y dự đoán, thì phần dư sẽ bằng không. Nếu giá trị y quan sát được lớn hơn giá trị y dự đoán, thì phần dư sẽ là giá trị dương. Nếu giá trị y quan sát được nhỏ hơn giá trị y dự đoán, thì phần dư sẽ là giá trị âm.</p>
+<p>Khi hình thành đường hồi quy tuyến tính phù hợp nhất với các điểm trên biểu đồ phân tán, phân tích toán học tạo ra một phương trình tuyến tính trong đó tổng các phần dư bình phương được giảm thiểu. Phân tích này được gọi là phương pháp bình phương tối thiểu. Kết quả là phân tích tạo ra một phương trình tuyến tính là “phù hợp nhất” với các điểm trên biểu đồ phân tán, theo nghĩa đường thẳng giảm thiểu các hiệu số giữa các giá trị dự đoán và giá trị quan sát được cho yy; điều này thường được gọi là phương trình tuyến tính phù hợp nhất.</p>
+<h3>Ví dụ 4.23</h3>
+<h4>Bài toán</h4>
+<p>Giả sử giám đốc tài chính của một tập đoàn đã tạo một mô hình tuyến tính cho mối quan hệ giữa cổ phiếu công ty và lãi suất. Khi lãi suất ở mức 5%, cổ phiếu công ty có giá trị 94 đô la. Sử dụng mô hình tuyến tính, khi lãi suất ở mức 5%, mô hình dự đoán giá trị cổ phiếu công ty là 99 đô la. Tính phần dư cho điểm dữ liệu này.</p>
+<h4>Lời giải</h4>
+<p>Phần dư là hiệu số giữa giá trị y quan sát được và giá trị y dự đoán thu được từ phương trình hồi quy tuyến tính:</p>
+<p>Mục tiêu trong phân tích hồi quy là xác định các hệ số aa và bb trong phương trình hồi quy sau:</p>
+<p>Khi (x,y)(x,y) đã được thu thập, độ dốc (bb) và giao điểm y (aa) có thể được tính bằng các công thức sau:</p>
+<p>trong đó nn đề cập đến số cặp dữ liệu và ΣxΣx cho biết tổng các giá trị x.</p>
+<p>Lưu ý rằng công thức cho giao điểm y yêu cầu sử dụng kết quả độ dốc (b), và do đó độ dốc nên được tính trước, và giao điểm y nên được tính thứ hai.</p>
+<p>Khi đưa ra dự đoán cho yy, luôn quan trọng là vẽ sơ đồ phân tán trước. Nếu biểu đồ phân tán cho thấy có mối quan hệ tuyến tính giữa các biến, thì hợp lý khi sử dụng đường phù hợp nhất để đưa ra dự đoán cho yy, với điều kiện xx nằm trong miền các giá trị x trong dữ liệu mẫu, nhưng không nhất thiết cho các giá trị x ngoài miền đó.</p>
+<h3>Sử dụng công nghệ cho hồi quy tuyến tính</h3>
+<p>Thông thường, công nghệ được sử dụng để tính mô hình tuyến tính phù hợp nhất cũng như tính hệ số tương quan và biểu đồ phân tán. Chi tiết sử dụng Python cho các tính toán này được cung cấp trong Sử dụng Python cho tương quan và hồi quy tuyến tính.</p>
+<h4>Các giả định cho hồi quy tuyến tính</h4>
+<p>Kiểm định ý nghĩa của hệ số tương quan yêu cầu một số giả định nhất định về dữ liệu được thỏa mãn. Tiền đề của kiểm định này là dữ liệu là một mẫu các điểm quan sát được lấy từ một quần thể lớn hơn. Chúng ta chưa xem xét toàn bộ quần thể vì không thể hoặc không khả thi để làm như vậy. Chúng ta đang xem xét mẫu để rút ra kết luận về việc liệu mối quan hệ tuyến tính mà chúng ta thấy giữa dữ liệu xx và yy trong dữ liệu mẫu có cung cấp bằng chứng đủ mạnh để chúng ta có thể kết luận rằng thực sự có mối quan hệ tuyến tính giữa dữ liệu xx và yy trong quần thể hay không.</p>
+<p>Phương trình đường hồi quy mà chúng ta tính từ dữ liệu mẫu cho đường phù hợp nhất cho mẫu cụ thể của chúng ta. Chúng ta muốn sử dụng đường phù hợp nhất này cho mẫu làm ước lượng của đường phù hợp nhất cho quần thể (Hình 4.8). Việc xem xét biểu đồ phân tán và kiểm định ý nghĩa của hệ số tương quan giúp chúng ta xác định xem việc này có phù hợp hay không.</p>
+<p>Đây là các giả định cơ bản của kiểm định ý nghĩa:</p>
+<ul><li>Có mối quan hệ tuyến tính trong quần thể mô hình hóa giá trị trung bình của yy cho các giá trị khác nhau của xx. Nói cách khác, giá trị kỳ vọng của yy cho mỗi giá trị cụ thể nằm trên một đường thẳng trong quần thể. (Chúng ta không biết phương trình cho đường thẳng cho quần thể. Đường hồi quy của chúng ta từ mẫu là ước lượng tốt nhất của chúng ta về đường thẳng này trong quần thể.)</li><li>Các giá trị y cho bất kỳ giá trị x cụ thể nào có phân phối chuẩn quanh đường thẳng. Điều này ngụ ý rằng có nhiều giá trị y phân tán gần đường thẳng hơn là phân tán xa hơn. Giả định (1) ngụ ý rằng các phân phối chuẩn này được đặt ở trung tâm trên đường thẳng: trung bình của các phân phối chuẩn này của các giá trị y nằm trên đường thẳng.</li><li>Độ lệch chuẩn của các giá trị y quần thể quanh đường thẳng bằng nhau cho mỗi giá trị của xx. Nói cách khác, mỗi phân phối chuẩn này của các giá trị y có cùng hình dạng và độ trải quanh đường thẳng.</li><li>Các sai số phần dư độc lập lẫn nhau (không có mẫu hình).</li><li>Dữ liệu được tạo ra từ một mẫu ngẫu nhiên hoặc thí nghiệm ngẫu nhiên hóa được thiết kế tốt.</li></ul>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/94b1ba0425c4bdcf3b2e72a40284fd49069f3771" alt="Two diagrams of a best fit line. The first diagram labeled a shows a linearly descending line running through the center of three vertical sets of scattered points. The second diagram labeled b shows a linearly descending line running through the mean of three tilted bell curves. The bottom of each bell curve aligns with the position of the three vertical scattered points in diagram a." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.8 Đường phù hợp nhất. Lưu ý rằng các giá trị y cho mỗi giá trị x có phân phối chuẩn quanh đường thẳng với cùng độ lệch chuẩn. Đối với mỗi giá trị x, trung bình của các giá trị y nằm trên đường hồi quy. Nhiều giá trị y nằm gần đường thẳng hơn là phân tán xa đường thẳng hơn</figcaption></figure>
+<h3>Sử dụng Python cho tương quan và hồi quy tuyến tính</h3>
+<p>Khi một tương quan đã được coi là có ý nghĩa, một mô hình hồi quy tuyến tính được phát triển. Mục tiêu trong phân tích hồi quy là xác định các hệ số aa và bb trong phương trình hồi quy sau:</p>
+<p>Các công thức này có thể khá cồng kềnh, đặc biệt đối với một số lượng đáng kể các cặp dữ liệu, và do đó phần mềm thường được sử dụng (như Excel, Python hoặc R).</p>
+<h4>Phát triển một mô hình hồi quy tuyến tính</h4>
+<p>Trong ví dụ sau, Python sẽ được sử dụng cho phân tích sau dựa trên một tập dữ liệu cho trước của dữ liệu (x,y)(x,y).</p>
+<ul><li>Tạo một biểu đồ phân tán.</li><li>Tính hệ số tương quan.</li><li>Xây dựng phương trình tuyến tính phù hợp nhất.</li><li>Dự đoán các giá trị của biến phụ thuộc cho các giá trị cho trước của biến độc lập.</li></ul>
+<p>Có nhiều cách khác nhau để hoàn thành các nhiệm vụ này trong Python, nhưng chúng ta sẽ sử dụng một số hàm có sẵn trong thư viện scipy, chẳng hạn như:</p>
+<p>Pearsonr() cho hệ số tương quan</p>
+<p>linregress() cho mô hình hồi quy tuyến tính</p>
+<p>plt.scatter() cho việc tạo biểu đồ phân tán</p>
+<h3>Ví dụ 4.24</h3>
+<h4>Bài toán</h4>
+<p>Một quản lý tiếp thị quan tâm đến việc nghiên cứu tương quan giữa số tiền chi cho quảng cáo và doanh thu tại một công ty nhất định. Dữ liệu mười hai tháng đã được thu thập như trình bày trong Bảng 4.16. (Số tiền đô la tính theo nghìn đô la.)</p>
+<p>Sử dụng Python để thực hiện phân tích sau:</p>
+<ul><li>Tạo một biểu đồ phân tán.</li><li>Tính hệ số tương quan rr.</li><li>Xác định xem tương quan có ý nghĩa hay không (sử dụng mức ý nghĩa 0,05).</li><li>Xây dựng một mô hình hồi quy tuyến tính.</li><li>Sử dụng mô hình để dự đoán doanh thu cho một tháng nhất định trong đó số tiền chi cho quảng cáo là 100 đô la.</li></ul>
+<table><tr><td>Tháng</td><td>Chi tiêu quảng cáo</td><td>Doanh thu</td></tr><tr><td>Tháng 1</td><td>49</td><td>12210</td></tr><tr><td>Tháng 2</td><td>145</td><td>17590</td></tr><tr><td>Tháng 3</td><td>57</td><td>13215</td></tr><tr><td>Tháng 4</td><td>153</td><td>19200</td></tr><tr><td>Tháng 5</td><td>92</td><td>14600</td></tr><tr><td>Tháng 6</td><td>83</td><td>14100</td></tr><tr><td>Tháng 7</td><td>117</td><td>17100</td></tr><tr><td>Tháng 8</td><td>142</td><td>18400</td></tr><tr><td>Tháng 9</td><td>69</td><td>14100</td></tr><tr><td>Tháng 10</td><td>106</td><td>15500</td></tr><tr><td>Tháng 11</td><td>109</td><td>16300</td></tr><tr><td>Tháng 12</td><td>121</td><td>17020</td></tr></table>
+<h4>Lời giải</h4>
+<ul><li>Bước đầu tiên trong phân tích là tạo một biểu đồ phân tán. (Hãy nhớ lại rằng biểu đồ phân tán cũng đã được thảo luận trong Biểu đồ phân tán và tương quan.) Hàm Python plt.scatter() có thể được sử dụng để tạo biểu đồ phân tán cho dữ liệu (x,y)(x,y). Lưu ý rằng chúng ta coi quảng cáo là biến độc lập (dữ liệu xx) và doanh thu là biến phụ thuộc (dữ liệu yy) vì doanh thu phụ thuộc vào số lượng quảng cáo.</li></ul>
+<p>Đây là mã Python để tạo biểu đồ phân tán:</p>
+<h3>Mã Python</h3>
+<pre>        # import the matplotlib library
+        import matplotlib.pyplot as plt
+        
+        # define the x-data, which is amount spent on advertising
+        x = [49, 145, 57, 153, 92, 83, 117, 142, 69, 106, 109, 121]
+        
+        # define the y-data, which is revenue
+        y = [12210, 17590, 13215, 19200, 14600, 14100, 17100, 18400, 14100, 15500, 16300, 17020]
+        
+        # use the scatter function to generate a time series graph
+        plt.scatter(x, y)
+        
+        # Add a title using the title function
+        plt.title(&quot;Revenue versus Advertising for a Company&quot;)
+        
+        # Add labels to the x and y axes by using xlabel and ylabel functions
+        plt.xlabel(&quot;Advertising $000&quot;)
+        plt.ylabel (&quot;Revenue $000&quot;)
+        </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/135cd145ba1c5892ef9ce4af6ae7ad2630ff44ff" alt="A scatter plot of revenue against ad spend. The diagram shows revenue increasing from approximately 12 million dollars to 19 million dollars as advertising spend increases from approximately 50,000 dollars to 150,000 dollars." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<ul><li>Hàm Python pearsonr() có thể được sử dụng để tạo hệ số tương quan, rr.</li></ul>
+<p>Đây là mã Python để tính hệ số tương quan:</p>
+<h3>Mã Python</h3>
+<pre>        # import libraries
+        import numpy as np
+        from scipy.stats  import pearsonr
+        
+        # define the x-data, which is amount spent on advertising
+        x = [49, 145, 57, 153, 92, 83, 117, 142, 69, 106, 109, 121]
+        
+        # define the y-data, which is revenue
+        y = [12210, 17590, 13215, 19200, 14600, 14100, 17100, 18400, 14100, 15500, 16300, 17020]
+        
+        #pearson r returns both value of r and corresponding p-value
+        r, p = pearsonr(x, y)
+        
+        #print value of r, rounded to 3 decimal places
+        
+        print(&quot;Correlation coefficient: &quot;, round(r, 3))
+        </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Correlation coefficient: 0.981This value of r=0.981r=0.981 indicates a strong, positive correlation between advertising spend and revenue.</pre>
+<ul><li>Khi sử dụng mức ý nghĩa 0,05, nếu |r|≥2n|r|≥2n, thì điều này ngụ ý rằng tương quan giữa hai biến chứng tỏ mối quan hệ tuyến tính có ý nghĩa thống kê ở mức ý nghĩa khoảng 0,05. Trong ví dụ này, chúng ta kiểm tra xem |0,981||0,981| có lớn hơn hoặc bằng 2n2n trong đó n=12n=12 hay không. Vì 212212 là khoảng 0,577, điều này cho thấy giá trị r 0,981 lớn hơn 2n2n, và do đó tương quan được coi là có ý nghĩa.</li><li>Mô hình hồi quy tuyến tính sẽ có dạng: y^=a+bxy^=a+bx Để xác định độ dốc và giao điểm y của mô hình hồi quy, hàm Python linregress() có thể được sử dụng. Hàm này lấy dữ liệu xx và yy làm đầu vào và cung cấp độ dốc và giao điểm cũng như đầu ra liên quan đến hồi quy khác.</li></ul>
+<p>Đây là mã Python để tạo độ dốc và giao điểm y của đường phù hợp nhất:</p>
+<h3>Mã Python</h3>
+<pre>        # import libraries
+        import numpy as np
+        from scipy.stats  import linregress
+        
+        # define the x-data, which is amount spent on advertising
+        x = [49, 145, 57, 153, 92, 83, 117, 142, 69, 106, 109, 121]
+        
+        # define the y-data, which is revenue
+        y = [12210, 17590, 13215, 19200, 14600, 14100, 17100, 18400, 14100, 15500, 16300, 17020]
+        
+        #pearson r returns both value of r and corresponding p-value
+        slope, intercept, r_value, p_value, std_err  = linregress(x, y)
+        
+        print (&quot;slope  =&quot;, slope)
+        print(&quot;intercept = &quot;, intercept)
+        </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>slope = 61.79775818816664intercept = 9376.698881009072</pre>
+<p>Dựa trên phương trình Python này, phương trình hồi quy có thể được viết là</p>
+<p>trong đó xx đại diện cho số tiền chi cho quảng cáo (theo nghìn đô la) và yy đại diện cho số tiền doanh thu (theo nghìn đô la).</p>
+<p>Việc vẽ đường phù hợp nhất này chồng lên biểu đồ phân tán để trình bày tương quan mạnh giữa chi tiêu quảng cáo và doanh thu cũng hữu ích, như sau (xem Hình 4.9):</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/431999ac3a0344322f70c881609dc1dc4af6f75f" alt="Scatterplot showing a positive linear relationship between advertising spending and revenue. Advertising spending ranges from $40,000 to $160,000, and revenue ranges from $12,000 to $20,000. A regression line is fitted to the data, suggesting a strong correlation between the two variables." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.9 Đường phù hợp nhất chồng lên biểu đồ phân tán</figcaption></figure>
+<ul><li>Phương trình hồi quy là: y^=9.376,7+61,8xy^=9.376,7+61,8x. Số tiền chi tiêu quảng cáo cho trước là 100 đô la tương ứng với một giá trị x cho trước, vì vậy thay “xx” bằng 100 trong phương trình hồi quy này để tạo doanh thu dự đoán: y^=9376,7+61,8xy^=9376,7+61,8(100)y^=15556,7y^=9376,7+61,8xy^=9376,7+61,8(100)y^=15556,7 Vì cả quảng cáo và doanh thu đều được biểu diễn theo nghìn đô la, kết luận là nếu chi tiêu quảng cáo là 100.000 đô la, doanh thu dự đoán cho công ty sẽ là 15.556.700 đô la.</li></ul>
+<h4>Diễn giải và áp dụng độ dốc và giao điểm y</h4>
+<p>Độ dốc của đường thẳng, bb, mô tả các thay đổi trong các biến liên quan như thế nào. Điều quan trọng là diễn giải độ dốc của đường thẳng trong bối cảnh tình huống được đại diện bởi dữ liệu. Bạn nên có thể viết một câu diễn giải độ dốc bằng tiếng Việt đơn giản.</p>
+<h5>Diễn giải độ dốc</h5>
+<p>Độ dốc của đường phù hợp nhất cho chúng ta biết biến phụ thuộc (yy) thay đổi như thế nào đối với mỗi lần tăng một đơn vị trong biến độc lập (xx), trung bình.</p>
+<p>Trong ví dụ trước, mô hình hồi quy tuyến tính cho số tiền hàng tháng chi cho quảng cáo và doanh thu hàng tháng cho một công ty trong 12 tháng đã được tạo như sau:</p>
+<p>Vì độ dốc được xác định là 61,8, công ty có thể diễn giải điều này có nghĩa là đối với mỗi 1.000 đô la chi cho quảng cáo, trung bình, điều này sẽ dẫn đến sự tăng doanh thu là 61.800 đô la.</p>
+<p>Giao điểm của phương trình hồi quy là giá trị y tương ứng khi x=0x=0.</p>
+<h5>Diễn giải giao điểm</h5>
+<p>Giao điểm của đường phù hợp nhất cho chúng ta biết giá trị trung bình kỳ vọng của yy trong trường hợp biến xx bằng không.</p>
+<p>Tuy nhiên, trong nhiều kịch bản có thể không có ý nghĩa khi biến xx bằng không, và trong các trường hợp này, giao điểm không có bất kỳ ý nghĩa nào trong bối cảnh bài toán. Trong các ví dụ khác, giá trị x bằng không nằm ngoài phạm vi dữ liệu xx đã được thu thập. Trong trường hợp này, chúng ta không nên gán bất kỳ diễn giải nào cho giao điểm y.</p>
+<p>Trong ví dụ trước, phạm vi dữ liệu thu thập cho biến xx là từ 49.000 đến 153.000 đô la chi mỗi tháng cho quảng cáo. Vì khoảng này không bao gồm giá trị x bằng không, chúng ta sẽ không cung cấp bất kỳ diễn giải nào cho giao điểm.</p>
+</div>
+<div>
+<h2>4.4 Phân tích phương sai (ANOVA)</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>4.4.1 Thiết lập và áp dụng kiểm định giả thuyết phân tích phương sai một chiều.</li><li>4.4.2 Sử dụng Python để tiến hành phân tích phương sai một chiều.</li></ul>
+<p>Trong Kiểm định các tuyên bố dựa trên một mẫu, chúng ta đã ôn lại các phương pháp tiến hành kiểm định giả thuyết cho hai trung bình; tuy nhiên, có những kịch bản trong đó nhà nghiên cứu có thể muốn so sánh ba hoặc nhiều trung bình để xác định xem bất kỳ trung bình nào khác với nhau hay không. Ví dụ, một nhà nghiên cứu y tế có thể muốn so sánh ba loại thuốc giảm đau khác nhau để so sánh thời gian trung bình để giảm đau nửa đầu. Phân tích phương sai (ANOVA) là một phương pháp thống kê cho phép nhà nghiên cứu so sánh ba hoặc nhiều trung bình và xác định xem các trung bình đều giống nhau về mặt thống kê hay ít nhất một trung bình khác với các trung bình còn lại. ANOVA một chiều tập trung vào một biến độc lập. Đối với hai biến độc lập, một phương pháp gọi là “ANOVA hai chiều” được áp dụng, nhưng phương pháp này nằm ngoài phạm vi của văn bản này. Chúng ta khám phá ANOVA một chiều tiếp theo.</p>
+<h3>ANOVA một chiều</h3>
+<p>Để so sánh ba hoặc nhiều trung bình, kích thước mẫu cho mỗi nhóm có thể là kích thước mẫu khác nhau (kích thước mẫu không cần giống hệt nhau). Đối với kiểm định giả thuyết ANOVA một chiều, chúng ta sẽ tuân theo cùng một dàn ý chung các bước kiểm định giả thuyết đã được thảo luận trong Kiểm định giả thuyết.</p>
+<p>Bước đầu tiên sẽ là viết giả thuyết không và giả thuyết đối. Đối với ANOVA một chiều, giả thuyết không và giả thuyết đối luôn được nêu như sau:</p>
+<p>H0H0: Tất cả trung bình quần thể bằng nhau: µ1=µ2=µ3=…µ1=µ2=µ3=…</p>
+<p>HaHa: Ít nhất một trung bình quần thể khác với các trung bình còn lại.</p>
+<p>Đây là các yêu cầu để sử dụng quy trình này:</p>
+<ul><li>Các mẫu ngẫu nhiên và được chọn từ các phân phối xấp xỉ chuẩn.</li><li>Các mẫu độc lập với nhau.</li><li>Phương sai quần thể xấp xỉ bằng nhau.</li></ul>
+<p>Trong thảo luận này, chúng ta giả định rằng phương sai quần thể không bằng nhau.</p>
+<p>Khi các yêu cầu này được đáp ứng, phân phối F được sử dụng làm cơ sở để tiến hành kiểm định giả thuyết.</p>
+<p>Phân phối F là một phân phối lệch (lệch sang phải), và hình dạng của phân phối phụ thuộc vào hai bậc tự do khác nhau, được gọi là bậc tự do cho tử số và bậc tự do cho mẫu số.</p>
+<p>Hình 4.10 trình bày hình dạng điển hình của phân phối F:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/266170adab2f43f9c07b29463367bcf97b9e8bb4" alt="A graph showing a nonsymmetrical F distribution curve. The horizontal axis extends from 0 to 4.5 and the vertical axis ranges from 0 to 1. The curve is skewed to the right." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 4.10 Hình dạng của phân phối F</figcaption></figure>
+<p>Thống kê kiểm định cho kiểm định giả thuyết này sẽ là tỷ số của hai phương sai, cụ thể là tỷ số của phương sai giữa các mẫu với tỷ số của các phương sai trong các mẫu.</p>
+<p>Tử số của thống kê kiểm định (phương sai giữa các mẫu) đôi khi được gọi là biến thiên do xử lý hoặc biến thiên được giải thích.</p>
+<p>Mẫu số của thống kê kiểm định (phương sai trong các mẫu) đôi khi được gọi là biến thiên do sai số, hoặc biến thiên không được giải thích.</p>
+<p>Chi tiết cho tính toán thủ công thống kê kiểm định được cung cấp tiếp theo; tuy nhiên, việc sử dụng phần mềm cho phân tích ANOVA là rất phổ biến.</p>
+<p>Cho mục đích của thảo luận này, chúng ta sẽ giả định chúng ta đang so sánh ba trung bình, nhưng hãy nhớ rằng phương pháp ANOVA có thể được áp dụng cho ba hoặc nhiều trung bình.</p>
+<ul><li>Tìm trung bình cho mỗi mẫu trong ba mẫu. Ký hiệu các trung bình này là x–1,x–2,x–3x–1,x–2,x–3. Tìm phương sai cho mỗi mẫu trong ba mẫu. Ký hiệu các phương sai này là s12,s22,s32s12,s22,s32.</li><li>Tìm trung bình chung (ký hiệu là x=x=). Đây là tổng của tất cả các giá trị dữ liệu từ ba mẫu, chia cho kích thước mẫu tổng thể.</li><li>Tính đại lượng gọi là “tổng bình phương giữa (SSB)” theo công thức sau: SSB=n1(x–1−x=)2+n2(x–2−x=)2+n3(x–3−x=)2SSB=n1(x–1−x=)2+n2(x–2−x=)2+n3(x–3−x=)2</li><li>Tính đại lượng gọi là “tổng bình phương trong (SSW)” theo công thức sau: SSW=(n1−1)s12+(n2−1)s22+(n3−1)s32SSW=(n1−1)s12+(n2−1)s22+(n3−1)s32</li><li>Tính bậc tự do cho tử số (dfndfn) và bậc tự do cho mẫu số (dfddfd). Đối với bậc tự do cho tử số, điều này được tính là số nhóm trừ 1. Ví dụ, nếu một nhà nghiên cứu y tế đang so sánh ba loại thuốc giảm đau khác nhau để so sánh thời gian trung bình để giảm đau nửa đầu, có ba nhóm, và do đó bậc tự do cho tử số sẽ là 3−1=23−1=2. Đối với bậc tự do cho mẫu số, điều này được tính là tổng kích thước mẫu trừ số nhóm.</li><li>Tính đại lượng gọi là “trung bình bình phương giữa (MSB)” theo công thức sau: MSB=SSBdfnMSB=SSBdfn</li><li>Tính đại lượng gọi là “trung bình bình phương trong (MSW)” theo công thức sau: MSW=SSWdfdMSW=SSWdfd</li><li>Tính thống kê kiểm định (FF), theo công thức sau: F=MSBMSWF=MSBMSW</li></ul>
+<p>Khi thống kê kiểm định thu được, giá trị p được tính là diện tích bên phải của thống kê kiểm định dưới đường cong phân phối FF (lưu ý rằng kiểm định giả thuyết ANOVA luôn được coi là kiểm định “đuôi phải”).</p>
+<p>Thông thường, kết quả của các tính toán này được tổ chức trong một bảng tóm tắt ANOVA như Bảng 4.17.</p>
+<table><tr><td>Biến thiên</td><td>Tổng bình phương</td><td>Bậc tự do</td><td>Trung bình bình phương</td><td>Thống kê kiểm định FF</td><td>Giá trị p</td></tr><tr><td>Giữa</td><td>SSB</td><td>dfndfn</td><td>MSB</td><td>MSBMSWMSBMSW</td><td>Diện tích bên phải của thống kê kiểm định F</td></tr><tr><td>Trong</td><td>SSW</td><td>dfddfd</td><td>MSW</td><td>Không áp dụng</td></tr></table>
+<h3>Sử dụng Python cho ANOVA một chiều</h3>
+<p>Như đã đề cập trước đó, do độ phức tạp của các tính toán này, công nghệ thường được sử dụng để tính thống kê kiểm định và giá trị p.</p>
+<p>Sử dụng Python, hàm f_oneway() được cung cấp như một phần của thư viện scipy, và hàm này cung cấp cả thống kê kiểm định và giá trị p cho kiểm định giả thuyết ANOVA một chiều.</p>
+<p>Cú pháp là gọi hàm với các mảng dữ liệu làm đối số, như trong:</p>
+<p>f_oneway(Array1, Array2, Array3, …)</p>
+<p>Hàm trả về cả thống kê kiểm định F và giá trị p cho kiểm định giả thuyết ANOVA một chiều.</p>
+<p>Chi tiết của hàm Python này được trình bày trong Ví dụ 4.25.</p>
+<p>Đây là một ví dụ từng bước để minh họa quá trình kiểm định giả thuyết ANOVA này.</p>
+<h3>Ví dụ 4.25</h3>
+<h4>Bài toán</h4>
+<p>Một quản lý hãng hàng không tuyên bố rằng độ trễ đến trung bình cho các chuyến bay từ Boston đến Dallas là giống nhau cho ba hãng hàng không: Hãng hàng không A, B và C. Dữ liệu độ trễ đến sau (theo phút) được thu thập trên các mẫu chuyến bay cho ba hãng hàng không (Bảng 4.18):</p>
+<table><tr><td>Hãng hàng không A</td><td>Hãng hàng không B</td><td>Hãng hàng không C</td></tr><tr><td>8</td><td>13</td><td>11</td></tr><tr><td>12</td><td>0</td><td>15</td></tr><tr><td>7</td><td>2</td><td>9</td></tr><tr><td>9</td><td>7</td><td>11</td></tr><tr><td>11</td><td>6</td><td>12</td></tr><tr><td>4</td><td>5</td><td>Không áp dụng</td></tr></table>
+<p>Sử dụng dữ liệu mẫu này để kiểm định tuyên bố rằng độ trễ đến trung bình là giống nhau cho ba hãng hàng không: Hãng hàng không A, B và C. Sử dụng mức ý nghĩa 0,05 cho phân tích này. Giả sử các mẫu độc lập và lấy từ các phân phối xấp xỉ chuẩn và mỗi quần thể có phương sai xấp xỉ giống nhau.</p>
+<h4>Lời giải</h4>
+<p>Bước đầu tiên trong quy trình kiểm định giả thuyết là viết giả thuyết không và giả thuyết đối dựa trên tuyên bố.</p>
+<p>Đối với kiểm định giả thuyết ANOVA, cách thiết lập giả thuyết không và giả thuyết đối được trình bày ở đây. Lưu ý rằng tuyên bố đề cập đến “độ trễ đến trung bình là giống nhau cho ba hãng hàng không”, tương ứng với giả thuyết không.</p>
+<p>H0H0: Cả ba trung bình quần thể bằng nhau: µA=µB=µCµA=µB=µC [Tuyên bố]</p>
+<p>HaHa: Ít nhất một trung bình quần thể khác với các trung bình còn lại.</p>
+<p>Chương trình Python sau tạo thống kê kiểm định F và giá trị p tương ứng cho phân tích ANOVA này:</p>
+<h3>Mã Python</h3>
+<pre>    
+    # import libraries
+    import numpy as np
+    from scipy.stats  import f_oneway
+     
+    # enter airline arrival data
+    
+    AirlineA = np.array([8, 12, 7, 9, 11, 4])
+    AirlineB = np.array([13, 0, 2, 7, 6, 5])
+    AirlineC = np.array([11, 15, 9, 11, 12])
+    
+    #f_oneway function returns both the test statistic and p-value
+    f_oneway(AirlineA, AirlineB, AirlineC)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>F_onewayResult(statistic=4.388264306955828, pvalue=0.03314999857295516)</pre>
+<p>Từ đầu ra Python này, thống kê kiểm định là F=4,388F=4,388 và giá trị p là 0,033.</p>
+<p>Bước cuối cùng trong quy trình kiểm định giả thuyết là đi đến quyết định cuối cùng về giả thuyết không. Điều này được thực hiện bằng cách so sánh giá trị p với mức ý nghĩa. Trong ví dụ này, giá trị p là 0,033 và mức ý nghĩa là 0,05: vì giá trị p &lt;&lt; mức ý nghĩa, quyết định là “bác bỏ giả thuyết không.”</p>
+<p>Kết luận: Quyết định là bác bỏ giả thuyết không. Tuyên bố tương ứng với giả thuyết không. Kịch bản này tương ứng với hàng đầu tiên trong Bảng 4.18 và do đó kết luận là: Có đủ bằng chứng để bác bỏ tuyên bố rằng độ trễ đến trung bình là giống nhau cho ba hãng hàng không. Điều này ngụ ý rằng ít nhất một trong các trung bình khác với các trung bình còn lại.</p>
+<p>Lưu ý: Phương pháp kiểm định ANOVA không chỉ định trung bình nào khác với các trung bình còn lại. Cần phân tích thống kê thêm để thực hiện xác định này.</p>
+</div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/principles-data-science/">English</a></nav></body></html>

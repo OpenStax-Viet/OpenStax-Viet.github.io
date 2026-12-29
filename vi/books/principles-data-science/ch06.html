@@ -1,0 +1,893 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên Lý Khoa Học Dữ Liệu — Chương 6 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nguyên Lý Khoa Học Dữ Liệu — Chương 6</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/principles-data-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 6</h2><p>pds-ch06-6-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1-8BLhW27gW98wp1_zq_sGVXNCQ3_BQEz"></audio><p>pds-ch06-6-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=16Q8v1qPEHc3yAOM_l3X5ut4oVK1Ob2r_"></audio><p>pds-ch06-6-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1r_I037NCEk2VPGJCJep5p_6hBKoKQoyY"></audio><p>pds-ch06-6-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=10SH9uJ-fQON886qoO15y2ZvaKbn5X8Vu"></audio><p>pds-ch06-6-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1CHwUrK546A05iZIoSlIOUpl5_nN3jnQ9"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8e05b89913ad7bf3f17b44b4a7a83e3548b160ae" alt="Person at a microphone &#xE2;&#x80;&#x9C;talking&#xE2;&#x80;&#x9D; to a humanoid robot at a trade show." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.1 Học máy có thể được sử dụng để phân loại mọi loại dữ liệu. Công nghệ nhận diện khuôn mặt dựa nhiều vào các thuật toán học máy, chẳng hạn như mô hình rừng ngẫu nhiên. (ghi công: bản chỉnh sửa từ tác phẩm “Humanoid Robot Uprising” của Steve Jurvetson/Flickr, CC BY 2.0)</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>6.1 Học máy là gì?</li><li>6.2 Phân loại bằng học máy</li><li>6.3 Học máy trong phân tích hồi quy</li><li>6.4 Cây quyết định</li><li>6.5 Các kỹ thuật học máy khác</li></ul>
+<h2>Giới thiệu</h2>
+<p>Hãy tưởng tượng một thế giới trong đó khuôn mặt của bạn là hộ chiếu của bạn. Không cần chìa khóa, thẻ hay mật khẩu; danh tính của bạn đơn giản là vẻ ngoài độc đáo của bạn. Trong thế giới này, học máy đóng vai trò người gác cổng, sử dụng các đặc điểm nhìn thấy được trên khuôn mặt của bạn để nhận diện bạn và cấp quyền truy cập cho bạn. Học máy có phạm vi ứng dụng rộng vượt xa nhận diện khuôn mặt, biến đổi cách chúng ta tương tác với công nghệ. Như chúng ta sẽ thấy trong chương này và Kiến thức cơ bản về học sâu và trí tuệ nhân tạo, học máy cũng được sử dụng trong phân tích hình ảnh y tế, diễn giải hình ảnh vệ tinh và thực tế tăng cường (ví dụ: trong trò chơi, giáo dục/đào tạo và kiến trúc/thiết kế). Nó được sử dụng để vận hành các hệ thống gợi ý và cho phân tích dự đoán. Trong chương này, chúng ta khám phá các kiến thức cơ bản về thuật toán phân loại, phân cụm và hồi quy cho phép máy học cách gắn nhãn dữ liệu một cách chính xác và đưa ra các quyết định hữu ích có thể được sử dụng trong nhiều ứng dụng này.</p>
+</div>
+<div>
+<h2>6.1 Học máy là gì?</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>6.1.1 Tóm tắt sự khác biệt giữa học có giám sát và học không giám sát trong học máy.</li><li>6.1.2 Mô tả vai trò của các tập dữ liệu huấn luyện và kiểm tra.</li><li>6.1.3 Sử dụng các đo lường độ chính xác và sai số phổ biến để xác định độ phù hợp của một mô hình.</li><li>6.1.4 Giải thích các khái niệm khớp quá mức và khớp dưới mức và cách các vấn đề này có thể ảnh hưởng bất lợi đến mô hình.</li></ul>
+<p>Một mô hình học máy (ML) là một mô hình toán học và tính toán cố gắng tìm mối quan hệ giữa các biến đầu vào và biến đầu ra (phản ứng) của một tập dữ liệu. Cách mô hình “học” là bằng cách điều chỉnh các tham số nội bộ cho đến khi mô hình đạt một mức độ chính xác nhất định (được định nghĩa là một đo lường mức độ đúng của mô hình khi được sử dụng để dự đoán. Chúng ta sẽ nói thêm về độ chính xác sau). Điều phân biệt một mô hình học máy với một mô hình toán học điển hình là người dùng không có toàn quyền kiểm soát mọi tham số được sử dụng bởi mô hình. Hơn nữa, có thể có hàng trăm, hàng nghìn, hoặc thậm chí hàng triệu tham số được sử dụng và điều chỉnh trong một mô hình ML nhất định — nhiều hơn nhiều so với một con người có thể theo dõi một cách hợp lý.</p>
+<p>Phần của tập dữ liệu đó được sử dụng cho việc học ban đầu là tập huấn luyện (hoặc dữ liệu). Thường cũng có một tập kiểm tra (hoặc dữ liệu), mà (như tên gọi ngụ ý) có thể được sử dụng để xác định xem mô hình có đủ chính xác hay không. Theo quy tắc kinh nghiệm chung, khoảng 60–80% dữ liệu có sẵn sẽ được sử dụng cho huấn luyện và dữ liệu còn lại được sử dụng cho kiểm tra. Sau khi một mô hình học máy được huấn luyện, nó có thể được sử dụng để đưa ra dự đoán khi dữ liệu đầu vào mới được đưa vào và các phản ứng được tạo ra. Có thể có nhiều vòng huấn luyện và kiểm tra trước khi mô hình ML sẵn sàng đưa ra dự đoán hoặc quyết định.</p>
+<p>Vòng đời học máy thường tuân theo các bước sau:</p>
+<ul><li>Hình thành/xác định bài toán: Nêu rõ bài toán bạn muốn mô hình giải quyết.</li><li>Thu thập và chuẩn bị dữ liệu: Thu thập dữ liệu liên quan và làm sạch nó cho phân tích.</li><li>Lựa chọn/kỹ thuật đặc trưng: Chọn các khía cạnh quan trọng của dữ liệu cho mô hình.</li><li>Lựa chọn mô hình/thuật toán: Chọn một thuật toán học máy phù hợp cho nhiệm vụ.</li><li>Huấn luyện mô hình/thuật toán: Đưa dữ liệu huấn luyện vào để dạy mô hình các mẫu hình trong dữ liệu.</li><li>Xác thực mô hình: Kiểm tra mô hình dự đoán kết quả tốt đến đâu.</li><li>Triển khai mô hình: Đưa mô hình vào làm việc trong các kịch bản thực tế.</li><li>Theo dõi và nâng cao hiệu năng: Để mắt đến độ chính xác của mô hình và cập nhật khi cần thiết.</li><li>Cải tiến và tinh chỉnh liên tục: Lặp lại và tinh chỉnh các bước dựa trên phản hồi và thay đổi.</li></ul>
+<p>Trong suốt quá trình, hãy chắc chắn ghi nhớ các cân nhắc đạo đức để đảm bảo công bằng, quyền riêng tư và minh bạch. Ví dụ, dữ liệu có được thu thập với các quyền phù hợp không? Dữ liệu huấn luyện có phản ánh chính xác cùng sự đa dạng của dữ liệu mà thuật toán cuối cùng sẽ được sử dụng trên đó không? Hiện nay có những câu hỏi nghiêm trọng về các hệ quả đạo đức của việc sử dụng thuật toán nhận diện khuôn mặt trong thực thi pháp luật, vì hình ảnh huấn luyện có thể đã được thu thập từ mọi người mà không có sự đồng ý rõ ràng của họ, và các mô hình được tạo thường phản ánh các thiên vị có thể dẫn đến kết quả phân biệt đối xử, ảnh hưởng không tương xứng đến một số nhóm nhân khẩu học nhất định, chẳng hạn như người da màu hoặc phụ nữ.</p>
+<p>Thiên vị — sai số được đưa vào bởi các mô hình tổng thể đơn giản hoặc quá cứng nhắc không nắm bắt các đặc trưng quan trọng của dữ liệu — có thể khó xác định! Một ví dụ nổi tiếng trong giới khoa học dữ liệu (mặc dù nó có thể là ngụy tạo) là “bài toán xe tăng Nga” (Emspak, 2016). Theo câu chuyện, quân đội Hoa Kỳ đã huấn luyện một mô hình ML ban đầu để phân biệt giữa xe tăng Nga và xe tăng Hoa Kỳ. Tập huấn luyện bao gồm ảnh của nhiều loại xe tăng khác nhau được sử dụng bởi cả hai quốc gia. Mặc dù mô hình ML tạo ra kết quả rất chính xác trên các tập huấn luyện và kiểm tra, nó hoạt động tệ hại ngoài thực địa. Rõ ràng, hầu hết ảnh xe tăng Nga có chất lượng thấp và mờ, trong khi ảnh xe tăng Hoa Kỳ có chất lượng cao. Họ đã vô tình huấn luyện mô hình ML của họ để phân biệt giữa ảnh chất lượng thấp và cao bất kể xe tăng của quốc gia nào được mô tả trong chúng!</p>
+<h3>Học có giám sát so với học không giám sát</h3>
+<p>Dữ liệu có thể được gắn nhãn hoặc không gắn nhãn. Dữ liệu gắn nhãn có các nhãn, danh mục hoặc lớp cụ thể liên quan đến mỗi điểm dữ liệu. Ví dụ, một tập dữ liệu chứa chiều cao, cân nặng, mức cholesterol và nhiều đo lường liên quan đến sức khỏe khác cho bệnh nhân tại một phòng khám, cùng với chỉ báo về việc mỗi người có dễ mắc bệnh tim hay không, sẽ là dữ liệu gắn nhãn. Nhãn là giá trị (có hoặc không) của biến “dễ mắc bệnh tim”. Dữ liệu không gắn nhãn không có nhãn, danh mục hoặc lớp cụ thể liên quan đến các điểm dữ liệu của nó. Ví dụ, trong tiếp thị sản phẩm, chúng ta có thể thu thập dữ liệu đại diện cho các thuộc tính khách hàng như tuổi, thu nhập và lịch sử mua hàng, và chúng ta có thể muốn xác định các nhóm khách hàng riêng biệt có đặc tính tương tự mà không biết trước các nhóm (nhãn) đó sẽ là gì.</p>
+<p>Học có giám sát sử dụng dữ liệu gắn nhãn trong các tập huấn luyện và kiểm tra của nó. Các tham số được điều chỉnh trong mô hình dựa trên tính đúng đắn của kết quả so với các nhãn đã biết. Học không giám sát huấn luyện trên dữ liệu không gắn nhãn. Thường thì, cả hai phương pháp sẽ được sử dụng trong cùng một dự án. Học không giám sát có thể được sử dụng như một bước ban đầu để tìm các mẫu hình trong tập dữ liệu, cho phép dữ liệu được gắn nhãn theo cách nào đó. Sau đó các kỹ thuật học có giám sát có thể được áp dụng cho dữ liệu gắn nhãn như một bước huấn luyện. Mô hình được tạo theo cách này sau đó có thể được sử dụng để xác định các nhãn tốt nhất cho dữ liệu tương lai (không gắn nhãn).</p>
+<h4>Học có giám sát</h4>
+<p>Học có giám sát tương tự như một học sinh học từ một người hướng dẫn. Ban đầu, học sinh có thể trả lời nhiều câu hỏi không chính xác, nhưng người hướng dẫn ở đó để sửa học sinh mỗi lần. Khi học sinh đưa ra các phản hồi (chủ yếu) đúng, có bằng chứng rằng học sinh đã học đủ tài liệu và sẽ có thể trả lời các câu hỏi tương tự đúng ngoài thế giới thực nơi nó thực sự quan trọng.</p>
+<p>Mục tiêu của học có giám sát là tạo ra một mô hình cho một ánh xạ từ tập đầu vào hoặc đặc trưng đến một tập giá trị đầu ra hoặc nhãn (xem Hình 6.2). Mô hình là hàm y=f(X)y=f(X), trong đó XX là mảng đầu vào và yy là giá trị đầu ra hoặc nhãn. Cách nó thực hiện điều này là thông qua huấn luyện và kiểm tra. Khi huấn luyện, thuật toán tạo một sự tương ứng giữa các đặc trưng đầu vào và giá trị đầu ra hoặc nhãn, thường trải qua nhiều lần lặp thử và sai cho đến khi mức độ chính xác mong muốn đạt được. Mô hình sau đó được kiểm tra trên dữ liệu bổ sung, và nếu độ chính xác vẫn đủ cao, thì mô hình có thể được triển khai để sử dụng trong các ứng dụng thực tế. Nếu không, mô hình có thể cần được điều chỉnh đáng kể hoặc bị bỏ hoàn toàn.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ed8c09291d9821edbb8c3304ad0d7e328e1d98fb" alt="A flowchart illustrating the machine learning model development process. The flowchart has four steps: Step 1: Gather Data: This is the starting point, where data is collected for training the model. Step 2: Train: The collected data is used to train the model. Step 3: Test: The trained model is evaluated on a separate dataset to assess its accuracy. Step 4: Deploy Model: If the model's accuracy is satisfactory, it is deployed for use. The flowchart also includes a feedback loop, indicating that the model may need to be retrained and retested if its performance on new data is not satisfactory." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.2 Chu trình học có giám sát. Chu trình học có giám sát bao gồm thu thập dữ liệu, huấn luyện trên một phần dữ liệu, kiểm tra trên một phần dữ liệu khác, và triển khai để giải quyết các bài toán về dữ liệu mới.</figcaption></figure>
+<p>Các ví dụ về mô hình học có giám sát bao gồm hồi quy tuyến tính (đã thảo luận trong Phân tích tương quan và hồi quy tuyến tính), hồi quy logistic, phân loại Bayes ngây thơ, cây quyết định, rừng ngẫu nhiên, và nhiều loại mạng nơ-ron. Hồi quy tuyến tính có thể không dường như là một thuật toán học máy vì không có bước sửa chữa. Một công thức đơn giản tạo ra đường phù hợp nhất. Tuy nhiên, chính công thức hồi quy đại diện cho một tối ưu hóa giảm sai số trong các giá trị dự đoán bởi đường hồi quy so với dữ liệu thực tế. Nếu mô hình hồi quy tuyến tính không đủ chính xác, dữ liệu bổ sung có thể được thu thập để cải thiện độ chính xác của mô hình, và khi đường hồi quy được tìm thấy, nó sau đó có thể được sử dụng để dự đoán các giá trị không có trong tập dữ liệu ban đầu. Hồi quy tuyến tính đã được phát triển trong các chương trước, và bạn sẽ thấy hồi quy logistic, các phương pháp Bayes, cây quyết định và rừng ngẫu nhiên sau trong chương này.</p>
+<h4>Học không giám sát</h4>
+<p>Học không giám sát giống như xây dựng một câu đố mà không có lợi ích của một bức tranh để so sánh. Không phải là không thể xây dựng một câu đố mà không có bức tranh, nhưng nó có thể khó khăn và tốn thời gian hơn.</p>
+<p>Ưu điểm chính của học không giám sát là dữ liệu huấn luyện không cần được gắn nhãn. Mọi dữ liệu được coi là đầu vào, và đầu ra thường sẽ là thông tin về cấu trúc cố hữu của dữ liệu. Các nhiệm vụ phổ biến là xác định các cụm, mẫu hình và hình dạng trong tập dữ liệu. Ví dụ, nếu vị trí hiện tại theo vĩ độ và kinh độ của mọi người trên thế giới bằng cách nào đó được biết và thu thập vào một tập dữ liệu, thì một thuật toán có thể khám phá các vị trí có mật độ người cao — do đó học được sự tồn tại của các thành phố!</p>
+<p>Các thuật toán học không giám sát bao gồm phân cụm k-means, DBScan, và một số loại mạng nơ-ron. Tổng quát hơn, hầu hết các thuật toán phân cụm và phương pháp giảm chiều như phân tích thành phần chính (PCA) và phân tích dữ liệu tô-pô (TDA) thuộc loại học không giám sát. Bạn sẽ gặp các thuật toán k-means và DBScan trong chương này. Các chủ đề nâng cao hơn về PCA và TDA nằm ngoài phạm vi của văn bản này.</p>
+<h4>Các biến thể và mô hình lai</h4>
+<p>Mặc dù chúng ta sẽ chỉ đề cập các mô hình có giám sát và không giám sát, điều quan trọng cần lưu ý là có một số mô hình học máy bổ sung.</p>
+<p>Khi một số dữ liệu trong một tập dữ liệu có nhãn và một số không có, một thuật toán học bán giám sát có thể phù hợp. Dữ liệu gắn nhãn có thể được chạy qua một thuật toán học có giám sát để tạo một mô hình dự đoán sau đó có thể được sử dụng để gắn nhãn dữ liệu không gắn nhãn, gọi là dữ liệu giả. Từ điểm này, tập dữ liệu có thể được coi là dữ liệu gắn nhãn hoàn toàn, sau đó có thể được phân tích bằng học có giám sát.</p>
+<p>Học tăng cường giới thiệu phần thưởng cho độ chính xác đồng thời phạt sự không chính xác. Mô hình này tuân theo chặt chẽ nhất phép tương tự của mối quan hệ học sinh-giáo viên. Nhiều thuật toán trong trí tuệ nhân tạo sử dụng học tăng cường. Mặc dù tăng cường thường cải thiện độ chính xác, có thể có các vấn đề trong việc khóa mô hình vào một trạng thái cứng nhắc. Ví dụ, bạn có bao giờ nhận thấy rằng khi bạn tìm kiếm trực tuyến một loại sản phẩm, bạn bắt đầu thấy quảng cáo cho những loại sản phẩm đó ở khắp mọi nơi — ngay cả sau khi bạn đã mua nó? Như thể thuật toán đã quyết định rằng sản phẩm duy nhất bạn muốn mua là thứ bạn vừa tìm kiếm!</p>
+<h3>Huấn luyện và kiểm tra một mô hình</h3>
+<p>Chúng ta biết một mô hình tốt đến đâu như thế nào? Chìa khóa là so sánh đầu ra của nó với đầu ra đã biết. Trong các mô hình học có giám sát, luôn có một chỉ số đo hiệu quả của mô hình. Trong giai đoạn huấn luyện, chỉ số này giúp xác định cách điều chỉnh mô hình để làm nó chính xác hơn. Trong giai đoạn kiểm tra, chỉ số sẽ được sử dụng để đánh giá mô hình và xác định xem nó có đủ tốt để sử dụng trên các tập dữ liệu khác để đưa ra dự đoán hay không. Trong mục này, chúng ta sẽ khám phá chu trình học có giám sát chi tiết hơn.</p>
+<h4>Xây dựng mô hình</h4>
+<p>Giả sử chúng ta được cho một tập dữ liệu với các đầu vào hoặc đặc trưng XX và nhãn hoặc giá trị yy. Mục tiêu của chúng ta là tạo ra một hàm ánh xạ y=f(X)y=f(X). Trong thực tế, chúng ta không kỳ vọng mô hình của chúng ta có thể nắm bắt hàm ff với độ chính xác 100%. Thay vào đó, chúng ta nên tìm một mô hình f^f^ sao cho các giá trị dự đoán y^=f^(X)y^=f^(X) đủ gần với yy. Trong hầu hết các trường hợp, chỉ số chúng ta sử dụng để xác định độ phù hợp của mô hình f^f^ của chúng ta là một đo lường sai số nào đó giữa y^y^ và yy (ví dụ: xem tính toán các phần dư của một hồi quy tuyến tính trong Phân tích tương quan và hồi quy tuyến tính). Cách sai số được đo là cụ thể cho loại mô hình chúng ta đang xây dựng và bản chất của các đầu ra. Khi các đầu ra là nhãn, chúng ta có thể sử dụng một số đếm hoặc phần trăm các phân loại sai. Khi các đầu ra là số, chúng ta có thể tìm tổng khoảng cách (tuyệt đối, bình phương, v.v.) giữa các giá trị đầu ra dự đoán và thực tế.</p>
+<p>Đầu tiên, dữ liệu được tách thành một tập huấn luyện và tập kiểm tra. Thường khoảng 60–80% dữ liệu được sử dụng cho huấn luyện với lượng còn lại được sử dụng cho kiểm tra. Trong khi huấn luyện, các tham số có thể được điều chỉnh để giảm sai số. Kết quả của giai đoạn huấn luyện sẽ là mô hình f^f^. Sau đó, mô hình được kiểm tra trên tập kiểm tra và sai số được tính giữa các giá trị dự đoán và đầu ra đã biết. Nếu mô hình đáp ứng một ngưỡng độ chính xác được xác định trước nào đó (sai số đủ thấp), thì mô hình có thể được sử dụng với một số độ tin cậy để đưa ra dự đoán về dữ liệu mới.</p>
+<h4>Các đo lường độ chính xác</h4>
+<p>Như đã đề cập trước đó, điều quan trọng là đo các mô hình học máy của chúng ta tốt đến đâu. Việc lựa chọn một đo lường độ chính xác cụ thể phụ thuộc vào bản chất của bài toán. Đây là một số đo lường độ chính xác phổ biến cho các nhiệm vụ học máy khác nhau:</p>
+<ul><li>Phân loại</li><li>Độ chính xác là tỷ số của các dự đoán đúng với tổng số dự đoán.</li><li>Độ chính xác dự đoán dương (p)(p) là tỷ số của các dự đoán dương tính thật (TP)(TP) với tổng số dự đoán dương (dương tính thật cộng dương tính giả) (TP+FP)(TP+FP). Điều này hữu ích khi biến phản ứng là đúng/sai và chúng ta muốn giảm thiểu dương tính giả. p=TPTP+FPp=TPTP+FP</li><li>Độ bao phủ (r)(r) là tỷ số của các dự đoán dương tính thật (TP)(TP) với tổng số dương tính thực tế (dương tính thật cộng âm tính giả (TP+FN)(TP+FN) dự đoán. Điều này hữu ích khi biến phản ứng là đúng/sai và chúng ta muốn giảm thiểu âm tính giả. r=TPTP+FNr=TPTP+FN</li><li>Điểm F1 là sự kết hợp của độ chính xác dự đoán dương (p)(p) và độ bao phủ (r)(r). F1=2(p)(r)p+r=2TP2TP+FP+FNF1=2(p)(r)p+r=2TP2TP+FP+FN</li><li>Hồi quy (so sánh các giá trị dự đoán, y^iy^i , và các giá trị thực tế, yiyi )</li><li>Sai số tuyệt đối trung bình (MAE): 1n∑i=1n|yi−y^i|1n∑i=1n|yi−y^i|</li><li>Sai số phần trăm tuyệt đối trung bình (MAPE): 1n∑i=1n|yi−y^iyi|1n∑i=1n|yi−y^iyi|</li><li>Sai số bình phương trung bình (MSE): 1n∑i=1n(yi−y^i)21n∑i=1n(yi−y^i)2</li><li>Sai số bình phương trung bình gốc (RMSE): 1n∑i=1n(yi−y^i)21n∑i=1n(yi−y^i)2</li><li>R-bình phương là tỷ lệ phương sai trong biến phản ứng có thể dự đoán được từ (các) biến đầu vào.</li></ul>
+<p>Lưu ý rằng MAE và RMSE, cũng đã thảo luận trong Các phương pháp đánh giá dự báo, có cùng đơn vị như chính dữ liệu. MSE và RMSE có thể rất nhạy cảm với các giá trị ngoại lệ vì các hiệu số được bình phương. MAPE (cũng đã giới thiệu trong Các phương pháp đánh giá dự báo) thường được đại diện ở dạng phần trăm, bạn có thể dễ dàng tìm bằng cách nhân điểm MAPE thô với 100%. Đo lường R-bình phương, được thảo luận trong Thống kê suy luận và phân tích hồi quy trong bối cảnh hồi quy tuyến tính, có thể được tính bằng các gói phần mềm thống kê, mặc dù chúng ta sẽ không sử dụng đáng kể nó trong chương này. Trong mọi trường hợp, giá trị của số hạng sai số càng nhỏ, việc mô hình hóa càng chính xác.</p>
+<p>Do các tính toán tẻ nhạt liên quan đến các đo lường này, các gói phần mềm thống kê thường được sử dụng để tính chúng trong thực tế. Nhưng điều quan trọng đối với mọi nhà khoa học dữ liệu là hiểu các công thức hoạt động như thế nào để kết quả có thể được đánh giá và diễn giải chính xác. Tiếp theo, chúng ta sẽ tính một ví dụ nhỏ bằng tay để bạn có thể có kinh nghiệm với các công thức.</p>
+<h3>Ví dụ 6.1</h3>
+<h4>Bài toán</h4>
+<p>Một xét nghiệm COVID-19 đã được áp dụng cho 1.000 bệnh nhân. Hai trăm ba mươi lăm người xét nghiệm dương tính với COVID-19, trong khi 765 người còn lại xét nghiệm âm tính. Trong số những người xét nghiệm dương tính, 198 người hóa ra mang vi-rút COVID-19, và 37 người không có vi-rút. Trong số những người xét nghiệm âm tính, 63 bệnh nhân thực sự có vi-rút, trong khi 702 người còn lại không có. Tính độ chính xác, độ chính xác dự đoán dương, độ bao phủ và điểm F1 cho thí nghiệm này.</p>
+<h4>Lời giải</h4>
+<p>Đầu tiên, tổng số dự đoán đúng là: 198 dự đoán dương tính thật + 702 dự đoán âm tính thật, với tổng TP+TN=900TP+TN=900. Vì vậy độ chính xác là 9001.000=0,9(90%)9001.000=0,9(90%).</p>
+<p>Đối với độ chính xác dự đoán dương, chúng ta sử dụng TP=198TP=198 và FPFP (dương tính giả) =37=37, và chúng ta có: p=TPTP+FP=198198+37=0,843p=TPTP+FP=198198+37=0,843 (84,3%).</p>
+<p>Đối với độ bao phủ, chúng ta sử dụng TP=198TP=198 và FNFN (âm tính giả) =63=63, và chúng ta có: r=TPTP+FN=198198+63=0,759r=TPTP+FN=198198+63=0,759 (75,9%).</p>
+<p>Cuối cùng, F1=2(p)(r)p+r=2(0,843)(0,759)0,843+0,759=0,799F1=2(p)(r)p+r=2(0,843)(0,759)0,843+0,759=0,799 (79,9%).</p>
+<h3>Ví dụ 6.2</h3>
+<h4>Bài toán</h4>
+<p>Điểm thi tương quan dương với thời gian dành cho việc học cho kỳ thi. Bạn đã thu thập dữ liệu sau (các cặp thời gian học theo giờ và điểm thi):</p>
+<p>(9,8; 83,0), (8,2; 87,7), (5,2; 61,6), (8,0; 77,8), (2,1; 42,2), (6,8; 62,1), (2,3; 30,9), (9,5; 94,4), (6,6; 76,2), (9,5; 93,1)</p>
+<p>Sử dụng 80% tập dữ liệu để tạo một mô hình tuyến tính và thảo luận độ chính xác của mô hình trên tập kiểm tra còn lại.</p>
+<h4>Lời giải</h4>
+<p>Vì có 10 điểm dữ liệu, chúng ta sử dụng 8 trong số chúng cho huấn luyện, vì 8 là 80% của 10.</p>
+<p>Dữ liệu huấn luyện: (9,8; 83,0), (8,2; 87,7), (5,2; 61,6), (8,0; 77,8), (2,1; 42,2), (6,8; 62,1), (2,3; 30,9), (9,5; 94,4)</p>
+<p>Mô hình hồi quy tuyến tính phù hợp nhất với dữ liệu huấn luyện là y=21,7+7,1xy=21,7+7,1x. (Xem Phân tích tương quan và hồi quy tuyến tính để biết chi tiết về hồi quy tuyến tính.) Chúng ta sẽ tính MAE, MAPE, MSE và RMSE cho hai điểm dữ liệu còn lại (tập kiểm tra) như trong Bảng 6.1.</p>
+<table><tr><td>x</td><td>Dự đoán</td><td>Giá trị thực tế</td><td>Hiệu số (Sai số)</td></tr><tr><td>2,3</td><td>21,7+7,1(2,3)=38,0321,7+7,1(2,3)=38,03</td><td>30,9</td><td>-7,13</td></tr><tr><td>9,5</td><td>21,7+7,1(9,5)=89,1521,7+7,1(9,5)=89,15</td><td>94,4</td><td>5,25</td></tr></table>
+<ul><li>MAE=12(|−7,13|+|5,25|)=6,19MAE=12(|−7,13|+|5,25|)=6,19</li><li>MAPE=12(|−7,1330,9|+|5,2594,4|)=0,143MAPE=12(|−7,1330,9|+|5,2594,4|)=0,143, hoặc 14,3%</li><li>MSE cho mô hình bậc ba: 12((−7,13)2+5,252)=39,212((−7,13)2+5,252)=39,2</li><li>RMSE cho mô hình bậc ba: 39,2=6,2639,2=6,26</li></ul>
+<p>MAE và RMSE đều cho thấy dự đoán của mô hình lệch trung bình khoảng 6,2 điểm so với các giá trị thực tế. MAPE gợi ý rằng mô hình có sai số khoảng 14,3% trung bình.</p>
+<h3>Khớp quá mức và khớp dưới mức</h3>
+<p>Độ chính xác 100% có thể đạt được từ một thuật toán học máy không? Trong mọi bài tập trừ những bài tầm thường nhất, câu trả lời là một tiếng không vang dội. Dữ liệu thực tế có nhiễu, thường không đầy đủ, và hiếm khi phù hợp với một mô hình đơn giản. (Hãy nhớ lại từ Thu thập và chuẩn bị dữ liệu rằng chúng ta đã định nghĩa dữ liệu có nhiễu là dữ liệu chứa sai số, sự không nhất quán hoặc biến động ngẫu nhiên có thể ảnh hưởng tiêu cực đến độ chính xác và độ tin cậy của phân tích và diễn giải dữ liệu.) Hai trong số các vấn đề phổ biến nhất với các thuật toán học máy là khớp quá mức và khớp dưới mức.</p>
+<p>Khớp quá mức xảy ra khi mô hình được điều chỉnh để khớp dữ liệu huấn luyện quá chặt, dẫn đến một mô hình phức tạp quá cụ thể cho dữ liệu huấn luyện. Khi một mô hình như vậy được cho dữ liệu ngoài tập huấn luyện, nó có thể hoạt động tệ hơn, một hiện tượng được gọi là phương sai cao.</p>
+<p>Khớp dưới mức xảy ra khi mô hình không đủ mạnh để nắm bắt các đặc trưng thiết yếu của dữ liệu. Điều này có thể do tập dữ liệu quá nhỏ để huấn luyện, chọn một thuật toán học máy quá cứng nhắc, hoặc kết hợp cả hai. Một mô hình bị khớp dưới mức có thể được cho là có thiên vị cao.</p>
+<p>Thường thì, một mô hình có phương sai thấp sẽ có thiên vị cao, và một mô hình có thiên vị thấp sẽ có phương sai cao. Điều này được gọi là sự đánh đổi thiên vị-phương sai.</p>
+<h4>Khớp quá mức</h4>
+<p>Ban đầu có thể dường như mong muốn tạo ra một mô hình không mắc lỗi nào trên dữ liệu huấn luyện; tuy nhiên, các mô hình “hoàn hảo” như vậy thường tệ hại trong việc đưa ra dự đoán về dữ liệu không có trong tập huấn luyện. Tốt nhất là giải thích ý tưởng này bằng ví dụ.</p>
+<p>Giả sử chúng ta muốn tạo một mô hình cho mối quan hệ giữa x và y dựa trên tập dữ liệu cho trước,</p>
+<p>Chúng ta sẽ tạo mô hình như thế nào? Chúng ta có thể đầu tiên chia S thành một tập huấn luyện, Strain={(2,10),(4,9),(6,6),(8,7)}Strain={(2,10),(4,9),(6,6),(8,7)}, và tập kiểm tra, Stest={(10,4),(12,5)}Stest={(10,4),(12,5)}. Có thể chứng minh rằng phương trình bậc ba, y^=18x3−74x2+132x+3y^=18x3−74x2+132x+3, khớp dữ liệu huấn luyện hoàn hảo. Tuy nhiên, không có lý do gì để kỳ vọng mối quan hệ giữa x và y thực sự là bậc ba. Thật vậy, các dự đoán của mô hình bậc ba trên StestStest là tệ hại! Xem Bảng 6.2.</p>
+<table><tr><td>x</td><td>Dự đoán, mô hình bậc ba</td><td>Giá trị thực tế, y</td></tr><tr><td>10</td><td>18</td><td>4</td></tr><tr><td>12</td><td>45</td><td>5</td></tr></table>
+<p>Mô hình tuyến tính (hồi quy tuyến tính) đại diện cho độ khớp tốt nhất cho bốn điểm dữ liệu đầu tiên là y^=−0,6x+11y^=−0,6x+11. Hình 6.3 trình bày các điểm dữ liệu cùng với hai mô hình.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f83cfa7435bf1d5918a2cdfcb7dfb408a5dd44ef" alt="A line graph of cubic and linear models for a set of points. The Y axis ranges from 0 to 20. The X axis ranges from 0 to 14. A blue linear line declines from left to right from about 11 to 2.5. An orange line forming organic cubic curve, intersects blue linear line at four data points (2,10), (4, 9), (6, 6), (8, 7) .Two additional data points (10, 4) and (12, 5) exists on the linear line." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.3 Các điểm dữ liệu dọc theo một mô hình bậc ba và một mô hình tuyến tính. Bốn điểm dữ liệu trong StrainStrain có thể được khớp lên một đường cong bậc ba (sai số 0%), nhưng nó làm kém trên dữ liệu bổ sung từ dữ liệu kiểm tra, StestStest. Đường cong bậc ba khớp quá mức dữ liệu huấn luyện. Đường hồi quy không khớp dữ liệu huấn luyện chính xác; tuy nhiên, nó làm tốt hơn trong việc dự đoán dữ liệu bổ sung.</figcaption></figure>
+<p>Để có cảm nhận tốt về mô hình tuyến tính tốt hơn bao nhiêu so với mô hình bậc ba trong ví dụ này, chúng ta sẽ tính MAPE và RMSE cho mỗi mô hình, như trình bày trong Bảng 6.3.</p>
+<table><tr><td>xixi</td><td>Giá trị thực tế, yiyi</td><td>Dự đoán, yiyi, mô hình bậc ba</td><td></td><td>yi−y^i</td><td></td><td>yi−y^i</td><td>, mô hình bậc ba</td><td>Dự đoán, y^iy^i, mô hình tuyến tính</td><td></td><td>yi−y^i</td><td></td><td>yi−y^i</td><td>, mô hình tuyến tính</td></tr><tr><td>2</td><td>10</td><td>10</td><td>0</td><td>9,8</td><td>0,2</td></tr><tr><td>4</td><td>9</td><td>9</td><td>0</td><td>8,6</td><td>0,4</td></tr><tr><td>6</td><td>6</td><td>6</td><td>0</td><td>7,4</td><td>1,4</td></tr><tr><td>8</td><td>7</td><td>7</td><td>0</td><td>6,2</td><td>0,8</td></tr><tr><td>10</td><td>4</td><td>18</td><td>14</td><td>5</td><td>1</td></tr><tr><td>12</td><td>5</td><td>45</td><td>40</td><td>3,8</td><td>1,2</td></tr></table>
+<ul><li>MAPE cho mô hình bậc ba: 16(0/10+0/9+0/6+0/7+14/4+40/5)=1,91716(0/10+0/9+0/6+0/7+14/4+40/5)=1,917, hoặc 191,7%191,7%</li><li>RMSE cho mô hình bậc ba: 16(02+02+02+02+142+402)=17,316(02+02+02+02+142+402)=17,3</li><li>MAPE cho mô hình tuyến tính: 16(0,2/10+0,4/9+1,4/6+0,8/7+1/4+1,2/5)=0,1516(0,2/10+0,4/9+1,4/6+0,8/7+1/4+1,2/5)=0,15, hoặc 15%15%</li><li>RMSE cho mô hình tuyến tính: 16(0,22+0,42+1,42+0,82+12+1,22)=0,9316(0,22+0,42+1,42+0,82+12+1,22)=0,93</li></ul>
+<p>Các giá trị MAPE và RMSE cho mô hình tuyến tính thấp hơn nhiều so với các giá trị tương ứng của chúng cho mô hình bậc ba mặc dù mô hình sau dự đoán bốn giá trị với độ chính xác 100%.</p>
+<h4>Khớp dưới mức</h4>
+<p>Một mô hình bị khớp dưới mức có thể hoạt động tốt trên một số dữ liệu đầu vào và kém trên dữ liệu khác. Điều này là vì một mô hình khớp dưới mức không phát hiện được một số đặc trưng quan trọng của tập dữ liệu.</p>
+<h3>Ví dụ 6.3</h3>
+<h4>Bài toán</h4>
+<p>Một học sinh ghi lại thời gian dành cho mỗi bộ bài tập về nhà trong khóa học thống kê của họ. Mỗi bộ bài tập về nhà có độ dài tương đối tương tự, nhưng học sinh nhận thấy họ dành ngày càng ít thời gian hoàn thành chúng khi học kỳ trôi qua. Tìm mô hình hồi quy tuyến tính cho dữ liệu trong Bảng 6.4 và thảo luận hiệu quả của nó trong việc đưa ra các dự đoán tiếp theo.</p>
+<table><tr><td>Bộ bài tập về nhà</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>Thời gian (giờ)</td><td>9,8</td><td>5,3</td><td>3,4</td><td>2,6</td><td>1,9</td><td>1,7</td></tr></table>
+<h4>Lời giải</h4>
+<p>Có một xu hướng giảm rõ ràng trong dữ liệu. Một mô hình hồi quy tuyến tính đơn giản cho dữ liệu này là:</p>
+<p>Tuy nhiên, đường phù hợp nhất dường như không khớp dữ liệu tốt lắm. Không có cách nào một hàm tuyến tính có thể uốn cong theo cách các điểm dữ liệu dường như làm trong ví dụ này (xem Hình 6.4).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fd9f1ae68bf49cd736a68aae97224c7e905dc8d4" alt="A line graph labeled &#xE2;&#x80;&#x9C;time spend on HW problem sets.&#xE2;&#x80;&#x9D; The X axis is labeled &#xE2;&#x80;&#x9C;Problem Set&#xE2;&#x80;&#x9D; and ranges from 0 to 8. The Y axis is labeled &#xE2;&#x80;&#x9C;time spent (hours)&#xE2;&#x80;&#x9D; and ranges from -2 to 12. The graph contains a scatterplot of six data points with the linear model that best fits the data&#xE2;&#x80;&#x94;a straight blue line that declines from 9 to -1. A blue line is fitted to the data, and the point (7, -1) is highlighted in orange." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.4 Mô hình tuyến tính phù hợp nhất với dữ liệu trong Ví dụ 6.3. Đồ thị này chứa một biểu đồ phân tán của sáu điểm dữ liệu cùng với mô hình tuyến tính phù hợp nhất với dữ liệu. Đây là một trường hợp rõ ràng của khớp dưới mức.</figcaption></figure>
+<p>Một vấn đề khác với việc sử dụng mô hình tuyến tính cho dữ liệu trong Bảng 6.4 là cuối cùng các giá trị của y^y^ trở nên âm! Theo mô hình này, sẽ mất khoảng −1−1 giờ để hoàn thành bộ bài tập về nhà thứ 7, điều này là vô lý. Có lẽ một mô hình hàm mũ giảm, trình bày trong Hình 6.5, sẽ hoạt động tốt hơn ở đây. Lựa chọn mô hình phù hợp là cách hiệu quả nhất để xử lý khớp dưới mức.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1954e09d9bbe0024788ef88ff69836b7f1dc66d5" alt="A line graph labeled &#xE2;&#x80;&#x9C;time spend on HW problem sets (exponential model).&#xE2;&#x80;&#x9D; The X axis is labeled &#xE2;&#x80;&#x9C;Problem Set&#xE2;&#x80;&#x9D; and ranges from 0 to 8. The Y axis is labeled &#xE2;&#x80;&#x9C;time spent (hours)&#xE2;&#x80;&#x9D; and ranges from -2 to 12. The graph contains a scatterplot of six data points with the linear model that best fits the data&#xE2;&#x80;&#x94;a curved blue line that declines from 11 to 1. The point (7, -1) is highlighted in orange" loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.5 Mô hình hàm mũ phù hợp nhất với dữ liệu trong Ví dụ 6.3. Đồ thị này chứa một biểu đồ phân tán của sáu điểm dữ liệu cùng với mô hình hàm mũ phù hợp nhất với dữ liệu. Dưới mô hình này, dự đoán y^=1y^=1 khi x=7x=7 dường như hợp lý hơn nhiều.</figcaption></figure>
+</div>
+<div>
+<h2>6.2 Phân loại bằng học máy</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>6.2.1 Thực hiện hồi quy logistic trên các tập dữ liệu và diễn giải kết quả.</li><li>6.2.2 Thực hiện phân cụm k-means trên các tập dữ liệu.</li><li>6.2.3 Định nghĩa khái niệm phân cụm dựa trên mật độ và sử dụng DBScan trên các tập dữ liệu.</li><li>6.2.4 Diễn giải ma trận nhầm lẫn trong phân cụm hoặc phân loại dữ liệu.</li></ul>
+<p>Các bài toán phân loại có nhiều dạng. Ví dụ, giả sử bạn được giao nhiệm vụ tạo một thuật toán chẩn đoán bệnh tim. Các đặc trưng đầu vào có thể bao gồm giới tính sinh học, tuổi, dữ liệu huyết áp và mức cholesterol. Đầu ra sẽ là: có (chẩn đoán bệnh tim) hoặc không (không chẩn đoán bệnh tim). Tức là, thuật toán của bạn nên phân loại bệnh nhân là “có” hoặc “không” dựa trên một mảng đặc trưng, hay triệu chứng theo thuật ngữ y tế. Hồi quy logistic là một công cụ cho phân loại khi chỉ có hai đầu ra có thể có. Điều này thường được gọi là bài toán phân loại nhị phân (nhị thức). Nếu mục tiêu là phân loại dữ liệu thành nhiều hơn hai lớp hoặc danh mục, thì bài toán được gọi là phân loại đa lớp (đa thức).</p>
+<p>Các loại bài toán phân loại khác liên quan đến việc tìm hai hoặc nhiều cụm trong dữ liệu. Một cụm là một tập hợp các điểm dữ liệu gần nhau hơn so với các điểm dữ liệu khác, theo một định nghĩa nào đó về sự gần gũi. Ví dụ, một số đặc tính nhất định của âm nhạc, như nhịp độ, nhạc cụ, độ dài tổng thể và các loại mẫu hợp âm được sử dụng, có thể được sử dụng làm đặc trưng để phân loại âm nhạc thành các thể loại khác nhau, như rock, pop, đồng quê và hip-hop. Một thuật toán học máy có giám sát như cây quyết định (xem Cây quyết định) hoặc rừng ngẫu nhiên (xem Các kỹ thuật học máy khác) có thể được huấn luyện và sử dụng để phân loại âm nhạc thành các thể loại được xác định trước khác nhau. Ngoài ra, một mô hình không giám sát như phân cụm k-means có thể được sử dụng để nhóm các bài hát nghe tương tự lại với nhau mà không nhất thiết tuân theo một khái niệm thể loại.</p>
+<p>Mục này sẽ tập trung vào các kỹ thuật hồi quy logistic và thuật toán phân cụm như k-means và DBScan. Chúng ta sẽ sử dụng các đo lường độ chính xác bao gồm ma trận nhầm lẫn.</p>
+<h3>Hồi quy logistic</h3>
+<p>Một mô hình hồi quy logistic L(X)L(X) lấy các vectơ đầu vào XX (đặc trưng) và tạo ra một đầu ra “có” hoặc “không”. Giống như hồi quy tuyến tính, mô hình hồi quy logistic đầu tiên khớp một hàm liên tục dựa trên dữ liệu đã biết, gắn nhãn. Tuy nhiên, thay vì khớp một đường thẳng với dữ liệu, một hàm sigmoid được sử dụng. Hàm sigmoid là một loại hàm cụ thể ánh xạ bất kỳ số giá trị thực nào thành một giá trị trong khoảng từ 0 đến 1. Thuật ngữ sigmoid xuất phát từ thực tế đồ thị có hình dạng “S” đặc trưng (như trình bày trong Hình 6.6), và sigma (σ)(σ) là chữ cái Hy Lạp tương ứng với chữ S của chúng ta. Chúng ta thường sử dụng ký hiệu σ(x)σ(x) để ký hiệu một hàm sigmoid. Công thức cơ bản cho sigmoid là:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f5d4de06888413ac546183903c95a7d7fad7a8db" alt="A line graph.&#xE2;&#x80;&#x9D; The X axis ranges from -1 to 1 and a y axis in the center of the graph ranges from 0 to 1. The graph displays a sigmoid function that forms an S-curve that starts at (-1, 0), crosses the center Y axis at (0, 0.5), and ends at (1, 1)." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.6 Đồ thị của một hàm sigmoid điển hình</figcaption></figure>
+<p>Một ưu điểm của sigmoid so với một hàm tuyến tính là các giá trị của sigmoid ở gần 0 khi xx âm và gần 1 khi xx dương. Điều này làm nó lý tưởng để phân loại các đầu vào tùy ý xx thành một trong hai lớp, “có” (1) hoặc “không” (0). Thật vậy, chúng ta có thể diễn giải trục y là xác suất một sự kiện xảy ra. Hàm sigmoid có thể được dịch chuyển sang phải hoặc trái và nén hoặc mở rộng theo chiều ngang khi cần thiết để khớp dữ liệu. Trong công thức sau, các tham số aa và bb kiểm soát vị trí và hình dạng của hàm sigmoid, tương ứng.</p>
+<p>Công thức này có thể dường như phức tạp ban đầu, nó được xây dựng từ các yếu tố đơn giản. Sự hiện diện của a+bxa+bx gợi ý rằng có thể có một hồi quy tuyến tính y=a+bxy=a+bx ẩn trong nền. Thật vậy, nếu chúng ta giải để tìm hàm ngược của σ(x)σ(x), chúng ta có thể sử dụng nó để cô lập a+bxa+bx, điều này đến lượt nó cho phép chúng ta sử dụng các kỹ thuật hồi quy tuyến tính tiêu chuẩn để xây dựng hồi quy logistic. Hãy nhớ lại rằng hàm logarit tự nhiên, ln nn, là hàm ngược cho hàm mũ, exex. Trong phần sau, đặt pp đại diện cho σ(x)σ(x).</p>
+<p>Trong dòng cuối cùng, chúng ta đã sử dụng tính chất lũy thừa của logarit, ln An=n ln Aln An=n ln A, với lũy thừa n=−1n=−1. Hàm chúng ta vừa thu được được gọi là hàm logit.</p>
+<p>Tính chất then chốt của hàm logit là nó là hàm ngược của σ(x)σ(x). Hãy nhớ lại từ đại số, nếu g(x)g(x) là hàm ngược của f(x)f(x), thì chúng ta có g(f(x))=xg(f(x))=x đối với mọi xx. Trong trường hợp của chúng ta, điều đó có nghĩa là logit(σ(x))=xlogit(σ(x))=x, đối với mọi xx. Giờ áp dụng hàm logit cho hàm sigmoid tổng quát, chúng ta có thể viết:</p>
+<p>Do đó, hàm logit tuyến tính hóa sigmoid. Hãy đi sâu hơn một chút vào hàm logit và điều nó đo.</p>
+<h4>Log-odds và hồi quy logistic rời rạc</h4>
+<p>Hồi quy logistic là một mô hình dự đoán dựa trên ý tưởng về odds. Odds một sự kiện E xảy ra là tỷ số của xác suất E xảy ra trên xác suất E không xảy ra. Đặt p=P(E)p=P(E).</p>
+<p>Do đó, hàm logit đơn giản là logarit của odds của một sự kiện với xác suất cho trước pp. Đây là lý do logit thường được gọi là log-odds. Trong khi các xác suất (p)(p) dao động từ 0 đến 1, log-odds sẽ dao động từ −∞−∞ (âm vô cực) đến ∞∞ (vô cực).</p>
+<p>Giả sử chúng ta muốn dự đoán khả năng của một sự kiện AA, với điều kiện một sự kiện khác BB xảy ra hoặc không xảy ra. Chúng ta sẽ tạo một mô hình hồi quy logistic, f(x)=11+e−(a+bx)f(x)=11+e−(a+bx), sao cho:</p>
+<ul><li>f(0)f(0) là khả năng AA xảy ra khi BB không xảy ra, và</li><li>f(1)f(1) là khả năng AA xảy ra khi BB xảy ra.</li></ul>
+<p>Chúng ta thu được aa và bb bằng hàm logit. Nếu p1p1 là xác suất AA xảy ra với điều kiện BB không xảy ra (tức là, p1=P(A|B′)p1=P(A|B′)), sử dụng ký hiệu xác suất có điều kiện (xem Phân phối xác suất liên tục chuẩn), và nếu p2p2 là xác suất AA xảy ra với điều kiện BB xảy ra (tức là, p2=P(A|B)p2=P(A|B)), thì</p>
+<p>a=logit(p1)a=logit(p1), và b=logit(p2)−logit(p1)b=logit(p2)−logit(p1)</p>
+<p>Mô hình này được gọi là hồi quy logistic rời rạc vì biến đặc trưng là 1 hoặc 0 (liệu sự kiện BB có xảy ra hay không).</p>
+<h3>Ví dụ 6.4</h3>
+<h4>Bài toán</h4>
+<p>Tại một trường đại học cụ thể, người ta đã thấy rằng sinh viên trong bang có khả năng tốt nghiệp cao hơn sinh viên ngoài bang. Khoảng 75% sinh viên trong bang cuối cùng tốt nghiệp, trong khi chỉ khoảng 30% sinh viên ngoài bang làm như vậy. Xây dựng một mô hình hồi quy logistic rời rạc dựa trên dữ liệu này.</p>
+<h4>Lời giải</h4>
+<p>Đặt p1=0,3p1=0,3, là xác suất tốt nghiệp nếu biến “trong bang” là sai, hoặc 0. Đặt p2=0,75p2=0,75, là xác suất tốt nghiệp nếu biến “trong bang” là đúng, hoặc 1.</p>
+<p>Vì vậy a=logit(p1)=−0,847a=logit(p1)=−0,847, và b=logit(p2)−logit(p1)=1,099−(−0,847)=1,946b=logit(p2)−logit(p1)=1,099−(−0,847)=1,946. Do đó, mô hình là:</p>
+<p>Bạn có thể xác minh rằng f(0)=0,3f(0)=0,3 và f(1)=0,75f(1)=0,75.</p>
+<p>Ví dụ trước chỉ sử dụng một biến đặc trưng duy nhất, “trong bang”, và vì vậy tính hữu ích của mô hình rất hạn chế. Chúng ta sẽ thấy cách mở rộng mô hình để bao gồm nhiều đầu vào hoặc đặc trưng trong Các kỹ thuật hồi quy bội.</p>
+<h4>Khả năng tối đa và hồi quy logistic liên tục</h4>
+<p>Phương pháp hồi quy logistic cũng có thể được sử dụng để dự đoán một phản ứng có/không dựa trên đầu vào liên tục. Việc xây dựng mô hình yêu cầu tìm các giá trị cho các tham số của hàm sigmoid tạo ra kết quả chính xác nhất. Để giải thích điều này hoạt động như thế nào, trước tiên hãy nói về khả năng. Khả năng cho một mô hình f(x)f(x) được tính như sau. Đối với mỗi điểm dữ liệu xkxk, nếu nhãn của xkxk là 1 (hoặc có), thì tính f(xk)f(xk); nếu nhãn là 0 (hoặc không), thì tính 1−f(xk)1−f(xk). Tích của các kết quả riêng lẻ này là điểm khả năng cho mô hình. Chúng ta muốn tìm mô hình có khả năng tối đa.</p>
+<h3>Ví dụ 6.5</h3>
+<h4>Bài toán</h4>
+<p>Xem xét các mô hình</p>
+<p>Giả sử có bốn điểm dữ liệu, A=1A=1, B=2B=2, C=3C=3, D=4D=4, và cả AA và BB được biết có nhãn 0, trong khi CC và DD có nhãn 1. Tìm điểm khả năng của mỗi mô hình và xác định mô hình nào phù hợp hơn cho dữ liệu cho trước.</p>
+<h4>Lời giải</h4>
+<p>Đối với mô hình ff, các khả năng dự đoán là f(1)=0,378f(1)=0,378, f(2)=0,646f(2)=0,646, f(3)=0,846f(3)=0,846, và f(4)=0,943f(4)=0,943. Vì x=1x=1 và 2 có nhãn 0, trong khi x=3x=3 và 4 có nhãn 1, chúng ta tính:</p>
+<p>Đối với mô hình gg, các khả năng dự đoán là g(1)=0,214g(1)=0,214, g(2)=0,378g(2)=0,378, g(3)=0,574g(3)=0,574, và g(4)=0,75g(4)=0,75.</p>
+<p>Do đó, mô hình gg là mô hình tốt hơn trong hai mô hình trên dữ liệu này.</p>
+<p>Người ta tìm mô hình có khả năng tối đa như thế nào? Phương pháp chính xác để tìm các hệ số aa và bb cho mô hình σ(a+bx)σ(a+bx) nằm ngoài phạm vi của văn bản này. May mắn thay, có các gói phần mềm có sẵn có thể được sử dụng để thực hiện công việc cho bạn.</p>
+<p>Ví dụ, cùng trường đại học đã chạy một nghiên cứu về hiệu ứng của điểm trung bình năm nhất đối với việc hoàn thành bằng đại học. Một mẫu nhỏ của dữ liệu được trình bày trong Bảng 6.5. Mô hình phù hợp nhất với dữ liệu này là gì?</p>
+<table><tr><td>Điểm trung bình</td><td>Đã hoàn thành đại học?</td></tr><tr><td>1,5</td><td>Không</td></tr><tr><td>2,4</td><td>Có</td></tr><tr><td>3,4</td><td>Có</td></tr><tr><td>2,1</td><td>Không</td></tr><tr><td>2,5</td><td>Có</td></tr><tr><td>0,8</td><td>Không</td></tr><tr><td>2,9</td><td>Không</td></tr><tr><td>4,0</td><td>Có</td></tr><tr><td>2,3</td><td>Có</td></tr><tr><td>2,1</td><td>Không</td></tr><tr><td>3,6</td><td>Có</td></tr><tr><td>0,5</td><td>Không</td></tr></table>
+<p>Hình 6.7 trình bày dữ liệu ở dạng đồ họa.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0582415c8daf3513a2568d23191da660d00efff6" alt="A line graph with an X axis that ranges from 0 to 4 and a Y axis that ranges from 0 to 1. There are five data points at 0 on the Y axis (0, 0.5,) (0, 0.8), (0, 1.5), (0, 2.1), (0, 2.9) and six data points at 1 on the Y axis at (2.3, 1), (2.4, 1), ( 2.5, 1), (3.4, 1), (3.6, 1), ( 4.0, 1)." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.7 Đồ thị của điểm trung bình (trục x) và việc hoàn thành đại học (trục y). Điều này sử dụng các giá trị 0 cho không hoàn thành và 1 cho hoàn thành. Đồ thị gợi ý rằng điểm trung bình cao hơn có xu hướng dự đoán việc hoàn thành một bằng cấp.</figcaption></figure>
+<p>Mô hình logistic (tìm thấy bằng phần mềm máy tính) tối đa hóa khả năng là:</p>
+<p>Mô hình hồi quy logistic phù hợp nhất với dữ liệu được trình bày trong Hình 6.8 cùng với các điểm dữ liệu được tô màu xanh lá cây cho hoàn thành dự đoán và màu đỏ cho không hoàn thành dự đoán.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7b30d1e297df664aa92dc662f2b79f5ba96c894c" alt="A line graph with an X axis that ranges from 0 to 4 and a Y axis that ranges from 0 to 1. There are five red data points (0, 0.5,) (0, 0.8), (0, 1.5), (0, 2.1), and (2.3, 1) and six green data points (0, 2.9), (2.4, 1), ( 2.5, 1), (3.4, 1), (3.6, 1), ( 4.0, 1). Data points are colored green for predicted completion and red for predicted non-completion." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.8 Mô hình hồi quy logistic khớp dữ liệu trong Bảng 6.5</figcaption></figure>
+<h4>Hồi quy logistic trong Python</h4>
+<p>Một mẫu mã Python cho hồi quy logistic, sử dụng dữ liệu từ Bảng 6.5, xuất hiện tiếp theo. Chúng ta sử dụng hàm LogisticRegression tìm thấy trong thư viện Python sklearn.linear_model.</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      from sklearn.linear_model import LogisticRegression
+      
+      # Define input and output data
+      data = [[1.5, 0], [2.4, 1], [3.4, 1 ], [2.1, 0 ], [2.5, 1 ], 
+       [0.8, 0 ], [2.9, 0 ], [4.0, 1], [2.3, 1], [2.1, 0], [3.6, 1 ], [0.5, 0]]
+      
+      # Separate features (X) and labels (y)
+      X = [[row[0]] for row in data]  # Feature
+      y = [row[1] for row in data]    # Label
+      
+      # Build the logistic model
+      Lmodel = LogisticRegression()
+      Lmodel.fit(X,y)
+      
+      # Display the coefficients of the logistic regression
+      (a,b) = (Lmodel.intercept_[0], Lmodel.coef_[0,0])
+      print(&quot;Coefficients: &quot;, (round(a,3),round(b,3)))
+      
+      # Display the accuracy of the model
+      s = Lmodel.score(X,y)
+      print(&quot;Accuracy: &quot;, round(s, 3))
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Coefficients: (-2.826, 1.197)Accuracy: 0.833</pre>
+<p>Mã tạo ra các hệ số có thể được thay vào cho aa và bb trong mô hình:</p>
+<h3>Phân cụm k-means</h3>
+<p>Các thuật toán phân cụm hoạt động như những thám tử kỹ thuật số, phát hiện các mẫu hình và cấu trúc trong dữ liệu. Mục tiêu là tìm và gắn nhãn các nhóm điểm dữ liệu gần nhau. Mục này phát triển các phương pháp nhóm dữ liệu (phân cụm) kết hợp học máy.</p>
+<p>Thuật toán phân cụm k-means có thể phân loại hoặc nhóm các điểm dữ liệu tương tự thành các cụm hoặc danh mục mà không cần kiến thức trước về các danh mục đó có thể là gì (tức là học không giám sát). Tuy nhiên, người dùng phải cung cấp một phỏng đoán về giá trị của kk, số cụm kỳ vọng. (Lưu ý: Bạn có thể tránh vấn đề này bằng cách lặp thuật toán qua nhiều giá trị của kk và đánh giá giá trị k nào tạo ra kết quả tốt nhất. Sự đánh đổi là thời gian cần để chạy thuật toán sử dụng nhiều giá trị của kk và diễn giải kết quả. Phương pháp khuỷu tay được gọi thường được sử dụng để tìm giá trị tốt nhất của kk, nhưng việc giải thích phương pháp này nằm ngoài phạm vi của văn bản này.) Người dùng cũng phải cung cấp các phỏng đoán ban đầu về nơi các tâm cụm sẽ ở. Chúng ta sẽ thấy qua ví dụ các lựa chọn này có thể ảnh hưởng đến thuật toán như thế nào.</p>
+<h4>Các kiến thức cơ bản về phân cụm k-means</h4>
+<p>Ý tưởng cơ bản đằng sau k-means khá trực quan: Mỗi cụm phải được đặt ở trung tâm quanh tâm cụm của nó theo cách giảm thiểu khoảng cách từ dữ liệu trong cụm đến tâm cụm của nó. Mẹo là tìm những tâm cụm đó! Tóm lại, một tâm cụm của một tập điểm dữ liệu được định nghĩa là trung bình số học của dữ liệu, được coi là các vectơ.</p>
+<p>Các bước cơ bản của thuật toán phân cụm k-means như sau:</p>
+<ul><li>Phỏng đoán vị trí của kk trung tâm cụm.</li><li>Tính khoảng cách từ mỗi điểm dữ liệu đến mỗi trung tâm cụm. Các điểm dữ liệu được gán cho cụm mà trung tâm của nó gần chúng nhất.</li><li>Tìm tâm cụm của mỗi cụm.</li><li>Lặp lại các bước 2 và 3 cho đến khi các tâm cụm ổn định — tức là, các tâm cụm mới giống (hoặc xấp xỉ giống, trong một dung sai cho trước nào đó) với các tâm cụm từ lần lặp trước.</li></ul>
+<p>Nếu việc phân cụm được thực hiện tốt, thì các cụm nên được tách biệt rõ ràng. Điểm silhouette là một đo lường mức độ tách biệt của các cụm và được định nghĩa như sau:</p>
+<p>Đặt a(i)a(i) là khoảng cách trung bình giữa điểm ii và mọi điểm dữ liệu khác trong cùng cụm với điểm ii.</p>
+<p>Đối với mỗi cụm JJ không chứa điểm ii, đặt bJ(i)bJ(i) là khoảng cách trung bình giữa điểm ii và mọi điểm dữ liệu trong cụm JJ. Sau đó, đặt b(i)b(i) là giá trị nhỏ nhất của mọi giá trị của bJ(i)bJ(i).</p>
+<p>Sau đó điểm silhouette được tìm bằng công thức</p>
+<p>Các giá trị của SS nằm trong khoảng từ −−1 đến 1, với các giá trị gần 1 cho thấy các cụm tách biệt tốt, các giá trị gần 0 cho thấy các cụm mơ hồ, và các giá trị gần −−1 cho thấy phân cụm kém với các điểm được gán cho các cụm một cách tùy ý. May mắn thay, các gói phần mềm thống kê có thể thực hiện phân cụm k-means sẽ có thể tính điểm silhouette cho bạn.</p>
+<h3>Ví dụ 6.6</h3>
+<h4>Bài toán</h4>
+<p>Một đợt bùng phát nấm đã ảnh hưởng đến một khu vực vườn nhỏ. Nấm có nguồn gốc dưới lòng đất, nhưng nó tạo ra nấm có thể dễ dàng nhận ra. Từ một bức ảnh của khu vực, người ta suy đoán rằng có ba cụm nấm (xem Hình 6.9). Sử dụng k-means để phân loại nấm thành ba nhóm.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/76abef858400d558afbc1ac9aa551d062ca944de" alt="A scatterplot with an X axis labeled &#xE2;&#x80;&#x9C;East&#xE2;&#x80;&#x9D; that ranges from 20 to 160 and a Y axis labeled &#xE2;&#x80;&#x9C;North&#xE2;&#x80;&#x9D; that ranges from 20 to 90. There are 19 data points that represent locations of mushrooms in a garden and represent three apparent clusters with a couple of outliers." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.9 Vị trí của nấm trong một khu vườn. Có ba cụm rõ ràng.</figcaption></figure>
+<h4>Lời giải</h4>
+<p>Dữ liệu vị trí bao gồm 19 điểm chỉ vị trí theo feet về phía đông và phía bắc của một điểm cố định.</p>
+<p>(101,7; 51,1), (109,2; 66,7), (33,2; 54,1), (39,6; 53,6), (66,8; 70,5), (119,9; 42,4),</p>
+<p>(26,9; 33,1), (55,5; 71,7), (75; 82,4), (108,6; 71,4), (62,1; 83,5), (119,8; 69,1),</p>
+<p>(25,9; 30,2), (37,5; 46,4), (24; 49,1), (75,5; 77,8), (101,5; 51), (110,5; 72),</p>
+<p>(39,5; 55,8)</p>
+<p>Đầu tiên, chọn ba tâm cụm tiềm năng. Để làm mọi thứ đơn giản, chúng ta sẽ chỉ chọn ba điểm dữ liệu đầu tiên (101,7; 51,1), (109,2; 66,7) và (33,2; 54,1), chúng ta sẽ tô màu đỏ, xanh lá cây và xanh dương, tương ứng. Giờ tô màu mọi điểm dữ liệu đỏ, xanh lá cây và xanh dương theo điểm nào trong ba điểm này nó nằm gần nhất. Việc nhóm ban đầu không hoàn hảo, như bạn có thể thấy trong Hình 6.10.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/83fd14dc8576433ff41b0e887b35acfa61bd023e" alt="A scatterplot with an X axis labeled &#xE2;&#x80;&#x9C;East&#xE2;&#x80;&#x9D; that ranges from 20 to 160 and a Y axis labeled &#xE2;&#x80;&#x9C;North&#xE2;&#x80;&#x9D; that ranges from 20 to 90. There are 19 data points that represent locations of mushrooms in a garden. The points are colored blue, green, or red according to whether the data points lie closest to one of three centroids (101.7, 51.1), (109.2, 66.7) or (33.2, 54.1), which are represent by larger dots." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.10 Đồ thị với các chấm lớn chỉ các lựa chọn tâm cụm ban đầu. Các điểm dữ liệu được tô màu theo tâm cụm nào chúng gần nhất.</figcaption></figure>
+<p>Tiếp theo, chúng ta tìm các tâm cụm của mỗi nhóm đã tô màu. Trong thực tế, điều này đều được thực hiện tự động bởi phần mềm, nhưng chúng ta sẽ tính một trong các tâm cụm rõ ràng ở đây. Hãy tính tâm cụm xanh lá cây.</p>
+<p>Các điểm xanh lá cây hiện tại: (75; 82,4), (75,5; 77,8), (108,6; 71,4), (109,2; 66,7), (110,5; 72), (119,8; 69,1).</p>
+<p>Giá trị x của tâm cụm xanh lá cây: x–=16(75+75,5+108,6+109,2+110,5+119,8)=99,8x–=16(75+75,5+108,6+109,2+110,5+119,8)=99,8</p>
+<p>Giá trị y của tâm cụm xanh lá cây: y–=16(82,4+77,8+71,4+66,7+72+69,1)=73,2y–=16(82,4+77,8+71,4+66,7+72+69,1)=73,2</p>
+<p>Do đó, tâm cụm xanh lá cây nằm tại (99,8; 73,2).</p>
+<p>Giờ vẽ mọi tâm cụm. Bạn có thể tưởng tượng các tâm cụm tiềm năng trước đã di chuyển đến các vị trí gần hơn với các tâm cụm thực sự của các nhóm nhìn thấy được. Điểm đỏ di chuyển đến (107,7; 48,2); điểm xanh lá cây di chuyển đến (99,8; 73,2); và điểm xanh dương di chuyển đến (41,1; 54,8). Lưu ý rằng (ngoài các lựa chọn ban đầu) các tâm cụm thường không phải là các điểm trong tập dữ liệu. Tô màu lại các điểm của tập dữ liệu đối với các tâm cụm mới này, như trình bày trong Hình 6.11.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d8cd4312fb3322288cc790766db0b1fd0aac7e6d" alt="A scatterplot with an X axis labeled &#xE2;&#x80;&#x9C;East&#xE2;&#x80;&#x9D; that ranges from 20 to 160 and a Y axis labeled &#xE2;&#x80;&#x9C;North&#xE2;&#x80;&#x9D; that ranges from 20 to 90. There are 19 data points that represent locations of mushrooms in a garden. The points are colored blue, green, or red according to whether the data points lie closest to one of three centroids (107.7, 48.2), (99.8, 73.2) or (41.1, 54.8), which are represent by larger dots." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.11 Đồ thị với các tâm cụm mới. Sau lần lặp thứ hai của thuật toán k-means, các tâm cụm đã di chuyển gần hơn đến trung tâm của các cụm chính. Tuy nhiên, không có điểm nào thay đổi vị trí, vì vậy thuật toán ổn định tại bước này.</figcaption></figure>
+<p>Chạy thuật toán một số lần cho đến khi việc tô màu ổn định. Trong trường hợp này, lần lặp tiếp theo ổn định. Các cụm có ở nơi bạn nghĩ chúng có thể kết thúc không? Ví dụ này nhấn mạnh thực tế rằng k-means có thể khá nhạy cảm với lựa chọn ban đầu của các tâm cụm.</p>
+<p>Chạy thuật toán lại với các tâm cụm ban đầu khác nhau có thể tạo ra các cụm khác nhau, như Hình 6.12 trình bày.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0c4391afa30812220c6181958e742f91e71c320f" alt="A scatterplot with an X axis labeled &#xE2;&#x80;&#x9C;East&#xE2;&#x80;&#x9D; that ranges from 20 to 160 and a Y axis labeled &#xE2;&#x80;&#x9C;North&#xE2;&#x80;&#x9D; that ranges from 20 to 90. There are 19 data points that represent locations of mushrooms in a garden. The points are colored blue, green, or red according to whether the data points lie closest to one of three centroids (110.2, 60.5), (67.0, 77.2), and (32.4, 46.0), which are represent by larger dots." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.12 Đồ thị với các tâm cụm ban đầu khác nhau. Sử dụng các tâm cụm ban đầu (110, 70), (60, 80) và (40, 40), thuật toán k-means tạo ra một phân cụm khác. Vị trí cuối cùng của các tâm cụm là (110,2; 60,5), (67,0; 77,2) và (32,4; 46,0).</figcaption></figure>
+<p>Các thuật toán phân cụm như k-means cũng cho phép người ta đưa ra dự đoán về dữ liệu mới. Ví dụ, giả sử một cây nấm mới mọc lên tại vị trí (90, 50). Để phân loại điểm này là đỏ, xanh lá cây hoặc xanh dương, chỉ cần tìm ra tâm cụm nào gần điểm nhất.</p>
+<p>Hãy nhớ lại rằng khoảng cách giữa hai điểm (x1,y1)(x1,y1) và (x2,y2)(x2,y2) được tìm bằng công thức</p>
+<p>Khoảng cách đến tâm cụm đỏ: (90−110,2)2+(50−60,5)2=22,77(90−110,2)2+(50−60,5)2=22,77</p>
+<p>Khoảng cách đến tâm cụm xanh lá cây: (90−67)2+(50−77,2)2=35,62(90−67)2+(50−77,2)2=35,62</p>
+<p>Khoảng cách đến xanh dương: (90−32,4)2+(50−46)2=57,74(90−32,4)2+(50−46)2=57,74</p>
+<p>Do đó, cây nấm mới nên được bao gồm trong nhóm đỏ.</p>
+<p>Trong số các thuật toán phân cụm, k-means khá đơn giản, dễ triển khai và rất nhanh. Tuy nhiên, nó bị nhiều nhược điểm, bao gồm tính nhạy cảm với lựa chọn ban đầu của các tâm cụm. Hơn nữa, k-means không phát hiện các cụm không đơn giản là “các khối”. Trong mục tiếp theo, chúng ta sẽ thảo luận một thuật toán phân cụm khác thường hoạt động tốt hơn trên một phạm vi dữ liệu rộng hơn.</p>
+<h4>Phân cụm k-means trong Python</h4>
+<p>Ví dụ trước của chúng ta chỉ sử dụng một mẫu gồm 19 điểm dữ liệu được chọn từ 115 điểm dữ liệu tìm thấy trong tệp FungusLocations.csv. Đây là mã Python để tạo một phân cụm k-means từ một tập dữ liệu:</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd  ## for dataset management
+      import matplotlib.pyplot as plt ## for data visualization
+      from sklearn.cluster import KMeans
+      from sklearn.metrics import silhouette_score
+      
+      # Read data
+      data = pd.read_csv(&#x27;FungusLocations.csv&#x27;).dropna()
+      
+      # Build K-means model with 3 clusters
+      km = KMeans(n_clusters=3, n_init=&#x27;auto&#x27;)
+      km.fit(data)
+      
+      # Calculate silhouette score
+      silhouette_avg = silhouette_score(data, km.labels_)
+      print(&quot;Silhouette Score:&quot;, round(silhouette_avg,2))
+      
+      # Visualize the result of k-Means clustering using matplotlib
+      plt.scatter(data[&#x27;East&#x27;], data[&#x27;North&#x27;], c=km.labels_, cmap=&#x27;viridis&#x27;)
+      plt.xlabel(&#x27;East&#x27;)
+      plt.ylabel(&#x27;North&#x27;)
+      plt.title(&#x27;k-Means Clustering Result&#x27;)
+      plt.show()
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Silhouette Score: 0.77</pre>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6f3b19438abdcf8ced7da9a00f512071ad7dbf44" alt="A scatterplot labeled &#xE2;&#x80;&#x9C;k-Means Clustering Result&#xE2;&#x80;&#x9D; with an X axis labeled &#xE2;&#x80;&#x9C;East&#xE2;&#x80;&#x9D; that ranges from 20 to 160 and a Y axis labeled &#xE2;&#x80;&#x9C;North&#xE2;&#x80;&#x9D; that ranges from 20 to 90. There are 19 data points that represent locations of mushrooms in a garden. The points are shown in three clusters colored yellow, purple, and green." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Với điểm silhouette khoảng 0,77, việc tách các điểm dữ liệu thành ba cụm dường như phù hợp.</p>
+<h3>Khám phá thêm</h3>
+<h4>Tâm cụm so với các trung bình khác</h4>
+<p>Thay vì sử dụng các tâm cụm (được tính bằng trung bình số học, hay trung bình), các trung bình khác có thể được sử dụng, bao gồm trung vị, trung bình cắt bỏ, trung bình hình học hoặc điều hòa, và nhiều loại khác. Các thuật toán này có thể có các tên khác nhau như k-medians, k-medoids, v.v. Thông tin thêm có thể được tìm thấy tại các bài viết Neptune và Tidymodels..</p>
+<h3>Phân cụm dựa trên mật độ (DBScan)</h3>
+<p>Giả sử bạn cần phân loại dữ liệu trong Hình 6.13 thành hai cụm.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0e9d6d8d690642d487d5fae33d44a08c1963e2d0" alt="A density-based clustering scan with an X axis that ranges from -15 to 15 and a Y axis that ranges from -15 to 15. Blue dots form a larger outer circle cluster and a smaller inner cluster in the center of the circle." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.13 Tập dữ liệu với một vòng trong và vòng ngoài</figcaption></figure>
+<p>Bạn có thể làm điều này như thế nào? Dường như có một sự phân biệt rõ ràng giữa các điểm trên vòng trong và các điểm trên vòng ngoài. Trong khi phân cụm k-means sẽ không làm tốt trên tập dữ liệu này, một thuật toán phân cụm dựa trên mật độ như DBScan có thể hoạt động tốt hơn.</p>
+<h4>Các kiến thức cơ bản về DBScan</h4>
+<p>Thuật toán DBScan (DBScan là một từ viết tắt đại diện cho phân cụm không gian dựa trên mật độ của các ứng dụng với nhiễu) hoạt động bằng cách xác định vị trí các điểm dữ liệu cốt lõi là một phần của các khu vực dày đặc của tập dữ liệu và mở rộng từ những lõi đó bằng cách thêm các điểm lân cận theo một số tiêu chí gần gũi nhất định.</p>
+<p>Đầu tiên, chúng ta định nghĩa hai tham số: KK và rr. Một điểm trong tập dữ liệu được gọi là điểm cốt lõi nếu nó có ít nhất KK điểm lân cận, tính cả chính nó, trong khoảng cách rr từ chính nó.</p>
+<p>Các bước của DBScan như sau:</p>
+<ul><li>Chọn một điểm bắt đầu là một điểm cốt lõi và gán nó cho một cụm. (Lưu ý: Nếu không có điểm cốt lõi nào trong tập dữ liệu, thì các tham số KK và rr sẽ cần được điều chỉnh.)</li><li>Thêm mọi điểm cốt lõi gần (ít hơn khoảng cách rr) với điểm đầu tiên vào cụm đầu tiên. Tiếp tục thêm vào cụm theo cách này cho đến khi không còn điểm cốt lõi nào đủ gần với cụm đầu tiên.</li><li>Nếu có bất kỳ điểm cốt lõi nào không được gán cho một cụm, chọn một điểm để bắt đầu một cụm mới và lặp lại bước 2 cho đến khi mọi điểm cốt lõi được gán cho các cụm.</li><li>Đối với mỗi điểm không cốt lõi, kiểm tra xem nó có gần bất kỳ điểm cốt lõi nào không. Nếu có, thì thêm nó vào cụm của điểm cốt lõi gần nhất. Nếu một điểm không cốt lõi không đủ gần bất kỳ điểm cốt lõi nào, nó sẽ không được thêm vào bất kỳ cụm nào. Một điểm như vậy được coi là một giá trị ngoại lệ hoặc nhiễu.</li></ul>
+<p>Vì các giá trị của KK và rr rất quan trọng đối với hiệu năng của DBScan, thuật toán thường được chạy nhiều lần trên cùng một tập dữ liệu sử dụng một phạm vi giá trị KK và giá trị rr. Nếu có một số lượng lớn các giá trị ngoại lệ và/hoặc rất ít cụm, thì mô hình có thể đang khớp dưới mức. Ngược lại, một số lượng rất nhỏ các giá trị ngoại lệ (hoặc không có giá trị ngoại lệ) và/hoặc nhiều cụm hiện diện trong mô hình có thể là dấu hiệu của khớp quá mức.</p>
+<p>Hãy làm qua một ví dụ nhỏ sử dụng DBScan với K=3K=3 và r=2,1r=2,1 để phân loại tập dữ liệu sau thành các cụm. (Các điểm được gắn nhãn bằng các chữ cái để thuận tiện.)</p>
+<p>A: (3,5; 5,8) B: (4,5; 3,5) C: (5,0; 5,0) D: (6,0; 6,0) E: (6,0; 3,0) F: (6,9; 4,7)</p>
+<p>G: (9,0; 4,0) H: (11,0; 5,0) J: (12,0; 4,0) K: (12,4; 5,4) L: (13,2; 2,5)</p>
+<p>Lưu ý: Trong thực tế, DBScan sẽ không bao giờ được thực hiện bằng tay, nhưng các bước trình bày như sau minh họa thuật toán hoạt động như thế nào. Hình 6.14 hiển thị dữ liệu.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/50f40eb086c46a6e49939cb586c4ddcd268e92ca" alt="A scatterplot with an X axis that ranges from 0 to 16 and a Y axis that ranges from 0 to 8. There are 11 data points labeled A through L randomly scattered." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.14 Tập dữ liệu gốc với 11 điểm không gắn nhãn.</figcaption></figure>
+<p>Các điểm cốt lõi là những điểm có ít nhất KK điểm lân cận (hoặc K−1K−1, không tính chính điểm đó) trong khoảng cách rr. Cách dễ nhất để xác định các điểm cốt lõi sẽ là vẽ các vòng tròn bán kính 2,1 đặt ở trung tâm tại mỗi điểm, như trình bày trong Hình 6.15, và sau đó đếm số điểm trong mỗi vòng tròn.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/83822e74f1e8b7a5bda97cc488b10a36c549b9e6" alt="A scatterplot with an X axis that ranges from 0 to 16 and a Y axis that ranges from 0 to 8. There are 11 data points labeled A through L randomly scattered. There are 11 blue circles, each centered around a data point. The circles overlap and intersect illustrating which points are core or not core." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.15 Các vòng tròn bán kính đặt ở trung tâm tại mỗi điểm. Vẽ các vòng tròn bán kính rr quanh mỗi điểm dữ liệu, dễ dàng hơn để thấy điểm nào là cốt lõi và điểm nào không cốt lõi.</figcaption></figure>
+<p>Dựa trên Hình 6.15, điểm A chỉ có hai điểm lân cận, A và C, vì vậy A không phải là một điểm cốt lõi. Mặt khác, điểm B có ba điểm lân cận, B, C và E, vì vậy B là cốt lõi. Danh sách đầy đủ các điểm cốt lõi là B, C, D, E, F, H, J và K. Vì vậy B có thể được chọn để bắt đầu cụm đầu tiên. Sau đó, xây dựng từ B, các điểm C và E được thêm tiếp theo. Tiếp theo, D, E và F được thêm vào cụm đầu tiên đang phát triển. Cả A và G đều không được thêm ở giai đoạn này vì chúng không phải là điểm cốt lõi. Đã tìm thấy mọi điểm cốt lõi trong cụm đầu tiên, đặt H bắt đầu một cụm thứ hai. Các điểm cốt lõi duy nhất còn lại đủ gần H để cụm thứ hai là H, J và K.</p>
+<p>Cuối cùng, chúng ta cố gắng đặt các điểm không cốt lõi vào các cụm. Điểm A đủ gần C để vào cụm đầu tiên. Điểm L đủ gần J để trở thành một phần của cụm thứ hai. Điểm G không có bất kỳ điểm cốt lõi nào đủ gần, vì vậy G sẽ không được phân cụm và được coi là nhiễu. Do đó, cụm 1 bao gồm {A, B, C, D, E, F}, và cụm 2 bao gồm {H, J, K, L}. Kết quả phân cụm DBScan được trình bày trong Hình 6.16.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b9c52c8465d5a384e7ca984a22373fad964a5419" alt="A scatterplot with an X axis that ranges from 0 to 16 and a Y axis that ranges from 0 to 8. There are 11 data points labeled A through L. Data points A-F are blue, G is black, and H-L are red, representing a DBScan of two clusters. Cluster 1 is in blue and Cluster 2 is in red." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.16 Đồ thị trình bày kết quả phân cụm DBScan. Cụm 1 màu xanh dương và Cụm 2 màu đỏ.</figcaption></figure>
+<h4>DBScan trong Python</h4>
+<p>Thư viện Python sklearn.cluster có một mô-đun gọi là DBSCAN. Đây là cách nó hoạt động trên tập dữ liệu DBScanExample.csv.</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd ## for dataset management
+      from sklearn.cluster import DBSCAN
+      
+      # Read data
+      data = pd.read_csv(&#x27;DBScanExample.csv&#x27;).dropna()
+      
+       # Run DBScan
+      db = DBSCAN(eps=1.3, min_samples=5).fit(data)
+      labels = db.labels_
+      
+      # Find the number of clusters and points of noise
+      n_clusters = len(set(labels)) - (1 if -1 in labels else 0)
+      n_noise = list(labels).count(-1)
+      print(&quot;Number of clusters: &quot;, n_clusters)
+      print(&quot;Points of noise:&quot;, n_noise)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Number of clusters: 2Points of noise: 8</pre>
+<h3>Mã Python</h3>
+<pre>      # Visualize clusters
+      import matplotlib.pyplot as plt ## for data visualization
+      
+      plt.scatter(data[&#x27;X&#x27;], data[&#x27;Y&#x27;], c=db.labels_)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b3d86a58a84dcc6df4bab98763de0c26cb5ad8d2" alt="A density-based clustering scan with an X axis that ranges from -10 to 10 and a Y axis that ranges from -10 to 10. Yellow dots form a larger outer circle cluster and green dots form a smaller inner cluster in the center of the circle. Eight purple dots appear as outliers inside and outside the circle." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h3>Ma trận nhầm lẫn</h3>
+<p>Khi huấn luyện và kiểm tra bất kỳ thuật toán nào thực hiện phân loại, như các mô hình hồi quy logistic, phân cụm k-means hoặc DBScan, điều quan trọng là đo độ chính xác và xác định sai số. Ma trận nhầm lẫn là một cách định lượng và trực quan hóa hiệu quả của một mô hình phân loại. Khái niệm này sẽ được minh họa bằng ví dụ sau.</p>
+<p>Giả sử bạn đã huấn luyện một mô hình phân loại hình ảnh thực vật thành một trong ba danh mục: hoa, cây và cỏ. Khi bạn kiểm tra mô hình trên 100 hình ảnh thực vật bổ sung, bạn phát hiện rằng nó xác định đúng hoa, cây và cỏ phần lớn thời gian, nhưng cũng có khá nhiều sai lầm. Bảng 6.6 hiển thị kết quả trong một ma trận nhầm lẫn:</p>
+<table><tr><td></td><td>Được xác định là hoa</td><td>Được xác định là cây</td><td>Được xác định là cỏ</td></tr><tr><td>Là hoa</td><td>23</td><td>3</td><td>9</td></tr><tr><td>Là cây</td><td>2</td><td>32</td><td>0</td></tr><tr><td>Là cỏ</td><td>12</td><td>1</td><td>18</td></tr></table>
+<p>Do đó, chúng ta có thể thấy rằng 23 hoa, 32 cây và 18 cỏ đã được xác định đúng, cho mô hình độ chính xác 23+32+18100=0,7323+32+18100=0,73, hoặc 73%. Lưu ý: Các thuật ngữ TP, TN, FP và FN được giới thiệu trong Học máy là gì? và định nghĩa lại trong ví dụ tiếp theo không áp dụng khi phân loại dữ liệu thành ba hoặc nhiều danh mục; tuy nhiên, ma trận nhầm lẫn cho thông tin chi tiết hơn về các sai lầm. Nơi có số lượng tương đối thấp ngoài đường chéo chính, mô hình hoạt động tốt. Ngược lại, số lượng cao hơn ngoài đường chéo chính cho thấy tỷ lệ xác định sai, hay nhầm lẫn, lớn hơn. Trong ví dụ này, khi được trình bày một bức tranh hoa, mô hình làm khá tốt việc xác định nó là hoa nhưng sẽ nhầm hoa thành cỏ với tỷ lệ cao hơn nhầm chúng thành cây. Mô hình làm rất tốt việc xác định cây là cây, không bao giờ nhầm chúng thành cỏ và chỉ hai lần nhầm chúng thành hoa. Mặt khác, mô hình không làm tốt như vậy việc xác định cỏ. Gần 40% hình ảnh cỏ đã bị nhầm thành hoa! Với thông tin này trong tay, bạn có thể quay lại mô hình của mình và điều chỉnh các tham số theo cách có thể giải quyết các vấn đề cụ thể này. Có thể có một cách điều chỉnh mô hình giúp xác định cỏ nói riêng. Hoặc bạn có thể quyết định thực hiện các bước bổ sung bất cứ khi nào một hình ảnh được xác định là hoa, có lẽ chạy hình ảnh qua phân tích bổ sung để chắc chắn rằng nó thực sự là hoa và không chỉ là cỏ bị gắn nhãn sai.</p>
+<p>Khi chỉ có hai lớp (phân loại nhị phân), ma trận nhầm lẫn tất nhiên sẽ chỉ có bốn mục. Có các thuật ngữ đặc biệt áp dụng cho trường hợp này khi hai lớp là “Dương tính” và “Âm tính”. Hãy nghĩ đến việc chẩn đoán một bệnh. Bệnh nhân hoặc có bệnh hoặc không. Một bác sĩ có thể thực hiện một xét nghiệm, và hy vọng là xét nghiệm sẽ xác định chắc chắn liệu bệnh nhân có bệnh đó hay không. Thật không may, không xét nghiệm nào chính xác 100%. Hai trường hợp xét nghiệm thất bại được gọi là dương tính giả và âm tính giả. Dương tính giả (cũng gọi là sai lầm loại I) xảy ra khi trạng thái thực sự là âm tính, nhưng mô hình hoặc xét nghiệm dự đoán dương tính. Âm tính giả (cũng gọi là sai lầm loại II) chỉ ngược lại: trạng thái là dương tính, nhưng mô hình hoặc xét nghiệm dự đoán âm tính. Cả hai sai lầm đều có thể nguy hiểm trong các lĩnh vực như y học. Một số thuật ngữ cho bốn khả năng được trình bày trong Bảng 6.7.</p>
+<table><tr><td></td><td>Dự đoán dương tính</td><td>Dự đoán âm tính</td></tr><tr><td>Dương tính thực tế</td><td>Dương tính thật (TP) – trúng</td><td>Âm tính giả (FN) – trượt</td></tr><tr><td>Âm tính thực tế</td><td>Dương tính giả (FP) – báo động giả</td><td>Âm tính thật (TN) – bị bác bỏ đúng</td></tr></table>
+<p>Các điều chỉnh cho một mô hình giảm một loại sai số thường tăng tỷ lệ của loại sai số kia. Tức là, nếu bạn muốn mô hình của mình có tỷ lệ âm tính giả rất thấp, thì nó có thể trở nên thiên vị dương (nhạy cảm hơn), dự đoán nhiều dương tính hơn dù chúng là dương tính thật hay giả. Mặt khác, nếu tỷ lệ dương tính giả cần được giảm, thì mô hình có thể trở nên thiên vị âm (ít nhạy cảm hơn) và cho nhiều dự đoán âm tính hơn tổng thể, cả âm tính thật và giả.</p>
+<h4>Trực quan hóa ma trận nhầm lẫn</h4>
+<p>Ma trận nhầm lẫn thường được tô bóng hoặc tô màu theo cách trình bày sự tương phản của các giá trị cao và thấp, điều này hữu ích trong việc xác định vị trí bất kỳ hành vi bất thường nào trong mô hình, thường được gọi là bản đồ nhiệt. Hình 6.17 cung cấp một bản đồ nhiệt cho ví dụ hoa/cây/cỏ.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1f969e0df7a2a6530059c681ed6e06b157542284" alt="A heatmap with 9 cells. From left to right, columns are labeled &#xE2;&#x80;&#x9C;flower,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;tree,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;grass.&#xE2;&#x80;&#x9D; From top to bottom, rows are labeled &#xE2;&#x80;&#x9C;flower,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;tree,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;grass.&#xE2;&#x80;&#x9D; The top row reads 23, 3, 9. The middle row reads 2, 32, 0. The bottom row reads 12, 1, 18. Cells are varying shades of gray with 0 being the lightest and 32 being the darkest." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.17 Bản đồ nhiệt cho ví dụ hoa/cây/cỏ</figcaption></figure>
+<p>Các sắc thái tối hơn cho thấy các giá trị cao hơn. Đường chéo chính nổi bật với các ô tối hơn. Điều này được kỳ vọng nếu bộ phân loại của chúng ta đang làm công việc của nó. Tuy nhiên, các sắc thái tối hơn trong các ô ngoài đường chéo chính cho thấy tỷ lệ phân loại sai cao hơn. Các số 12 ở phía dưới bên trái và 9 ở phía trên bên phải nổi bật. Mô hình rõ ràng gặp nhiều khó khăn hơn với hoa và cỏ so với cây.</p>
+<h4>Tạo ma trận nhầm lẫn trong Python</h4>
+<p>Tập dữ liệu CollegeCompletionData.csv chứa 62 điểm dữ liệu (trong đó chỉ 12 điểm dữ liệu được sử dụng trong Bảng 6.6). Mã sau tạo một hồi quy logistic dựa trên mọi 62 điểm. Sau đó, ma trận nhầm lẫn được tạo. Cuối cùng, một hiển thị trực quan của ma trận nhầm lẫn dưới dạng bản đồ nhiệt được tạo bằng một thư viện trực quan hóa khác gọi là seaborn. Nếu bạn không cần bản đồ nhiệt, thì chỉ cần gõ print(cf) trực tiếp sau khi tìm ma trận nhầm lẫn để in một phiên bản văn bản của ma trận.</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd  ## for dataset management
+      import matplotlib.pyplot as plt ## for data visualization
+      import seaborn as sns ## for heatmap visualization
+      from sklearn.linear_model import LogisticRegression
+      from sklearn.metrics import confusion_matrix
+      
+      # Read data
+      data = pd.read_csv(&#x27;CollegeCompletionData.csv&#x27;).dropna()
+      x = data[[&#x27;GPA&#x27;]]
+      y = data[&#x27;Completion&#x27;]
+      
+      # Build the logistic model
+      model = LogisticRegression()
+      model.fit(x,y)
+      
+      # Generate model predictions
+      y_pred = model.predict(x)
+      
+      # Generate the confusion matrix
+      cf = confusion_matrix(y, y_pred)
+      
+      # Plot the heatmap using seaborn and matplotlib
+      sns.heatmap(cf, annot=True, fmt=&#x27;d&#x27;, cmap=&#x27;Blues&#x27;, cbar=True)
+      plt.xlabel(&#x27;Predicted&#x27;)
+      plt.ylabel(&#x27;True&#x27;)
+      plt.yticks(rotation=0)
+      plt.title(&#x27;Confusion Matrix&#x27;)
+      plt.show()
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/185b7eecfce1a0ba5d0d202d23d1f7c999472e42" alt="A confusion matrix visualizing the performance of a binary classification model. The matrix has two rows and two columns, representing the true and predicted classes, respectively. The diagonal cells (top-left and bottom-right) show the number of correctly classified instances (true positives and true negatives), while the off-diagonal cells show the number of misclassified instances (false positives and false negatives). Clockwise from top left the boxes read: 20, 10, 24, 8. A color scale on the right indicates the frequency of each value. It runs up the right side of the matrix starting as light blue at 5.0 and getting darker at the top at 25. The color of the boxes aligns with this scale." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Từ phân tích trước, chúng ta tìm thấy 20 dương tính thật và 24 âm tính thật, đại diện cho độ chính xác 44/62=71%44/62=71%. Có 10 âm tính giả và 8 dương tính giả.</p>
+</div>
+<div>
+<h2>6.3 Học máy trong phân tích hồi quy</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>6.3.1 Sử dụng bootstrap để phân tích biến thiên trong hồi quy tuyến tính.</li><li>6.3.2 Nêu các giả định liên quan đến một hồi quy tuyến tính bội.</li><li>6.3.3 Thực hiện các hồi quy tuyến tính bội và phân tích ý nghĩa của các hệ số.</li></ul>
+<p>Hồi quy là một thuật ngữ áp dụng cho nhiều kỹ thuật khác nhau trong phân tích dữ liệu và học máy. Ý tưởng chính là mô hình hóa mối quan hệ giữa một hoặc nhiều biến đầu vào (hoặc độc lập) XX và một biến đầu ra (hoặc phụ thuộc) y bằng cách tạo một phương trình hàm rõ ràng y=f(X)y=f(X). Khi phương trình được tìm thấy, các đầu vào mới có thể được thay vào nó và kết quả sẽ đóng vai trò là dự đoán. Các loại hồi quy dựa trên dạng của các phương trình được tạo: tuyến tính, đa thức, logistic, hàm mũ, v.v. Hầu hết các loại phân tích hồi quy này có thể được thực hiện trên các đầu vào đơn lẻ hoặc sử dụng nhiều biến đầu vào. Một số chủ đề này đã được thảo luận trong sách giáo khoa này, và vì vậy trong chương này, chúng ta đi sâu vào một phân tích nâng cao hơn. Đầu tiên chúng ta khám phá bootstrap như một cách tìm thêm thông tin về độ tin cậy và tính biến thiên của các tham số của một hồi quy tuyến tính. Sau đó chúng ta thảo luận các hồi quy tuyến tính bội và logistic bội, bao gồm cách thực hiện các nhiệm vụ này trong Python.</p>
+<h3>Hồi quy tuyến tính và bootstrap</h3>
+<p>Các kiến thức cơ bản về hồi quy tuyến tính đã được trình bày trong Thống kê suy luận và phân tích hồi quy. Mặc dù hồi quy tuyến tính là một công cụ rất mạnh mẽ, nó có thể bị không chính xác do dữ liệu có nhiễu. Chúng ta có thể tin cậy đến đâu vào các tham số của một mô hình tuyến tính? Trong mục này chúng ta sử dụng một kỹ thuật lấy mẫu lại gọi là bootstrap, nhằm ước lượng biến thiên để xây dựng một mô hình hồi quy tuyến tính với các tham số trong một khoảng tin cậy được chỉ định. Hãy nhớ lại rằng chúng ta đã định nghĩa bootstrap trong Các phương pháp bootstrap là một kỹ thuật trong đó các mẫu lặp lại được lấy hàng trăm hoặc hàng nghìn lần và sau đó trung bình mẫu được tính cho mỗi mẫu.</p>
+<h4>Các kiến thức cơ bản về bootstrap</h4>
+<p>Hãy nhớ lại, đối với một tập dữ liệu hai biến — tức là, một tập điểm X={(xi,yi)}X={(xi,yi)} trong mặt phẳng — hồi quy tuyến tính hoặc đường phù hợp nhất là một đường thẳng có phương trình y=a+bxy=a+bx, trong đó các giá trị của aa và bb được chọn để giảm thiểu khoảng cách dọc bình phương từ mỗi yiyi đến giá trị dự đoán, y^i=a+bxiy^i=a+bxi. Các giá trị của aa và bb rõ ràng phụ thuộc vào các điểm của tập dữ liệu XX, và vì vậy các tham số này chỉ là các ước lượng phỏng đoán tốt nhất của chúng ta cho các giá trị “thực sự” của aa và bb. Có lẽ một việc lấy mẫu khác của XX sẽ cho các giá trị hơi khác của aa và bb. Chúng ta có thể không có xa xỉ lấy mẫu lại từ quần thể, và vì vậy chúng ta làm điều tốt nhất tiếp theo: Lấy mẫu lại từ chính tập XX! Quá trình này được gọi là bootstrap vì bạn đang cố gắng “tự kéo mình lên bằng dây giày của chính mình”, như câu nói cũ. Đây là dàn ý của quá trình.</p>
+<ul><li>Chọn một số lượng lớn NN mẫu lấy từ tập dữ liệu XX, có hoàn lại (vì vậy sự lặp lại dữ liệu được cho phép).</li><li>Tìm hồi quy tuyến tính cho tập NN mẫu này. Ghi lại các giá trị aa (giao điểm) và bb (độ dốc) vào các danh sách AA và BB, tương ứng.</li><li>Lặp lại các bước 1 và 2 nhiều lần.</li><li>Các tập AA và BB đại diện cho các phân phối các giá trị có thể có của các tham số aa và bb cho độ khớp tuyến tính thực sự, y=a+bxy=a+bx.</li><li>Đặt a–=TRUNG BÌNH(A)a–=TRUNG BÌNH(A) và b–=TRUNG BÌNH(B)b–=TRUNG BÌNH(B). Đây là các tham số chúng ta sẽ chọn cho hồi quy tuyến tính (bootstrap) của chúng ta, y=a–+b–xy=a–+b–x.</li><li>Tìm độ lệch chuẩn của AA và BB để tạo một khoảng tin cậy cho mỗi tham số.</li></ul>
+<p>Các bước này tiếp theo sẽ được minh họa với sự trợ giúp của Python.</p>
+<h4>Hồi quy tuyến tính với bootstrap trong Python</h4>
+<p>Trong bóng rổ NCAA Division I, một thống kê gọi là BARTHAG cung cấp một đo lường nhiều yếu tố khác nhau ảnh hưởng đến cơ hội thắng của một đội trước một đội trung bình trong cùng một hạng. Thống kê này (cùng với nhiều thống kê khác) có thể được tìm thấy trong tập dữ liệu NCAA-2021-stats.csv. Đặt XX là tập dữ liệu bao gồm các cặp (BARTHAG, W), trong đó W đại diện cho số trận thắng vào năm 2021. Có 346 điểm dữ liệu trong tập này. Đây là mã tạo biểu đồ phân tán và đường hồi quy.</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd  ## for dataset management
+      import matplotlib.pyplot as plt ## for data visualization
+      from sklearn.linear_model import LinearRegression
+      
+      # Read data
+      data = pd.read_csv(&#x27;NCAA-2021-stats.csv&#x27;)
+      data = data[[&#x27;BARTHAG&#x27;, &#x27;W&#x27;]].dropna()
+      
+      # Find the linear regression model
+      model = LinearRegression()
+      x = data[&#x27;BARTHAG&#x27;].values.reshape(-1,1)
+      y = data[&#x27;W&#x27;].values.reshape(-1,1)
+      model.fit(x,y)
+      y_pred = model.predict(x)
+      
+      # Visualizing the linear regression on the scatterplot
+      plt.scatter(x,y)
+      plt.plot(x, y_pred, color=&#x27;red&#x27;)
+      plt.show()
+      
+      a = model.intercept_
+      b = model.coef_
+      print(&quot;Linear model: y = %1.3f + %2.3f x&quot; % (a, b))
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8382c3a11a7eeb124d2cd2f7c15a97d3378648f5" alt="A scatterplot with 346 blue data points. The X axis ranges from 0 to 1 at increments of 0.2. The Y axis ranges from 0 to 25 at increments of 5. A red regression line increases from left to right from about 5 to 20." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<pre>    Linear model: y = 4.820 + 14.682 x
+    </pre>
+<p>Sau đó, tập được lấy mẫu lại 50 lần, sử dụng 100 điểm dữ liệu mỗi lần. Một hồi quy tuyến tính được chạy mỗi lần, tạo ra một tập gồm 50 giá trị của aa và 50 giá trị của bb. Mọi 50 đường hồi quy được trình bày trên cùng một đồ thị.</p>
+<h3>Mã Python</h3>
+<pre>      from sklearn.utils import resample
+
+      data.plot.scatter(x=&#x27;BARTHAG&#x27;, y=&#x27;W&#x27;)
+      
+      # Build arrays for slopes and intercepts
+      slopes = []
+      intercepts = []
+      
+      # Resampling 100 points 50 times
+      for i in range(50):
+        data1 = resample(data, n_samples=100, replace=True)
+      
+        x = data1[&#x27;BARTHAG&#x27;].values.reshape(-1,1)
+        y = data1[&#x27;W&#x27;].values.reshape(-1,1)
+        model.fit(x,y)
+        y_pred = model.predict(x)
+      
+        slopes.append(model.coef_[0][0])
+        intercepts.append(model.intercept_[0])
+      
+        plt.plot(x, y_pred, color=&#x27;red&#x27;)
+      
+      plt.show()
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này (kết quả cho các mô hình bootstrap có thể hơi thay đổi):</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cfc9d96454ddd097f8ddd34033267680885b0083" alt="A scatterplot with 346 blue data points. The X axis ranges from 0 to 1 at increments of 0.2. The Y axis ranges from 0 to 25 at increments of 5. Fifty red regression lines increasing from left to right from about 5 to 20 represent the data being resampled 50 times, using 100 data points each time." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý cách mọi đường thẳng rất gần nhau, nhưng có một số biến thiên. Trung bình và độ lệch chuẩn của các giao điểm và độ dốc có thể được tìm bằng thư viện statistics trong Python.</p>
+<h3>Mã Python</h3>
+<pre>      import statistics as stats # for mean and standard deviation
+
+      a_bar = stats.mean(intercepts)
+      a_std = stats.stdev(intercepts)
+      b_bar = stats.mean(slopes)
+      b_std = stats.stdev(slopes)
+      
+      print(&quot;Intercept: Mean = %1.3f, St.Dev. = %1.3f &quot; % (a_bar, a_std) )
+      print(&quot;Slope: Mean = %1.3f, St.Dev. = %1.3f &quot; % (b_bar, b_std) )
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Intercept: Mean = 4.947, St.Dev. = 0.645Slope: Mean = 14.489, St.Dev. = 1.267</pre>
+<p>Hãy nhớ lại rằng, trước bootstrap, chúng ta đã thu được một mô hình tuyến tính với giao điểm 4,82 và độ dốc 14,682. Những giá trị này rất gần với giao điểm và độ dốc thu được từ phương pháp bootstrap. Tuy nhiên, ưu điểm của bootstrap là giờ chúng ta có các đo lường độ trải (độ lệch chuẩn), và vì vậy chúng ta có thể tạo một khoảng tin cậy cho cả hai tham số. Hãy nhớ lại rằng khoảng tin cậy 95% được tìm tại cộng hoặc trừ (1,96)σ/N(1,96)σ/N, trong đó σσ là độ lệch chuẩn (Xem Các phương pháp bootstrap). Điều này có thể được thực hiện trong Python bằng gói scipy.stats.</p>
+<h3>Mã Python</h3>
+<pre>      import scipy.stats as st
+      import numpy as np
+      
+      a_min, a_max = st.t.interval(0.95, df=len(intercepts)-1, loc=np.mean(intercepts), scale=st.sem(intercepts))
+      b_min, b_max = st.t.interval(0.95, df=len(slopes)-1, loc=np.mean(slopes), scale=st.sem(slopes))
+      
+      print(&quot;95%% confidence interval for intercept: %1.2f &lt; a &lt; %1.2f &quot; % (a_min, a_max) )
+      print(&quot;95%% confidence interval for slope: %1.2f &lt; b &lt; %1.2f &quot; % (b_min, b_max) )
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>95% confidence interval for intercept: 4.76 &lt; a &lt; 5.1395% confidence interval for slope: 14.13 &lt; b &lt; 14.85</pre>
+<p>Do đó, chúng ta kỳ vọng rằng giá trị thực sự của giao điểm nằm trong khoảng từ 4,76 đến 5,13 với xác suất 95%, và giá trị thực sự của độ dốc nằm trong khoảng từ 14,13 đến 14,85 với xác suất 95%.</p>
+<h3>Các kỹ thuật hồi quy bội</h3>
+<p>Trong một hồi quy tuyến tính đơn giản, một biến (x)(x) đóng vai trò là yếu tố dự đoán cho biến đầu ra (y)(y). Tuy nhiên, nhiều bài toán trong khoa học dữ liệu vượt xa một yếu tố dự đoán duy nhất. Có thể có hàng chục đặc trưng trong dữ liệu hoạt động cùng nhau để dự đoán đầu ra. Trong bối cảnh này, chúng ta có thể sử dụng các kỹ thuật hồi quy bội, sử dụng nhiều hơn một biến đầu vào. Trong mục này, chúng ta tập trung vào hai khái niệm chính: hồi quy tuyến tính bội và hồi quy logistic bội.</p>
+<h4>Hồi quy tuyến tính bội</h4>
+<p>Một mô hình cho hồi quy tuyến tính bội liên quan đến một số biến dự đoán, chúng ta sẽ ký hiệu X1,X2,…XrX1,X2,…Xr. Ở đây, chúng ta đang sử dụng chữ cái viết hoa để phân biệt các biến đặc trưng này với các giá trị dữ liệu như xixi. Mô hình hồi quy bội có dạng</p>
+<p>Trong phương trình, aa là giao điểm (giá trị của yy khi mọi Xk=0Xk=0), và các giá trị của bkbk là các hệ số của các yếu tố dự đoán, hoạt động giống như độ dốc bb trong mô hình hồi quy tuyến tính đơn giản. Một bkbk dương cho thấy đặc trưng được đo bởi XkXk có tương quan dương trên các giá trị của yy, trong khi một bkbk âm cho thấy tương quan âm. Các mô hình tinh vi hơn cũng giới thiệu một số hạng sai số, EE, để tính đến tính biến thiên không được giải thích trong yy.</p>
+<p>Mục tiêu của hồi quy tuyến tính bội là xác định (hoặc ước lượng) các giá trị của các tham số aa và bkbk (cho k=1,2,…,rk=1,2,…,r) giảm thiểu khoảng cách dọc bình phương giữa các đầu ra thực tế và dự đoán. Có các công thức nổi tiếng cho nhiệm vụ này, và thường hồi quy được xử lý bởi một máy tính.</p>
+<p>Có một số giả định nhất định cần được kiểm tra để sử dụng hồi quy bội. Hai giả định đầu tiên là về bản chất của chính dữ liệu đầu vào và đầu ra. Nói chung, dữ liệu này phải liên tục.</p>
+<ul><li>Đầu ra yy nên liên tục, không rời rạc. Tuy nhiên, hồi quy vẫn có thể được sử dụng nếu đầu ra là một biến rời rạc với một phạm vi giá trị rất lớn, đều đặn (chẳng hạn như số người sống trong một quốc gia nhất định, có thể là bất kỳ số nguyên dương nào).</li><li>Các biến đầu vào, XkXk, nên liên tục, không rời rạc. Tuy nhiên, cùng nhận xét như trong (1) áp dụng ở đây: Nếu biến có một phạm vi giá trị có thể có rất lớn, đều đặn, thì hồi quy nên hoạt động tốt.</li></ul>
+<p>Hai giả định tiếp theo đảm bảo rằng hồi quy bội sẽ cung cấp mô hình tốt nhất. Nếu các giả định này không được đáp ứng, thì một mô hình linh hoạt hơn sẽ cần thiết.</p>
+<ul><li>Nên có một mối quan hệ tuyến tính giữa XkXk và đối với mỗi kk, coi các biến khác là hằng số. Điều này có thể được kiểm tra bằng cách chạy các hồi quy tuyến tính đơn giản trên cặp (Xk,y)(Xk,y) cho mỗi kk và xác minh tính tuyến tính.</li><li>Dữ liệu không nên có đa cộng tuyến. Đa cộng tuyến có nghĩa là ít nhất hai biến đầu vào XjXj, XkXk tương quan cao với nhau, trong trường hợp đó một (hoặc nhiều) biến có thể bị loại bỏ.</li></ul>
+<p>Cuối cùng, có một số giả định kỹ thuật nên được xác minh, bao gồm kiểm tra các giá trị ngoại lệ, đảm bảo phương sai ít nhiều đồng đều tại mọi phần của miền (điều này được gọi là phương sai đồng nhất), và phân tích các phần dư để xác định xem chúng có khá độc lập và có phân phối chuẩn hay không. Phân tích nâng cao hơn có thể dẫn đến việc xác định rằng một số biến không có ý nghĩa trong mô hình. Tuy nhiên, các cân nhắc thêm này nằm ngoài phạm vi của văn bản này.</p>
+<h4>Hồi quy tuyến tính bội trong Python</h4>
+<p>Trong mục này, chúng ta làm qua mã Python cho hồi quy tuyến tính bội sử dụng tập dữ liệu NCAA-2021-stats.csv. Như trong Học máy trong phân tích hồi quy, chúng ta muốn dự đoán số trận thắng (W), nhưng giờ chúng ta sẽ bao gồm nhiều hơn một đặc trưng dự đoán. Trong khối mã đầu tiên, chúng ta sẽ sử dụng BARTHAG và WAB (được gọi là số trận thắng trên bong bóng, một đo lường đội này có bao nhiêu trận thắng hơn so với một đội điển hình vừa vào giải đấu trên một lịch trình tương tự) để dự đoán W.</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd  ## for dataset management
+      import matplotlib.pyplot as plt ## for data visualization
+      from sklearn.linear_model import LinearRegression
+      
+      # Read data
+      data = pd.read_csv(&#x27;NCAA-2021-stats.csv&#x27;)
+      data = data.drop([&#x27;SEED&#x27;], axis=1).dropna() ## Remove the SEED column
+      
+      X = data[[&#x27;BARTHAG&#x27;, &#x27;WAB&#x27;]]  # Feature list
+      y = data[[&#x27;W&#x27;]]  # Response variable
+      
+      # Create the multiple linear regression model
+      model = LinearRegression()
+      model.fit(X, y)
+      
+      b = model.intercept_[0]
+      a1, a2 = model.coef_[0]
+      
+      print(&quot;Intercept: &quot;, round(b,3))
+      print(&quot;Coefficients: &quot;, [round(a1,3), round(a2,3)])
+      print(&quot;Score: &quot;, round(model.score(X,y),2))
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Intercept:  12.868Coefficients:  [4.794, 0.545]Score:  0.58</pre>
+<p>Theo đầu ra, phương trình hồi quy bội cho mô hình này là:</p>
+<p>Chúng ta có thể thấy rằng cả BARTHAG và WAB đều có hệ số dương, và vì vậy khi bất kỳ biến nào tăng, có sự tăng tương ứng trong W. Điểm R-bình phương cho thấy khoảng 58% tổng phương sai trong W là do BARTHAG và WAB cùng nhau. Hãy xem dữ liệu và xem các điểm phù hợp với mặt phẳng hồi quy tốt đến đâu. Đầu tiên, đây là mã để tạo biểu đồ phân tán của các điểm (BARTHAG, WAB, W) trong ba chiều. (Hãy chắc chắn rằng bạn đã chạy mã trước đó trước.)</p>
+<h3>Mã Python</h3>
+<pre>      # import libraries for graphing
+      import matplotlib.pyplot as plt
+      from mpl_toolkits.mplot3d import Axes3D
+      
+      X1 = X[[&#x27;BARTHAG&#x27;]]
+      X2 = X[[&#x27;WAB&#x27;]]
+      
+      # Create a 3D figure
+      fig = plt.figure(figsize=(10, 6))
+      ax = fig.add_subplot(111, projection=&#x27;3d&#x27;)
+      
+      # Scatterplot of actual data points
+      ax.set_xlabel(&#x27;BARTHAG&#x27;)
+      ax.set_ylabel(&#x27;WAB&#x27;, rotation=45)
+      ax.set_zlabel(&#x27;W&#x27;)
+      ax.set_title(&#x27;Actual Values&#x27;)
+      ax.set_box_aspect(aspect=None, zoom=0.85)
+      ax.scatter(X1, X2, y, c=&#x27;b&#x27;, marker=&#x27;o&#x27;)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e94c1c85ccbfae9668f79cfa4447c18926d0428a" alt="Three-dimensional scatterplot showing a cluster of blue dots representing data points. Axes are labeled &#xE2;&#x80;&#x9C;BARTHAG&#xE2;&#x80;&#x9C; (0 to 1), &#xE2;&#x80;&#x9C;WAB&#xE2;&#x80;&#x9D; (-15 to 10), and &#xE2;&#x80;&#x9C;W&#xE2;&#x80;&#x9D; (0 to 25)." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Tiếp theo, hãy xem các giá trị dự đoán tìm thấy bằng cách thay BARTHAG và WAB vào công thức hồi quy bội đã thảo luận trước đó trong chương. Chúng ta cũng bao gồm mặt phẳng hồi quy. Mã Python cần thiết để tạo mặt phẳng hồi quy khá phức tạp, yêu cầu một gói khác, numpy, để giúp tạo một lưới mắt cáo của các điểm (x,y)(x,y), vì vậy đừng lo lắng quá nhiều nếu bạn không hiểu phần đó của mã.</p>
+<h3>Mã Python</h3>
+<pre>      import numpy as np
+
+      # Create a 3D figure
+      fig = plt.figure(figsize=(10, 6))
+      ax = fig.add_subplot(111, projection=&#x27;3d&#x27;)
+      
+      # Generate prediction values using the model
+      y_pred = model.predict(X)
+      
+      # Create a grid of points for the regression plane
+      X1min = min(X1.values)[0]
+      X1max = max(X1.values)[0]
+      X2min = min(X2.values)[0]
+      X2max = max(X2.values)[0]
+      X1_space = np.linspace(X1min, X1max, 100)
+      X2_space = np.linspace(X2min, X2max, 100)
+      x1, x2 = np.meshgrid(X1_space, X2_space)
+      
+      # Use the regression equation to find z-values
+      z = b + a1 * x1 + a2 * x2
+      
+      # Plot the regression plane
+      ax.set_xlabel(&#x27;BARTHAG&#x27;)
+      ax.set_ylabel(&#x27;WAB&#x27;, rotation=45)
+      ax.set_zlabel(&#x27;W&#x27;)
+      ax.set_title(&#x27;Multiple Linear Regression Plane and Predicted Values&#x27;)
+      ax.set_box_aspect(aspect=None, zoom=0.85)
+      ax.scatter(X1, X2, y_pred, c=&#x27;r&#x27;, marker=&#x27;x&#x27;)
+      ax.plot_surface(x1, x2, z, alpha=0.3, cmap=&#x27;plasma&#x27;)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b64a8dd9d698bfc9e62ec5557eaed117c8e933f6" alt="Three-dimensional scatterplot showing multiple linear regression model fit. Red x's represent data points, and a tilted plane represents the regression model. Axes are labeled &#xE2;&#x80;&#x9C;BARTHAG&#xE2;&#x80;&#x9D; (0 to 1), &#xE2;&#x80;&#x9C;WAB&#xE2;&#x80;&#x9D; (-15 to 10), and &#xE2;&#x80;&#x9C;W&#xE2;&#x80;&#x9D; (2.5 to 22.5)." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Có thể không hoàn toàn rõ ràng từ đồ thị, nhưng mỗi “x” màu đỏ là một điểm trên mặt phẳng hồi quy. Để xem công thức hồi quy làm tốt đến đâu trong việc mô hình hóa dữ liệu thực tế, chúng ta sẽ loại bỏ các giá trị dự đoán và đưa vào các giá trị thực tế cùng với các đoạn thẳng trình bày các giá trị đó gần mặt phẳng đến đâu.</p>
+<h3>Mã Python</h3>
+<pre>      # Create a 3D figure
+      fig = plt.figure(figsize=(10, 6))
+      ax = fig.add_subplot(111, projection=&#x27;3d&#x27;)
+      
+      # Add line segments from actual data points to predicted points
+      for i in range(len(X1)):
+          ax.plot([X1.values[i,0], X1.values[i,0]], 
+           [X2.values[i,0], X2.values[i,0]], 
+            [y.values[i,0], y_pred[i,0]], c=&#x27;g&#x27;, linewidth=1)
+      
+      # Plot the regression plane
+      ax.set_xlabel(&#x27;BARTHAG&#x27;)
+      ax.set_ylabel(&#x27;WAB&#x27;, rotation=45)
+      ax.set_zlabel(&#x27;W&#x27;)
+      ax.set_title(&#x27;Multiple Linear Regression&#x27;)
+      ax.set_box_aspect(aspect=None, zoom=0.85)
+      ax.scatter(X1, X2, y, c=&#x27;b&#x27;, marker=&#x27;o&#x27;)
+      ax.plot_surface(x1, x2, z, alpha=0.3, cmap=&#x27;plasma&#x27;)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d43c62657d3b80afe26f0b14ab0a6816036fc38d" alt="Three-dimensional scatterplot showing multiple linear regression model fit. Purple dots represent data points, and a tilted plane represents the regression model. Axes are labeled &#xE2;&#x80;&#x9C;BARTHAG&#xE2;&#x80;&#x9D; (0 to 1), &#xE2;&#x80;&#x9C;WAB&#xE2;&#x80;&#x9D; (-15 to 10), and &#xE2;&#x80;&#x9C;W&#xE2;&#x80;&#x9D; (0 to 25)." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Giờ, hãy xem liệu chúng ta có thể cải thiện mô hình bằng cách thêm nhiều đặc trưng hơn không. Hãy thêm TOR (phần trăm mất bóng), 2P_O (phần trăm ném hai điểm) và 3P_O (phần trăm ném ba điểm).</p>
+<h3>Mã Python</h3>
+<pre>      X = data[[&#x27;BARTHAG&#x27;, &#x27;WAB&#x27;, &#x27;TOR&#x27;]]  # Feature list
+      y = data[[&#x27;W&#x27;]]  # Response variable
+      
+      # Create the multiple linear regression model
+      model = LinearRegression()
+      model.fit(X, y)
+      
+      b = model.intercept_[0]
+      a1, a2, a3 = model.coef_[0]
+      
+      print(&quot;Intercept: &quot;, round(b,3))
+      print(&quot;Coefficients: &quot;, [round(a1,3), round(a2,3), round(a3,3)])
+      print(&quot;Score: &quot;, round(model.score(X,y),2))
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Intercept:  16.116Coefficients:  [4.502, 0.526, -0.169]Score:  0.59</pre>
+<p>Công thức giờ mở rộng thành:</p>
+<p>Đo lường R-bình phương đã tăng nhẹ lên 0,59, có nghĩa là mô hình mới giải thích thêm một chút phương sai. Tuy nhiên, sự tăng nhỏ trong độ chính xác dự đoán đi kèm với chi phí thêm độ phức tạp vào mô hình. Các mô hình đơn giản hơn có xu hướng làm tốt hơn trong việc tránh khớp quá mức trong thực tế, vì vậy chúng ta sẽ bám vào hai biến đặc trưng gốc cho ví dụ này.</p>
+<h4>Hồi quy logistic bội</h4>
+<p>Như tên gọi gợi ý, hồi quy logistic bội là một mở rộng của phương pháp hồi quy logistic một biến thành hai hoặc nhiều biến đầu vào. Mô hình ước lượng xác suất biến phụ thuộc (y)(y) nhận một danh mục cụ thể như có hoặc không. Do đó, mô hình là một bộ phân loại nhị phân với nhiều đầu vào độc lập. Mô hình hồi quy logistic bội tiêu chuẩn có dạng:</p>
+<p>Ở đây, hàm logit giống như mô tả trong mục 6.2.1. Hồi quy logistic bội hoạt động giống như hồi quy logistic đơn lẻ theo nghĩa hàm logit được sử dụng để biến đổi dữ liệu, một hồi quy tuyến tính (bội) được thực hiện, và kết quả được biến đổi trở lại bằng một hàm logistic. Lưu ý rằng các đặc trưng có thể là dữ liệu số liên tục hoặc dữ liệu rời rạc, bao gồm Boolean (1 hoặc 0 cho Đúng/Sai hoặc Có/Không).</p>
+<h4>Hồi quy logistic bội trong Python</h4>
+<p>Xem lại tập dữ liệu CollegeCompletionData.csv từ Ma trận nhầm lẫn. Nó có hai cột đặc trưng, “GPA” và “In-State”. Lần trước, chúng ta chỉ sử dụng một đặc trưng để dự đoán việc hoàn thành. Việc sử dụng nhiều đặc trưng cũng dễ dàng như vậy!</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd  ## for dataset management
+      import matplotlib.pyplot as plt ## for data visualization
+      import seaborn as sns ## for heatmap visualization
+      from sklearn.linear_model import LogisticRegression
+      from sklearn.metrics import confusion_matrix
+      
+      # Read data
+      data = pd.read_csv(&#x27;CollegeCompletionData.csv&#x27;).dropna()
+      X = data[[&#x27;GPA&#x27;,&#x27;In_State&#x27;]]
+      y = data[&#x27;Completion&#x27;]
+      
+      # Build the logistic model
+      model = LogisticRegression()
+      model.fit(X,y)
+      
+      # Generate model predictions
+      y_pred = model.predict(X)
+      
+      # Generate the confusion matrix
+      cf = confusion_matrix(y, y_pred)
+      
+      # Plot the heatmap using seaborn and matplotlib
+      sns.heatmap(cf, annot=True, fmt=&#x27;d&#x27;, cmap=&#x27;Blues&#x27;, cbar=True)
+      plt.xlabel(&#x27;Predicted&#x27;)
+      plt.ylabel(&#x27;True&#x27;)
+      plt.yticks(rotation=0)
+      plt.title(&#x27;Confusion Matrix&#x27;)
+      plt.show()
+    </pre>
+<p>Kết quả đầu ra sẽ trông như:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/976813b5f2c50f06d9635f88d02de14891b6a4f4" alt="A confusion matrix visualizing the performance of a binary classification model. The matrix has two rows and two columns, representing the true and predicted classes, respectively. The diagonal cells (top-left and bottom-right) show the number of correctly classified instances (true positives and true negatives), while the off-diagonal cells show the number of misclassified instances (false positives and false negatives). Clockwise from top left the boxes read: 25, 5, 23, 9. A color scale on the right indicates the frequency of each value. It runs up the right side of the matrix starting as light blue at 5.0 and getting darker at the top at 25. The color of the boxes aligns with this scale." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Hãy nhớ lại rằng các hàng của ma trận nhầm lẫn được gắn nhãn bằng các giá trị thực tế trong khi các cột được gắn nhãn bằng các giá trị dự đoán. Do đó, có 25 dương tính thật (TP) và 23 âm tính thật (TN), tăng độ chính xác lên 48/62=77%48/62=77%. Số âm tính giả (FN) giảm từ 10 xuống 5, nhưng số dương tính giả (FP) tăng thêm 1, điều này không phải là một sự đánh đổi tệ.</p>
+</div>
+<div>
+<h2>6.4 Cây quyết định</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>6.4.1 Đo thông tin bằng entropy.</li><li>6.4.2 Hiểu cách entropy có thể được sử dụng để phân loại dữ liệu.</li><li>6.4.3 Xây dựng một bộ phân loại cây quyết định từ trên xuống.</li><li>6.4.4 Sử dụng cây quyết định để phân loại dữ liệu và đưa ra dự đoán.</li></ul>
+<p>Bạn đưa ra quyết định như thế nào? Thường thì, chúng ta chọn một sản phẩm này hơn sản phẩm khác dựa trên sự kết hợp các đặc trưng. Ví dụ, hãy tưởng tượng bạn đang cân nhắc mua một điện thoại thông minh mới. Bạn có thể so sánh các mẫu khác nhau dựa trên các tiêu chí như chất lượng máy ảnh, tuổi thọ pin, tốc độ xử lý và giá. Nếu có nhiều lựa chọn có sẵn, bạn có thể tổ chức quá trình quyết định của mình thành một lưu đồ hoặc cây.</p>
+<p>Ví dụ đơn giản, xem xét trò chơi 20 câu hỏi. Một người nghĩ ra một người, địa điểm hoặc vật, và những người khác lần lượt hỏi các câu hỏi để cố gắng thu hẹp không gian các câu trả lời có thể có cho đến khi có đủ thông tin để xác định đối tượng. Giả sử chỉ có năm đối tượng để lựa chọn (một trò chơi 20 câu hỏi rất đơn giản thật vậy!): Cây, Chó, Người, Đá và Kim cương. Sơ đồ trong Hình 6.18, có thể được gọi là một cây quyết định, trình bày các câu hỏi và phản hồi sẽ xác định mọi vật phẩm này.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e39e75cd9f3bd8cf072db09bb4bf528ac969a17a" alt="A decision tree. The top box says &#xE2;&#x80;&#x9C;is it living?&#xE2;&#x80;&#x9D; and branches down to &#xE2;&#x80;&#x9C;yes&#xE2;&#x80;&#x9D; or &#xE2;&#x80;&#x9C;no.&#xE2;&#x80;&#x9D; The &#xE2;&#x80;&#x9C;yes&#xE2;&#x80;&#x9D; box branches to &#xE2;&#x80;&#x9C;Is it an animal?&#xE2;&#x80;&#x9D; with &#xE2;&#x80;&#x9C;no&#xE2;&#x80;&#x9D; leading to &#xE2;&#x80;&#x9C;tree&#xE2;&#x80;&#x9D; and &#xE2;&#x80;&#x9C;yes&#xE2;&#x80;&#x9D; leading to &#xE2;&#x80;&#x9C;does it walk on two legs?&#xE2;&#x80;&#x9D; From there, &#xE2;&#x80;&#x9C;yes&#xE2;&#x80;&#x9D; leads to &#xE2;&#x80;&#x9C;human&#xE2;&#x80;&#x9D; and &#xE2;&#x80;&#x9C;no&#xE2;&#x80;&#x9D; leads to &#xE2;&#x80;&#x9C;dog.&#xE2;&#x80;&#x9D; The original &#xE2;&#x80;&#x9C;no&#xE2;&#x80;&#x9D; branch leads to &#xE2;&#x80;&#x9C;is it worth a lot of money?&#xE2;&#x80;&#x9D; with &#xE2;&#x80;&#x9C;yes&#xE2;&#x80;&#x9D; leading to &#xE2;&#x80;&#x9C;diamond&#xE2;&#x80;&#x9D; and &#xE2;&#x80;&#x9C;no&#xE2;&#x80;&#x9D; leading to &#xE2;&#x80;&#x9C;rock.&#xE2;&#x80;&#x9D;" loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.18 Một cây quyết định đơn giản</figcaption></figure>
+<p>Trong học máy, một cây quyết định là một thuật toán được sử dụng cho cả nhiệm vụ phân loại và hồi quy, cung cấp một cách tiếp cận trực quan và trực giác để giải quyết các bài toán phức tạp sử dụng các cấu trúc giống cây để theo dõi các quyết định dựa trên các đặc trưng của tập dữ liệu. Cây quyết định kết hợp tính đơn giản và linh hoạt trong phân tích dữ liệu. Chúng là các cấu trúc đơn giản để hiểu và tạo, lấy cảm hứng từ cách tâm trí chúng ta đưa ra lựa chọn. Cây quyết định chia nhỏ các quyết định thành một loạt các lựa chọn đơn giản, giống như đi theo một dấu vết vụn bánh mì qua một khu rừng rậm. Tính linh hoạt của chúng nằm chủ yếu ở bản chất phi tuyến tính của chúng. Thay vì cố gắng khớp dữ liệu với một mô hình tuyến tính hoặc một cấu trúc cứng nhắc khác, cây quyết định phân loại dữ liệu bằng một loạt các lựa chọn phụ thuộc vào các lựa chọn khác, đến lượt chúng có thể phụ thuộc vào các lựa chọn khác, v.v.</p>
+<p>Trong mục này, chúng ta sẽ giới thiệu lý thuyết thông tin và entropy — một đo lường thông tin hữu ích trong việc xây dựng và sử dụng cây quyết định, minh họa sức mạnh đáng chú ý của chúng đồng thời thu hút sự chú ý đến các cạm bẫy tiềm ẩn.</p>
+<h3>Thông tin và entropy</h3>
+<p>Lý thuyết thông tin cung cấp một khuôn khổ để đo và quản lý tính độc đáo của dữ liệu, hoặc mức độ ngạc nhiên hoặc không chắc chắn liên quan đến một sự kiện hoặc thông điệp. Ví dụ, nếu tôi muốn gửi một thông điệp bao gồm hoàn toàn chữ cái “A” lặp lại 1.000 lần, tôi không cần gửi 1.000 chữ “A”. Thật vậy, cụm từ “1.000A” thực hiện thủ thuật chỉ trong 5 ký tự (giả sử người nhận thông điệp diễn giải nó đúng). Một khái niệm liên quan, entropy, là một đo lường lượng thông tin trong một thông điệp, cấu trúc hoặc hệ thống, như chúng ta sẽ khám phá trong mục tiếp theo.</p>
+<h4>Thông tin</h4>
+<p>Xem xét một sự kiện có một xác suất nhất định pp. pp càng cao, sự kiện càng có khả năng xảy ra, và do đó không có nhiều thông tin (hoặc sự không chắc chắn) chứa trong sự xuất hiện của sự kiện. Ví dụ, sự kiện xe của tôi khởi động khi tôi vào xe vào buổi sáng có lượng thông tin khá thấp vì xe của tôi đáng tin cậy, và tôi kỳ vọng nó khởi động. Mặt khác, nếu nó không khởi động một buổi sáng nào đó, thì sự kiện xác suất thấp đó sẽ gây ngạc nhiên và sẽ chứa nhiều thông tin hơn.</p>
+<p>Thông tin thường được đo bằng bit, trong đó một bit đại diện cho lượng thông tin cần thiết để phân biệt giữa hai sự kiện hoặc thông điệp có khả năng bằng nhau. Ví dụ, khi bạn tung một đồng xu công bằng, bạn thu được một bit thông tin vì bạn đi từ không chắc chắn về kết quả (mặt ngửa hoặc mặt sấp) đến biết kết quả (mặt ngửa, chẳng hạn). Để đo số bit của một số nguyên, bạn sẽ sử dụng logarit cơ số 2 (log2xlog2x), vì vậy có thể không ngạc nhiên khi biết rằng logarit cơ số 2 đóng vai trò to lớn trong việc đo thông tin.</p>
+<p>Thông tin của một sự kiện có xác suất pp là −log2p−log2p. Hãy nhớ lại rằng các xác suất pp luôn nằm trong khoảng từ 0 đến 1, và nếu 0&lt;p&lt;10&lt;p&lt;1, thì theo các tính chất của logarit, chúng ta sẽ có log2p&lt;0log2p&lt;0. Điều này giải thích dấu âm xuất hiện trong công thức, vì việc đo thông tin bằng một số dương có ý nghĩa.</p>
+<p>Lưu ý rằng thông tin chứa trong một sự kiện chắc chắn xảy ra (p=1)(p=1) là −log21=0−log21=0, trong khi thông tin chứa trong việc biết rằng một đồng xu đã được tung và mặt ngửa xuất hiện (p=1/2)(p=1/2), sẽ là −log2(12)=−(−1)=1−log2(12)=−(−1)=1, hay một bit thông tin.</p>
+<p>Giả sử xác suất xe của tôi sẽ khởi động vào bất kỳ ngày nhất định nào là p=255/256p=255/256, và vì vậy xác suất nó sẽ không khởi động là 1−p=1/2561−p=1/256. Thông tin của sự kiện nó khởi động là −log2(255256)=0,0056−log2(255256)=0,0056, trong khi thông tin của sự kiện nó không khởi động là −log2(1256)=8−log2(1256)=8. Về cơ bản, có 8 bit thông tin chứa trong kiến thức rằng xe của tôi không khởi động vì điều này chỉ xảy ra khoảng một lần trong mỗi 28=25628=256 ngày.</p>
+<h4>Entropy</h4>
+<p>Entropy là một đo lường định lượng lượng thông tin trung bình, hay sự không chắc chắn, trong một biến ngẫu nhiên hoặc một phân phối xác suất. Nó liên quan chặt chẽ đến thông tin. Hãy nghĩ về entropy như một đo lường sự rối loạn, tính ngẫu nhiên hoặc không thể dự đoán trong một hệ thống.</p>
+<p>Đối với một biến ngẫu nhiên rời rạc XX, với nn giá trị xixi và các xác suất liên quan pipi entropy của XX là:</p>
+<h3>Ví dụ 6.7</h3>
+<h4>Bài toán</h4>
+<p>Tính entropy của hệ thống mô tả trong ví dụ trước về xác suất một chiếc xe khởi động vào bất kỳ ngày nhất định nào.</p>
+<h4>Lời giải</h4>
+<p>Hãy nhớ lại, các xác suất là: 255256255256 cho “xe khởi động” và 12561256 cho “xe không khởi động.”</p>
+<p>Giá trị thấp của entropy, 0,03687, cho thấy kết quả của sự kiện rất dễ dự đoán. Điều này có ý nghĩa vì xác suất xe khởi động là 255256=0,996255256=0,996, hoặc 99,6%, điều này ngụ ý rằng chúng ta có thể dự đoán xe khởi động và đúng 99,6% thời gian.</p>
+<p>Ý tưởng về entropy rất quan trọng trong việc tạo cây quyết định, như chúng ta sẽ thấy trong mục tiếp theo.</p>
+<h3>Xây dựng một cây quyết định</h3>
+<p>Giả sử bạn muốn phân loại dữ liệu thành một số danh mục dựa trên các giá trị của các đặc trưng (đầu vào) của nó. Chúng ta sẽ giả định rằng bạn có nhiều dữ liệu gắn nhãn để huấn luyện. Cho mục đích minh họa, giả sử dữ liệu của bạn bao gồm một tập SS các điểm trong mặt phẳng với các nhãn Đỏ và Xanh dương. Định dạng của mỗi điểm là (X, Y, Nhãn). Đây là tập huấn luyện của bạn.</p>
+<p>(18,4; 3,3; Đỏ) (10,1; 6,3; Xanh dương) (9,1; 14,7; Xanh dương) (16,3; 5; Đỏ)</p>
+<p>(12,8; 1,9; Xanh dương) (6,9; 2,8; Xanh dương) (3,2; 11; Xanh dương) (17,7; 1,3; Đỏ)</p>
+<p>(8,6; 18,3; Xanh dương) (16,9; 5; Đỏ) (1,9; 13; Đỏ) (12,6; 6,7; Xanh dương)</p>
+<p>(7,9; 10,6; Đỏ) (14,6; 14,5; Xanh dương) (9,4; 12,8; Xanh dương) (7,6; 10,2; Đỏ)</p>
+<p>(19,6; 16,4; Xanh dương) (19,5; 4; Đỏ) (5,2; 12,2; Đỏ)</p>
+<p>Một biểu đồ phân tán có màu của tập dữ liệu S được trình bày trong Hình 6.19.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/81c6748c3a1e99e99d4928580dd883c8b2501f8b" alt="A scatterplot with 19 data points&#xE2;&#x80;&#x94;9 points are red and 10 are blue. The X and Y axes both range from 0 to 20" loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.19 Biểu đồ phân tán gắn nhãn của tập dữ liệu SS. Lưu ý mẫu hình đỏ và xanh dương không thể dự đoán từ một hồi quy tuyến tính hoặc logistic điển hình.</figcaption></figure>
+<p>Lưu ý trong Hình 6.19 rằng các điểm đỏ rơi vào khoảng hai cụm được bao quanh bởi các điểm xanh dương. Để nắm bắt đặc trưng này, bạn sẽ cần một công cụ linh hoạt hơn hồi quy tuyến tính hoặc logistic. Chúng ta sẽ thiết lập một cây quyết định!</p>
+<p>Như đã thảo luận trước đó, một cây quyết định là một thuật toán phân loại xây dựng một cấu trúc phân cấp trong đó mỗi nút nội bộ đại diện cho một quyết định dựa trên một đặc trưng của dữ liệu và mỗi nút lá đại diện cho một quyết định, nhãn hoặc dự đoán cuối cùng. Số lượng tiềm năng các cây quyết định cho bất kỳ tập dữ liệu nhất định nào là rất lớn, và vì vậy một phần của quá trình là tạo cây theo cách sao cho mỗi lựa chọn cung cấp mức tăng thông tin lớn nhất.</p>
+<p>Entropy thường được sử dụng làm một đo lường để xác định đặc trưng tốt nhất để chia dữ liệu tại mỗi nút. Đặc trưng tối đa hóa mức tăng thông tin (tức là, giảm thiểu entropy) được chọn làm tiêu chí chia. Mỗi nút đại diện cho một lựa chọn chia dữ liệu thành các tập con cho đến khi entropy được giảm thiểu (hoặc dưới một ngưỡng được xác định trước) trong mỗi tập con. Bất kỳ tập con nào bao gồm dữ liệu chỉ với một nhãn hoặc danh mục duy nhất được gọi là thuần túy, và không cần chia thêm. Một tập con như vậy trở thành một nút lá. Tuy nhiên, không phải mọi nút lá đều phải thuần túy. Đôi khi một nút lá chỉ có đa số một nhãn nhất định. Điều này có thể được thực hiện để tránh khớp quá mức mô hình, như chúng ta sẽ thấy trong Sử dụng cây quyết định để dự đoán.</p>
+<p>Lưu ý rằng mức tăng thông tin không phải là đo lường duy nhất có thể được sử dụng để chọn các lần chia tối ưu. Có các đo lường khác, chẳng hạn như chỉ số Gini, được sử dụng trong thuật toán CART (Cây phân loại và hồi quy). Mặc dù chúng ta sẽ không đề cập các lựa chọn thay thế này, điều quan trọng cần nhận ra rằng chúng tồn tại.</p>
+<p>Vì vậy, chúng ta xây dựng các nút của cây như thế nào? Bắt đầu với nút gốc bao gồm toàn bộ tập dữ liệu. Trong ví dụ của chúng ta, có 10 điểm đỏ và 9 điểm xanh dương. Xem xét điều này như một tập với sự không chắc chắn chứa các điểm Đỏ (r)(r) hoặc Xanh dương (b)(b). Các xác suất của mỗi trường hợp là P(r)=919=0,47P(r)=919=0,47 và P(b)=1019=0,53P(b)=1019=0,53. Entropy tổng của nút gốc do đó là:</p>
+<p>Điều này rất gần với entropy của một lần tung đồng xu. Chúng ta cần tách các điểm dựa trên một số đặc trưng của tập dữ liệu. Chúng ta sẽ sử dụng một bất đẳng thức như X≤aX≤a hoặc Y≤aY≤a, trong đó aa là một hằng số được chọn phù hợp. Lựa chọn dựa trên việc tối đa hóa mức tăng thông tin, sẽ được định nghĩa sau trong chương.</p>
+<p>Loại cây quyết định chúng ta đang xây dựng cũng được gọi là một cây hồi quy, vì các đặc trưng là số, và chúng ta sẽ sử dụng các phép so sánh số để đưa ra quyết định. Hãy bắt đầu với một lựa chọn tùy ý, chẳng hạn X≤7,75X≤7,75. (Điểm này nằm giữa hai giá trị kề nhau của XX, 7,6 và 7,9. Điều này cung cấp một chút đệm giữa các điểm, thường tạo ra dự đoán tốt hơn trên dữ liệu có nhiễu.) Bất đẳng thức chia dữ liệu thành hai tập con: Trái =L==L= {3 Đỏ, 2 Xanh dương} và Phải =R==R= {6 Đỏ, 8 Xanh dương}. Lưu ý rằng LL có 5 điểm, vì vậy trọng số của nó đối với nút cha của nó là wL=519wL=519. Tương tự, trọng số của RR là wL=1419wL=1419. Mức tăng thông tin, hay IG, của một lần chia được định nghĩa bởi:</p>
+<p>Trước tiên hãy tìm các đo lường entropy của LL và RR.</p>
+<p>Do đó, mức tăng thông tin của lần chia này là IG=0,9974−519(0,9710)−1419(0,9852)=0,016IG=0,9974−519(0,9710)−1419(0,9852)=0,016. Mức tăng thông tin là dương, điều này là một điều tốt. Có thể có mức tăng thông tin âm nếu lần chia được chọn theo cách nâng entropy tổng. Nhưng lần chia này tốt đến đâu? Trực quan, chúng ta có thể đã làm tốt hơn bằng cách chia theo cách nhóm nhiều điểm đỏ hơn hoặc nhiều điểm xanh dương hơn vào một trong hai tập con. Tuy nhiên, nếu chúng ta muốn lần chia tốt nhất tuyệt đối, thì chúng ta sẽ cần thử mọi khả năng và chọn lần chia có IG lớn nhất. Điều này không khó đối với một máy tính thực hiện, vì chỉ có hữu hạn điểm, do đó chỉ có hữu hạn cách chia thành các tập con. Để so sánh, chúng ta sẽ thực hiện một lần nữa, sử dụng đặc trưng kia (Y)(Y).</p>
+<p>Chia trên Y≤13,75Y≤13,75 (nằm giữa hai giá trị Y kề nhau, 13 và 14,5). Giờ L = {9 Đỏ, 6 Xanh dương}, và R = {0 Đỏ, 4 Xanh dương}. Entropy của L là −[915log2(915)+615log2(615)]=0,9710−[915log2(915)+615log2(615)]=0,9710. Lưu ý rằng R là một nút thuần túy, có entropy 0. Entropy bằng 0 ngụ ý rằng kết quả được biết, tức là, không có sự không chắc chắn.</p>
+<p>Vì giá trị của IG lớn hơn cho lần chia này so với lần chia trước, tốt hơn là chia trên Y≤13,75Y≤13,75. Hóa ra đây thực sự là lần chia có mức tăng thông tin lớn nhất, vì vậy chúng ta sẽ sử dụng nó để bắt đầu xây dựng cây quyết định của chúng ta. Mỗi nút mới có tiềm năng trở thành một nút cha mới, hoặc nếu nó là một nút thuần túy, thì chúng ta không rẽ nhánh từ nó.</p>
+<p>Hình 6.20 trình bày một phiên bản lưu đồ của cây quyết định đã hoàn thành, phân loại hoàn toàn mọi điểm dữ liệu sao cho mọi nút lá đều thuần túy. Bạn cũng có thể thấy cách mỗi bất đẳng thức chia mặt phẳng trong Hình 6.21.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8267556f3b717e4488f3d9ae736ce1b4b5240acb" alt="A flowchart of a completed decision tree. The top box says &#xE2;&#x80;&#x9C;y is less than or equal to 13.75&#xE2;&#x80;&#x9D; and branches left to &#xE2;&#x80;&#x9C;x is less than or equal to 14.55&#xE2;&#x80;&#x9D; or &#xE2;&#x80;&#x9C;blue.&#xE2;&#x80;&#x9D; The left box branches left to &#xE2;&#x80;&#x9C;y is less than or equal to 8.45&#xE2;&#x80;&#x9D; and right to &#xE2;&#x80;&#x9C;red.&#xE2;&#x80;&#x9D; Boxes continue to branch until the outcome is either &#xE2;&#x80;&#x9C;red&#xE2;&#x80;&#x9D; or &#xE2;&#x80;&#x9C;blue.&#xE2;&#x80;&#x9D;" loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.20 Lưu đồ cho một cây quyết định. Nút gốc ở trên cùng. Mỗi nút nội bộ hỏi một câu hỏi về dữ liệu và định tuyến phù hợp. Các nút lá chỉ nhãn cho dữ liệu.</figcaption></figure>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/eecbd76a728df0e2b119a75edab7026fac89f9bf" alt="A scatterplot with 19 data points&#xE2;&#x80;&#x94;9 points are red and 10 are blue. The X and Y axes both range from 0 to 20. The data set is categorized into seven red and blue regions separated by light purple lines that are defined by inequalities." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.21 Các khu vực của mặt phẳng tương ứng với các nút thuần túy. Tập dữ liệu được phân loại hoàn toàn thành các khu vực đỏ và xanh dương được tách biệt bởi các đường thẳng được định nghĩa bởi các bất đẳng thức.</figcaption></figure>
+<p>Trong ví dụ trước, số lượng tối đa các phép so sánh, hay quyết định, có thể được thực hiện trên bất kỳ dữ liệu đầu vào nào sẽ là độ dài của nhánh dài nhất của cây, là 7 nút. Số mức, hay độ dài của nhánh dài nhất trong một cây quyết định, được gọi là độ sâu của nó. Vì vậy cây này có độ sâu 7. Tuy nhiên, vài mức cuối cùng của cây thực tế có thể đang khớp quá mức trên dữ liệu huấn luyện. Trong mục tiếp theo chúng ta sẽ tìm hiểu cách kiểm tra và sử dụng cây quyết định và khám phá các cách giảm phương sai khớp quá mức của chúng bằng cách cắt tỉa và các phương pháp khác.</p>
+<h3>Sử dụng cây quyết định để dự đoán</h3>
+<p>Khi bạn đã tạo một mô hình cây quyết định, nó có thể được sử dụng để phân loại dữ liệu mới. Chỉ cần tuân theo lưu đồ để tìm ra nút lá nào điểm dữ liệu của bạn rơi vào.</p>
+<h3>Ví dụ 6.8</h3>
+<h4>Bài toán</h4>
+<p>Sử dụng mô hình cây quyết định M, phân loại các điểm sau là Đỏ hoặc Xanh dương: (9,9; 2,5), (15,1; 12,6), (3,5; 10,2). (Gợi ý: Tuân theo lưu đồ trình bày trong Hình 6.20.)</p>
+<h4>Lời giải</h4>
+<p>(X,Y)=(9,9;2,5)(X,Y)=(9,9;2,5). Bắt đầu tại nút gốc, rẽ nhánh trái (Y=2,5≤13,75)(Y=2,5≤13,75). Rẽ nhánh trái lại (X=9,9≤14,55)(X=9,9≤14,55). Rẽ nhánh trái một lần nữa (Y=2,5≤8,45)(Y=2,5≤8,45). Điều này đặt chúng ta vào một nút lá đánh dấu Xanh dương. Vì vậy (9,9; 2,5) nên được gắn nhãn Xanh dương.</p>
+<p>(X,Y)=(15,1;12,6)(X,Y)=(15,1;12,6). Bắt đầu tại nút gốc, rẽ nhánh trái (Y=12,6≤13,75)(Y=12,6≤13,75). Sau đó rẽ nhánh phải (X=15,1&gt;14,55)(X=15,1&gt;14,55). Đây là một nút lá Đỏ, và vì vậy điểm (15,1; 12,6) nhận nhãn Đỏ.</p>
+<p>(X,Y)=(3,5;10,2)(X,Y)=(3,5;10,2). Bắt đầu tại nút gốc, rẽ nhánh trái (Y=10,2≤13,75)(Y=10,2≤13,75). Rẽ nhánh trái lại (X=3,5≤14,55)(X=3,5≤14,55). Sau đó rẽ nhánh phải (Y=10,2&gt;8,45)(Y=10,2&gt;8,45), sau đó trái (X=3,5≤8,65)(X=3,5≤8,65), và sau đó trái lại (X=3,5≤4,2)(X=3,5≤4,2). Cuối cùng, lấy nhánh phải (X=3,5&gt;2,55)(X=3,5&gt;2,55), cho nhãn Xanh dương cho điểm (3,5; 10,2).</p>
+<h4>Huấn luyện và kiểm tra</h4>
+<p>Mô hình cây quyết định M chúng ta đã xây dựng trong mục trước phân loại tập dữ liệu gốc S với độ chính xác 100%. Lý do khá đơn giản; chúng ta đã ép nó! Bắt đầu từ nút gốc chứa mọi điểm, dữ liệu đã được chia thành các tập con và tập con nhỏ hơn cho đến khi mọi nút lá chứa một tập con thuần túy (tất cả một nhãn). Tuy nhiên, không có bảo đảm rằng M đại diện chính xác cấu trúc cơ bản của dữ liệu. Hãy nghĩ về tập dữ liệu S của chúng ta như một mẫu ngẫu nhiên các điểm lấy từ một quần thể điểm lớn hơn. Có thể đã có nhiễu, giá trị ngoại lệ và các yếu tố khác hiện diện trong mẫu của chúng ta khiến M đưa ra dự đoán giả. Để đánh giá sức mạnh dự đoán của một cây quyết định, chúng ta nên thử nó trên một tập kiểm tra dữ liệu gắn nhãn bổ sung. Chúng ta đo độ chính xác của mô hình bằng:</p>
+<h3>Ví dụ 6.9</h3>
+<h4>Bài toán</h4>
+<p>Giả sử ba điểm từ Ví dụ 6.8 có các nhãn đã biết, như chỉ ra trong Bảng 6.8. Mô hình cây quyết định của chúng ta chính xác đến đâu dựa trên các điểm kiểm tra này?</p>
+<table><tr><td>X</td><td>Y</td><td>Nhãn</td><td>Nhãn dự đoán</td></tr><tr><td>9,9</td><td>2,5</td><td>Xanh dương</td><td>Xanh dương</td></tr><tr><td>15,1</td><td>12,6</td><td>Đỏ</td><td>Đỏ</td></tr><tr><td>3,5</td><td>10,2</td><td>Đỏ</td><td>Xanh dương</td></tr></table>
+<h4>Lời giải</h4>
+<p>Theo bảng này, M đúng 2 trong 3 lần, vì vậy độ chính xác là 2/3=66,6%2/3=66,6%.</p>
+<h4>Cắt tỉa, giới hạn độ sâu và các phương pháp khác để giảm phương sai</h4>
+<p>Cây quyết định thường bị khớp quá mức (phương sai cao), điều này ảnh hưởng bất lợi đến độ chính xác của chúng. May mắn thay, có một số phương pháp có thể được sử dụng để giảm khớp quá mức.</p>
+<p>Một cây quyết định có nhiều nút nội bộ dễ bị khớp quá mức vì nó có thể đưa ra quyết định chỉ dựa trên một lượng dữ liệu rất nhỏ hoặc sự khác biệt rất nhỏ trong các đặc trưng của dữ liệu. “Chia sợi tóc” là một thuật ngữ phổ biến cho việc nhấn mạnh các sự khác biệt nhỏ có thể không thực sự quan trọng nhiều. Nói chung chúng ta không muốn các mô hình của mình chia sợi tóc. Cắt tỉa là quá trình giảm kích thước của một cây quyết định bằng cách loại bỏ các nhánh chia dữ liệu quá mịn.</p>
+<p>Ví dụ, trong việc tạo mô hình M, tập con của S được định nghĩa bởi dãy, trái, trái, phải — tức là: Y≤13,75Y≤13,75, X≤14,55X≤14,55 và Y&gt;8,45Y&gt;8,45 — bao gồm các điểm (7,6; 10,2; Đỏ), (7,9; 10,6; Đỏ), (3,2; 11; Xanh dương), (5,2; 12,2; Đỏ), (9,4; 12,8; Xanh dương) và (1,9; 13; Đỏ). Như bạn có thể thấy trong Hình 6.20, cần thêm ba bất đẳng thức để tách bốn điểm đỏ và hai điểm xanh dương thành các khu vực cùng màu. Vào cuối quá trình, mỗi điểm trong hai điểm xanh dương và một trong các điểm đỏ trở thành thành viên duy nhất của các tập con của chúng.</p>
+<p>Việc chia một tập thành các tập đơn (tập con một phần tử) nói chung không phải là một ý tưởng tuyệt vời trong học máy, vì điều này đặt quá nhiều trọng số dự đoán lên một quan sát duy nhất. Một phương pháp cắt tỉa là loại bỏ các nhánh chia dữ liệu thành các tập L và R trong đó một trong L hoặc R là một tập đơn (hoặc dưới một tỷ lệ được xác định trước của tập gốc). Sau đó nút trở thành một lá bao gồm dữ liệu có nhiều nhãn. Nhãn của lá mới này được xác định bằng bỏ phiếu đa số. Tức là, nhãn xuất hiện thường xuyên nhất trở thành nhãn dự đoán của bất kỳ dữ liệu nào tìm thấy chính nó đến nút này. Phương pháp này thường được gọi là cắt tỉa dựa trên sai số (giảm sai số), vì nó tìm cách loại bỏ các nhánh không tăng đáng kể tỷ lệ sai số phân loại.</p>
+<h3>Ví dụ 6.10</h3>
+<h4>Bài toán</h4>
+<p>Sử dụng cắt tỉa để giảm độ phức tạp của mô hình cây quyết định M mô tả trong mục này. Sau đó phân loại lại các điểm dữ liệu cho trong Ví dụ 6.8.</p>
+<h4>Lời giải</h4>
+<p>Từ nút mà đường đi của nó là Y≤13,75Y≤13,75, X≤14,55X≤14,55, Y&gt;8,45Y&gt;8,45, mô hình M rẽ nhánh trên bất đẳng thức X≤8,65X≤8,65. Điều này chia tập thành LL = {(7,6; 10,2; Đỏ), (7,9; 10,6; Đỏ), (3,2; 11; Xanh dương), (5,2; 12,2; Đỏ), (1,9; 13; Đỏ)} và RR = {(9,4; 12,8; Xanh dương)}. Vì lần chia sẽ tạo ra một tập đơn, chúng ta đơn giản làm nút này thành một lá và cắt bỏ mọi nhánh và nút bên dưới nó. Giờ nút là một lá với bốn điểm dữ liệu đỏ và hai điểm xanh dương, và vì vậy lá này được gắn nhãn Đỏ. Lưu đồ và các khu vực tương ứng của mặt phẳng được trình bày trong Hình 6.22 và Hình 6.23. Lưu ý rằng cây đã cắt tỉa có độ sâu 4, khá nhỏ hơn độ sâu 7 của cây gốc.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1e41c7e84a55e34f5f9a9a24d898e29017c81b26" alt="A flowchart of a completed decision tree. The top box says &#xE2;&#x80;&#x9C;y is less than or equal to 13.75&#xE2;&#x80;&#x9C; and branches left to &#xE2;&#x80;&#x9C;x is less than or equal to 14.55&#xE2;&#x80;&#x9D; or &#xE2;&#x80;&#x9C;blue.&#xE2;&#x80;&#x9D; The left box branches left to &#xE2;&#x80;&#x9C;y is less than or equal to 8.45&#xE2;&#x80;&#x9D; and right to &#xE2;&#x80;&#x9C;red.&#xE2;&#x80;&#x9D; The left box branches into either &#xE2;&#x80;&#x9C;red&#xE2;&#x80;&#x9D; or &#xE2;&#x80;&#x9C;blue.&#xE2;&#x80;&#x9D;" loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.22 Lưu đồ cho cây quyết định đã cắt tỉa từ Ví dụ 6.10</figcaption></figure>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/578cdbb2b4761a09eb8e8b21875adfd327238e95" alt="A scatterplot with 19 data points&#xE2;&#x80;&#x94;9 points are red and 10 are blue. The X and Y axes both range from 0 to 20. The data set is categorized into four red and blue regions separated by light purple lines that are defined by inequalities." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 6.23 Các khu vực của mặt phẳng tương ứng với các nút thuần túy cho cây đã cắt tỉa. Mô hình đã cắt tỉa chia mặt phẳng thành ít khu vực hơn mô hình gốc, điều này có khả năng nắm bắt mẫu hình cơ bản thực sự tốt hơn mà không khớp quá mức.</figcaption></figure>
+<p>Giờ hãy phân loại lại các điểm (9,9; 2,5), (15,1; 12,6) và (3,5; 10,2) như trong Bảng 6.9.</p>
+<p>(X,Y)=(9,9;2,5)(X,Y)=(9,9;2,5). Bắt đầu tại nút gốc, rẽ nhánh trái (Y=2,5≤13,75)(Y=2,5≤13,75). Rẽ nhánh trái lại (X=9,9≤14,55)(X=9,9≤14,55). Rẽ nhánh trái một lần nữa (Y=2,5≤8,45)(Y=2,5≤8,45), là một lá xanh dương.</p>
+<p>(X,Y)=(15,1;12,6)(X,Y)=(15,1;12,6). Bắt đầu tại nút gốc, rẽ nhánh trái (Y=12,6≤13,75)(Y=12,6≤13,75). Sau đó rẽ nhánh phải (X=15,1&gt;14,55)(X=15,1&gt;14,55), là một lá đỏ.</p>
+<p>(X,Y)=(3,5;10,2)(X,Y)=(3,5;10,2). Bắt đầu tại nút gốc, rẽ nhánh trái (Y=10,2≤13,75)(Y=10,2≤13,75). Rẽ nhánh trái lại (X=3,5≤14,55)(X=3,5≤14,55). Sau đó rẽ nhánh phải (Y=10,2&gt;8,45)(Y=10,2&gt;8,45), giờ là một lá đỏ.</p>
+<table><tr><td>X</td><td>Y</td><td>Nhãn</td><td>Nhãn dự đoán</td></tr><tr><td>9,9</td><td>2,5</td><td>Xanh dương</td><td>Xanh dương</td></tr><tr><td>15,1</td><td>12,6</td><td>Đỏ</td><td>Đỏ</td></tr><tr><td>3,5</td><td>10,2</td><td>Đỏ</td><td>Đỏ</td></tr></table>
+<p>Giờ chúng ta thấy mô hình chính xác 100% trên dữ liệu kiểm tra. (Tất nhiên, một mô hình được huấn luyện trên dữ liệu thực tế với nhiều điểm dữ liệu hơn không thể đạt độ chính xác 100%, nhưng điều này có thể trên các tập dữ liệu rất nhỏ.) Lưu ý rằng độ chính xác của mô hình trên tập huấn luyện gốc S không còn là 100%. Trên S, cây đã cắt tỉa phân loại sai hai điểm, (3,2; 11) và (9,4; 12,8) là đỏ khi chúng thực tế là xanh dương, và vì vậy độ chính xác trên tập huấn luyện giờ là 17/19=89,5%17/19=89,5%. Điều đó vẫn khá tốt!</p>
+<p>Các phương pháp khác tồn tại để cắt tỉa một cây quyết định. Có hai loại chính: cắt tỉa trước và cắt tỉa sau. Cắt tỉa trước đề cập đến việc đặt các tham số hoặc tiêu chí cho độ phức tạp của cây quyết định ngay từ đầu. Các nhánh mới sẽ chỉ được thêm nếu các tiêu chí được đáp ứng. Cắt tỉa sau xảy ra sau khi toàn bộ cây được tạo mà không hạn chế. Trong cắt tỉa sau, các nhánh và nút bị loại bỏ theo các quy tắc do người dùng định nghĩa, biến các nút nội bộ trước đó thành các nút lá. Cắt tỉa dựa trên sai số có thể được triển khai dưới dạng thuật toán cắt tỉa trước hoặc sau.</p>
+<ul><li>Cắt tỉa giới hạn độ sâu, như tên gọi gợi ý, có nghĩa là một cây quyết định không thể phát triển vượt quá một độ sâu được xác định trước (hoặc số mức). Kỹ thuật cắt tỉa trước này giúp giảm số lần chia nhỏ, nhưng phải cẩn thận để không đặt độ sâu quá thấp đến mức mô hình không phân biệt được các chi tiết quan trọng.</li><li>Cắt tỉa giới hạn lá đặt một giới hạn tối đa trên tổng số lá. Giống như giới hạn độ sâu, giới hạn lá được sử dụng để hạn chế độ phức tạp tổng thể của mô hình cây quyết định nhưng có thể dẫn đến khớp dưới mức và giảm sức mạnh dự đoán của mô hình khi chính dữ liệu sở hữu nhiều độ phức tạp cần được nắm bắt.</li><li>Cắt tỉa độ dài mô tả tối thiểu (MDL) là một phương pháp cắt tỉa sau tìm cách tìm dạng ít phức tạp nhất của một cây quyết định đáp ứng một đo lường độ chính xác chấp nhận được. Nói chung, luôn có một sự đánh đổi giữa tính đơn giản và độ chính xác trong bất kỳ thuật toán học máy nào. Điều MDL làm là sai về phía tính đơn giản. Một mô tả đầy đủ về thuật toán MDL nằm ngoài phạm vi của văn bản này.</li></ul>
+<h4>Cây quyết định trong Python</h4>
+<p>Gói Python sklearn bao gồm các thuật toán mạnh mẽ để tạo và làm việc với cây quyết định. Lưu ý rằng bộ phân loại cây quyết định bị giới hạn ở độ sâu tối đa 3 và chỉ số Gini được sử dụng thay vì mức tăng thông tin. Dữ liệu chứa trong tập dữ liệu RedBlue.csv.</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd  ## for dataset management
+      from sklearn.tree import DecisionTreeClassifier 
+      from sklearn import tree
+      import matplotlib.pyplot as plt
+      
+      # Read data file
+      data = pd.read_csv(&#x27;RedBlue.csv&#x27;)
+      
+      inputs = data[[&#x27;X&#x27;, &#x27;Y&#x27;]]
+      output = data[&#x27;Label&#x27;]
+      
+      # Train Decision Tree Classifier
+      clf = DecisionTreeClassifier(max_depth=3)
+      clf = clf.fit(inputs,output)
+      
+      # Plot tree with customization
+      plt.figure(figsize=(12, 8))  # Set the size of the plot
+      tree.plot_tree(clf,
+                     rounded=True,       # Round the edges of the box
+                     fontsize=10)        # Adjust font size for clarity
+      plt.show()  # Display the plot
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7f37a3cd1fce7df14bac2c771a317da8317d55c9" alt="A decision tree visualization showing the structure of a classification model. The tree has multiple nodes, each representing a decision based on feature values (x[0] and x[1]). The branches represent the possible outcomes of these decisions. The leaves of the tree represent the final classifications, with values indicating the number of samples in each class. Gini impurity values are shown at each node, measuring the degree of impurity or uncertainty in the data at that point in the tree." loading="lazy" style="max-width:100%;height:auto"/></figure>
+</div>
+<div>
+<h2>6.5 Các kỹ thuật học máy khác</h2>
+<h3>Kết quả học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể:</p>
+<ul><li>6.5.1 Thảo luận khái niệm rừng ngẫu nhiên như một phương pháp bootstrap cho cây quyết định.</li><li>6.5.2 Tạo một mô hình rừng ngẫu nhiên và sử dụng nó để phân loại dữ liệu.</li><li>6.5.3 Định nghĩa xác suất có điều kiện và giải thích các xác suất tiên nghiệm cho các tập dữ liệu huấn luyện.</li><li>6.5.4 Tạo một bộ phân loại Bayes ngây thơ (đa thức) và sử dụng nó để phân loại dữ liệu.</li><li>6.5.5 Thảo luận khái niệm bộ phân loại Bayes ngây thơ Gaussian.</li><li>6.5.6 Mô tả một số phương pháp làm việc với dữ liệu lớn một cách hiệu quả và hiệu suất.</li></ul>
+<p>Cho đến nay, chúng ta đã gặp một số thuật toán học máy khác nhau phù hợp với các nhiệm vụ cụ thể. Tự nhiên, lĩnh vực học máy mở rộng vượt xa cuộc khảo sát nhỏ này về các phương pháp. Mục này mô tả thêm một số kỹ thuật học máy, mặc dù ít chi tiết hơn. Các phương pháp như rừng ngẫu nhiên, bộ phân loại Bayes ngây thơ, và một tinh chỉnh của phương pháp sau gọi là Bayes ngây thơ Gaussian, cung cấp các cách tiếp cận đặc biệt để giải quyết các bài toán phức tạp. Ngoài ra, mục này cung cấp hiểu biết về các chiến lược xử lý các tập dữ liệu rộng lớn, trình bày một khảo sát toàn diện các phương pháp được điều chỉnh cho các thách thức độc đáo đặt ra bởi Dữ liệu lớn.</p>
+<h3>Rừng ngẫu nhiên</h3>
+<p>Trong Cây quyết định, chúng ta đã xây dựng cây quyết định và thảo luận một số phương pháp, chẳng hạn như cắt tỉa, sẽ cải thiện độ tin cậy của các dự đoán của cây quyết định. Đối với mỗi bài toán phân loại, một cây được tạo đóng vai trò là mô hình cho mọi mục đích tiếp theo. Nhưng bất kể bao nhiêu sự chăm sóc được thực hiện trong việc tạo và cắt tỉa một cây quyết định, vào cuối ngày, nó là một mô hình duy nhất có thể có một số thiên vị được xây dựng vào chính cấu trúc của nó do các biến thể trong tập huấn luyện. Nếu chúng ta sử dụng một tập huấn luyện khác, thì cây quyết định của chúng ta có thể đã ra khá khác.</p>
+<p>Trong thế giới thực, việc thu được một lượng dữ liệu đủ để huấn luyện một mô hình học máy có thể khó khăn, tốn thời gian và đắt đỏ. Có thể không thực tế để đi ra ngoài và tìm các tập huấn luyện bổ sung chỉ để tạo và đánh giá một loạt cây quyết định. Một rừng ngẫu nhiên, một thuật toán phân loại sử dụng nhiều cây quyết định, đóng vai trò là một cách tránh bài toán này. Tương tự như điều chúng ta đã làm cho các hồi quy tuyến tính trong Học máy trong phân tích hồi quy, kỹ thuật tổng hợp bootstrap được sử dụng. Trong bối cảnh này, tổng hợp bootstrap (bagging) liên quan đến việc lấy mẫu lại từ cùng một tập dữ liệu kiểm tra nhiều lần, tạo một cây quyết định mới mỗi lần. Các cây quyết định riêng lẻ tạo nên một mô hình rừng ngẫu nhiên được gọi là các bộ học yếu. Để tăng sự đa dạng của các bộ học yếu, có lựa chọn đặc trưng ngẫu nhiên, có nghĩa là mỗi cây được xây dựng bằng một tập con được chọn ngẫu nhiên của các biến đặc trưng. Ví dụ, nếu chúng ta đang cố gắng dự đoán sự hiện diện của bệnh tim ở một bệnh nhân sử dụng tuổi, cân nặng và mức cholesterol, thì một mô hình rừng ngẫu nhiên sẽ bao gồm các cây quyết định khác nhau, một số trong số chúng có thể chỉ sử dụng tuổi và cân nặng, trong khi những cây khác sử dụng tuổi và mức cholesterol, và những cây khác nữa có thể chỉ sử dụng cân nặng. Khi phân loại dữ liệu mới, dự đoán cuối cùng của rừng ngẫu nhiên được xác định bằng “bỏ phiếu đa số” trong số các cây quyết định riêng lẻ. Hơn nữa, thực tế các cây quyết định riêng lẻ chỉ sử dụng một tập con của các đặc trưng có nghĩa là tầm quan trọng của mỗi đặc trưng có thể được suy ra bằng độ chính xác của các cây quyết định sử dụng đặc trưng đó.</p>
+<p>Do độ phức tạp của phương pháp này, rừng ngẫu nhiên sẽ được minh họa bằng khối mã Python sau.</p>
+<p>Giả sử bạn đang xây dựng một mô hình dự đoán nhiệt độ hàng ngày dựa trên các yếu tố như nhiệt độ hôm qua và ngày hôm trước cũng như dự báo từ nhiều nguồn, sử dụng tập dữ liệu temps.csv. Vì có nhiều đặc trưng đầu vào, sẽ không thể trực quan hóa dữ liệu. Hơn nữa, một số đặc trưng có khả năng không đóng góp nhiều vào các dự đoán. Chúng ta sắp xếp mọi thứ như thế nào? Một mô hình rừng ngẫu nhiên có thể là công cụ phù hợp. Thư viện Python sklearn có một mô-đun gọi là sklearn.ensemble được sử dụng để tạo mô hình rừng ngẫu nhiên.</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd  ## for dataset management
+      from sklearn.model_selection import train_test_split
+      import sklearn.ensemble as ens
+      
+      # Read input file
+      features = pd.read_csv(&#x27;temps.csv&#x27;).dropna()
+      
+      # Use &#x27;actual&#x27; as the response variable
+      labels = features[&#x27;actual&#x27;]
+      
+      # Convert text data into numerical values
+      # This is called &quot;one-hot&quot; encoding
+      features = pd.get_dummies(features)
+      
+      # The other columns are used as features
+      features = features.drop(&#x27;actual&#x27;, axis=1)
+      feature_list = list(features.columns)
+      
+      # Split data into training and testing sets
+      train_features, test_features, train_labels, test_labels = train_test_split(features, labels, test_size=0.25)
+      
+      # Create random forest model
+      rf = ens.RandomForestRegressor(n_estimators=1000)
+      rf.fit(train_features, train_labels)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/70158c183c8a294def27e2cb87c5aa5820a2965e" alt="Output from Python code that says &#xE2;&#x80;&#x9C;RandomForestRegressor&#xE2;&#x80;&#x9D; on the top line with a light blue background and &#xE2;&#x80;&#x9C;RandomForestRegressor(n_estimators=1000) on the bottom line.&#xE2;&#x80;&#x9D;" loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Mã Python trước đọc tập dữ liệu temps.csv, xác định cột “actual” (nhiệt độ thực tế mỗi ngày) là biến cần dự đoán. Mọi cột khác được giả định là các đặc trưng. Vì cột “week” chứa dữ liệu phân loại (văn bản), nó cần được chuyển đổi thành dữ liệu số trước khi bất kỳ mô hình nào có thể được thiết lập. Phương pháp mã hóa one-hot thực hiện thủ thuật ở đây. Trong mã hóa one-hot, mỗi danh mục được ánh xạ lên một vectơ chứa một số 1 duy nhất tương ứng với danh mục đó trong khi mọi danh mục khác được đặt thành 0. Trong ví dụ của chúng ta, mỗi ngày trong tuần ánh xạ đến một vectơ bảy chiều như sau:</p>
+<ul><li>Thứ Hai: [1, 0, 0, 0, 0, 0, 0]</li><li>Thứ Ba: [0, 1, 0, 0, 0, 0, 0]</li><li>Thứ Tư: [0, 0, 1, 0, 0, 0, 0]</li><li>Thứ Năm: [0, 0, 0, 1, 0, 0, 0]</li><li>Thứ Sáu: [0, 0, 0, 0, 1, 0, 0]</li><li>Thứ Bảy: [0, 0, 0, 0, 0, 1, 0]</li><li>Chủ Nhật: [0, 0, 0, 0, 0, 0, 1]</li></ul>
+<p>Tập dữ liệu được chia thành các tập huấn luyện (75%) và kiểm tra (25%), và mô hình rừng ngẫu nhiên được huấn luyện trên tập huấn luyện, như thấy trong khối mã Python này:</p>
+<h3>Mã Python</h3>
+<pre>      import statistics as stats # to compute the mean
+
+      # Get predictions and compute average error
+      predictions = rf.predict(test_features)
+      errors = abs(predictions - test_labels)
+      round(np.mean(errors),2)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>3.91</pre>
+<p>Với sai số tuyệt đối trung bình chỉ 3,91, nhiệt độ dự đoán chỉ lệch khoảng 4°F trung bình, vì vậy rừng ngẫu nhiên dường như làm tốt với tập kiểm tra, với điều kiện nó nổi tiếng khó dự đoán dữ liệu thời tiết vì nó thường trình bày phương sai cao. Giờ hãy tìm ra đặc trưng nào quan trọng nhất trong việc đưa ra dự đoán, được lưu trữ trong rf.feature_importances_. Lưu ý số lệnh Python được sử dụng chỉ để sắp xếp và định dạng kết quả, có thể được bỏ qua an toàn trong đoạn mã này.</p>
+<h3>Mã Python</h3>
+<pre>    # Find the importance of each feature
+    importances = list(rf.feature_importances_)
+    feature_importances = [(feature, round(importance,2)) for feature, importance in zip(feature_list, importances)]
+    feature_importances = sorted(feature_importances, key=lambda x: x[1], reverse=True)
+    [print(&#x27;Variable: {:20} Importance: {}&#x27;.format(*pair)) for pair in feature_importances];
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Variable: temp_1               Importance: 0.62Variable: average              Importance: 0.19Variable: forecast_acc         Importance: 0.06Variable: forecast_noaa        Importance: 0.04Variable: day                  Importance: 0.02Variable: temp_2               Importance: 0.02Variable: forecast_under       Importance: 0.02Variable: friend               Importance: 0.02Variable: month                Importance: 0.01Variable: year                 Importance: 0.0Variable: week_Fri             Importance: 0.0Variable: week_Mon             Importance: 0.0Variable: week_Sat             Importance: 0.0Variable: week_Sun             Importance: 0.0Variable: week_Thurs           Importance: 0.0Variable: week_Tues            Importance: 0.0Variable: week_Wed             Importance: 0.0</pre>
+<p>Như chúng ta có thể thấy, yếu tố dự đoán tốt nhất duy nhất của nhiệt độ hàng ngày là nhiệt độ vào ngày trước (“temp_1”), tiếp theo là nhiệt độ trung bình vào ngày này trong các năm trước (“average”). Các dự báo từ NOAA và ACC chỉ trình bày tầm quan trọng nhỏ, trong khi mọi biến đặc trưng khác tương đối vô ích trong việc dự đoán nhiệt độ hiện tại. Không nên ngạc nhiên rằng ngày trong tuần (Thứ Hai, Thứ Ba, v.v.) không đóng vai trò đáng kể nào trong việc dự đoán nhiệt độ.</p>
+<h3>Khám phá thêm</h3>
+<h4>Sử dụng rừng ngẫu nhiên cho nhận diện khuôn mặt</h4>
+<p>Như đã lưu ý trong phần giới thiệu chương này, nhận diện khuôn mặt là một ứng dụng quan trọng và được sử dụng rộng rãi của học máy — và một ví dụ về một nhiệm vụ phân loại. Nhận diện khuôn mặt liên quan đến việc phân loại hoặc gắn nhãn hình ảnh khuôn mặt dựa trên danh tính của các cá nhân được mô tả trong những hình ảnh đó, là một nhiệm vụ phân loại đa lớp. (Ở dạng đơn giản nhất của nó, khi nhiệm vụ là xác định xem một hình ảnh nhất định có chứa khuôn mặt của một cá nhân cụ thể hay không, điều này được coi là một nhiệm vụ phân loại nhị phân.) Khi dữ liệu bao gồm nhiều hình ảnh khuôn mặt, mỗi hình ảnh chứa hàng trăm hoặc hàng nghìn đặc trưng, việc sử dụng rừng ngẫu nhiên sẽ phù hợp. Hãy xem Sổ tay Colab này, được viết bởi Michael Beyeler, một nhà thần kinh học tại Đại học California, Santa Barbara, hướng dẫn qua quá trình thiết lập và sử dụng một mô hình rừng ngẫu nhiên cho nhận diện khuôn mặt trong Python.</p>
+<h3>Bộ phân loại Bayes ngây thơ đa thức</h3>
+<p>Một phương pháp phân loại dữ liệu là tìm các đặc trưng xuất hiện phổ biến sẽ phân biệt một điểm dữ liệu này với điểm khác. Ví dụ, hãy tưởng tượng bạn có một bộ sưu tập rộng lớn các bài báo tin tức và bạn muốn tự động phân loại chúng thành các chủ đề như thể thao, chính trị, kinh doanh, giải trí và công nghệ. Bạn có thể đã nhận thấy một số mẫu hình nhất định, chẳng hạn như các bài báo thể thao có xu hướng đề cập tên đội và cho điểm số, trong khi các bài báo về chính trị đề cập các từ “Democrat” và “Republican” khá thường xuyên. Các bài báo kinh doanh có thể sử dụng các từ như “outlook” và “downturn” thường xuyên hơn nhiều so với các bài báo giải trí hoặc công nghệ. Bayes ngây thơ đa thức có thể được áp dụng để phân loại các bài báo này dựa trên tần suất và phân phối các từ thường được tìm thấy trong mỗi loại bài báo.</p>
+<p>Thuật toán phân loại Bayes ngây thơ đa thức dựa trên Định lý Bayes, sử dụng các xác suất tiên nghiệm và Định lý Bayes để dự đoán lớp hoặc nhãn của dữ liệu mới. (Xem Phân phối xác suất liên tục chuẩn để biết thêm chi tiết.) Thuật toán bộ phân loại Bayes ngây thơ là một công cụ mạnh mẽ để tính các xác suất của các sự kiện dựa trên kiến thức tiên nghiệm. Hãy nhớ lại, ký hiệu P(A|B)P(A|B) đại diện cho xác suất có điều kiện sự kiện AA xảy ra với điều kiện sự kiện BB được biết xảy ra (hoặc đã xảy ra hoặc được giả định xảy ra). Ở phiên bản đơn giản nhất, Định lý Bayes có dạng</p>
+<p>Ở đây, chúng ta coi AA là một sự kiện chúng ta muốn dự đoán và BB là thông tin đã được cho chúng ta (có lẽ là một đặc trưng của một tập dữ liệu). Xác suất có điều kiện P(B|A)P(B|A) đại diện cho khả năng đã biết nhìn thấy sự kiện BB trong trường hợp A xảy ra, thường được tìm bằng dữ liệu huấn luyện. Giá trị của P(A)P(A) sẽ được tính hoặc ước lượng từ dữ liệu huấn luyện và được gọi là xác suất tiên nghiệm.</p>
+<h3>Ví dụ 6.11</h3>
+<h4>Bài toán</h4>
+<p>Ba công ty cung cấp pin cho một mẫu xe điện cụ thể. Acme Electronics cung cấp 25% pin, và 2,3% trong số chúng bị lỗi. Batteries ‘R’ Us cung cấp 36% pin, và 1,7% trong số chúng bị lỗi. Current Trends cung cấp 39% pin còn lại, và 2,1% trong số chúng bị lỗi. Một pin bị lỗi được giao mà không có thông tin về nguồn gốc của nó. Xác suất nó đến từ Acme Electronics là bao nhiêu?</p>
+<h4>Lời giải</h4>
+<p>Đầu tiên, chúng ta tìm xác suất một pin được giao bị lỗi. Đặt AA, BB và CC đại diện cho các tỷ lệ pin từ mỗi công ty, Acme Electronics, Batteries ‘R’ Us và Current Trends, tương ứng. Sau đó P(A)=0,25,P(B)=0,36,P(C)=0,39P(A)=0,25,P(B)=0,36,P(C)=0,39. Chúng ta cũng có các xác suất nhận một pin bị lỗi (sự kiện dd) từ mỗi công ty, P(d|A)=0,023,P(d|B)=0,017,P(d|C)=0,021P(d|A)=0,023,P(d|B)=0,017,P(d|C)=0,021. Giờ, xác suất nhận một pin bị lỗi từ bất kỳ công ty nào là tổng</p>
+<p>Sử dụng Định lý Bayes, xác suất pin bị lỗi đến từ Acme là:</p>
+<p>Trong thực tế, thường có vô số đặc trưng, B1,B2,B3,…BnB1,B2,B3,…Bn, trong đó mỗi đặc trưng có thể là sự kiện một từ cụ thể xuất hiện trong một thông điệp, và chúng ta muốn phân loại thông điệp thành một loại này hay loại khác dựa trên những sự kiện đó. Nói cách khác, chúng ta muốn biết điều gì đó về P(A|B1,B2,B3,…,Bn)P(A|B1,B2,B3,…,Bn), xác suất A xảy ra nếu chúng ta biết rằng các sự kiện B1,B2,B3,…BnB1,B2,B3,…Bn đã xảy ra. Thật vậy, chúng ta chỉ quan tâm đến việc phân biệt sự kiện AA với A′A′ thay vì các tính toán chính xác các xác suất, và vì vậy chúng ta sẽ thực hiện các phép so sánh đơn giản để tìm ra thông tin này. Quá trình được minh họa tốt nhất bằng ví dụ.</p>
+<h3>Ví dụ 6.12</h3>
+<h4>Bài toán</h4>
+<p>Một khảo sát 1.000 bài báo tin tức đã được tiến hành. Được biết rằng 600 là bài báo xác thực và 400 là giả. Trong các bài báo thật, 432 chứa từ hôm nay, 87 chứa từ thảm họa, và 303 chứa từ cảnh sát. Trong các bài báo giả, 124 chứa từ hôm nay, 320 chứa từ thảm họa, và 230 chứa từ cảnh sát. Dự đoán xem một bài báo mới là thật hay giả nếu nó (a) chứa từ “thảm họa” hoặc (b) chứa các từ “hôm nay” và “cảnh sát.”</p>
+<h4>Lời giải</h4>
+<p>Đầu tiên, tìm các xác suất tiên nghiệm một bài báo tin tức là thật hoặc giả dựa trên tỷ lệ các bài báo như vậy trong tập huấn luyện. P(Thật)=6001.000=0,6P(Thật)=6001.000=0,6 và P(Giả)=4001000=0,4P(Giả)=4001000=0,4. Tiếp theo, sử dụng số đếm từ tìm thấy trong dữ liệu huấn luyện, tìm các xác suất có điều kiện:</p>
+<p>P(hôm nay|Thật)=432600=0,72P(hôm nay|Thật)=432600=0,72, P(thảm họa|Thật)=87600=0,145P(thảm họa|Thật)=87600=0,145, P(cảnh sát|Thật)=303600=0,505P(cảnh sát|Thật)=303600=0,505</p>
+<p>P(hôm nay|Giả)=124400=0,31P(hôm nay|Giả)=124400=0,31, P(thảm họa|Giả)=320400=0,8P(thảm họa|Giả)=320400=0,8, P(thảm họa|Giả)=230400=0,575P(thảm họa|Giả)=230400=0,575</p>
+<p>Giờ chúng ta sẽ chỉ sử dụng tử số của công thức Bayes, tỷ lệ với xác suất chính xác. Điều này sẽ tạo ra các điểm chúng ta có thể so sánh. Đối với phần (a):</p>
+<p>Điểm P(Thật|thảm họa)P(Thật|thảm họa): P(Thật)P(thảm họa|Thật)=(0,6)(0,145)=0,087P(Thật)P(thảm họa|Thật)=(0,6)(0,145)=0,087</p>
+<p>Điểm P(Giả|thảm họa) P(Giả|thảm họa): P(Giả)P(thảm họa|Giả)=(0,4)(0,8)=0,32P(Giả)P(thảm họa|Giả)=(0,4)(0,8)=0,32</p>
+<p>Vì điểm cho Giả lớn hơn điểm cho Thật, chúng ta sẽ phân loại bài báo là giả.</p>
+<p>Đối với phần (b), quá trình tương tự. Lưu ý rằng các xác suất được nhân với nhau khi có nhiều đặc trưng hiện diện.</p>
+<p>Điểm P(Thật|hôm nay, cảnh sát)P(Thật|hôm nay, cảnh sát): P(Thật)P(hôm nay|Thật)P(cảnh sát|Thật)P(Thật)P(hôm nay|Thật)P(cảnh sát|Thật)</p>
+<p>Điểm P(Giả|hôm nay, cảnh sát)P(Giả|hôm nay, cảnh sát): P(Giả)P(hôm nay|Giả)P(cảnh sát|Giả)P(Giả)P(hôm nay|Giả)P(cảnh sát|Giả)</p>
+<p>Ở đây điểm cho Thật lớn hơn điểm của Giả, vì vậy chúng ta kết luận bài báo là thật.</p>
+<p>Lưu ý: Phân loại Bayes ngây thơ giả định rằng mọi đặc trưng của dữ liệu đều độc lập. Mặc dù điều kiện này có thể không nhất thiết đúng trong các tập dữ liệu thực tế, Bayes ngây thơ vẫn có thể hoạt động khá tốt trong các tình huống thực tế. Hơn nữa, Bayes ngây thơ là một thuật toán rất đơn giản và hiệu quả, và vì vậy nó thường là phương pháp đầu tiên được sử dụng trong một bài toán phân loại trước khi các mô hình tinh vi hơn được sử dụng.</p>
+<h3>Bayes ngây thơ Gaussian cho các xác suất liên tục</h3>
+<p>Bayes ngây thơ Gaussian là một biến thể của thuật toán phân loại Bayes ngây thơ được thiết kế đặc biệt cho dữ liệu với các đặc trưng liên tục. Không giống Bayes ngây thơ tiêu chuẩn (đa thức), thường được sử dụng để phân loại dữ liệu văn bản với các đặc trưng rời rạc, Bayes ngây thơ Gaussian phù hợp cho các tập dữ liệu với các đặc trưng tuân theo phân phối Gaussian (chuẩn) (Bạn có thể nhớ lại thảo luận về phân phối chuẩn trong Phân phối xác suất rời rạc và liên tục). Nó đặc biệt hữu ích cho các bài toán liên quan đến dữ liệu liên tục, giá trị thực trong đó các biến đặc trưng tương đối độc lập.</p>
+<p>Trong ví dụ này, chúng ta sẽ làm việc với một tập dữ liệu lớn, cirrhosis.csv, có nhiều đặc trưng, cả phân loại và số. Tập dữ liệu này (cùng với nhiều tập khác nữa!) có sẵn để tải xuống miễn phí từ Kaggle.com. Chúng ta sẽ chỉ sử dụng bốn cột số làm đặc trưng. Biến phản ứng là “Status,” có thể nhận các giá trị DD cho tử vong, CC cho bị kiểm duyệt (có nghĩa là bệnh nhân không chết trong khoảng thời gian quan sát), và CL cho bị kiểm duyệt do ghép gan.</p>
+<h3>Mã Python</h3>
+<pre>      # Import libraries
+      import pandas as pd  ## for dataset management
+      from sklearn.model_selection import train_test_split
+      from sklearn.naive_bayes import GaussianNB
+      from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+      
+      # Load the dataset
+      data = pd.read_csv(&#x27;cirrhosis.csv&#x27;).dropna()
+      
+      # Choose feature columns and target labels
+      X = data[[&#x27;Bilirubin&#x27;,&#x27;Cholesterol&#x27;,&#x27;Albumin&#x27;,&#x27;Copper&#x27;]]
+      y = data[&#x27;Status&#x27;]
+      
+      # Split the dataset into training and testing sets (80% training, 20% testing)
+      X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+      
+      # Initialize and train the Gaussian naive Bayes classifier
+      gnb_classifier = GaussianNB()
+      gnb_classifier.fit(X_train, y_train)
+      
+      # Predict labels for the test set
+      y_pred = gnb_classifier.predict(X_test)
+      
+      # Evaluate the classifier&#x27;s performance
+      accuracy = accuracy_score(y_test, y_pred)
+      confusion = confusion_matrix(y_test, y_pred, labels=[&#x27;D&#x27;,&#x27;C&#x27;,&#x27;CL&#x27;])
+      report = classification_report(y_test, y_pred)
+      
+      print(f&quot;Accuracy: {accuracy:.2f}&quot;)
+      print(&quot;Confusion matrix with label order D, C, CL:\n&quot;, confusion)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Accuracy: 0.71Confusion matrix with label order D, C, CL:[[10 14  2][ 0 30  0][ 0  0  0]]</pre>
+<p>Điểm độ chính xác 0,71 có nghĩa là các nhãn đúng đã được gán 71% thời gian. Chúng ta có thể thấy rằng 10 ca tử vong (DD) và 30 ca không tử vong (CC hoặc CLCL) đã được dự đoán đúng. Tuy nhiên, 16 dự đoán tử vong cuối cùng là không tử vong. Đây là một sai lầm mong muốn hơn nhiều so với điều ngược lại (dự đoán không tử vong khi thực tế bệnh nhân sẽ chết), vì vậy mô hình dường như phù hợp cho nhiệm vụ dự đoán tử vong do xơ gan.</p>
+<h3>Làm việc với dữ liệu lớn</h3>
+<p>Trong bối cảnh phát triển nhanh chóng của học máy, khái niệm dữ liệu lớn hiện lên lớn. Như chúng ta đã thấy trong Xử lý các tập dữ liệu lớn, các tập dữ liệu lớn, thường được gọi là dữ liệu lớn, đề cập đến các tập dữ liệu cực kỳ lớn và phức tạp vượt quá khả năng của các công cụ xử lý và phân tích dữ liệu truyền thống để xử lý, quản lý và phân tích hiệu quả. Dữ liệu lớn được đặc trưng bởi “ba chữ V”:</p>
+<ul><li>Khối lượng: Dữ liệu lớn liên quan đến lượng dữ liệu khổng lồ, thường dao động từ terabyte (240≈1012240≈1012 byte) đến lớn như petabyte (250≈1015250≈1015 byte) và hơn nữa. Lượng dữ liệu rộng lớn như vậy bắt nguồn từ đâu? Một ví dụ là tập dữ liệu Common Crawl, chứa petabyte dữ liệu bao gồm dữ liệu trang web thô, siêu dữ liệu và thông tin khác có sẵn từ internet. Có khả năng sẽ có các tập dữ liệu chứa exabyte (260≈1018260≈1018 byte) thông tin trong tương lai gần.</li><li>Tốc độ: Trong một số ứng dụng thực tế quan trọng, dữ liệu được tạo và thu thập ở tốc độ cực kỳ cao. Dòng dữ liệu liên tục này có thể được truyền theo thời gian thực hoặc lưu trữ trong các cơ sở dữ liệu khổng lồ cho phân tích sau. Một ví dụ là trong lĩnh vực video độ nét rất cao, có thể được ghi, lưu trữ và phân tích ở tốc độ gigabit mỗi giờ.</li><li>Sự đa dạng: Dữ liệu lớn cũng bao gồm các loại dữ liệu đa dạng, bao gồm dữ liệu có cấu trúc (ví dụ: cơ sở dữ liệu), dữ liệu không có cấu trúc (ví dụ: văn bản, hình ảnh, video) và bất cứ thứ gì ở giữa. Sự đa dạng này thêm độ phức tạp đáng kể vào việc quản lý và phân tích dữ liệu. Xem xét mọi nguồn dữ liệu khác nhau và mỗi nguồn có thể khác nhau như thế nào trong truyền và lưu trữ. Từ tương tác mạng xã hội và giao dịch thương mại điện tử đến dữ liệu cảm biến từ các thiết bị Internet vạn vật (IoT), dữ liệu truyền vào với tốc độ, quy mô và sự đa dạng chưa từng thấy trước đây. Hơn nữa, ít người sẽ có thể dự đoán những cách hoàn toàn mới dữ liệu sẽ được sử dụng và thu thập trong tương lai!</li></ul>
+<h4>Làm sạch và khai thác dữ liệu</h4>
+<p>Khía cạnh tốn thời gian nhất của khoa học dữ liệu theo truyền thống là làm sạch dữ liệu, một quá trình chúng ta đã thảo luận trong Làm sạch và tiền xử lý dữ liệu. Các tập dữ liệu thường lộn xộn, thiếu dữ liệu và có khả năng chứa sai số hoặc lỗi đánh máy. Các vấn đề này được nhân lên rất nhiều khi xem xét dữ liệu lớn. Mặc dù một người có thể mất khoảng một giờ để xem qua một tập dữ liệu với vài trăm mục để nhận ra và sửa sai số hoặc xử lý dữ liệu không đầy đủ, công việc như vậy trở nên không thể thực hiện bằng tay khi có hàng triệu hoặc hàng tỷ mục. Nhiệm vụ làm sạch dữ liệu ở quy mô phải được xử lý bởi công nghệ; tuy nhiên, các công cụ làm sạch dữ liệu truyền thống có thể không được trang bị tốt để xử lý dữ liệu lớn vì khối lượng khổng lồ. May mắn thay, có các công cụ có thể xử lý lượng dữ liệu lớn song song.</p>
+<h4>Khai thác dữ liệu</h4>
+<p>Khai thác dữ liệu là quá trình khám phá các mẫu hình, xu hướng và hiểu biết từ các tập dữ liệu lớn. Nó liên quan đến việc sử dụng các kỹ thuật khác nhau từ học máy, thống kê và hệ thống cơ sở dữ liệu để phát hiện kiến thức có giá trị ẩn trong dữ liệu. Khai thác dữ liệu nhằm biến đổi dữ liệu thô thành thông tin có thể hành động có thể được sử dụng cho việc ra quyết định, dự đoán và giải quyết vấn đề và thường là bước tiếp theo sau khi làm sạch dữ liệu. Các nhiệm vụ khai thác dữ liệu phổ biến bao gồm phân cụm, phân loại, hồi quy và phát hiện bất thường. Đối với dữ liệu không gắn nhãn, các thuật toán học máy không giám sát có thể được sử dụng để khám phá các cụm trong các mẫu dữ liệu nhỏ hơn, sau đó có thể được gán nhãn sẽ được sử dụng cho phân tích phân loại hoặc hồi quy phạm vi rộng hơn.</p>
+<h3>Khám phá thêm</h3>
+<h4>Các công cụ khai thác dữ liệu</h4>
+<p>Các công cụ khai thác dữ liệu quy mô lớn bao gồm Apache Spark, sử dụng một hệ thống tệp phân tán (HDFS) để lưu trữ và xử lý dữ liệu trên các cụm và cũng dựa vào xử lý trong bộ nhớ, và Apache Flink, cho phép phân tích dữ liệu thời gian thực. Xem bài viết Macrometa này để so sánh hai chương trình.</p>
+<h4>Các phương pháp làm việc với dữ liệu lớn</h4>
+<p>Học máy trong kỷ nguyên dữ liệu lớn đòi hỏi khả năng mở rộng và thích ứng. Các phương pháp phân tích truyền thống, như hồi quy tuyến tính, hồi quy logistic, cây quyết định và bộ phân loại Bayes, vẫn là các công cụ có giá trị. Tuy nhiên, chúng thường hưởng lợi từ các cải tiến và chiến lược mới được điều chỉnh cho các môi trường dữ liệu lớn:</p>
+<ul><li>Xử lý song song: Các kỹ thuật phân phối tính toán trên nhiều nút hoặc lõi, như cây quyết định song song hóa và các phương pháp tập hợp, có thể tăng tốc đáng kể việc huấn luyện mô hình.</li><li>Lựa chọn đặc trưng: Không phải mọi đặc trưng của một tập dữ liệu khổng lồ đều có thể được sử dụng cùng một lúc. Các thuật toán lựa chọn đặc trưng nâng cao là cần thiết để cô lập chỉ các đặc trưng đáng kể nhất hữu ích cho dự đoán.</li><li>Học tiến bộ: Một số kịch bản dữ liệu lớn yêu cầu các mô hình có thể học tăng dần từ các dòng dữ liệu. Các thuật toán học máy sẽ cần thích ứng với dữ liệu thay đổi theo thời gian thực.</li><li>Học sâu: Các mạng nơ-ron sâu, với khả năng xử lý khối lượng dữ liệu rộng lớn và học các mẫu hình phức tạp, đã trở nên ngày càng quan trọng trong các ứng dụng dữ liệu lớn. Chúng ta sẽ đi sâu vào chủ đề này trong Kiến thức cơ bản về học sâu và trí tuệ nhân tạo.</li><li>Giảm chiều: Các kỹ thuật như phân tích thành phần chính (PCA) giúp giảm chiều của dữ liệu, làm nó dễ quản lý hơn trong khi giữ lại thông tin thiết yếu. (Lưu ý: Giảm chiều nằm ngoài phạm vi của văn bản này.)</li></ul>
+<p>Khi khối lượng dữ liệu lớn, các thuật toán đơn giản nhất và hiệu quả nhất thường sẽ được chọn, trong đó tốc độ quan trọng hơn độ chính xác. Ví dụ, lọc thư rác cho email thường sử dụng phân loại Bayes đa thức. Trong kỷ nguyên truyền thông kỹ thuật số tức thì, hộp thư đến email của bạn có thể nhanh chóng bị ngập hàng trăm thông điệp vô nghĩa hoặc thậm chí độc hại (tức là thư rác) trong một ngày, và vì vậy điều rất quan trọng là có một phương pháp phân loại và loại bỏ thư rác. Các thuật toán dễ dàng mở rộng để hoạt động trên dữ liệu lớn, trong khi các phương pháp khác như cây quyết định và rừng ngẫu nhiên yêu cầu chi phí đáng kể và sẽ không mở rộng dễ dàng như vậy.</p>
+<p>Các tập dữ liệu</p>
+<p>Lưu ý: Các tập dữ liệu chính được đề cập trong mã chương cũng có thể được tải xuống tại đây.</p>
+</div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/principles-data-science/">English</a></nav></body></html>
