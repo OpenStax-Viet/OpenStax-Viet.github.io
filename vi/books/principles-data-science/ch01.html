@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên Lý Khoa Học Dữ Liệu — Chương 1 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nguyên Lý Khoa Học Dữ Liệu — Chương 1</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/principles-data-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 1</h2><p>pds-ch01-1-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1VnVt547c-aZw01cQIb0oxC1LB203dnGe"></audio><p>pds-ch01-1-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1oeeb05Mv3HO8iixQfKHerMKolynnCAZ7"></audio><p>pds-ch01-1-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1VxKqCM_8W9FC58YYm9L6MJWIZ9eaHP-9"></audio><p>pds-ch01-1-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Q6jyHUd6EsxnTHZ74plt0Vgpn59FCS-I"></audio><p>pds-ch01-1-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1bFHHDoBwevwbv6eJax5qeD-c2HykVzA5"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a69cb740cffd5f900f9954a0b408fc9f6eb6b800" alt="Petroglyphs of animals and other symbols." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.1 Tranh khắc đá là một trong những loại dữ liệu sớm nhất do nhân loại tạo ra, cung cấp thông tin thiết yếu về đời sống hằng ngày của những người đã tạo ra chúng. (ghi công: bản chỉnh sửa từ tác phẩm “Indian petroglyphs (~100 B.C. to ~1540 A.D.) (Newspaper Rock, southeastern Utah, USA) 24” của James St. John/Flickr, CC BY 2.0)</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>1.1 Khoa học dữ liệu là gì?</li><li>1.2 Khoa học dữ liệu trong thực tiễn</li><li>1.3 Dữ liệu và tập dữ liệu</li><li>1.4 Sử dụng công nghệ cho khoa học dữ liệu</li><li>1.5 Khoa học dữ liệu với Python</li></ul>
+<h2>Giới thiệu</h2>
+<p>Nhiều người trong chúng ta sử dụng các thuật ngữ “dữ liệu” và “khoa học dữ liệu”, nhưng không phải lúc nào cũng thật chính xác. Chương này sẽ định nghĩa thuật ngữ khoa học dữ liệu và áp dụng các thuật ngữ đó trong nhiều lĩnh vực. Chương cũng sẽ giới thiệu ngắn gọn các loại công nghệ (chẳng hạn phần mềm thống kê, bảng tính và ngôn ngữ lập trình) mà các nhà khoa học dữ liệu sử dụng để thực hiện công việc của mình, rồi đi sâu hơn vào việc sử dụng Python cho phân tích dữ liệu. Chương này sẽ giúp bạn xây dựng nền tảng kỹ thuật để có thể thực hành những khái niệm khoa học dữ liệu nâng cao hơn được trình bày trong các chương tiếp theo.</p>
+</div>
+<div>
+<h2>1.1 Khoa học dữ liệu là gì?</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>1.1.1 Mô tả các mục tiêu của khoa học dữ liệu.</li><li>1.1.2 Giải thích chu trình khoa học dữ liệu và mục tiêu của từng bước trong chu trình.</li><li>1.1.3 Giải thích vai trò của quản lý dữ liệu trong quy trình khoa học dữ liệu.</li></ul>
+<p>Khoa học dữ liệu là một lĩnh vực nghiên cứu cách thu thập, quản lý và phân tích dữ liệu thuộc mọi loại nhằm thu được thông tin có ý nghĩa. Mặc dù chúng ta sẽ mô tả dữ liệu chi tiết hơn trong mục Dữ liệu và tập dữ liệu, bạn có thể xem dữ liệu là bất kỳ bằng chứng hay quan sát nào có thể được phân tích để đưa ra những hiểu biết nhất định.</p>
+<p>Trong những ngày đầu, công việc của khoa học dữ liệu được phân tán trên nhiều ngành, bao gồm thống kê, toán học, khoa học máy tính và khoa học xã hội. Người ta thường cho rằng việc thu thập, quản lý và phân tích dữ liệu sẽ do các loại chuyên gia khác nhau thực hiện, mỗi công việc độc lập với nhau. Cụ thể hơn, thu thập dữ liệu được xem là lĩnh vực của các chuyên gia miền (ví dụ bác sĩ đối với dữ liệu y tế, nhà tâm lý học đối với dữ liệu tâm lý, nhà phân tích kinh doanh đối với dữ liệu bán hàng, logistics và tiếp thị, v.v.) vì họ có toàn bộ bối cảnh của dữ liệu; quản lý dữ liệu dành cho các nhà khoa học/kỹ sư máy tính vì họ biết cách lưu trữ và xử lý dữ liệu trong các hệ thống máy tính (ví dụ một máy tính đơn lẻ, một máy chủ, một kho dữ liệu); còn phân tích dữ liệu dành cho các nhà thống kê và nhà toán học vì họ biết cách rút ra những hiểu biết có ý nghĩa từ dữ liệu. Tiến bộ công nghệ đã khiến dữ liệu bùng nổ, làm mờ ranh giới giữa các công việc này, như thể hiện trong Hình 1.2. Ngày nay, người ta kỳ vọng một nhà khoa học dữ liệu hoặc một đội khoa học dữ liệu sẽ có chuyên môn nhất định ở cả ba miền.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/27c3f971ba6029a4fb8ed14d7a43db400c1eece6" alt="A Venn diagram showing the overlap between computer science, domain expertise, and mathematics and statistics. The overlap areas include data processing and visualization, machine learning, and traditional statistics with data science as the component they all have in common." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.2 Lĩnh vực khoa học dữ liệu</figcaption></figure>
+<p>Một ví dụ điển hình là sự phát triển của điện thoại di động cá nhân. Trước đây, các hộ gia đình thường chỉ có một điện thoại cố định, và dữ liệu duy nhất được tạo ra từ chiếc điện thoại là danh sách các số điện thoại mà các thành viên trong nhà đã gọi. Ngày nay, đa số người tiêu dùng sở hữu một chiếc điện thoại thông minh chứa một lượng dữ liệu khổng lồ: ảnh, liên hệ mạng xã hội, video, vị trí (thường là vậy) và có thể cả dữ liệu sức khỏe (với sự đồng ý của người tiêu dùng), cùng nhiều thứ khác.</p>
+<p>Dữ liệu từ điện thoại thông minh có phải chỉ do các chuyên gia miền chuyên về ảnh, video và những thứ tương tự thu thập hay không? Có lẽ là không. Chúng được hệ thống điện thoại thông minh tự động ghi lại và thu thập, và hệ thống đó do các nhà khoa học/kỹ sư máy tính thiết kế. Đối với một nhà khoa học chăm sóc sức khỏe, việc thu thập dữ liệu từ nhiều cá nhân theo cách “truyền thống” — đưa bệnh nhân vào phòng thí nghiệm và đo các dấu hiệu sinh tồn thường xuyên trong một khoảng thời gian — tốn rất nhiều thời gian và công sức. Một ứng dụng điện thoại thông minh là phương pháp hiệu quả và năng suất hơn xét từ góc độ thu thập dữ liệu.</p>
+<p>Các nhiệm vụ khoa học dữ liệu thường được mô tả như một quy trình, và mục này trình bày tổng quan về từng bước của quy trình đó.</p>
+<h3>Chu trình khoa học dữ liệu</h3>
+<p>Các nhiệm vụ khoa học dữ liệu tuân theo một quy trình gọi là chu trình khoa học dữ liệu, bao gồm định nghĩa bài toán, rồi thu thập, chuẩn bị, phân tích và báo cáo dữ liệu, như minh họa trong Hình 1.3. Hãy xem đoạn hoạt họa về khoa học dữ liệu này, trong đó chu trình khoa học dữ liệu được mô tả theo cách rất giống như vậy.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a26bab9f640bb75a50454b350f70bf9dbdb6d2df" alt="The Data Science Cycle illustrated with five circles with arrows pointing from one circle to the next. From left to right, the circles say problem definition, data collection, data preparation, data analysis, and data reporting." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.3 Chu trình khoa học dữ liệu</figcaption></figure>
+<p>Mặc dù thu thập và chuẩn bị dữ liệu có thể nghe như những nhiệm vụ đơn giản so với công việc phân tích quan trọng hơn, thực ra chúng là những bước tốn nhiều thời gian và công sức nhất trong chu trình khoa học dữ liệu. Theo một khảo sát do Anaconda thực hiện (2020), các nhà khoa học dữ liệu dành khoảng một nửa toàn bộ quy trình cho việc thu thập và làm sạch dữ liệu, trong khi phân tích dữ liệu và truyền thông mỗi việc chiếm khoảng một phần tư đến một phần ba thời gian, tùy thuộc vào công việc.</p>
+<h4>Định nghĩa bài toán, thu thập dữ liệu và chuẩn bị dữ liệu</h4>
+<p>Bước đầu tiên trong chu trình khoa học dữ liệu là định nghĩa chính xác phát biểu bài toán nhằm thiết lập các mục tiêu rõ ràng về đích đến và phạm vi của dự án phân tích dữ liệu. Khi bài toán đã được định nghĩa tốt, dữ liệu phải được tạo ra và thu thập. Thu thập dữ liệu là quy trình có hệ thống nhằm tập hợp thông tin về các biến quan tâm. Dữ liệu thường được các chuyên gia miền thu thập có chủ đích để tìm câu trả lời cho những bài toán đã định trước. Một ví dụ là dữ liệu về phản hồi của khách hàng đối với một khảo sát mức độ hài lòng về sản phẩm. Các câu hỏi khảo sát này nhiều khả năng sẽ do đại diện bán hàng và tiếp thị sản phẩm soạn thảo, những người có lẽ đã có kế hoạch cụ thể về cách họ muốn sử dụng dữ liệu phản hồi sau khi thu thập.</p>
+<p>Tuy nhiên, không phải mọi dữ liệu đều được tạo ra có chủ đích như vậy. Rất nhiều dữ liệu quanh đời sống hằng ngày của chúng ta chỉ đơn giản là sản phẩm phụ của hoạt động của chúng ta. Những sản phẩm phụ này được giữ lại dưới dạng dữ liệu vì chúng có thể được người khác sử dụng để tìm ra những hiểu biết hữu ích sau này. Một ví dụ là lịch sử tìm kiếm web của chúng ta. Chúng ta dùng một công cụ tìm kiếm web như Google để tìm thông tin về những điều mình quan tâm, và hoạt động đó để lại lịch sử văn bản tìm kiếm mà chúng ta đã dùng trên máy chủ của Google. Nhân viên Google có thể tận dụng hồ sơ của vô số người dùng Google để phân tích các mẫu tìm kiếm phổ biến, trình bày kết quả tìm kiếm chính xác và có thể hiển thị quảng cáo liên quan trở lại cho người tìm kiếm.</p>
+<p>Thường thì dữ liệu đã thu thập không ở dạng tối ưu cho việc phân tích. Nó cần được xử lý theo cách nào đó để có thể phân tích được, trong giai đoạn gọi là chuẩn bị dữ liệu hoặc xử lý dữ liệu. Giả sử bạn làm việc cho Google và muốn biết loại thức ăn nào được mọi người trên khắp thế giới tìm kiếm nhiều nhất vào ban đêm. Bạn có lịch sử tìm kiếm của người dùng từ khắp thế giới, nhưng có lẽ bạn không thể dùng dữ liệu lịch sử tìm kiếm nguyên trạng. Các từ khóa tìm kiếm có lẽ sẽ bằng nhiều ngôn ngữ khác nhau, và người dùng sống khắp Trái Đất nên ban đêm sẽ khác nhau theo múi giờ của từng người dùng. Ngay cả như vậy, một số từ khóa tìm kiếm sẽ có lỗi chính tả, đơn giản là không có nghĩa, hoặc thậm chí bị trống nếu máy chủ Google vì lý do nào đó không lưu được bản ghi lịch sử tìm kiếm cụ thể đó. Lưu ý rằng tất cả những tình huống này đều có thể xảy ra, và do đó việc chuẩn bị dữ liệu phải xử lý những vấn đề này để phân tích thực tế có thể rút ra kết quả chính xác hơn. Có nhiều cách khác nhau để quản lý những vấn đề này, và chúng ta sẽ thảo luận đầy đủ hơn trong chương Thu thập và chuẩn bị dữ liệu.</p>
+<h4>Phân tích dữ liệu</h4>
+<p>Khi dữ liệu đã được thu thập và chuẩn bị, nó phải được phân tích để khám phá những hiểu biết có ý nghĩa, một quy trình gọi là phân tích dữ liệu. Có nhiều phương pháp phân tích dữ liệu để lựa chọn, từ những phương pháp đơn giản như kiểm tra giá trị nhỏ nhất và lớn nhất, đến những phương pháp nâng cao hơn như mô hình hóa một biến phụ thuộc. Hầu hết thời gian, các nhà khoa học dữ liệu bắt đầu bằng những phương pháp đơn giản rồi chuyển sang những phương pháp nâng cao hơn, dựa trên điều họ muốn điều tra thêm. Chương Thống kê mô tả: Các đo lường thống kê và phân phối xác suất cùng chương Thống kê suy luận và phân tích hồi quy thảo luận khi nào và cách sử dụng các phương pháp phân tích khác nhau. Chương Chuỗi thời gian và dự báo cùng chương Ra quyết định bằng các kiến thức cơ bản về học máy thảo luận về dự báo và ra quyết định.</p>
+<h4>Báo cáo dữ liệu</h4>
+<p>Báo cáo dữ liệu bao gồm việc trình bày dữ liệu theo cách truyền đạt tốt nhất thông tin thu được từ phân tích dữ liệu. Tầm quan trọng của báo cáo dữ liệu không thể bị nhấn mạnh quá mức. Không có nó, các nhà khoa học dữ liệu không thể truyền đạt hiệu quả tới đối tượng của mình những hiểu biết họ đã khám phá trong dữ liệu. Các nhà khoa học dữ liệu làm việc với chuyên gia miền từ nhiều lĩnh vực khác nhau, và trách nhiệm của họ là truyền đạt kết quả phân tích theo cách mà các chuyên gia miền đó có thể hiểu được. Trực quan hóa dữ liệu là cách trình bày và báo cáo dữ liệu bằng đồ họa để chỉ ra các mẫu, xu hướng và hiểu biết ẩn; nó bao gồm việc sử dụng các yếu tố trực quan như biểu đồ, đồ thị và bản đồ để trình bày dữ liệu theo cách dễ hiểu và dễ phân tích. Mục tiêu của trực quan hóa dữ liệu là truyền đạt thông tin hiệu quả và tạo điều kiện cho việc ra quyết định tốt hơn. Trực quan hóa dữ liệu và vẽ đồ thị thống kê cơ bản, bao gồm cách tạo các trình bày đồ họa của dữ liệu bằng Python, được khám phá sâu trong chương Trực quan hóa dữ liệu. Chi tiết thêm về báo cáo kết quả được thảo luận trong chương Báo cáo kết quả.</p>
+<h3>Quản lý dữ liệu</h3>
+<p>Trong những ngày đầu của phân tích dữ liệu (khi dữ liệu được tạo ra chủ yếu có cấu trúc và chưa thật “lớn”), người ta có thể giữ dữ liệu trong bộ lưu trữ cục bộ (ví dụ trên một máy tính đơn lẻ hoặc một ổ cứng di động). Với cách bố trí này, việc xử lý và phân tích dữ liệu cũng đều được thực hiện tại chỗ.</p>
+<p>Khi dữ liệu bắt đầu được thu thập nhiều hơn rất nhiều — phần lớn không có cấu trúc cũng như có cấu trúc — các hệ thống quản lý dựa trên đám mây được phát triển để lưu trữ toàn bộ dữ liệu trên một máy chủ được chỉ định, bên ngoài máy tính cục bộ. Đồng thời, các nhà khoa học dữ liệu bắt đầu nhận ra phần lớn thời gian của họ bị tiêu tốn vào xử lý dữ liệu thay vì chính việc phân tích. Để giải quyết mối lo này, các hệ thống quản lý dữ liệu hiện đại không chỉ lưu trữ chính dữ liệu mà còn thực hiện một số xử lý cơ bản trên đám mây. Những hệ thống này, được gọi là kho dữ liệu (data warehousing), lưu trữ và quản lý khối lượng lớn dữ liệu từ nhiều nguồn khác nhau tại một vị trí trung tâm, cho phép truy xuất và phân tích hiệu quả phục vụ trí tuệ kinh doanh và ra quyết định. (Kho dữ liệu được trình bày chi tiết hơn trong mục Xử lý các tập dữ liệu lớn.)</p>
+<p>Ngày nay, các doanh nghiệp chỉ đơn giản đăng ký một dịch vụ kho đám mây như Amazon RedShift (chạy trên Amazon Web Services) hoặc Google BigQuery (chạy trên Google Cloud) thay vì mua bộ lưu trữ vật lý và tự cấu hình các hệ thống quản lý/xử lý dữ liệu. Những dịch vụ này bảo đảm dữ liệu được lưu trữ và xử lý an toàn trên đám mây, tất cả mà không phải tốn tiền mua/bảo trì bộ lưu trữ vật lý.</p>
+</div>
+<div>
+<h2>1.2 Khoa học dữ liệu trong thực tiễn</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>1.2.1 Giải thích tính liên ngành của khoa học dữ liệu trong nhiều lĩnh vực khác nhau.</li><li>1.2.2 Xác định các ví dụ về ứng dụng khoa học dữ liệu trong nhiều lĩnh vực khác nhau.</li><li>1.2.3 Xác định các vấn đề và thách thức hiện nay trong lĩnh vực khoa học dữ liệu</li></ul>
+<p>Mặc dù khoa học dữ liệu đã tiếp nhận các kỹ thuật và lý thuyết từ những lĩnh vực như toán học, thống kê và khoa học máy tính, các ứng dụng của nó liên quan đến ngày càng nhiều lĩnh vực. Trong mục này, chúng ta giới thiệu một số ví dụ về cách khoa học dữ liệu được sử dụng trong kinh doanh và tài chính, chính sách công, chăm sóc sức khỏe và y học, kỹ thuật và khoa học, cùng thể thao và giải trí.</p>
+<h3>Khoa học dữ liệu trong kinh doanh</h3>
+<p>Khoa học dữ liệu đóng vai trò then chốt trong nhiều hoạt động kinh doanh. Nhiều loại dữ liệu liên quan đến khách hàng, sản phẩm và bán hàng có thể được thu thập và tạo ra trong một doanh nghiệp. Chúng bao gồm tên khách hàng và danh sách sản phẩm họ đã mua cũng như doanh thu hằng ngày. Phân tích kinh doanh điều tra những dữ liệu này để tung ra sản phẩm mới và tối đa hóa doanh thu/lợi nhuận của doanh nghiệp.</p>
+<p>Gã khổng lồ bán lẻ Walmart được biết đến với việc sử dụng phân tích kinh doanh để cải thiện lợi nhuận của công ty. Walmart thu thập nhiều petabyte (1 petabyte = 1.024 terabyte) dữ liệu không có cấu trúc mỗi giờ từ hàng triệu khách hàng (thường được gọi là “dữ liệu lớn”); tính đến năm 2024, dữ liệu khách hàng của Walmart bao gồm khoảng 255 triệu lượt khách ghé thăm mỗi tuần (Statista, 2024). Walmart sử dụng dữ liệu lớn này để điều tra các mẫu hành vi tiêu dùng và điều chỉnh tồn kho. Phân tích như vậy giúp công ty tránh tồn kho quá nhiều hoặc quá ít và dẫn đến doanh số trực tuyến tăng ước tính từ 10% đến 15%, tương đương thêm 1 tỷ đô la doanh thu (ProjectPro, 2015). Một ví dụ thường được báo cáo là công nghệ dự đoán Walmart đã dùng để chuẩn bị cho Bão Frances năm 2004. Một tuần trước khi cơn bão đến, nhân viên được yêu cầu xem lại dữ liệu bán hàng trong Bão Charley, cơn bão đã đổ bộ vài tuần trước đó, rồi đưa ra một số dự báo về nhu cầu sản phẩm trước Frances (Hays, 2004). Trong số những hiểu biết khác, các lãnh đạo phát hiện doanh số bánh Pop-Tart vị dâu tăng khoảng bảy lần trong thời gian đó. Kết quả là trong những ngày trước Bão Frances, Walmart đã chuyển thêm nguồn cung Pop-Tart vị dâu tới các cửa hàng nằm trên đường đi của cơn bão (Hays, 2004). Phân tích cũng cung cấp hiểu biết về việc nên bố trí bao nhiêu nhân viên thu ngân vào các thời điểm khác nhau trong ngày, đặt sản phẩm phổ biến ở đâu, và nhiều chi tiết bán hàng và sản phẩm khác. Ngoài ra, công ty đã khởi động các nỗ lực phân tích mạng xã hội để điều tra các từ khóa nóng trên mạng xã hội và nhanh chóng cung cấp các sản phẩm liên quan (ProjectPro, 2015).</p>
+<p>Amazon là một ví dụ điển hình khác. Kể từ khi ra mắt dịch vụ thành viên Prime, Amazon đã tập trung vào cách giảm thiểu thời gian và chi phí giao hàng. Giống như Walmart, hãng bắt đầu bằng việc phân tích các mẫu hành vi tiêu dùng và có thể đặt sản phẩm gần khách hàng. Để làm vậy, Amazon trước tiên chia Hoa Kỳ thành tám khu vực địa lý và bảo đảm hầu hết mặt hàng được lưu kho và vận chuyển trong cùng một khu vực; điều này cho phép công ty giảm thời gian và chi phí vận chuyển. Tính đến năm 2023, hơn 76% đơn hàng được vận chuyển từ trong khu vực của khách hàng, và các mặt hàng tại cơ sở giao hàng trong ngày có thể sẵn sàng đưa lên xe giao hàng chỉ trong 11 phút (Herrington, 2023). Amazon cũng sử dụng các thuật toán học máy để dự đoán nhu cầu đối với các mặt hàng ở mỗi khu vực và chuẩn bị sẵn những mặt hàng có nhu cầu cao nhất tại trung tâm hoàn thiện đơn hàng của khu vực tương ứng. Chiến lược dự đoán này đã giúp Amazon giảm thời gian giao hàng cho mỗi sản phẩm và mở rộng lựa chọn mặt hàng cho giao hàng hai ngày (Herrington, 2023).</p>
+<p>Khoa học dữ liệu cũng được sử dụng rộng rãi trong tài chính. Việc phát hiện và quản lý các giao dịch gian lận hiện nay được thực hiện bởi các thuật toán học máy tự động (IABAC, 2023). Dựa trên dữ liệu khách hàng và các mẫu của những hoạt động gian lận trong quá khứ, một thuật toán có thể xác định một giao dịch có gian lận hay không theo thời gian thực. Nhiều công ty công nghệ, chẳng hạn IBM và Amazon Web Services, cung cấp giải pháp phát hiện gian lận của riêng họ cho các khách hàng doanh nghiệp. (Để biết thêm thông tin, hãy xem tài nguyên trực tuyến này về Phát hiện gian lận thông qua phân tích dữ liệu.)</p>
+<h3>Khoa học dữ liệu trong kỹ thuật và khoa học</h3>
+<p>Nhiều lĩnh vực kỹ thuật và khoa học khác nhau cũng hưởng lợi từ khoa học dữ liệu. Internet vạn vật (IoT) là một ví dụ điển hình về một mô hình công nghệ mới đã hưởng lợi từ khoa học dữ liệu. Internet vạn vật (IoT) mô tả mạng lưới nhiều đối tượng tương tác với nhau qua Internet. Khoa học dữ liệu đóng vai trò thiết yếu trong những tương tác này vì hành vi của các đối tượng trong một mạng thường được kích hoạt bởi dữ liệu do một đối tượng khác trong mạng thu thập. Ví dụ, chuông cửa hoặc camera thông minh cho phép chúng ta xem luồng trực tiếp trên điện thoại và cảnh báo chúng ta về bất kỳ hoạt động bất thường nào.</p>
+<p>Ngoài ra, dự báo thời tiết luôn là một nhiệm vụ dựa trên dữ liệu. Các nhà phân tích thời tiết thu thập những đo lường khác nhau về thời tiết như nhiệt độ và độ ẩm rồi đưa ra ước lượng tốt nhất của họ về thời tiết trong tương lai. Khoa học dữ liệu đã làm cho dự báo thời tiết đáng tin cậy hơn bằng cách áp dụng các phương pháp dự đoán tinh vi hơn như phân tích chuỗi thời gian, trí tuệ nhân tạo (AI) và học máy (được trình bày trong Chuỗi thời gian và dự báo, Ra quyết định bằng các kiến thức cơ bản về học máy, và Kiến thức cơ bản về học sâu và AI). Tiến bộ như vậy trong dự báo thời tiết cũng đã cho phép các kỹ sư và nhà khoa học dự đoán một số thiên tai như lũ lụt hoặc cháy rừng và đã cho phép canh tác chính xác, nhờ đó các kỹ sư nông nghiệp có thể xác định khung thời gian tối ưu để trồng, tưới và thu hoạch cây trồng. Ví dụ, một đơn vị tư vấn nông học, Ag Automation, đã hợp tác với Hitachi để cung cấp một giải pháp vừa tự động hóa thu thập dữ liệu vừa giám sát và điều khiển tưới tiêu từ xa để đạt hiệu quả tốt nhất (Hitachi, 2023).</p>
+<h3>Khám phá thêm</h3>
+<h4>Sử dụng AI để điều khiển tưới tiêu</h4>
+<p>Hãy xem video Ag Automation này trình diễn việc sử dụng thu thập dữ liệu để điều khiển tưới tiêu.</p>
+<h3>Khoa học dữ liệu trong chính sách công</h3>
+<p>Thành phố thông minh là một trong những ví dụ tiêu biểu nhất về việc sử dụng khoa học dữ liệu trong chính sách công. Nhiều thành phố trên khắp thế giới, bao gồm Masdar City ở Các Tiểu vương quốc Ả Rập Thống nhất và Songdo ở Hàn Quốc, đã lắp đặt hàng nghìn cảm biến thu thập dữ liệu dùng để tối ưu hóa tiêu thụ năng lượng của họ. Công nghệ chưa hoàn hảo, và các thành phố thông minh có thể chưa phát huy hết tiềm năng, nhưng nhiều tập đoàn và công ty đang theo đuổi mục tiêu phát triển thành phố thông minh rộng rãi hơn (Clewlow, 2024). Khái niệm thành phố thông minh cũng đã được áp dụng ở quy mô nhỏ hơn, chẳng hạn cho một bãi đỗ xe, một tòa nhà, hoặc một con phố có đèn. Ví dụ, thành phố San Diego đã lắp đặt hàng nghìn cảm biến trên các đường phố để điều khiển đèn đường bằng dữ liệu và công nghệ thông minh. Các cảm biến đo lưu lượng giao thông, mức chiếm dụng chỗ đỗ, độ ẩm và nhiệt độ, và có thể bật đèn chỉ khi cần thiết (Van Bocxlaer, 2020). Thành phố New York đã áp dụng thùng rác thông minh giám sát lượng rác trong thùng, cho phép các công ty thu gom rác định tuyến nỗ lực thu gom hiệu quả hơn (Van Bocxlaer, 2020).</p>
+<h3>Khám phá thêm</h3>
+<h4>Mạng cảm biến để giám sát tiêu thụ năng lượng</h4>
+<p>Hãy xem Songdo giám sát tiêu thụ năng lượng và an toàn bằng mạng cảm biến như thế nào.</p>
+<h3>Khoa học dữ liệu trong giáo dục</h3>
+<p>Khoa học dữ liệu cũng ảnh hưởng đến giáo dục. Giảng dạy truyền thống, đặc biệt trong giáo dục đại học, đã được cung cấp theo hình thức một cỡ cho tất cả, chẳng hạn nhiều sinh viên nghe bài giảng của một giảng viên duy nhất trong lớp học. Điều này khiến giảng viên khó theo dõi tiến độ học tập của từng sinh viên. Tuy nhiên, nhiều nền tảng giáo dục ngày nay trực tuyến và có thể tạo ra một lượng dữ liệu sinh viên khổng lồ, cho phép giảng viên điều tra việc học của mọi người dựa trên những dữ liệu đã thu thập này. Ví dụ, các hệ thống quản lý học tập trực tuyến như Canvas biên soạn sổ điểm tại một nơi, và sách giáo khoa trực tuyến như zyBooks thu thập mức độ thành thạo của sinh viên ở mỗi chủ đề thông qua thành tích của họ trong các bài tập. Tất cả những dữ liệu này có thể được dùng để nắm bắt tiến độ của từng sinh viên và cung cấp trải nghiệm học tập cá nhân hóa như hệ thống dạy kèm thông minh hoặc học tập thích ứng. ALEKS, một ứng dụng học tập thích ứng trực tuyến, cung cấp tài liệu cá nhân hóa cho từng người học dựa trên thành tích trong quá khứ của họ.</p>
+<h3>Khoa học dữ liệu trong chăm sóc sức khỏe và y học</h3>
+<p>Các lĩnh vực chăm sóc sức khỏe và y học cũng sử dụng khoa học dữ liệu. Thường mục tiêu của họ là cung cấp chẩn đoán và điều trị chính xác hơn bằng phân tích dự đoán — các kỹ thuật thống kê, thuật toán và học máy phân tích dữ liệu lịch sử và đưa ra dự đoán về các sự kiện tương lai. Thực hành chẩn đoán và kê đơn y tế theo truyền thống dựa trên mô tả bằng lời của bệnh nhân về triệu chứng cùng kinh nghiệm và trực giác của một bác sĩ hoặc một nhóm bác sĩ; phong trào mới này cho phép các chuyên gia chăm sóc sức khỏe đưa ra quyết định dựa trên dữ liệu nhiều hơn. Quyết định dựa trên dữ liệu trở nên khả thi hơn nhờ mọi dữ liệu cá nhân được thu thập qua các thiết bị cá nhân — điện thoại thông minh, đồng hồ thông minh và vòng đeo thông minh. Những thiết bị như vậy thu thập hồ sơ sức khỏe/hoạt động hằng ngày, và điều này đến lượt nó giúp các chuyên gia chăm sóc sức khỏe nắm bắt tốt hơn tình trạng của từng bệnh nhân. Tất cả công việc này sẽ cho phép bệnh nhân nhận được chẩn đoán chính xác hơn cùng phác đồ điều trị cá nhân hóa hơn về lâu dài.</p>
+<p>Sáng kiến Y học Chính xác (Precision Medicine Initiative) là một nỗ lực nghiên cứu dài hạn do Viện Y tế Quốc gia (NIH) và các trung tâm nghiên cứu khác thực hiện, với mục tiêu hiểu rõ hơn cách di truyền, môi trường và lối sống của một người có thể giúp xác định cách tiếp cận tốt nhất để phòng ngừa hoặc điều trị bệnh. Sáng kiến nhằm xem xét càng nhiều dữ liệu càng tốt để chăm sóc sức khỏe của bệnh nhân một cách chủ động hơn. Ví dụ, sáng kiến bao gồm giải trình tự bộ gen để tìm những đột biến nhất định cho thấy nguy cơ ung thư hoặc các bệnh khác cao hơn.</p>
+<p>Một ứng dụng khác của khoa học dữ liệu trong sức khỏe tập trung vào việc giảm chi phí dịch vụ chăm sóc sức khỏe. Sử dụng hồ sơ lịch sử về triệu chứng và đơn thuốc của bệnh nhân, một chatbot được hỗ trợ bởi trí tuệ nhân tạo có thể cung cấp lời khuyên chăm sóc sức khỏe tự động. Điều này sẽ giảm nhu cầu bệnh nhân phải gặp dược sĩ hoặc bác sĩ, và đến lượt nó cải thiện khả năng tiếp cận chăm sóc sức khỏe cho những người có nhu cầu lớn hơn.</p>
+<h3>Khám phá thêm</h3>
+<h4>Dữ liệu lớn trong chăm sóc sức khỏe</h4>
+<p>Việc ra mắt Sáng kiến Y học Chính xác của Viện Y tế Quốc gia năm 2015 đã được ghi lại trong One Woman’s Quest to Cure Her Fatal Brain Disease. “Promise of Precision Medicine” báo hiệu một cách tiếp cận mới đối với chăm sóc sức khỏe ở Hoa Kỳ — một cách tiếp cận phụ thuộc nhiều vào dữ liệu lớn.</p>
+<h3>Khoa học dữ liệu trong thể thao và giải trí</h3>
+<p>Khoa học dữ liệu cũng phổ biến trong ngành thể thao và giải trí. Thể thao tự nhiên tạo ra nhiều dữ liệu — về cầu thủ, vị trí, đội, mùa giải, v.v. Do đó, cũng như có khái niệm phân tích kinh doanh, việc phân tích dữ liệu như vậy trong thể thao được gọi là phân tích thể thao. Ví dụ, đội bóng chày Oakland Athletics nổi tiếng đã phân tích việc tuyển mộ cầu thủ cho mùa giải 2002. Ban quản lý đội đã áp dụng một cách tiếp cận thống kê được gọi là sabermetrics để tuyển mộ và bố trí vị trí cầu thủ. Với sabermetrics, đội có thể xác định những chỉ số quan trọng nhưng theo truyền thống bị bỏ qua như tỷ lệ lên gôn (on-base percentage) và tỷ lệ đánh mạnh (slugging percentage). Đội, với ngân sách nhỏ so với các đội khác, đã tuyển mộ một số cầu thủ bị định giá thấp nhưng có điểm mạnh ở những chỉ số này, và trong quá trình đó, họ trở thành một trong những đội thú vị nhất của bóng chày năm đó, phá kỷ lục của American League với 20 trận thắng liên tiếp. Câu chuyện này nghe có quen không? Câu chuyện này kịch tính đến mức Michael Lewis đã viết một cuốn sách về nó, cuốn sách cũng được dựng thành phim: Moneyball.</p>
+<h3>Khám phá thêm</h3>
+<h4>Kênh YouTube Sabermetrics</h4>
+<p>Sabermetrics phổ biến đến mức có một kênh YouTube dành riêng cho nó: Simple Sabermetrics, với các hoạt họa bóng chày và hướng dẫn giải thích dữ liệu ảnh hưởng thế nào đến cách trận đấu ngày nay được chơi phía sau hậu trường.</p>
+<p>Trong ngành giải trí, khoa học dữ liệu thường được dùng để đưa ra những gợi ý cá nhân hóa, dựa trên dữ liệu, thỏa mãn người tiêu dùng, được gọi là hệ thống gợi ý. Một ví dụ về hệ thống gợi ý là trên các dịch vụ phát trực tuyến video như Netflix. Netflix Research xem xét lịch sử xem của người đăng ký, mức độ hài lòng với nội dung và hồ sơ tương tác (ví dụ lịch sử tìm kiếm). Mục tiêu của họ là đưa ra những gợi ý cá nhân hóa hoàn hảo bất chấp một số thách thức, bao gồm việc chính người đăng ký thường không biết họ muốn xem gì.</p>
+<h3>Khám phá thêm</h3>
+<h4>Nghề nghiệp trong khoa học dữ liệu</h4>
+<p>Khi bạn tiến bộ trong đào tạo khoa học dữ liệu, hãy cân nhắc nhiều lựa chọn nghề nghiệp trong lĩnh vực đang phát triển này. Đồ họa hữu ích này từ edX phân biệt con đường nhà phân tích dữ liệu với nhà khoa học dữ liệu. Bài viết Coursera này liệt kê các bộ kỹ năng điển hình theo vai trò. Các thảo luận của người hành nghề hiện nay có trên các diễn đàn như r/data science của Reddit.</p>
+<h3>Xu hướng và vấn đề trong khoa học dữ liệu</h3>
+<p>Công nghệ đã giúp có thể thu thập lượng dữ liệu dồi dào, điều này dẫn đến những thách thức trong việc xử lý và phân tích dữ liệu đó. Nhưng công nghệ lại đến giải cứu! Các nhà khoa học dữ liệu nay sử dụng học máy để hiểu dữ liệu tốt hơn, và trí tuệ nhân tạo có thể đưa ra quyết định tự động, dựa trên dữ liệu cho một nhiệm vụ. Chương Ra quyết định bằng các kiến thức cơ bản về học máy và chương Kiến thức cơ bản về học sâu và AI sẽ trình bày chi tiết về học máy và trí tuệ nhân tạo.</p>
+<p>Với những tiến bộ này, nhiều người đã nêu lo ngại về đạo đức và quyền riêng tư. Ai được phép thu thập những dữ liệu này, và ai có quyền truy cập chúng? Không ai trong chúng ta muốn người khác sử dụng dữ liệu cá nhân của mình (ví dụ thông tin liên hệ, hồ sơ sức khỏe, vị trí, ảnh, lịch sử tìm kiếm web) mà không có sự đồng ý của chúng ta hoặc không biết rủi ro của việc chia sẻ dữ liệu. Các thuật toán học máy và trí tuệ nhân tạo được huấn luyện để đưa ra quyết định dựa trên dữ liệu quá khứ, và khi chính dữ liệu quá khứ thừa hưởng một số thiên vị, các thuật toán học máy và trí tuệ nhân tạo đã huấn luyện cũng sẽ đưa ra quyết định thiên vị. Do đó, chú ý cẩn thận đến quy trình thu thập dữ liệu và đánh giá thiên vị của kết quả đã huấn luyện là rất quan trọng. Chương Đạo đức trong toàn bộ chu trình khoa học dữ liệu sẽ thảo luận những lo ngại đạo đức và vấn đề quyền riêng tư này cùng các vấn đề khác sâu hơn.</p>
+</div>
+<div>
+<h2>1.3 Dữ liệu và tập dữ liệu</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>1.3.1 Định nghĩa dữ liệu và tập dữ liệu.</li><li>1.3.2 Phân biệt các loại dữ liệu khác nhau được dùng trong khoa học dữ liệu.</li><li>1.3.3 Xác định loại dữ liệu được dùng trong một tập dữ liệu.</li><li>1.3.4 Thảo luận về một mục và một thuộc tính của một tập dữ liệu.</li><li>1.3.5 Xác định các định dạng và cấu trúc dữ liệu khác nhau được dùng trong khoa học dữ liệu.</li></ul>
+<p>Mục Khoa học dữ liệu là gì? và Khoa học dữ liệu trong thực tiễn đã giới thiệu nhiều dạng và công dụng của khoa học dữ liệu trong thế giới ngày nay. Khoa học dữ liệu cho phép chúng ta trích xuất hiểu biết và tri thức từ dữ liệu, thúc đẩy việc ra quyết định và đổi mới trong kinh doanh, chăm sóc sức khỏe, giải trí, v.v. Như chúng ta đã thấy, lĩnh vực này có gốc rễ trong toán học, thống kê và khoa học máy tính, nhưng nó chỉ bắt đầu nổi lên như một lĩnh vực riêng biệt vào đầu những năm 2000 với sự bùng nổ của dữ liệu số và những tiến bộ về sức mạnh tính toán và công nghệ. Nó đạt được đà phát triển và sự công nhận đáng kể vào khoảng giữa đến cuối những năm 2000 với sự trỗi dậy của dữ liệu lớn và nhu cầu về các kỹ thuật tinh vi để phân tích và rút ra hiểu biết từ những tập dữ liệu lớn và phức tạp. Sự tiến hóa của nó kể từ đó diễn ra nhanh chóng, và như chúng ta có thể thấy từ thảo luận trước, nó đang nhanh chóng trở thành nền tảng của nhiều ngành và miền.</p>
+<p>Tuy nhiên, dữ liệu không phải là mới! Con người đã thu thập dữ liệu và tạo ra các tập dữ liệu từ thuở ban đầu. Điều này bắt đầu vào Thời kỳ Đồ đá khi con người khắc một số hình dạng và hình ảnh, gọi là tranh khắc đá, lên đá. Tranh khắc đá cung cấp hiểu biết về việc động vật trông như thế nào và chúng thực hiện đời sống hằng ngày ra sao, đó là “dữ liệu” quý giá đối với chúng ta. Người Ai Cập cổ đại đã phát minh ra một dạng giấy đầu tiên — giấy cói papyrus — để ghi lại dữ liệu của họ. Papyrus cũng giúp lưu trữ dữ liệu số lượng lớn dễ dàng hơn, chẳng hạn liệt kê hàng tồn kho, ghi chú giao dịch tài chính và ghi lại một câu chuyện cho các thế hệ tương lai.</p>
+<h3>Dữ liệu</h3>
+<p>“Data” là dạng số nhiều của từ Latin “datum”, dịch là thứ được cho hoặc được sử dụng và thường được dùng để chỉ một mẩu thông tin duy nhất hoặc một điểm tham chiếu duy nhất trong một tập dữ liệu. Khi bạn nghe từ “dữ liệu”, bạn có thể nghĩ đến một loại “con số” nào đó. Đúng là con số thường được xem là dữ liệu, nhưng có nhiều dạng dữ liệu khác quanh chúng ta. Bất cứ thứ gì chúng ta có thể phân tích để biên soạn thông tin — những hiểu biết cấp cao — đều được xem là dữ liệu.</p>
+<p>Giả sử bạn đang cân nhắc có nên học một môn học nhất định vào học kỳ tới hay không. Bạn trải qua quy trình nào để đưa ra quyết định? Trước tiên, bạn có thể kiểm tra các đánh giá môn học, như thể hiện trong Bảng 1.1.</p>
+<table><tr><td>Học kỳ</td><td>Giảng viên</td><td>Sĩ số lớp</td><td>Đánh giá</td></tr><tr><td>Thu 2020</td><td>A</td><td>100</td><td>Hoàn toàn không khuyến nghị</td></tr><tr><td>Xuân 2021</td><td>A</td><td>50</td><td>Rất khuyến nghị</td></tr><tr><td>Thu 2021</td><td>B</td><td>120</td><td>Không hẳn khuyến nghị</td></tr><tr><td>Xuân 2022</td><td>B</td><td>40</td><td>Rất khuyến nghị</td></tr><tr><td>Thu 2022</td><td>A</td><td>110</td><td>Khuyến nghị</td></tr><tr><td>Xuân 2023</td><td>B</td><td>50</td><td>Rất khuyến nghị</td></tr></table>
+<p>Hồ sơ đánh giá gồm bốn loại dữ liệu, và chúng được nhóm thành các cột của bảng: Học kỳ, Giảng viên, Sĩ số lớp và Đánh giá. Trong mỗi cột có sáu mẩu dữ liệu khác nhau, nằm ở mỗi hàng. Ví dụ, có sáu mẩu dữ liệu văn bản dưới cột Học kỳ: “Thu 2020”, “Xuân 2021”, “Thu 2021”, “Xuân 2022”, “Thu 2022” và “Xuân 2023”.</p>
+<p>Bản thân các đánh giá môn học không cho ý tưởng về việc có nên học môn đó vào học kỳ tới hay không. Các đánh giá chỉ là một cụm từ (ví dụ “Rất khuyến nghị” hoặc “Không hẳn khuyến nghị”) mã hóa mức độ môn học được khuyến nghị trong học kỳ đó. Bạn cần phân tích chúng để đưa ra quyết định!</p>
+<p>Bây giờ hãy nghĩ về cách rút ra thông tin từ những đánh giá này. Bạn có lẽ sẽ xem xét mọi dữ liệu, bao gồm môn học được mở vào thời điểm nào trong học kỳ, giảng viên là ai, và sĩ số lớp. Những hồ sơ này sẽ cho phép bạn rút ra thông tin giúp bạn quyết định “có nên học môn đó vào học kỳ tới hay không”.</p>
+<h3>Ví dụ 1.1</h3>
+<h4>Bài toán</h4>
+<p>Giả sử bạn muốn quyết định hôm nay có mặc áo khoác hay không. Bạn nghiên cứu nhiệt độ cao nhất trong năm ngày qua và xác định mỗi ngày bạn có cần áo khoác hay không. Trong tình huống này, bạn đang sử dụng dữ liệu gì? Và bạn đang cố rút ra thông tin gì?</p>
+<h4>Lời giải</h4>
+<p>Số đo nhiệt độ và việc bạn có cần áo khoác trong mỗi ngày trong năm ngày qua hay không là hai loại dữ liệu bạn đang tham chiếu. Một lần nữa, chúng không cho biết điều gì liên quan đến việc mặc áo khoác hôm nay. Chúng đơn giản là năm cặp con số (nhiệt độ) và bản ghi có/không (bạn có cần áo khoác hay không), mỗi cặp đại diện cho một ngày. Sử dụng những dữ liệu này, bạn đang rút ra thông tin mà bạn có thể phân tích để giúp quyết định hôm nay có mặc áo khoác hay không.</p>
+<h3>Các loại dữ liệu</h3>
+<p>Các mục trước đã nói về việc đời sống hằng ngày của chúng ta được bao quanh bởi dữ liệu nhiều thế nào, chính đời sống hằng ngày của chúng ta tạo ra dữ liệu mới nhiều thế nào, và chúng ta thường đưa ra quyết định dựa trên dữ liệu mà không hề nhận ra ra sao. Bạn có thể đã nhận thấy dữ liệu có nhiều loại khác nhau. Một số dữ liệu là định lượng, nghĩa là chúng được đo và biểu diễn bằng con số. Dữ liệu định lượng liên quan đến số lượng và lượng, và thường được phân tích bằng các phương pháp thống kê. Ví dụ bao gồm các đo lường số như chiều cao, cân nặng, nhiệt độ, nhịp tim và số liệu bán hàng. Dữ liệu định tính là dữ liệu phi số thường mô tả các thuộc tính hoặc đặc điểm chủ quan và được phân tích bằng các phương pháp như phân tích chủ đề hoặc phân tích nội dung. Ví dụ bao gồm mô tả, quan sát, phỏng vấn và phản hồi khảo sát mở (như chúng ta sẽ thấy trong Thiết kế và triển khai khảo sát) đề cập đến những chi tiết không thể định lượng (ví dụ ảnh, bài đăng trên Reddit). Loại dữ liệu thường quyết định phương pháp phân tích dữ liệu, vì vậy điều quan trọng là có thể xác định một loại dữ liệu. Do đó, mục này sẽ đi sâu hơn vào các loại dữ liệu.</p>
+<p>Hãy xem lại ví dụ trước của chúng ta về việc quyết định có học một môn học nhất định vào học kỳ tới hay không. Trong ví dụ đó, chúng ta đã tham chiếu bốn mẩu dữ liệu. Chúng được mã hóa ở các loại khác nhau như con số, từ ngữ và ký hiệu.</p>
+<ul><li>Học kỳ môn học được mở — Thu 2020, Xuân 2021, …, Thu 2022, Xuân 2023</li><li>Giảng viên — A và B</li><li>Sĩ số lớp — 100, 50, 120, 40, 110, 50</li><li>Đánh giá môn học — “Hoàn toàn không khuyến nghị”, …, “Rất khuyến nghị”</li></ul>
+<p>Có hai loại dữ liệu định lượng chính — số và phân loại — và mỗi loại có thể được chia thành một vài loại phụ. Dữ liệu số được biểu diễn bằng con số cho biết các lượng có thể đo được. Nó có thể được theo sau bởi một số ký hiệu để chỉ đơn vị. Dữ liệu số được chia tiếp thành dữ liệu liên tục và dữ liệu rời rạc. Với dữ liệu liên tục, các giá trị có thể là bất kỳ con số nào. Nói cách khác, một giá trị được chọn từ một tập vô hạn các con số. Với dữ liệu rời rạc, các giá trị tuân theo một độ chính xác cụ thể, điều này làm cho tập các giá trị có thể là hữu hạn.</p>
+<p>Từ ví dụ trước, sĩ số lớp 100, 150, v.v. là những con số với đơn vị ngầm “sinh viên”. Ngoài ra, chúng cho biết các lượng có thể đo được vì chúng là số đếm đầu người. Do đó, sĩ số lớp là dữ liệu số. Nó cũng là dữ liệu liên tục vì các con số sĩ số dường như là bất kỳ số tự nhiên nào và những con số này được chọn từ một tập vô hạn các con số, tập các số tự nhiên. Lưu ý rằng việc dữ liệu là liên tục (hay rời rạc) cũng phụ thuộc vào bối cảnh. Ví dụ, cùng dữ liệu sĩ số lớp có thể là rời rạc nếu trường quy định mọi lớp tối đa 200 chỗ. Hạn chế như vậy làm cho các giá trị sĩ số lớp được chọn từ một tập hữu hạn gồm 200 con số: 1, 2, 3, …, 198, 199, 200.</p>
+<p>Dữ liệu phân loại được biểu diễn ở nhiều dạng khác nhau như từ ngữ, ký hiệu và thậm chí con số. Một giá trị phân loại được chọn từ một tập hữu hạn các giá trị, và giá trị đó không nhất thiết cho biết một lượng có thể đo được. Dữ liệu phân loại có thể được chia thành dữ liệu danh nghĩa và dữ liệu thứ bậc. Đối với dữ liệu danh nghĩa, tập các giá trị có thể không bao gồm bất kỳ khái niệm thứ tự nào, trong khi với dữ liệu thứ bậc, tập các giá trị có thể bao gồm một khái niệm thứ tự.</p>
+<p>Phần còn lại — học kỳ, giảng viên và đánh giá — là dữ liệu phân loại. Chúng được biểu diễn bằng ký hiệu (ví dụ “Thu 2020”, “A”) hoặc từ ngữ (ví dụ “Rất khuyến nghị”), và những giá trị này được chọn từ tập hữu hạn của các ký hiệu và từ ngữ đó (ví dụ A so với B). Hai dữ liệu đầu là danh nghĩa vì học kỳ và giảng viên không có thứ tự phải tuân theo, trong khi dữ liệu sau là thứ bậc vì có khái niệm mức độ (Hoàn toàn không khuyến nghị ~ Rất khuyến nghị). Bạn có thể lập luận rằng học kỳ có thể có thứ tự thời gian: Thu 2020 đến trước Xuân 2021, Thu 2021 theo sau Thu 2020. Nếu bạn muốn coi trọng khái niệm đó cho phân tích của mình, bạn cũng có thể xem dữ liệu học kỳ là thứ bậc — thứ tự thời gian thực sự quan trọng khi bạn xem xét một tập dữ liệu chuỗi thời gian. Bạn sẽ học thêm về điều đó trong Chuỗi thời gian và dự báo.</p>
+<h3>Ví dụ 1.2</h3>
+<h4>Bài toán</h4>
+<p>Hãy xét tình huống áo khoác trong Ví dụ 1.1. Trong ví dụ đó, chúng ta đã tham chiếu hai loại dữ liệu:</p>
+<ul><li>Nhiệt độ trong ba ngày qua — 90°F, 85°F, …</li><li>Mỗi ngày trong những ngày đó, bạn có cần áo khoác hay không — Có, Không, ...</li></ul>
+<p>Loại của mỗi dữ liệu là gì?</p>
+<h4>Lời giải</h4>
+<p>Nhiệt độ là con số theo sau bởi đơn vị độ Fahrenheit (°F). Ngoài ra, chúng cho biết các lượng có thể đo được vì chúng là số đo cụ thể từ nhiệt kế. Do đó, nhiệt độ là dữ liệu số. Chúng cũng là dữ liệu liên tục vì chúng có thể là bất kỳ số thực nào, và tập các số thực là vô hạn.</p>
+<p>Loại dữ liệu còn lại — bạn có cần áo khoác hay không — là dữ liệu phân loại. Dữ liệu phân loại được biểu diễn bằng ký hiệu (Có/Không), và các giá trị được chọn từ tập hữu hạn của các ký hiệu đó. Chúng cũng là danh nghĩa vì Có/Không không có thứ tự phải tuân theo.</p>
+<h3>Tập dữ liệu</h3>
+<p>Một tập dữ liệu là một tập hợp các quan sát hoặc thực thể dữ liệu được tổ chức để phân tích và diễn giải, như thể hiện trong Bảng 1.1. Nhiều tập dữ liệu có thể được biểu diễn dưới dạng bảng trong đó mỗi hàng cho biết một thực thể dữ liệu duy nhất và mỗi cột định nghĩa cấu trúc của các thực thể.</p>
+<p>Lưu ý rằng tập dữ liệu chúng ta đã dùng trong Bảng 1.1 có sáu thực thể (còn được gọi là mục, bản ghi hoặc thể hiện), phân biệt theo học kỳ. Mỗi thực thể được định nghĩa bởi sự kết hợp của bốn thuộc tính hoặc đặc điểm (còn được gọi là đặc trưng hoặc biến) — Học kỳ, Giảng viên, Sĩ số lớp và Đánh giá. Một sự kết hợp các đặc trưng đặc trưng hóa một bản ghi của một tập dữ liệu.</p>
+<p>Mặc dù các giá trị thực tế của thuộc tính khác nhau giữa các thực thể, lưu ý rằng mọi thực thể đều có giá trị cho cùng bốn thuộc tính, điều này làm cho chúng thành một tập dữ liệu có cấu trúc. Là một tập dữ liệu có cấu trúc, những mục này có thể được liệt kê dưới dạng bảng trong đó mỗi mục được liệt kê dọc theo các hàng của bảng.</p>
+<p>Ngược lại, một tập dữ liệu không có cấu trúc là tập thiếu một mô hình dữ liệu được định trước hoặc được tổ chức. Trong khi tập dữ liệu có cấu trúc được tổ chức theo định dạng bảng với các trường và quan hệ được định nghĩa rõ ràng, dữ liệu không có cấu trúc thiếu một lược đồ cố định. Dữ liệu không có cấu trúc thường ở dạng văn bản, hình ảnh, video, bản ghi âm thanh hoặc nội dung khác trong đó thông tin không khớp gọn gàng vào hàng và cột.</p>
+<p>Có rất nhiều tập dữ liệu không có cấu trúc. Thật vậy, một số người cho rằng có nhiều tập dữ liệu không có cấu trúc hơn tập dữ liệu có cấu trúc. Một vài ví dụ bao gồm đánh giá Amazon về một tập sản phẩm, bài đăng Twitter năm ngoái, hình ảnh công khai trên Instagram, video ngắn phổ biến trên TikTok, v.v. Những tập dữ liệu không có cấu trúc này thường được xử lý thành tập dữ liệu có cấu trúc để các nhà khoa học dữ liệu có thể phân tích dữ liệu. Chúng ta sẽ thảo luận các kỹ thuật xử lý dữ liệu khác nhau trong Thu thập và chuẩn bị dữ liệu.</p>
+<h3>Ví dụ 1.3</h3>
+<h4>Bài toán</h4>
+<p>Hãy xem lại ví dụ áo khoác: quyết định có mặc áo khoác đến lớp hay không. Giả sử tập dữ liệu trông như được cung cấp trong Bảng 1.2:</p>
+<table><tr><td>Ngày</td><td>Nhiệt độ</td><td>Có cần áo khoác không?</td></tr><tr><td>10 tháng 10</td><td>80°F</td><td>Không</td></tr><tr><td>11 tháng 10</td><td>60°F</td><td>Có</td></tr><tr><td>12 tháng 10</td><td>65°F</td><td>Có</td></tr><tr><td>13 tháng 10</td><td>75°F</td><td>Không</td></tr></table>
+<p>Tập dữ liệu này có cấu trúc hay không có cấu trúc?</p>
+<h4>Lời giải</h4>
+<p>Đây là một tập dữ liệu có cấu trúc vì 1) mọi mục riêng lẻ đều ở cùng cấu trúc với cùng ba thuộc tính — Ngày, Nhiệt độ và Có cần áo khoác không — và 2) mỗi giá trị khớp chặt chẽ vào một ô của bảng.</p>
+<h3>Ví dụ 1.4</h3>
+<h4>Bài toán</h4>
+<p>Tập dữ liệu trong ví dụ trước có bao nhiêu bản ghi và thuộc tính?</p>
+<h4>Lời giải</h4>
+<p>Tập dữ liệu có bốn bản ghi, mỗi bản ghi được xác định bằng một ngày cụ thể (10 tháng 10, 11 tháng 10, 12 tháng 10, 13 tháng 10). Tập dữ liệu có ba thuộc tính — Ngày, Nhiệt độ, Có cần áo khoác không.</p>
+<h3>Ví dụ 1.5</h3>
+<h4>Bài toán</h4>
+<p>Một tập dữ liệu có danh sách các từ khóa đã được tìm kiếm trên một công cụ tìm kiếm web trong tuần qua. Tập dữ liệu này có cấu trúc hay không có cấu trúc?</p>
+<h4>Lời giải</h4>
+<p>Tập dữ liệu là một tập dữ liệu không có cấu trúc vì mỗi bản ghi trong tập dữ liệu có thể là văn bản tự do: một từ duy nhất, nhiều từ, hoặc thậm chí nhiều câu.</p>
+<h3>Ví dụ 1.6</h3>
+<h4>Bài toán</h4>
+<p>Tập dữ liệu từ ví dụ trước được xử lý sao cho giờ đây mỗi bản ghi tìm kiếm được tóm tắt thành tối đa ba từ, cùng với dấu thời gian (tức là khi việc tìm kiếm xảy ra). Tập dữ liệu này có cấu trúc hay không có cấu trúc?</p>
+<h4>Lời giải</h4>
+<p>Đây là một tập dữ liệu có cấu trúc vì mọi bản ghi của tập dữ liệu này đều ở cùng cấu trúc với hai thuộc tính: một từ khóa ngắn cùng với dấu thời gian.</p>
+<h3>Định dạng và cấu trúc tập dữ liệu (CSV, JSON, XML)</h3>
+<p>Tập dữ liệu có thể được lưu trữ ở các định dạng khác nhau, và điều quan trọng là có thể nhận ra những định dạng được dùng phổ biến nhất. Mục này trình bày ba định dạng được dùng thường xuyên nhất cho tập dữ liệu có cấu trúc — giá trị phân tách bằng dấu phẩy (CSV), JavaScript Object Notation (JSON) và Extensible Markup Language (XML). Trong khi CSV là cách trực quan nhất để mã hóa một tập dữ liệu dạng bảng, phần lớn dữ liệu chúng ta thu thập từ web (ví dụ trang web, ứng dụng di động) được lưu trữ ở định dạng JSON hoặc XML. Lý do là JSON phù hợp nhất để trao đổi dữ liệu giữa người dùng và máy chủ, còn XML phù hợp nhất cho tập dữ liệu phức tạp nhờ bản chất thân thiện với phân cấp của nó. Vì tất cả chúng đều lưu trữ dữ liệu dưới dạng văn bản thuần, bạn có thể mở chúng bằng bất kỳ trình soạn thảo văn bản điển hình nào như Notepad, Visual Studio Code, Sublime Text hoặc trình soạn thảo VI.</p>
+<p>Bảng 1.3 tóm tắt ưu điểm và nhược điểm của các định dạng tập dữ liệu CSV, JSON và XML. Mỗi định dạng được mô tả chi tiết hơn bên dưới.</p>
+<table><tr><td>Định dạng tập dữ liệu</td><td>Ưu điểm</td><td>Nhược điểm</td><td>Công dụng điển hình</td></tr><tr><td>CSV</td><td>Đơn giản</td><td>Khó thêm siêu dữ liệu Khó phân tích cú pháp nếu có ký tự đặc biệt Cấu trúc phẳng</td><td>Dữ liệu dạng bảng</td></tr><tr><td>JSON</td><td>Đơn giản Tương thích với nhiều ngôn ngữ Dễ phân tích cú pháp</td><td>Khó thêm siêu dữ liệu Không thể để lại bình luận</td><td>Dữ liệu cần được trao đổi giữa người dùng và máy chủ</td></tr><tr><td>XML</td><td>Có cấu trúc (nên dễ đọc hơn) Có thể thêm siêu dữ liệu</td><td>Dài dòng Cấu trúc phức tạp với thẻ</td><td>Cấu trúc dữ liệu phân cấp</td></tr></table>
+<h3>Khám phá thêm</h3>
+<h4>Các cơ sở dữ liệu phổ biến và đáng tin cậy để tìm tập dữ liệu công khai</h4>
+<p>Nhiều cơ sở dữ liệu trực tuyến cung cấp tập dữ liệu công khai miễn phí. Khi bạn muốn tìm một tập dữ liệu quan tâm, những nguồn sau đây có thể là điểm đến ban đầu của bạn.</p>
+<p>Các nguồn dữ liệu chính phủ bao gồm:</p>
+<p>Data.gov</p>
+<p>Cục Thống kê Lao động (BLS)</p>
+<p>Cơ quan Quản lý Khí quyển và Đại dương Quốc gia (NOAA)</p>
+<p>Tổ chức Y tế Thế giới (WHO)</p>
+<p>Một số nguồn dữ liệu phi chính phủ uy tín là:</p>
+<p>Kaggle</p>
+<p>Statista</p>
+<p>Trung tâm Nghiên cứu Pew</p>
+<h4>Giá trị phân tách bằng dấu phẩy (CSV)</h4>
+<p>CSV lưu trữ mỗi mục trong tập dữ liệu trên một dòng duy nhất. Các giá trị biến cho mỗi mục được liệt kê tất cả trên một dòng, phân tách bằng dấu phẩy (“,”). Ví dụ trước về việc đăng ký một môn học có thể được lưu trữ dưới dạng tệp CSV. Hình 1.4 cho thấy tập dữ liệu trông như thế nào khi mở bằng trình soạn thảo văn bản (ví dụ Notepad, TextEdit, MS Word, Google Doc) hoặc phần mềm lập trình dưới dạng trình soạn thảo mã (ví dụ Sublime Text, Visual Studio Code, XCode). Lưu ý rằng dấu phẩy được dùng để phân tách các giá trị thuộc tính trong một dòng duy nhất (xem Hình 1.4).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7697bb90ba68c156799372f36ea39d0e60d43be0" alt="A screenshot of a C S V document opened with Visual Studio Code with data headings of semester, instructor, class size, and rating. The six semesters range from fall 2020 to spring 2023. Instructors are A or B. Class size ranges from 40 to 120. Ratings include not recommended at all, highly recommended, not quite recommended, and recommended." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.4 ch1-courseEvaluations.csv mở bằng Visual Studio Code</figcaption></figure>
+<h3>Dấu phẩy cho dòng mới?</h3>
+<p>Có một số linh hoạt về cách kết thúc một dòng với tệp CSV. Việc kết thúc có hoặc không có dấu phẩy đều chấp nhận được, vì một số phần mềm hoặc ngôn ngữ lập trình tự động thêm dấu phẩy khi tạo một tập dữ liệu CSV.</p>
+<p>Tệp CSV có thể được mở bằng phần mềm bảng tính như MS Excel và Google Sheets. Phần mềm bảng tính trực quan hóa tệp CSV trực quan hơn dưới dạng bảng (xem Hình 1.5). Chúng ta sẽ trình bày cách sử dụng cơ bản Python để phân tích tệp CSV trong Khoa học dữ liệu với Python.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/92aee6a3b6f4220a58e60fcb898b04199e76e268" alt="A screenshot of a C S V document opened with Microsoft Excel with column headings semester, instructor, class size, and rating. The six semesters range from fall 2020 to spring 2023. Instructors are A or B. Class size ranges from 40 to 120. Ratings include not recommended at all, highly recommended, not quite recommended, and recommended." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.5 ch1-courseEvaluations.csv mở bằng Microsoft Excel (Được sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<h3>Cách tải xuống và mở một tập dữ liệu từ bảng tính Ch1-Data trong sách này</h3>
+<p>Một tệp bảng tính đi kèm mỗi chương của sách giáo khoa này. Các tệp bao gồm nhiều thẻ tương ứng với một tập dữ liệu duy nhất trong chương. Ví dụ, tệp bảng tính cho chương này được thể hiện trong Hình 1.6. Lưu ý rằng nó bao gồm nhiều thẻ với tên “ch1-courseEvaluations.csv”, “ch1-cancerdoc.csv” và “ch1-riris.csv”, là tên của mỗi tập dữ liệu.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ea782d71413cb9501506440a189866187dd4d917" alt="A screenshot of an Excel document. The table highlighted is labeled ch1-courseEvaluations.cvs. Column headings are semester, instructor, class size, and rating. The six semesters range from fall 2020 to spring 2023. Instructors are A or B. Class size ranges from 40 to 120. Ratings include not recommended at all, highly recommended, not quite recommended, and recommended." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.6 Tệp bảng tính tập dữ liệu cho Chương 1 (Được sử dụng với sự cho phép của Microsoft)</figcaption></figure>
+<p>Để lưu mỗi tập dữ liệu thành một tệp CSV riêng, hãy chọn thẻ bạn quan tâm và chọn File &gt; Save As ... &gt; CSV File Format. Việc này sẽ chỉ lưu thẻ hiện tại thành tệp CSV. Hãy bảo đảm tên tệp được đặt đúng; nó có thể đã dùng tên của tệp bảng tính — “ch1-data.xlsx” trong trường hợp này. Bạn nên đặt tên tệp CSV được tạo theo tên của thẻ tương ứng. Ví dụ, nếu bạn đã tạo tệp CSV cho thẻ đầu tiên của “ch1-data.xlsx”, hãy bảo đảm tên tệp được tạo là “ch1-courseEvaluations.csv”. Điều này sẽ ngăn nhầm lẫn trong tương lai khi làm theo hướng dẫn trong sách giáo khoa này.</p>
+<h4>JavaScript Object Notation (JSON)</h4>
+<p>JSON sử dụng cú pháp của một ngôn ngữ lập trình tên là JavaScript. Cụ thể, nó tuân theo cú pháp đối tượng của JavaScript. Tuy nhiên, đừng lo! Bạn không cần biết JavaScript để hiểu định dạng JSON.</p>
+<p>Hình 1.7 cung cấp một ví dụ về biểu diễn JSON của cùng tập dữ liệu được mô tả trong Hình 1.6.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fcf6e48e0677019959b31e0b38e48dbbc3957285" alt=" A screenshot of a .json file opened with Visual Studio Code. Data headings are semester, instructor, class size, and rating. The six semesters range from fall 2020 to spring 2023. Instructors are A or B. Class size ranges from 40 to 120. Ratings include not recommended at all, highly recommended, not quite recommended, and recommended." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.7 CourseEvaluations.json mở bằng Visual Studio Code</figcaption></figure>
+<p>Lưu ý rằng định dạng JSON bắt đầu và kết thúc bằng một cặp dấu ngoặc nhọn ({}). Bên trong, có nhiều cặp gồm hai trường được phân tách bằng dấu hai chấm (:). Hai trường được đặt ở bên trái và bên phải dấu hai chấm này lần lượt được gọi là khóa và giá trị — khóa : giá trị. Ví dụ, tập dữ liệu trong Hình 1.7 có năm cặp khóa-giá trị với khóa &quot;Semester&quot;: &quot;Fall 2020&quot;, &quot;Semester&quot;: &quot;Spring 2021&quot;, &quot;Semester&quot;: &quot;Fall 2021&quot;, &quot;Semester&quot;: &quot;Spring 2022&quot;, &quot;Semester&quot;: &quot;Fall 2022&quot; và &quot;Semester&quot;: &quot;Spring 2023&quot;.</p>
+<p>CourseEvaluations.json có một cặp khóa-giá trị ở cấp cao nhất: &quot;Members&quot;: [...]. Bạn có thể thấy mỗi mục của tập dữ liệu được liệt kê dưới dạng một mảng hoặc danh sách dưới khóa &quot;Members&quot;. Bên trong mảng, mỗi mục cũng được bao bởi dấu ngoặc nhọn và có một danh sách các cặp khóa-giá trị, phân tách bằng dấu phẩy. Khóa được dùng để mô tả thuộc tính trong tập dữ liệu, và giá trị được dùng để định nghĩa các giá trị tương ứng. Ví dụ, mục đầu tiên trong tập dữ liệu JSON ở trên có bốn khóa, mỗi khóa ánh xạ tới mỗi thuộc tính — Semester, Instructor, Class Size và Rating. Giá trị của chúng là &quot;Fall 2020&quot;, &quot;A&quot;, 100 và &quot;Not recommended at all&quot;.</p>
+<h4>Extensible Markup Language (XML)</h4>
+<p>Định dạng XML giống JSON, nhưng nó liệt kê mỗi mục của tập dữ liệu bằng các ký hiệu khác nhau gọi là thẻ. Một thẻ XML là bất kỳ khối văn bản nào gồm một cặp dấu ngoặc góc (&lt; &gt;) với một số văn bản bên trong. Hãy xem ví dụ biểu diễn XML của cùng tập dữ liệu trong Hình 1.8. Lưu ý rằng ảnh chụp màn hình của CourseEvaluations.xml bên dưới chỉ bao gồm ba mục đầu tiên trong tập dữ liệu gốc.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/92c46a9b12dc924800c6b8ced2895fd89f5cb4ba" alt="A screenshot of an X M L file opened with Visual Studio Code. It has evaluations for three semesters, Fall 2020, Spring 2021, and Fall 2021 based on instructor and class size." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.8 ch1-courseEvaluations.xml chỉ với ba bản ghi đầu tiên, mở bằng Visual Studio Code</figcaption></figure>
+<p>CourseEvaluations.xml liệt kê mỗi mục của tập dữ liệu giữa một cặp thẻ, &lt;members&gt; và &lt;/members&gt;. Dưới &lt;members&gt;, mỗi mục được định nghĩa giữa &lt;evaluation&gt; và &lt;/evaluation&gt;. Vì tập dữ liệu trong Hình 1.8 có ba mục, chúng ta có thể thấy ba khối &lt;evaluation&gt; ... &lt;/evaluation&gt;. Mỗi mục có bốn thuộc tính, và chúng cũng được định nghĩa dưới dạng các thẻ XML khác nhau — &lt;semester&gt;, &lt;instructor&gt;, &lt;classsize&gt; và &lt;rating&gt;. Chúng cũng được theo sau bởi các thẻ đóng như &lt;/semester&gt;, &lt;/instructor&gt;, &lt;/classsize&gt; và &lt;/rating&gt;.</p>
+<p>Tập dữ liệu PubMed cung cấp danh sách các bài báo được xuất bản trong Thư viện Y học Quốc gia ở định dạng XML. Hãy nhấp Annual Baseline và tải xuống/mở bất kỳ tệp .xml nào. Lưu ý rằng mọi tệp .xml đều lớn đến mức chúng được nén thành tệp .gz. Tuy nhiên, khi bạn tải xuống một tệp và cố mở nó bằng cách nhấp đúp, tệp sẽ tự động được giải nén và mở. Bạn sẽ thấy một loạt thẻ XML cùng thông tin về vô số ấn phẩm, chẳng hạn nơi xuất bản, tiêu đề, ngày xuất bản, v.v.</p>
+<h4>XML và dữ liệu hình ảnh</h4>
+<p>Định dạng XML cũng thường được dùng làm tệp đính kèm cho một số dữ liệu hình ảnh. Nó được dùng để ghi thông tin bổ sung về hình ảnh. Ví dụ, Small Traffic Light Dataset trong Hình 1.9 đi kèm một tập hình ảnh đèn giao thông, đặt trong một trong ba thư mục: JPEGImages, train_images và valid_images. Mỗi thư mục hình ảnh đi kèm một thư mục khác chỉ dành cho chú thích như Annotations, train_annotations và valid_annotations.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1375dfe0c4395db6daf0bf076dff31a2f68b0f3c" alt="A directory structure for a dataset." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.9 Cấu trúc thư mục của Small Traffic Light Dataset</figcaption></figure>
+<p>Các thư mục chú thích có danh sách các tệp XML, mỗi tệp tương ứng với một tệp hình ảnh có cùng tên tệp bên trong thư mục hình ảnh tương ứng (Hình 1.10). Hình 1.11 cho thấy tệp XML đầu tiên trong thư mục Annotations bao gồm thông tin về tệp .jpg có cùng tên tệp.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3e414d4a3846a7aebcae78c9662bbc4ca9539b77" alt="A screenshot of a list of eight X M L files. They all start with the date 2020-03-30 and end with .xml." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.10 Danh sách các tệp XML dưới thư mục Annotations trong Small Traffic Light Dataset (nguồn: “Small Traffic Light Dataset,” https://www.kaggle.com/datasets/sovitrath/small-traffic-light-dataset-xml-format)</figcaption></figure>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e32ea04b6da979d93fc82687227b3dcbe930c9b1" alt="A screenshot of a code snippet displaying XML-formatted image metadata, including filename, dimensions, and bounding box coordinates for a green object within the image." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.11 2020-03-30 11_30_03.690871079.xml, một tệp XML ví dụ trong Small Traffic Light Dataset (Nguồn: “Small Traffic Light Dataset,” https://www.kaggle.com/datasets/sovitrath/small-traffic-light-dataset-xml-format)</figcaption></figure>
+<h4>Mô tả tập dữ liệu JSON và XML</h4>
+<p>Cả tệp JSON và XML thường bao gồm một số mô tả về chính tập dữ liệu (được gọi là siêu dữ liệu), và chúng được bao gồm dưới dạng một bản ghi riêng trong tệp ({} hoặc &lt;&gt;). Trong Hình 1.12 và Hình 1.13, các bản ghi dữ liệu thực tế lần lượt được liệt kê bên trong “itemData” và &lt;data&gt;. Phần còn lại được dùng để cung cấp thông tin nền về tập dữ liệu. Ví dụ:</p>
+<ul><li>“creationDateTime”: mô tả khi tập dữ liệu được tạo.</li><li>&lt;name&gt; được dùng để viết tên của tập dữ liệu này.</li><li>&lt;metadata&gt; được dùng để mô tả mỗi tên cột của tập dữ liệu cùng kiểu dữ liệu của nó.</li></ul>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cbefc23accb79c590a3b78c0f7d69d97509a0111" alt="A screenshot of a code snippet displaying JSON-formatted data with fields for creation date, dataset version, file ID, source system version, and clinical data. Clinical data includes items with OID, name, label, and type information." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.12 Một tệp JSON ví dụ có siêu dữ liệu</figcaption></figure>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/938dca546175a8d8d9dcc0ca0173e267392385b0" alt="A screenshot of an X M L code snippet defining a dataset of cereals. The dataset includes metadata with name, version, date, and column descriptions, followed by rows of cereal data with name, manufacturer, and calories per serving." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.13 Một tập dữ liệu XML ví dụ có siêu dữ liệu</figcaption></figure>
+<p>Tập dữ liệu Face Mask Detection có một tập hình ảnh khuôn mặt người đeo khẩu trang. Nó cũng tuân theo cấu trúc tương tự. Tập dữ liệu gồm hai thư mục — annotations và images. Thư mục đầu ở định dạng XML. Tên của mỗi tệp XML bao gồm bất kỳ mô tả văn bản nào về hình ảnh có cùng tên tệp. Ví dụ, “maksssksksss0.xml” bao gồm thông tin về “maksssksksss0.png.”</p>
+<h3>Ví dụ 1.7</h3>
+<h4>Bài toán</h4>
+<p>Tập dữ liệu Iris Flower (ch1-iris.csv) là một tập dữ liệu kinh điển trong lĩnh vực phân tích dữ liệu.1 Hãy tải xuống tập dữ liệu này và mở nó bằng trình soạn thảo mã (ví dụ Sublime Text, XCode, Visual Studio Code). (Chúng tôi khuyến nghị nếu bạn chưa cài đặt trình soạn thảo mã nào, hãy cài đặt một trình. Cả ba trình soạn thảo này đều nhanh và dễ cài đặt.) Bây giờ, hãy trả lời những câu hỏi này:</p>
+<ul><li>Có bao nhiêu mục trong tập dữ liệu?</li><li>Có bao nhiêu thuộc tính trong tập dữ liệu?</li><li>Thuộc tính thứ hai trong tập dữ liệu là gì?</li></ul>
+<h4>Lời giải</h4>
+<p>Có 151 hàng trong tập dữ liệu với hàng tiêu đề ở trên cùng, tổng cộng 150 mục. Có năm thuộc tính được liệt kê dọc theo các cột: sepal_length, sepal_width, petal_length, petal_width, species. Thuộc tính thứ hai là sepal_width.</p>
+<h3>Ví dụ 1.8</h3>
+<h4>Bài toán</h4>
+<p>Tập dữ liệu Jeopardy (ch1-jeopardy.json) được định dạng bằng JSON. Hãy tải xuống và mở nó bằng trình soạn thảo mã (ví dụ Notepad, Sublime Text, Xcode, Visual Studio Code).</p>
+<ul><li>Có bao nhiêu mục trong tập dữ liệu?</li><li>Có bao nhiêu thuộc tính trong tập dữ liệu?</li><li>Mục thứ ba trong tập dữ liệu là gì?</li></ul>
+<h4>Lời giải</h4>
+<p>Có 409 mục trong tập dữ liệu, và mỗi mục có bảy thuộc tính: “category”, “air_date”, “question”, “value”, “answer”, “round” và “show_number”. Mục thứ ba nằm ở chỉ số 2 của danh sách đầu tiên như thể hiện trong Hình 1.14.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3ecb02a035996bfd9bd2f88865e012bf1288babd" alt="Code snippet displaying JSON-formatted data about a Jeopardy! question. The data includes category, air date, question, value, answer, round, and show number." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.14 Mục thứ ba trong tập dữ liệu Jeopardy</figcaption></figure>
+</div>
+<div>
+<h2>1.4 Sử dụng công nghệ cho khoa học dữ liệu</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>1.4.1 Giải thích phần mềm thống kê có thể giúp phân tích dữ liệu như thế nào.</li><li>1.4.2 Giải thích công dụng của các chương trình và ngôn ngữ lập trình khác nhau cho thao tác, phân tích và trực quan hóa dữ liệu.</li><li>1.4.3 Giải thích công dụng của nhiều công cụ phân tích dữ liệu khác nhau được dùng trong các ứng dụng khoa học dữ liệu.</li></ul>
+<p>Công nghệ trao quyền cho các nhà phân tích dữ liệu, nhà nghiên cứu và tổ chức tận dụng dữ liệu, trích xuất những hiểu biết có thể hành động và đưa ra quyết định tối ưu hóa quy trình và cải thiện kết quả trong nhiều lĩnh vực của đời sống chúng ta. Cụ thể, công nghệ cung cấp các công cụ, nền tảng và thuật toán cho phép người dùng xử lý và phân tích dữ liệu hiệu quả — đặc biệt là các tập dữ liệu phức tạp. Lựa chọn công nghệ được dùng cho một dự án khoa học dữ liệu sẽ khác nhau tùy thuộc vào mục tiêu của dự án, kích thước của tập dữ liệu và loại phân tích cần thiết.</p>
+<h3>Chương trình bảng tính</h3>
+<p>Chương trình bảng tính như Excel và Google Sheets là các ứng dụng phần mềm gồm các trang tính điện tử có hàng và cột nơi dữ liệu có thể được nhập, thao tác và tính toán. Chương trình bảng tính cung cấp nhiều hàm cho thao tác dữ liệu và có thể được dùng để dễ dàng tạo biểu đồ và bảng. Excel là một trong những chương trình bảng tính được dùng rộng rãi nhất, và là một phần của Microsoft Office, nó tích hợp tốt với các sản phẩm Office khác. Excel được Microsoft phát hành lần đầu năm 1987, và nó đã trở thành một trong những lựa chọn phổ biến nhất để tải và phân tích dữ liệu dạng bảng ở định dạng bảng tính. Bạn có lẽ đã dùng Excel ở dạng này hay dạng khác — có lẽ để tổ chức các kết hợp bạn cùng phòng khả thi trong phòng ký túc xá hoặc để lên kế hoạch một bữa tiệc, hoặc trong một bối cảnh giảng dạy nào đó. Chúng tôi tham chiếu việc sử dụng Excel để thao tác dữ liệu trong một số ví dụ của sách này vì đôi khi bảng tính đơn giản là cách dễ nhất để làm việc với một số tập dữ liệu nhất định. (Xem Phụ lục A: Ôn tập Excel cho khoa học dữ liệu để ôn tập chức năng Excel.)</p>
+<p>Google Sheets là một chương trình bảng tính dựa trên đám mây do Google cung cấp như một phần của Google Workspace. Vì nó dựa trên đám mây, có thể truy cập bảng tính từ bất kỳ thiết bị nào có kết nối internet. Khả năng truy cập này cho phép cộng tác và cập nhật thời gian thực giữa nhiều người dùng, tăng cường truyền thông trong một đội và làm cho nó lý tưởng cho dự án đội hoặc chia sẻ dữ liệu giữa đồng nghiệp. Người dùng có thể để lại bình luận, theo dõi thay đổi và giao tiếp ngay trong bảng tính.</p>
+<p>Giao diện người dùng của cả Excel và Google Sheets làm cho những chương trình này rất thân thiện với người dùng cho nhiều ứng dụng. Nhưng những chương trình này có một số hạn chế khi nói đến cơ sở dữ liệu lớn hoặc phân tích phức tạp. Trong những trường hợp này, các nhà khoa học dữ liệu thường sẽ chuyển sang một ngôn ngữ lập trình như Python, R hoặc SPSS.</p>
+<h3>Ngôn ngữ lập trình</h3>
+<p>Một ngôn ngữ lập trình là một ngôn ngữ hình thức gồm một tập hợp các chỉ thị hoặc lệnh được dùng để giao tiếp với máy tính và hướng dẫn nó thực hiện các nhiệm vụ cụ thể có thể bao gồm thao tác dữ liệu, tính toán và thao tác nhập/xuất. Ngôn ngữ lập trình cho phép nhà phát triển viết thuật toán, tạo ứng dụng phần mềm và tự động hóa nhiệm vụ, và phù hợp hơn chương trình bảng tính để xử lý phân tích phức tạp.</p>
+<p>Python và R là hai trong những ngôn ngữ lập trình được dùng phổ biến nhất ngày nay. Cả hai đều là ngôn ngữ lập trình nguồn mở. Trong khi Python bắt đầu như một ngôn ngữ đa năng bao phủ nhiều loại nhiệm vụ (ví dụ tính toán số, phân tích dữ liệu, xử lý hình ảnh và phát triển web), R được thiết kế cụ thể hơn cho tính toán thống kê và đồ họa. Cả hai đều dùng cú pháp đơn giản so với các ngôn ngữ lập trình truyền thống như Java hoặc C/C++. Chúng cung cấp một bộ sưu tập rộng rãi các gói cho thao tác dữ liệu, phân tích thống kê, trực quan hóa, học máy và các nhiệm vụ mô hình hóa dữ liệu phức tạp.</p>
+<p>Chúng tôi đã chọn tập trung vào Python trong sách này vì cú pháp thẳng thắn và trực quan của nó, điều này làm cho nó đặc biệt dễ học và áp dụng đối với người mới bắt đầu. Ngoài ra, kỹ năng Python có thể áp dụng cho một loạt công việc máy tính rộng rãi. Python cũng chứa một mạng lưới rộng lớn các thư viện và khung được thiết kế cụ thể cho phân tích dữ liệu, học máy và tính toán khoa học. Như chúng ta sẽ thấy, các thư viện Python như NumPy, Pandas, Matplotlib và Seaborn cung cấp công cụ mạnh mẽ cho thao tác dữ liệu, trực quan hóa và các nhiệm vụ học máy, làm cho Python thành một lựa chọn đa năng để xử lý tập dữ liệu. Bạn sẽ tìm thấy kiến thức cơ bản về R và nhiều ví dụ mã R khác nhau trong Phụ lục B: Ôn tập R Studio cho khoa học dữ liệu. Nếu bạn muốn học cách sử dụng R, bạn có thể muốn thực hành với RStudio, một ứng dụng phần mềm thường được dùng để soạn/chạy chương trình R.</p>
+<h3>Python trong Excel</h3>
+<p>Microsoft gần đây đã ra mắt một tính năng mới cho Excel tên là “Python in Excel”. Tính năng này cho phép người dùng chạy mã Python để phân tích dữ liệu trực tiếp trong Excel. Sách giáo khoa này không trình bày tính năng này, mà thay vào đó trình bày Python riêng, vì điều quan trọng là bạn cũng biết cách sử dụng mỗi công cụ trong môi trường được dùng phổ biến hơn của nó. Nếu quan tâm, hãy tham khảo thông báo của Microsoft.</p>
+<h3>Khám phá thêm</h3>
+<h4>Ngôn ngữ lập trình chuyên biệt</h4>
+<p>Các ngôn ngữ lập trình khác chuyên biệt hơn cho một nhiệm vụ cụ thể với dữ liệu. Chúng bao gồm SQL, Scala và Julia, trong số những ngôn ngữ khác, như được mô tả ngắn gọn trong bài viết này về “Chín ngôn ngữ lập trình hàng đầu cho khoa học dữ liệu”.</p>
+<h3>Các công cụ phân tích/trực quan hóa dữ liệu khác</h3>
+<p>Có một vài công cụ phân tích dữ liệu khác mạnh về trực quan hóa dữ liệu. Tableau và PowerBI là các ứng dụng thân thiện với người dùng cho trực quan hóa dữ liệu. Chúng được biết đến với việc cung cấp các trực quan hóa tương tác, tinh vi hơn cho dữ liệu nhiều chiều. Chúng cũng cung cấp giao diện người dùng tương đối dễ dàng để biên soạn một bảng điều khiển phân tích. Cả hai đều cho phép người dùng chạy một phân tích dữ liệu đơn giản trước khi trực quan hóa kết quả, tương tự như Excel.</p>
+<p>Nhìn chung, trực quan hóa dữ liệu nhằm làm cho dữ liệu phức tạp dễ hiểu và dễ sử dụng hơn. Các công cụ và công nghệ được mô tả trong mục này cung cấp nhiều cách để tạo ra các trực quan hóa dễ tiếp cận nhất. Hãy tham khảo Trực quan hóa dữ liệu để thảo luận sâu hơn về các loại trực quan hóa — biểu đồ, đồ thị, biểu đồ hộp, biểu đồ tần suất, v.v. — có thể được tạo ra để giúp tìm ý nghĩa trong dữ liệu.</p>
+<h3>Khám phá thêm</h3>
+<h4>Tiêu chuẩn nghề nghiệp đang phát triển</h4>
+<p>Khoa học dữ liệu là một lĩnh vực thay đổi hằng ngày; sự ra đời của trí tuệ nhân tạo (AI) đã tăng tốc độ này. Các thách thức công nghệ, xã hội và đạo đức với AI được thảo luận trong Xử lý ngôn ngữ tự nhiên, và các vấn đề đạo đức liên quan đến toàn bộ quy trình khoa học dữ liệu, bao gồm việc sử dụng học máy và trí tuệ nhân tạo, được trình bày trong Đạo đức trong toàn bộ chu trình khoa học dữ liệu. Nhiều tổ chức nghề nghiệp khoa học dữ liệu khác nhau đang làm việc để định nghĩa và cập nhật các tiêu chuẩn quy trình và đạo đức một cách liên tục. Các tham khảo hữu ích có thể bao gồm những tổ chức sau:</p>
+<ul><li>Sáng kiến Tiêu chuẩn Phân tích và Khoa học Dữ liệu (IADSS)</li><li>Hiệp hội Khoa học Dữ liệu (DSA)</li><li>Hiệp hội các Nhà khoa học Dữ liệu (ADaSci)</li></ul>
+</div>
+<div>
+<h2>1.5 Khoa học dữ liệu với Python</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể</p>
+<ul><li>1.5.1 Tải dữ liệu vào Python.</li><li>1.5.2 Thực hiện phân tích dữ liệu cơ bản bằng Python.</li><li>1.5.3 Sử dụng các nguyên tắc trực quan hóa để vẽ đồ thị dữ liệu bằng Python.</li></ul>
+<p>Nhiều công cụ có sẵn để viết và thực thi chương trình Python. Jupyter Notebook là một công cụ tiện lợi và thân thiện với người dùng. Mục tiếp theo giải thích cách thiết lập môi trường Jupyter Notebook bằng Google Colaboratory (Colab) rồi cung cấp kiến thức cơ bản về hai thư viện Python nguồn mở tên là Pandas và Matplotlib. Những thư viện này lần lượt chuyên về phân tích dữ liệu và trực quan hóa dữ liệu.</p>
+<h3>Khám phá thêm</h3>
+<h4>Lập trình Python</h4>
+<p>Trong thảo luận bên dưới, chúng tôi giả định bạn quen thuộc với cú pháp Python cơ bản và biết cách viết một chương trình đơn giản bằng Python. Nếu bạn cần ôn lại kiến thức cơ bản, vui lòng tham khảo Das, U., Lawson, A., Mayfield, C., &amp; Norouzi, N. (2024). Introduction to Python Programming. OpenStax. https://openstax.org/books/introduction-python-programming/pages/1-introduction.</p>
+<h3>Jupyter Notebook trên Google Colaboratory</h3>
+<p>Jupyter Notebook là một môi trường dựa trên web cho phép bạn chạy một chương trình Python tương tác hơn, sử dụng mã lập trình, phương trình toán, trực quan hóa và văn bản thuần. Có nhiều ứng dụng web hoặc phần mềm bạn có thể dùng để soạn một Jupyter Notebook, nhưng trong sách giáo khoa này chúng ta sẽ dùng ứng dụng miễn phí của Google tên là Google Colaboratory (Colab), thường viết tắt là Colab. Đây là một nền tảng dựa trên đám mây, nghĩa là bạn có thể mở, soạn, chạy và lưu một Jupyter Notebook trên Google Drive của mình.</p>
+<p>Thiết lập Colab rất đơn giản. Trên Google Drive của bạn, nhấp New &gt; More. Nếu Google Drive của bạn đã cài đặt Colab trước đó, bạn sẽ thấy Colaboratory dưới More. Nếu không, nhấp “Connect more apps” và cài đặt Colab bằng cách tìm “Colaboratory” trên cửa hàng ứng dụng (Hình 1.15). Để biết thêm thông tin, hãy xem đoạn hoạt họa Hệ sinh thái Google Colaboratory.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/840da4a58b647ff94717da46ad120c6a7dcb839f" alt="A screenshot of the Google Drive icon with an add new button. Below is the Google Workspace Marketplace menu with a magnifying glass and Colaboratory highlighted." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.15 Cài đặt Google Colaboratory (Colab)</figcaption></figure>
+<p>Bây giờ nhấp New &gt; More &gt; Google Laboratory. Một Jupyter Notebook mới, trống sẽ hiện ra như trong Hình 1.16.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f6817cefe2503cc42aac71b22f93b4158f98a622" alt="A screenshot of an empty Jupyter Notebook within Google Colaboratory. The notebook is named Untitled.jpynb." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.16 Sổ tay Google Colaboratory</figcaption></figure>
+<p>Vùng xám có nút phát được gọi là một ô (cell). Một ô là một khối nơi bạn có thể gõ mã hoặc văn bản thuần. Lưu ý rằng có hai nút ở trên cùng của ô đầu tiên — “+ Code” và “+ Text”. Hai nút này lần lượt thêm một ô mã hoặc ô văn bản. Một ô mã dành cho mã bạn muốn chạy; một ô văn bản để thêm bất kỳ mô tả hoặc ghi chú văn bản nào.</p>
+<p>Hãy chạy một chương trình Python trên Colab. Gõ mã sau đây vào một ô mã.</p>
+<h3>Mã Python</h3>
+<pre>      print (&quot;hello world!&quot;)
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>hello world!</pre>
+<p>Bạn có thể viết một chương trình Python qua nhiều ô và đặt các ô văn bản ở giữa. Colab sẽ xem mọi ô mã là một phần của một chương trình duy nhất, chạy từ trên xuống dưới của Jupyter Notebook hiện tại. Ví dụ, hai ô mã bên dưới chạy như thể đó là một chương trình duy nhất.</p>
+<p>Khi chạy từng ô một từ trên xuống, chúng ta thấy các đầu ra sau đây dưới mỗi ô.</p>
+<h3>Mã Python</h3>
+<pre>      
+      a = 1
+      print (&quot;The a value in the first cell:&quot;, a)
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>The a value in the first cell: 1</pre>
+<h3>Mã Python</h3>
+<pre>      b = 3
+      print (&quot;a in the second cell:&quot;, a)
+      print (&quot;b in the second cell:&quot;, b)
+      a + b</pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>a in the second cell: 1b in the second cell: 34</pre>
+<h3>Cú pháp Python truyền thống so với Jupyter Notebook</h3>
+<p>Trong khi cú pháp Python truyền thống yêu cầu cú pháp print() để in thứ gì đó ra bảng điều khiển chương trình, Jupyter Notebook không yêu cầu print(). Trên Jupyter Notebook, dòng a+b thay vì print(a+b) cũng in giá trị của a+b làm đầu ra. Nhưng hãy nhớ rằng nếu có nhiều dòng mã kích hoạt việc in một số giá trị, chỉ đầu ra từ dòng cuối cùng sẽ hiện ra.</p>
+<p>Bạn cũng có thể chạy nhiều ô hàng loạt. Nhấp Runtime trên menu, và bạn sẽ thấy có nhiều cách chạy nhiều ô cùng lúc (Hình 1.17). Hai cách thường dùng là “Run all” và “Run before”. “Run all” chạy mọi ô theo thứ tự từ trên xuống; “Run before” chạy mọi ô trước ô hiện được chọn.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/407573617fae2b5ac8403f164b5ad54a920d5756" alt="A screenshot of the Runtime menu in Google Colab with options to Run all, Run before, Run the focused cell, Run selection, and Run after with the keyboard shortcuts for each." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.17 Nhiều cách chạy ô trên Colab</figcaption></figure>
+<p>Một điều cần nhớ là việc có thể chia một chương trình dài thành nhiều khối và chạy từng khối một làm tăng khả năng lỗi người dùng. Hãy xem một mã đã sửa đổi từ ví dụ trước.</p>
+<h3>Mã Python</h3>
+<pre>      a = 1
+      print (&quot;the value in the first cell:&quot;, a)
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>the value in the first cell: 1</pre>
+<h3>Mã Python</h3>
+<pre>      b = 3
+      print (&quot;a in the second cell:&quot;, a)
+      print (&quot;b in the second cell:&quot;, b)
+      a + b
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>a in the second cell: 1b in the second cell: 34</pre>
+<h3>Mã Python</h3>
+<pre>      a = 2
+      a + b
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>5</pre>
+<p>Mã đã sửa đổi có một ô bổ sung ở cuối, cập nhật a từ 1 thành 2. Lưu ý rằng giờ đây a+b trả về 5 vì a đã được thay đổi thành 2. Bây giờ giả sử bạn cần chạy ô thứ hai vì lý do nào đó, vì vậy bạn chạy lại ô thứ hai.</p>
+<h3>Mã Python</h3>
+<pre>      a = 1
+      print (&quot;the a value in the first cell:&quot;, a)
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>the a value in the first cell: 1</pre>
+<h3>Mã Python</h3>
+<pre>      b = 3
+      print (&quot;a in the second cell:&quot;, a)
+      print (&quot;b in the second cell:&quot;, b)
+      a + b
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>a in the second cell: 2b in the second cell: 35</pre>
+<h3>Mã Python</h3>
+<pre>      a = 2
+      a + b
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>5</pre>
+<p>Giá trị của a đã thay đổi thành 2. Điều này ngụ ý thứ tự thực thi của mỗi ô là quan trọng! Nếu bạn đã chạy ô thứ ba trước ô thứ hai, giá trị của a sẽ có giá trị từ ô thứ ba mặc dù ô thứ ba nằm bên dưới ô thứ hai. Do đó, khuyến nghị sử dụng “Run all” hoặc “Run before” sau khi bạn thực hiện thay đổi trên nhiều ô mã. Theo cách này, mã của bạn được bảo đảm chạy tuần tự từ trên xuống.</p>
+<h3>Python Pandas</h3>
+<p>Một trong những điểm mạnh của Python là nó bao gồm nhiều thư viện miễn phí, nguồn mở. Thư viện là một tập hợp các phương thức đã được triển khai mà lập trình viên có thể tham chiếu, cho phép lập trình viên tránh xây dựng các hàm phổ biến từ đầu.</p>
+<p>Pandas là một thư viện Python chuyên về thao tác và phân tích dữ liệu, và nó rất thường được các nhà khoa học dữ liệu sử dụng. Nó cung cấp nhiều phương thức, cho phép các nhà khoa học dữ liệu nhanh chóng sử dụng chúng cho phân tích dữ liệu. Bạn sẽ học cách phân tích dữ liệu bằng Pandas trong suốt sách giáo khoa này.</p>
+<p>Colab đã cài đặt Pandas, vì vậy bạn chỉ cần nhập Pandas và bạn đã sẵn sàng sử dụng mọi phương thức trong Pandas. Lưu ý rằng quy ước là viết tắt pandas thành pd để khi bạn gọi một phương thức từ Pandas, bạn có thể làm vậy bằng cách dùng pd thay vì phải gõ Pandas mỗi lần. Nó mang lại một chút tiện lợi cho lập trình viên!</p>
+<h3>Mã Python</h3>
+<pre>      # import Pandas and assign an abbreviated identifier &quot;pd&quot;
+      import pandas as pd
+      </pre>
+<h3>Khám phá thêm</h3>
+<h4>Cài đặt Pandas trên máy tính của bạn</h4>
+<p>Nếu bạn muốn cài đặt Pandas trên máy tính của riêng mình, hãy tham khảo trang cài đặt của trang web Pandas.</p>
+<h4>Tải dữ liệu bằng Python Pandas</h4>
+<p>Bước đầu tiên cho phân tích dữ liệu là tải dữ liệu bạn quan tâm vào Notebook của bạn. Hãy tạo một thư mục trên Google Drive nơi bạn có thể giữ một tệp CSV cho tập dữ liệu và một Notebook cho phân tích dữ liệu. Tải xuống một tập dữ liệu công khai, ch1-movieprofit.csv, và lưu trữ nó trong một thư mục Google Drive. Sau đó mở một Notebook mới trong thư mục đó bằng cách vào thư mục đó và nhấp New &gt; More &gt; Google Colaboratory.</p>
+<p>Mở Notebook và cho phép nó truy cập các tệp trong Google Drive của bạn bằng cách làm theo các bước sau:</p>
+<p>Đầu tiên, nhấp biểu tượng Files trên thẻ bên (Hình 1.18).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/51b8e98358ac4ac21fedd319f063a0d5d50b366d" alt="A screenshot of the side tab of Google Colab showing the following icons: hamburger menu, magnifying glass, x in brackets, key, and folder. The folder icon is highlighted and the word &#xE2;&#x80;&#x9C;Files&#xE2;&#x80;&#x9D; has popped up." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.18 Thẻ bên của Colab</figcaption></figure>
+<p>Sau đó nhấp biểu tượng Mount Drive (Hình 1.19) và chọn “Connect to Google Drive” trên cửa sổ bật lên.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8042ccf15c5fe6665aa8ca35a5610386e1214f7d" alt="A screenshot of the Files popup menu on Google Colab. The menu includes four icons, and the Mount Drive icon is selected." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.19 Các tính năng dưới Files trên Colab</figcaption></figure>
+<p>Lưu ý rằng một ô mới đã được chèn vào Notebook do kết quả (Hình 1.20).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bc50214018baf7b538ee652dba96df12ee3918fb" alt="Code snippet in Google Colab displaying a Python command to mount Google Drive. The command imports the 'drive' module and uses the 'mount' function with the path '/content/drive'." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.20 Một ô được chèn để gắn Google Drive của bạn</figcaption></figure>
+<p>Kết nối Google Drive của bạn bằng cách chạy ô, và giờ đây tệp Notebook của bạn có thể truy cập mọi tệp dưới content/drive. Điều hướng các thư mục dưới drive để tìm tệp Notebook và ch1-movieprofit.csv của bạn. Sau đó nhấp “…” &gt; Copy Path (Hình 1.21).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6be622b370d2434949f562b8e1c179a8bf7fe63a" alt="A screenshot showing how to copy the path of a C S V file located in a Google Drive folder." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 1.21 Sao chép đường dẫn của một tệp CSV nằm trong thư mục Google Drive</figcaption></figure>
+<p>Bây giờ thay thế [Path] bằng đường dẫn đã sao chép trong mã bên dưới. Chạy mã và bạn sẽ thấy tập dữ liệu đã được tải dưới dạng bảng và lưu trữ dưới dạng biến Python data.</p>
+<h3>Mã Python</h3>
+<pre>        # import Pandas and assign an abbreviated identifier &quot;pd&quot;
+        import pandas as pd
+        
+        data = pd.read_csv(&quot;[Path]&quot;)
+        data
+       </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a8468a1bb994c9e0653596248eda9b1d0f76b39d" alt="A Python output table displaying movie data, including title, year, genre, rating, duration, US gross, worldwide gross, and votes. The table is sorted by worldwide gross in descending order." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Phương thức read_csv() trong Pandas tải một tệp CSV và lưu trữ nó dưới dạng DataFrame. DataFrame là một kiểu dữ liệu Pandas dùng để lưu trữ dữ liệu dạng bảng nhiều cột. Do đó, biến data giữ bảng trong ch1-movieprofit.csv dưới dạng DataFrame của Pandas.</p>
+<h3>DataFrame so với Series</h3>
+<p>Pandas định nghĩa hai kiểu dữ liệu cho dữ liệu dạng bảng — DataFrame và Series. Trong khi DataFrame được dùng cho dữ liệu dạng bảng nhiều cột, Series được dùng cho dữ liệu một cột. Nhiều phương thức trong Pandas hỗ trợ cả DataFrame và Series, nhưng một số chỉ dành cho một trong hai. Luôn tốt khi kiểm tra xem phương thức bạn đang dùng có hoạt động như bạn kỳ vọng hay không. Để biết thêm thông tin, hãy tham khảo tài liệu Pandas hoặc Das, U., Lawson, A., Mayfield, C., &amp; Norouzi, N. (2024). Introduction to Python Programming. OpenStax. https://openstax.org/books/introduction-python-programming/pages/1-introduction.</p>
+<h3>Ví dụ 1.9</h3>
+<h4>Bài toán</h4>
+<p>Bạn còn nhớ tập dữ liệu Iris chúng ta đã dùng trong Dữ liệu và tập dữ liệu không? Hãy tải tập dữ liệu ch1-iris.csv vào một chương trình Python bằng Pandas.</p>
+<h4>Lời giải</h4>
+<p>Mã sau đây tải ch1-iris.csv được lưu trữ trong Google Drive. Hãy bảo đảm thay thế đường dẫn bằng đường dẫn thực tế tới ch1-iris.csv trên Google Drive của bạn.</p>
+<h3>Mã Python</h3>
+<pre>        import pandas as pd 
+
+        data = pd.read_csv(&quot;[Path to ch1-iris.csv]&quot;) # Replace the path 
+        data
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/23a6a3c0527f42ab58dce4dcc292b8356ae0d848" alt="A Python output table displaying a portion of the Iris dataset. Columns include sepal length, sepal width, petal length, petal width, and species. Rows show data for individual Iris flowers." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h3>Khám phá thêm</h3>
+<h4>Tôi có thể tải một tệp được tải lên Google Drive của người khác và được chia sẻ với tôi không?</h4>
+<p>Có! Điều này hữu ích đặc biệt khi Google Drive của bạn hết dung lượng. Chỉ cần thêm lối tắt của tệp được chia sẻ vào drive của riêng bạn. Nhấp chuột phải &gt; Organize &gt; Add Shortcut sẽ cho phép bạn chọn nơi lưu trữ lối tắt. Khi xong, bạn có thể gọi pd.read_csv() bằng đường dẫn của lối tắt.</p>
+<h4>Tóm tắt dữ liệu bằng Python Pandas</h4>
+<p>Bạn có thể tính toán thống kê cơ bản cho dữ liệu khá nhanh bằng phương thức DataFrame.describe(). Thêm và chạy mã sau đây trong một ô mới. Nó gọi phương thức describe() trên data, DataFrame chúng ta đã định nghĩa trước đó với ch1-movieprofit.csv.</p>
+<h3>Mã Python</h3>
+<pre>      data = pd.read_csv(&quot;[Path to ch1-movieprofit.csv]&quot;)
+      data.describe()
+      </pre>
+<p>như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1255620a56f2d3ad0e5263dd05ef4e744b7484ac" alt="A Python output table displaying descriptive statistics for movie data, including count, mean, standard deviation, minimum, 25th percentile, median, 75th percentile, and maximum values for rating, duration, US gross, and worldwide gross in millions." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>describe() trả về một bảng mà các cột của nó là một tập con của các cột trong toàn bộ tập dữ liệu và các hàng của nó là các thống kê khác nhau. Các thống kê bao gồm số lượng giá trị duy nhất trong một cột (count), trung bình (mean), độ lệch chuẩn (std), giá trị nhỏ nhất và lớn nhất (min/max), và các tứ phân vị khác nhau (25%/50%/75%), mà bạn sẽ học trong Các đo lường biến thiên. Sử dụng biểu diễn này, bạn có thể tính toán các thống kê như vậy của các cột khác nhau một cách dễ dàng.</p>
+<h3>Ví dụ 1.10</h3>
+<h4>Bài toán</h4>
+<p>Tóm tắt tập dữ liệu IRIS bằng describe() của ch1-iris.csv bạn đã tải trong ví dụ trước.</p>
+<h4>Lời giải</h4>
+<p>Mã sau đây trong một ô mới trả về tóm tắt của tập dữ liệu.</p>
+<h3>Mã Python</h3>
+<pre>      data = pd.read_csv(&quot;[Path to ch1-iriscsv]&quot;)
+      data.describe()
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3eae6697bbdd782b283e7cf2b609212aa28abc1b" alt="A Python output table displaying descriptive statistics for four Iris flower measurements: sepal length, sepal width, petal length, and petal width, including count, mean, standard deviation, minimum, quartiles, and maximum values." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h4>Chọn dữ liệu bằng Python Pandas</h4>
+<p>DataFrame của Pandas cho phép lập trình viên sử dụng chính tên cột khi chọn một cột. Ví dụ, mã sau đây in mọi giá trị trong cột “US_Gross_Million” dưới dạng Series (hãy nhớ dữ liệu từ một cột duy nhất được lưu trữ trong kiểu Series trong Pandas).</p>
+<h3>Mã Python</h3>
+<pre>      data = pd.read_csv(&quot;[Path to ch1-movieprofit.csv]&quot;)
+      
+      data[&quot;US_Gross_Million&quot;]
+      </pre>
+<p>như thế này:</p>
+<pre>0   760.511   858.372   659.333   936.664   678.82    ... 961   77.22962  177.20963  102.31964  106.89965   75.47Name: US_Gross_Million, Length: 966, dtype: float64</pre>
+<p>DataFrame.iloc[] cho phép lựa chọn mạnh mẽ hơn — nó cho phép lập trình viên chọn theo cả cột và hàng, sử dụng chỉ số cột và hàng. Hãy xem một số ví dụ mã bên dưới.</p>
+<h3>Mã Python</h3>
+<pre>      data.iloc[:, 2] # select all values in the second column
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0   20091   20192   19973   20154   2018    ... 961  2010962  1982963  1993964  1999965  2017Name: Year, Length: 966, dtype: object</pre>
+<h3>Mã Python</h3>
+<pre>      data.iloc[2,:] # select all values in the third row
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>Unnamed: 0             3Title            TitanicYear              1997Genre             DramaRating              7.9Duration             194US_Gross_Million       659.33Worldwide_Gross_Million   2201.65Votes           1,162,142Name: 2, dtype: object</pre>
+<p>Để xác định một giá trị cụ thể trong cột “US_Gross_Million”, bạn có thể sử dụng một số chỉ số.</p>
+<h3>Mã Python</h3>
+<pre>      
+      print (data[&quot;US_Gross_Million&quot;][0]) # index 0 refers to the top row
+      print (data[&quot;US_Gross_Million&quot;][2]) # index 2 refers to the third row
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>760.51659.33</pre>
+<p>Bạn cũng có thể sử dụng DataFrame.iloc[] để chọn một nhóm ô cụ thể trên bảng. Mã ví dụ bên dưới cho thấy các cách sử dụng iloc[] khác nhau. Có nhiều cách sử dụng iloc[], nhưng chương này giới thiệu một vài cách phổ biến. Bạn sẽ học thêm kỹ thuật làm việc với dữ liệu trong suốt sách giáo khoa này.</p>
+<h3>Mã Python</h3>
+<pre>      
+      data.iloc[:, 1] # select all values in the second column (index 1)
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0                     Avatar1                Avengers: Endgame2                     Titanic3   Star Wars: Episode VII - The Force Awakens4             Avengers: Infinity War             ...          961                  The A-Team962                    Tootsie963              In the Line of Fire964                 Analyze This965            The Hitman&#x27;s BodyguardName: Title, Length: 966, dtype: object</pre>
+<h3>Mã Python</h3>
+<pre>      data.iloc[[1, 3], [2, 3]]  
+      # select the rows at index 1 and 3, the columns at index 2 and 3</pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a3e9cc88baeacb8b85bfcb1930eb2c0f2825b2bc" alt="A Python output table with two columns and two rows. The first column is labeled &#xE2;&#x80;&#x9C;Year,&#xE2;&#x80;&#x9D; and the second column is labeled &#xE2;&#x80;&#x9C;Genre.&#xE2;&#x80;&#x9D; The first row contains the values &#xE2;&#x80;&#x9C;2019&#xE2;&#x80;&#x9D; and &#xE2;&#x80;&#x9C;Action,&#xE2;&#x80;&#x9D; and the second row contains the values &#xE2;&#x80;&#x9C;2015&#xE2;&#x80;&#x9D; and &#xE2;&#x80;&#x9C;Action.&#xE2;&#x80;&#x9D; There are two icons to the right of the table, one that looks like a calendar and one that looks like a bar chart." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h3>Ví dụ 1.11</h3>
+<h4>Bài toán</h4>
+<p>Chọn một cột “sepal_width” của tập dữ liệu IRIS bằng tên cột.</p>
+<h4>Lời giải</h4>
+<p>Mã sau đây trong một ô mới trả về cột “sepal_width”.</p>
+<h3>Mã Python</h3>
+<pre>      data = pd.read_csv(&quot;[Path to ch1-iris.csv]&quot;)
+      
+      data[&quot;sepal_width&quot;]
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0   3.51   3.02   3.23   3.14   3.6   ... 145  3.0146  2.5147  3.0148  3.4149  3.0Name: sepal_width, Length: 150, dtype: float64</pre>
+<h3>Ví dụ 1.12</h3>
+<h4>Bài toán</h4>
+<p>Chọn một cột “petal_length” của tập dữ liệu IRIS bằng iloc[].</p>
+<h4>Lời giải</h4>
+<p>Mã sau đây trong một ô mới trả về cột “petal_length”.</p>
+<h3>Mã Python</h3>
+<pre>      data.iloc[:, 2]
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0   1.41   1.42   1.33   1.54   1.4   ... 145  5.2146  5.0147  5.2148  5.4149  5.1Name: petal_length, Length: 150, dtype: float64</pre>
+<h4>Tìm kiếm dữ liệu bằng Python Pandas</h4>
+<p>Để tìm kiếm một số bản ghi dữ liệu đáp ứng tiêu chí cụ thể (tức là lọc), bạn có thể sử dụng DataFrame.loc[] của Pandas. Khi bạn chỉ định tiêu chí lọc bên trong dấu ngoặc vuông, [], đầu ra trả về các hàng đã lọc trong DataFrame. Ví dụ, mã bên dưới lọc ra các hàng mà thể loại là hài. Lưu ý rằng đầu ra chỉ có 307 trong số toàn bộ 3.400 hàng. Bạn có thể tự kiểm tra đầu ra, và bạn sẽ thấy giá trị Genre của chúng đều là “Comedy.”</p>
+<h3>Mã Python</h3>
+<pre>      data = pd.read_csv(&quot;[Path to ch1-movieprofit.csv]&quot;)
+      
+      data.loc[data[&#x27;Genre&#x27;] == &#x27;Comedy&#x27;]
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7e73dbaddb282e189fd8536664f3c35db7de647b" alt="A Python output table displaying movie data, including title, year, genre, rating, duration, US gross, worldwide gross, and votes. The table is sorted by worldwide gross in descending order." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h3>Ví dụ 1.13</h3>
+<h4>Bài toán</h4>
+<p>Sử dụng DataFrame.loc[], tìm kiếm mọi mục thuộc loài Iris-virginica trong tập dữ liệu IRIS.</p>
+<h4>Lời giải</h4>
+<p>Mã sau đây trả về một DataFrame đã lọc mà loài của chúng là Iris-virginica. Mọi hàng như vậy hiện ra làm đầu ra.</p>
+<h3>Mã Python</h3>
+<pre>      data = pd.read_csv(&quot;[Path to ch1-iris.csv]&quot;)
+      
+      data.loc[data[&#x27;species&#x27;] == &#x27;Iris-virginica&#x27;]
+      </pre>
+<p>Hình kết quả sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7f097a3453baa1cdb6c0f78e5d7653335ebce9e7" alt="A Python output table displaying a portion of the Iris dataset, specifically Iris-virginica species. Columns include sepal length, sepal width, petal length, petal width, and species. Rows show data for individual Iris flowers." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<pre>      (Rows 109 through 149 not shown.)
+      </pre>
+<h3>Ví dụ 1.14</h3>
+<h4>Bài toán</h4>
+<p>Lần này, tìm kiếm mọi mục mà loài là Iris-virginica và chiều rộng lá đài rộng hơn 3,2.</p>
+<h4>Lời giải</h4>
+<p>Bạn có thể sử dụng một biểu thức Boolean — nói cách khác, một biểu thức đánh giá là True hoặc False — bên trong data.loc[].</p>
+<h3>Mã Python</h3>
+<pre>      data.loc[(data[&#x27;species&#x27;] == &#x27;Iris-virginica&#x27;) &amp; (data[&#x27;sepal_width&#x27;] &gt; 3.2)]
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0057760a1dd98571bb8230d6488067d267b4d17d" alt="A Python output table displaying a portion of the Iris dataset, specifically Iris-virginica species. Columns include sepal length, sepal width, petal length, petal width, and species. Rows show data for individual Iris flowers." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<h3>Trực quan hóa dữ liệu bằng Python Matplotlib</h3>
+<p>Có nhiều cách vẽ đồ thị dữ liệu trong Python. Cách phổ biến và thẳng thắn nhất là nhập một thư viện khác, Matplotlib, chuyên về trực quan hóa dữ liệu. Matplotlib là một thư viện khổng lồ, và để vẽ đồ thị bạn chỉ cần nhập một mô-đun con tên là pyplot.</p>
+<p>Gõ câu lệnh nhập sau đây trong một ô mới. Lưu ý quy ước là ký hiệu matplotlib.pyplot bằng plt, tương tự như ký hiệu Pandas bằng pd.</p>
+<h3>Mã Python</h3>
+<pre>      import matplotlib.pyplot as plt
+      </pre>
+<p>Matplotlib cung cấp một phương thức cho mỗi loại đồ thị, và bạn sẽ học các phương thức Matplotlib cho mọi loại thường dùng trong suốt sách giáo khoa này. Tuy nhiên, trong chương này, hãy xem ngắn gọn cách vẽ một đồ thị bằng Matplotlib nói chung.</p>
+<p>Giả sử bạn muốn vẽ một biểu đồ phân tán giữa “US_Gross_Million” và “Worldwide_Gross_Million” của tập dữ liệu lợi nhuận phim (ch1-movieprofit.csv). Bạn sẽ điều tra biểu đồ phân tán chi tiết hơn trong Tương quan và phân tích hồi quy tuyến tính. Mã ví dụ bên dưới vẽ một biểu đồ phân tán như vậy bằng phương thức scatter(). scatter() lấy hai cột bạn quan tâm — data[&quot;US_Gross_Million&quot;] và data[&quot;Worldwide_Gross_Million&quot;] — làm đầu vào và lần lượt gán chúng cho trục x và trục y.</p>
+<h3>Mã Python</h3>
+<pre>      data = pd.read_csv(&quot;[Path to ch1-movieprofit.csv]&quot;)
+      
+      # draw a scatterplot using matplotlib’s scatter()
+      plt.scatter(data[&quot;US_Gross_Million&quot;], data[&quot;Worldwide_Gross_Million&quot;])
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/af43229ff8832a6c3a6a75ff9bb209536f642bd3" alt="An unlabeled scatter plot. The X axis ranges from 0 to 1,000. The Y axis ranges from 0 to 3,000. Data points are clustered toward the lower left corner, with a general upward trend indicating that a higher value on the X axis tends to correlate with a higher value on the Y axis." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Lưu ý rằng nó đơn giản có một tập hợp các chấm trên một mặt phẳng trắng. Bản thân đồ thị không cho thấy mỗi trục đại diện cho điều gì, đồ thị này về điều gì, v.v. Không có chúng, khó nắm bắt đồ thị cho thấy điều gì. Bạn có thể thiết lập những điều này bằng mã sau đây. Đồ thị kết quả bên dưới cho thấy có tương quan dương giữa doanh thu nội địa và doanh thu toàn cầu.</p>
+<h3>Mã Python</h3>
+<pre>      # draw a scatterplot
+      plt.scatter(data[&quot;US_Gross_Million&quot;], data[&quot;Worldwide_Gross_Million&quot;])
+      
+      # set the title
+      plt.title(&quot;Domestic vs. Worldwide Gross&quot;)
+      
+      # set the x-axis label
+      plt.xlabel(&quot;Domestic&quot;)
+      
+      # set the y-axis label
+      plt.ylabel(&quot;Worldwide&quot;)
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2331f4677ad21601222e74e1d9fa8bcee9a7c706" alt="A scatter plot comparing the domestic gross versus worldwide gross of movies. The x-axis represents domestic gross and ranges from 0 to 1,000, and the y-axis represents worldwide gross and ranges from 0 to 3,000. Each data point is a blue dot representing a movie. The plot shows a general positive correlation between domestic and worldwide gross, indicating that movies with higher domestic gross tend to also have higher worldwide gross.  Data points are clustered toward the lower left corner, with a general upward trend." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Bạn cũng có thể thay đổi phạm vi con số dọc theo trục x và trục y bằng plt.xlim() và plt.ylim(). Thêm hai dòng mã sau đây vào ô trong ví dụ mã Python trước, ô vẽ biểu đồ phân tán.</p>
+<h3>Mã Python</h3>
+<pre>      # draw a scatterplot
+      plt.scatter(data[&quot;US_Gross_Million&quot;], data[&quot;Worldwide_Gross_Million&quot;])
+      
+      # set the title
+      plt.title(&quot;Domestic vs. Worldwide Gross&quot;)
+      
+      # set the x-axis label
+      plt.xlabel(&quot;Domestic&quot;)
+      
+      # set the y-axis label
+      plt.ylabel(&quot;Worldwide&quot;)
+      
+      # set the range of values of the x- and y-axes
+      plt.xlim(1*10**2, 3*10**2) # x axis: 100 to 300
+      plt.ylim(1*10**2, 1*10**3) # y axis: 100 to 1,000
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e3f147168046c281cd7bcc338b40cdf3eeb448e9" alt="A scatter plot comparing the domestic gross versus worldwide gross of movies. The x-axis represents domestic gross and ranges from 100 to 300, and the y-axis represents worldwide gross and ranges from 100 to 1,000. Each data point is a blue dot representing a movie. The plot shows a general positive correlation between domestic and worldwide gross, indicating that movies with higher domestic gross tend to also have higher worldwide gross.  Data points are clustered toward the lower left corner, with a general upward trend." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Đồ thị kết quả với các dòng mã bổ sung có phạm vi giá trị hẹp hơn dọc theo trục x và trục y.</p>
+<h3>Ví dụ 1.15</h3>
+<h4>Bài toán</h4>
+<p>Sử dụng tập dữ liệu iris, vẽ một biểu đồ phân tán giữa chiều dài cánh hoa và chiều cao của Setosa Iris. Thiết lập tiêu đề, nhãn trục x và nhãn trục y đúng cách nữa.</p>
+<h4>Lời giải</h4>
+<h3>Mã Python</h3>
+<pre>      import matplotlib.pyplot as plt 
+      
+      data = pd.read_csv(&quot;[Path to ch1-iris.csv]&quot;)
+      
+      # select the rows whose species are Setosa Iris
+      setosa = data.loc[(data[&#x27;species&#x27;] == &#x27;Iris-setosa&#x27;)]
+      
+      # draw a scatterplot
+      plt.scatter(setosa[&quot;petal_length&quot;], setosa[&quot;petal_width&quot;])
+      
+      # set the title
+      plt.title(&quot;Petal Length vs. Petal Width of Setosa Iris&quot;)
+      
+      # set the x-axis label
+      plt.xlabel(&quot;Petal Length&quot;)
+      
+      # set the y-axis label
+      plt.ylabel(&quot;Petal Width&quot;)
+      </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/282e46fae909991decc07c20a34101d3aa4d4953" alt="A scatter plot showing the relationship between petal length and petal width of setosa iris flowers. The x-axis represents petal length, and the y-axis represents petal width. Each data point is represented by a blue dot. Data points are clustered within specific ranges of petal length and width, with some overlap between clusters." loading="lazy" style="max-width:100%;height:auto"/></figure>
+<p>Tập dữ liệu</p>
+<p>Lưu ý: Các tập dữ liệu chính được tham chiếu trong mã chương cũng có thể được tải xuống tại đây.</p>
+</div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/principles-data-science/">English</a></nav></body></html>

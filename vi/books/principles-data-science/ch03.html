@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên Lý Khoa Học Dữ Liệu — Chương 3 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nguyên Lý Khoa Học Dữ Liệu — Chương 3</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/principles-data-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 3</h2><p>pds-ch03-3-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1kK5u4SnA8YrnM6ii8HytRXEy2IDwy_0q"></audio><p>pds-ch03-3-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1NfH7H8IoPgJTx3WvrwTbcFUWOa7oDgi4"></audio><p>pds-ch03-3-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ShZ3VumwrY1rn4Bcs1J1T7eDfzlBU8Kt"></audio><p>pds-ch03-3-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1s1d5mtk_h_TG-0aUYYRipS4c-p9VJ-DG"></audio><p>pds-ch03-3-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1XfIdMpdQQTRDN-G4xltAZ5isTlruT0V1"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b4ef83448457e2d19f3e2dfe5d3680fe386b14dc" alt="Traders review screen displays with stock market data." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.1 Thống kê và khoa học dữ liệu đóng vai trò đáng kể trong phân tích thị trường chứng khoán, cung cấp hiểu biết về xu hướng thị trường và đánh giá rủi ro cho việc ra quyết định tài chính tốt hơn. (ghi công: bản chỉnh sửa từ tác phẩm “That was supposed to be going up, wasn&#x27;t it?” của Rafael Matsunaga/Flickr, CC BY 2.0)</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>3.1 Các đo lường trung tâm</li><li>3.2 Các đo lường biến thiên</li><li>3.3 Các đo lường vị trí</li><li>3.4 Lý thuyết xác suất</li><li>3.5 Phân phối xác suất rời rạc và liên tục</li></ul>
+<h2>Giới thiệu</h2>
+<p>Phân tích thống kê là khoa học thu thập, tổ chức và diễn giải dữ liệu để đưa ra quyết định. Phân tích thống kê nằm ở cốt lõi của khoa học dữ liệu, với các ứng dụng dao động từ phân tích người tiêu dùng (ví dụ điểm tín dụng, lập kế hoạch nghỉ hưu và bảo hiểm) đến các mối quan tâm của chính phủ và kinh doanh (ví dụ dự đoán tỷ lệ lạm phát) đến phân tích y tế và kỹ thuật.</p>
+<p>Phân tích thống kê là một khía cạnh thiết yếu của khoa học dữ liệu, bao gồm việc thu thập, tổ chức và diễn giải dữ liệu một cách có hệ thống cho việc ra quyết định. Nó đóng vai trò nền tảng cho nhiều ứng dụng khác nhau trong phân tích người tiêu dùng như chấm điểm tín dụng, lập kế hoạch nghỉ hưu và bảo hiểm cũng như trong các quy trình ra quyết định của chính phủ và kinh doanh như dự đoán tỷ lệ lạm phát và chiến lược tiếp thị. Là một người tiêu dùng, phân tích thống kê đóng vai trò đáng kể trong nhiều quy trình ra quyết định khác nhau. Ví dụ, khi cân nhắc một quyết định tài chính lớn như mua nhà, xác suất biến động lãi suất và tác động của chúng lên tài trợ thế chấp phải được tính đến.</p>
+<p>Một phần của phân tích thống kê bao gồm thống kê mô tả, đề cập đến việc thu thập, tổ chức, tóm tắt và trình bày dữ liệu bằng nhiều đồ thị và hiển thị khác nhau. Khi dữ liệu đã được thu thập và tóm tắt bằng các phương pháp thống kê mô tả, bước tiếp theo là phân tích dữ liệu bằng nhiều công cụ xác suất và phân phối xác suất khác nhau để đi đến kết luận về tập dữ liệu và hình thành dự đoán sẽ hữu ích cho mục đích lập kế hoạch và ước lượng.</p>
+<p>Thống kê mô tả bao gồm các đo lường trung tâm và phân tán của dữ liệu, các đo lường vị trí, và tạo ra nhiều hiển thị đồ họa khác nhau. Ví dụ, một quản trị viên nhân sự có thể quan tâm đến việc tạo ra một số đo lường thống kê cho phân phối lương tại một công ty nhất định. Điều này có thể bao gồm tính lương trung bình, lương trung vị và độ lệch chuẩn, trong số những thứ khác. Quản trị viên có thể muốn trình bày dữ liệu cho các nhân viên khác, vì vậy tạo ra nhiều hiển thị đồ họa khác nhau như biểu đồ tần suất, biểu đồ hộp và biểu đồ phân tán cũng có thể phù hợp.</p>
+<p>Quản trị viên nhân sự cũng có thể muốn rút ra ước lượng và dự đoán về lương trung bình trong công ty năm năm trong tương lai, tính đến tác động lạm phát, hoặc họ có thể muốn tạo một mô hình để dự đoán lương của một nhân viên riêng lẻ dựa trên số năm kinh nghiệm của nhân viên trong lĩnh vực.</p>
+<p>Những phân tích như vậy dựa trên các phương pháp và kỹ thuật thống kê chúng ta sẽ thảo luận trong chương này, xây dựng trên phần giới thiệu về phân tích thống kê được trình bày trong Dữ liệu và khoa học dữ liệu là gì? và Thu thập và chuẩn bị dữ liệu. Phân tích thống kê sử dụng nhiều công cụ công nghệ khác nhau để tự động hóa tính toán thống kê và tạo hiển thị đồ họa. Chương này cũng sẽ trình diễn việc sử dụng Python để tạo kết quả và đồ thị. Tài liệu bổ sung ở cuối sách này sẽ cho thấy điều tương tự bằng Excel (Phụ lục A) và R (Phụ lục B).</p>
+<p>Trong chương này, bạn cũng sẽ nghiên cứu các khái niệm xác suất và phân phối xác suất. Lý thuyết xác suất giúp chúng ta xử lý việc định lượng sự không chắc chắn, điều luôn vốn có trong dữ liệu thế giới thực. Chúng ta sẽ thấy rằng trong các tập dữ liệu thế giới thực, chúng ta thường phải xử lý nhiễu và tính ngẫu nhiên sẽ được phân tích bằng các phân tích thống kê.</p>
+<p>Phân tích xác suất cung cấp các công cụ để mô hình hóa, hiểu và định lượng sự không chắc chắn, cho phép nhà khoa học dữ liệu đưa ra quyết định sáng suốt từ dữ liệu. Lý thuyết xác suất cũng tạo nền tảng cho các loại phân tích khác nhau, chẳng hạn khoảng tin cậy và kiểm định giả thuyết, sẽ được thảo luận thêm trong Thống kê suy luận và phân tích hồi quy. Những phương pháp như vậy dựa vào mô hình xác suất để đưa ra dự đoán và phát hiện các mẫu. Ngoài ra, học máy (được thảo luận trong Chuỗi thời gian và dự báo) sử dụng mô hình xác suất để giúp biểu diễn sự không chắc chắn và đưa ra dự đoán dựa trên dữ liệu đã thu thập. Phân tích xác suất giúp nhà khoa học dữ liệu chọn mô hình dữ liệu, diễn giải kết quả và đánh giá độ tin cậy của những kết luận này. Để xem xét chi tiết hơn các khái niệm thống kê, vui lòng tham khảo Introductory Statistics 2e.</p>
+</div>
+<div>
+<h2>3.1 Các đo lường trung tâm</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>3.1.1 Định nghĩa và tính trung bình, trung bình cắt bỏ, trung vị và yếu vị cho một tập dữ liệu.</li><li>3.1.2 Xác định tác động của giá trị ngoại lệ lên trung bình và trung vị.</li><li>3.1.3 Sử dụng Python để tính các đo lường trung tâm cho một tập dữ liệu.</li></ul>
+<p>Các đo lường trung tâm là những đo lường thống kê cung cấp một biểu diễn trung tâm, hoặc điển hình, của một tập dữ liệu. Những đo lường này có thể giúp chỉ ra nơi phần lớn dữ liệu tập trung và thường được gọi là xu hướng trung tâm của dữ liệu. Các đo lường trung tâm của một tập dữ liệu được dùng rộng rãi nhất là trung bình (mean), trung vị và yếu vị.</p>
+<h3>Trung bình và trung bình cắt bỏ</h3>
+<p>Trung bình, hay mean, (đôi khi được gọi là trung bình số học) là đo lường trung tâm của một tập dữ liệu được dùng phổ biến nhất. Đôi khi trung bình có thể bị lệch bởi sự hiện diện của giá trị ngoại lệ, hoặc các giá trị dữ liệu khác biệt đáng kể so với phần còn lại của tập dữ liệu. Trong những trường hợp này, trung bình cắt bỏ thường được dùng để cung cấp một đo lường đại diện hơn cho trung tâm của tập dữ liệu, như chúng ta sẽ thảo luận trong mục tiếp theo.</p>
+<h4>Trung bình</h4>
+<p>Để tính trung bình, cộng các giá trị của mọi mục trong một tập dữ liệu và chia cho số lượng mục. Ví dụ, nếu điểm của ba kỳ thi gần nhất của bạn là 87, 92 và 73, thì điểm trung bình sẽ là (87 + 92 + 73) / 3 = 84. Nếu bạn có một số lượng lớn giá trị dữ liệu, bạn sẽ tiến hành theo cách tương tự. Ví dụ, để tính giá trị trung bình của 50 điểm thi, cộng 50 điểm lại với nhau và chia cho 50. Nếu 50 điểm cộng lại thành 4.050, ví dụ, điểm trung bình là 4050 / 50, hoặc 81.</p>
+<p>Trong các ứng dụng khoa học dữ liệu, bạn sẽ gặp hai loại tập dữ liệu: dữ liệu mẫu và dữ liệu quần thể. Dữ liệu quần thể đại diện cho mọi kết quả hoặc đo lường quan tâm. Dữ liệu mẫu đại diện cho kết quả hoặc đo lường thu thập từ một tập con, hoặc một phần, của quần thể quan tâm. Tất nhiên trong nhiều ứng dụng, thu thập dữ liệu từ toàn bộ quần thể là không thực tế hoặc không khả thi, và vì vậy chúng ta thường dựa vào dữ liệu mẫu.</p>
+<p>Ký hiệu x̄ được dùng để chỉ trung bình mẫu, trong đó trung bình được tính dựa trên dữ liệu lấy từ một mẫu. Ký hiệu Σx được dùng để biểu thị tổng các giá trị dữ liệu, và n được dùng để chỉ số lượng giá trị dữ liệu trong mẫu, còn được gọi là kích thước mẫu.</p>
+<p>Trung bình mẫu có thể được tính bằng công thức sau: x̄ = Σx / n.</p>
+<p>Ký hiệu μ được dùng để chỉ trung bình quần thể, trong đó trung bình được tính dựa trên dữ liệu lấy từ toàn bộ quần thể, và N được dùng để chỉ số lượng giá trị dữ liệu trong quần thể, còn được gọi là kích thước quần thể. Trung bình quần thể có thể được tính bằng công thức sau: μ = Σx / N.</p>
+<p>Trung bình cũng có thể được xác định bằng phân phối tần suất của nó. Đối với mỗi giá trị dữ liệu duy nhất trong tập dữ liệu, phân phối tần suất cho số lần, hoặc tần suất, giá trị duy nhất này xuất hiện trong tập dữ liệu. Trong loại tình huống này, trung bình có thể được tính bằng cách nhân mỗi giá trị phân biệt với tần suất của nó, cộng các giá trị này, rồi chia tổng này cho tổng số giá trị dữ liệu. Đây là công thức tương ứng cho trung bình mẫu sử dụng phân phối tần suất: x̄ = Σ(f · x) / Σf, trong đó f là tần suất của mỗi giá trị x.</p>
+<p>Khi mọi giá trị trong tập dữ liệu đều duy nhất, điều này rút gọn thành công thức trước đã cho cho trung bình mẫu.</p>
+<h3>Ví dụ 3.1</h3>
+<h4>Bài toán</h4>
+<p>Trong một thử nghiệm lâm sàng, một mẫu được lấy từ 10 bệnh nhân và nhịp mạch được đo bằng nhịp mỗi phút:</p>
+<p>68, 92, 76, 51, 65, 83, 94, 72, 88, 59</p>
+<p>Tính nhịp mạch trung bình cho mẫu này.</p>
+<h4>Lời giải</h4>
+<p>Cộng 10 giá trị dữ liệu, và tổng là 748. Chia tổng này cho số lượng giá trị dữ liệu, là 10. Kết quả là: x̄ = 748 / 10 = 74,8 nhịp mỗi phút.</p>
+<h3>Ví dụ 3.2</h3>
+<h4>Bài toán</h4>
+<p>Một giáo sư đại học ghi lại tuổi của 25 sinh viên trong một lớp khoa học dữ liệu như thể hiện:</p>
+<table><tr><td>Tuổi sinh viên</td><td>Số lượng sinh viên (Tần suất)</td></tr><tr><td>19</td><td>3</td></tr><tr><td>20</td><td>4</td></tr><tr><td>21</td><td>8</td></tr><tr><td>22</td><td>6</td></tr><tr><td>23</td><td>2</td></tr><tr><td>27</td><td>1</td></tr><tr><td>31</td><td>1</td></tr><tr><td>Tổng</td><td>25</td></tr></table>
+<p>Tính tuổi trung bình cho mẫu sinh viên này.</p>
+<h4>Lời giải</h4>
+<p>Thay thế các giá trị từ bảng vào công thức sau: x̄ = Σ(f · x) / Σf = (19·3 + 20·4 + 21·8 + 22·6 + 23·2 + 27·1 + 31·1) / 25 = 546 / 25 = 21,84 tuổi.</p>
+<h4>Trung bình cắt bỏ</h4>
+<p>Một trung bình cắt bỏ giúp giảm thiểu tác động của giá trị ngoại lệ, là các giá trị dữ liệu khác biệt đáng kể so với hầu hết các giá trị dữ liệu khác trong tập dữ liệu. Trong tập dữ liệu đã cho trong Ví dụ 3.1, một nhịp mạch 35 hoặc 120 sẽ được xem là giá trị dữ liệu ngoại lệ vì những nhịp mạch này khác biệt đáng kể so với phần còn lại của các giá trị trong Ví dụ 3.1. Chúng ta sẽ thấy có một phương pháp hình thức để xác định giá trị ngoại lệ, và thực tế có một số phương pháp để xác định giá trị ngoại lệ trong một tập dữ liệu.</p>
+<p>Sự hiện diện của các giá trị dữ liệu ngoại lệ có xu hướng làm lệch trung bình một cách không tương xứng và tạo ra một kết quả có khả năng gây hiểu lầm cho trung bình.</p>
+<p>Để tính trung bình cắt bỏ cho một tập dữ liệu, trước tiên sắp xếp dữ liệu theo thứ tự tăng dần (từ nhỏ nhất đến lớn nhất). Sau đó quyết định một tỷ lệ phần trăm nhất định các giá trị dữ liệu sẽ bị xóa khỏi đầu dưới và đầu trên của tập dữ liệu. Điều này có thể đại diện cho mức độ giá trị ngoại lệ trong tập dữ liệu; tỷ lệ phần trăm trung bình cắt bỏ 10% và 20% là phổ biến. Sau đó xóa tỷ lệ phần trăm đã chỉ định các giá trị dữ liệu khỏi cả đầu dưới và đầu trên của tập dữ liệu. Sau đó tìm trung bình cho các giá trị dữ liệu còn lại chưa bị xóa.</p>
+<p>Làm ví dụ, để tính một trung bình cắt bỏ 10%, trước tiên sắp xếp các giá trị dữ liệu từ nhỏ nhất đến lớn nhất. Sau đó xóa 10% dưới của các giá trị dữ liệu và xóa 10% trên của các giá trị dữ liệu. Sau đó tính trung bình cho tập dữ liệu kết quả. Bất kỳ giá trị ngoại lệ nào sẽ có xu hướng bị xóa như một phần của tính toán trung bình cắt bỏ, và do đó trung bình cắt bỏ sau đó sẽ là một đo lường đại diện hơn cho trung tâm của dữ liệu đối với các tập dữ liệu chứa giá trị ngoại lệ.</p>
+<h3>Ví dụ 3.3</h3>
+<h4>Bài toán</h4>
+<p>Một đại lý bất động sản thu thập dữ liệu về một mẫu nhà đã bán gần đây trong một khu phố nhất định, và dữ liệu được thể hiện trong tập dữ liệu sau:</p>
+<p>397900, 452600, 507400, 488300, 623400, 573200, 1689300, 403890, 612300, 599000, 2345800, 499000, 525000, 675000, 385000</p>
+<ul><li>Tính trung bình của tập dữ liệu.</li><li>Tính một tỷ lệ trung bình cắt bỏ 20% cho tập dữ liệu.</li></ul>
+<h4>Lời giải</h4>
+<ul><li>Đối với trung bình, cộng 15 giá trị dữ liệu, và tổng là 10.777.090. Chia tổng này cho số lượng giá trị dữ liệu, là 15. Kết quả là: x̄ = Σx / n = 10.777.090 / 15 = 718.472,70.</li><li>Đối với trung bình cắt bỏ, trước tiên sắp xếp dữ liệu từ nhỏ nhất đến lớn nhất. Tập dữ liệu đã sắp xếp là: 385000, 397900, 403890, 452600, 488300, 499000, 507400, 525000, 573200, 599000, 612300, 623400, 675000, 1689300, 2345800. Hai mươi phần trăm của 15 giá trị dữ liệu là 3, và điều này cho thấy 3 giá trị dữ liệu sẽ bị xóa khỏi mỗi đầu dưới và đầu trên của tập dữ liệu. 9 giá trị dữ liệu chưa bị xóa kết quả là: 452600, 488300, 499000, 507400, 525000, 573200, 599000, 612300, 623400. Sau đó tìm trung bình cho các giá trị dữ liệu còn lại. Tổng của 9 giá trị dữ liệu này là 4.880.200. Chia tổng này cho số lượng giá trị dữ liệu (9). Kết quả là: x̄ = Σx / n = 4.880.200 / 9 = 542.244,40.</li></ul>
+<p>Lưu ý trung bình được tính trong Phần (a) lớn hơn đáng kể so với trung bình cắt bỏ được tính trong Phần (b). Lý do là sự hiện diện của một số giá nhà ngoại lệ lớn. Khi những giá trị dữ liệu ngoại lệ này bị loại bỏ bởi tính toán trung bình cắt bỏ, trung bình cắt bỏ kết quả đại diện hơn cho giá nhà điển hình trong khu phố này so với trung bình.</p>
+<h3>Trung vị</h3>
+<p>Trung vị cung cấp một đo lường xu hướng trung tâm khác cho một tập dữ liệu. Trung vị nói chung là một đo lường xu hướng trung tâm tốt hơn khi có giá trị ngoại lệ (giá trị cực đoan) trong tập dữ liệu. Vì trung vị tập trung vào giá trị giữa của tập dữ liệu đã sắp xếp, trung vị được ưa thích khi giá trị ngoại lệ hiện diện vì trung vị không bị ảnh hưởng bởi các giá trị số của giá trị ngoại lệ.</p>
+<p>Để xác định trung vị của một tập dữ liệu, trước tiên sắp xếp dữ liệu từ nhỏ nhất đến lớn nhất, rồi tìm giá trị giữa trong tập dữ liệu đã sắp xếp. Ví dụ, để tìm giá trị trung vị của 50 điểm thi, tìm điểm chia dữ liệu thành hai phần bằng nhau. Điểm thi của 25 học sinh sẽ ở dưới trung vị, và 25 học sinh sẽ có điểm thi trên trung vị.</p>
+<p>Nếu có một số lượng lẻ các giá trị dữ liệu trong tập dữ liệu, thì sẽ có một giá trị dữ liệu đại diện cho giá trị giữa, và đây là trung vị. Nếu có một số lượng chẵn các giá trị dữ liệu trong tập dữ liệu, thì để tìm trung vị, cộng hai giá trị giữa lại với nhau và chia cho 2 (đây về cơ bản là tìm trung bình của hai giá trị giữa trong tập dữ liệu).</p>
+<h3>Ví dụ 3.4</h3>
+<h4>Bài toán</h4>
+<p>Cùng tập dữ liệu nhịp mạch từ Ví dụ 3.1 là:</p>
+<p>68, 92, 76, 51, 65, 83, 94, 72, 88, 59</p>
+<p>Tính nhịp mạch trung vị cho mẫu này.</p>
+<h4>Lời giải</h4>
+<p>Trước tiên, sắp xếp 10 giá trị dữ liệu từ nhỏ nhất đến lớn nhất. Kết quả là:</p>
+<p>51, 59, 65, 68, 72, 76, 83, 88, 92, 94</p>
+<p>Vì có một số lượng chẵn các giá trị dữ liệu, cộng hai giá trị giữa lại với nhau và chia cho 2. Hai giá trị giữa là 72 và 76, vì vậy trung vị là (72 + 76) / 2 = 74 nhịp mỗi phút.</p>
+<p>Bạn cũng có thể nhanh chóng tìm trung vị mẫu của một tập dữ liệu như sau.</p>
+<p>Hãy để n đại diện cho số lượng giá trị dữ liệu trong mẫu.</p>
+<ul><li>Nếu n là lẻ, thì trung vị là giá trị dữ liệu ở vị trí (n + 1) / 2.</li><li>Nếu n là chẵn, trung vị là trung bình của các quan sát ở vị trí n / 2 và vị trí n / 2 + 1.</li></ul>
+<p>Ví dụ, giả sử một tập dữ liệu có 25 giá trị dữ liệu. Vì n là lẻ, để xác định vị trí của trung vị, tính (n + 1) / 2, là (25 + 1) / 2, hoặc 13. Điều này cho thấy trung vị nằm ở vị trí dữ liệu thứ 13.</p>
+<p>Làm ví dụ khác, giả sử một tập dữ liệu có 100 giá trị dữ liệu. Vì n là chẵn, để xác định vị trí của trung vị, tính n / 2, là 100 / 2, là 50, và cũng tính n / 2 + 1, là 50 + 1, là 51. Điều này cho thấy trung vị được tính là trung bình của các giá trị dữ liệu thứ 50 và thứ 51.</p>
+<h3>Yếu vị</h3>
+<p>Một đo lường trung tâm khác là yếu vị. Yếu vị là giá trị dữ liệu xuất hiện với tần suất lớn nhất. Nếu không có giá trị dữ liệu lặp lại trong một tập dữ liệu, thì không có yếu vị. Nếu hai giá trị dữ liệu xuất hiện với cùng tần suất lớn nhất, thì có hai yếu vị, và chúng ta nói dữ liệu là hai yếu vị (bimodal). Ví dụ, giả định giá đóng cửa cổ phiếu hằng tuần cho một cổ phiếu công nghệ, tính bằng đô la, được ghi lại trong 20 tuần liên tiếp như sau:</p>
+<p>50, 53, 59, 59, 63, 63, 72, 72, 72, 72, 72, 76, 78, 81, 83, 84, 84, 84, 90, 93</p>
+<p>Để tìm yếu vị, xác định điểm thường xuyên nhất, là 72, xuất hiện năm lần. Do đó, yếu vị của tập dữ liệu này là 72.</p>
+<p>Yếu vị cũng có thể được áp dụng cho dữ liệu phi số (định tính), trong khi trung bình và trung vị chỉ có thể được áp dụng cho dữ liệu số (định lượng). Ví dụ, một quản lý nhà hàng có thể muốn xác định yếu vị cho phản hồi đối với khảo sát khách hàng về chất lượng dịch vụ của một nhà hàng, như thể hiện trong Bảng 3.1.</p>
+<table><tr><td>Đánh giá dịch vụ khách hàng</td><td>Số lượng người trả lời</td></tr><tr><td>Xuất sắc</td><td>267</td></tr><tr><td>Rất tốt</td><td>410</td></tr><tr><td>Tốt</td><td>392</td></tr><tr><td>Khá</td><td>107</td></tr><tr><td>Kém</td><td>18</td></tr></table>
+<p>Dựa trên phản hồi khảo sát, yếu vị là Đánh giá dịch vụ khách hàng “Rất tốt”, vì đây là giá trị dữ liệu có tần suất lớn nhất.</p>
+<h3>Ảnh hưởng của giá trị ngoại lệ lên các đo lường trung tâm</h3>
+<p>Như đã đề cập trước đó, khi giá trị ngoại lệ hiện diện trong một tập dữ liệu, trung bình có thể không đại diện cho trung tâm của tập dữ liệu, và trung vị sẽ cung cấp một đo lường trung tâm tốt hơn. Lý do là trung vị tập trung vào giá trị giữa của tập dữ liệu đã sắp xếp. Do đó, bất kỳ giá trị ngoại lệ nào ở đầu dưới của tập dữ liệu hoặc bất kỳ giá trị ngoại lệ nào ở đầu trên của tập dữ liệu sẽ không ảnh hưởng trung vị. Lưu ý: Một phương pháp hình thức để xác định giá trị ngoại lệ được trình bày trong Các đo lường vị trí khi các đo lường vị trí được thảo luận. Ví dụ sau đây minh họa điểm rằng trung vị là một đo lường xu hướng trung tâm tốt hơn khi giá trị ngoại lệ tiềm ẩn hiện diện.</p>
+<h3>Ví dụ 3.5</h3>
+<h4>Bài toán</h4>
+<p>Giả sử trong một công ty nhỏ gồm 40 nhân viên, một người kiếm lương 3 triệu đô la mỗi năm, và 39 cá nhân còn lại mỗi người kiếm 40.000 đô la. Đo lường trung tâm nào tốt hơn: trung bình hay trung vị?</p>
+<h4>Lời giải</h4>
+<p>Trung bình, tính bằng đô la, sẽ được đạt được về mặt toán học như sau: (3.000.000 + 39 × 40.000) / 40 = 4.560.000 / 40 = 114.000 đô la.</p>
+<p>Tuy nhiên, trung vị sẽ là 40.000 đô la vì đây là giá trị dữ liệu giữa trong tập dữ liệu đã sắp xếp. Có 39 người kiếm 40.000 đô la và một người kiếm 3.000.000 đô la.</p>
+<p>Lưu ý rằng trung bình không đại diện cho giá trị điển hình trong tập dữ liệu vì 114.000 đô la không phản ánh lương trung bình cho hầu hết nhân viên (những người đang kiếm 40.000 đô la). Trung vị là một đo lường “trung bình” tốt hơn nhiều so với trung bình trong trường hợp này vì 39 trong số các giá trị là 40.000 đô la và một là 3.000.000 đô la. Giá trị dữ liệu 3.000.000 đô la là một giá trị ngoại lệ. Kết quả trung vị 40.000 đô la cho chúng ta cảm nhận tốt hơn về trung tâm của tập dữ liệu.</p>
+<h3>Sử dụng Python cho các đo lường trung tâm</h3>
+<p>Chúng ta đã học trong Dữ liệu và khoa học dữ liệu là gì? cách phương thức DataFrame.describe() được dùng để tóm tắt dữ liệu. Hãy nhớ lại phương thức describe() được định nghĩa cho một đối tượng kiểu DataFrame vì vậy nên được gọi trên một biến kiểu DataFrame (ví dụ cho một DataFrame d, sử dụng d.describe()).</p>
+<p>Hình 3.2 cho thấy đầu ra của DataFrame.describe() trên tập dữ liệu “Movie Profit” chúng ta đã dùng trong Dữ liệu và khoa học dữ liệu là gì?, movie_profit.csv. Trung bình và tứ phân vị 50% cho thấy trung bình và trung vị của mỗi cột. Ví dụ, thu nhập gộp toàn cầu trung bình là 410,14 triệu đô la, và thu nhập trung vị là 309,35 triệu đô la. Lưu ý rằng trung bình và/hoặc trung vị của một số cột không có ý nghĩa như những cột khác. Cột đầu tiên — Unnamed: 0 — đơn giản được dùng làm định danh của mỗi mục trong tập dữ liệu, vì vậy trung bình và mean của cột này không khá hữu ích. DataFrame.describe() vẫn tính toán các giá trị vì nó có thể (và nó không quan tâm cột nào có ý nghĩa để làm vậy hay không).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1be0c019a6f85411803ab8b40115f017b3a713ea" alt="A data table summarizing statistics about 966 items in the &#xE2;&#x80;&#x9C;movie profit&#xE2;&#x80;&#x9D; dataset, with columns for &#xE2;&#x80;&#x9C;unnamed: 0,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;rating,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;duration,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;US gross&#xE2;&#x80;&#x9D; and &#xE2;&#x80;&#x9C;and &#xE2;&#x80;&#x9C;worldwide gross.&#xE2;&#x80;&#x9D; The mean and 50th percentile rows are highlighted. The mean rating is about 6.8, the mean duration is about 117.5, the mean US gross earnings are about $156.2 million, and the mean worldwide gross earnings are about $410.1 million. The 50th percentile (median) rating is about 6.8, the median duration is about 116, the median US gross earnings are about $129.2 million, and the median worldwide gross earnings are about $309.3 million." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.2 Đầu ra của DataFrame.describe() với tập dữ liệu Movie Profit</figcaption></figure>
+<h3>Khám phá thêm</h3>
+<h4>Làm việc với Python</h4>
+<p>Hãy xem trang web Python để biết thêm chi tiết về sử dụng, cài đặt và làm việc với Python. Hãy xem tài liệu bổ sung này, để biết thông tin cụ thể hơn về mô-đun statistics.</p>
+</div>
+<div>
+<h2>3.2 Các đo lường biến thiên</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>3.2.1 Định nghĩa và tính khoảng biến thiên, phương sai và độ lệch chuẩn cho một tập dữ liệu.</li><li>3.2.2 Sử dụng Python để tính các đo lường biến thiên cho một tập dữ liệu.</li></ul>
+<p>Cung cấp một đo lường nào đó về độ trải, hoặc biến thiên, trong một tập dữ liệu là thiết yếu cho một tóm tắt toàn diện của tập dữ liệu. Hai tập dữ liệu có thể có cùng trung bình nhưng có thể thể hiện độ trải rất khác nhau, và vì vậy một đo lường phân tán cho một tập dữ liệu là rất quan trọng. Trong khi các đo lường xu hướng trung tâm (như trung bình, trung vị và yếu vị) mô tả trung tâm hoặc giá trị trung bình của một phân phối, các đo lường phân tán cho hiểu biết về việc các điểm dữ liệu riêng lẻ lệch khỏi giá trị trung tâm này bao nhiêu.</p>
+<p>Hai tập dữ liệu sau đây là điểm thi cho một nhóm ba học sinh trong một khóa sinh học và trong một khóa thống kê.</p>
+<p>Tập dữ liệu A: Điểm thi cho học sinh trong một khóa sinh học: 40, 70, 100. Tập dữ liệu B: Điểm thi cho học sinh trong một khóa thống kê: 69, 70, 71.</p>
+<p>Lưu ý rằng điểm trung bình cho cả Tập dữ liệu A và Tập dữ liệu B là 70.</p>
+<p>Tuy nhiên, các tập dữ liệu khác biệt đáng kể với nhau:</p>
+<p>Tập dữ liệu A có biến thiên lớn hơn trong đó một học sinh đạt điểm 30 điểm dưới trung bình và một học sinh khác đạt điểm 30 điểm trên trung bình. Tập dữ liệu B có biến thiên nhỏ hơn trong đó điểm thi tập trung chặt chẽ hơn nhiều quanh trung bình 70.</p>
+<p>Ví dụ này minh họa việc công bố trung bình của một tập dữ liệu thường không đầy đủ để truyền đạt đầy đủ các đặc điểm của tập dữ liệu. Thay vào đó, các nhà khoa học dữ liệu thường sẽ bao gồm một đo lường biến thiên nữa.</p>
+<p>Ba đo lường biến thiên chính là khoảng biến thiên, phương sai và độ lệch chuẩn, và chúng được mô tả tiếp theo.</p>
+<h3>Khoảng biến thiên</h3>
+<p>Khoảng biến thiên là một đo lường phân tán cho một tập dữ liệu được tính bằng cách trừ giá trị nhỏ nhất khỏi giá trị lớn nhất của tập dữ liệu: Khoảng biến thiên = giá trị lớn nhất − giá trị nhỏ nhất.</p>
+<p>Khoảng biến thiên là một tính toán thẳng thắn nhưng chỉ sử dụng hai trong số các giá trị dữ liệu trong một tập dữ liệu. Khoảng biến thiên cũng có thể bị ảnh hưởng bởi giá trị ngoại lệ.</p>
+<h3>Ví dụ 3.6</h3>
+<h4>Bài toán</h4>
+<p>Tính khoảng biến thiên cho Tập dữ liệu A và Tập dữ liệu B:</p>
+<p>Tập dữ liệu A: Điểm thi cho học sinh trong một khóa sinh học: 40, 70, 100. Tập dữ liệu B: Điểm thi cho học sinh trong một khóa thống kê: 69, 70, 71.</p>
+<h4>Lời giải</h4>
+<p>Đối với Tập dữ liệu A, giá trị dữ liệu lớn nhất là 100 và giá trị dữ liệu nhỏ nhất là 40. Khoảng biến thiên sau đó được tính là: 100 − 40 = 60.</p>
+<p>Đối với Tập dữ liệu B, giá trị dữ liệu lớn nhất là 71 và giá trị dữ liệu nhỏ nhất là 69. Khoảng biến thiên sau đó được tính là: 71 − 69 = 2.</p>
+<p>Khoảng biến thiên cho thấy rõ ràng có độ trải ít hơn nhiều trong Tập dữ liệu B so với Tập dữ liệu A.</p>
+<p>Một nhược điểm của việc sử dụng khoảng biến thiên là nó không tính đến mọi giá trị dữ liệu. Khoảng biến thiên chỉ sử dụng hai giá trị dữ liệu từ tập dữ liệu: giá trị nhỏ nhất (min) và giá trị lớn nhất (max). Ngoài ra khoảng biến thiên bị ảnh hưởng bởi giá trị ngoại lệ vì một giá trị ngoại lệ có thể xuất hiện dưới dạng giá trị dữ liệu nhỏ nhất hoặc lớn nhất và do đó làm lệch kết quả. Vì những lý do này, chúng ta thường sử dụng các đo lường biến thiên khác, chẳng hạn phương sai hoặc độ lệch chuẩn.</p>
+<h3>Phương sai</h3>
+<p>Phương sai cung cấp một đo lường độ trải của các giá trị dữ liệu bằng cách sử dụng các độ lệch bình phương khỏi trung bình. Các giá trị dữ liệu riêng lẻ càng khác trung bình, phương sai càng lớn.</p>
+<p>Một cố vấn tài chính có thể sử dụng phương sai để xác định biến động của một khoản đầu tư và do đó giúp hướng dẫn quyết định tài chính. Ví dụ, một nhà đầu tư thận trọng hơn có thể chọn các khoản đầu tư có biến động thấp.</p>
+<p>Công thức được dùng để tính phương sai cũng phụ thuộc vào việc dữ liệu được thu thập từ một mẫu hay một quần thể. Ký hiệu s² được dùng để biểu diễn phương sai mẫu, và ký hiệu σ² được dùng để biểu diễn phương sai quần thể.</p>
+<p>Công thức cho phương sai mẫu: s² = Σ(x − x̄)² / (n − 1).</p>
+<p>Công thức cho phương sai quần thể: σ² = Σ(x − μ)² / N.</p>
+<p>Trong những công thức này: x đại diện cho các giá trị dữ liệu riêng lẻ; x̄ đại diện cho trung bình mẫu; n đại diện cho kích thước mẫu; μ đại diện cho trung bình quần thể; N đại diện cho kích thước quần thể.</p>
+<h3>Công thức thay thế cho phương sai</h3>
+<p>Một công thức thay thế cho phương sai có sẵn. Nó đôi khi được dùng cho tính toán hiệu quả hơn: s² = [Σx² − (Σx)² / n] / (n − 1) cho mẫu, và σ² = [Σx² − (Σx)² / N] / N cho quần thể.</p>
+<p>Trong các công thức cho phương sai mẫu và phương sai quần thể, lưu ý mẫu số cho phương sai mẫu là n − 1, trong khi mẫu số cho phương sai quần thể là N. Việc sử dụng n − 1 trong mẫu số của phương sai mẫu được dùng để cung cấp ước lượng tốt nhất cho phương sai quần thể, theo nghĩa nếu các mẫu lặp lại kích thước n được lấy và trung bình mẫu được tính mỗi lần, thì trung bình của những trung bình mẫu đó sẽ có xu hướng tới trung bình quần thể khi số lượng mẫu lặp lại tăng.</p>
+<p>Điều quan trọng là lưu ý rằng trong nhiều ứng dụng khoa học dữ liệu, dữ liệu quần thể không có sẵn, và vì vậy chúng ta thường tính phương sai mẫu. Ví dụ, nếu một nhà nghiên cứu muốn ước lượng tỷ lệ phần trăm người hút thuốc cho mọi người trưởng thành ở Hoa Kỳ, việc thu thập dữ liệu từ mỗi người trưởng thành ở Hoa Kỳ sẽ không thực tế.</p>
+<p>Lưu ý rằng phương sai mẫu là một tổng các bình phương. Đơn vị đo của nó là bình phương của đơn vị đo của dữ liệu gốc. Vì những đơn vị bình phương này khác với đơn vị trong dữ liệu gốc, điều này có thể gây nhầm lẫn. Ngược lại, độ lệch chuẩn được đo bằng cùng đơn vị như tập dữ liệu gốc, và do đó độ lệch chuẩn thường được dùng hơn để đo độ trải của một tập dữ liệu.</p>
+<h3>Độ lệch chuẩn</h3>
+<p>Độ lệch chuẩn của một tập dữ liệu cung cấp một đo lường số về tổng lượng biến thiên trong một tập dữ liệu bằng cùng đơn vị như dữ liệu; nó có thể được dùng để xác định một giá trị dữ liệu cụ thể gần hay xa trung bình, tương đối so với khoảng cách điển hình khỏi trung bình.</p>
+<p>Độ lệch chuẩn luôn dương hoặc bằng không. Nó nhỏ khi các giá trị dữ liệu đều tập trung gần trung bình, thể hiện ít biến thiên, hoặc độ trải. Nó lớn hơn khi các giá trị dữ liệu trải ra xa trung bình hơn, thể hiện nhiều biến thiên hơn. Một độ lệch chuẩn nhỏ hơn ngụ ý ít biến thiên hơn trong một tập dữ liệu, và một độ lệch chuẩn lớn hơn ngụ ý nhiều biến thiên hơn trong một tập dữ liệu.</p>
+<p>Giả sử chúng ta đang nghiên cứu biến thiên của hai công ty (A và B) liên quan đến lương nhân viên. Lương trung bình cho cả hai công ty là 60.000 đô la. Đối với Công ty A, độ lệch chuẩn của lương là 8.000 đô la, trong khi độ lệch chuẩn cho lương của Công ty B là 19.000 đô la. Vì Công ty B có độ lệch chuẩn cao hơn, chúng ta biết có nhiều biến thiên hơn trong lương nhân viên cho Công ty B so với Công ty A.</p>
+<p>Có hai công thức khác nhau để tính độ lệch chuẩn. Công thức nào sử dụng phụ thuộc vào việc dữ liệu đại diện cho một mẫu hay một quần thể. Ký hiệu s được dùng để biểu diễn độ lệch chuẩn mẫu, và ký hiệu σ được dùng để biểu diễn độ lệch chuẩn quần thể. Trong các công thức được thể hiện, x̄ là trung bình mẫu, μ là trung bình quần thể, n là kích thước mẫu, và N là kích thước quần thể. Công thức cho độ lệch chuẩn mẫu: s = √[Σ(x − x̄)² / (n − 1)].</p>
+<p>Công thức cho độ lệch chuẩn quần thể: σ = √[Σ(x − μ)² / N].</p>
+<p>Lưu ý rằng độ lệch chuẩn mẫu được tính là căn bậc hai của phương sai. Điều này nghĩa là khi phương sai mẫu đã được tính, độ lệch chuẩn mẫu sau đó có thể dễ dàng được tính là căn bậc hai của phương sai mẫu, như trong Ví dụ 3.7.</p>
+<h3>Ví dụ 3.7</h3>
+<h4>Bài toán</h4>
+<p>Một nhà sinh vật học tính rằng phương sai mẫu cho lượng tăng trưởng cây cho một mẫu cây là 8,7 cm². Tính độ lệch chuẩn mẫu.</p>
+<h4>Lời giải</h4>
+<p>Độ lệch chuẩn mẫu (s) được tính là căn bậc hai của phương sai: s = √8,7 ≈ 2,95 cm.</p>
+<h3>Ví dụ 3.8</h3>
+<h4>Bài toán</h4>
+<p>Giả định phương sai mẫu (s²) cho một tập dữ liệu được tính là 42,2. Dựa trên điều này, tính độ lệch chuẩn mẫu.</p>
+<h4>Lời giải</h4>
+<p>Độ lệch chuẩn mẫu (s) được tính là căn bậc hai của phương sai: s = √42,2 ≈ 6,5.</p>
+<p>Kết quả này cho thấy độ lệch chuẩn khoảng 6,5 năm.</p>
+<p>Lưu ý rằng phương sai mẫu là bình phương của độ lệch chuẩn mẫu, vì vậy nếu độ lệch chuẩn mẫu đã biết, phương sai mẫu có thể dễ dàng được tính.</p>
+<h3>Sử dụng công nghệ để tính các đo lường biến thiên</h3>
+<p>Do độ phức tạp của việc tính phương sai và độ lệch chuẩn, công nghệ thường được sử dụng để tính những đo lường biến thiên này. Ví dụ, hãy tham khảo các ví dụ được thể hiện trong Hệ số biến thiên về sử dụng Python cho các đo lường biến thiên.</p>
+<h3>Hệ số biến thiên</h3>
+<p>Một nhà khoa học dữ liệu có thể quan tâm đến việc so sánh biến thiên với các đơn vị đo khác nhau của các trung bình khác nhau, và trong những tình huống này hệ số biến thiên (CV) có thể được sử dụng. Hệ số biến thiên đo biến thiên của một tập dữ liệu bằng cách tính độ lệch chuẩn dưới dạng tỷ lệ phần trăm của trung bình: CV = (s / x̄) × 100%. Lưu ý: hệ số biến thiên thường được biểu diễn ở định dạng tỷ lệ phần trăm.</p>
+<h3>Ví dụ 3.9</h3>
+<h4>Bài toán</h4>
+<p>So sánh biến thiên tương đối cho Công ty A so với Công ty B bằng hệ số biến thiên, dựa trên dữ liệu mẫu sau:</p>
+<p>Công ty A: Trung bình mẫu = 68.000 đô la, Độ lệch chuẩn mẫu = 9.200 đô la.</p>
+<p>Công ty B: Trung bình mẫu = 71.000 đô la, Độ lệch chuẩn mẫu = 6.400 đô la.</p>
+<h4>Lời giải</h4>
+<p>Tính hệ số biến thiên cho mỗi công ty: Công ty A: CV = (9.200 / 68.000) × 100% ≈ 13,5%. Công ty B: CV = (6.400 / 71.000) × 100% ≈ 9,0%.</p>
+<p>Công ty A thể hiện nhiều biến thiên hơn tương đối so với trung bình so với Công ty B.</p>
+<h3>Sử dụng Python cho các đo lường biến thiên</h3>
+<p>DataFrame.describe() cũng tính độ lệch chuẩn trên mỗi cột của một tập dữ liệu. std liệt kê độ lệch chuẩn của mỗi cột (Xem Hình 3.3).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/56a5bd4e6f798ccd6b0e455d076eca5d3d6f396e" alt="A data table summarizing statistics about 966 items in the &#xE2;&#x80;&#x9C;movie profit&#xE2;&#x80;&#x9D; dataset, with columns for &#xE2;&#x80;&#x9C;unnamed: 0,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;rating,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;duration,&#xE2;&#x80;&#x9D; &#xE2;&#x80;&#x9C;US gross&#xE2;&#x80;&#x9D; and &#xE2;&#x80;&#x9C;worldwide gross.&#xE2;&#x80;&#x9D;  The standard deviation row is highlighted. The standard deviation is about 0.89 for ratings and about 21.6 for durations.  The standard deviation for US gross earnings is about $110.6 million and for worldwide gross earnings about $294.76 million." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.3 Đầu ra của DataFrame.describe() với tập dữ liệu Movie Profit</figcaption></figure>
+</div>
+<div>
+<h2>3.3 Các đo lường vị trí</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>3.3.1 Định nghĩa và tính phân vị, tứ phân vị và điểm z cho một tập dữ liệu.</li><li>3.3.2 Sử dụng Python để tính các đo lường vị trí cho một tập dữ liệu.</li></ul>
+<p>Các đo lường vị trí phổ biến bao gồm phân vị và tứ phân vị cũng như điểm z, tất cả đều được dùng để chỉ vị trí tương đối của một điểm dữ liệu cụ thể.</p>
+<h3>Phân vị</h3>
+<p>Nếu một học sinh đạt điểm 47 trong một kỳ thi sinh học, thật khó biết học sinh làm tốt hay kém so với quần thể mọi học sinh khác tham gia kỳ thi. Phân vị cung cấp một cách đánh giá và so sánh phân phối các giá trị và vị trí của một điểm dữ liệu cụ thể liên quan đến toàn bộ tập dữ liệu bằng cách chỉ tỷ lệ phần trăm các điểm dữ liệu rơi xuống dưới nó. Cụ thể, một phân vị là một giá trị trên thang một trăm chỉ tỷ lệ phần trăm của một phân phối bằng hoặc dưới nó. Giả sử học sinh biết họ đạt điểm ở phân vị thứ 90 trong kỳ thi sinh học. Phân vị này cho thấy học sinh có điểm thi cao hơn 90% mọi học sinh khác tham gia bài kiểm tra. Điều này giống như nói điểm của học sinh đặt học sinh vào top 10% mọi học sinh tham gia bài kiểm tra sinh học. Do đó, học sinh đạt điểm ở phân vị thứ 90 này làm rất tốt trong kỳ thi, ngay cả khi điểm thực tế là 47.</p>
+<p>Để tính phân vị, dữ liệu phải được sắp xếp từ nhỏ nhất đến lớn nhất rồi dữ liệu đã sắp xếp được chia thành các phần trăm. Nếu bạn đạt điểm ở phân vị thứ 80 trong một bài kiểm tra năng khiếu, điều đó không nhất thiết nghĩa là bạn đạt điểm 80% trong bài kiểm tra. Nó nghĩa là 80% điểm kiểm tra bằng hoặc ít hơn điểm của bạn và 20% điểm còn lại bằng hoặc lớn hơn điểm của bạn.</p>
+<p>Phân vị hữu ích để so sánh nhiều loại giá trị. Ví dụ, một quỹ tương hỗ thị trường chứng khoán có thể báo cáo hiệu năng cho quỹ trong năm qua ở phân vị thứ 80 của mọi quỹ tương hỗ trong nhóm đồng đẳng. Điều này cho thấy quỹ hoạt động tốt hơn 80% mọi quỹ khác trong nhóm đồng đẳng. Điều này cũng cho thấy 20% các quỹ hoạt động tốt hơn quỹ cụ thể này.</p>
+<p>Để tính phân vị cho một giá trị dữ liệu cụ thể trong một tập dữ liệu, trước tiên sắp xếp tập dữ liệu từ nhỏ nhất đến lớn nhất và đếm số lượng giá trị dữ liệu trong tập dữ liệu. Định vị đo lường quan tâm và đếm bao nhiêu giá trị dữ liệu rơi xuống dưới đo lường. Sau đó phân vị cho đo lường được tính như sau: Phân vị = (số giá trị dưới x / tổng số giá trị) × 100.</p>
+<h3>Ví dụ 3.10</h3>
+<h4>Bài toán</h4>
+<p>Tập dữ liệu đã sắp xếp sau đây đại diện cho điểm của 15 nhân viên trong một bài kiểm tra năng khiếu:</p>
+<p>51, 63, 65, 68, 71, 75, 75, 77, 79, 82, 88, 89, 89, 92, 95</p>
+<p>Xác định phân vị cho nhân viên đạt điểm 88 trong bài kiểm tra năng khiếu.</p>
+<h4>Lời giải</h4>
+<p>Có tổng cộng 15 giá trị dữ liệu, và có 10 giá trị dữ liệu dưới 88. Do đó phân vị là (10 / 15) × 100 ≈ 66,7, tức là khoảng phân vị thứ 67.</p>
+<h3>Tứ phân vị</h3>
+<p>Trong khi phân vị tách dữ liệu thành 100 phần bằng nhau, tứ phân vị tách dữ liệu thành các phần tư, hoặc bốn phần bằng nhau. Để tìm tứ phân vị, trước tiên tìm trung vị, hoặc tứ phân vị thứ hai. Tứ phân vị thứ nhất, Q1, là giá trị giữa, hoặc trung vị, của nửa dưới của dữ liệu, và tứ phân vị thứ ba, Q3, là giá trị giữa của nửa trên của dữ liệu.</p>
+<p>Lưu ý sự tương ứng sau đây giữa tứ phân vị và phân vị:</p>
+<ul><li>Tứ phân vị thứ nhất tương ứng với phân vị thứ 25.</li><li>Tứ phân vị thứ hai (là trung vị) tương ứng với phân vị thứ 50.</li><li>Tứ phân vị thứ ba tương ứng với phân vị thứ 75.</li></ul>
+<h3>Ví dụ 3.11</h3>
+<h4>Bài toán</h4>
+<p>Hãy xét tập dữ liệu đã sắp xếp sau đây, đại diện cho thời gian tính bằng giây để một vận động viên hoàn thành một lần chạy 40 yard:</p>
+<p>5,4, 6,0, 6,3, 6,8, 7,1, 7,2, 7,4, 7,5, 7,9, 8,2, 8,7</p>
+<h4>Lời giải</h4>
+<p>Trung vị, hoặc tứ phân vị thứ hai, là giá trị giữa trong tập dữ liệu này, là 7,2. Lưu ý rằng 50% các giá trị dữ liệu ở dưới trung vị, và 50% các giá trị dữ liệu ở trên trung vị. Nửa dưới của các giá trị dữ liệu là 5,4, 6,0, 6,3, 6,8, 7,1. Lưu ý rằng đây là các giá trị dữ liệu dưới trung vị. Nửa trên của các giá trị dữ liệu là 7,4, 7,5, 7,9, 8,2, 8,7, là các giá trị dữ liệu trên trung vị.</p>
+<p>Để tìm tứ phân vị thứ nhất, Q1, định vị giá trị giữa của nửa dưới của dữ liệu (5,4, 6,0, 6,3, 6,8, 7,1). Giá trị giữa của nửa dưới của tập dữ liệu là 6,3. Lưu ý rằng một phần tư, hoặc 25%, các giá trị dữ liệu ở dưới tứ phân vị thứ nhất này, và 75% các giá trị dữ liệu ở trên tứ phân vị thứ nhất này.</p>
+<p>Để tìm tứ phân vị thứ ba, Q3, định vị giá trị giữa của nửa trên của dữ liệu (7,4, 7,5, 7,9, 8,2, 8,7). Giá trị giữa của nửa trên của tập dữ liệu là 7,9. Lưu ý rằng một phần tư, hoặc 25%, các giá trị dữ liệu ở trên tứ phân vị thứ ba này, và 75% các giá trị dữ liệu ở dưới tứ phân vị thứ ba này.</p>
+<p>Do đó, các tứ phân vị Q1, Q2, Q3 cho tập dữ liệu này lần lượt là 6,3, 7,2, 7,9.</p>
+<p>Khoảng tứ phân vị (IQR) là một con số chỉ độ trải của nửa giữa, hoặc 50% giữa, của dữ liệu. Nó là hiệu giữa tứ phân vị thứ ba, Q3, và tứ phân vị thứ nhất, Q1: IQR = Q3 − Q1.</p>
+<p>Lưu ý rằng IQR cung cấp một đo lường biến thiên loại trừ giá trị ngoại lệ.</p>
+<p>Trong Ví dụ 3.11, IQR có thể được tính là: IQR = 7,9 − 6,3 = 1,6 giây.</p>
+<p>Tứ phân vị và IQR có thể được dùng để gắn cờ các giá trị ngoại lệ khả thi trong một tập dữ liệu. Ví dụ, nếu hầu hết nhân viên tại một công ty kiếm khoảng 50.000 đô la và giám đốc điều hành của công ty kiếm 2,5 triệu đô la, thì chúng ta xem lương của giám đốc điều hành là một giá trị dữ liệu ngoại lệ vì lương này khác biệt đáng kể so với mọi lương khác trong tập dữ liệu. Một giá trị dữ liệu ngoại lệ cũng có thể là một giá trị thấp hơn nhiều so với các giá trị dữ liệu khác trong một tập dữ liệu, vì vậy nếu một nhân viên chỉ kiếm 15.000 đô la, thì lương thấp của nhân viên này cũng có thể được xem là một giá trị ngoại lệ.</p>
+<p>Để phát hiện giá trị ngoại lệ, bạn có thể sử dụng tứ phân vị và IQR để tính một cận dưới và một cận trên cho giá trị ngoại lệ. Sau đó bất kỳ giá trị dữ liệu nào dưới cận dưới hoặc trên cận trên sẽ được gắn cờ là giá trị ngoại lệ. Những giá trị dữ liệu này nên được điều tra thêm để xác định bản chất của điều kiện ngoại lệ và liệu các giá trị dữ liệu có hợp lệ hay không.</p>
+<p>Để tính cận dưới và cận trên cho giá trị ngoại lệ, sử dụng các công thức sau: Cận dưới = Q1 − 1,5 × IQR. Cận trên = Q3 + 1,5 × IQR.</p>
+<p>Những công thức này thường sử dụng 1,5 làm giá trị ngưỡng để xác định giá trị ngoại lệ trong một tập dữ liệu.</p>
+<h3>Ví dụ 3.12</h3>
+<h4>Bài toán</h4>
+<p>Tính IQR cho 13 giá nhà sau đây và xác định xem bất kỳ giá trị giá nhà nào là giá trị ngoại lệ tiềm ẩn hay không. Các giá trị dữ liệu tính bằng đô la Hoa Kỳ.</p>
+<p>389950, 230500, 158000, 479000, 639000, 114950, 5500000, 387000, 659000, 529000, 575000, 488800, 1095000</p>
+<h4>Lời giải</h4>
+<p>Sắp xếp dữ liệu từ nhỏ nhất đến lớn nhất.</p>
+<p>114950, 158000, 230500, 387000, 389950, 479000, 488800, 529000, 575000, 639000, 659000, 1095000, 5500000</p>
+<p>Đầu tiên, xác định trung vị của tập dữ liệu. Có 13 giá trị dữ liệu, vì vậy trung vị là giá trị dữ liệu giữa, là 488.800.</p>
+<p>Tiếp theo, tính Q1 và Q3.</p>
+<p>Đối với tứ phân vị thứ nhất, xem xét các giá trị dữ liệu dưới trung vị. Hai giá trị dữ liệu giữa trong nửa dưới này của dữ liệu là 230.500 và 387.000. Để xác định tứ phân vị thứ nhất, tìm trung bình của hai giá trị dữ liệu này: Q1 = (230.500 + 387.000) / 2 = 308.750.</p>
+<p>Đối với tứ phân vị thứ ba, xem xét các giá trị dữ liệu trên trung vị. Hai giá trị dữ liệu giữa trong nửa trên này của dữ liệu là 639.000 và 659.000. Để xác định tứ phân vị thứ ba, tìm trung bình của hai giá trị dữ liệu này: Q3 = (639.000 + 659.000) / 2 = 649.000.</p>
+<p>Bây giờ, tính khoảng tứ phân vị (IQR): IQR = Q3 − Q1 = 649.000 − 308.750 = 340.250.</p>
+<p>Tính giá trị của 1,5 khoảng tứ phân vị (IQR): 1,5 × 340.250 = 510.375.</p>
+<p>Tính cận dưới và cận trên cho giá trị ngoại lệ: Cận dưới = Q1 − 510.375 = 308.750 − 510.375 = −201.625. Cận trên = Q3 + 510.375 = 649.000 + 510.375 = 1.159.375.</p>
+<p>Cận dưới cho giá trị ngoại lệ là −201.625. Tất nhiên, không giá nhà nào ít hơn −201.625, vì vậy không giá trị ngoại lệ nào hiện diện cho đầu dưới của tập dữ liệu.</p>
+<p>Cận trên cho giá trị ngoại lệ là 1.159.375. Giá trị dữ liệu 5.500.000 lớn hơn cận trên 1.159.375. Do đó, giá nhà 5.500.000 đô la là một giá trị ngoại lệ tiềm ẩn. Điều này quan trọng vì sự hiện diện của giá trị ngoại lệ có thể cho thấy lỗi dữ liệu hoặc một số bất thường khác trong tập dữ liệu nên được điều tra. Ví dụ, có thể đã có một lỗi nhập dữ liệu và một giá nhà 550.000 đô la đã bị nhập sai thành 5.500.000 đô la.</p>
+<h3>Điểm z</h3>
+<p>Điểm z là một đo lường vị trí của một bản ghi trong một tập dữ liệu sử dụng trung bình và độ lệch chuẩn của dữ liệu. Nó đại diện cho số lượng độ lệch chuẩn mà một giá trị dữ liệu khác trung bình. Ví dụ, giả sử trong một khu phố nhất định, giá bán trung bình của một ngôi nhà là 350.000 đô la và độ lệch chuẩn là 40.000 đô la. Một ngôi nhà cụ thể bán với giá 270.000 đô la. Dựa trên giá bán của ngôi nhà này, chúng ta có thể tính vị thế tương đối của ngôi nhà này so với các lần bán nhà khác trong cùng khu phố.</p>
+<p>Điểm z tương ứng của một đo lường xét đo lường đã cho liên quan đến trung bình và độ lệch chuẩn cho toàn bộ quần thể. Công thức cho một tính toán điểm z như sau: z = (x − μ) / σ.</p>
+<p>Trong đó: x là đo lường; μ là trung bình; σ là độ lệch chuẩn.</p>
+<p>Lưu ý rằng khi một đo lường ở dưới trung bình, điểm z tương ứng sẽ là một giá trị âm. Nếu đo lường bằng chính xác trung bình, điểm z tương ứng sẽ bằng không. Nếu đo lường ở trên trung bình, điểm z tương ứng sẽ là một giá trị dương.</p>
+<p>Điểm z cũng có thể được dùng để xác định giá trị ngoại lệ. Vì điểm z đo số lượng độ lệch chuẩn khỏi trung bình cho một giá trị dữ liệu, một điểm z bằng 3 sẽ cho thấy một giá trị dữ liệu 3 độ lệch chuẩn trên trung bình. Điều này sẽ đại diện cho một giá trị dữ liệu bị dịch chuyển đáng kể khỏi trung bình, và thường, một điểm z ít hơn −3 hoặc một điểm z lớn hơn +3 có thể được dùng để gắn cờ giá trị ngoại lệ.</p>
+<h3>Ví dụ 3.13</h3>
+<h4>Bài toán</h4>
+<p>Đối với ví dụ nhà trong Ví dụ 3.12, giá trị x là giá nhà 270.000 đô la, trung bình μ là 350.000 đô la, và độ lệch chuẩn σ là 40.000 đô la. Tính điểm z.</p>
+<h4>Lời giải</h4>
+<p>Điểm z có thể được tính như sau: z = (270.000 − 350.000) / 40.000 = −80.000 / 40.000 = −2.</p>
+<p>Điểm z −2 này cho thấy giá bán cho ngôi nhà này là 2 độ lệch chuẩn dưới trung bình, đại diện cho một giá trị dữ liệu thấp hơn đáng kể so với trung bình.</p>
+<h3>Sử dụng Python để tính các đo lường vị trí cho một tập dữ liệu</h3>
+<p>DataFrame.describe() cũng tính các đo lường vị trí khác nhau trên mỗi cột của một tập dữ liệu. Hãy xem min, 25%, 50%, 75% và max trong Hình 3.4.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b4aac4e0fafe90d7016581e0369065c70d968ffc" alt="A data table summarizing statistics about 966 items in the &#xE2;&#x80;&#x9C;movie profit&#xE2;&#x80;&#x9D; dataset. The minimum, maximum, and quartile rows are highlighted. The minimum rating is 3.3, the minimum duration is 69, the minimum US gross earnings are $.01 million, and the minimum worldwide gross earnings are $176.6 million. The maximum rating is about 9.2, the maximum duration is 238, the maximum US gross earnings are about $936.7 million, and the maximum worldwide gross earnings are about $2.847 billion. For the 25th percentile, the rating is about 6.2, the duration is about 101.3, the US gross earnings are about $90.8 million, and the worldwide gross earnings are about $223.3 million. For the 50th percentile (median), the rating is about 6.8, the duration is about 116, the US gross earnings are about $129.2 million, and the worldwide gross earnings are about $309.3 million. For the 75th percentile, the rating is about 7.4, the duration is about 130, the US gross earnings are about $187.1 million, and the worldwide gross earnings are about $472.6 million." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.4 Đầu ra của DataFrame.describe() với tập dữ liệu Movie Profit</figcaption></figure>
+</div>
+<div>
+<h2>3.4 Lý thuyết xác suất</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>3.4.1 Mô tả các khái niệm cơ bản của xác suất và áp dụng những khái niệm này cho các ứng dụng thế giới thực trong khoa học dữ liệu.</li><li>3.4.2 Áp dụng xác suất có điều kiện và Định lý Bayes.</li></ul>
+<p>Xác suất là một đo lường số đánh giá khả năng xảy ra của một sự kiện. Các ứng dụng xác suất có mặt khắp nơi trong khoa học dữ liệu vì nhiều quyết định trong kinh doanh, khoa học và kỹ thuật dựa trên các cân nhắc xác suất. Tất cả chúng ta đều sử dụng tính toán xác suất mỗi ngày khi chúng ta quyết định, ví dụ, có mang ô đi làm hay không, tuyến đường tối ưu cho chuyến đi làm buổi sáng, hoặc lựa chọn chuyên ngành đại học.</p>
+<h3>Các khái niệm cơ bản của xác suất</h3>
+<p>Tất cả chúng ta đều đã sử dụng xác suất theo cách này hay cách khác hằng ngày. Trước khi rời nhà, bạn có thể muốn biết xác suất mưa. Xác suất nhận được mặt ngửa trong một lần tung đồng xu là một phần hai, hoặc 0,5.</p>
+<p>Một nhà khoa học dữ liệu quan tâm đến việc biểu diễn xác suất dưới dạng một con số giữa 0 và 1 (bao gồm), trong đó 0 cho thấy không thể (sự kiện sẽ không xảy ra) và 1 cho thấy chắc chắn (sự kiện sẽ xảy ra). Xác suất của một sự kiện rơi vào giữa 0 và 1 phản ánh mức độ không chắc chắn liên quan đến sự kiện.</p>
+<p>Đây là một số thuật ngữ chúng ta sẽ sử dụng trong phân tích liên quan đến xác suất:</p>
+<ul><li>Một kết quả là kết quả của một lần thử duy nhất trong một thí nghiệm xác suất.</li><li>Không gian mẫu là tập hợp mọi kết quả có thể trong một thí nghiệm xác suất.</li><li>Một sự kiện là một tập con nào đó của không gian mẫu. Ví dụ, một sự kiện có thể là tung được một số chẵn trên một con xúc xắc sáu mặt. Sự kiện này tương ứng với ba kết quả, cụ thể là tung được 2, 4 hoặc 6 trên xúc xắc.</li></ul>
+<p>Để tính xác suất, chúng ta có thể sử dụng một số cách tiếp cận, bao gồm xác suất tần suất tương đối, dựa trên dữ liệu thực tế, và xác suất lý thuyết, dựa trên điều kiện lý thuyết.</p>
+<h4>Xác suất tần suất tương đối</h4>
+<p>Xác suất tần suất tương đối là một phương pháp xác định khả năng một sự kiện xảy ra dựa trên tần suất quan sát được của sự xuất hiện của nó trong một mẫu hoặc quần thể đã cho. Một nhà khoa học dữ liệu thực hiện hoặc quan sát một thủ tục và xác định số lần một Sự kiện A nhất định xảy ra. Xác suất của Sự kiện A, được ký hiệu là P(A), sau đó được tính dựa trên dữ liệu đã được thu thập từ thí nghiệm, như sau: P(A) = số lần A xảy ra / tổng số lần thử.</p>
+<h3>Ví dụ 3.14</h3>
+<h4>Bài toán</h4>
+<p>Một tổ chức thăm dò hỏi một mẫu 400 người xem họ có ủng hộ tăng tài trợ cho các trường địa phương hay không; 312 người trả lời cho thấy họ ủng hộ tăng tài trợ. Tính xác suất một người được chọn ngẫu nhiên sẽ ủng hộ tăng tài trợ cho các trường địa phương.</p>
+<h4>Lời giải</h4>
+<p>Sử dụng dữ liệu thu thập từ cuộc thăm dò này, tổng cộng 400 người được hỏi câu hỏi, và 312 người ủng hộ tăng tài trợ trường học. Xác suất cho một người được chọn ngẫu nhiên ủng hộ tăng tài trợ sau đó có thể được tính như sau (lưu ý rằng Sự kiện A trong ví dụ này tương ứng với sự kiện một người ủng hộ tăng tài trợ): P(A) = 312 / 400 = 0,78.</p>
+<h3>Ví dụ 3.15</h3>
+<h4>Bài toán</h4>
+<p>Một bệnh nhân y tế được thông báo họ cần phẫu thuật đầu gối, và họ hỏi bác sĩ ước lượng xác suất thành công cho thủ thuật phẫu thuật. Bác sĩ xem xét dữ liệu từ hai năm qua và xác định có 200 ca phẫu thuật đầu gối như vậy được thực hiện và 188 ca trong số đó thành công. Dựa trên dữ liệu quá khứ này, bác sĩ tính xác suất thành công cho phẫu thuật đầu gối (lưu ý rằng Sự kiện A trong ví dụ này tương ứng với sự kiện một bệnh nhân có kết quả phẫu thuật đầu gối thành công).</p>
+<h4>Lời giải</h4>
+<p>Sử dụng dữ liệu thu thập từ hai năm qua, có 200 ca phẫu thuật được thực hiện, với 188 thành công. Xác suất sau đó có thể được tính là: P(A) = 188 / 200 = 0,94.</p>
+<p>Bác sĩ thông báo cho bệnh nhân rằng có 94% cơ hội thành công cho ca phẫu thuật đầu gối sắp tới.</p>
+<h4>Xác suất lý thuyết</h4>
+<p>Xác suất lý thuyết là phương pháp được dùng khi các kết quả trong một thí nghiệm xác suất có khả năng bằng nhau — tức là, dưới điều kiện lý thuyết.</p>
+<p>Công thức được dùng cho xác suất lý thuyết tương tự công thức được dùng cho xác suất thực nghiệm. Xác suất lý thuyết xét mọi kết quả có thể cho một thí nghiệm được biết trước để dữ liệu quá khứ không cần thiết trong tính toán cho xác suất lý thuyết: P(A) = số kết quả thuận lợi cho A / tổng số kết quả có thể.</p>
+<p>Ví dụ, xác suất lý thuyết tung được một số chẵn khi tung một con xúc xắc sáu mặt là 3/6 (là 1/2, hoặc 0,5). Có 3 kết quả tương ứng với tung được một số chẵn, và có tổng cộng 6 kết quả trong không gian mẫu. Lưu ý tính toán này có thể được thực hiện mà không cần thực hiện bất kỳ thí nghiệm nào vì các kết quả có khả năng bằng nhau.</p>
+<h3>Ví dụ 3.16</h3>
+<h4>Bài toán</h4>
+<p>Một học sinh đang làm một câu hỏi trắc nghiệm có 5 đáp án có thể. Học sinh không có ý tưởng nào về đáp án đúng, vì vậy học sinh đoán ngẫu nhiên. Xác suất học sinh chọn đáp án đúng là gì?</p>
+<h4>Lời giải</h4>
+<p>Vì học sinh đang đoán, mỗi lựa chọn đáp án có khả năng được chọn bằng nhau. Có 1 đáp án đúng trong số 5 lựa chọn có thể. Xác suất chọn đáp án đúng có thể được tính là: P(đúng) = 1 / 5 = 0,2.</p>
+<p>Lưu ý trong Ví dụ 3.16 rằng xác suất có thể được viết dưới dạng phân số, số thập phân hoặc tỷ lệ phần trăm.</p>
+<p>Cũng lưu ý rằng bất kỳ xác suất nào cũng phải nằm giữa 0 và 1 bao gồm. Một sự kiện có xác suất bằng không sẽ không bao giờ xảy ra, và một sự kiện có xác suất bằng 1 chắc chắn xảy ra. Một xác suất lớn hơn 1 là không thể, và một xác suất âm là không thể.</p>
+<h4>Phần bù của một sự kiện</h4>
+<p>Phần bù của một sự kiện là tập hợp mọi kết quả trong không gian mẫu không được bao gồm trong sự kiện. Phần bù của Sự kiện A thường được ký hiệu là A′ (A phẩy). Để tìm xác suất của phần bù của Sự kiện A, trừ xác suất của Sự kiện A khỏi 1: P(A′) = 1 − P(A).</p>
+<h3>Ví dụ 3.17</h3>
+<h4>Bài toán</h4>
+<p>Một công ty ước lượng xác suất một nhân viên sẽ cung cấp thông tin bí mật cho một tin tặc là 0,1%. Xác định xác suất một nhân viên sẽ không cung cấp bất kỳ thông tin bí mật nào trong một nỗ lực tấn công.</p>
+<h4>Lời giải</h4>
+<p>Hãy để Sự kiện A là sự kiện nhân viên sẽ cung cấp thông tin bí mật cho một tin tặc. Sau đó phần bù của Sự kiện này A′ là sự kiện một nhân viên sẽ không cung cấp bất kỳ thông tin bí mật nào trong một nỗ lực tấn công. P(A′) = 1 − 0,001 = 0,999.</p>
+<p>Có 99,9% xác suất một nhân viên sẽ không cung cấp bất kỳ thông tin bí mật nào trong một nỗ lực tấn công.</p>
+<h3>Xác suất có điều kiện và Định lý Bayes</h3>
+<p>Các nhà khoa học dữ liệu thường quan tâm đến việc xác định xác suất có điều kiện, hoặc sự xuất hiện của một sự kiện có điều kiện hoặc phụ thuộc vào một sự kiện khác. Ví dụ, một nhà nghiên cứu y tế có thể quan tâm biết liệu chẩn đoán hen suyễn cho một bệnh nhân có phụ thuộc vào việc bệnh nhân phơi nhiễm với chất ô nhiễm không khí hay không. Ngoài ra, khi tính xác suất có điều kiện, đôi khi chúng ta có thể sửa đổi một ước lượng xác suất dựa trên thông tin bổ sung thu được. Như chúng ta sẽ thấy trong mục tiếp theo, Định lý Bayes cho phép thông tin mới được dùng để tinh chỉnh một ước lượng xác suất.</p>
+<h4>Xác suất có điều kiện</h4>
+<p>Một xác suất có điều kiện là xác suất của một sự kiện cho trước một sự kiện khác đã xảy ra. Ký hiệu cho xác suất có điều kiện là P(A|B), biểu thị xác suất của Sự kiện A, cho trước Sự kiện B đã xảy ra. Đường thẳng đứng giữa A và B biểu thị điều kiện “cho trước”. (Trong ký hiệu này, đường thẳng đứng không biểu thị phép chia).</p>
+<p>Ví dụ, chúng ta có thể muốn biết xác suất một người nhận vé phạt đỗ xe cho trước một người không bỏ tiền nào vào đồng hồ đỗ xe. Hoặc một nhà nghiên cứu y tế có thể quan tâm đến xác suất một bệnh nhân phát triển bệnh tim cho trước bệnh nhân là người hút thuốc.</p>
+<p>Nếu sự xuất hiện của một sự kiện ảnh hưởng xác suất xuất hiện cho một sự kiện khác, chúng ta nói các sự kiện là phụ thuộc; nếu không, các sự kiện là độc lập. Sự kiện phụ thuộc là các sự kiện mà sự xuất hiện của một sự kiện ảnh hưởng xác suất xuất hiện của một sự kiện khác. Sự kiện độc lập là các sự kiện mà xác suất xuất hiện của một sự kiện không bị ảnh hưởng bởi sự xuất hiện của một sự kiện khác. Sự phụ thuộc của các sự kiện có hàm ý quan trọng trong nhiều lĩnh vực như tiếp thị, kỹ thuật, tâm lý học và y học.</p>
+<h3>Ví dụ 3.18</h3>
+<h4>Bài toán</h4>
+<p>Xác định xem hai sự kiện là phụ thuộc hay độc lập:</p>
+<ul><li>Tung được 3 trong một lần tung xúc xắc, tung được 4 trong lần tung xúc xắc thứ hai</li><li>Nhận được mặt ngửa trong một lần tung đồng xu và nhận được mặt sấp trong lần tung đồng xu thứ hai</li><li>Chọn năm cầu thủ bóng rổ từ một đội bóng rổ chuyên nghiệp và chiều cao của một cầu thủ lớn hơn 6 feet</li><li>Chọn một lá Át từ một bộ bài 52 lá, trả lá bài lại chồng gốc, rồi chọn một lá Già</li><li>Chọn một lá Át từ một bộ bài 52 lá, không trả lá bài lại chồng gốc, rồi chọn một lá Già</li></ul>
+<h4>Lời giải</h4>
+<ul><li>Kết quả của một lần tung không ảnh hưởng kết quả cho lần tung tiếp theo, vì vậy những sự kiện này là độc lập.</li><li>Kết quả của một lần tung đồng xu không ảnh hưởng kết quả cho bất kỳ lần tung đồng xu nào khác, vì vậy những sự kiện này là độc lập.</li><li>Thông thường, cầu thủ bóng rổ là những cá nhân cao, và vì vậy họ có khả năng có chiều cao lớn hơn 6 feet hơn so với công chúng nói chung, vì vậy những sự kiện này là phụ thuộc.</li><li>Bằng cách chọn một lá Át từ một bộ bài 52 lá rồi thay thế lá bài, điều này khôi phục bộ bài về trạng thái gốc của nó, vì vậy xác suất chọn một lá Già không bị ảnh hưởng bởi việc chọn lá Át. Vì vậy những sự kiện này là độc lập.</li><li>Bằng cách chọn một lá Át từ một bộ bài 52 lá rồi không thay thế lá bài, điều này sẽ dẫn đến chỉ còn 51 lá bài trong bộ bài. Do đó, xác suất chọn một lá Già bị ảnh hưởng bởi việc chọn lá Át, vì vậy những sự kiện này là phụ thuộc.</li></ul>
+<p>Có một số cách sử dụng xác suất có điều kiện trong các ứng dụng khoa học dữ liệu.</p>
+<p>Xác suất có điều kiện có thể được định nghĩa như sau: P(A|B) = P(A và B) / P(B), với P(B) ≠ 0.</p>
+<p>Khi đánh giá xác suất có điều kiện của P(A|B), nếu hai sự kiện là độc lập, điều này cho thấy Sự kiện A không bị ảnh hưởng bởi sự xuất hiện của Sự kiện B, vì vậy chúng ta có thể viết P(A|B) = P(A) cho các sự kiện độc lập.</p>
+<p>Nếu chúng ta xác định P(A|B) không bằng P(A), điều này cho thấy các sự kiện là phụ thuộc.</p>
+<p>P(A|B) = P(A) ngụ ý các sự kiện độc lập, trong đó P(B) ≠ 0.</p>
+<p>P(A|B) ≠ P(A) ngụ ý các sự kiện phụ thuộc.</p>
+<h3>Ví dụ 3.19</h3>
+<h4>Bài toán</h4>
+<p>Bảng 3.2 cho thấy số lượng bằng điều dưỡng và bằng phi điều dưỡng tại một trường đại học cho một năm cụ thể, và dữ liệu được chia theo nhóm tuổi. Tính xác suất một sinh viên tốt nghiệp được chọn ngẫu nhiên đã nhận được bằng điều dưỡng, cho trước sinh viên tốt nghiệp ở nhóm tuổi 23 trở lên.</p>
+<table><tr><td>Nhóm tuổi</td><td>Bằng điều dưỡng</td><td>Bằng phi điều dưỡng</td><td>Tổng</td></tr><tr><td>22 trở xuống</td><td>1036</td><td>1287</td><td>2323</td></tr><tr><td>23 trở lên</td><td>986</td><td>932</td><td>1918</td></tr><tr><td>Tổng</td><td>2022</td><td>2219</td><td>4241</td></tr></table>
+<h4>Lời giải</h4>
+<p>Vì chúng ta được cho biết nhóm quan tâm là những sinh viên tốt nghiệp ở nhóm tuổi 23 trở lên, chỉ tập trung vào hàng thứ hai trong bảng.</p>
+<p>Chỉ xem xét hàng thứ hai trong bảng, chúng ta quan tâm đến xác suất một sinh viên tốt nghiệp được chọn ngẫu nhiên đã nhận được bằng điều dưỡng. Không gian mẫu rút gọn gồm 1.918 sinh viên tốt nghiệp, và 986 người trong số họ đã nhận bằng điều dưỡng. Vì vậy xác suất có thể được tính là: 986 / 1918 ≈ 0,514.</p>
+<p>Một phương pháp khác để phân tích ví dụ này là viết lại xác suất có điều kiện bằng phương trình cho P(A và B), như sau: P(B|A) = P(A và B) / P(A).</p>
+<p>Bây giờ chúng ta có thể sử dụng phương trình này để tính xác suất một sinh viên tốt nghiệp được chọn ngẫu nhiên đã nhận được bằng điều dưỡng, cho trước sinh viên tốt nghiệp ở nhóm tuổi 23 trở lên. Xác suất của A và B là xác suất một sinh viên tốt nghiệp đã nhận bằng điều dưỡng và cũng ở nhóm tuổi 23 trở lên. Từ bảng, có 986 sinh viên tốt nghiệp đã kiếm được bằng điều dưỡng và cũng ở nhóm tuổi 23 trở lên. Vì số lượng sinh viên tốt nghiệp này trong tổng kích thước mẫu 4.241, chúng ta có thể viết xác suất của Sự kiện A và B là: P(A và B) = 986 / 4241 ≈ 0,233.</p>
+<p>Chúng ta cũng có thể tính xác suất một sinh viên tốt nghiệp ở nhóm tuổi 23 trở lên. Từ bảng, có 1.918 sinh viên tốt nghiệp trong nhóm tuổi này trong tổng kích thước mẫu 4.241, vì vậy chúng ta có thể viết xác suất cho Sự kiện A là: P(A) = 1918 / 4241 ≈ 0,452.</p>
+<p>Tiếp theo, chúng ta có thể thay thế những xác suất này vào công thức cho P(B|A), như sau: P(B|A) = 0,233 / 0,452 ≈ 0,514, khớp với kết quả trực tiếp ở trên.</p>
+<h4>Xác suất ít nhất một</h4>
+<p>Xác suất ít nhất một lần xuất hiện của một sự kiện thường được quan tâm trong nhiều ứng dụng khoa học dữ liệu. Ví dụ, một bác sĩ có thể quan tâm biết xác suất ít nhất một ca phẫu thuật sẽ được thực hiện tuần này sẽ liên quan đến nhiễm trùng loại nào đó.</p>
+<p>Cụm từ “ít nhất một” ngụ ý điều kiện một hoặc nhiều thành công. Từ góc độ không gian mẫu, một hoặc nhiều thành công là phần bù của “không thành công”. Sử dụng quy tắc phần bù đã thảo luận trước đó, chúng ta có thể viết công thức xác suất sau: P(ít nhất một) = 1 − P(không có).</p>
+<p>Làm ví dụ, chúng ta có thể tìm xác suất tung một con xúc xắc 3 lần và nhận được ít nhất một mặt bốn trong bất kỳ lần tung nào. Điều này có thể được tính bằng cách trước tiên tìm xác suất không quan sát được mặt bốn trong bất kỳ lần tung nào rồi trừ xác suất này khỏi 1. Xác suất không quan sát được mặt bốn trong một lần tung xúc xắc là 5/6. Do đó, xác suất tung một con xúc xắc 3 lần và nhận được ít nhất một mặt bốn trong bất kỳ lần tung nào là 1 − (5/6)³ = 0,421.</p>
+<h3>Ví dụ 3.20</h3>
+<h4>Bài toán</h4>
+<p>Từ dữ liệu quá khứ, quản trị viên bệnh viện xác định xác suất một ca phẫu thuật đầu gối sẽ thành công là 0,89.</p>
+<ul><li>Trong một ngày nhất định, bệnh viện lên lịch bốn ca phẫu thuật đầu gối sẽ được thực hiện. Tính xác suất mọi bốn ca phẫu thuật này sẽ thành công.</li><li>Tính xác suất không ca phẫu thuật đầu gối nào trong số này sẽ thành công.</li><li>Tính xác suất ít nhất một trong các ca phẫu thuật đầu gối sẽ thành công.</li></ul>
+<h4>Lời giải</h4>
+<ul><li>Để mọi bốn ca phẫu thuật thành công, chúng ta có thể diễn giải điều đó là ca phẫu thuật đầu tiên sẽ thành công, và ca phẫu thuật thứ hai sẽ thành công, và ca phẫu thuật thứ ba sẽ thành công, và ca phẫu thuật thứ tư sẽ thành công. Vì xác suất thành công cho một ca phẫu thuật đầu gối không ảnh hưởng xác suất thành công cho một ca phẫu thuật đầu gối khác, chúng ta có thể giả định những sự kiện này là độc lập. Dựa trên điều này, xác suất mọi bốn ca phẫu thuật sẽ thành công có thể được tính bằng công thức xác suất cho P(A và B) bằng cách nhân các xác suất lại với nhau: P(A và B và C và D) = P(A) · P(B) · P(C) · P(D) = 0,89 · 0,89 · 0,89 · 0,89 = 0,627. Có khoảng 63% cơ hội mọi bốn ca phẫu thuật đầu gối sẽ thành công.</li><li>Xác suất một ca phẫu thuật đầu gối sẽ không thành công có thể được tính bằng quy tắc phần bù. Nếu xác suất một ca phẫu thuật thành công là 0,89, thì xác suất ca phẫu thuật sẽ không thành công là 0,11: P(A′) = 1 − P(A) = 1 − 0,89 = 0,11. Dựa trên điều này, xác suất mọi bốn ca phẫu thuật sẽ không thành công có thể được tính bằng công thức xác suất cho P(A và B) bằng cách nhân các xác suất lại với nhau: P(A′ và B′ và C′ và D′) = P(A′) · P(B′) · P(C′) · P(D′) = 0,11 · 0,11 · 0,11 · 0,11 = 0,00015. Vì đây là một xác suất rất nhỏ, rất khó có khả năng không ca phẫu thuật nào sẽ thành công.</li><li>Để tính xác suất ít nhất một trong các ca phẫu thuật đầu gối sẽ thành công, sử dụng công thức xác suất cho “ít nhất một”, được tính là phần bù của sự kiện “không ca nào thành công”. P(ít nhất một thành công) = 1 − P(không thành công) = 1 − 0,00015 = 0,99985. Điều này cho thấy có xác suất rất cao ít nhất một trong các ca phẫu thuật đầu gối sẽ thành công.</li></ul>
+<h4>Định lý Bayes</h4>
+<p>Định lý Bayes là một kỹ thuật thống kê cho phép sửa đổi ước lượng xác suất dựa trên thông tin hoặc bằng chứng mới cho phép ra quyết định chính xác và hiệu quả hơn trong các tình huống không chắc chắn. Định lý Bayes thường được dùng để giúp đánh giá xác suất liên quan đến chẩn đoán y tế như xác suất một bệnh nhân sẽ phát triển ung thư dựa trên kết quả sàng lọc xét nghiệm. Điều này có thể quan trọng trong phân tích y tế để giúp đánh giá tác động của một dương tính giả, là tình huống bệnh nhân không mắc bệnh nhưng xét nghiệm sàng lọc cho chỉ định sai rằng bệnh nhân mắc bệnh.</p>
+<p>Định lý Bayes cho phép tính xác suất có điều kiện P(A|B). Có một số dạng của Định lý Bayes, như thể hiện: P(A|B) = P(B|A) · P(A) / P(B), và mở rộng, P(A|B) = P(B|A) · P(A) / [P(B|A) · P(A) + P(B|A′) · P(A′)].</p>
+<h3>Ví dụ 3.21</h3>
+<h4>Bài toán</h4>
+<p>Giả định một loại ung thư nhất định ảnh hưởng 3% quần thể. Gọi sự kiện một người mắc ung thư là “Sự kiện A”, vì vậy: P(A) = 0,03 và P(A′) = 0,97.</p>
+<p>Một bệnh nhân có thể trải qua một xét nghiệm sàng lọc cho loại ung thư này. Giả định xác suất một dương tính thật từ xét nghiệm sàng lọc là 75%, cho thấy xác suất một người có kết quả xét nghiệm dương tính cho trước họ thực sự mắc ung thư là 0,75. Cũng giả định xác suất một dương tính giả từ xét nghiệm sàng lọc là 15%, cho thấy xác suất một người có kết quả xét nghiệm dương tính cho trước họ không mắc ung thư là 0,15.</p>
+<p>Một nhà nghiên cứu y tế quan tâm đến việc tính xác suất một bệnh nhân thực sự mắc ung thư cho trước xét nghiệm sàng lọc cho thấy kết quả dương tính.</p>
+<p>Nhà nghiên cứu quan tâm đến việc tính P(A|B), trong đó Sự kiện A là người thực sự mắc ung thư và Sự kiện B là sự kiện người cho thấy kết quả dương tính trong xét nghiệm sàng lọc. Sử dụng Định lý Bayes để tính xác suất có điều kiện này.</p>
+<h4>Lời giải</h4>
+<p>Từ ví dụ, các xác suất sau đây đã biết: P(A) = 0,03, P(A′) = 0,97, P(B|A) = 0,75, P(B|A′) = 0,15.</p>
+<p>Các xác suất có điều kiện có thể được diễn giải như sau: P(B|A) là xác suất xét nghiệm dương tính cho trước bệnh nhân mắc ung thư, và P(B|A′) là xác suất xét nghiệm dương tính cho trước bệnh nhân không mắc ung thư.</p>
+<p>Thay thế những xác suất này vào công thức cho Định lý Bayes dẫn đến điều sau: P(A|B) = (0,75 × 0,03) / [(0,75 × 0,03) + (0,15 × 0,97)] = 0,0225 / (0,0225 + 0,1455) = 0,0225 / 0,168 ≈ 0,134.</p>
+<p>Kết quả này từ Định lý Bayes cho thấy ngay cả khi một bệnh nhân nhận được kết quả xét nghiệm dương tính từ xét nghiệm sàng lọc, điều này không ngụ ý khả năng cao bệnh nhân mắc ung thư. Chỉ có 13% cơ hội bệnh nhân mắc ung thư cho trước một kết quả xét nghiệm dương tính từ xét nghiệm sàng lọc.</p>
+</div>
+<div>
+<h2>3.5 Phân phối xác suất rời rạc và liên tục</h2>
+<h3>Kết quả học tập</h3>
+<p>Khi kết thúc mục này, bạn sẽ có thể:</p>
+<ul><li>3.5.1 Mô tả các khía cạnh cơ bản của phân phối xác suất.</li><li>3.5.2 Áp dụng phân phối xác suất rời rạc bao gồm phân phối nhị thức và Poisson.</li><li>3.5.3 Áp dụng phân phối xác suất liên tục bao gồm phân phối mũ và chuẩn.</li><li>3.5.4 Sử dụng Python để áp dụng nhiều phân phối xác suất khác nhau cho các ứng dụng xác suất.</li></ul>
+<p>Phân phối xác suất được dùng để mô hình hóa nhiều tình huống khác nhau để hỗ trợ phân tích và dự đoán xác suất, và chúng được dùng rộng rãi để giúp hình thành các quyết định dựa trên xác suất. Ví dụ, nếu một bác sĩ biết cân nặng của trẻ sơ sinh tuân theo phân phối chuẩn (hình chuông), bác sĩ có thể sử dụng thông tin này để giúp xác định trẻ sơ sinh có khả năng thiếu cân, điều này có thể cho thấy một tình trạng y tế cần điều tra thêm. Sử dụng phân phối chuẩn, bác sĩ có thể tính chỉ một tỷ lệ phần trăm nhỏ trẻ em có cân nặng dưới một ngưỡng nhất định, điều này có thể thúc đẩy bác sĩ điều tra thêm nguyên nhân của cân nặng thấp. Hoặc một nhà nghiên cứu y tế có thể quan tâm đến xác suất một người sẽ bị huyết áp cao hoặc xác suất một người sẽ có nhóm máu O.</p>
+<h3>Tổng quan về phân phối xác suất</h3>
+<p>Để bắt đầu thảo luận của chúng ta về phân phối xác suất, một số thuật ngữ sẽ hữu ích:</p>
+<ul><li>Biến ngẫu nhiên — một biến trong đó một giá trị số duy nhất được gán cho một kết quả cụ thể từ một thí nghiệm. Thông thường chữ x được dùng để biểu thị một biến ngẫu nhiên. Ví dụ, gán các giá trị số 1, 2, 3, … 13 cho các lá bài được chọn từ một bộ bài tiêu chuẩn 52 lá Át, 2, 3, … 10, Bồi, Đầm, Già. Lưu ý chúng ta không thể sử dụng “Bồi” làm giá trị của biến ngẫu nhiên vì theo định nghĩa một biến ngẫu nhiên phải là một giá trị số.</li><li>Biến ngẫu nhiên rời rạc — một biến ngẫu nhiên được xem là rời rạc nếu có một số lượng hữu hạn hoặc đếm được các giá trị biến ngẫu nhiên có thể nhận. (Nếu có vô hạn giá trị, số lượng giá trị là đếm được nếu có thể đếm chúng riêng lẻ.) Thông thường, một biến ngẫu nhiên rời rạc là kết quả của một phép đếm loại nào đó. Ví dụ, nếu biến ngẫu nhiên x đại diện cho số lượng ô tô trong một bãi đỗ xe, thì các giá trị x có thể nhận chỉ có thể là số nguyên vì sẽ không có ý nghĩa khi có x = 15,37 ô tô trong bãi đỗ xe.</li><li>Biến ngẫu nhiên liên tục — một biến ngẫu nhiên được xem là liên tục nếu giá trị của biến ngẫu nhiên có thể nhận bất kỳ giá trị nào trong một khoảng. Thông thường, một biến ngẫu nhiên liên tục là kết quả của một phép đo loại nào đó. Ví dụ, nếu biến ngẫu nhiên x đại diện cho cân nặng của một túi táo, thì x có thể nhận bất kỳ giá trị nào như x = 2,45734 pound táo.</li></ul>
+<p>Tóm lại, sự khác biệt giữa phân phối xác suất rời rạc và liên tục liên quan đến bản chất của các biến ngẫu nhiên chúng đại diện. Phân phối xác suất rời rạc liên quan đến các biến nhận một số lượng hữu hạn hoặc vô hạn đếm được các giá trị phân biệt. Phân phối xác suất liên tục xử lý các biến ngẫu nhiên có thể nhận bất kỳ giá trị nào trong một phạm vi hoặc khoảng đã cho. Điều quan trọng là xác định và phân biệt biến ngẫu nhiên rời rạc và liên tục vì các phương pháp thống kê khác nhau được dùng để phân tích mỗi loại.</p>
+<h3>Ví dụ 3.22</h3>
+<h4>Bài toán</h4>
+<p>Một đồng xu được tung ba lần. Xác định một biến ngẫu nhiên khả thi có thể được gán để đại diện cho số lượng mặt ngửa quan sát được trong thí nghiệm này.</p>
+<h4>Lời giải</h4>
+<p>Một gán biến ngẫu nhiên khả thi có thể là để x đếm số lượng mặt ngửa quan sát được trong mỗi kết quả có thể trong không gian mẫu. Khi tung một đồng xu ba lần, có tám kết quả có thể, và x sẽ là số đếm số tương ứng với số lượng mặt ngửa quan sát được cho mỗi kết quả. Lưu ý rằng các giá trị có thể cho biến ngẫu nhiên x là 0, 1, 2 và 3, như thể hiện trong Bảng 3.3.</p>
+<table><tr><td>Kết quả lần tung #1</td><td>Kết quả lần tung #2</td><td>Kết quả lần tung #3</td><td>Giá trị của biến ngẫu nhiên x</td></tr><tr><td>Ngửa</td><td>Ngửa</td><td>Ngửa</td><td>3</td></tr><tr><td>Ngửa</td><td>Ngửa</td><td>Sấp</td><td>2</td></tr><tr><td>Ngửa</td><td>Sấp</td><td>Ngửa</td><td>2</td></tr><tr><td>Ngửa</td><td>Sấp</td><td>Sấp</td><td>1</td></tr><tr><td>Sấp</td><td>Ngửa</td><td>Ngửa</td><td>2</td></tr><tr><td>Sấp</td><td>Ngửa</td><td>Sấp</td><td>1</td></tr><tr><td>Sấp</td><td>Sấp</td><td>Ngửa</td><td>1</td></tr><tr><td>Sấp</td><td>Sấp</td><td>Sấp</td><td>0</td></tr></table>
+<h3>Ví dụ 3.23</h3>
+<h4>Bài toán</h4>
+<p>Xác định các biến ngẫu nhiên sau đây là biến ngẫu nhiên rời rạc hay liên tục:</p>
+<ul><li>Lượng xăng, tính bằng gallon, được dùng để đổ đầy một bình xăng</li><li>Số lượng trẻ em mỗi hộ gia đình trong một khu phố nhất định</li><li>Số lượng tin nhắn văn bản được gửi bởi một học sinh nhất định trong một ngày cụ thể</li><li>Số lượng bão ảnh hưởng Florida trong một năm đã cho</li><li>Lượng mưa, tính bằng inch, ở Detroit, Michigan, trong một tháng nhất định</li></ul>
+<h4>Lời giải</h4>
+<ul><li>Số lượng gallon xăng được dùng để đổ đầy một bình xăng có thể nhận bất kỳ giá trị nào, như 12,3489, vì vậy điều này đại diện cho một biến ngẫu nhiên liên tục.</li><li>Số lượng trẻ em mỗi hộ gia đình trong một khu phố nhất định chỉ có thể nhận một số giá trị rời rạc nhất định như 0, 1, 2, 3, v.v., vì vậy điều này đại diện cho một biến ngẫu nhiên rời rạc.</li><li>Số lượng tin nhắn văn bản được gửi bởi một học sinh nhất định trong một ngày cụ thể chỉ có thể nhận một số giá trị rời rạc nhất định như 26, 10, 17, v.v., vì vậy điều này đại diện cho một biến ngẫu nhiên rời rạc.</li><li>Số lượng bão ảnh hưởng Florida trong một năm đã cho chỉ có thể nhận một số giá trị nhất định như 0, 1, 2, 3, v.v., vì vậy điều này đại diện cho một biến ngẫu nhiên rời rạc.</li><li>Số lượng inch mưa ở Detroit, Michigan, trong một tháng nhất định có thể nhận bất kỳ giá trị nào, như 2,0563, vì vậy điều này đại diện cho một biến ngẫu nhiên liên tục.</li></ul>
+<h3>Phân phối xác suất rời rạc: Nhị thức và Poisson</h3>
+<p>Biến ngẫu nhiên rời rạc được quan tâm trong nhiều ứng dụng khoa học dữ liệu, và có một số phân phối xác suất áp dụng cho biến ngẫu nhiên rời rạc. Trong chương này, chúng ta trình bày phân phối nhị thức và phân phối Poisson, là hai phân phối xác suất thường được dùng để mô hình hóa biến ngẫu nhiên rời rạc cho các loại sự kiện khác nhau.</p>
+<h4>Phân phối nhị thức</h4>
+<p>Phân phối nhị thức được dùng trong các ứng dụng mà có hai kết quả có thể cho mỗi lần thử trong một thí nghiệm và hai kết quả có thể có thể được xem là thành công hoặc thất bại. Ví dụ, khi một cầu thủ bóng chày ở lượt đánh, cầu thủ hoặc đánh trúng hoặc không đánh trúng. Có nhiều ứng dụng của thí nghiệm nhị thức xảy ra trong y học, tâm lý học, kỹ thuật, khoa học, tiếp thị và các lĩnh vực khác.</p>
+<p>Có nhiều thí nghiệm thống kê mà kết quả của mỗi lần thử có thể được xem là thành công hoặc thất bại. Ví dụ, khi tung một đồng xu, hai kết quả là ngửa hoặc sấp. Khi tung một con xúc xắc, hai kết quả có thể được xem là một số chẵn xuất hiện trên mặt xúc xắc hoặc một số lẻ xuất hiện trên mặt xúc xắc. Khi thực hiện một nghiên cứu tiếp thị, một khách hàng có thể được hỏi xem họ thích hay không thích một sản phẩm nhất định. Lưu ý rằng từ “thành công” ở đây không nhất thiết ngụ ý một kết quả tốt. Ví dụ, nếu một khảo sát được thực hiện với người trưởng thành và mỗi người trưởng thành được hỏi xem họ có hút thuốc hay không, chúng ta có thể xem đáp án “có” là thành công và đáp án “không” là thất bại. Điều này nghĩa là nhà nghiên cứu có thể định nghĩa thành công và thất bại theo bất kỳ cách nào; tuy nhiên, phân phối nhị thức áp dụng khi chỉ có hai kết quả trong mỗi lần thử của một thí nghiệm.</p>
+<p>Các yêu cầu để xác định một thí nghiệm nhị thức và áp dụng phân phối nhị thức bao gồm:</p>
+<ul><li>Thí nghiệm quan tâm được lặp lại cho một số lượng lần thử cố định, và mỗi lần thử độc lập với các lần thử khác. Ví dụ, một nhà nghiên cứu thị trường có thể chọn một mẫu 20 người sẽ được khảo sát trong đó mỗi người trả lời sẽ trả lời bằng đáp án “có” hoặc “không”. Thí nghiệm này gồm 20 lần thử, và phản hồi của mỗi người đối với câu hỏi khảo sát có thể được xem là độc lập với phản hồi của người khác.</li><li>Chỉ có hai kết quả có thể cho mỗi lần thử, có thể được gắn nhãn là “thành công” hoặc “thất bại”.</li><li>Xác suất thành công vẫn giống nhau cho mỗi lần thử của thí nghiệm. Ví dụ, từ dữ liệu quá khứ chúng ta biết 35% mọi người thích vani là hương vị kem yêu thích của họ. Nếu một nhóm 15 cá nhân được khảo sát để hỏi xem vani có phải là hương vị kem yêu thích của họ hay không, xác suất thành công cho mỗi lần thử sẽ là 0,35.</li><li>Biến ngẫu nhiên x sẽ đếm số lượng thành công trong thí nghiệm. Lưu ý rằng vì x sẽ đếm số lượng thành công, điều này ngụ ý x sẽ là một biến ngẫu nhiên rời rạc. Ví dụ, nếu nhà nghiên cứu đang đếm số lượng người trong nhóm 15 người trả lời nói vani là hương vị kem yêu thích của họ, thì x có thể nhận các giá trị như 3 hoặc 7 hoặc 12, nhưng x không thể bằng 5,28 vì x đang đếm số lượng người.</li></ul>
+<p>Khi làm việc với một thí nghiệm nhị thức, việc xác định hai tham số cụ thể trong một thí nghiệm nhị thức là hữu ích:</p>
+<ul><li>Số lượng lần thử trong thí nghiệm. Gắn nhãn điều này là n.</li><li>Xác suất thành công cho mỗi lần thử (là một giá trị hằng số). Gắn nhãn điều này là p.</li></ul>
+<p>Sau đó chúng ta đếm số lượng thành công quan tâm làm giá trị của biến ngẫu nhiên rời rạc. Gắn nhãn điều này là x.</p>
+<h3>Ví dụ 3.24</h3>
+<h4>Bài toán</h4>
+<p>Một nhà nghiên cứu y tế đang thực hiện một nghiên cứu liên quan đến một loại phẫu thuật vai nhất định. Một mẫu 20 bệnh nhân gần đây đã trải qua phẫu thuật được chọn, và nhà nghiên cứu muốn xác định xác suất 18 trong số 20 bệnh nhân có kết quả thành công từ phẫu thuật. Từ dữ liệu quá khứ, nhà nghiên cứu biết xác suất thành công cho loại phẫu thuật này là 92%.</p>
+<ul><li>Thí nghiệm này có đáp ứng các yêu cầu cho một thí nghiệm nhị thức hay không?</li><li>Nếu vậy, xác định các giá trị của n, p và x trong thí nghiệm.</li></ul>
+<h4>Lời giải</h4>
+<ul><li>Thí nghiệm này đáp ứng các yêu cầu cho một thí nghiệm nhị thức vì thí nghiệm sẽ được lặp lại cho 20 lần thử, và mỗi phản hồi từ một bệnh nhân sẽ độc lập với các phản hồi khác. Mỗi trả lời từ một bệnh nhân sẽ là một trong hai phản hồi — phẫu thuật thành công hoặc phẫu thuật không thành công. Xác suất thành công vẫn giống nhau cho mỗi lần thử ở 92%. Biến ngẫu nhiên x có thể được dùng để đếm số lượng bệnh nhân trả lời phẫu thuật thành công.</li><li>Số lượng lần thử là 20 vì 20 bệnh nhân đang được khảo sát, vì vậy n = 20. Xác suất thành công cho mỗi ca phẫu thuật là 92%, vì vậy p = 0,92. Số lượng thành công quan tâm là 18 vì nhà nghiên cứu muốn xác định xác suất 18 trong số 20 bệnh nhân có kết quả thành công từ phẫu thuật, vì vậy x = 18.</li></ul>
+<p>Khi tính xác suất cho x thành công trong một thí nghiệm nhị thức, một công thức xác suất nhị thức có thể được sử dụng, nhưng trong nhiều trường hợp công nghệ được dùng thay thế để hợp lý hóa các tính toán.</p>
+<p>Hàm khối xác suất (PMF) cho phân phối nhị thức mô tả xác suất nhận được chính xác x thành công trong n lần thử Bernoulli độc lập, mỗi lần có xác suất thành công p. PMF được cho bởi công thức: P(X = x) = C(n, x) · pˣ · (1 − p)ⁿ⁻ˣ.</p>
+<p>Trong đó: P(X = x) là xác suất biến ngẫu nhiên X nhận giá trị chính xác x thành công; n là số lượng lần thử trong thí nghiệm; p là xác suất thành công; x là số lượng thành công trong thí nghiệm.</p>
+<p>C(n, x) đề cập đến số cách chọn x thành công từ n lần thử: C(n, x) = n! / [(n − x)! x!].</p>
+<p>Lưu ý: Ký hiệu n! được đọc là n giai thừa và là một ký hiệu toán học được dùng để biểu diễn phép nhân n(n − 1)(n − 2)…(3)(2)(1). Ví dụ, 5! = (5)(4)(3)(2)(1) = 120.</p>
+<h3>Ví dụ 3.25</h3>
+<h4>Bài toán</h4>
+<p>Đối với thí nghiệm nhị thức được thảo luận trong Ví dụ 3.24, tính xác suất 18 trong số 20 bệnh nhân sẽ trả lời cho thấy phẫu thuật thành công. Ngoài ra, thể hiện một đồ thị của phân phối nhị thức để cho thấy phân phối xác suất cho mọi giá trị của biến ngẫu nhiên x.</p>
+<h4>Lời giải</h4>
+<p>Trong Ví dụ 3.24, các tham số của thí nghiệm nhị thức là: n = 20, p = 0,92, x = 18.</p>
+<p>Thay thế những giá trị này vào công thức xác suất nhị thức, xác suất cho 18 thành công có thể được tính như sau: P(X = 18) = C(20, 18) · 0,92¹⁸ · 0,08² ≈ 0,271.</p>
+<p>Dựa trên kết quả này, xác suất 18 trong số 20 bệnh nhân sẽ trả lời cho thấy phẫu thuật thành công là 0,271, hoặc khoảng 27%.</p>
+<p>Hình 3.5 minh họa phân phối nhị thức này, trong đó trục ngang cho thấy các giá trị của biến ngẫu nhiên x, và trục dọc cho thấy xác suất nhị thức cho mỗi giá trị của x. Lưu ý rằng các giá trị của x ít hơn 14 không được thể hiện trên đồ thị vì những xác suất tương ứng này rất gần bằng không.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/943db5d9fd62ed7c0ca2bea944b09b26681cd188" alt="A bar graph of a probability distribution over a discrete variable x, with values 14, 16, 18, and 20. The probabilities range from 0 to 0.35. At x=14, the probability is just above 0. At x=16, it&#xE2;&#x80;&#x99;s about 0.05. The probability peaks at x=19, exceeding 0.3." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.5 Đồ thị của phân phối nhị thức cho n = 20 và p = 0,92</figcaption></figure>
+<p>Vì những tính toán này có xu hướng phức tạp và tốn thời gian, hầu hết nhà khoa học dữ liệu sẽ sử dụng công nghệ (chẳng hạn Python, R, Excel hoặc các công nghệ khác) để tính xác suất nhị thức.</p>
+<h4>Phân phối Poisson</h4>
+<p>Mục tiêu của một thí nghiệm nhị thức là tính xác suất của một số lượng thành công nhất định trong một số lượng lần thử cụ thể. Tuy nhiên, có một số tình huống nhất định mà một nhà khoa học dữ liệu có thể quan tâm biết xác suất của một số lượng lần xuất hiện nhất định cho một biến ngẫu nhiên trong một khoảng cụ thể, chẳng hạn một khoảng thời gian.</p>
+<p>Ví dụ, một nhà phát triển trang web có thể quan tâm đến việc biết xác suất một số lượng người dùng nhất định truy cập một trang web mỗi phút. Hoặc một kỹ sư giao thông có thể quan tâm đến việc tính xác suất một số lượng tai nạn nhất định mỗi tháng tại một giao lộ bận rộn.</p>
+<p>Phân phối Poisson được áp dụng khi đếm số lượng lần xuất hiện trong một khoảng nhất định. Biến ngẫu nhiên sau đó đếm số lượng lần xuất hiện trong khoảng.</p>
+<p>Một ứng dụng phổ biến cho phân phối Poisson là mô hình hóa sự đến của khách hàng cho một hàng đợi, chẳng hạn khi có thể có 6 khách hàng mỗi phút đến một làn thanh toán trong cửa hàng tạp hóa và quản lý cửa hàng muốn bảo đảm khách hàng được phục vụ trong một lượng thời gian nhất định.</p>
+<p>Phân phối Poisson là một phân phối xác suất rời rạc được dùng trong những loại tình huống này mà mối quan tâm là một số lượng lần xuất hiện nhất định cụ thể cho một biến ngẫu nhiên trong một khoảng nhất định như thời gian hoặc diện tích.</p>
+<p>Phân phối Poisson được dùng trong đó các điều kiện sau đây được đáp ứng:</p>
+<ul><li>Thí nghiệm dựa trên việc đếm số lượng lần xuất hiện trong một khoảng cụ thể trong đó khoảng có thể đại diện cho thời gian, diện tích, thể tích, v.v.</li><li>Số lượng lần xuất hiện trong một khoảng cụ thể độc lập với số lượng lần xuất hiện trong một khoảng khác.</li></ul>
+<p>Lưu ý rằng khi chúng ta đếm số lượng lần xuất hiện một biến ngẫu nhiên x xuất hiện trong một khoảng cụ thể, điều này sẽ đại diện cho một biến ngẫu nhiên rời rạc. Ví dụ, số đếm số lượng khách hàng đến mỗi giờ một hàng đợi cho một giao dịch viên ngân hàng có thể là 21 hoặc 15, nhưng số đếm không thể là 13,32 vì chúng ta đang đếm số lượng khách hàng và do đó biến ngẫu nhiên sẽ là rời rạc.</p>
+<p>Để tính xác suất của x thành công, công thức xác suất Poisson có thể được sử dụng, như sau: P(X = x) = (e⁻μ · μˣ) / x!.</p>
+<p>Trong đó: μ là số lượng lần xuất hiện trung bình hoặc mean mỗi khoảng; e là hằng số 2,71828…</p>
+<h3>Ví dụ 3.26</h3>
+<h4>Bài toán</h4>
+<p>Từ dữ liệu quá khứ, một kỹ sư giao thông xác định số lượng phương tiện trung bình vào một nhà để xe là 7 mỗi khoảng thời gian 10 phút. Tính xác suất số lượng phương tiện vào nhà để xe là 9 trong một khoảng thời gian 10 phút nhất định. Ngoài ra, thể hiện một đồ thị của phân phối Poisson để cho thấy phân phối xác suất cho nhiều giá trị khác nhau của biến ngẫu nhiên x.</p>
+<h4>Lời giải</h4>
+<p>Ví dụ này đại diện cho một phân phối Poisson ở chỗ biến ngẫu nhiên x dựa trên số lượng phương tiện vào một nhà để xe mỗi khoảng thời gian (trong ví dụ này, khoảng thời gian quan tâm là 10 phút). Vì trung bình là 7 phương tiện mỗi khoảng 10 phút, chúng ta gắn nhãn trung bình μ là 7. Vì kỹ sư muốn biết xác suất 9 phương tiện vào nhà để xe trong cùng khoảng thời gian, giá trị của biến ngẫu nhiên x là 9.</p>
+<p>Do đó, trong ví dụ này, các tham số của phân phối Poisson là: μ = 7, x = 9.</p>
+<p>Thay thế những giá trị này vào công thức xác suất Poisson, xác suất cho 9 phương tiện vào nhà để xe trong một khoảng 10 phút có thể được tính như sau: P(X = 9) = (e⁻⁷ · 7⁹) / 9! ≈ 0,101.</p>
+<p>Do đó, có khoảng 10% xác suất 9 phương tiện vào nhà để xe trong một khoảng 10 phút.</p>
+<p>Hình 3.6 minh họa phân phối Poisson này, trong đó trục ngang cho thấy các giá trị của biến ngẫu nhiên x và trục dọc cho thấy xác suất Poisson cho mỗi giá trị của x.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a5d18c43f663eb63c105624193c161e32c12965b" alt="A bar graph of a probability distribution function. The x-axis has values 5, 10, 15, and 20; the y-axis ranges from 0 to 0.15. The highest probability, at 0.15, occurs around x=6 and x =7, and probabilities decrease away from this peak." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.6 Phân phối Poisson cho μ = 7</figcaption></figure>
+<p>Như với các tính toán liên quan đến phân phối nhị thức, các nhà khoa học dữ liệu thường sẽ sử dụng công nghệ để giải quyết các bài toán liên quan đến phân phối Poisson.</p>
+<h3>Phân phối xác suất liên tục chuẩn</h3>
+<p>Hãy nhớ lại một biến ngẫu nhiên được xem là liên tục nếu giá trị của biến ngẫu nhiên có thể nhận bất kỳ giá trị nào trong vô hạn giá trị. Chúng ta đã sử dụng ví dụ về việc nếu biến ngẫu nhiên x đại diện cho cân nặng của một túi táo, thì x có thể nhận bất kỳ giá trị nào như x = 2,45734 pound táo.</p>
+<p>Nhiều phân phối xác suất áp dụng cho biến ngẫu nhiên liên tục. Những phân phối này dựa vào việc xác định xác suất biến ngẫu nhiên rơi vào một phạm vi giá trị phân biệt, có thể được tính bằng một hàm mật độ xác suất (PDF). Hàm mật độ xác suất (PDF) tính diện tích tương ứng dưới đường cong mật độ xác suất để xác định xác suất biến ngẫu nhiên sẽ rơi vào phạm vi giá trị cụ thể này. Ví dụ, để xác định xác suất một mức lương rơi vào giữa 50.000 đô la và 70.000 đô la, chúng ta có thể tính diện tích dưới hàm mật độ xác suất giữa hai mức lương này.</p>
+<p>Lưu ý rằng tổng diện tích dưới hàm mật độ xác suất sẽ luôn bằng 1. Xác suất một biến ngẫu nhiên liên tục nhận một giá trị cụ thể x là 0, vì vậy chúng ta sẽ luôn tính xác suất cho một biến ngẫu nhiên rơi vào một khoảng giá trị nào đó.</p>
+<p>Trong mục này, chúng ta sẽ kiểm tra một phân phối xác suất liên tục quan trọng dựa vào hàm mật độ xác suất, cụ thể là phân phối chuẩn. Nhiều biến, chẳng hạn chiều cao, cân nặng, lương và đo lường huyết áp, tuân theo phân phối chuẩn, làm cho nó đặc biệt quan trọng trong phân tích thống kê. Ngoài ra, phân phối chuẩn tạo nền tảng cho phân tích thống kê nâng cao hơn như khoảng tin cậy và kiểm định giả thuyết, được thảo luận trong Thống kê suy luận và phân tích hồi quy.</p>
+<p>Phân phối chuẩn là một phân phối xác suất liên tục đối xứng và hình chuông. Nó được dùng khi tần suất các giá trị dữ liệu giảm với các giá trị dữ liệu trên và dưới trung bình. Phân phối chuẩn có ứng dụng trong nhiều lĩnh vực bao gồm kỹ thuật, khoa học, tài chính, y học, tiếp thị và tâm lý học.</p>
+<p>Phân phối chuẩn có hai tham số: trung bình, μ, và độ lệch chuẩn, σ. Trung bình đại diện cho trung tâm của phân phối, và độ lệch chuẩn đo độ trải, hoặc phân tán, của phân phối. Biến x đại diện cho sự thực hiện, hoặc giá trị quan sát được, của biến ngẫu nhiên X tuân theo phân phối chuẩn.</p>
+<p>Ký hiệu điển hình được dùng để chỉ một biến ngẫu nhiên tuân theo phân phối chuẩn như sau: X ~ N(μ, σ) (xem Hình 3.7). Ví dụ, ký hiệu X ~ N(5,2; 3,7) cho thấy biến ngẫu nhiên tuân theo phân phối chuẩn với trung bình 5,2 và độ lệch chuẩn 3,7.</p>
+<p>Một phân phối chuẩn với trung bình 0 và độ lệch chuẩn 1 được gọi là phân phối chuẩn tắc và có thể được ký hiệu là X ~ N(0, 1). Bất kỳ phân phối chuẩn nào cũng có thể được chuẩn hóa bằng cách chuyển đổi các giá trị của nó thành điểm z. Hãy nhớ lại một điểm z cho bạn biết có bao nhiêu độ lệch chuẩn khỏi trung bình cho một đo lường đã cho.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a69209d54600eb0d0cdd9135fe6c7ef0ae69b1e4" alt="A symmetrical, bell-shaped curve is centered around the mean (&#xC2;&#xB5;) on the x-axis. The equation &#xE2;&#x80;&#x9C;X~N(&#xC2;&#xB5;, s)&#xE2;&#x80;&#x9D; signifies that X follows this distribution with mean &#xC2;&#xB5; and standard deviation s. The dashed line intersects the curve&#xE2;&#x80;&#x99;s peak at the mean. " loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.7 Đồ thị của phân phối chuẩn (hình chuông)</figcaption></figure>
+<p>Đường cong trong Hình 3.7 đối xứng ở hai phía của một đường thẳng đứng vẽ qua trung bình, μ. Trung bình giống như trung vị, giống như yếu vị, vì đồ thị đối xứng quanh μ. Như ký hiệu cho thấy, phân phối chuẩn chỉ phụ thuộc vào trung bình và độ lệch chuẩn. Vì diện tích dưới đường cong phải bằng 1, một thay đổi trong độ lệch chuẩn, σ, gây ra một thay đổi trong hình dạng của đường cong chuẩn; đường cong trở nên béo và rộng hơn hoặc gầy và cao hơn tùy thuộc vào σ. Một thay đổi trong μ gây ra đồ thị dịch chuyển sang trái hoặc phải. Điều này nghĩa là có vô hạn số lượng phân phối xác suất chuẩn.</p>
+<p>Để xác định xác suất liên quan đến phân phối chuẩn, chúng ta tìm các diện tích cụ thể dưới đường cong chuẩn. Có một số phương pháp để tìm diện tích này dưới đường cong chuẩn, và chúng ta thường sử dụng một dạng công nghệ nào đó. Python, Excel và R đều cung cấp các hàm tích hợp sẵn để tính diện tích dưới đường cong chuẩn.</p>
+<h3>Ví dụ 3.27</h3>
+<h4>Bài toán</h4>
+<p>Giả sử tại một công ty phần mềm, lương nhân viên trung bình là 60.000 đô la với độ lệch chuẩn 7.500 đô la. Giả định lương tại công ty này tuân theo phân phối chuẩn. Sử dụng Python để tính xác suất một nhân viên ngẫu nhiên kiếm hơn 68.000 đô la.</p>
+<h4>Lời giải</h4>
+<p>Một đường cong chuẩn có thể được vẽ để đại diện cho tình huống này, trong đó trung bình 60.000 đô la sẽ được vẽ trên trục ngang, tương ứng với đỉnh của đường cong. Sau đó, để tìm xác suất một nhân viên kiếm hơn 68.000 đô la, tính diện tích dưới đường cong chuẩn ở bên phải giá trị dữ liệu 68.000 đô la.</p>
+<p>Hình 3.8 minh họa diện tích dưới đường cong chuẩn ở bên phải mức lương 68.000 đô la làm vùng được tô bóng.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ec06428cde3b4bea564185fa37cdd928d965f9b5" alt="A normal distribution curve with values from 40,000 to 80,000 on the x-axis. The curve peaks at 60,000, the mean value, and a shaded area highlights values from 68,000 and higher." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.8 Phân phối hình chuông cho Ví dụ 3.27. Vùng được tô bóng dưới đường cong chuẩn tương ứng với xác suất một nhân viên kiếm hơn 68.000 đô la.</figcaption></figure>
+<p>Để tìm diện tích thực tế dưới đường cong, một lệnh Python có thể được dùng để tìm diện tích dưới đường cong mật độ xác suất chuẩn ở bên phải giá trị dữ liệu 68.000 đô la. Hãy xem Sử dụng Python với phân phối xác suất để biết chương trình Python và kết quả cụ thể. Xác suất kết quả được tính là 0,143.</p>
+<p>Do đó, có xác suất khoảng 14% một nhân viên ngẫu nhiên có lương lớn hơn 68.000 đô la.</p>
+<p>Quy tắc thực nghiệm là một phương pháp xác định diện tích gần đúng dưới đường cong chuẩn cho các đo lường rơi vào trong một, hai và ba độ lệch chuẩn khỏi trung bình cho phân phối chuẩn (hình chuông). (Xem Hình 3.9).</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e94e23d6b7a6dd0f41fce0e3bb50a82e347d800d" alt="A symmetric, bell-shaped curve is centered around the mean (&#xC2;&#xB5;), with values from -3s to +3s on the x-axis. Data clusters around the mean, with  observations decreasing in both directions as they move away. The peak at &#xC2;&#xB5; is the most common value; the tails capture extreme values." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 3.9 Phân phối chuẩn cho thấy trung bình và các bước tăng độ lệch chuẩn</figcaption></figure>
+<p>Nếu x là một biến ngẫu nhiên liên tục và có phân phối chuẩn với trung bình μ và độ lệch chuẩn σ, thì quy tắc thực nghiệm nêu rằng:</p>
+<ul><li>Khoảng 68% các giá trị x nằm giữa −1σ và +1σ đơn vị khỏi trung bình μ (trong một độ lệch chuẩn của trung bình).</li><li>Khoảng 95% các giá trị x nằm giữa −2σ và +2σ đơn vị khỏi trung bình μ (trong hai độ lệch chuẩn của trung bình).</li><li>Khoảng 99,7% các giá trị x nằm giữa −3σ và +3σ đơn vị khỏi trung bình μ (trong ba độ lệch chuẩn của trung bình). Lưu ý rằng gần như mọi giá trị x nằm trong ba độ lệch chuẩn của trung bình.</li><li>Điểm z cho +1σ và −1σ lần lượt là +1 và −1.</li><li>Điểm z cho +2σ và −2σ lần lượt là +2 và −2.</li><li>Điểm z cho +3σ và −3σ lần lượt là +3 và −3.</li></ul>
+<h3>Ví dụ 3.28</h3>
+<h4>Bài toán</h4>
+<p>Một nhà thiết kế ô tô quan tâm đến việc thiết kế ghế ô tô để phù hợp với chiều cao cho khoảng 95% khách hàng. Giả định chiều cao của người trưởng thành tuân theo phân phối chuẩn với trung bình 68 inch và độ lệch chuẩn 3 inch. Nhà thiết kế nên mô hình hóa ghế ô tô cho phạm vi chiều cao nào để phù hợp với 95% người lái xe?</p>
+<h4>Lời giải</h4>
+<p>Theo quy tắc thực nghiệm, diện tích dưới đường cong chuẩn trong hai độ lệch chuẩn của trung bình là 95%. Do đó, nhà thiết kế nên thiết kế ghế để phù hợp với chiều cao cách trung bình hai độ lệch chuẩn. Cận dưới của chiều cao sẽ là 68 − 2(3) inch, và cận trên của chiều cao sẽ là 68 + 2(3) inch. Do đó, ghế ô tô nên được thiết kế để phù hợp với chiều cao người lái xe giữa 62 và 74 inch.</p>
+<h3>Khám phá thêm</h3>
+<h4>Applet thống kê để khám phá các khái niệm thống kê</h4>
+<p>Applet là những công cụ rất hữu ích để giúp trực quan hóa các khái niệm thống kê trong hành động. Nhiều applet có thể mô phỏng các khái niệm thống kê như xác suất cho phân phối chuẩn, sử dụng quy tắc thực nghiệm, tạo biểu đồ hộp, v.v.</p>
+<p>Hãy truy cập trang web applet của Đại học Bang Utah và thử nghiệm với nhiều công cụ thống kê khác nhau.</p>
+<h3>Sử dụng Python với phân phối xác suất</h3>
+<p>Python cung cấp một số hàm tích hợp sẵn để tính xác suất liên quan đến cả phân phối xác suất rời rạc và liên tục như phân phối nhị thức và phân phối chuẩn. Những hàm này là một phần của một thư viện gọi là scipy.stats.</p>
+<p>Đây là một vài hàm mật độ xác suất này có sẵn trong Python:</p>
+<ul><li>binom() — tính xác suất liên quan đến phân phối nhị thức</li><li>poisson() — tính xác suất liên quan đến phân phối Poisson</li><li>expon() — tính xác suất liên quan đến phân phối mũ</li><li>norm() — tính xác suất liên quan đến phân phối chuẩn</li></ul>
+<p>Để nhập những hàm mật độ xác suất này trong Python, sử dụng lệnh nhập. Ví dụ, để nhập hàm binom() sử dụng lệnh sau: from scipy.stats import binom</p>
+<h4>Sử dụng Python với phân phối nhị thức</h4>
+<p>Hàm binom() trong Python cho phép tính toán xác suất nhị thức. Hàm khối xác suất cho phân phối nhị thức trong Python được gọi là binom.pmf().</p>
+<p>Cú pháp sử dụng hàm này là binom.pmf(x, n, p)</p>
+<p>Trong đó: n là số lượng lần thử trong thí nghiệm; p là xác suất thành công; x là số lượng thành công trong thí nghiệm.</p>
+<p>Hãy xét Ví dụ 3.24 trước được giải bằng hàm Python binom.pmf(). Một nhà nghiên cứu y tế đang thực hiện một nghiên cứu liên quan đến một loại phẫu thuật vai nhất định. Một mẫu 20 bệnh nhân gần đây đã trải qua phẫu thuật được chọn, và nhà nghiên cứu muốn xác định xác suất 18 trong số 20 bệnh nhân có kết quả thành công từ phẫu thuật. Từ dữ liệu quá khứ, nhà nghiên cứu biết xác suất thành công cho loại phẫu thuật này là 92%. Làm tròn đáp án của bạn đến 3 chữ số thập phân.</p>
+<p>Trong ví dụ này: n là số lượng lần thử trong thí nghiệm = 20; p là xác suất thành công = 0,92; x là số lượng thành công trong thí nghiệm = 18.</p>
+<p>Hàm tương ứng trong Python được viết là:</p>
+<pre>binom.pmf (18, 20, 0.92)</pre>
+<p>Hàm round() sau đó được dùng để làm tròn kết quả xác suất đến 3 chữ số thập phân.</p>
+<p>Đây là đầu vào và đầu ra của chương trình Python này:</p>
+<h3>Mã Python</h3>
+<pre>    # import the binom function from the scipy.stats library
+    from scipy.stats import binom
+    
+    # define parameters x, n, and p:
+    x = 18
+    n = 20
+    p = 0.92
+    
+    # use binom.pmf() function to calculate binomial probability
+    # use round() function to round answer to 3 decimal places
+    round (binom.pmf(x, n, p), 3)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0.271</pre>
+<h4>Sử dụng Python với phân phối chuẩn</h4>
+<p>Hàm norm() trong Python cho phép tính toán xác suất chuẩn. Hàm mật độ xác suất đôi khi được gọi là hàm mật độ tích lũy, và vì vậy điều này được gọi là norm.cdf() trong Python. Hàm norm.cdf() trả về diện tích dưới hàm mật độ xác suất chuẩn ở bên trái một đo lường được chỉ định.</p>
+<p>Cú pháp sử dụng hàm này là norm.cdf(x, mean, standard_deviation)</p>
+<p>Trong đó: x là đo lường quan tâm; mean là trung bình của phân phối chuẩn; standard_deviation là độ lệch chuẩn của phân phối chuẩn.</p>
+<p>Hãy giải Ví dụ 3.27 trước bằng hàm Python norm.cdf().</p>
+<p>Giả sử tại một công ty phần mềm, lương nhân viên trung bình là 60.000 đô la với độ lệch chuẩn 7.500 đô la. Sử dụng Python để tính xác suất một nhân viên ngẫu nhiên kiếm hơn 68.000 đô la.</p>
+<p>Trong ví dụ này: x là đo lường quan tâm = 68.000; mean là trung bình của phân phối chuẩn = 60.000; standard deviation là độ lệch chuẩn của phân phối chuẩn = 7.500.</p>
+<p>Hàm tương ứng trong Python được viết là: norm.cdf(68000, 60000, 7500)</p>
+<p>Hàm round() sau đó được dùng để làm tròn kết quả xác suất đến 3 chữ số thập phân.</p>
+<p>Lưu ý rằng vì ví dụ này yêu cầu tìm diện tích ở bên phải mức lương 68.000 đô la, chúng ta có thể trước tiên tìm diện tích ở bên trái bằng hàm norm.cdf() và trừ diện tích này khỏi 1 để sau đó tính diện tích mong muốn ở bên phải.</p>
+<p>Đây là đầu vào và đầu ra của chương trình Python:</p>
+<h3>Mã Python</h3>
+<pre>    # import the norm function from the scipy.stats library
+    from scipy.stats import norm
+    # define parameters x, mean and standard_deviation:
+    x = 68000
+    mean = 60000
+    standard_deviation = 7500
+    # use norm.cdf() function to calculate normal probability - note this is
+    # the area to the left
+    # subtract this result from 1 to obtain area to the right of the x-value
+    # use round() function to round answer to 3 decimal places
+    round (1 - norm.cdf(x, mean, standard_deviation), 3)
+    </pre>
+<p>Kết quả đầu ra sẽ trông như thế này:</p>
+<pre>0.143 </pre>
+</div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/principles-data-science/">English</a></nav></body></html>
