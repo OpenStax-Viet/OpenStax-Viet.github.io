@@ -6,7 +6,17 @@
 <title>OpenStax Việt — Sách giáo khoa OpenStax tiếng Việt &amp; sách nói</title>
 <meta name="description" content="Bản dịch tiếng Việt và sách nói song ngữ Anh–Việt của các sách giáo khoa mở OpenStax. Miễn phí, phi thương mại, CC BY-NC-SA 4.0.">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/redesign-2026.css?v=20261226c"></head>
+<link rel="stylesheet" href="assets/redesign-2026.css?v=20261226c"><style id="cat-collapse-v1-css">
+.cat-toggle{display:none}
+@media(max-width:820px){
+ .cat-toggle{display:flex;align-items:center;gap:.5rem;position:sticky;top:61px;z-index:56;width:calc(100% - 1.4rem);margin:.6rem .7rem 0;min-height:48px;padding:.65rem 1rem;border-radius:999px;border:1.5px solid var(--line,#ddd5c4);background:var(--paper,#fffdf8);color:var(--ink,#101613);font:700 1rem 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(16,22,19,.12)}
+ .cat-toggle .cat-active{margin-left:auto;background:var(--sage,#dce8dc);color:var(--emerald-d,#0a5446);border-radius:999px;padding:.15rem .65rem;font-size:.82rem;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.rd.rd-dark .cat-toggle{background:#182019;color:#f0ead9;border-color:#334036}
+ body.rd.rd-dark .cat-toggle .cat-active{background:#23402f;color:#cfe8d8}
+ body.rd nav.shelves{display:none;top:117px}
+ body.rd nav.shelves.cat-open{display:flex}
+}
+</style></head>
 <body class="rd"><!--edu-nav-v1-top--><style id=edu-nav-v1-css>.edu-crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;font:600 15px system-ui;background:#0b3d5c;color:#fff}.edu-crumbs a{color:#bfe3ff;text-decoration:none}.edu-bottom{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 12px 28px;background:#0b3d5c}.edu-bottom a{background:#fff;color:#0b3d5c;padding:10px 14px;border-radius:999px;text-decoration:none;font:700 15px system-ui}@media(max-width:600px){.edu-crumbs{font-size:14px;padding:10px 12px}.edu-bottom a{flex:1 1 42%;text-align:center}}</style><nav class=edu-crumbs aria-label="Breadcrumb"><a href="/">Trang chủ</a></nav><!--/edu-nav-v1-top-->
 <header class="site">
 <svg width="72" height="52" viewBox="0 0 72 52" role="img" aria-label="Open book">
@@ -19,7 +29,8 @@
 <p><em>Vietnamese translations and bilingual English–Vietnamese audiobooks of OpenStax open textbooks.</em></p>
 <img class="rd-hero-img" src="education-courses/covers/03-openstax-textbooks-cover.jpg?v=20261226" alt="Sách giáo khoa và sách nói OpenStax Việt" width="800" height="800" fetchpriority="high"><div class="rd-stats"><div class="rd-stat"><b data-count="17">17</b><span>sách giáo khoa</span></div><div class="rd-stat"><b data-count="20">20</b><span>khóa kỹ năng sự nghiệp</span></div><div class="rd-stat"><b data-count="84">84</b><span>khóa học mở</span></div><div class="rd-stat"><b data-count="168">168</b><span>khóa Lynda</span></div></div><a class="rd-cta" href="open-courses/">Khám phá khóa học →</a></header><nav class="rd-path" aria-label="Lộ trình học"><strong>Lộ trình:</strong><a href="career-skills/">1 · Kỹ Năng Sự Nghiệp</a><span class="rd-arrow">→</span><a href="open-courses/">2 · Khóa Học Mở</a><span class="rd-arrow">→</span><a href="openstax-textbooks/">3 · Sách Giáo Khoa OpenStax</a></nav>
 
-<nav class="shelves" aria-label="Kệ sách theo môn">
+<button type="button" class="cat-toggle" id="cat-toggle" aria-expanded="false" aria-controls="cat-shelves"><span>🔍 Danh mục / lọc</span><span class="cat-active" id="cat-active" hidden></span><span aria-hidden="true" id="cat-chev">▾</span></button>
+<nav class="shelves" id="cat-shelves" aria-label="Kệ sách theo môn">
 <a href="openstax-textbooks/#khoa-hoc-xa-hoi">Khoa học xã hội</a>
 <a href="openstax-textbooks/#toan">Toán</a>
 <a href="openstax-textbooks/#khoa-hoc">Khoa học tự nhiên</a>
@@ -139,5 +150,17 @@
 <p>Nội dung gốc © OpenStax, Rice University. Truy cập miễn phí tại <a href="https://openstax.org/books/introduction-political-science/pages/1-introduction">openstax.org</a>. Bản dịch và sách nói được cấp phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> như bản gốc. Trang này không phải trang chính thức của OpenStax hay Rice University; không sử dụng logo hay bìa sách của OpenStax.</p>
 <p><em>Original content © OpenStax, Rice University. Access for free at <a href="https://openstax.org/books/introduction-political-science/pages/1-introduction">openstax.org</a>. Translations and audiobooks are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, like the original. This is not an official OpenStax or Rice University site; no OpenStax logos or book covers are used.</em></p>
 </footer>
-<!--edu-nav-v1-bottom--><nav class=edu-bottom aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="openstax-textbooks/#khoa-hoc-xa-hoi">Khoa học xã hội</a><a href="openstax-textbooks/#toan">Toán</a><a href="openstax-textbooks/#khoa-hoc">Khoa học tự nhiên</a><a href="openstax-textbooks/#kinh-doanh">Kinh doanh</a><a href="openstax-textbooks/#nhan-van">Nhân văn</a><a href="openstax-textbooks/#dieu-duong">Điều dưỡng</a><a href="openstax-textbooks/#tin-hoc">Tin học</a><a href="openstax-textbooks/#ky-nang">Kỹ năng đại học</a><a href="career-skills/">Kỹ Năng Sự Nghiệp</a><a href="open-courses/">Khóa Học Mở</a><a href="openstax-textbooks/">Sách OpenStax</a><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Lên đầu ↑</a></nav><!--/edu-nav-v1-bottom--><script src="assets/redesign-2026.js?v=20261226" defer></script></body>
+<!--edu-nav-v1-bottom--><nav class=edu-bottom aria-label="Điều hướng cuối trang"><a href="/">Trang chủ</a><a href="openstax-textbooks/#khoa-hoc-xa-hoi">Khoa học xã hội</a><a href="openstax-textbooks/#toan">Toán</a><a href="openstax-textbooks/#khoa-hoc">Khoa học tự nhiên</a><a href="openstax-textbooks/#kinh-doanh">Kinh doanh</a><a href="openstax-textbooks/#nhan-van">Nhân văn</a><a href="openstax-textbooks/#dieu-duong">Điều dưỡng</a><a href="openstax-textbooks/#tin-hoc">Tin học</a><a href="openstax-textbooks/#ky-nang">Kỹ năng đại học</a><a href="career-skills/">Kỹ Năng Sự Nghiệp</a><a href="open-courses/">Khóa Học Mở</a><a href="openstax-textbooks/">Sách OpenStax</a><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Lên đầu ↑</a></nav><!--/edu-nav-v1-bottom--><script src="assets/redesign-2026.js?v=20261226" defer></script><script id="cat-collapse-v1-js">
+(function(){var t=document.getElementById('cat-toggle'),n=document.getElementById('cat-shelves');if(!t||!n)return;
+var badge=document.getElementById('cat-active'),chev=document.getElementById('cat-chev');
+function setOpen(o){n.classList.toggle('cat-open',o);t.setAttribute('aria-expanded',o?'true':'false');chev.textContent=o?'▴':'▾';}
+t.addEventListener('click',function(){setOpen(!n.classList.contains('cat-open'));});
+function mark(){var h=location.hash,found=null;
+ n.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';
+  if(h&&href.endsWith(h))found=a;});
+ if(found){badge.textContent=found.textContent.trim();badge.hidden=false;}
+ else{badge.hidden=true;}}
+n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
+window.addEventListener('hashchange',mark);mark();})();
+</script></body>
 </html>
