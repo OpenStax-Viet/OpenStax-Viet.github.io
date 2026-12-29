@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 13 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 13</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 13</h2><p>py-ch13-13-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1nVtAwuGx9NBQEE2HkEsGKW-L5Nd8Jeir"></audio><p>py-ch13-13-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Qqpcr4hcO9cAxfwb3_O0kPCl56D-2-KL"></audio><p>py-ch13-13-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1rNVj3Gs0DFBWsnlv2Ia6dU-3wi1Cgqc8"></audio><p>py-ch13-13-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1XCB03FZm2_pfXcvKn_mgEoKTPIRoQCW6"></audio><p>py-ch13-13-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1dxWdaUwZ-UjGk7EuTDL6B6wI5ju_hQrz"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/400e192ca38b9d6b527c28878e177e14e9cfa18a" alt="A fluffy adult sheep and a small lamb stand side-by-side in a vibrant green pasture, both looking directly at the camera with calm expressions." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 13.1 ghi công: sửa đổi tác phẩm &quot;Don&#x27;t stare...only sheep dogs stare...&quot;, của Bernard Spragg. NZ/Flickr, Phạm vi công cộng</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>13.1 Cơ bản về kế thừa</li><li>13.2 Truy cập thuộc tính</li><li>13.3 Phương thức</li><li>13.4 Kế thừa phân cấp</li><li>13.5 Kế thừa đa và lớp mixin</li><li>13.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Các thực thể trong thế giới thực thường được mô tả trong mối quan hệ với các thực thể khác. Ví dụ: chim sẻ là một loại chim. Tương tự, các lớp, đại diện cho các loại thực thể trong thế giới thực, có thể liên quan đến nhau.</p>
+<p>Kế thừa mô tả mối quan hệ trong đó một lớp là một loại của lớp khác. Các lớp trong mối quan hệ kế thừa có thể kế thừa thuộc tính và phương thức từ các lớp khác mà không cần định nghĩa lại mọi thứ. Vì vậy, kế thừa trong lập trình hướng đối tượng giảm sự dư thừa và thúc đẩy tính mô-đun.</p>
+</div>
+<div>
+<h2>13.1 Cơ bản về kế thừa</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Nhận diện mối quan hệ is-a (là một) và has-a (có một) giữa các lớp.</li><li>Phân biệt giữa lớp con (subclass) và lớp cha (superclass).</li><li>Tạo một lớp cha, một lớp con và các thể hiện của mỗi lớp.</li></ul>
+<h3>Mối quan hệ is-a so với has-a</h3>
+<p>Các lớp liên quan đến nhau. Mối quan hệ is-a tồn tại giữa một lớp con và một lớp cha. Ví dụ: hoa thủy tiên là một cây. Lớp Daffodil kế thừa từ một lớp cha là Plant.</p>
+<p>Mối quan hệ is-a có thể bị nhầm lẫn với mối quan hệ has-a. Mối quan hệ has-a tồn tại giữa một lớp chứa một lớp khác. Ví dụ: một nhân viên có một máy tính xách tay do công ty cấp. Lưu ý: máy tính xách tay không phải là một nhân viên.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Mối quan hệ is-a giữa Employee và Developer</h4>
+<p>Mối quan hệ is-a giữa Employee và Developer; chương 13, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mối quan hệ giữa các lớp</h4>
+<ul><li>is-a</li><li>has-a</li><li>is-a</li><li>has-a</li><li>super; sub</li><li>sub; super</li></ul>
+<h3>Kế thừa trong Python</h3>
+<p>Kế thừa sử dụng mối quan hệ is-a để kế thừa một lớp từ một lớp cha. Lớp con kế thừa tất cả thuộc tính và phương thức của lớp cha, đồng thời mở rộng chức năng của lớp cha.</p>
+<p>Trong Python, một lớp con được tạo bằng cách đặt tên lớp cha trong dấu ngoặc đơn ở đầu định nghĩa của lớp con:</p>
+<pre>    class SuperClass:
+        # SuperClass attributes and methods
+    
+    class SubClass(SuperClass):
+        # SubClass attributes and methods</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>Dùng kế thừa để tạo các lớp con</h4>
+<p>Dùng kế thừa để tạo các lớp con; chương 13, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tạo các lớp con</h4>
+<ul><li>class Plant(Daisy):</li><li>class Daisy(Plant):</li><li>class Daisy: class Plant:</li><li>small_bag = CarryOn()</li><li>small_bag = Luggage(CarryOn)</li><li>small_bag = CarryOn(Luggage)</li></ul>
+<pre>class SuperClass():
+  def func_1(self):
+    print(&#x27;Superclass function&#x27;)
+
+class SubClass(SuperClass):
+  def func_2(self):
+    print(&#x27;Subclass function&#x27;)</pre>
+<ul><li>chỉ func_1()</li><li>chỉ func_2()</li><li>func_1() và func_2()</li></ul>
+<pre>class SuperClass():
+  def func_1(self):
+    print(&#x27;Superclass function&#x27;)
+
+class SubClass(SuperClass):
+  def func_2(self):
+    print(&#x27;Subclass function&#x27;)</pre>
+<ul><li>chỉ func_1()</li><li>chỉ func_2()</li><li>func_1() và func_2()</li></ul>
+<h3>Thuật ngữ kế thừa thay thế</h3>
+<p>Tài liệu Python về kế thừa sử dụng nhiều thuật ngữ để chỉ lớp được kế thừa từ đó và lớp kế thừa. Cuốn sách này sử dụng superclass/subclass (lớp cha/lớp con) xuyên suốt để nhất quán.</p>
+<table><tr><td>Lớp được kế thừa từ đó</td><td>Lớp kế thừa</td></tr><tr><td>superclass (lớp cha)</td><td>subclass (lớp con)</td></tr><tr><td>base class (lớp cơ sở)</td><td>derived class (lớp dẫn xuất)</td></tr><tr><td>parent class (lớp cha mẹ)</td><td>child class (lớp con cái)</td></tr></table>
+<h3>Thử xem</h3>
+<h4>Các lớp Employee và Developer</h4>
+<p>Cho lớp Employee, hãy tạo một lớp Developer kế thừa từ Employee. Lớp Developer có một phương thức, update_codebase(), in ra &quot;Employee has updated the codebase&quot;. Sau đó, dùng thể hiện Developer là python_dev để gọi print_company() và update_codebase().</p>
+<h3>Thử xem</h3>
+<h4>Các lớp đa giác Polygon</h4>
+<p>Định nghĩa ba lớp: Polygon, Rectangle và Square:</p>
+<ul><li>Polygon có phương thức p_disp(), in ra &quot;object is a Polygon&quot;.</li><li>Rectangle kế thừa từ Polygon và có phương thức r_disp(), in ra &quot;object is a Rectangle&quot;.</li><li>Square kế thừa từ Rectangle và có phương thức s_disp(), in ra &quot;object is a Square&quot;.</li></ul>
+<p>Tạo một thể hiện của mỗi lớp. Sau đó, với mỗi thể hiện, hãy gọi tất cả các phương thức mà thể hiện đó có quyền truy cập.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Mối quan hệ giữa lớp Doughnut và lớp Pastry là gì?</li><li>Mối quan hệ giữa lớp Kitchen và lớp Freezer là gì?</li><li>Thủ môn là cầu thủ. Goalkeeper là lớp ______. Player là lớp ______.</li><li>Lớp Daisy kế thừa từ Plant được định nghĩa như thế nào?</li><li>Giả sử CarryOn kế thừa từ Luggage. Thể hiện CarryOn được tạo như thế nào?</li><li>Cho SuperClass và SubClass, thể hiện SubClass truy cập được điều nào?</li><li>Cho SuperClass và SubClass, thể hiện SuperClass truy cập được điều nào?</li><li>Bảng 13.1 Thuật ngữ kế thừa thay thế.</li></ul></div>
+<div>
+<h2>13.2 Truy cập thuộc tính</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Triển khai một lớp con truy cập các thuộc tính kế thừa từ lớp cha.</li><li>Viết __init__() của một lớp con kế thừa các thuộc tính thể hiện của lớp cha và tạo các thuộc tính thể hiện mới.</li></ul>
+<h3>Tạo một lớp con đơn giản</h3>
+<p>Các lớp con có quyền truy cập các thuộc tính kế thừa từ lớp cha. Khi __init__() của lớp con không được định nghĩa rõ ràng, phương thức __init__() của lớp cha sẽ được gọi. Truy cập cả hai loại thuộc tính đều dùng cùng cú pháp.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Định nghĩa một lớp con đơn giản</h4>
+<p>Định nghĩa một lớp con đơn giản; chương 13, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng các lớp con đơn giản</h4>
+<ul><li>1</li><li>2</li><li>Lỗi</li></ul>
+<table><tr><td>1</td><td>class SuperClass:</td></tr><tr><td>2</td><td>def __init__(self):</td></tr><tr><td>3</td><td>self.feat_1 = 1</td></tr><tr><td>4</td><td>self.feat_2 = &quot;&quot;</td></tr><tr><td>5</td><td></td></tr><tr><td>6</td><td>def bc_display(self):</td></tr><tr><td>7</td><td>print(f&quot;Superclass: {self.feat_2}&quot;)</td></tr><tr><td>8</td><td></td></tr><tr><td>9</td><td>class SubClass(SuperClass):</td></tr><tr><td>10</td><td>def dc_display(self):</td></tr><tr><td>11</td><td>print(f&quot;Subclass: {self.feat_2}&quot;)</td></tr><tr><td>12</td><td></td></tr><tr><td>13</td><td>dc_1 = SubClass()</td></tr></table>
+<ul><li>2</li><li>10</li><li>Lỗi</li></ul>
+<pre>class SuperClass:
+  def __init__(self):
+    self.feat_1 = 1
+    self.feat_2 = &quot;&quot;
+
+  def bc_display(self):
+    print(f&quot;Superclass: {self.feat_2}&quot;)
+
+class SubClass(SuperClass):
+  def dc_display(self):
+    print(f&quot;Subclass: {self.feat_2}&quot;)
+
+dc_1 = SubClass()</pre>
+<ul><li>feat_2</li><li>feat_1 và feat_2</li><li>None</li></ul>
+<h3>Dùng __init__() để tạo và kế thừa thuộc tính thể hiện</h3>
+<p>Lập trình viên thường muốn một lớp con có các thuộc tính thể hiện mới cũng như các thuộc tính kế thừa từ lớp cha. Định nghĩa rõ ràng __init__() của một lớp con bao gồm định nghĩa các thuộc tính thể hiện và gán các thuộc tính thể hiện kế thừa từ lớp cha.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Định nghĩa __init__() trong một lớp con</h4>
+<p>Định nghĩa _init_() trong một lớp con; chương 13, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Truy cập thuộc tính của một lớp con</h4>
+<p>Xét mã ví dụ Employee và Developer:</p>
+<pre>    class Employee:
+      count = 0
+      def __init__(self):
+        Employee.count += 1
+        self.e_id = Employee.count
+        self.hire_year = 2023
+
+      def emp_display(self):
+        print(f&quot;Employee {self.e_id} hired in {self.hire_year}&quot;)
+
+    class Developer(Employee):
+      def __init__(self):
+        Employee.count += 1
+        self.e_id = Employee.count
+        self.hire_year = 2023
+        self.lang_xp = [&quot;Python&quot;, &quot;C++&quot;, &quot;Java&quot;]
+
+      def dev_display(self):
+        print(f&quot;Proficient in {self.lang_xp}&quot;)
+    
+    emp_1 = Employee()
+    dev_1 = Developer()</pre>
+<ul><li>Employee 2 hired in 2023</li><li>Proficient in [&#x27;Python&#x27;, &#x27;C++&#x27;, &#x27;Java&#x27;]</li><li>Lỗi</li><li>Employee 1 hired in 2023</li><li>Proficient in [&#x27;Python&#x27;, &#x27;C++&#x27;, &#x27;Java&#x27;]</li><li>Lỗi</li><li>print(f&quot;Employee {self.e_id} proficient in {self.lang_xp}&quot;)</li><li>print(f&quot;Employee {self.Employee.e_id} proficient in {self.lang_xp}&quot;)</li><li>print(f&quot;Employee 2 proficient in {self.lang_xp}&quot;)</li></ul>
+<h3>Thử xem</h3>
+<h4>Tạo một lớp con với một thuộc tính thể hiện</h4>
+<p>Cho một lớp Dessert, hãy tạo một lớp Cupcake, kế thừa từ Dessert. Các phương thức của lớp Cupcake:</p>
+<ul><li>__init__(self): khởi tạo thuộc tính thể hiện kế thừa ingredients với [&quot;butter&quot;, &quot;sugar&quot;, &quot;eggs&quot;, &quot;flour&quot;], và khởi tạo thuộc tính thể hiện frosting với &quot;buttercream&quot;</li><li>display(self): in ra nguyên liệu và lớp phủ của một chiếc cupcake</li></ul>
+<p>Sau đó gọi phương thức display() trên một đối tượng Cupcake mới. Đầu ra phải khớp với:</p>
+<pre>    Made with [&quot;butter&quot;, &quot;sugar&quot;, &quot;eggs&quot;, &quot;flour&quot;] and topped with buttercream frosting</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Xét ví dụ Employee và Developer. Giá trị dev_1.e_id là gì?</li><li>Dòng 13 thực thi, SubClass() được gọi. Luồng điều khiển tới dòng nào?</li><li>dc_1 có thuộc tính thể hiện nào?</li><li>Đầu ra dev_1.dev_display() là gì?</li><li>Đầu ra emp_1.dev_display() là gì?</li><li>Giả sử dev_display() hiển thị ID cùng năng lực. Lời gọi print() mới thích hợp là gì?</li></ul></div>
+<div>
+<h2>13.3 Phương thức</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Viết các phương thức ghi đè để thay đổi hành vi của các phương thức kế thừa.</li><li>Dùng super() để truy cập các phương thức của lớp cha.</li><li>Nhận diện các ứng dụng của tính đa hình trong việc dùng phương thức và hàm.</li></ul>
+<h3>Ghi đè phương thức</h3>
+<p>Đôi khi lập trình viên muốn thay đổi các hàm mà một lớp con kế thừa. Mint là một lớp con có cùng chức năng như Plant, ngoại trừ một hàm. Một lớp con có thể ghi đè một phương thức của lớp cha bằng cách định nghĩa một phương thức có cùng tên với phương thức của lớp cha.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Ghi đè một phương thức của lớp cha</h4>
+<p>Ghi đè một phương thức của lớp cha; chương 13, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ghi đè phương thức</h4>
+<ul><li>Định nghĩa một phương thức calc_tax() khác trong Tax.</li><li>Định nghĩa một phương thức calc_tax() trong ContractTax.</li><li>Định nghĩa một hàm nhận một thể hiện ContractTax.</li></ul>
+<pre>class Tax:
+  def calc_tax(self):
+    print(&#x27;Calculating tax&#x27;)
+
+class ContractTax(Tax):
+  def calc_tax(self):
+    print(&#x27;Calculating contract tax&#x27;)
+
+class ContractTaxDE(ContractTax):
+  def calc_tax():
+    print(&#x27;Calculating German contract tax&#x27;)
+
+my_tax = ContractTaxDE()
+my_tax.calc_tax()</pre>
+<ul><li>ContractTaxDE phải kế thừa từ Tax, không phải ContractTax.</li><li>Định nghĩa calc_tax() của ContractTaxDE thiếu một tham số.</li><li>ContractTaxDE không thể ghi đè calc_tax() vì ContractTax đã ghi đè rồi.</li></ul>
+<pre>class Tax:
+  def calc_tax(self):
+    print(&#x27;Calculating tax&#x27;)
+    total = 0 # To replace with calculation
+    return total
+
+class ContractTax:
+  def calc_tax(self):
+    print(&#x27;Calculating contract tax&#x27;)
+    total = 0 # To replace with calculation
+    return total
+
+my_tax = ContractTax()
+my_tax.calc_tax()</pre>
+<ul><li>Một phương thức bị ghi đè không thể trả về một giá trị.</li><li>Tax không chỉ định calc_tax() có thể bị ghi đè.</li><li>ContractTax không được kế thừa từ Tax.</li></ul>
+<h3>super()</h3>
+<p>super() là một phương thức đặc biệt cung cấp một thể hiện đối tượng lớp cha tạm thời cho một lớp con sử dụng. super() thường được dùng để gọi các phương thức của lớp cha từ một lớp con. super() thường được dùng trong __init__() của một lớp con để gán các thuộc tính thể hiện kế thừa. Ví dụ: super().__init__().</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Dùng super() để gọi phương thức __init__() của lớp cha</h4>
+<p>Dùng super() để gọi phương thức _init_() của lớp cha; chương 13, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dùng super()</h4>
+<p>Xét chương trình sau đây.</p>
+<table><tr><td>1</td><td>class Polygon:</td></tr><tr><td>2</td><td>def __init__(self, num_sides=3):</td></tr><tr><td>3</td><td>self.num_sides = num_sides</td></tr><tr><td>4</td><td></td></tr><tr><td>5</td><td>class Rectangle(Polygon):</td></tr><tr><td>6</td><td>def __init__(self, ln=1, wd=1):</td></tr><tr><td>7</td><td>super().__init__(4)</td></tr><tr><td>8</td><td>self.length = ln</td></tr><tr><td>9</td><td>self.width = wd</td></tr><tr><td>10</td><td></td></tr><tr><td>11</td><td>class Square(Rectangle):</td></tr><tr><td>12</td><td>def __init__(self, side=1):</td></tr><tr><td>13</td><td>super().__init__(side, side)</td></tr><tr><td>14</td><td>self.side = side</td></tr><tr><td>15</td><td></td></tr><tr><td>16</td><td>sq_1 = Square(5)</td></tr><tr><td>17</td><td>print(sq_1.num_sides)</td></tr></table>
+<ul><li>2</li><li>6</li><li>14</li><li>2</li><li>6</li><li>14</li><li>12</li><li>14</li><li>17</li><li>3</li><li>4</li><li>5</li></ul>
+<h3>Tính đa hình</h3>
+<p>Tính đa hình là khái niệm có nhiều dạng. Trong lập trình, một tên duy nhất có thể được dùng cho nhiều chức năng. Trong kế thừa, tính đa hình là nền tảng của việc ghi đè phương thức, vì nhiều phương thức có cùng tên.</p>
+<h3>Ví dụ 13.1</h3>
+<h4>Tính đa hình và kế thừa</h4>
+<p>Tên display() ánh xạ tới nhiều phương thức. Loại lớp của đối tượng gọi xác định phương thức display() nào được thực thi.</p>
+<pre>    class Plant:
+      def display(self):
+        print(&quot;I&#x27;m a plant&quot;)
+
+    class Mint(Plant):
+      def display(self):
+        print(&quot;I&#x27;m a mint&quot;)
+
+    class Lavender(Mint):
+      def display(self):
+        print(&quot;I&#x27;m a lavender&quot;)
+
+    mint_1 = Mint()
+    mint_1.display()
+
+    lavender_1 = Lavender()
+    lavender_1.display()</pre>
+<p>Đầu ra của mã là:</p>
+<pre>    I&#x27;m a mint
+    I&#x27;m a lavender</pre>
+<p>Tính đa hình cũng có thể được dùng với các phương thức của các lớp không liên quan. Loại lớp của đối tượng gọi xác định phương thức được thực thi.</p>
+<h3>Ví dụ 13.2</h3>
+<h4>Tính đa hình và phương thức</h4>
+<p>Tax và ContractTax là các lớp không liên quan, mỗi lớp định nghĩa calc_tax(). calc_tax() không bị ghi đè vì ContractTax không được kế thừa từ Tax.</p>
+<pre>    class Tax:
+      def __init__(self, value):
+        self.value = value
+  
+      def calc_tax(self):
+        print(&quot;Calculating tax&quot;)
+        total = 0.10 * self.value  # To replace with calculation
+        return total
+  
+    class ContractTax:
+      def __init__(self, value):
+        self.value = value
+  
+      def calc_tax(self):
+          print(&quot;Calculating contracts tax&quot;)
+          total = 0.15 * self.value  # To replace with calculation
+          return total
+  
+    my_tax = ContractTax(value=1000)  # Replace 1000 with any value
+    result = my_tax.calc_tax()
+    print(f&quot;Total tax: ${result}&quot;)</pre>
+<p>Đầu ra của mã là:</p>
+<pre>    Calculating contracts tax
+    Total tax: $150.00</pre>
+<p>Tính đa hình cho phép các phương thức được gọi với các loại tham số khác nhau. Nhiều toán tử và hàm tích hợp sẵn có tiện ích này.</p>
+<h3>Ví dụ 13.3</h3>
+<h4>Tính đa hình và hàm</h4>
+<p>len() có thể được gọi với nhiều loại, bao gồm danh sách và chuỗi.</p>
+<pre>    tree_list = [&quot;ash&quot;, &quot;hazel&quot;, &quot;oak&quot;, &quot;yew&quot;]
+    tree_1 = tree_list[0]
+    print(len(tree_list))
+    print(len(tree_1))</pre>
+<p>Đầu ra của mã là:</p>
+<pre>    4
+    3</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tính đa hình trong thực hành</h4>
+<pre>class Polygon:
+  def print_type(self):
+    print(&quot;Polygon type&quot;)
+
+class Rectangle(Polygon):
+  def print_type(self):
+    print(&quot;Rectangle type&quot;)
+
+class Square(Rectangle):
+  def print_type(self):
+    print(&quot;Square type&quot;)
+
+sq_1 = Square()
+sq_1.print_type()</pre>
+<ul><li>Polygon type</li><li>Rectangle type</li><li>Square type</li><li>x = 3 * 4 y = 3 * &quot;la&quot;</li><li>x = 3 * 4 y = str(x)</li><li>x = 3 * 4 y = x * x</li></ul>
+<h3>Thử xem</h3>
+<h4>Ghi đè phương thức</h4>
+<p>Cho lớp Pet, hãy tạo một lớp Bird kế thừa từ Pet và một lớp Finch kế thừa từ Bird. Ghi đè phương thức display() trong Bird và Finch sao cho đầu ra chương trình là:</p>
+<pre>    Pet type: Bird
+    Bird type: Finch</pre>
+<h3>Thử xem</h3>
+<h4>Dùng super()</h4>
+<p>Cho lớp Employee, hãy tạo một lớp Developer kế thừa từ Employee với các phương thức __init__() và print_info() sao cho:</p>
+<p>__init__()</p>
+<ul><li>Dùng super() để gọi __init__() của Employee nhằm khởi tạo e_id và hire_year.</li><li>Gán lang_xp với tham số danh sách lang_xp.</li></ul>
+<p>print_info()</p>
+<ul><li>Dùng super() để in e_id và hire_year.</li><li>In &quot;Language(s):&quot; theo sau là lang_xp.</li></ul>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Lập trình viên kế thừa ContractTax từ Tax, muốn ghi đè calc_tax(). Nên làm gì?</li><li>Lỗi trong chương trình ghi đè calc_tax() cho ContractTaxDE là gì?</li><li>Chương trình sau không ghi đè calc_tax(). Vì sao?</li><li>Dòng 16 thực thi, __init__() Square gọi dòng 12, dòng 13 gọi __init__() lớp cha. Luồng tới dòng nào?</li><li>Dòng tiếp theo thực thi. Luồng tới dòng nào?</li><li>Lời gọi trở về, dòng 8-9 khởi tạo length/width, __init__() Rectangle trở về. Luồng tới dòng nào?</li><li>__init__() Square trở về, luồng tới dòng 17. Đầu ra là gì?</li><li>Xét ví dụ đa hình. Đầu ra là gì?</li><li>Ví dụ đa hình cho toán tử nhân là gì?</li></ul></div>
+<div>
+<h2>13.4 Kế thừa phân cấp</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Gán nhãn mối quan hệ giữa các lớp theo các loại kế thừa.</li><li>Xây dựng các lớp tạo thành kế thừa phân cấp.</li></ul>
+<h3>Cơ bản về kế thừa phân cấp</h3>
+<p>Kế thừa phân cấp là một loại kế thừa trong đó nhiều lớp kế thừa từ một lớp cha duy nhất. Kế thừa đa cấp là một loại kế thừa trong đó một lớp con trở thành lớp cha cho một lớp khác. Kết hợp kế thừa phân cấp và đa cấp tạo ra tổ chức các lớp giống như cây.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tổ chức phân cấp và các loại kế thừa</h4>
+<p>Tổ chức phân cấp và các loại kế thừa; chương 13, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tổ chức phân cấp</h4>
+<ul><li>Lớp B kế thừa từ Lớp A Lớp C kế thừa từ Lớp A</li><li>Lớp B kế thừa từ Lớp A Lớp C kế thừa từ Lớp B</li><li>Lớp B kế thừa từ Lớp A Lớp C kế thừa từ Lớp D</li><li>Cat, Dog, Bird</li><li>Employee, Developer, SalesRep</li><li>Dessert, BakedGood, ApplePie</li></ul>
+<h3>Triển khai kế thừa phân cấp</h3>
+<p>Nhiều lớp có thể kế thừa từ một lớp duy nhất bằng cách đơn giản đặt tên lớp cha trong mỗi định nghĩa lớp con.</p>
+<h3>Ví dụ 13.4</h3>
+<h4>Các thành viên dàn hợp xướng</h4>
+<pre>    class ChoirMember:
+      def display(self):
+        print(&quot;Current choir member&quot;)
+
+    class Soprano(ChoirMember):
+      def display(self):
+        super().display()
+        print(&quot;Part: Soprano&quot;)
+
+    class Soprano1(Soprano):
+      def display(self):
+        super().display()
+        print(&quot;Division: Soprano 1&quot;)
+
+    class Alto(ChoirMember):
+      def display(self):
+        super().display()
+        print(&quot;Part: Alto&quot;)
+
+    class Tenor(ChoirMember):
+      def display(self):
+        super().display()
+        print(&quot;Part: Tenor&quot;)
+
+    class Bass(ChoirMember):
+      def display(self):
+        super().display()
+        print(&quot;Part: Bass&quot;)
+
+    mem_10 = Alto()
+    mem_13 = Tenor()
+    mem_15 = Soprano1()
+
+    mem_10.display()
+    print()
+    mem_13.display()
+    print()
+    mem_15.display()</pre>
+<p>Đầu ra của mã là:</p>
+<pre>    Current choir member
+    Part: Alto
+
+    Current choir member
+    Part: Tenor
+
+    Current choir member
+    Part: Soprano
+    Division: Soprano 1</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Triển khai kế thừa phân cấp</h4>
+<p>Xét chương trình:</p>
+<pre>    class A:
+      def __init__(self, a_attr=0):
+        self.a_attr = a_attr
+
+    class B(A):
+      def __init__(self, a_attr=0, b_attr=0):
+        super().__init__(a_attr)
+        self.b_attr = b_attr
+
+    class C(A):
+      def __init__(self, a_attr=0, c_attr=0):
+        super().__init__(a_attr)
+        self.c_attr = c_attr
+
+    class D(B):
+      def __init__(self, a_attr=0, b_attr=0, d_attr=0):
+        super().__init__(a_attr, b_attr)
+        self.d_attr = d_attr
+    
+    b_inst = B(2)
+    c_inst = C(c_attr=4)
+    d_inst = D(6, 7)</pre>
+<ul><li>0</li><li>2</li><li>Lỗi</li><li>a_attr</li><li>a_attr, c_attr</li><li>c_attr</li><li>b_attr, d_attr</li><li>a_attr, b_attr, d_attr</li><li>d_attr</li></ul>
+<h3>Thử xem</h3>
+<h4>Ghi đè phương thức</h4>
+<p>Định nghĩa ba lớp: Instrument, Woodwind và String.</p>
+<ul><li>Instrument có thuộc tính thể hiện owner, với giá trị mặc định là &quot;unknown&quot;.</li><li>Woodwind kế thừa từ Instrument và có thuộc tính thể hiện material với giá trị mặc định là &quot;wood&quot;.</li><li>String kế thừa từ Instrument và có thuộc tính thể hiện num_strings, với giá trị mặc định là 4.</li></ul>
+<p>Đầu ra phải khớp với:</p>
+<pre>    This flute belongs to unknown and is made of silver
+    This cello belongs to Bea and has 4 strings</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Ví dụ kế thừa phân cấp là gì?</li><li>Nhóm lớp nào thích hợp kế thừa phân cấp?</li><li>Giá trị b_inst.b_attr là gì?</li><li>c_inst truy cập thuộc tính nào?</li><li>d_inst truy cập thuộc tính nào?</li></ul></div>
+<div>
+<h2>13.5 Kế thừa đa và lớp mixin</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Xây dựng một lớp kế thừa từ nhiều lớp cha.</li><li>Nhận diện vấn đề kim cương trong kế thừa đa.</li><li>Xây dựng một lớp mixin để thêm chức năng cho một lớp con.</li></ul>
+<h3>Cơ bản về kế thừa đa</h3>
+<p>Kế thừa đa là một loại kế thừa trong đó một lớp kế thừa từ nhiều lớp. Một lớp được kế thừa từ nhiều lớp có tất cả các lớp cha được liệt kê trong danh sách kế thừa của định nghĩa lớp. Ví dụ: class SubClass(SuperClass_1, SuperClass_2).</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Tổ chức kế thừa đa</h4>
+<p>Tổ chức kế thừa đa; chương 13, video 8</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Triển khai kế thừa đa</h4>
+<p>Xét chương trình:</p>
+<pre>    class A:
+      def __init__(self, a_attr=2):
+        self.a_attr = a_attr
+
+    class B:
+      def __init__(self, b_attr=4):
+        self.b_attr = b_attr
+
+    class C(A, B):
+      def __init__(self, a_attr=5, b_attr=10, c_attr=20):
+        A.__init__(self, a_attr)
+        B.__init__(self, b_attr)
+        self.c_attr = c_attr
+
+    b_inst = B(2)
+    c_inst = C(1, 2)</pre>
+<ul><li>1</li><li>5</li><li>Lỗi</li><li>2</li><li>20</li><li>Lỗi</li><li>2</li><li>4</li><li>Lỗi</li></ul>
+<h3>Vấn đề kim cương và lớp mixin</h3>
+<p>Kế thừa đa nên được triển khai cẩn thận. Vấn đề kim cương xảy ra khi một lớp kế thừa từ nhiều lớp có chung một lớp cha. Ví dụ: Dessert và BakedGood đều kế thừa từ Food, và ApplePie kế thừa từ Dessert và BakedGood.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3d40b48aeed34279eb1ef89cb44abbe640f81037" alt="A conceptual diagram illustrating a classification hierarchy. 'ApplePie' is shown as a subtype of both 'Dessert' and 'BakedGood', which in turn are both subtypes of 'Food'." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 13.2 Vấn đề kim cương. Nếu cả Dessert và BakedGood đều ghi đè một phương thức của Food, phương thức Food bị ghi đè mà ApplePie kế thừa sẽ mơ hồ. Vì vậy, nên tránh kế thừa hình kim cương.</figcaption></figure>
+<p>Các lớp mixin thúc đẩy tính mô-đun và có thể loại bỏ vấn đề kim cương. Một lớp mixin:</p>
+<ul><li>Không có lớp cha</li><li>Có các thuộc tính và phương thức sẽ được thêm vào một lớp con</li><li>Không được tạo thể hiện (Ví dụ: Cho lớp MyMixin, my_inst = MyMixin() không bao giờ nên được dùng.)</li></ul>
+<p>Các lớp mixin được dùng trong kế thừa đa để thêm chức năng cho một lớp con mà không thêm các lo ngại về kế thừa.</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Tạo một lớp mixin</h4>
+<p>Mã sau đây không đúng, vì không phải mọi cây đều ăn thịt. Hãy theo dõi lập trình viên qua các chỉnh sửa của lập trình viên để cải thiện chương trình. Lưu ý: Rose, Pitcher và VenusFlyTrap đại diện cho các cây đều quang hợp. Pitcher và VenusFlyTrap đại diện cho các cây cũng ăn thịt và có thể ăn.</p>
+<p>Câu lệnh pass được dùng trong Python để chỉ ra rằng mã sẽ được viết sau và ngăn một số lỗi nhất định sẽ xảy ra nếu không viết mã hoặc dùng chú thích thay thế.</p>
+<pre>    class Plant:
+      def photosynth(self):
+        print(&quot;Photosynthesizing&quot;)
+
+      def eat(self):
+        print(&quot;Eating&quot;)
+
+    class Rose(Plant):
+      pass
+
+    class Pitcher(Plant):
+      pass
+    
+    class VenusFlyTrap(Plant):
+      pass</pre>
+<ul><li>Di chuyển eat() sang một lớp khác.</li><li>Loại bỏ Plant làm lớp cha.</li></ul>
+<pre>class Plant:
+  def photosynth(self):
+    print(&quot;Photosynthesizing&quot;)
+
+class Rose(Plant):
+  pass
+
+class Pitcher(Plant):
+  def eat(self):
+    print(&quot;Eating&quot;)
+
+class VenusFlyTrap(Plant)
+  def eat(self):
+    print(&quot;Eating&quot;)</pre>
+<ul><li>Di chuyển photosynth() vào Rose.</li><li>Loại bỏ sự dư thừa của eat().</li></ul>
+<pre>class Plant:
+  def photosynth(self):
+    print(&quot;Photosynthesizing&quot;)
+
+class X:
+  def eat(self):
+    print(&quot;Eating&quot;)
+
+class Rose(Plant):
+  pass
+
+class Pitcher(Plant, X):
+  pass
+
+class VenusFlyTrap(Plant, X)
+  pass</pre>
+<ul><li>CarnivClass</li><li>CarnivMixin</li></ul>
+<h3>Thử xem</h3>
+<h4>Sửa vấn đề kim cương bằng một lớp mixin</h4>
+<p>Chương trình dưới đây đại diện cho kế thừa đa và có vấn đề kim cương. Hãy chỉnh sửa chương trình để dùng một lớp mixin, OnlineMixin. OnlineMixin:</p>
+<ul><li>Thay thế OnlineShop.</li><li>Là một lớp cha của FoodFast.</li><li>Có một phương thức, process_online(), in ra &quot;Connecting to server&quot; và được gọi bởi process_order() của FoodFast.</li></ul>
+<p>Đầu ra phải khớp với:</p>
+<pre>    Processing meal order
+    Connecting to server
+    Enjoy your FoodFast order</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Giá trị c_inst.a_attr là gì?</li><li>Giá trị c_inst.c_attr là gì?</li><li>Giá trị b_inst.a_attr là gì?</li><li>Chỉnh sửa nào thích hợp cho cây ăn thịt?</li><li>Lập trình viên chỉnh sửa mã. Cải thiện chương trình như thế nào?</li><li>Tạo lớp mixin chứa eat(). Tên lớp thay X thích hợp nhất là gì?</li></ul></div>
+<div>
+<h2>13.6 Tóm tắt chương</h2>
+<p>Những điểm nổi bật của chương này bao gồm:</p>
+<ul><li>Kế thừa mô tả mối quan hệ is-a giữa các lớp. Một lớp, lớp con, kế thừa từ một lớp khác, lớp cha.</li><li>Các lớp con có thể truy cập trực tiếp các thuộc tính và phương thức kế thừa.</li><li>Các lớp con có thể ghi đè các phương thức của lớp cha để thay đổi hoặc thêm chức năng.</li><li>super() cho phép một lớp con truy cập các phương thức của lớp cha.</li><li>Tính đa hình mô tả một biểu diễn duy nhất cho nhiều dạng và được áp dụng trong Python để định nghĩa nhiều phương thức có cùng tên và cho phép cùng một phương thức nhận các đối số khác nhau.</li><li>Kế thừa phân cấp là một loại kế thừa trong đó nhiều lớp kế thừa từ một lớp cha duy nhất.</li><li>Kế thừa đa là một loại kế thừa trong đó một lớp kế thừa từ nhiều lớp.</li><li>Các lớp mixin được dùng trong kế thừa đa để thêm chức năng cho một lớp con mà không thêm các lo ngại về kế thừa.</li></ul>
+<p>Đến thời điểm này, bạn sẽ có thể viết các lớp con kế thừa thuộc tính và phương thức thể hiện, và các lớp con có thuộc tính riêng biệt và phương thức bị ghi đè. Bạn cũng sẽ có thể tạo mối quan hệ kế thừa phân cấp và mối quan hệ kế thừa đa giữa các lớp.</p>
+<table><tr><td>Tác vụ</td><td>Ví dụ</td></tr><tr><td>Định nghĩa một lớp con</td><td>class SuperClass: pass class SubClass(SuperClass): pass</td></tr><tr><td>Định nghĩa __init__() của một lớp con dùng super()</td><td>class SubClass(SuperClass): def __init__(self): super().__init__() # Calls superclass __init__() # Initialize subclass instance attributes</td></tr><tr><td>Ghi đè một phương thức của lớp cha</td><td>class SuperClass: def display(self): print(&#x27;Superclass method&#x27;) class SubClass(SuperClass): def display(self): # Same name as superclass method print(&#x27;Subclass method&#x27;)</td></tr><tr><td>Triển khai kế thừa phân cấp</td><td>class SuperClass: def display(self): print(&#x27;Superclass method&#x27;) class SubClass1(SuperClass): def display(self): print(&#x27;Subclass 1 method &#x27;) class SubClass2(SuperClass): def display(self): print(&#x27;Subclass 2 method&#x27;) class SubClass3(SuperClass): def display(self): print(&#x27;Subclass 3 method&#x27;)</td></tr><tr><td>Triển khai kế thừa đa</td><td>class SuperClass1: pass class SuperClass2: pass class SubClass(SuperClass1, SuperClass2): pass</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 13.2 Tham chiếu chương 13.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

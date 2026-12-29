@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 15 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 15</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 15</h2><p>py-ch15-15-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=15nn7ShJaFWimM6hy6GGNjNvyta0hVFjo"></audio><p>py-ch15-15-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1SyyrDqkAucMNdsZqG7eFJJSbBXOjjux2"></audio><p>py-ch15-15-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1JpWn9Vovuxtquvl6NsYf0TLSTEi9HrbK"></audio><p>py-ch15-15-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1yz1pYqzbdsIMW65ma9t_b5ltrde5EJSU"></audio><p>py-ch15-15-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1F_sxtMScnVIZSctMo5xTQPGUqx86yvRa"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/361f83777bf29be6611ad1e94234facddbb8103c" alt="a person sits at a laptop with a chart displaying on the screen" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 15.1 ghi công: sửa đổi tác phẩm của Sebastian Sikora/Flickr, CC BY 2.0</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>15.1 Giới thiệu về khoa học dữ liệu</li><li>15.2 NumPy</li><li>15.3 Pandas</li><li>15.4 Phân tích dữ liệu khám phá</li><li>15.5 Trực quan hóa dữ liệu</li><li>15.6 Tóm tắt</li></ul>
+<h2>Giới thiệu</h2>
+<p>Khoa học dữ liệu cung cấp khả năng rút ra những hiểu biết sâu sắc và đưa ra quyết định sáng suốt từ dữ liệu. Khoa học dữ liệu giúp mọi người đưa ra quyết định trong các lĩnh vực đa dạng như chăm sóc sức khỏe, kinh doanh, giáo dục, chính trị, khoa học môi trường và khoa học xã hội.</p>
+<p>Chương này nhằm cung cấp một giới thiệu về lĩnh vực khoa học dữ liệu và vòng đời khoa học dữ liệu. Các tài nguyên được cung cấp trong chương này nhằm hướng dẫn độc giả dùng Python để khám phá thêm khoa học dữ liệu.</p>
+</div>
+<div>
+<h2>15.1 Giới thiệu về khoa học dữ liệu</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Mô tả khoa học dữ liệu.</li><li>Nhận diện các giai đoạn khác nhau của vòng đời khoa học dữ liệu.</li><li>Kể tên các công cụ và phần mềm khoa học dữ liệu.</li><li>Dùng Google Colaboratory để chạy mã.</li></ul>
+<h3>Vòng đời khoa học dữ liệu</h3>
+<p>Khoa học dữ liệu là một lĩnh vực đa ngành kết hợp thu thập, xử lý và phân tích khối lượng lớn dữ liệu để trích xuất hiểu biết sâu sắc và thúc đẩy việc ra quyết định sáng suốt. Vòng đời khoa học dữ liệu là khuôn khổ mà các nhà khoa học dữ liệu tuân theo để hoàn thành một dự án khoa học dữ liệu. Vòng đời khoa học dữ liệu là một quá trình lặp đi lặp lại bắt đầu bằng thu thập dữ liệu, tiếp theo là khám phá dữ liệu. Giai đoạn thu thập dữ liệu có thể bao gồm lấy dữ liệu từ một nguồn hoặc thu thập dữ liệu qua khảo sát và các phương tiện thu thập dữ liệu khác đặc thù theo lĩnh vực. Trong giai đoạn khám phá dữ liệu, các nhà khoa học dữ liệu sẽ đảm bảo dữ liệu ở định dạng đúng cho giai đoạn phân tích dữ liệu qua việc làm sạch dữ liệu và họ cũng có thể trực quan hóa dữ liệu để kiểm tra thêm. Khi dữ liệu đã được làm sạch, các nhà khoa học dữ liệu có thể thực hiện phân tích dữ liệu, được chia sẻ với các bên liên quan bằng báo cáo và bài thuyết trình. Giai đoạn phân tích dữ liệu bao gồm dùng dữ liệu để tạo ra hiểu biết sâu sắc hoặc tạo một mô hình dự đoán. Khoa học dữ liệu ngày càng được áp dụng trong nhiều lĩnh vực khác nhau, như chăm sóc sức khỏe, kinh tế, giáo dục và khoa học xã hội, chỉ kể một vài. Hoạt ảnh dưới đây trình diễn các giai đoạn khác nhau của vòng đời khoa học dữ liệu.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Vòng đời khoa học dữ liệu</h4>
+<p>Vòng đời khoa học dữ liệu; chương 15, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Khoa học dữ liệu là gì?</h4>
+<ul><li>trực quan hóa dữ liệu</li><li>làm sạch dữ liệu</li><li>thu thập dữ liệu</li><li>3</li><li>4</li><li>5</li><li>ghi lại hiểu biết sâu sắc và trực quan hóa</li><li>phân tích dữ liệu</li><li>làm sạch và trực quan hóa dữ liệu</li></ul>
+<h3>Công cụ khoa học dữ liệu</h3>
+<p>Một số công cụ và phần mềm thường được dùng trong khoa học dữ liệu. Đây là một số ví dụ.</p>
+<ul><li>Ngôn ngữ lập trình Python: Python được dùng rộng rãi trong khoa học dữ liệu. Nó có một hệ thống lớn các thư viện được thiết kế cho phân tích dữ liệu, học máy và trực quan hóa. Một số thư viện Python phổ biến cho khoa học dữ liệu bao gồm NumPy, Pandas, Matplotlib, Seaborn và scikit-learn. Trong chương này, bạn sẽ khám phá một số thư viện này.</li><li>Ngôn ngữ lập trình R: R thường được dùng trong tính toán thống kê và phân tích dữ liệu, và nó cung cấp một loạt các gói và thư viện được điều chỉnh cho thao tác dữ liệu, mô hình hóa thống kê và trực quan hóa.</li><li>Jupyter Notebook/JupyterLab: Jupyter Notebook và JupyterLab là các môi trường tính toán tương tác dựa trên web hỗ trợ nhiều ngôn ngữ lập trình, bao gồm Python và R. Chúng cho phép lập trình viên tạo các tài liệu chứa mã, trực quan hóa và văn bản, khiến chúng phù hợp cho khám phá, phân tích và báo cáo dữ liệu.</li><li>Google Colaboratory: Google Colaboratory là một môi trường Jupyter Notebook dựa trên đám mây cho phép lập trình viên viết, chạy và chia sẻ mã Python trực tuyến. Trong chương này, bạn sẽ dùng Google Colaboratory để thực hành các khái niệm khoa học dữ liệu.</li><li>Kaggle Kernels: Kaggle Kernels là một nền tảng khoa học dữ liệu trực tuyến cung cấp một môi trường hợp tác để xây dựng và chạy mã. Kaggle Kernels hỗ trợ Python và R và cung cấp quyền truy cập vào các tập dữ liệu, các thư viện cài đặt sẵn và tài nguyên tính toán. Kaggle cũng tổ chức các cuộc thi khoa học dữ liệu và cung cấp một nền tảng để chia sẻ và khám phá các dự án khoa học dữ liệu.</li><li>Excel/Sheets: Microsoft Excel và Google Sheets là các ứng dụng bảng tính được dùng rộng rãi cung cấp khả năng phân tích và trực quan hóa dữ liệu cơ bản. Chúng có thể giúp người mới bắt đầu làm quen với thao tác dữ liệu, tính toán thống kê cơ bản và trực quan hóa đơn giản.</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Hệ sinh thái Google Colaboratory</h4>
+<p>Hệ sinh thái Google colab; chương 15, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Công cụ và phần mềm khoa học dữ liệu</h4>
+<ul><li>Python</li><li>R</li><li>Java</li><li>danh sách</li><li>NumPy</li><li>mảng</li><li>đúng</li><li>sai</li></ul>
+<h3>Thực hành lập trình với Google</h3>
+<p>Mở tài liệu Google Colaboratory dưới đây. Để mở tài liệu Colaboratory, bạn cần đăng nhập vào một tài khoản Google, nếu bạn có một tài khoản, hoặc tạo một tài khoản Google. Chạy tất cả các ô. Bạn cũng có thể thử tạo các ô mới hoặc sửa đổi các ô hiện có. Để lưu một bản sao các chỉnh sửa của bạn, hãy tới &quot;File &gt; Save a Copy in Drive&quot;, và tệp đã chỉnh sửa sẽ được lưu trữ trong Google Drive của riêng bạn.</p>
+<p>Tài liệu Google Colaboratory</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Giai đoạn đầu vòng đời khoa học dữ liệu là gì?</li><li>Vòng đời có bao nhiêu giai đoạn?</li><li>Nhà khoa học dữ liệu làm gì ở giai đoạn khám phá?</li><li>Python, R, Java: ngôn ngữ nào phổ biến nhất khoa học dữ liệu?</li><li>Thư viện khoa học dữ liệu Python nào sau đây?</li><li>Google Colaboratory dùng cho báo cáo và chia sẻ hiểu biết.</li></ul></div>
+<div>
+<h2>15.2 NumPy</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Mô tả thư viện NumPy.</li><li>Tạo một đối tượng mảng NumPy.</li><li>Chọn các hàm NumPy thích hợp để xử lý các mảng dữ liệu số.</li></ul>
+<h3>Thư viện NumPy</h3>
+<p>NumPy (Numerical Python) là một thư viện Python cung cấp hỗ trợ cho các phép toán số hiệu quả trên các mảng lớn, đa chiều và đóng vai trò là một khối xây dựng cơ bản cho phân tích dữ liệu trong Python. Bí danh thông thường để nhập NumPy là np. Nói cách khác, NumPy được nhập dưới dạng import numpy as np. NumPy triển khai đối tượng ndarray, cho phép tạo một mảng đa chiều của các loại dữ liệu đồng nhất (các cột có cùng loại dữ liệu) và xử lý dữ liệu hiệu quả. Một đối tượng ndarray có thể có bất kỳ số chiều nào và có thể lưu trữ các phần tử của nhiều loại dữ liệu số khác nhau. Để tạo một đối tượng ndarray của NumPy, một trong các lựa chọn sau đây có thể được dùng:</p>
+<ul><li>Tạo một ndarray bằng cách chuyển đổi một danh sách hoặc bộ Python dùng hàm np.array().</li><li>Dùng các hàm tích hợp sẵn như np.zeros() và np.ones() để tạo một mảng toàn số 0 hoặc toàn số 1, tương ứng.</li><li>Tạo một mảng với các số ngẫu nhiên dùng np.random.rand(n, m), trong đó n và m là số hàng và cột, tương ứng.</li><li>Tải dữ liệu từ một tệp. Ví dụ: np.genfromtxt(&#x27;data.csv&#x27;, delimiter=&#x27;,&#x27;).</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Tạo một đối tượng ndarray</h4>
+<p>Thêm về tạo một đối tượng từ điển; chương 15, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Thư viện NumPy</h4>
+<ul><li>np.array([2, 3])</li><li>np.zeros(1, 2)</li><li>np.zeros((1, 2))</li><li>ndarray</li><li>danh sách</li><li>mảng</li><li>hiệu quả tính toán</li><li>tính toán hướng mảng</li><li>hiệu quả bộ nhớ</li><li>tất cả những điều trên</li></ul>
+<h3>Phép toán NumPy</h3>
+<p>Ngoài loại dữ liệu ndarray, các phép toán của NumPy cung cấp hiệu suất tối ưu cho tính toán quy mô lớn. Các tính năng chính của NumPy bao gồm:</p>
+<ul><li>Phép toán toán học: NumPy cung cấp một loạt các hàm và phép toán toán học có thể được áp dụng cho toàn bộ mảng hoặc các phần tử cụ thể. Các phép toán này bao gồm các hàm số học, lượng giác, mũ và logarit.</li><li>Thao tác mảng: NumPy cung cấp nhiều hàm khác nhau để thao tác hình dạng, kích thước và cấu trúc của các mảng. Chúng bao gồm định hình lại, chuyển vị, nối, tách, và thêm hoặc loại bỏ các phần tử khỏi các mảng.</li><li>Phép toán đại số tuyến tính: NumPy cung cấp một tập hợp các hàm đại số tuyến tính cho các phép toán ma trận, như nhân ma trận, nghịch đảo ma trận, giá trị riêng và vectơ riêng.</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Phép toán mảng NumPy</h4>
+<p>Phép toán mảng NumPy; chương 15, video 4</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Phép toán NumPy</h4>
+<pre>import numpy as np
+
+arr = np.array([[1, 2], [3, 4]])
+out = 2 * arr
+print(out)</pre>
+<ul><li>[[2 4] [8 16]]</li><li>[[2 4] [6 8]]</li><li>[[1 2] [3 4]]</li><li>import numpy as np arr = np.array(2, 3)</li><li>import numpy as np arr = np.array([[1, 2], [1, 2], [1, 2]])</li><li>import numpy as np arr = np.array([[1, 2], [1, 2], [1, 2]]).T</li></ul>
+<pre>import numpy as np
+
+arr1 = np.array([[1, 2], [3, 4]])
+arr2 = np.array([[1, 0], [0, 1]])
+out = np.multiply(arr1, arr2)
+print(out)</pre>
+<ul><li>[[1 0] [0 4]]</li><li>[[1 2] [3 4]]</li><li>[[2 2] [3 5]]</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Vui lòng tham khảo hướng dẫn người dùng NumPy để biết thêm thông tin về thư viện NumPy.</p>
+<ul><li>Hướng dẫn người dùng NumPy</li></ul>
+<h3>Thực hành lập trình với Google</h3>
+<p>Dùng tài liệu Google Colaboratory dưới đây để thực hành các chức năng NumPy nhằm trích xuất hiểu biết thống kê từ một tập dữ liệu.</p>
+<p>Tài liệu Google Colaboratory</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Tạo ndarray một hàng hai cột bằng điều nào?</li><li>Loại dữ liệu NumPy là điều nào?</li><li>Lợi ích ndarray so với danh sách là gì?</li><li>Đầu ra mã nhân mảng với hai là gì?</li><li>Điều nào tạo ndarray 2 nhân 3?</li><li>np.multiply từng phần tử: đầu ra mã là gì?</li></ul></div>
+<div>
+<h2>15.3 Pandas</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Mô tả thư viện Pandas.</li><li>Tạo một đối tượng DataFrame và một đối tượng Series.</li><li>Chọn các hàm Pandas thích hợp để thu được hiểu biết sâu sắc từ dữ liệu không đồng nhất.</li></ul>
+<h3>Thư viện Pandas</h3>
+<p>Pandas là một thư viện Python mã nguồn mở được dùng cho làm sạch, xử lý và phân tích dữ liệu. Pandas cung cấp các cấu trúc dữ liệu và công cụ phân tích dữ liệu để phân tích dữ liệu có cấu trúc một cách hiệu quả. Tên &quot;Pandas&quot; bắt nguồn từ thuật ngữ &quot;panel data&quot; (dữ liệu bảng), chỉ các tập dữ liệu có cấu trúc đa chiều. Các tính năng chính của Pandas bao gồm:</p>
+<ul><li>Cấu trúc dữ liệu: Pandas triển khai hai cấu trúc dữ liệu chính:</li><li>Series: Một Series là một mảng một chiều có nhãn.</li><li>DataFrame: Một DataFrame là một cấu trúc dữ liệu hai chiều có nhãn bao gồm các cột và hàng. Một DataFrame có thể được coi là một cấu trúc dữ liệu giống bảng tính trong đó mỗi cột đại diện cho một Series. DataFrame là một cấu trúc dữ liệu không đồng nhất trong đó mỗi cột có thể có một loại dữ liệu khác nhau.</li><li>Chức năng xử lý dữ liệu: Pandas cung cấp nhiều chức năng khác nhau cho xử lý dữ liệu, như chọn, lọc, cắt, sắp xếp, hợp nhất, nối và định hình lại dữ liệu.</li><li>Tích hợp với các thư viện khác: Pandas tích hợp tốt với các thư viện Python khác, như NumPy. Khả năng tích hợp cho phép trao đổi dữ liệu giữa các công cụ phân tích và trực quan hóa dữ liệu khác nhau.</li></ul>
+<p>Bí danh thông thường để nhập Pandas là pd. Nói cách khác, Pandas được nhập dưới dạng import pandas as pd. Ví dụ về các đối tượng DataFrame và Series được trình bày dưới đây.</p>
+<table><tr><td>Ví dụ DataFrame</td><td>Ví dụ Series</td></tr><tr><td>Name Age City 0 Emma 15 Dubai 1 Gireeja 28 London 2 Sophia 22 San Jose</td><td>0 Emma 1 Gireeja 2 Sophia dtype: object</td></tr><tr><td></td><td>Name</td><td>Age</td><td>City</td></tr><tr><td>0</td><td>Emma</td><td>15</td><td>Dubai</td></tr><tr><td>1</td><td>Gireeja</td><td>28</td><td>London</td></tr><tr><td>2</td><td>Sophia</td><td>22</td><td>San Jose</td></tr><tr><td>0</td><td>Emma</td></tr><tr><td>1</td><td>Gireeja</td></tr><tr><td>2</td><td>Sophia</td></tr><tr><td>dtype:</td><td>object</td></tr></table>
+<h3>Đầu vào và đầu ra dữ liệu</h3>
+<p>Một DataFrame có thể được tạo từ một từ điển, danh sách, mảng NumPy hoặc một tệp CSV. Tên cột và loại dữ liệu cột có thể được chỉ định tại thời điểm khởi tạo DataFrame.</p>
+<table><tr><td>Mô tả</td><td>Ví dụ</td><td>Đầu ra</td><td>Giải thích</td></tr><tr><td>DataFrame từ một từ điển</td><td>import pandas as pd # Create a dictionary of columns data = { &quot;Name&quot;: [&quot;Emma&quot;, &quot;Gireeja&quot;, &quot;Sophia&quot;], &quot;Age&quot;: [15, 28, 22], &quot;City&quot;: [&quot;Dubai&quot;, &quot;London&quot;, &quot;San Jose&quot;] } # Create a DataFrame from the dictionary df = pd.DataFrame(data) # Display the DataFrame df</td><td>Name Age City 0 Emma 15 Dubai 1 Gireeja 28 London 2 Sophia 22 San Jose</td><td>Hàm pd.DataFrame() nhận một từ điển và chuyển đổi nó thành một DataFrame. Các khóa của từ điển sẽ là nhãn cột và các giá trị được lưu trữ trong các cột tương ứng.</td></tr><tr><td></td><td>Name</td><td>Age</td><td>City</td></tr><tr><td>0</td><td>Emma</td><td>15</td><td>Dubai</td></tr><tr><td>1</td><td>Gireeja</td><td>28</td><td>London</td></tr><tr><td>2</td><td>Sophia</td><td>22</td><td>San Jose</td></tr><tr><td>DataFrame từ một danh sách</td><td>import pandas as pd # Create a list of rows data = [ [&quot;Emma&quot;, 15, &quot;Dubai&quot;], [&quot;Gireeja&quot;, 28, &quot;London&quot;], [&quot;Sophia&quot;, 22, &quot;San Jose&quot;] ] # Define column labels columns = [&quot;Name&quot;, &quot;Age&quot;, &quot;City&quot;] # Create a DataFrame from list using column labels df = pd.DataFrame(data, columns=columns) # Display the DataFrame df</td><td>Name Age City 0 Emma 15 Dubai 1 Gireeja 28 London 2 Sophia 22 San Jose</td><td>Hàm pd.DataFrame() nhận một danh sách chứa các bản ghi trong các hàng khác nhau của một DataFrame, cùng với một danh sách nhãn cột, và tạo một DataFrame với các hàng và nhãn cột đã cho.</td></tr><tr><td></td><td>Name</td><td>Age</td><td>City</td></tr><tr><td>0</td><td>Emma</td><td>15</td><td>Dubai</td></tr><tr><td>1</td><td>Gireeja</td><td>28</td><td>London</td></tr><tr><td>2</td><td>Sophia</td><td>22</td><td>San Jose</td></tr><tr><td>DataFrame từ một mảng NumPy</td><td>import numpy as np import pandas as pd # Create a NumPy array data = np.array([ [1, 0, 0], [0, 1, 0], [2, 3, 4] ]) # Define column labels columns = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;] # Create a DataFrame from the NumPy array df = pd.DataFrame(data, columns=columns) # Display the DataFrame df</td><td>A B C 0 1 0 0 1 0 1 0 2 2 3 4</td><td>Một mảng NumPy, cùng với nhãn cột, được truyền cho hàm pd.DataFrame() để tạo một đối tượng DataFrame.</td></tr><tr><td></td><td>A</td><td>B</td><td>C</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>2</td><td>2</td><td>3</td><td>4</td></tr><tr><td>DataFrame từ một tệp CSV</td><td>import pandas as pd # Read the CSV file into a DataFrame df = pd.read_csv(&quot;data.csv&quot;) # Display the DataFrame df</td><td>Nội dung của tệp CSV sẽ được in ở định dạng bảng.</td><td>Hàm pd.read_csv() đọc một tệp CSV vào một DataFrame và tổ chức nội dung ở định dạng bảng.</td></tr><tr><td>DataFrame từ một tệp Excel</td><td>import pandas as pd # Read the Excel file into a DataFrame df = pd.read_excel(&quot;data.xlsx&quot;) # Display the DataFrame df</td><td>Nội dung của tệp Excel sẽ được in ở định dạng bảng.</td><td>Hàm pd.read_excel() đọc một tệp Excel vào một DataFrame và tổ chức nội dung ở định dạng bảng.</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Cơ bản về Pandas</h4>
+<ul><li>Series</li><li>từ điển</li><li>danh sách</li><li>đúng</li><li>sai</li><li>Pandas cung cấp tích hợp với các thư viện khác.</li><li>Pandas hỗ trợ dữ liệu không đồng nhất trong khi NumPy hỗ trợ dữ liệu số đồng nhất.</li><li>Pandas hỗ trợ cả cấu trúc dữ liệu một chiều và hai chiều.</li></ul>
+<h3>Pandas cho thao tác và phân tích dữ liệu</h3>
+<p>Thư viện Pandas cung cấp các hàm và kỹ thuật để khám phá, thao tác và thu được hiểu biết sâu sắc từ dữ liệu. Các hàm DataFrame chính phân tích mã này được mô tả trong bảng sau đây.</p>
+<pre>    import pandas as pd
+    import numpy as np
+    
+    # Create a sample DataFrame
+    days = {
+      &#x27;Season&#x27;: [&#x27;Summer&#x27;, &#x27;Summer&#x27;, &#x27;Fall&#x27;, &#x27;Winter&#x27;, &#x27;Fall&#x27;, &#x27;Winter&#x27;],
+      &#x27;Month&#x27;: [&#x27;July&#x27;, &#x27;June&#x27;, &#x27;September&#x27;, &#x27;January&#x27;, &#x27;October&#x27;, &#x27;February&#x27;],
+      &#x27;Month-day&#x27;: [1, 12, 3, 7, 20, 28],
+      &#x27;Year&#x27;: [2000, 1990, 2020, 1998, 2001, 2022]
+    }
+    df = pd.DataFrame(days)</pre>
+<table><tr><td></td><td>Season</td><td>Month</td><td>Month-day</td><td>Year</td></tr><tr><td>0</td><td>Summer</td><td>July</td><td>1</td><td>2000</td></tr><tr><td>1</td><td>Summer</td><td>June</td><td>12</td><td>1990</td></tr><tr><td>2</td><td>Fall</td><td>September</td><td>3</td><td>2020</td></tr><tr><td>3</td><td>Winter</td><td>January</td><td>7</td><td>1998</td></tr><tr><td>4</td><td>Fall</td><td>October</td><td>20</td><td>2001</td></tr><tr><td>5</td><td>Winter</td><td>February</td><td>28</td><td>2022</td></tr></table>
+<table><tr><td>Tên hàm</td><td>Giải thích</td><td>Ví dụ</td><td>Đầu ra</td></tr><tr><td>head(n)</td><td>Trả về n hàng đầu tiên. Nếu một giá trị không được truyền, 5 hàng đầu tiên sẽ được hiển thị.</td><td>df.head(4)</td><td>Season Month Month-day Year 0 Summer July 1 2000 1 Summer June 12 1990 2 Fall September 3 2020 3 Winter January 7 1998</td></tr><tr><td></td><td>Season</td><td>Month</td><td>Month-day</td><td>Year</td></tr><tr><td>0</td><td>Summer</td><td>July</td><td>1</td><td>2000</td></tr><tr><td>1</td><td>Summer</td><td>June</td><td>12</td><td>1990</td></tr><tr><td>2</td><td>Fall</td><td>September</td><td>3</td><td>2020</td></tr><tr><td>3</td><td>Winter</td><td>January</td><td>7</td><td>1998</td></tr><tr><td>tail(n)</td><td>Trả về n hàng cuối cùng. Nếu một giá trị không được truyền, 5 hàng cuối cùng sẽ được hiển thị.</td><td>df.tail(3)</td><td>Season Month Month-day Year 3 Winter January 7 1998 4 Fall October 20 2001 5 Winter February 28 2022</td></tr><tr><td></td><td>Season</td><td>Month</td><td>Month-day</td><td>Year</td></tr><tr><td>3</td><td>Winter</td><td>January</td><td>7</td><td>1998</td></tr><tr><td>4</td><td>Fall</td><td>October</td><td>20</td><td>2001</td></tr><tr><td>5</td><td>Winter</td><td>February</td><td>28</td><td>2022</td></tr><tr><td>info()</td><td>Cung cấp một tóm tắt của DataFrame, bao gồm tên cột, loại dữ liệu và số giá trị không rỗng. Hàm cũng trả về mức sử dụng bộ nhớ của DataFrame.</td><td>df.info()</td><td>&lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt; RangeIndex: 6 entries, 0 to 5 Data columns (total 4 columns): # Column Non-Null Count Dtype --- ------ -------------- ----- 0 Season 6 non-null object 1 Month 6 non-null object 2 Month-day 6 non-null int64 3 Year 6 non-null int64 dtypes: int64(2), object(2) memory usage: 320.0+ bytes</td></tr><tr><td>describe()</td><td>Tạo số đếm cột, trung bình, độ lệch chuẩn, tối thiểu, tối đa và các tứ phân vị.</td><td>df.describe()</td><td>Month-day Year count 6.000000 6.000000 mean 11.833333 2005.166667 std 10.457852 12.875040 min 1.000000 1990.000000 25% 4.000000 1998.500000 50% 9.500000 2000.500000 75% 18.000000 2015.250000 max 28.000000 2022.000000</td></tr><tr><td></td><td>Month-day</td><td>Year</td></tr><tr><td>count</td><td>6.000000</td><td>6.000000</td></tr><tr><td>mean</td><td>11.833333</td><td>2005.166667</td></tr><tr><td>std</td><td>10.457852</td><td>12.875040</td></tr><tr><td>min</td><td>1.000000</td><td>1990.000000</td></tr><tr><td>25%</td><td>4.000000</td><td>1998.500000</td></tr><tr><td>50%</td><td>9.500000</td><td>2000.500000</td></tr><tr><td>75%</td><td>18.000000</td><td>2015.250000</td></tr><tr><td>max</td><td>28.000000</td><td>2022.000000</td></tr><tr><td>value_counts()</td><td>Đếm số lần xuất hiện của các giá trị duy nhất trong một cột khi một cột được truyền làm đối số và trình bày chúng theo thứ tự giảm dần.</td><td>df.value_counts \(&#x27;Season&#x27;)</td><td>Season Fall 2 Summer 2 Winter 2 dtype: int64</td></tr><tr><td>unique()</td><td>Trả về một mảng các giá trị duy nhất trong một cột khi được gọi trên một cột.</td><td>df[&#x27;Season&#x27;] \.unique()</td><td>​​[&#x27;Summer&#x27; &#x27;Fall&#x27; &#x27;Winter&#x27;]</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Phép toán DataFrame</h4>
+<ul><li>df.head()</li><li>df.head(5)</li><li>cả hai</li><li>trả về số cột duy nhất</li><li>trả về số giá trị duy nhất trong cột đã cho</li><li>trả về các giá trị duy nhất trong cột đã cho</li><li>describe()</li><li>info()</li><li>unique()</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Vui lòng tham khảo hướng dẫn người dùng Pandas để biết thêm thông tin về thư viện Pandas.</p>
+<ul><li>Hướng dẫn người dùng Pandas</li></ul>
+<h3>Thực hành lập trình với Google</h3>
+<p>Dùng tài liệu Google Colaboratory dưới đây để thực hành các chức năng Pandas nhằm trích xuất hiểu biết sâu sắc từ một tập dữ liệu.</p>
+<p>Tài liệu Google Colaboratory</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Cấu trúc dữ liệu Pandas là điều nào?</li><li>DataFrame coi là tập hợp Series.</li><li>Lợi ích Pandas so với NumPy là gì?</li><li>Điều nào trả năm hàng đầu DataFrame?</li><li>unique() trên cột làm gì?</li><li>Hàm nào tạo thống kê cột số?</li><li>Bảng 15.1 Đầu vào và đầu ra dữ liệu.</li><li>Bảng 15.2 Tạo DataFrame.</li><li>Bảng 15.3 Hàm DataFrame.</li><li>Bảng 15.4 Các hàm DataFrame.</li></ul></div>
+<div>
+<h2>15.4 Phân tích dữ liệu khám phá</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Mô tả phân tích dữ liệu khám phá.</li><li>Kiểm tra các mục DataFrame qua việc lập chỉ mục thích hợp.</li><li>Dùng lọc và cắt để thu được một tập con của một DataFrame.</li><li>Nhận diện các giá trị Null trong một DataFrame.</li><li>Loại bỏ hoặc thay thế các giá trị Null trong một DataFrame.</li></ul>
+<h3>Phân tích dữ liệu khám phá</h3>
+<p>Phân tích dữ liệu khám phá (EDA) là tác vụ phân tích dữ liệu để thu được hiểu biết sâu sắc, nhận diện các mẫu và hiểu cấu trúc cơ bản của dữ liệu. Trong EDA, các nhà khoa học dữ liệu kiểm tra dữ liệu một cách trực quan và thống kê để phát hiện các mối quan hệ, bất thường và xu hướng, và để tạo các giả thuyết cho phân tích thêm. Mục tiêu chính của EDA là làm quen với dữ liệu và đánh giá chất lượng của dữ liệu. Khi dữ liệu đã được hiểu và làm sạch, các nhà khoa học dữ liệu có thể thực hiện tạo đặc trưng và hình thành giả thuyết. Một đặc trưng là một biến hoặc thuộc tính riêng lẻ được tính toán từ dữ liệu thô trong tập dữ liệu.</p>
+<p>Lập chỉ mục dữ liệu có thể được dùng để chọn và truy cập các hàng và cột cụ thể. Lập chỉ mục dữ liệu là thiết yếu trong việc kiểm tra một tập dữ liệu. Trong Pandas, hai loại phương thức lập chỉ mục tồn tại:</p>
+<ul><li>Lập chỉ mục dựa trên nhãn dùng loc[]: loc[] cho phép bạn truy cập dữ liệu trong một DataFrame dùng nhãn hàng/cột. Ví dụ: df.loc[row_label, column_label] trả về dữ liệu cụ thể tại giao điểm của row_label và column_label.</li><li>Lập chỉ mục dựa trên số nguyên dùng iloc[]: iloc[] cho phép bạn truy cập dữ liệu trong một DataFrame dùng các chỉ mục dựa trên số nguyên. Các chỉ mục số nguyên có thể được truyền để lấy dữ liệu cụ thể. Ví dụ: df.iloc[row_index, column_index] trả về dữ liệu cụ thể tại chỉ mục row_index và column_index.</li></ul>
+<h3>Điểm kiểm tra</h3>
+<h4>Lập chỉ mục một DataFrame</h4>
+<p>Lập chỉ mục một DataFrame; chương 15, video 5</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Lập chỉ mục DataFrame</h4>
+<p>Cho mã sau đây, hãy trả lời các câu hỏi dưới đây.</p>
+<pre>    import pandas as pd
+
+    # Create sample data
+    data = {
+      &quot;A&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;],
+      &quot;B&quot;: [12, 20, 5, -10],
+      &quot;C&quot;: [&quot;C&quot;, &quot;C&quot;, &quot;C&quot;, &quot;C&quot;]
+    }
+
+    df = pd.DataFrame(data)</pre>
+<ul><li>a</li><li>b</li><li>IndexError</li><li>a</li><li>b</li><li>20</li><li>c</li><li>C</li><li>b</li></ul>
+<h3>Cắt và lọc dữ liệu</h3>
+<p>Cắt và lọc dữ liệu bao gồm chọn các tập con cụ thể của dữ liệu dựa trên một số điều kiện hoặc phạm vi chỉ mục/nhãn nhất định. Cắt dữ liệu chỉ việc chọn một tập con các hàng và/hoặc cột từ một DataFrame. Cắt có thể được thực hiện dùng phạm vi, danh sách hoặc điều kiện Boolean.</p>
+<ul><li>Cắt dùng phạm vi: Ví dụ: df.loc[start_row:end_row, start_column:end_column] chọn các hàng và cột trong các phạm vi được chỉ định.</li><li>Cắt dùng một danh sách: Ví dụ: df.loc[[label1, label2, ...], :] chọn các hàng nằm trong danh sách [label1, label2, ...] và bao gồm tất cả các cột vì tất cả các cột được chọn bởi toán tử dấu hai chấm.</li><li>Cắt dựa trên một điều kiện: df[condition] chỉ chọn các hàng đáp ứng điều kiện đã cho.</li></ul>
+<p>Lọc dữ liệu bao gồm chọn các hàng hoặc cột dựa trên một số điều kiện nhất định. Ví dụ: Trong biểu thức df[df[&#x27;column_name&#x27;] &gt; threshold], DataFrame df được lọc dùng toán tử chọn ([]) và điều kiện (df[&#x27;column_name&#x27;] &gt; threshold) được truyền. Tất cả các mục trong DataFrame df mà giá trị tương ứng trong DataFrame là True sẽ được trả về.</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Lập chỉ mục trên một tập dữ liệu chuyến bay</h4>
+<p>Lập chỉ mục trên một tập dữ liệu chuyến bay; chương 15, video 6</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Cắt và lọc DataFrame</h4>
+<p>Cho mã sau đây, hãy trả lời các câu hỏi.</p>
+<pre>    import pandas as pd
+
+    # Create sample data
+    data = {
+      &quot;A&quot;: [1, 2, 3, 4],
+      &quot;B&quot;: [5, 6, 7, 8],
+      &quot;C&quot;: [9, 10, 11, 12]
+    }
+
+    df = pd.DataFrame(data)</pre>
+<ul><li>df.loc[1:3, &quot;A&quot;]</li><li>df.loc[0:2, &quot;A&quot;]</li><li>df.loc[0:3, &quot;A&quot;]</li><li>df.iloc[2]</li><li>df[2]</li><li>df.loc[1]</li><li>df.loc[0, :]</li><li>df.iloc[:, 0]</li><li>df.loc[&quot;A&quot;]</li><li>df[df.loc[:, &quot;A&quot;] % 2 == 0]</li><li>df[df[:, &quot;A&quot;] % 2 == 0]</li><li>df[df.loc[&quot;A&quot;] % 2 == 0]</li></ul>
+<h3>Xử lý dữ liệu thiếu</h3>
+<p>Các giá trị thiếu trong một tập dữ liệu có thể xảy ra khi dữ liệu không có sẵn hoặc không được ghi lại đúng cách. Nhận diện và loại bỏ các giá trị thiếu là một bước quan trọng trong làm sạch và tiền xử lý dữ liệu. Một nhà khoa học dữ liệu nên xem xét các cân nhắc đạo đức xuyên suốt quá trình EDA, đặc biệt khi xử lý dữ liệu thiếu. Họ có thể xem xét trả lời các câu hỏi như &quot;Vì sao dữ liệu bị thiếu?&quot;, &quot;Dữ liệu của ai bị thiếu?&quot; và &quot;Xét dữ liệu thiếu, tập dữ liệu có còn là một mẫu đại diện của quần thể đang nghiên cứu không?&quot;. Các hàm dưới đây hữu ích trong việc hiểu và phân tích dữ liệu thiếu.</p>
+<ul><li>isnull(): Hàm isnull() có thể được dùng để nhận diện các mục Null trong một DataFrame. Giá trị trả về của hàm là một DataFrame Boolean, với cùng kích thước như DataFrame gốc với các giá trị True ở nơi các giá trị thiếu tồn tại.</li><li>dropna(): Hàm dropna() có thể được dùng để bỏ các hàng có giá trị Null.</li><li>fillna(): Hàm fillna() có thể được dùng để thay thế các giá trị Null bằng một giá trị thay thế được cung cấp. Ví dụ: df.fillna(df.mean()) thay thế tất cả các giá trị Null bằng giá trị trung bình của cột cụ thể.</li></ul>
+<p>Để định nghĩa một giá trị Null trong một DataFrame, bạn có thể dùng giá trị np.nan từ thư viện NumPy. Các hàm hỗ trợ nhận diện và loại bỏ các mục null được mô tả trong bảng dưới mã sau đây.</p>
+<pre>    import pandas as pd
+    import numpy as np
+
+    # Create sample data
+    data = {
+      &quot;Column 1&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;],
+      &quot;Column 2&quot;: [np.NAN, 200, 500, 0, -10],
+      &quot;Column 3&quot;: [True, True, False, np.NaN, np.NaN]
+    }
+    
+    df = pd.DataFrame(data)</pre>
+<table><tr><td></td><td>Column 1</td><td>Column 2</td><td>Column 3</td></tr><tr><td>0</td><td>A</td><td>NaN</td><td>True</td></tr><tr><td>1</td><td>B</td><td>200.0</td><td>True</td></tr><tr><td>2</td><td>C</td><td>500.0</td><td>False</td></tr><tr><td>3</td><td>D</td><td>0.0</td><td>NaN</td></tr><tr><td>4</td><td>E</td><td>-10.0</td><td>NaN</td></tr></table>
+<table><tr><td>Hàm</td><td>Ví dụ</td><td>Đầu ra</td><td>Giải thích</td></tr><tr><td>isnull()</td><td>df.isnull()</td><td>Column 1 Column 2 Column 3 0 False True False 1 False False False 2 False False False 3 False False True 4 False False True</td><td>Hàm df.isnull() trả về một mảng Boolean với các giá trị Boolean đại diện liệu mỗi mục có phải là Null không.</td></tr><tr><td></td><td>Column 1</td><td>Column 2</td><td>Column 3</td></tr><tr><td>0</td><td>False</td><td>True</td><td>False</td></tr><tr><td>1</td><td>False</td><td>False</td><td>False</td></tr><tr><td>2</td><td>False</td><td>False</td><td>False</td></tr><tr><td>3</td><td>False</td><td>False</td><td>True</td></tr><tr><td>4</td><td>False</td><td>False</td><td>True</td></tr><tr><td>fillna()</td><td>df[&quot;Column 2&quot;] =\ df[&quot;Column 2&quot;].fillna(df[&quot;Column 2&quot;] .mean())</td><td>Column 1 Column 2 Column 3 0 A 172.5 True 1 B 200.0 True 2 C 500.0 False 3 D 0.0 NaN 4 E -10.0 NaN</td><td>Các giá trị Null trong Column 2 được thay thế bằng trung bình của các giá trị không Null trong cột.</td></tr><tr><td></td><td>Column 1</td><td>Column 2</td><td>Column 3</td></tr><tr><td>0</td><td>A</td><td>172.5</td><td>True</td></tr><tr><td>1</td><td>B</td><td>200.0</td><td>True</td></tr><tr><td>2</td><td>C</td><td>500.0</td><td>False</td></tr><tr><td>3</td><td>D</td><td>0.0</td><td>NaN</td></tr><tr><td>4</td><td>E</td><td>-10.0</td><td>NaN</td></tr><tr><td>dropna()</td><td># Applied after the run # of the previous row df = df.dropna()</td><td>Column 1 Column 2 Column 3 0 A 172.5 True 1 B 200.0 True 2 C 500.0 False</td><td>Tất cả các hàng chứa một giá trị Null bị loại bỏ khỏi DataFrame.</td></tr><tr><td></td><td>Column 1</td><td>Column 2</td><td>Column 3</td></tr><tr><td>0</td><td>A</td><td>172.5</td><td>True</td></tr><tr><td>1</td><td>B</td><td>200.0</td><td>True</td></tr><tr><td>2</td><td>C</td><td>500.0</td><td>False</td></tr></table>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Xử lý giá trị thiếu</h4>
+<ul><li>isnan()</li><li>isnull()</li><li>isnone()</li><li>df.fillna(0)</li><li>df.replacena(0)</li><li>df.fill(0)</li><li>Tính tổng các giá trị không Null trong mỗi cột</li><li>Tính số giá trị Null trong DataFrame</li><li>Tính số giá trị Null trong mỗi cột</li></ul>
+<h3>Thực hành lập trình với Google</h3>
+<p>Dùng tài liệu Google Colaboratory dưới đây để thực hành EDA trên một tập dữ liệu đã cho.</p>
+<p>Tài liệu Google Colaboratory</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>print(df.iloc[0,0]) đầu ra là gì?</li><li>print(df.iloc[1,1]) đầu ra là gì?</li><li>print(df.loc[2,&#x27;A&#x27;]) đầu ra là gì?</li><li>Điều nào trả ba hàng đầu cột A?</li><li>Điều nào trả hàng thứ hai?</li><li>Điều nào trả cột đầu tiên?</li><li>Điều nào chọn hàng thứ hai và thứ tư?</li><li>Điều nào kiểm tra giá trị Null?</li><li>Điều nào thay Null bằng số không?</li><li>df.isnull().sum() làm gì?</li><li>Bảng 15.5 Hàm xử lý Null.</li><li>Bảng 15.6 Nhận diện và loại bỏ Null.</li></ul></div>
+<div>
+<h2>15.5 Trực quan hóa dữ liệu</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Giải thích vì sao trực quan hóa có một vai trò quan trọng trong khoa học dữ liệu.</li><li>Chọn trực quan hóa thích hợp cho một tác vụ đã cho.</li><li>Dùng các thư viện trực quan hóa Python để tạo trực quan hóa dữ liệu.</li></ul>
+<h3>Vì sao trực quan hóa?</h3>
+<p>Trực quan hóa dữ liệu có một vai trò quan trọng trong khoa học dữ liệu để hiểu dữ liệu. Trực quan hóa dữ liệu có thể được dùng trong tất cả các bước của vòng đời khoa học dữ liệu để tạo điều kiện khám phá dữ liệu, nhận diện các bất thường, hiểu các mối quan hệ và xu hướng, và tạo báo cáo. Một số loại trực quan hóa thường được dùng:</p>
+<table><tr><td>Loại trực quan hóa</td><td>Mô tả</td><td>Lợi ích/cách dùng phổ biến</td></tr><tr><td>Biểu đồ cột</td><td>Các cột hình chữ nhật</td><td>So sánh các giá trị qua các danh mục khác nhau.</td></tr><tr><td>Biểu đồ đường</td><td>Một loạt các điểm dữ liệu được nối bằng các đoạn thẳng</td><td>Trực quan hóa các xu hướng và thay đổi.</td></tr><tr><td>Biểu đồ phân tán</td><td>Các điểm dữ liệu riêng lẻ đại diện cho mối quan hệ giữa hai biến</td><td>Nhận diện các tương quan, cụm và điểm ngoại lai.</td></tr><tr><td>Biểu đồ tần suất</td><td>Các cột hình chữ nhật đại diện cho phân phối của một biến liên tục bằng cách chia phạm vi của biến thành các khoảng và đại diện cho tần suất hoặc số đếm dữ liệu trong mỗi khoảng</td><td>Tóm tắt phân phối của dữ liệu.</td></tr><tr><td>Biểu đồ hộp</td><td>Hộp hình chữ nhật với các râu tóm tắt phân phối của một biến liên tục, bao gồm trung vị, các tứ phân vị và điểm ngoại lai</td><td>Tóm tắt phân phối của dữ liệu và so sánh các biến khác nhau.</td></tr></table>
+<h3>Điểm kiểm tra</h3>
+<h4>Các loại trực quan hóa</h4>
+<p>Các loại trực quan hóa; chương 15, video 7</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>So sánh các phương pháp trực quan hóa</h4>
+<ul><li>biểu đồ phân tán</li><li>biểu đồ tần suất</li><li>biểu đồ đường</li><li>biểu đồ tần suất</li><li>biểu đồ cột</li><li>biểu đồ hộp</li><li>biểu đồ đường</li><li>biểu đồ cột</li><li>biểu đồ tần suất</li></ul>
+<h3>Công cụ trực quan hóa dữ liệu</h3>
+<p>Nhiều thư viện trực quan hóa dữ liệu Python tồn tại cung cấp một loạt các khả năng và tính năng để tạo các loại biểu đồ khác nhau. Một số khuôn khổ thường dùng nhất là Matplotlib, Plotly và Seaborn. Ở đây, một số chức năng hữu ích của Matplotlib được tóm tắt.</p>
+<table><tr><td>Loại biểu đồ</td><td>Phương thức</td></tr><tr><td>Biểu đồ cột</td><td>Hàm plt.bar(x, height) nhận hai đầu vào, x và height, và vẽ các cột cho mỗi giá trị x với chiều cao được cho trong biến height.</td></tr><tr><td>Ví dụ</td><td>Đầu ra</td></tr><tr><td>import matplotlib.pyplot as plt # Data categories = [&quot;Course A&quot;, &quot;Course B&quot;, &quot;Course C&quot;] values = [25, 40, 30] # Create the bar chart fig = plt.bar(categories, values) # Customize the chart plt.title(&quot;Number of students in each course&#x27;) plt.xlabel(&quot;Courses&quot;) plt.ylabel(&quot;Number of students&quot;) # Display the chart plt.show()</td><td></td></tr></table>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fb7e05d945908298b9128ea8ce624ed871e04c80" alt="Bar chart example" loading="lazy" style="max-width:100%;height:auto"/>
+</figure>
+<table><tr><td>Loại biểu đồ</td><td>Phương thức</td></tr><tr><td>Biểu đồ đường</td><td>Hàm plt.plot(x, y) nhận hai đầu vào, x và y, và vẽ các đường nối các cặp giá trị (x, y).</td></tr><tr><td>Ví dụ</td><td>Đầu ra</td></tr><tr><td>import matplotlib.pyplot as plt # Data month = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;] inflation = [6.41, 6.04, 4.99, 4.93, 4.05] # Create the line chart plt.plot(month, inflation, marker=&quot;o&quot;, linestyle=&quot;-&quot;, color=&quot;blue&quot;) # Customize the chart plt.title(&quot;Inflation trend in 2023&quot;) plt.xlabel(&quot;Month&quot;) plt.ylabel(&quot;Inflation&quot;) # Display the chart plt.show()</td><td></td></tr></table>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/859cdcabc9b865d95cce835a4c6dbfa2ab6f4c4b" alt="Line plot example" loading="lazy" style="max-width:100%;height:auto"/>
+</figure>
+<table><tr><td>Loại biểu đồ</td><td>Phương thức</td></tr><tr><td>Biểu đồ phân tán</td><td>Hàm plt.scatter(x, y) nhận hai đầu vào, x và y, và vẽ các điểm đại diện cho các cặp (x, y).</td></tr><tr><td>Ví dụ</td><td>Đầu ra</td></tr><tr><td>import matplotlib.pyplot as plt # Data x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] y = [10, 8, 6, 4, 2, 5, 7, 9, 3, 1] # Create the scatter plot plt.scatter(x, y, marker=&quot;o&quot;, color=&quot;blue&quot;) # Customize the chart plt.title(&quot;Scatter Plot Example&quot;) plt.xlabel(&quot;X&quot;) plt.ylabel(&quot;Y&quot;) # Display the chart plt.show()</td><td></td></tr></table>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/244a98d4d3ee9e87324315c6c0c9cd6a6b69977c" alt="Scatter plot example" loading="lazy" style="max-width:100%;height:auto"/></figure>
+<table><tr><td>Loại biểu đồ</td><td>Phương thức</td></tr><tr><td>Biểu đồ tần suất</td><td>Hàm plt.hist(x) nhận một đầu vào, x, và vẽ một biểu đồ tần suất các giá trị trong x để trình bày phân phối hoặc xu hướng.</td></tr><tr><td>Ví dụ</td><td>Đầu ra</td></tr><tr><td>import matplotlib.pyplot as plt import numpy as np # Data: random 1000 samples data = np.random.randn(1000) # Create the histogram plt.hist(data, bins=30, edgecolor=&quot;black&quot;) # Customize the chart plt.title(&quot;Histogram of random values&quot;) plt.xlabel(&quot;Values&quot;) plt.ylabel(&quot;Frequency&quot;) # Display the chart plt.show()</td><td></td></tr></table>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2f2a0408f5a06139a0a635e42da6d913492742be" alt="Histogram plot example" loading="lazy" style="max-width:100%;height:auto"/>
+</figure>
+<table><tr><td>Loại biểu đồ</td><td>Phương thức</td></tr><tr><td>Biểu đồ hộp</td><td>Hàm plt.boxplot(x) nhận một đầu vào, x, và đại diện cho tối thiểu, tối đa, tứ phân vị thứ nhất, thứ hai và thứ ba, cũng như các điểm ngoại lai trong x.</td></tr><tr><td>Ví dụ</td><td>Đầu ra</td></tr><tr><td>import matplotlib.pyplot as plt import numpy as np # Data: random 100 samples data = [np.random.normal(0, 5, 100)] # Create the box plot plt.boxplot(data) # Customize the chart plt.title(&quot;Box Plot of random values&quot;) plt.xlabel(&quot;Data Distribution&quot;) plt.ylabel(&quot;Values&quot;) # Display the chart plt.show()</td><td></td></tr></table>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/96032349de71f8ee08ab31cda45f860fbbd2a9f6" alt="A box plot titled 'Box Plot of Random Values' illustrates data distribution. The median is near -1, the box covers values from -4 to 2, whiskers extend from -12 to 7, and two outliers are visible above 10." loading="lazy" style="max-width:100%;height:auto"/>
+</figure>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Phương thức Matplotlib</h4>
+<pre>import matplotlib.pyplot as plt
+
+# Data
+x = [1, 2, 3, 4, 5]
+y = [10, 15, 12, 18, 20]</pre>
+<ul><li>plt.boxplot(x)</li><li>plt.hist(y)</li><li>plt.scatter(x, y)</li></ul>
+<pre>import matplotlib.pyplot as plt
+
+# Data
+categories = [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;]
+values = [10, 15, 12, 18]
+plt.bar(categories, values)</pre>
+<ul><li>một biểu đồ tần suất</li><li>một biểu đồ cột</li><li>một biểu đồ đường</li><li>Matplotlib</li><li>Plotly</li><li>Pandas</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Vui lòng tham khảo hướng dẫn người dùng sau đây để biết thêm thông tin về các thư viện Matplotlib, Plotly và Seaborn.</p>
+<ul><li>Hướng dẫn người dùng Matplotlib</li><li>Hướng dẫn người dùng Plotly</li><li>Hướng dẫn người dùng Seaborn</li></ul>
+<h3>Thực hành lập trình với Google</h3>
+<p>Dùng tài liệu Google Colaboratory dưới đây để thực hành một tác vụ trực quan hóa trên một tập dữ liệu đã cho.</p>
+<p>Tài liệu Google Colaboratory</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Biểu đồ nào so sánh phân phối biến liên tục tốt nhất?</li><li>Biểu đồ nào trực quan hóa ngoại lai và tứ phân vị tốt nhất?</li><li>Biểu đồ nào hiển thị xu hướng theo thời gian hiệu quả?</li><li>Mã x,y cho trước: hàm nào trình bày liên hệ x và y?</li><li>Mã plt.bar đang vẽ điều gì?</li><li>Thư viện nào thường dùng tạo trực quan hóa tương tác?</li><li>Bảng 15.7 Loại trực quan hóa phổ biến.</li><li>Bảng 15.8-15.12 Chức năng Matplotlib.</li></ul></div>
+<div>
+<h2>15.6 Tóm tắt</h2>
+<p>Những điểm nổi bật của chương này bao gồm:</p>
+<ul><li>Khoa học dữ liệu là một lĩnh vực đa ngành kết hợp thu thập, xử lý và phân tích khối lượng lớn dữ liệu để trích xuất hiểu biết sâu sắc và thúc đẩy việc ra quyết định sáng suốt.</li><li>Vòng đời khoa học dữ liệu là khuôn khổ mà các nhà khoa học dữ liệu tuân theo để hoàn thành một dự án khoa học dữ liệu.</li><li>Vòng đời khoa học dữ liệu bao gồm 1) thu thập dữ liệu, 2) khám phá dữ liệu, 3) phân tích dữ liệu và 4) báo cáo.</li><li>Google Colaboratory là một môi trường Jupyter Notebook dựa trên đám mây cho phép các lập trình viên viết, chạy và chia sẻ mã Python trực tuyến.</li><li>NumPy (Numerical Python) là một thư viện Python cung cấp hỗ trợ cho các phép toán số hiệu quả trên các mảng lớn, đa chiều và đóng vai trò là một khối xây dựng cơ bản cho phân tích dữ liệu trong Python.</li><li>NumPy triển khai một đối tượng ndarray cho phép tạo các mảng đa chiều của các loại dữ liệu đồng nhất và xử lý dữ liệu hiệu quả.</li><li>NumPy cung cấp các chức năng cho phép toán toán học, thao tác mảng và phép toán đại số tuyến tính.</li><li>Pandas là một thư viện Python mã nguồn mở được dùng cho làm sạch, xử lý và phân tích dữ liệu.</li><li>Pandas cung cấp các cấu trúc dữ liệu Series và DataFrame, chức năng xử lý dữ liệu và tích hợp với các thư viện khác.</li><li>Phân tích dữ liệu khám phá (EDA) là tác vụ phân tích dữ liệu để thu được hiểu biết sâu sắc, nhận diện các mẫu và hiểu cấu trúc cơ bản của dữ liệu.</li><li>Một đặc trưng là một biến hoặc thuộc tính riêng lẻ được tính toán từ dữ liệu thô trong một tập dữ liệu.</li><li>Lập chỉ mục dữ liệu có thể được dùng để chọn và truy cập các hàng và cột cụ thể.</li><li>Cắt dữ liệu chỉ việc chọn một tập con các hàng và/hoặc cột từ một DataFrame.</li><li>Lọc dữ liệu bao gồm chọn các hàng hoặc cột dựa trên một số điều kiện nhất định.</li><li>Các giá trị thiếu trong một tập dữ liệu có thể xảy ra khi dữ liệu không có sẵn hoặc không được ghi lại đúng cách.</li><li>Trực quan hóa dữ liệu có một vai trò quan trọng trong khoa học dữ liệu để hiểu dữ liệu.</li><li>Các loại trực quan hóa khác nhau bao gồm biểu đồ cột, biểu đồ đường, biểu đồ phân tán, biểu đồ tần suất và biểu đồ hộp.</li><li>Một số thư viện trực quan hóa dữ liệu Python tồn tại cung cấp một loạt các khả năng và tính năng để tạo các loại biểu đồ khác nhau. Các thư viện này bao gồm Matplotlib, Seaborn và Plotly.</li><li>Các bí danh thông thường để nhập NumPy, Pandas và Matplotlib.pyplot là np, pd và plt, tương ứng.</li></ul>
+<p>Đến thời điểm này, bạn sẽ có thể viết các chương trình để tạo các cấu trúc dữ liệu lưu trữ các tập dữ liệu khác nhau và khám phá và trực quan hóa các tập dữ liệu.</p>
+<table><tr><td>Hàm</td><td>Mô tả</td></tr><tr><td>np.array()</td><td>Tạo một ndarray từ một danh sách hoặc bộ.</td></tr><tr><td>np.zeros()</td><td>Tạo một mảng các số không.</td></tr><tr><td>np.ones()</td><td>Tạo một mảng các số một.</td></tr><tr><td>np.random.rand(n, m)</td><td>Tạo một mảng các số ngẫu nhiên với n hàng và m cột</td></tr><tr><td>np.genfromtxt(&#x27;data.csv&#x27;, delimiter=&#x27;,&#x27;)</td><td>Tạo một mảng từ một tệp CSV.</td></tr><tr><td>pd.DataFrame()</td><td>Tạo một DataFrame từ một danh sách, từ điển hoặc một mảng.</td></tr><tr><td>pd.read_csv()</td><td>Tạo một DataFrame từ một tệp CSV.</td></tr><tr><td>df.head()</td><td>Trả về một vài hàng đầu tiên của một DataFrame.</td></tr><tr><td>df.tail()</td><td>Trả về một vài hàng cuối cùng của một DataFrame.</td></tr><tr><td>df.info()</td><td>Cung cấp một tóm tắt của DataFrame, bao gồm tên cột, loại dữ liệu và số giá trị không Null.</td></tr><tr><td>df.describe()</td><td>Tạo số đếm cột, trung bình, độ lệch chuẩn, tối thiểu, tối đa và các tứ phân vị.</td></tr><tr><td>df.value_counts()</td><td>Đếm số lần xuất hiện của các giá trị duy nhất trong một cột và trình bày chúng theo thứ tự giảm dần.</td></tr><tr><td>df.unique()</td><td>Trả về một mảng các giá trị duy nhất trong một cột.</td></tr><tr><td>loc[]</td><td>Cho phép truy cập dữ liệu trong một DataFrame dùng nhãn hàng/cột.</td></tr><tr><td>iloc[]</td><td>Cho phép truy cập dữ liệu trong một DataFrame dùng các chỉ mục dựa trên số nguyên hàng/cột.</td></tr><tr><td>df[condition]</td><td>Chỉ chọn các hàng đáp ứng điều kiện đã cho.</td></tr><tr><td>df.loc[start_row:end_row, start_column:end_column]</td><td>Cắt dùng các phạm vi nhãn.</td></tr><tr><td>df.loc[[label1, label2, ...], :]</td><td>Cắt các hàng nằm trong danh sách [label1, label2, ...].</td></tr><tr><td>df.isnull()</td><td>Trả về một mảng Boolean với các giá trị Boolean đại diện liệu mỗi mục có phải là Null không.</td></tr><tr><td>fillna()</td><td>Thay thế các giá trị Null.</td></tr><tr><td>dropna()</td><td>Loại bỏ tất cả các hàng chứa một giá trị Null.</td></tr><tr><td>plt.bar(x, height)</td><td>Nhận hai đầu vào, x và height, và vẽ các cột cho mỗi giá trị x với chiều cao được cho trong biến height.</td></tr><tr><td>plt.plot(x, y)</td><td>Nhận hai đầu vào, x và y, và vẽ các đường nối các cặp giá trị (x, y).</td></tr><tr><td>plt.scatter(x, y)</td><td>Nhận hai đầu vào, x và y, và vẽ các điểm đại diện cho các cặp (x, y).</td></tr><tr><td>plt.hist(x)</td><td>Nhận một đầu vào, x, và vẽ một biểu đồ tần suất các giá trị trong x để trình bày phân phối hoặc xu hướng.</td></tr><tr><td>plt.boxplot(x)</td><td>Nhận một đầu vào, x, và đại diện cho tối thiểu, tối đa, tứ phân vị thứ nhất, thứ hai và thứ ba, cũng như các điểm ngoại lai trong x.</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 15.13 Tham chiếu chương 15.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

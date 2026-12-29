@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 14 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 14</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 14</h2><p>py-ch14-14-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1X7bFC8iO2pHnSAZROarvp9lI6ZmYmJAo"></audio><p>py-ch14-14-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ncDVn6fS8Hd7JDYtiTllhsSBaR_afsZA"></audio><p>py-ch14-14-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=13gciumuieo_uuo2Jc0r68AD0uS464Sv8"></audio><p>py-ch14-14-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1d5yF1P2sVPKEtvFV5Cj-5lBlhMCmFgqy"></audio><p>py-ch14-14-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1MAHmF8ahRSuWlqz6yBjeUidMMXb6Q0Ai"></audio></section><article class="card"><div>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/51a5bde6ed4b8df9ebc427873c29eb719468a973" alt="close up of a computer screen with a file menu open" loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 14.1 ghi công: Larissa Chu, CC BY 4.0</figcaption></figure>
+<h2>Đề cương chương</h2>
+<ul><li>14.1 Đọc từ tệp</li><li>14.2 Ghi vào tệp</li><li>14.3 Tệp ở các vị trí khác nhau và làm việc với tệp CSV</li><li>14.4 Xử lý ngoại lệ</li><li>14.5 Ném ngoại lệ</li><li>14.6 Tóm tắt chương</li></ul>
+<h2>Giới thiệu</h2>
+<p>Lập trình thường bao gồm đọc thông tin từ tệp và ghi thông tin vào tệp. Chương này bắt đầu bằng cách giới thiệu cách đọc từ và ghi vào tệp trong Python.</p>
+<p>Đọc và ghi tệp có thể dẫn đến ngoại lệ khi không tìm thấy tệp được chỉ định. Có nhiều tình huống khác mà ngoại lệ có thể xảy ra. Nửa sau của chương giới thiệu ngoại lệ và cách xử lý ngoại lệ trong Python.</p>
+</div>
+<div>
+<h2>14.1 Đọc từ tệp</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Hiểu cách mở một tệp bằng hàm open().</li><li>Trình diễn cách đọc thông tin từ một tệp bằng read(), readline() và readlines().</li></ul>
+<h3>Mở một tệp</h3>
+<p>Đọc thông tin từ và ghi thông tin vào tệp là một tác vụ phổ biến trong lập trình.</p>
+<p>Python hỗ trợ mở một tệp bằng hàm open().</p>
+<h3>Điểm kiểm tra</h3>
+<h4>Mở một tệp</h4>
+<p>Mở một tệp; chương 14, video 1</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mở tệp</h4>
+<ul><li>open(&quot;firstfile&quot;)</li><li>open(&quot;firstfile.txt&quot;)</li><li>fileobj = open(&quot;firstfile.txt&quot;)</li><li>Lỗi</li><li>không có gì</li><li>Tệp &quot;input.txt&quot; được tạo.</li></ul>
+<pre>fileobj = open(&quot;newfile.txt&quot;)
+print(fileobj)</pre>
+<ul><li>Lỗi</li><li>Thông tin về đối tượng fileobj được in ra.</li><li>Nội dung của newfile.txt được in ra.</li></ul>
+<h3>Dùng read() và đọc các dòng</h3>
+<p>Python cung cấp các hàm có thể được gọi trên một đối tượng tệp để đọc nội dung của một tệp:</p>
+<ul><li>Hàm read() đọc nội dung của một tệp và trả về một chuỗi.</li><li>Hàm readline() đọc dòng tiếp theo trong một tệp và trả về một chuỗi.</li><li>Hàm readlines() đọc các dòng riêng lẻ của một tệp và trả về một danh sách chuỗi chứa tất cả các dòng của tệp theo thứ tự.</li></ul>
+<h3>Ví dụ 14.1</h3>
+<h4>Dùng read() và readlines()</h4>
+<p>Một tệp tên input.txt có nội dung sau đây:</p>
+<pre>    12
+    55
+    5
+    91</pre>
+<pre>    &quot;&quot;&quot;Demonstrating read() and readlines()&quot;&quot;&quot;
+
+    # Using read()
+    # Open the file and associate with a file object
+    infile = open(&quot;input.txt&quot;)
+
+    # Read the contents of the file into a string
+    str1 = infile.read()
+
+    # Print str1
+    print(&quot;Result of using read():&quot;)
+    print(str1)
+
+    # Always close the file once done using the file
+    infile.close()
+    
+    # Using read()
+    # Open the file and associate with a file object
+    infile2 = open(&quot;input.txt&quot;)
+
+    # Read the contents of the file into a string list
+    str_list = infile2.readlines()
+
+    # Printing the third item in the string list.
+    print(&quot;Result of using readlines() and printing the third item in the string list:&quot;)
+    print(str_list[2])
+
+    # Always close the file once done using the file
+    infile2.close()</pre>
+<p>Đầu ra của mã là:</p>
+<pre>    Result of using read():
+    12
+    55
+    5
+    91
+    Result of using readlines() printing the third item in the string list:
+    5</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>read() và readline()</h4>
+<p>read() và readline(); chương 14, video 2</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Đọc tệp</h4>
+<p>Giả sử fileobj = open(&quot;input.txt&quot;) đã được thực thi cho mỗi câu hỏi dưới đây.</p>
+<p>input.txt:</p>
+<pre>    Hello world!
+    How are you?</pre>
+<ul><li>file_str = read(fileobj)</li><li>file_str = read(&quot;input.txt&quot;)</li><li>file_str = fileobj.read()</li><li>file_lines = readlines(fileobj)</li><li>file_lines = fileobj.readlines()</li><li>Dòng đầu tiên của input.txt được in ra.</li><li>Nội dung của tệp input.txt được in ra.</li><li>Lỗi</li></ul>
+<h3>Thử xem</h3>
+<h4>Đọc từ một tệp</h4>
+<p>Mở tệp test.txt và in nội dung của tệp.</p>
+<h3>Thử xem</h3>
+<h4>Đọc từ một tệp từng dòng</h4>
+<p>Tệp input.txt được trình bày. Tệp đại diện cho một tập hợp các số nguyên. Dòng 1 của tệp chỉ định có bao nhiêu số nguyên theo sau. Viết một chương trình đọc từ tệp này và xác định trung bình của các số theo sau dòng đầu tiên.</p>
+<p>input.txt</p>
+<pre>    n: 5
+    25
+    13
+    4
+    6
+    19</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Cách đúng mở firstfile.txt để đọc nội dung vào chương trình là gì?</li><li>Không có input.txt, thực thi open(&quot;input.txt&quot;) kết quả là gì?</li><li>Kết quả mã mở newfile.txt và in fileobj là gì?</li><li>Cách đúng dùng read() đọc input.txt vào file_str là gì?</li><li>Cách đúng dùng readlines() là gì?</li><li>print(fileobj.readline()) in điều gì?</li></ul></div>
+<div>
+<h2>14.2 Ghi vào tệp</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Hiểu cách mở một tệp để ghi.</li><li>Giải thích các chế độ khác nhau để mở một tệp trong Python.</li><li>Trình diễn việc dùng hàm write() để ghi vào một tệp.</li><li>Hiểu tầm quan trọng của việc đóng một tệp.</li></ul>
+<h3>Mở một tệp để ghi</h3>
+<p>Một tệp có thể được mở để đọc, không cho phép thay đổi, hoặc để ghi, cho phép thay đổi xảy ra trong tệp. Chế độ định nghĩa liệu một tệp được mở chỉ để đọc hay để ghi. Chế độ mặc định của hàm open() là chỉ đọc. Một tham số chế độ thứ hai định nghĩa chế độ.</p>
+<p>Ví dụ: open(&quot;output.txt&quot;, &#x27;w&#x27;) mở tệp output.txt ở chế độ ghi. Bảng sau đây liệt kê các chế độ phổ biến.</p>
+<table><tr><td>Tham số</td><td>Tên chế độ và mô tả</td><td>Ví dụ</td></tr><tr><td>&#x27;r&#x27;</td><td>Chế độ đọc: Mở tệp được chỉ định để đọc. Nếu tệp không tồn tại, một lỗi xảy ra. Khi không dùng tham số chế độ, mặc định là mở một tệp ở chế độ đọc.</td><td>fileobj = open(&quot;input.txt&quot;)same as:fileobj = open(&quot;input.txt&quot;, &#x27;r&#x27;)</td></tr><tr><td>&#x27;w&#x27;</td><td>Chế độ ghi: Mở tệp được chỉ định để ghi. Nếu tệp không tồn tại, thì tệp được tạo. Nếu tệp đã tồn tại, nội dung của tệp bị ghi đè.</td><td>fileobj = open(&quot;output.txt&quot;, &#x27;w&#x27;)</td></tr><tr><td>&#x27;a&#x27;</td><td>Chế độ nối thêm: Mở tệp được chỉ định để nối thêm, nghĩa là thêm thông tin vào cuối tệp hiện có. Nếu tệp không tồn tại, thì tệp được tạo.</td><td>fileobj = open(&quot;log.txt&quot;, &#x27;a&#x27;)</td></tr></table>
+<pre>open()</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Chế độ tệp</h4>
+<p>Giả sử một tệp tên logfile.txt tồn tại.</p>
+<ul><li>logfile = open(&quot;logfile.txt&quot;)</li><li>logfile = open(&quot;logfile.txt&quot;, &#x27;w&#x27;)</li><li>logfile = open(&quot;logfile.txt&quot;, &#x27;a&#x27;)</li><li>infile = open(&quot;logfile.txt&quot;)</li><li>infile = open(&quot;logfile.txt&quot;, &#x27;w&#x27;)</li><li>infile = open(&quot;logfile.txt&quot;, &#x27;a&#x27;)</li><li>logfile = open(&quot;newlog.txt&quot;)</li><li>logfile = open(&quot;newlog.txt&quot;, &#x27;w&#x27;)</li><li>logfile = open(&quot;newlog.txt&quot;, &#x27;a&#x27;)</li></ul>
+<h3>Dùng write() và close()</h3>
+<p>Hàm write() được dùng để ghi vào một tệp đã mở. Hàm write() sẽ chỉ chấp nhận một tham số chuỗi. Các loại biến khác phải được ép kiểu thành chuỗi trước khi ghi bằng write().</p>
+<p>Hàm write() không tự động thêm một ký tự dòng mới như hàm print() làm. Một dòng mới phải được thêm rõ ràng bằng cách thêm một ký tự dòng mới (&#x27;\n&#x27;).</p>
+<p>Hàm write() ghi tự động vào một bộ nhớ tạm thời gọi là bộ đệm tệp. Để đảm bảo thông tin được ghi vào một tệp, hàm close() phải được dùng. Hàm close() hoàn tất các thay đổi và đóng tệp.</p>
+<h3>Ví dụ 14.2</h3>
+<h4>Ghi và nối thêm vào một tệp</h4>
+<pre>    &quot;&quot;&quot;Operations for writing and appending to files.&quot;&quot;&quot;
+
+    # Create a new file
+    opfile = open(&quot;output.txt&quot;, &#x27;w&#x27;)
+
+    # Writing to the file
+    opfile.write(&quot;Writing to a new file.&quot;)
+
+    # To add another line the newline character must be used
+    opfile.write(&quot;\nSecond line.&quot;)
+
+    # Ensure changes are saved by closing the file
+    opfile.close()
+
+    # Read and display the contents of the file
+    infile = open(&quot;output.txt&quot;)
+    print(&quot;\nRead the original file:\n&quot;)
+    print(infile.read())
+    infile.close()
+
+    # Reopen the file in append mode to add to the file
+    opfile = open(&quot;output.txt&quot;, &#x27;a&#x27;)
+
+    # Note the use of newline characters
+    opfile.write(&quot;\nAdding to the file.&quot;)
+    opfile.write(&quot;\nAdding another line.&quot;)
+
+    # Ensure changes are saved by closing the file
+    opfile.close()
+
+    # Read and display the contents of the modified file
+    infile = open(&quot;output.txt&quot;)
+    print(&quot;\nRead the modified file:\n&quot;)
+    print(infile.read())
+    infile.close()</pre>
+<p>Đầu ra của mã là:</p>
+<pre>    Read the original file:
+
+    Writing to a new file.
+    Second line.
+
+    Read the modified file:
+
+    Writing to a new file.
+    Second line.
+    Adding to the file.
+    Adding another line.</pre>
+<h3>Điểm kiểm tra</h3>
+<h4>write() và close()</h4>
+<p>write() và close(); chương 14, video 3</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ghi vào tệp</h4>
+<p>resources.txt đã tồn tại. Điều gì sẽ xảy ra với mỗi đoạn mã sau đây?</p>
+<pre>outfile = open(&quot;resources.txt&quot;, &#x27;w&#x27;)
+outfile.write(&quot;new content&quot;)</pre>
+<ul><li>không có gì</li><li>Nội dung của tệp resources.txt bị ghi đè bằng dòng &quot;new content&quot;.</li><li>Tệp resources.txt bị ghi đè, nhưng nội dung của resources.txt không chắc chắn.</li></ul>
+<pre>outfile = open(&quot;resources.txt&quot;, &#x27;w&#x27;)
+outfile.write(&quot;new content&quot;)
+outfile.close()</pre>
+<ul><li>Nội dung của tệp resources.txt bị ghi đè bằng dòng &quot;new content&quot;.</li><li>Dòng &quot;new content&quot; được thêm vào cuối resources.txt.</li></ul>
+<pre>outfile = open(&quot;resources.txt&quot;, &#x27;a&#x27;)
+outfile.write(&quot;new content&quot;)
+outfile.close()</pre>
+<ul><li>Nội dung của tệp resources.txt bị ghi đè bằng dòng &quot;new content&quot;.</li><li>Dòng &quot;new content&quot; được thêm vào cuối resources.txt.</li></ul>
+<h3>Thử xem</h3>
+<h4>Ghi vào một tệp mới</h4>
+<p>Viết một dòng văn bản vào một tệp tên out.txt. Đừng quên dùng close(). out.txt chỉ nên có dòng văn bản mà bạn đã viết.</p>
+<h3>Thử xem</h3>
+<h4>Ghi vào một tệp hiện có</h4>
+<p>Thêm hai dòng văn bản vào tệp tên out.log, sao cho out.log có ba dòng sau khi mã thực thi.</p>
+<p>Gợi ý: Đừng quên rằng bạn cần một ký tự dòng mới.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Để đọc logfile.txt, dòng mã nào tốt nhất?</li><li>Bổ sung vào logfile.txt, dòng mã nào tốt nhất?</li><li>Tạo tệp mới newlog.txt, dòng mã nào tốt nhất?</li><li>Bảng 14.1 Các chế độ cho hàm open().</li></ul></div>
+<div>
+<h2>14.3 Tệp ở các vị trí khác nhau và làm việc với tệp CSV</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Trình diễn cách truy cập các tệp trong một hệ thống tệp.</li><li>Trình diễn cách xử lý một tệp CSV.</li></ul>
+<h3>Mở một tệp ở bất kỳ vị trí nào</h3>
+<p>Khi chỉ tên tệp được dùng làm đối số cho hàm open(), tệp phải ở cùng thư mục với tệp Python đang thực thi. Ví dụ: Để fileobj = open(&quot;file1.txt&quot;) trong files.py thực thi thành công, tệp file1.txt nên ở cùng thư mục với files.py.</p>
+<p>Lập trình viên thường cần mở các tệp từ các thư mục khác với thư mục chứa tệp Python. Một đường dẫn xác định duy nhất một vị trí thư mục trên một máy tính. Đường dẫn có thể được dùng cùng với tên tệp để mở một tệp ở bất kỳ vị trí thư mục nào. Ví dụ: Để mở một tệp tên logfile.log nằm trong /users/turtle/desktop, có thể dùng như sau:</p>
+<p>fileobj = open(&quot;/users/turtle/desktop/logfile.log&quot;)</p>
+<table><tr><td>Hệ điều hành</td><td>Vị trí tệp</td><td>Ví dụ hàm open()</td></tr><tr><td>Mac</td><td>/users/student/</td><td>fileobj = open(&quot;/users/student/output.txt&quot;)</td></tr><tr><td>Linux</td><td>/usr/code/</td><td>fileobj = open(&quot;/usr/code/output.txt&quot;)</td></tr><tr><td>Windows</td><td>c:\projects\code\</td><td>fileobj = open(&quot;c:/projects/code/output.txt&quot;)orfileobj = open(&quot;c:\\projects\\code\\output.txt&quot;)</td></tr></table>
+<pre>open()</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Mở tệp ở các vị trí khác nhau</h4>
+<p>Với mỗi câu hỏi, giả sử tệp Python thực thi hàm open() không ở cùng thư mục với tệp out.txt.</p>
+<p>Mỗi câu hỏi chỉ ra vị trí của out.txt, loại máy tính và chế độ mong muốn để mở tệp. Hãy chọn lựa chọn nào tốt nhất để mở out.txt.</p>
+<ul><li>fileobj = open(&quot;out.txt&quot;)</li><li>fileobj = open(&quot;/users/turtle/files/out.txt&quot;)</li><li>fileobj = open(&quot;/users/turtle/files/out.txt&quot;, &#x27;w&#x27;)</li><li>fileobj = open(&quot;out.txt&quot;)</li><li>fileobj = open(&quot;c:/documents/out.txt&quot;, &#x27;a&#x27;)</li><li>fileobj = open(&quot;c:/documents/out.txt&quot;)</li><li>fileobj = open(&quot;out.txt&quot;)</li><li>fileobj = open(&quot;/users/turtle/logs/out.txt&quot;)</li><li>fileobj = open(&quot;/users/turtle/logs/out.txt&quot;, &#x27;w&#x27;)</li><li>fileobj = open(&quot;c:\\proj\\assets\\out.txt&quot;, &#x27;a&#x27;)</li><li>fileobj = open(&quot;c:\proj\assets\out.txt&quot;, &#x27;a&#x27;)</li></ul>
+<h3>Làm việc với tệp CSV</h3>
+<p>Trong Python, các tệp được đọc từ và ghi vào dưới dạng Unicode theo mặc định. Nhiều định dạng tệp phổ biến dùng Unicode như tệp văn bản (.txt), tệp mã Python (.py) và các tệp mã khác (.c,.java).</p>
+<p>Các tệp giá trị phân tách bằng dấu phẩy (CSV, .csv) thường được dùng để lưu trữ dữ liệu dạng bảng. Các tệp này lưu trữ các ô thông tin dưới dạng Unicode phân tách bằng dấu phẩy. Tệp CSV có thể được đọc bằng các phương thức đã học đến nay, như thấy trong ví dụ dưới đây.</p>
+<figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/63603647fb9d132e607678b86b736385cece0541" alt="A CSV file displayed in both spreadsheet software, showing data in rows and cells, and a text editor, illustrating its raw comma-separated value format." loading="lazy" style="max-width:100%;height:auto"/>
+    <figcaption>Hình 14.2 Tệp CSV. Một tệp CSV đơn giản là một tệp văn bản với các hàng phân tách bằng ký tự dòng mới \n và các ô phân tách bằng dấu phẩy.</figcaption></figure>
+<p>Văn bản thô của tệp:</p>
+<p>Title, Author, Pages\n1984, George Orwell, 268\nJane Eyre, Charlotte Bronte, 532\nWalden, Henry David Thoreau, 156\nMoby Dick, Herman Melville, 538</p>
+<h3>Ví dụ 14.3</h3>
+<h4>Xử lý một tệp CSV</h4>
+<pre>    &quot;&quot;&quot;Processing a CSV file.&quot;&quot;&quot;
+    # Open the CSV file for reading
+    file_obj = open(&quot;books.csv&quot;)
+
+    # Rows are separated by newline \n characters, so readlines() can be used to read in all rows into a string list
+    csv_rows = file_obj.readlines()
+
+    list_csv = []
+
+    # Remove \n characters from each row and split by comma and save into a 2D structure
+    for row in csv_rows:
+      # Remove \n character
+      row = row.strip(&quot;\n&quot;)
+      # Split using commas
+      cells = row.split(&quot;,&quot;)
+      list_csv.append(cells)
+    
+    # Print result
+    print(list_csv)</pre>
+<p>Đầu ra của mã là:</p>
+<pre>    [[&#x27;Title&#x27;, &#x27; Author&#x27;, &#x27; Pages&#x27;], [&#x27;1984&#x27;, &#x27; George Orwell&#x27;, &#x27; 268&#x27;], [&#x27;Jane Eyre&#x27;, &#x27; Charlotte Bronte&#x27;, &#x27; 532&#x27;], [&#x27;Walden&#x27;, &#x27; Henry David Thoreau&#x27;, &#x27; 156&#x27;], [&#x27;Moby Dick&#x27;, &#x27; Herman Melville&#x27;, &#x27; 538&#x27;]]</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Loại tệp và tệp CSV</h4>
+<ul><li>readlines() đọc từng dòng bằng ký tự dòng mới \n.</li><li>readlines() không thích hợp để đọc một tệp CSV.</li><li>readlines() tự động nhận diện một tệp CSV và hoạt động tương ứng.</li><li>532</li><li>268</li><li>Jane Eyre</li></ul>
+<pre>file_obj = open(&quot;books.csv&quot;)
+
+csv_read = file_obj.readline()
+
+print(csv_read)</pre>
+<ul><li>[&#x27;Title, Author, Pages\n&#x27;, &#x27;1984, George Orwell, 268\n&#x27;, &#x27;Jane Eyre, Charlotte Bronte, 532\n&#x27;, &#x27;Walden, Henry David Thoreau, 156\n&#x27;, &#x27;Moby Dick, Herman Melville, 538&#x27;]</li><li>[[&#x27;Title&#x27;, &#x27; Author&#x27;, &#x27; Pages&#x27;], [&#x27;1984&#x27;, &#x27; George Orwell&#x27;, &#x27; 268&#x27;], [&#x27;Jane Eyre&#x27;, &#x27; Charlotte Bronte&#x27;, &#x27; 532&#x27;], [&#x27;Walden&#x27;, &#x27; Henry David Thoreau&#x27;, &#x27; 156&#x27;], [&#x27;Moby Dick&#x27;, &#x27; Herman Melville&#x27;, &#x27; 538&#x27;]]</li><li>Title, Author, Pages</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Các tệp như tài liệu Word (.docx) và tài liệu PDF (.pdf), các định dạng hình ảnh như Portable Network Graphics (PNG, .png) và Joint Photographic Experts Group (JPEG, .jpeg hoặc .jpg) cũng như nhiều loại tệp khác được mã hóa khác nhau.</p>
+<p>Một số loại tệp không phải Unicode có thể được đọc bằng các thư viện chuyên dụng hỗ trợ đọc và ghi các loại tệp khác nhau.</p>
+<p>PyPDF là một thư viện phổ biến có thể được dùng để trích xuất thông tin từ tệp PDF.</p>
+<p>BeautifulSoup có thể được dùng để trích xuất thông tin từ tệp XML và HTML. Tệp XML và HTML thường chứa unicode với cấu trúc được cung cấp qua việc dùng các thẻ ngoặc góc &lt;&gt;.</p>
+<p>python-docx có thể được dùng để đọc và ghi tệp DOCX.</p>
+<p>Ngoài ra, csv là một thư viện tích hợp sẵn có thể được dùng để trích xuất thông tin từ tệp CSV.</p>
+<h3>Thử xem</h3>
+<h4>Xử lý một tệp CSV</h4>
+<p>Tệp fe.csv chứa điểm số của một nhóm học sinh trong một kỳ thi cuối kỳ. Viết một chương trình để hiển thị điểm trung bình.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>/users/turtle/files trên Mac để đọc</li><li>c:\documents\ trên Windows để đọc</li><li>/users/turtle/logs trên Linux để ghi</li><li>c:\proj\assets trên Windows nối thêm</li><li>Vì sao readlines() đọc được hàng CSV?</li><li>print(list_csv[1][2]) đầu ra là gì?</li><li>Mã readline() trên books.csv đầu ra là gì?</li><li>Bảng 14.2 Mở tệp trên các đường dẫn khác nhau.</li><li>Windows dùng dấu gạch chéo ngược cho đường dẫn; nếu đưa trực tiếp vào open() cần thêm một dấu gạch chéo ngược để Python hiểu đúng vị trí.</li></ul></div>
+<div>
+<h2>14.4 Xử lý ngoại lệ</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Mô tả hai ngoại lệ có thể xảy ra khi đọc tệp.</li><li>Viết các câu lệnh try/except xử lý các ngoại lệ tích hợp sẵn.</li></ul>
+<h3>Lỗi thời gian chạy</h3>
+<p>Nhiều lỗi khác nhau có thể xảy ra khi đọc một tệp:</p>
+<ul><li>FileNotFoundError: Tên tệp hoặc đường dẫn không hợp lệ.</li><li>IndexError/ValueError: Định dạng của tệp không hợp lệ.</li><li>Các lỗi khác gây ra bởi nội dung không hợp lệ của một tệp.</li></ul>
+<p>Khi một lỗi xảy ra, chương trình kết thúc với một thông báo lỗi.</p>
+<h3>Ví dụ 14.4</h3>
+<h4>Lỗi chính tả trong một tệp</h4>
+<p>Một tệp tên food_order.txt có nội dung sau đây:</p>
+<pre>    5 sandwiches
+    4 chips
+    1 pickle
+    soft drinks</pre>
+<p>Chương trình sau đây kỳ vọng mỗi dòng của tệp bắt đầu bằng một số nguyên:</p>
+<pre>    for line in open(&quot;food_order.txt&quot;):
+        space = line.index(&quot; &quot;)
+        qty = int(line[:space])
+        item = line[space+1:-1]
+        print(qty, item)</pre>
+<p>Thật không may, dòng &quot;soft drinks&quot; không bắt đầu bằng một số nguyên. Kết quả là, chương trình kết thúc và hiển thị một thông báo lỗi:</p>
+<pre>    Traceback (most recent call last):
+      File &quot;food_order.py&quot;, line 3
+        qty = int(line[:space])
+    ValueError: invalid literal for int() with base 10: &#x27;soft&#x27;</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Ngoại lệ phổ biến</h4>
+<p>Lỗi nào có thể xảy ra trong mỗi tình huống?</p>
+<ul><li>FileNotFoundError</li><li>IndexError</li><li>ValueError</li><li>FileNotFoundError</li><li>IndexError</li><li>ValueError</li></ul>
+<pre>parts = line.split()
+qty = parts[0]
+item = parts[1]</pre>
+<ul><li>FileNotFoundError</li><li>IndexError</li><li>ValueError</li></ul>
+<h3>Khám phá thêm</h3>
+<p>Trang Built-in Exceptions (Ngoại lệ tích hợp sẵn) của Thư viện Chuẩn Python giải thích ý nghĩa của mỗi ngoại lệ.</p>
+<h3>Try và except</h3>
+<p>Các chương trình có thể được thiết kế để xử lý ngoại lệ, thay vì kết thúc. Một câu lệnh try chạy mã có thể ném một ngoại lệ. Một mệnh đề except chạy mã để đáp lại ngoại lệ.</p>
+<h3>Ví dụ 14.5</h3>
+<h4>Thử mở một tệp</h4>
+<p>Chương trình sau đây, tên try_open.py, yêu cầu người dùng một tên tệp và đếm số dòng trong tệp.</p>
+<pre>    name = input(&quot;Enter a filename: &quot;)
+    try:
+        file = open(name)
+        lines = file.readlines()
+        count = len(lines)
+        print(name, &quot;has&quot;, count, &quot;lines&quot;)
+    except FileNotFoundError:
+        print(&quot;File not found:&quot;, name)
+    print(&quot;Have a nice day!&quot;)</pre>
+<p>Khi chạy chương trình này với đầu vào try_open.py, tên của tệp chương trình, đầu ra là:</p>
+<pre>    Enter a filename: try_open.py
+    try_open.py has 9 lines
+    Have a nice day!</pre>
+<p>Nếu tên tệp không tồn tại, một FileNotFoundError được ném ở dòng 3. Chương trình sau đó nhảy tới mệnh đề except ở dòng 7 và tiếp tục chạy. Đầu ra kết quả là:</p>
+<pre>    Enter a filename: try_open.txt
+    File not found: try_open.txt
+    Have a nice day!</pre>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dự đoán đầu ra với ngoại lệ</h4>
+<p>Với mỗi đoạn mã, đầu ra là gì?</p>
+<pre>word = &quot;one&quot;
+try:
+  number = int(word)
+  print(word, &quot;equals&quot;, number)
+except ValueError:
+  print(word, &quot;is not a number&quot;)</pre>
+<ul><li>one equals 1</li><li>one is not a number</li><li>ValueError: invalid literal for int() with base 10: &#x27;one&#x27;</li></ul>
+<pre>word = &quot;one&quot;
+try:
+  number = int(word)
+  print(word, &quot;equals&quot;, number)
+except IndexError:
+  print(word, &quot;is not a number&quot;)</pre>
+<ul><li>one equals 1</li><li>one is not a number</li><li>ValueError: invalid literal for int() with base 10: &#x27;one&#x27;</li></ul>
+<pre>word = &quot;one&quot;
+try:
+  char = word[3]
+  print(&quot;The char is&quot;, char)
+except:
+  print(&quot;That didn&#x27;t work&quot;)</pre>
+<ul><li>The char is e</li><li>That didn&#x27;t work</li><li>IndexError: string index out of range</li></ul>
+<h3>Thử xem</h3>
+<h4>Trình phân tích loại</h4>
+<p>Các chương trình phân tích thường cần tìm các số trong các khối văn bản lớn. Làm thế nào một chương trình có thể biết liệu một chuỗi như &quot;123.45&quot; đại diện cho một số? Một cách tiếp cận là dùng ngoại lệ:</p>
+<ul><li>Thử chuyển đổi chuỗi thành một số nguyên. Nếu không có ValueError nào được ném, thì chuỗi đại diện cho một số nguyên.</li><li>Ngược lại, thử chuyển đổi chuỗi thành một số thực. Nếu không có ValueError nào được ném, thì chuỗi đại diện cho một số thực.</li><li>Ngược lại, chuỗi không đại diện cho một số.</li></ul>
+<p>Triển khai hàm get_type() dùng cách tiếp cận này. Khối main được cung cấp gọi get_type() cho mỗi từ trong một tệp. get_type() nên trả về hoặc &quot;int&quot;, &quot;float&quot;, hoặc &quot;str&quot;, dựa trên từ. Đầu ra cho data.txt được cung cấp là:</p>
+<pre>    str: Hello
+    int: 100
+    str: times!
+    float: 3.14159
+    str: is
+    str: pi.</pre>
+<h3>Thử xem</h3>
+<h4>Các quốc gia thống nhất</h4>
+<p>Viết một chương trình nhắc người dùng nhập một từ và một tên tệp. Chương trình nên in mỗi dòng của tệp chứa từ đó. Đây là một lần chạy ví dụ của chương trình (đầu vào người dùng in đậm):</p>
+<pre>    Enter a word: United
+    Enter a filename: countries.csv
+    United Arab Emirates,9890402,83600,118
+    United Kingdom,67886011,241930,281
+    United States of America,331002651,9147420,36</pre>
+<p>Ví dụ này dùng một tệp tên countries.csv dựa trên danh sách các quốc gia theo thứ tự bảng chữ cái từ Worldometer. Mỗi dòng của tệp bao gồm tên, dân số, diện tích đất và mật độ dân số của một quốc gia, phân tách bằng dấu phẩy.</p>
+<p>Người dùng có thể gõ sai tên tệp (Ví dụ: countries.txt thay vì countries.csv). Chương trình của bạn nên xuất một thông báo lỗi nếu không tìm thấy tệp, và tiếp tục nhắc người dùng nhập một tên tệp cho đến khi tìm thấy tệp:</p>
+<pre>    ...
+    Enter a filename: countries
+    File not found: countries
+    Enter a filename: countries.txt
+    File not found: countries.txt
+    Enter a filename: countries.csv
+    ...</pre>
+<p>Gợi ý: Thử mở tệp được người dùng chỉ định. Một FileNotFoundError được ném nếu tên tệp không hợp lệ.</p>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Dòng &quot;soft drinks&quot; thành &quot;3-4 soft drinks&quot;: lỗi nào?</li><li>open(&quot;food_order.text&quot;): lỗi nào?</li><li>parts=line.split(), qty=parts[0], item=parts[1]: lỗi nào?</li></ul></div>
+<div>
+<h2>14.5 Ném ngoại lệ</h2>
+<h3>Mục tiêu học tập</h3>
+<p>Đến cuối mục này, bạn sẽ có thể</p>
+<ul><li>Dùng một câu lệnh raise để chỉ ra rằng đầu vào người dùng không hợp lệ.</li><li>Giải thích luồng thực thi khi một ngoại lệ được ném.</li></ul>
+<h3>Câu lệnh raise</h3>
+<p>Một chương trình có thể ném một ngoại lệ khi một lỗi được phát hiện. Ném một ngoại lệ buộc một chương trình phải xử lý lỗi. Nếu ngoại lệ không được xử lý bằng try và except, chương trình hiển thị một thông báo lỗi và kết thúc.</p>
+<h3>Ví dụ 14.6</h3>
+<h4>Kích thước pizza không hợp lệ</h4>
+<p>Lớp sau đây đại diện cho một chiếc pizza để bán. Từ điển SIZES ánh xạ một chữ viết tắt tới tên và giá của một kích thước. Dòng 11 kiểm tra liệu kích thước mà hàm khởi tạo nhận được có trong từ điển không. Dòng 12 ném một ValueError với thông báo lỗi cụ thể.</p>
+<table><tr><td>1</td><td>class Pizza:</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td>SIZES = {</td></tr><tr><td>4</td><td>&quot;S&quot;: (&quot;Small&quot;, 5.99),</td></tr><tr><td>5</td><td>&quot;M&quot;: (&quot;Medium&quot;, 7.99),</td></tr><tr><td>6</td><td>&quot;L&quot;: (&quot;Large&quot;, 9.99),</td></tr><tr><td>7</td><td>&quot;XL&quot;: (&quot;X-Large&quot;, 11.99),</td></tr><tr><td>8</td><td>}</td></tr><tr><td>9</td><td></td></tr><tr><td>10</td><td>def __init__(self, size):</td></tr><tr><td>11</td><td>if size not in Pizza.SIZES:</td></tr><tr><td>12</td><td>raise ValueError(f&quot;Unknown size &#x27;{size}&#x27;&quot;)</td></tr><tr><td>13</td><td>self.size = size</td></tr><tr><td>14</td><td></td></tr><tr><td>15</td><td>def __str__(self):</td></tr><tr><td>16</td><td>name, price = Pizza.SIZES[self.size]</td></tr><tr><td>17</td><td>return f&quot;{name} pizza for ${price}&quot;</td></tr><tr><td>18</td><td></td></tr><tr><td>19</td><td>if __name__ == &quot;__main__&quot;:</td></tr><tr><td>20</td><td>p1 = Pizza(&quot;L&quot;)</td></tr><tr><td>21</td><td>print(p1)</td></tr><tr><td>22</td><td>p2 = Pizza(&quot;Z&quot;)</td></tr><tr><td>23</td><td>print(p2)</td></tr></table>
+<pre>    Large pizza for $9.99
+    Traceback (most recent call last):
+      File &quot;pizza.py&quot;, line 23, in &lt;module&gt;
+        p2 = Pizza(&quot;Z&quot;)
+      File &quot;pizza.py&quot;, line 12, in __init__
+        raise ValueError(f&quot;Unknown size &#x27;{size}&#x27;&quot;)
+    ValueError: Unknown size &#x27;Z&#x27;</pre>
+<p>Ném một ngoại lệ trong một hàm khởi tạo ngăn một đối tượng không hợp lệ được xây dựng. Trong ví dụ, p1 được xây dựng nhưng p2 không được xây dựng.</p>
+<h3>Khái niệm trong thực hành</h3>
+<h4>Dự đoán đầu ra với raise</h4>
+<p>Với mỗi đoạn mã, đầu ra là gì?</p>
+<pre>p3 = Pizza(&quot;M&quot;)
+print(p3)</pre>
+<ul><li>Medium pizza for $7.99</li><li>ValueError: Unknown size &#x27;M&#x27;</li><li>TypeError: missing argument</li><li>Invalid size</li><li>PizzaError: Invalid size</li><li>NameError: name &#x27;PizzaError&#x27; is not defined</li><li>ValueError</li><li>NameError: name &#x27;ValueError&#x27; is not defined</li><li>SyntaxError: Missing parenthesis in call to &#x27;ValueError&#x27;</li></ul>
+<h3>Thử xem</h3>
+<h4>Đối tượng ngôn ngữ</h4>
+<p>Tệp top27.csv dựa trên danh sách các ngôn ngữ của Wikipedia theo số người nói bản ngữ. Một nhà ngôn ngữ học muốn làm việc với dữ liệu này theo cách hướng đối tượng và đã định nghĩa một lớp Language. Tuy nhiên, mã không hoạt động đúng vì các lỗi trong tệp CSV. (Chương trình CSV không thể thay đổi vì mục đích của chương trình là phát hiện các loại lỗi này.)</p>
+<p>Nhiệm vụ của bạn là sửa đổi hàm khởi tạo để ném một ValueError trong các tình huống sau đây:</p>
+<ul><li>Nếu dòng không có đúng bốn giá trị (phân tách bằng dấu phẩy).</li><li>Nếu số người nói không phải là một số dấu phẩy động dương.</li></ul>
+<p>Lưu ý: top27.csv được cung cấp bao gồm các lỗi cho tiếng Anh, tiếng Hàn và tiếng Pháp. Chương trình của bạn nên ném một ValueError chỉ cho các ngôn ngữ này. Không có lỗi nào khác (bao gồm IndexError) nên được ném.</p>
+<h3>Thử xem</h3>
+<h4>Tra cứu khóa</h4>
+<p>Khi tra cứu một giá trị trong một từ điển, một khóa phải khớp chính xác. Ví dụ: Cho fruit = {&quot;apple&quot;: 1, &quot;banana&quot;: 2}, biểu thức fruit[&quot;Apple&quot;] ném một KeyError vì &quot;Apple&quot; không giống &quot;apple&quot;. Tương tự, fruit[&quot;NANA&quot;] ném một KeyError vì &quot;nana&quot; không khớp chính xác với &quot;banana&quot;.</p>
+<p>Triển khai hàm lookup(). Hàm này cố gắng tìm một khóa trong từ điển khớp với thuật ngữ tìm kiếm. Một khóa khớp nếu thuật ngữ tìm kiếm là một chuỗi con của khóa, bỏ qua chữ hoa thường. Ví dụ: Khóa &quot;banana&quot; khớp với thuật ngữ tìm kiếm &quot;NANA&quot;.</p>
+<p>Nếu không tìm thấy khóa khớp nào, lookup() nên ném một KeyError với thông báo &quot;search term not found&quot;. Nếu tìm thấy nhiều kết quả khớp, lookup() nên ném một KeyError với thông báo &quot;multiple keys found&quot;. Ngược lại, lookup() nên trả về cả khóa và giá trị cho mục khớp trong từ điển.</p>
+<p>Cho tệp books.csv, đầu ra nên là:</p>
+<pre>    Found: (&#x27;Pride and Prejudice&#x27;, 9780141439518)
+    Found: (&#x27;The Hobbit&#x27;, 9780547928227)
+    Error: search term not found
+    Error: multiple keys found</pre>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>p3=Pizza(&quot;M&quot;), print(p3): đầu ra là gì?</li><li>raise PizzaError(&quot;Invalid size&quot;): đầu ra là gì?</li><li>raise ValueError: đầu ra là gì?</li></ul></div>
+<div>
+<h2>14.6 Tóm tắt chương</h2>
+<p>Những điểm nổi bật của chương này bao gồm:</p>
+<ul><li>Python có thể đọc và ghi dữ liệu trong tệp bằng hàm open() tích hợp sẵn.</li><li>Do bộ đệm, các thay đổi đối với một tệp có thể không nhìn thấy được cho đến khi tệp được đóng.</li><li>Ký tự dòng mới cần được loại bỏ/thêm khi đọc/ghi tệp.</li><li>Tệp giá trị phân tách bằng dấu phẩy (CSV) thường được dùng để đại diện cho dữ liệu.</li><li>Các ngoại lệ khiến một chương trình kết thúc có thể được xử lý bằng try và except.</li><li>Ném một ngoại lệ là một cách thay thế để trở về từ một hàm khi một lỗi xảy ra.</li></ul>
+<table><tr><td>Câu lệnh</td><td>Mô tả</td></tr><tr><td>file = open(&quot;myfile.txt&quot;)</td><td>Mở một tệp để đọc.</td></tr><tr><td>file = open(&quot;myfile.txt&quot;, &#x27;w&#x27;)</td><td>Mở một tệp để ghi.</td></tr><tr><td>file = open(&quot;myfile.txt&quot;, &#x27;a&#x27;)</td><td>Mở một tệp để nối thêm.</td></tr><tr><td>file.close()</td><td>Đóng một tệp sau khi thực hiện thay đổi.</td></tr><tr><td>data = file.read()</td><td>Đọc toàn bộ nội dung của một tệp. Biến data là một chuỗi.</td></tr><tr><td>data = file.readline()</td><td>Đọc dòng tiếp theo của một tệp. Biến data là một chuỗi.</td></tr><tr><td>data = file.readlines()</td><td>Đọc tất cả các dòng của một tệp. Biến data là một danh sách các chuỗi.</td></tr><tr><td>file.write(&quot;Have a nice day!\n&quot;)</td><td>Ghi một dòng vào một tệp. Trái ngược với print(), hàm write() không tự động nối thêm một dòng mới.</td></tr><tr><td>file.write([&quot;Line 1\n&quot;, &quot;Line 2\n&quot;])</td><td>Ghi nhiều dòng vào một tệp. Như với write(), một dòng mới không tự động được thêm ở cuối mỗi dòng.</td></tr><tr><td>try: # Statements except: # Statements</td><td>Thử chạy các câu lệnh có thể ném một lỗi. Nếu bất kỳ lỗi nào được ném, chạy các câu lệnh khác.</td></tr><tr><td>try: # Statements except ValueError: # Statements</td><td>Thử chạy các câu lệnh có thể ném một ValueError. Nếu một ValueError được ném, chạy các câu lệnh khác.</td></tr><tr><td>try: # Statements except ValueError as err: # Statements</td><td>Thử chạy các câu lệnh có thể ném một ValueError. Nếu một ValueError được ném, chạy các câu lệnh khác. Biến err chứa thêm chi tiết về ValueError.</td></tr><tr><td>raise ValueError</td><td>Ném một ValueError không có thông báo lỗi cụ thể.</td></tr><tr><td>raise ValueError(&quot;number is prime&quot;)</td><td>Ném một ValueError với thông báo &quot;number is prime&quot;.</td></tr></table>
+<h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Bảng 14.3 Tham chiếu chương 14.</li></ul></div><p class="meta">OpenStax, Đại học Rice. Giấy phép CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../../">Home</a> · <a style="color:#fff" href="../../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../../books/introduction-python-programming/">English</a></nav></body></html>

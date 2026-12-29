@@ -1,0 +1,1887 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 13 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 13</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 13 audio</h2><p>py-ch13-13-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=14blLOJ3lW4fZ3jRK_o3Ox1Q0huzPX52G"></audio><p>py-ch13-13-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1DzuDUmtibsyGkgBujg92n9E2OE6qRNJg"></audio><p>py-ch13-13-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1DZm2uO_av27Uv6m2lPUhFg9pWyvkfbSq"></audio><p>py-ch13-13-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1n29Dh8T_eqA1hHysELdD2hYxz0SkcNRG"></audio><p>py-ch13-13-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1gbRyj7MqIZptFQTR6Nc8XlSOTuOOXmIE"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/400e192ca38b9d6b527c28878e177e14e9cfa18a" alt="A fluffy adult sheep and a small lamb stand side-by-side in a vibrant green pasture, both looking directly at the camera with calm expressions." loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>13.1</span>
+
+
+
+  <span> </span>
+  <span>credit: modification of work "Don't stare...only sheep dogs stare...", by Bernard Spragg. NZ/Flickr, Public Domain</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>13.1</span>
+    <span> </span>
+    <span>Inheritance basics</span>
+  
+</li>
+<li>
+  
+    <span>13.2</span>
+    <span> </span>
+    <span>Attribute access</span>
+  
+</li>
+<li>
+  
+    <span>13.3</span>
+    <span> </span>
+    <span>Methods</span>
+  
+</li>
+<li>
+  
+    <span>13.4</span>
+    <span> </span>
+    <span>Hierarchical inheritance</span>
+  
+</li>
+<li>
+  
+    <span>13.5</span>
+    <span> </span>
+    <span>Multiple inheritance and mixin classes</span>
+  
+</li>
+<li>
+  
+    <span>13.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>Real-world entities are often described in relation to other entities. Ex: A finch is a type of bird. Similarly, classes, which represent types of real-world entities, can be related to each other.</p><p>Inheritance describes the relationship in which one class is a type of another class. Classes within inheritance relationships can inherit attributes and methods from other classes without needing to redefine everything. Thus, inheritance in object-oriented programming reduces redundancy and promotes modularity.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>13.1</span>
+<span> </span>
+<span>Inheritance basics</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Identify is-a and has-a relationships between classes.</li>
+    <li>Differentiate between a subclass and a superclass.</li>
+    <li>Create a superclass, subclass, and instances of each.</li>
+    </ul>
+    </section>
+    
+    <section><h3>is-a vs has-a relationships</h3>
+    <p>Classes are related to each other. An is-a relationship exists between a subclass and a superclass. Ex: A daffodil is a plant. A <code>Daffodil</code> class inherits from a superclass, <code>Plant</code>.</p>
+    <p>Is-a relationships can be confused with has-a relationships. A has-a relationship exists between a class that contains another class. Ex: An employee has a company-issued laptop. Note: The laptop is not an employee.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>is-a relationship between Employee and Developer</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/is-a-relationship">Is-a relationship between Employee and Developer; ch 13, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Relationships between classes</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the relationship between a <code>Doughnut</code> class and a <code>Pastry</code> class?</div>
+  <ol>
+            <li>
+                <div>is-a</div>
+                
+            </li>
+            <li>
+                <div>has-a</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the relationship between a <code>Kitchen</code> class and a <code>Freezer</code> class?</div>
+  <ol>
+            <li>
+                <div>is-a</div>
+                
+            </li>
+            <li>
+                <div>has-a</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>A goalkeeper is a player. Goalkeeper is a ______class. Player is a ______class.</div>
+  <ol>
+            <li>
+                <div>super; sub</div>
+                
+            </li>
+            <li>
+                <div>sub; super</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Inheritance in Python</h3>
+    <p>Inheritance uses an is-a relationship to inherit a class from a superclass. The subclass inherits all the superclass's attributes and methods, and extends the superclass's functionality.</p>
+    <p>In Python, a subclass is created by including the superclass name in parentheses at the top of the subclass's definition:</p>
+    <pre>    <span><span>class</span> <span>SuperClass</span>:</span>
+        <span># SuperClass attributes and methods</span>
+    
+    <span><span>class</span> <span>SubClass</span>(<span>SuperClass</span>):</span>
+        <span># SubClass attributes and methods</span></pre>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using inheritance to create subclasses</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/inheritance-subclasses">Using inheritance to create subclasses; ch 13, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating subclasses</span>
+</h4>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>How is a <code>Daisy</code> class that inherits from the <code>Plant</code> class defined?</div>
+  <ol>
+            <li>
+                <div><pre><span><span>class</span> <span>Plant</span>(<span>Daisy</span>):</span></pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span><span>class</span> <span>Daisy</span>(<span>Plant</span>):</span></pre></div>
+                
+            </li>
+            <li>
+                <div><pre><span><span>class</span> <span>Daisy</span>:</span>
+<span><span>class</span> <span>Plant</span>:</span>
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose a CarryOn class is inherited from a Luggage class. How is a CarryOn instance created?</div>
+  <ol>
+            <li>
+                <div><code>small_bag = CarryOn()</code></div>
+                
+            </li>
+            <li>
+                <div><code>small_bag = Luggage(CarryOn)</code></div>
+                
+            </li>
+            <li>
+                <div><code>small_bag = CarryOn(Luggage)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following <code>SuperClass</code> and <code>SubClass</code>, which of the following can an instance of <code>SubClass</code> access?
+<pre><span><span>class</span> <span>SuperClass</span>():</span>
+  <span><span>def</span> <span>func_1</span>(<span>self</span>):</span>
+    print(<span>'Superclass function'</span>)
+
+<span><span>class</span> <span>SubClass</span>(<span>SuperClass</span>):</span>
+  <span><span>def</span> <span>func_2</span>(<span>self</span>):</span>
+    print(<span>'Subclass function'</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>func_1()</code> only</div>
+                
+            </li>
+            <li>
+                <div><code>func_2()</code> only</div>
+                
+            </li>
+            <li>
+                <div><code>func_1()</code> and <code>func_2()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>Given the following <code>SuperClass</code> and <code>SubClass</code>, which of the following can an instance of SuperClass access?
+<pre><span><span>class</span> <span>SuperClass</span>():</span>
+  <span><span>def</span> <span>func_1</span>(<span>self</span>):</span>
+    print(<span>'Superclass function'</span>)
+
+<span><span>class</span> <span>SubClass</span>(<span>SuperClass</span>):</span>
+  <span><span>def</span> <span>func_2</span>(<span>self</span>):</span>
+    print(<span>'Subclass function'</span>)
+</pre></div>
+  <ol>
+            <li>
+                <div><code>func_1()</code> only</div>
+                
+            </li>
+            <li>
+                <div><code>func_2()</code> only</div>
+                
+            </li>
+            <li>
+                <div><code>func_1()</code> and <code>func_2()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Alternative inheritance terms</span>
+</h3></header><section>
+<div>
+    <p>Python documentation for inheritance uses multiple terms to refer to the class that is inherited from and the class that inherits. This book uses superclass/subclass throughout for consistency.</p>
+    <div><table><thead>
+      <tr>
+      <th>Class inherited from</th>
+      <th>Class that inherits</th>
+      </tr>
+      </thead><tbody>
+      <tr>
+      <td>superclass</td>
+      <td>subclass</td>
+      </tr>
+      <tr>
+        <td>base class</td>
+        <td>derived class</td>
+        </tr>
+        <tr>
+          <td>parent class</td>
+          <td>child class</td>
+          </tr>
+      </tbody></table><div>
+  <span>Table </span>
+  <span>13.1</span>
+  <span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+</div>
+</div>
+    
+    </div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Employee and Developer classes</span>
+</h4>
+    <p>Given the <code>Employee</code> class, create a <code>Developer</code> class that inherits from <code>Employee</code>. The <code>Developer</code> class has one method, <code>update_codebase()</code>, which prints <code><span>"Employee has updated the codebase"</span></code>. Then, use the <code>Developer</code> instance, <code>python_dev</code>, to call <code>print_company()</code> and <code>update_codebase()</code>.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/13-1-inheritance-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch13/CodeRunner_13_02_01_Employee-and-Developer-classes.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Polygon classes</span>
+</h4>
+    <p>Define three classes: <code>Polygon</code>, <code>Rectangle</code>, and <code>Square</code>:</p>
+    <ul>
+    <li><code>Polygon</code> has the method <code>p_disp()</code>, which prints <code><span>"object is a Polygon"</span></code>.</li>
+    <li><code>Rectangle</code> inherits from <code>Polygon</code> and has the method <code>r_disp()</code>, which prints <code><span>"object is a Rectangle"</span></code>.</li>
+    <li><code>Square</code> inherits from <code>Rectangle</code> and has the method <code>s_disp()</code>, which prints <code><span>"object is a Square"</span></code>.</li>
+    </ul>
+    <p>Create an instance of each class. Then, for each instance, call all the methods the instance has access to.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/13-1-inheritance-basics">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch13/CodeRunner_13_02_02_Polygon-classes.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>13.2</span>
+<span> </span>
+<span>Attribute access</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Implement a subclass that accesses inherited attributes from the superclass.</li>
+    <li>Write a subclass's <code>__init__()</code> that inherits superclass instance attributes and creates new instance attributes.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Creating a simple subclass</h3>
+    <p>Subclasses have access to the attributes inherited from the superclass. When the subclass's <code>__init__()</code> isn't explicitly defined, the superclass's <code>__init__()</code> method is called. Accessing both types of attributes uses the same syntax.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Defining a simple subclass</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/simple-subclass">Defining a simple subclass; ch 13, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using simple subclasses</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the <code>Employee</code> and <code>Developer</code> example above. What is the value of <code>dev_1.e_id</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the following example. Line 13 executes and <code>SubClass()</code> is called. Which line does control flow move to?
+<table><tbody><tr><td><div>1</div></td><td><span><span>class</span> <span>SuperClass</span>:</span></td></tr><tr><td><div>2</div></td><td>  <span><span>def</span> <span>__init__</span>(<span>self</span>):</span></td></tr><tr><td><div>3</div></td><td>    self.feat_1 = <span>1</span></td></tr><tr><td><div>4</div></td><td>    self.feat_2 = <span>""</span></td></tr><tr><td><div>5</div></td><td> </td></tr><tr><td><div>6</div></td><td>  <span><span>def</span> <span>bc_display</span>(<span>self</span>):</span></td></tr><tr><td><div>7</div></td><td>    print(<span>f"Superclass: <span>{self.feat_2}</span>"</span>)</td></tr><tr><td><div>8</div></td><td> </td></tr><tr><td><div>9</div></td><td><span><span>class</span> <span>SubClass</span>(<span>SuperClass</span>):</span></td></tr><tr><td><div>10</div></td><td>  <span><span>def</span> <span>dc_display</span>(<span>self</span>):</span></td></tr><tr><td><div>11</div></td><td>    print(<span>f"Subclass: <span>{self.feat_2}</span>"</span>)</td></tr><tr><td><div>12</div></td><td> </td></tr><tr><td><div>13</div></td><td>dc_1 = SubClass()</td></tr></tbody></table></div>
+  <ol>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>10</div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the following example. Which instance attribute(s) does <code>dc_1</code> have?
+<pre><span><span>class</span> <span>SuperClass</span>:</span>
+  <span><span>def</span> <span>__init__</span>(<span>self</span>):</span>
+    self.feat_1 = <span>1</span>
+    self.feat_2 = <span>""</span>
+
+  <span><span>def</span> <span>bc_display</span>(<span>self</span>):</span>
+    print(<span>f"Superclass: <span>{self.feat_2}</span>"</span>)
+
+<span><span>class</span> <span>SubClass</span>(<span>SuperClass</span>):</span>
+  <span><span>def</span> <span>dc_display</span>(<span>self</span>):</span>
+    print(<span>f"Subclass: <span>{self.feat_2}</span>"</span>)
+
+dc_1 = SubClass()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>feat_2</code></div>
+                
+            </li>
+            <li>
+                <div><code>feat_1</code> and <code>feat_2</code></div>
+                
+            </li>
+            <li>
+                <div>None</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using __init__() to create and inherit instance attributes</h3>
+    <p>A programmer often wants a subclass to have new instance attributes as well as those inherited from the superclass. Explicitly defining a subclass's <code>__init__()</code> involves defining instance attributes and assigning instance attributes inherited from the superclass.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Defining __init__() in a subclass</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/init-in-a-subclass">Defining _init_() in a subclass; ch 13, video 4</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Accessing a subclass's attributes</span>
+</h4>
+    <p>Consider the <code>Employee</code> and <code>Developer</code> example code:</p>
+    <pre>    <span><span>class</span> <span>Employee</span>:</span>
+      count = <span>0</span>
+      <span><span>def</span> <span>__init__</span>(<span>self</span>):</span>
+        Employee.count += <span>1</span>
+        self.e_id = Employee.count
+        self.hire_year = <span>2023</span>
+
+      <span><span>def</span> <span>emp_display</span>(<span>self</span>):</span>
+        print(<span>f"Employee <span>{self.e_id}</span> hired in <span>{self.hire_year}</span>"</span>)
+
+    <span><span>class</span> <span>Developer</span>(<span>Employee</span>):</span>
+      <span><span>def</span> <span>__init__</span>(<span>self</span>):</span>
+        Employee.count += <span>1</span>
+        self.e_id = Employee.count
+        self.hire_year = <span>2023</span>
+        self.lang_xp = [<span>"Python"</span>, <span>"C++"</span>, <span>"Java"</span>]
+
+      <span><span>def</span> <span>dev_display</span>(<span>self</span>):</span>
+        print(<span>f"Proficient in <span>{self.lang_xp}</span>"</span>)
+    
+    emp_1 = Employee()
+    dev_1 = Developer()</pre>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the output of <code>dev_1.dev_display()</code>?</div>
+  <ol>
+            <li>
+                <div><code>Employee <span>2</span> hired <span>in</span> <span>2023</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Proficient <span>in</span> [<span>'Python'</span>, <span>'C++'</span>, <span>'Java'</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What would be the output of <code>emp_1.dev_display()</code>?</div>
+  <ol>
+            <li>
+                <div><code>Employee <span>1</span> hired <span>in</span> <span>2023</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Proficient <span>in</span> [<span>'Python'</span>, <span>'C++'</span>, <span>'Java'</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose <code>dev_display()</code> should be modified to display the developer's ID along with their proficiencies. Ex: <code>dev_1.dev_display()</code> would output <code>Employee <span>2</span> proficient <span>in</span> [<span>'Python'</span>, <span>'C++'</span>, <span>'Java'</span>]</code>. Which is the appropriate <code>new print()</code> call in <code>dev_display()</code>?</div>
+  <ol>
+            <li>
+                <div><code>print(<span>f"Employee <span>{self.e_id}</span> proficient in <span>{self.lang_xp}</span>"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>f"Employee <span>{self.Employee.e_id}</span> proficient in <span>{self.lang_xp}</span>"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>print(<span>f"Employee 2 proficient in <span>{self.lang_xp}</span>"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating a subclass with an instance attribute</span>
+</h4>
+    <p>Given a class <code>Dessert</code>, create a class, <code>Cupcake</code>, inherited from <code>Dessert</code>. <code>Cupcake</code> class methods:</p>
+    <ul>
+    <li><code>__init__(self)</code>: initializes inherited instance attribute ingredients with ["butter", "sugar", "eggs", "flour"], and initializes instance attribute frosting with "buttercream"</li>
+    <li><code>display(self)</code>: prints a cupcake's ingredients and frosting</li>
+    </ul>
+    <p>Then call the <code>display()</code> method on a new <code>Cupcake</code> object. The output should match:</p>
+    <pre>    Made with ["butter", "sugar", "eggs", "flour"] and topped with buttercream frosting</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/13-2-attribute-access">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch13/CodeRunner_13_03_03_Creating-a-subclass-with-an-instance-attribute.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>13.3</span>
+<span> </span>
+<span>Methods</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Write overridden methods to change behavior of inherited methods.</li>
+    <li>Use <code><span>super</span>()</code> to access superclass methods.</li>
+    <li>Identify applications of polymorphism in method and function use.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Overriding methods</h3>
+    <p>Sometimes a programmer wants to change the functions a subclass inherits. <code>Mint</code> is a subclass that has the same functionality as <code>Plant</code>, except for one function. A subclass can <span>override</span> a superclass method by defining a method with the same name as the superclass method.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Overriding a superclass method</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/overriding-superclass">Overriding a superclass method; ch 13, video 5</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Overriding methods</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose a programmer inherits the <code>ContractTax</code> class from class <code>Tax</code> and wants to override <code>Tax<span>'</span></code>s <code>calc_tax()</code>. What should the programmer do?</div>
+  <ol>
+            <li>
+                <div>Define another <code>calc_tax()</code> method in <code>Tax</code>.</div>
+                
+            </li>
+            <li>
+                <div>Define a <code>calc_tax()</code> method in <code>ContractTax</code>.</div>
+                
+            </li>
+            <li>
+                <div>Define a function that takes a <code>ContractTax</code> instance.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which is the error in the program that attempts to override <code>calc_tax()</code> for <code>ContractTaxDE</code>?
+<pre><span><span>class</span> <span>Tax</span>:</span>
+  <span><span>def</span> <span>calc_tax</span>(<span>self</span>):</span>
+    print(<span>'Calculating tax'</span>)
+
+<span><span>class</span> <span>ContractTax</span>(<span>Tax</span>):</span>
+  <span><span>def</span> <span>calc_tax</span>(<span>self</span>):</span>
+    print(<span>'Calculating contract tax'</span>)
+
+<span><span>class</span> <span>ContractTaxDE</span>(<span>ContractTax</span>):</span>
+  <span><span>def</span> <span>calc_tax</span>():</span>
+    print(<span>'Calculating German contract tax'</span>)
+
+my_tax = ContractTaxDE()
+my_tax.calc_tax()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>ContractTaxDE</code> must inherit from <code>Tax</code>, not <code>ContractTax</code>.</div>
+                
+            </li>
+            <li>
+                <div><code>ContractTaxDE<span>'s</span></code> definition of <code>calc_tax()</code> is missing a parameter.</div>
+                
+            </li>
+            <li>
+                <div><code>ContractTaxDE</code> can't override <code>calc_tax()</code> since <code>ContractTax</code> already has.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>The following program doesn't override <code>calc_tax()</code>. Why?
+<pre><span><span>class</span> <span>Tax</span>:</span>
+  <span><span>def</span> <span>calc_tax</span>(<span>self</span>):</span>
+    print(<span>'Calculating tax'</span>)
+    total = <span>0</span> <span># To replace with calculation</span>
+    <span>return</span> total
+
+<span><span>class</span> <span>ContractTax</span>:</span>
+  <span><span>def</span> <span>calc_tax</span>(<span>self</span>):</span>
+    print(<span>'Calculating contract tax'</span>)
+    total = <span>0</span> <span># To replace with calculation</span>
+    <span>return</span> total
+
+my_tax = ContractTax()
+my_tax.calc_tax()
+</pre></div>
+  <ol>
+            <li>
+                <div>An overridden method cannot return a value.</div>
+                
+            </li>
+            <li>
+                <div><code>Tax</code> doesn't specify <code>calc_tax()</code> can be overridden.</div>
+                
+            </li>
+            <li>
+                <div><code>ContractTax</code> isn't inherited from <code>Tax</code>.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>super()</h3>
+    <p><code><span>super</span>()</code> is a special method that provides a temporary superclass object instance for a subclass to use. <code><span>super</span>()</code> is commonly used to call superclass methods from a subclass. <code><span>super</span>()</code> is commonly used in a subclass's <code>__init__()</code> to assign inherited instance attributes. Ex: <code><span>super</span>().__init__()</code>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Using super() to call the superclass __init__() method</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/using-super">Using super() to call the superclass _init_() method; ch 13, video 6</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Using super()</span>
+</h4>
+    <p>Consider the following program.</p>
+    <table><tbody><tr><td><div>1</div></td><td><span><span>class</span> <span>Polygon</span>:</span></td></tr><tr><td><div>2</div></td><td>      <span><span>def</span> <span>__init__</span>(<span>self, num_sides=<span>3</span></span>):</span></td></tr><tr><td><div>3</div></td><td>        self.num_sides = num_sides</td></tr><tr><td><div>4</div></td><td> </td></tr><tr><td><div>5</div></td><td>    <span><span>class</span> <span>Rectangle</span>(<span>Polygon</span>):</span></td></tr><tr><td><div>6</div></td><td>      <span><span>def</span> <span>__init__</span>(<span>self, ln=<span>1</span>, wd=<span>1</span></span>):</span></td></tr><tr><td><div>7</div></td><td>        <span>super</span>().__init__(<span>4</span>)</td></tr><tr><td><div>8</div></td><td>        self.length = ln</td></tr><tr><td><div>9</div></td><td>        self.width = wd</td></tr><tr><td><div>10</div></td><td> </td></tr><tr><td><div>11</div></td><td>    <span><span>class</span> <span>Square</span>(<span>Rectangle</span>):</span></td></tr><tr><td><div>12</div></td><td>      <span><span>def</span> <span>__init__</span>(<span>self, side=<span>1</span></span>):</span></td></tr><tr><td><div>13</div></td><td>        <span>super</span>().__init__(side, side)</td></tr><tr><td><div>14</div></td><td>        self.side = side</td></tr><tr><td><div>15</div></td><td> </td></tr><tr><td><div>16</div></td><td>    sq_1 = Square(<span>5</span>)</td></tr><tr><td><div>17</div></td><td>    print(sq_1.num_sides)</td></tr></tbody></table>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Line 16 executes and <code>Square</code>'s <code>__init__()</code> is called on line 12. Line 13 executes and the superclass's <code>__init__()</code> is called. Which line does control flow move to next?</div>
+  <ol>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>6</div>
+                
+            </li>
+            <li>
+                <div>14</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>The next line executes. Which line does control flow move to next?</div>
+  <ol>
+            <li>
+                <div>2</div>
+                
+            </li>
+            <li>
+                <div>6</div>
+                
+            </li>
+            <li>
+                <div>14</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>The method call returns. Lines 8 and 9 execute to initialize length and width, and <code>Rectangle'</code>s <code>__init__()</code> returns. Which line does control flow move to next?</div>
+  <ol>
+            <li>
+                <div>12</div>
+                
+            </li>
+            <li>
+                <div>14</div>
+                
+            </li>
+            <li>
+                <div>17</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div><code>Square<span>'</span></code>s <code>__init__()</code> returns and control flow moves to line 17. What is the output?</div>
+  <ol>
+            <li>
+                <div><code><span>3</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Polymorphism</h3>
+    <p><span>Polymorphism</span> is the concept of having many forms. In programming, a single name can be used for multiple functionalities. Within inheritance, polymorphism is the basis of method overriding, as multiple methods have the same name.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>13.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Polymorphism and inheritance</h4>
+    <p>The name <code>display()</code> maps to multiple methods. The class type of the calling object determines which <code>display()</code> method is executed.</p>
+    <pre>    <span><span>class</span> <span>Plant</span>:</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        print(<span>"I'm a plant"</span>)
+
+    <span><span>class</span> <span>Mint</span>(<span>Plant</span>):</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        print(<span>"I'm a mint"</span>)
+
+    <span><span>class</span> <span>Lavender</span>(<span>Mint</span>):</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        print(<span>"I'm a lavender"</span>)
+
+    mint_1 = Mint()
+    mint_1.display()
+
+    lavender_1 = Lavender()
+    lavender_1.display()</pre>
+    <p>The code's output is:</p>
+    <pre>    I'm a mint
+    I'm a lavender</pre>
+    </div></section></div>
+    <p>Polymorphism can also be used with methods of unrelated classes. The class type of the calling object determines the method executed.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>13.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Polymorphism and methods</h4>
+    <p><code>Tax</code> and <code>ContractTax</code> are unrelated classes that each define <code>calc_tax()</code>. <code>calc_tax()</code> isn't overridden as <code>ContractTax</code> isn't inherited from <code>Tax</code>.</p>
+    <pre>    <span><span>class</span> <span>Tax</span>:</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, value</span>):</span>
+        self.value = value
+  
+      <span><span>def</span> <span>calc_tax</span>(<span>self</span>):</span>
+        print(<span>"Calculating tax"</span>)
+        total = <span>0.10</span> * self.value  <span># To replace with calculation</span>
+        <span>return</span> total
+  
+    <span><span>class</span> <span>ContractTax</span>:</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, value</span>):</span>
+        self.value = value
+  
+      <span><span>def</span> <span>calc_tax</span>(<span>self</span>):</span>
+          print(<span>"Calculating contracts tax"</span>)
+          total = <span>0.15</span> * self.value  <span># To replace with calculation</span>
+          <span>return</span> total
+  
+    my_tax = ContractTax(value=<span>1000</span>)  <span># Replace 1000 with any value</span>
+    result = my_tax.calc_tax()
+    print(<span>f"Total tax: $<span>{result}</span>"</span>)</pre>
+    <p>The code's output is:</p>
+    <pre>    Calculating contracts tax
+    Total tax: $150.00</pre>
+    </div></section></div>
+    <p>Polymorphism allows methods to be called with different parameter types. Many built-in operators and functions have this utility.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>13.3</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Polymorphism and functions</h4>
+    <p><code><span>len</span>()</code> can be called with multiple types, including lists and strings.</p>
+    <pre>    tree_list = [<span>"ash"</span>, <span>"hazel"</span>, <span>"oak"</span>, <span>"yew"</span>]
+    tree_1 = tree_list[<span>0</span>]
+    print(<span>len</span>(tree_list))
+    print(<span>len</span>(tree_1))</pre>
+    <p>The code's output is:</p>
+    <pre>    4
+    3</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Polymorphism in practice</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>8<span>. </span>
+
+<div>
+  
+  
+  <div>Consider the example. What is the output?
+<pre><span><span>class</span> <span>Polygon</span>:</span>
+  <span><span>def</span> <span>print_type</span>(<span>self</span>):</span>
+    print(<span>"Polygon type"</span>)
+
+<span><span>class</span> <span>Rectangle</span>(<span>Polygon</span>):</span>
+  <span><span>def</span> <span>print_type</span>(<span>self</span>):</span>
+    print(<span>"Rectangle type"</span>)
+
+<span><span>class</span> <span>Square</span>(<span>Rectangle</span>):</span>
+  <span><span>def</span> <span>print_type</span>(<span>self</span>):</span>
+    print(<span>"Square type"</span>)
+
+sq_1 = Square()
+sq_1.print_type()
+</pre></div>
+  <ol>
+            <li>
+                <div><code>Polygon <span>type</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Rectangle <span>type</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Square <span>type</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>9<span>. </span>
+
+<div>
+  
+  
+  <div>Which is an example of polymorphism for the multiplication operator?</div>
+  <ol>
+            <li>
+                <div><pre>x = <span>3</span> * <span>4</span>
+y = <span>3</span> * <span>"la"</span>
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>x = <span>3</span> * <span>4</span>
+y = <span>str</span>(x)
+</pre></div>
+                
+            </li>
+            <li>
+                <div><pre>x = <span>3</span> * <span>4</span>
+y = x * x
+</pre></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Overriding methods</span>
+</h4>
+    <p>Given the <code>Pet</code> class, create a <code>Bird</code> class inherited from <code>Pet</code> and a <code>Finch</code> class inherited from <code>Bird</code>. Override the <code>display()</code> method in <code>Bird</code> and <code>Finch</code> such that the program output is:</p>
+    <pre>    Pet type: Bird
+    Bird type: Finch</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/13-3-methods">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch13/CodeRunner_13_04_04_Overriding-methods.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Using super()</span>
+</h4>
+    <p>Given the <code>Employee</code> class, create a <code>Developer</code> class inherited from <code>Employee</code> with methods <code>__init__()</code> and <code>print_info()</code> such that:</p>
+    <p><code>__init__()</code></p>
+    <ul>
+    <li>Uses <code><span>super</span>()</code> to call <code>Employee<span>'</span></code>s <code>__init__()</code> to initialize <code>e_id</code> and <code>hire_year</code>.</li>
+    <li>Assigns <code>lang_xp</code> with list parameter <code>lang_xp</code>.</li>
+    </ul>
+    <p><code>print_info()</code></p>
+    <ul>
+    <li>Uses <code><span>super</span>()</code> to print <code>e_id</code> and <code>hire_year</code>.</li>
+    <li>Prints <code><span>"Language(s):"</span></code> followed by <code>lang_xp</code>.</li>
+    </ul>
+    
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/13-3-methods">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch13/CodeRunner_13_04_05_Using-super().html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>13.4</span>
+<span> </span>
+<span>Hierarchical inheritance</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Label relationships between classes as types of inheritance.</li>
+    <li>Construct classes that form hierarchical inheritance.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Hierarchical inheritance basics</h3>
+    <p><span>Hierarchical inheritance</span> is a type of inheritance in which multiple classes inherit from a single superclass. <span>Multilevel inheritance</span> is a type of inheritance in which a subclass becomes the superclass for another class. Combining hierarchical and multilevel inheritance creates a tree-like organization of classes.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Hierarchical organization and types of inheritance</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/inheritance-types">Hierarchial organization and types of inheritance; ch 13, video 7</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Hierarchical organization</span>
+</h4>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>Which is an example of hierarchical inheritance?</div>
+  <ol>
+            <li>
+                <div>Class B inherits from Class A<br/>
+Class C inherits from Class A</div>
+                
+            </li>
+            <li>
+                <div>Class B inherits from Class A<br/>
+Class C inherits from Class B</div>
+                
+            </li>
+            <li>
+                <div>Class B inherits from Class A<br/>
+Class C inherits from Class D</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Which group of classes is hierarchical inheritance appropriate for?</div>
+  <ol>
+            <li>
+                <div><code>Cat</code>, <code>Dog</code>, <code>Bird</code></div>
+                
+            </li>
+            <li>
+                <div><code>Employee</code>, <code>Developer</code>, <code>SalesRep</code></div>
+                
+            </li>
+            <li>
+                <div><code>Dessert</code>, <code>BakedGood</code>, <code>ApplePie</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Implementing hierarchical inheritance</h3>
+    <p>Multiple classes can inherit from a single class by simply including the superclass name in each subclass definition.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>13.4</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Choir members</h4>
+    <pre>    <span><span>class</span> <span>ChoirMember</span>:</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        print(<span>"Current choir member"</span>)
+
+    <span><span>class</span> <span>Soprano</span>(<span>ChoirMember</span>):</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        <span>super</span>().display()
+        print(<span>"Part: Soprano"</span>)
+
+    <span><span>class</span> <span>Soprano1</span>(<span>Soprano</span>):</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        <span>super</span>().display()
+        print(<span>"Division: Soprano 1"</span>)
+
+    <span><span>class</span> <span>Alto</span>(<span>ChoirMember</span>):</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        <span>super</span>().display()
+        print(<span>"Part: Alto"</span>)
+
+    <span><span>class</span> <span>Tenor</span>(<span>ChoirMember</span>):</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        <span>super</span>().display()
+        print(<span>"Part: Tenor"</span>)
+
+    <span><span>class</span> <span>Bass</span>(<span>ChoirMember</span>):</span>
+      <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+        <span>super</span>().display()
+        print(<span>"Part: Bass"</span>)
+
+    mem_10 = Alto()
+    mem_13 = Tenor()
+    mem_15 = Soprano1()
+
+    mem_10.display()
+    print()
+    mem_13.display()
+    print()
+    mem_15.display()</pre>
+    <p>The code's output is:</p>
+    <pre>    Current choir member
+    Part: Alto
+
+    Current choir member
+    Part: Tenor
+
+    Current choir member
+    Part: Soprano
+    Division: Soprano 1</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Implementing hierarchical inheritance</span>
+</h4>
+    <p>Consider the program:</p>
+    <pre>    <span><span>class</span> <span>A</span>:</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, a_attr=<span>0</span></span>):</span>
+        self.a_attr = a_attr
+
+    <span><span>class</span> <span>B</span>(<span>A</span>):</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, a_attr=<span>0</span>, b_attr=<span>0</span></span>):</span>
+        <span>super</span>().__init__(a_attr)
+        self.b_attr = b_attr
+
+    <span><span>class</span> <span>C</span>(<span>A</span>):</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, a_attr=<span>0</span>, c_attr=<span>0</span></span>):</span>
+        <span>super</span>().__init__(a_attr)
+        self.c_attr = c_attr
+
+    <span><span>class</span> <span>D</span>(<span>B</span>):</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, a_attr=<span>0</span>, b_attr=<span>0</span>, d_attr=<span>0</span></span>):</span>
+        <span>super</span>().__init__(a_attr, b_attr)
+        self.d_attr = d_attr
+    
+    b_inst = B(<span>2</span>)
+    c_inst = C(c_attr=<span>4</span>)
+    d_inst = D(<span>6</span>, <span>7</span>)</pre>
+    <div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code>b_inst.b_attr</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>0</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which attributes does <code>c_inst</code> have access to?</div>
+  <ol>
+            <li>
+                <div><code>a_attr</code></div>
+                
+            </li>
+            <li>
+                <div><code>a_attr</code>, <code>c_attr</code></div>
+                
+            </li>
+            <li>
+                <div><code>c_attr</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Which attributes does <code>d_inst</code> have access to?</div>
+  <ol>
+            <li>
+                <div><code>b_attr</code>, <code>d_attr</code></div>
+                
+            </li>
+            <li>
+                <div><code>a_attr</code>, <code>b_attr</code>, <code>d_attr</code></div>
+                
+            </li>
+            <li>
+                <div><code>d_attr</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Overriding methods</span>
+</h4>
+    <p>Define three classes: <code>Instrument</code>, <code>Woodwind</code>, and <code>String</code>.</p>
+    <ul>
+    <li><code>Instrument</code> has instance attribute <code>owner</code>, with default value of "unknown".</li>
+    <li><code>Woodwind</code> inherits from <code>Instrument</code> and has instance attribute <code>material</code> with default value of "wood".</li>
+    <li><code>String</code> inherits from <code>Instrument</code> and has instance attribute <code>num_strings</code>, with default value of 4.</li>
+    </ul>
+    <p>The output should match:</p>
+    <pre>    This flute belongs to unknown and is made of silver
+    This cello belongs to Bea and has 4 strings</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/13-4-hierarchical-inheritance">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch13/CodeRunner_13_05_06_Overriding-methods.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>13.5</span>
+<span> </span>
+<span>Multiple inheritance and mixin classes</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Construct a class that inherits from multiple superclasses.</li>
+    <li>Identify the diamond problem within multiple inheritance.</li>
+    <li>Construct a mixin class to add functionality to a subclass.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Multiple inheritance basics</h3>
+    <p><span>Multiple inheritance</span> is a type of inheritance in which one class inherits from multiple classes. A class inherited from multiple classes has all superclasses listed in the class definition inheritance list. Ex: <code><span><span>class</span> <span>SubClass</span>(<span>SuperClass_1, SuperClass_2</span>)</span></code>.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Multiple inheritance organization</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/multiple-inheritance-organization">Multiple inheritance organization; ch 13, video 8</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Implementing multiple inheritance</span>
+</h4>
+    <p>Consider the program:</p>
+    <pre>    <span><span>class</span> <span>A</span>:</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, a_attr=<span>2</span></span>):</span>
+        self.a_attr = a_attr
+
+    <span><span>class</span> <span>B</span>:</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, b_attr=<span>4</span></span>):</span>
+        self.b_attr = b_attr
+
+    <span><span>class</span> <span>C</span>(<span>A, B</span>):</span>
+      <span><span>def</span> <span>__init__</span>(<span>self, a_attr=<span>5</span>, b_attr=<span>10</span>, c_attr=<span>20</span></span>):</span>
+        A.__init__(self, a_attr)
+        B.__init__(self, b_attr)
+        self.c_attr = c_attr
+
+    b_inst = B(<span>2</span>)
+    c_inst = C(<span>1</span>, <span>2</span>)</pre>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code>c_inst.a_attr</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>5</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code>c_inst.c_attr</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>20</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the value of <code>b_inst.a_attr</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>2</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>4</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>The diamond problem and mixin classes</h3>
+    <p>Multiple inheritance should be implemented with care. The <span>diamond problem</span> occurs when a class inherits from multiple classes that share a common superclass. Ex: <code>Dessert</code> and <code>BakedGood</code> both inherit from <code>Food</code>, and <code>ApplePie</code> inherits from <code>Dessert</code> and <code>BakedGood</code>.</p>
+    <div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3d40b48aeed34279eb1ef89cb44abbe640f81037" alt="A conceptual diagram illustrating a classification hierarchy. 'ApplePie' is shown as a subtype of both 'Dessert' and 'BakedGood', which in turn are both subtypes of 'Food'." loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>13.2</span>
+<span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+  <span><strong>The diamond problem. </strong>If both <pre>Dessert</pre> and <pre>BakedGood</pre> override a <pre>Food</pre> method, the overridden <pre>Food</pre> method that <pre>ApplePie</pre> inherits is ambiguous. Thus, diamond shaped inheritance should be avoided.</span>
+</figcaption></figure></div>
+    <p>Mixin classes promote modularity and can remove the diamond problem. A mixin class:</p>
+    <ul>
+    <li>Has no superclass</li>
+    <li>Has attributes and methods to be added to a subclass</li>
+    <li>Isn't instantiated (Ex: Given <code>MyMixin</code> class, <code>my_inst = MyMixin()</code> should never be used.)</li>
+    </ul>
+    <p><span>Mixin classes</span> are used in multiple inheritance to add functionality to a subclass without adding inheritance concerns.</p>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Creating a mixin class</span>
+</h4>
+    <p>The following code isn't correct, as not all plants are carnivorous. Follow the programmer through the programmer's edits to improve the program. Note: <code>Rose</code>, <code>Pitcher</code>, and <code>VenusFlyTrap</code> represent plants that all photosynthesize. <code>Pitcher</code> and <code>VenusFlyTrap</code> represent plants that are also carnivorous and can eat.</p>
+    <p>A pass statement is used in Python to indicate that code is to be written later and prevents certain errors that would result if no code was written or a comment was used instead.</p>
+    <pre>    <span><span>class</span> <span>Plant</span>:</span>
+      <span><span>def</span> <span>photosynth</span>(<span>self</span>):</span>
+        print(<span>"Photosynthesizing"</span>)
+
+      <span><span>def</span> <span>eat</span>(<span>self</span>):</span>
+        print(<span>"Eating"</span>)
+
+    <span><span>class</span> <span>Rose</span>(<span>Plant</span>):</span>
+      <span>pass</span>
+
+    <span><span>class</span> <span>Pitcher</span>(<span>Plant</span>):</span>
+      <span>pass</span>
+    
+    <span><span>class</span> <span>VenusFlyTrap</span>(<span>Plant</span>):</span>
+      <span>pass</span></pre>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>Which edit is appropriate?</div>
+  <ol>
+            <li>
+                <div>Move <code>eat()</code> to a different class.</div>
+                
+            </li>
+            <li>
+                <div>Remove <code>Plant</code> as a superclass.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>The programmer edits the code as follows. How can the program be improved?
+<pre>class Plant:
+  def photosynth(self):
+    print("Photosynthesizing")
+
+class Rose(Plant):
+  pass
+
+class Pitcher(Plant):
+  def eat(self):
+    print("Eating")
+
+class VenusFlyTrap(Plant)
+  def eat(self):
+    print("Eating")
+</pre></div>
+  <ol>
+            <li>
+                <div>Move <code>photosynth()</code> into <code>Rose</code>.</div>
+                
+            </li>
+            <li>
+                <div>Remove redundancy of <code>eat()</code>.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>The programmer edits the code to create a mixin class containing <code>eat()</code>. Which class name, replacing <code>X</code>, is most appropriate for the mixin?
+<pre>class Plant:
+  def photosynth(self):
+    print("Photosynthesizing")
+
+class X:
+  def eat(self):
+    print("Eating")
+
+class Rose(Plant):
+  pass
+
+class Pitcher(Plant, X):
+  pass
+
+class VenusFlyTrap(Plant, X)
+  pass
+</pre></div>
+  <ol>
+            <li>
+                <div><code>CarnivClass</code></div>
+                
+            </li>
+            <li>
+                <div><code>CarnivMixin</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Fixing the diamond problem with a mixin class</span>
+</h4>
+    <p>The program below represents multiple inheritance and has the diamond problem. Edit the program to use a mixin class, <code>OnlineMixin</code>. <code>OnlineMixin</code>:</p>
+    <ul>
+    <li>Replaces <code>OnlineShop</code>.</li>
+    <li>Is a superclass of <code>FoodFast</code>.</li>
+    <li>Has one method, <code>process_online()</code>, which prints <code><span>"Connecting to server"</span></code> and is called by <code>FoodFast<span>'</span></code>s <code>process_order()</code>.</li>
+    </ul>
+    <p>The output should match:</p>
+    <pre>    Processing meal order
+    Connecting to server
+    Enjoy your FoodFast order</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/13-5-multiple-inheritance-and-mixin-classes">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch13/CodeRunner_13_06_07_Fixing-the-diamond-problem-with--a-mixin-class.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>13.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <section><h3><!-- no-selfclose --></h3>
+    <p>Highlights from this chapter include:</p>
+    <ul>
+    <li>Inheritance describes an is-a relationship between classes. One class, the subclass, inherits from another class, the superclass.</li>
+    <li>Subclasses can access inherited attributes and methods directly.</li>
+    <li>Subclasses can override superclass methods to change or add functionality.</li>
+    <li><code><span>super</span>()</code> allows a subclass to access the methods of the superclass.</li>
+    <li>Polymorphism describes a single representation for multiple forms and is applied in Python to define multiple methods with the same name and allow the same method to take different arguments.</li>
+    <li>Hierarchical inheritance is a type of inheritance in which multiple classes inherit from a single superclass.</li>
+    <li>Multiple inheritance is a type of inheritance in which one class inherits from multiple classes.</li>
+    <li>Mixin classes are used in multiple inheritance to add functionality to a subclass without adding inheritance concerns.</li>
+    </ul>
+    <p>At this point, you should be able to write subclasses that inherit instance attributes and methods, and subclasses that have unique attributes and overridden methods. You should also be able to create hierarchical inheritance relationships and multiple inheritance relationships between classes.</p>
+<div><table><thead>
+<tr>
+<th>Task</th>
+<th>Example</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Define a subclass</td>
+<td><pre><span><span>class</span> <span>SuperClass</span>:</span>
+  <span>pass</span>
+
+<span><span>class</span> <span>SubClass</span>(<span>SuperClass</span>):</span>
+  <span>pass</span></pre></td>
+</tr>
+<tr>
+<td><p>Define a subclass's <code>__init__()</code> using <code><span>super</span>()</code></p></td>
+<td><pre><span><span>class</span> <span>SubClass</span>(<span>SuperClass</span>):</span>
+  <span><span>def</span> <span>__init__</span>(<span>self</span>):</span>
+    <span>super</span>().__init__() <span># Calls superclass __init__()</span>
+    <span># Initialize subclass instance attributes</span></pre></td>
+</tr>
+<tr>
+<td>Override a superclass method</td>
+<td><pre><span><span>class</span> <span>SuperClass</span>:</span>
+  <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+    print(<span>'Superclass method'</span>)
+
+<span><span>class</span> <span>SubClass</span>(<span>SuperClass</span>):</span>
+  <span><span>def</span> <span>display</span>(<span>self</span>):</span> <span># Same name as superclass method</span>
+    print(<span>'Subclass method'</span>)</pre></td>
+</tr>
+<tr>
+<td>Implement hierarchical inheritance</td>
+<td><pre><span><span>class</span> <span>SuperClass</span>:</span>
+  <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+    print(<span>'Superclass method'</span>)
+
+<span><span>class</span> <span>SubClass1</span>(<span>SuperClass</span>):</span>
+  <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+    print(<span>'Subclass 1 method '</span>)
+<span><span>class</span> <span>SubClass2</span>(<span>SuperClass</span>):</span>
+  <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+  print(<span>'Subclass 2 method'</span>)
+
+<span><span>class</span> <span>SubClass3</span>(<span>SuperClass</span>):</span>
+  <span><span>def</span> <span>display</span>(<span>self</span>):</span>
+    print(<span>'Subclass 3 method'</span>)</pre></td>
+</tr>
+<tr>
+<td>Implement multiple inheritance</td>
+<td><pre><span><span>class</span> <span>SuperClass1</span>:</span>
+    <span>pass</span>
+
+<span><span>class</span> <span>SuperClass2</span>:</span>
+    <span>pass</span>
+
+<span><span>class</span> <span>SubClass</span>(<span>SuperClass1, SuperClass2</span>):</span>
+    <span>pass</span></pre></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>13.2</span>
+  <span> </span>
+<span>Chapter 13 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>

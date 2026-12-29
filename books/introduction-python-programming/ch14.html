@@ -1,0 +1,1697 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Python Programming — Chapter 14 — OpenStax Việt</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="site"><h1>Introduction to Python Programming — Chapter 14</h1><p><a href="../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../vi/books/introduction-python-programming/" style="color:#f3efe4">Tiếng Việt</a></p></header><main><section class="card"><h2>Chapter 14 audio</h2><p>py-ch14-14-1-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1-z-fiCyAbBIiJLy-dhJTwmgEK88wPDss"></audio><p>py-ch14-14-2-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1uLVsQ_CuvAeFjZeUvbVt5-F2Axh7ZMj-"></audio><p>py-ch14-14-3-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1eQdoi5Y-VVOduYpXIfjcXD4r67U7LV3Y"></audio><p>py-ch14-14-4-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1pZIGAmu1E1N1VzpMbdIfMACe7Tx2Kwvy"></audio><p>py-ch14-14-5-en</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1VpjIWxNFdQRyihv76MJk8okzKnx1enap"></audio></section><article class="card"><main style="--content-text-width:82.5rem;--page-margin-top-desktop:3.2rem;--page-margin-top-mobile:1.6rem;--highlight-purple-text:var(--color-text-white);--highlight-pink-text:var(--color-text-white)"><div style="--content-text-scale:1"><div><div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/51a5bde6ed4b8df9ebc427873c29eb719468a973" alt="close up of a computer screen with a file menu open" loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>14.1</span>
+
+
+
+  <span> </span>
+  <span>credit: Larissa Chu, CC BY 4.0</span>
+</figcaption></figure></div>
+    
+    
+    
+    
+    
+    
+  <div>
+  <div>
+  <h2>Chapter Outline</h2>
+  <ul><li>
+  
+    <span>14.1</span>
+    <span> </span>
+    <span>Reading from files</span>
+  
+</li>
+<li>
+  
+    <span>14.2</span>
+    <span> </span>
+    <span>Writing to files</span>
+  
+</li>
+<li>
+  
+    <span>14.3</span>
+    <span> </span>
+    <span>Files in different locations and working with CSV files</span>
+  
+</li>
+<li>
+  
+    <span>14.4</span>
+    <span> </span>
+    <span>Handling exceptions</span>
+  
+</li>
+<li>
+  
+    <span>14.5</span>
+    <span> </span>
+    <span>Raising exceptions</span>
+  
+</li>
+<li>
+  
+    <span>14.6</span>
+    <span> </span>
+    <span>Chapter summary</span>
+  
+</li>
+</ul>
+</div>
+
+  <div>
+    <h2><span>Introduction</span>
+</h2>
+    <p>Programming often involves reading information from files and writing information into files. This chapter begins by introducing how to read from and write into files in Python.</p><p>Reading and writing files can lead to exceptions when the file specified cannot be found. There are many other situations in which exceptions can occur. The second half of the chapter introduces exceptions and how to handle exceptions in Python.</p>
+  </div>
+</div>
+</div>
+  
+</div></main>
+<div><h2><span>14.1</span>
+<span> </span>
+<span>Reading from files</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Understand how to open a file using the <code><span>open</span>()</code> function.</li>
+    <li>Demonstrate how to read information from a file using <code>read()</code>, <code>readline()</code>, and <code>readlines()</code>.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Opening a file</h3>
+    <p>Reading information from and writing information to files is a common task in programming.</p>
+    <p>Python supports the opening of a file using the <span><code><span>open</span>()</code></span> function.</p>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>Opening a file</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/opening-a-file">Opening a file; ch 14, video 1</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Opening files</span>
+</h4>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct way to open a file named <i>firstfile.txt</i> so that the file's contents can be read into a Python program?</div>
+  <ol>
+            <li>
+                <div><code><span>open</span>(<span>"firstfile"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code><span>open</span>(<span>"firstfile.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"firstfile.txt"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Suppose that there is no file named <i>input.txt</i>. What is the result of trying to execute <code><span>open</span>(<span>"input.txt"</span>)</code>?</div>
+  <ol>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            <li>
+                <div>nothing</div>
+                
+            </li>
+            <li>
+                <div>"input.txt" file is created.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>What is the result of the following code?
+<pre>fileobj = <span>open</span>(<span>"newfile.txt"</span>)
+print(fileobj)</pre></div>
+  <ol>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            <li>
+                <div>Information about the object <code>fileobj</code> is printed.</div>
+                
+            </li>
+            <li>
+                <div>The contents of <i>newfile.txt</i> are printed.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using <pre>read()</pre> and reading lines</h3>
+    <p>Python provides functions that can be called on a file object for reading the contents of a file:</p>
+    <ul>
+    <li>The <span><code>read()</code></span> function reads the contents of a file and returns a string.</li>
+    <li>The <span><code>readline()</code></span> function reads the next line in a file and returns a string.</li>
+    <li>The <span><code>readlines()</code></span> function reads the individual lines of a file and returns a string list containing all the lines of the file in order.</li>
+    </ul>
+    <div><header><h3>
+  <span>Example </span>
+  <span>14.1</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Using read() and readlines()</h4>
+    <p>A file called <em>input.txt</em> has the following contents:</p>
+    <pre>    12
+    55
+    5
+    91</pre>
+    <pre>    <span>"""Demonstrating read() and readlines()"""</span>
+
+    <span># Using read()</span>
+    <span># Open the file and associate with a file object</span>
+    infile = <span>open</span>(<span>"input.txt"</span>)
+
+    <span># Read the contents of the file into a string</span>
+    str1 = infile.read()
+
+    <span># Print str1</span>
+    print(<span>"Result of using read():"</span>)
+    print(str1)
+
+    <span># Always close the file once done using the file</span>
+    infile.close()
+    
+    <span># Using read()</span>
+    <span># Open the file and associate with a file object</span>
+    infile2 = <span>open</span>(<span>"input.txt"</span>)
+
+    <span># Read the contents of the file into a string list</span>
+    str_list = infile2.readlines()
+
+    <span># Printing the third item in the string list.</span>
+    print(<span>"Result of using readlines() and printing the third item in the string list:"</span>)
+    print(str_list[<span>2</span>])
+
+    <span># Always close the file once done using the file</span>
+    infile2.close()</pre>
+    <p>The code's output is:</p>
+    <pre>    Result of using read():
+    12
+    55
+    5
+    91
+    Result of using readlines() printing the third item in the string list:
+    5</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>read() and readline()</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/read-and-readline">read() and readline(); ch 14, video 2</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Reading files</span>
+</h4>
+    <p>Suppose <code>fileobj = <span>open</span>(<span>"input.txt"</span>)</code> has already been executed for each question below.</p>
+    <p><em>input.txt</em>:</p>
+    <pre>    Hello world!
+    How are you?</pre>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct way to use the <code>read()</code> function to read the contents of <i>input.txt</i> into a string <code>file_str</code>?</div>
+  <ol>
+            <li>
+                <div><code>file_str = read(fileobj)</code></div>
+                
+            </li>
+            <li>
+                <div><code>file_str = read(<span>"input.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>file_str = fileobj.read()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>What is the correct way to use the <code>readlines()</code> function?</div>
+  <ol>
+            <li>
+                <div><code>file_lines = readlines(fileobj)</code></div>
+                
+            </li>
+            <li>
+                <div><code>file_lines = fileobj.readlines()</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>What is printed as a result of executing <code>print(fileobj.readline())</code>?</div>
+  <ol>
+            <li>
+                <div>The first line of <i>input.txt</i> is printed.</div>
+                
+            </li>
+            <li>
+                <div>The contents of the file <i>input.txt</i> are printed.</div>
+                
+            </li>
+            <li>
+                <div><code>Error</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Reading from a file</span>
+</h4>
+    <p>Open the file <em>test.txt</em> and print the file's contents.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-1-reading-from-files">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_02_01_Reading-from-a-file.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Reading from a file line by line</span>
+</h4>
+    <p>The file <em>input.txt</em> is shown. The file represents a set of integers. Line 1 of the file specifies how many integers follow. Write a program that reads from this file and determines the average of the numbers following the first line.</p>
+    <p><em>input.txt</em></p>
+    <pre>    n: 5
+    25
+    13
+    4
+    6
+    19</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-1-reading-from-files">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_02_02_Reading-from-a-file-line-by-line.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>14.2</span>
+<span> </span>
+<span>Writing to files</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Understand how to open a file for writing.</li>
+    <li>Explain different modes for opening a file in Python.</li>
+    <li>Demonstrate the use of the <code>write()</code> function to write to a file.</li>
+    <li>Understand the importance of closing a file.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Opening a file for writing</h3>
+    <p>A file may be opened for reading, allowing no changes, or for writing, allowing changes to occur in the file. The <span>mode</span> defines whether a file is opened for reading only or for writing. The default mode of the <code><span>open</span>()</code> function is reading only. A second mode parameter defines the mode.</p>
+    <p>Ex: <code><span>open</span>(<span>"output.txt"</span>, <span>'w'</span>)</code> opens the <em>output.txt</em> file in writing mode. The following table lists common modes.</p>
+    <div><table><thead>
+    <tr>
+    <th>Parameter</th>
+    <th>Mode name and description</th>
+    <th>Example</th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td><pre><span>'r'</span></pre></td>
+    <td>Read mode:<span><br/></span>Open the specified file for reading. <span><br/></span>If the file does not exist, an error occurs.<span><br/></span>When no mode parameter is used, the default is to open a file in read mode.</td>
+    <td><p><code>fileobj = <span>open</span>(<span>"input.txt"</span>)</code><span><br/></span>same as:<span><br/></span><code>fileobj = <span>open</span>(<span>"input.txt"</span>, <span>'r'</span>)</code></p></td>
+    </tr>
+    <tr>
+    <td><pre><span>'w'</span></pre></td>
+    <td>Write mode:<span><br/></span>Open the specified file for writing. <span><br/></span>If the file does not exist, then the file is created. <span><br/></span> If the file already exists, the contents of the file are overwritten.</td>
+    <td><p><code>fileobj = <span>open</span>(<span>"output.txt"</span>, <span>'w'</span>)</code></p></td>
+    </tr>
+    <tr>
+    <td><pre><span>'a'</span></pre></td>
+    <td>Append mode:<span><br/></span>Open the specified file for appending, which means adding information to the end of the existing file. <span><br/></span>If the file does not exist, then the file is created.</td>
+    <td><p><code>fileobj = <span>open</span>(<span>"log.txt"</span>, <span>'a'</span>)</code></p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>14.1</span>
+  <span> </span>
+<span>Modes for the <pre><span>open</span>()</pre> function.</span>
+
+  <span> </span>
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>File modes</span>
+</h4>
+    <p>Assume that a file named <em>logfile.txt</em> exists.</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>To read <i>logfile.txt</i>, which of the following lines of code works best?</div>
+  <ol>
+            <li>
+                <div><code>logfile = <span>open</span>(<span>"logfile.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>logfile = <span>open</span>(<span>"logfile.txt"</span>, <span>'w'</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>logfile = <span>open</span>(<span>"logfile.txt"</span>, <span>'a'</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>Additions are to be made to <i>logfile.txt</i>. Which of the following lines of code works best?</div>
+  <ol>
+            <li>
+                <div><code>infile = <span>open</span>(<span>"logfile.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>infile = <span>open</span>(<span>"logfile.txt"</span>, <span>'w'</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>infile = <span>open</span>(<span>"logfile.txt"</span>, <span>'a'</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>A new file called <i>newlog.txt</i> must be created. Which of the following lines of code works best?</div>
+  <ol>
+            <li>
+                <div><code>logfile = <span>open</span>(<span>"newlog.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>logfile = <span>open</span>(<span>"newlog.txt"</span>, <span>'w'</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>logfile = <span>open</span>(<span>"newlog.txt"</span>, <span>'a'</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Using <pre>write()</pre> and <pre>close()</pre></h3>
+    <p>The <span><code>write()</code></span> function is used to write to an already opened file. The <code>write()</code> function will only accept a string parameter. Other variable types must be cast to string before writing using <code>write()</code>.</p>
+    <p>The <code>write()</code> function does not automatically add a newline character as the <code>print()</code> function does. A newline must be added explicitly by adding a newline <code>(<span>'\n'</span>)</code> character.</p>
+    <p>The <code>write()</code> function writes automatically to a temporary store called the file buffer. To ensure that the information is written to a file, the <code>close()</code> function must be used. The <code>close()</code> function finalizes changes and closes the file.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>14.2</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Writing and appending to a file</h4>
+    <pre>    <span>"""Operations for writing and appending to files."""</span>
+
+    <span># Create a new file</span>
+    opfile = <span>open</span>(<span>"output.txt"</span>, <span>'w'</span>)
+
+    <span># Writing to the file</span>
+    opfile.write(<span>"Writing to a new file."</span>)
+
+    <span># To add another line the newline character must be used</span>
+    opfile.write(<span>"\nSecond line."</span>)
+
+    <span># Ensure changes are saved by closing the file</span>
+    opfile.close()
+
+    <span># Read and display the contents of the file</span>
+    infile = <span>open</span>(<span>"output.txt"</span>)
+    print(<span>"\nRead the original file:\n"</span>)
+    print(infile.read())
+    infile.close()
+
+    <span># Reopen the file in append mode to add to the file</span>
+    opfile = <span>open</span>(<span>"output.txt"</span>, <span>'a'</span>)
+
+    <span># Note the use of newline characters</span>
+    opfile.write(<span>"\nAdding to the file."</span>)
+    opfile.write(<span>"\nAdding another line."</span>)
+
+    <span># Ensure changes are saved by closing the file</span>
+    opfile.close()
+
+    <span># Read and display the contents of the modified file</span>
+    infile = <span>open</span>(<span>"output.txt"</span>)
+    print(<span>"\nRead the modified file:\n"</span>)
+    print(infile.read())
+    infile.close()</pre>
+    <p>The code's output is:</p>
+    <pre>    Read the original file:
+
+    Writing to a new file.
+    Second line.
+
+    Read the modified file:
+
+    Writing to a new file.
+    Second line.
+    Adding to the file.
+    Adding another line.</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Checkpoint</span>
+</h3></header><section>
+<div><h4>
+  <span>write() and close()</span>
+</h4>
+    <p><a href="https://www.openstax.org/r/write-and-close">write() and close(); ch 14, video 3</a></p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Writing to files</span>
+</h4>
+    <p><em>resources.txt</em> already exists. What would happen for each of the following snippets of code?</p>
+    <div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>outfile = <span>open</span>(<span>"resources.txt"</span>, <span>'w'</span>)
+outfile.write(<span>"new content"</span>)</pre>
+</div>
+  <ol>
+            <li>
+                <div>nothing</div>
+                
+            </li>
+            <li>
+                <div>The contents of the <i>resources.txt file</i> is overwritten with the line <code><span>"new content"</span></code>.</div>
+                
+            </li>
+            <li>
+                <div>The <i>resources.txt</i> file is overwritten, but the contents of <i>resources.txt</i> are uncertain.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>outfile = <span>open</span>(<span>"resources.txt"</span>, <span>'w'</span>)
+outfile.write(<span>"new content"</span>)
+outfile.close()</pre>
+</div>
+  <ol>
+            <li>
+                <div>The content of the <i>resources.txt</i> file is overwritten with the line <code><span>"new content"</span></code>.</div>
+                
+            </li>
+            <li>
+                <div>The line <code><span>"new content"</span></code> is added to the end of <i>resources.txt</i>.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>outfile = <span>open</span>(<span>"resources.txt"</span>, <span>'a'</span>)
+outfile.write(<span>"new content"</span>)
+outfile.close()</pre>
+</div>
+  <ol>
+            <li>
+                <div>The content of the <i>resources.txt</i> file is overwritten with the line <code><span>"new content"</span></code>.</div>
+                
+            </li>
+            <li>
+                <div>The line <code><span>"new content"</span></code> is added to the end of <i>resources.txt</i>.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+ 
+    
+ 
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Writing to a new file</span>
+</h4>
+    <p>Write a line of text to a file called <em>out.txt</em>. Don't forget to use <code>close()</code>. <em>out.txt</em> should only have the line of text that you have written.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-2-writing-to-files">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_03_03_Writing-to-a-new-file.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Writing to an existing file</span>
+</h4>
+    <p>Add two lines of text to the file called <em>out.log</em>, such that <em>out.log</em> has three lines after the code executes.</p>
+    
+    <p>Hint: Don't forget that you need a newline character.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-2-writing-to-files">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_03_04_Writing-to-an-existing-file.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>14.3</span>
+<span> </span>
+<span>Files in different locations and working with CSV files</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Demonstrate how to access files within a file system.</li>
+    <li>Demonstrate how to process a CSV file.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Opening a file at any location</h3>
+    <p>When only the filename is used as the argument to the <code><span>open</span>()</code> function, the file must be in the same folder as the Python file that is executing. Ex: For <code>fileobj = <span>open</span>(<span>"file1.txt"</span>)</code> in <em>files.py</em> to execute successfully, the <em>file1.txt</em> file should be in the same folder as <em>files.py</em>.</p>
+    <p>Often a programmer needs to open files from folders other than the one in which the Python file exists. A <span>path</span> uniquely identifies a folder location on a computer. The path can be used along with the filename to open a file in any folder location. Ex: To open a file named <em>logfile.log</em> located in <code>/users/turtle/desktop</code> the following can be used:</p>
+    <p><code>fileobj = <span>open</span>(<span>"/users/turtle/desktop/logfile.log"</span>)</code></p>
+    <div><table><thead>
+    <tr>
+    <th>Operating System</th>
+    <th>File location</th>
+    <th><p><code>open()</code> function example</p></th>
+    </tr>
+    </thead><tbody>
+    <tr>
+    <td>Mac</td>
+    <td><p><code>/users/student/</code></p></td>
+    <td><p><code>fileobj = <span>open</span>(<span>"/users/student/output.txt"</span>)</code></p></td>
+    </tr>
+    <tr>
+    <td>Linux</td>
+    <td><p><code>/usr/code/</code></p></td>
+    <td><p><code>fileobj = <span>open</span>(<span>"/usr/code/output.txt"</span>)</code></p></td>
+    </tr>
+    <tr>
+    <td>Windows</td>
+    <td><p><code>c:\projects\code\</code></p></td>
+    <td><p><code>fileobj = <span>open</span>(<span>"c:/projects/code/output.txt"</span>)</code><span><br/></span>or<span><br/></span><code>fileobj = <span>open</span>(<span>"c:\\projects\\code\\output.txt"</span>)</code></p></td>
+    </tr>
+    </tbody></table><div>
+  <span>Table </span>
+  <span>14.2</span>
+  <span> </span>
+<span>Opening files on different paths.</span>
+
+  <span> </span>
+<span>In each of the following cases, a file called output.txt is located in a different folder than the Python folder. Windows uses backslash \ characters instead of forward slash / characters for the path. If the backslash is included directly in <pre><span>open</span>()</pre>, then an additional backslash is needed for Python to understand the location correctly.</span>
+
+</div>
+</div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Opening files at different locations</span>
+</h4>
+    <p>For each question, assume that the Python file executing the <code><span>open</span>()</code> function is not in the same folder as the <em>out.txt</em> file.</p>
+    <p>Each question indicates the location of <em>out.txt</em>, the type of computer, and the desired mode for opening the file. Choose which option is best for opening <em>out.txt</em>.</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div><code>/users/turtle/files</code> on a Mac for reading</div>
+  <ol>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"out.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"/users/turtle/files/out.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"/users/turtle/files/out.txt"</span>, <span>'w'</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div><code>c:\documents\</code> on a Windows computer for reading</div>
+  <ol>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"out.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"c:/documents/out.txt"</span>, <span>'a'</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"c:/documents/out.txt"</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div><code>/users/turtle/logs</code> on a Linux computer for writing</div>
+  <ol>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"out.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"/users/turtle/logs/out.txt"</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"/users/turtle/logs/out.txt"</span>, <span>'w'</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div><code>c:\proj\assets</code> on a Windows computer in append mode</div>
+  <ol>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"c:\\proj\\assets\\out.txt"</span>, <span>'a'</span>)</code></div>
+                
+            </li>
+            <li>
+                <div><code>fileobj = <span>open</span>(<span>"c:\proj\assets\out.txt"</span>, <span>'a'</span>)</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+    
+    <section><h3>Working with CSV files</h3>
+    <p>In Python, files are read from and written to as Unicode by default. Many common file formats use Unicode such as text files (<em>.txt</em>), Python code files (<em>.py</em>), and other code files (<em>.c</em>,<em>.java</em>).</p>
+    <p>Comma separated value (CSV, <em>.csv</em>) files are often used for storing tabular data. These files store cells of information as Unicode separated by commas. CSV files can be read using methods learned thus far, as seen in the example below.</p>
+    <div><figure>
+    <span>
+    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/63603647fb9d132e607678b86b736385cece0541" alt="A CSV file displayed in both spreadsheet software, showing data in rows and cells, and a text editor, illustrating its raw comma-separated value format." loading="lazy" style="max-width:100%;height:auto"/>
+    </span>
+    
+    <figcaption>
+  <span>Figure </span>
+<span>14.2</span>
+<span> </span>
+<span><!-- no-selfclose --></span>
+
+  <span> </span>
+  <span><strong>CSV files.</strong> A CSV file is simply a text file with rows separated by newline <pre>\n</pre> characters and cells separated by commas. </span>
+</figcaption></figure></div>
+    <p>Raw text of the file:</p>
+    <p><code>Title, Author, Pages\n1984, George Orwell, <span>268</span>\nJane Eyre, Charlotte Bronte, <span>532</span>\nWalden, Henry David Thoreau, <span>156</span>\nMoby Dick, Herman Melville, <span>538</span></code></p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>14.3</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Processing a CSV file</h4>
+    <pre>    <span>"""Processing a CSV file."""</span>
+    <span># Open the CSV file for reading</span>
+    file_obj = <span>open</span>(<span>"books.csv"</span>)
+
+    <span># Rows are separated by newline \n characters, so readlines() can be used to read in all rows into a string list</span>
+    csv_rows = file_obj.readlines()
+
+    list_csv = []
+
+    <span># Remove \n characters from each row and split by comma and save into a 2D structure</span>
+    <span>for</span> row <span>in</span> csv_rows:
+      <span># Remove \n character</span>
+      row = row.strip(<span>"\n"</span>)
+      <span># Split using commas</span>
+      cells = row.split(<span>","</span>)
+      list_csv.append(cells)
+    
+    <span># Print result</span>
+    print(list_csv)</pre>
+    <p>The code's output is:</p>
+    <pre>    [['Title', ' Author', ' Pages'], ['1984', ' George Orwell', ' 268'], ['Jane Eyre', ' Charlotte Bronte', ' 532'], ['Walden', ' Henry David Thoreau', ' 156'], ['Moby Dick', ' Herman Melville', ' 538']]</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>File types and CSV files</span>
+</h4>
+    <div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>Why does <code>readlines()</code> work for reading the rows in a CSV file?</div>
+  <ol>
+            <li>
+                <div><code>readlines()</code> reads line by line using the newline <code>\n</code> character.</div>
+                
+            </li>
+            <li>
+                <div><code>readlines()</code> is not appropriate for reading a CSV file.</div>
+                
+            </li>
+            <li>
+                <div><code>readlines()</code> automatically recognizes a CSV file and works accordingly.</div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>For the code in the example, what would be the output for the statement <code>print(list_csv[<span>1</span>][<span>2</span>])</code>?</div>
+  <ol>
+            <li>
+                <div><code><span>532</span></code></div>
+                
+            </li>
+            <li>
+                <div><code><span>268</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>Jane Eyre</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>7<span>. </span>
+
+<div>
+  
+  
+  <div>What is the output of the following code for the <i>books.csv</i> seen above?
+<pre>file_obj = <span>open</span>(<span>"books.csv"</span>)
+
+csv_read = file_obj.readline()
+
+print(csv_read)</pre></div>
+  <ol>
+            <li>
+                <div><code>[<span>'Title, Author, Pages\n'</span>, <span>'1984, George Orwell, 268\n'</span>, <span>'Jane Eyre, Charlotte Bronte, 532\n'</span>, <span>'Walden, Henry David Thoreau, 156\n'</span>, <span>'Moby Dick, Herman Melville, 538'</span>]</code></div>
+                
+            </li>
+            <li>
+                <div><code>[[<span>'Title'</span>, <span>' Author'</span>, <span>' Pages'</span>], [<span>'1984'</span>, <span>' George Orwell'</span>, <span>' 268'</span>], [<span>'Jane Eyre'</span>, <span>' Charlotte Bronte'</span>, <span>' 532'</span>], [<span>'Walden'</span>, <span>' Henry David Thoreau'</span>, <span>' 156'</span>], [<span>'Moby Dick'</span>, <span>' Herman Melville'</span>, <span>' 538'</span>]]</code></div>
+                
+            </li>
+            <li>
+                <div><code>Title, Author, Pages</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+    <p>Files such as Word documents (<em>.docx</em>) and PDF documents (<em>.pdf</em>), image formats such as Portable Network Graphics (PNG, <em>.png</em>) and Joint Photographic Experts Group (JPEG, <em>.jpeg</em> or <em>.jpg</em>) as well as many other file types are encoded differently.</p>
+    <p>Some types of non-Unicode files can be read using specialized libraries that support the reading and writing of different file types.</p>
+    <p><a href="https://openstax.org/r/100readthedocs">PyPDF</a> is a popular library that can be used to extract information from PDF files.</p>
+    <p><a href="https://openstax.org/r/100software">BeautifulSoup</a> can be used to extract information from XML and HTML files. XML and HTML files usually contain unicode with structure provided through the use of angled &lt;&gt; bracket tags.</p>
+    <p><a href="https://openstax.org/r/100readwrtedocx">python-docx</a> can be used to read and write DOCX files.</p>
+    <p>Additionally, <a href="https://openstax.org/r/100csvlibrary">csv</a> is a built-in library that can be used to extract information from CSV files.</p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Processing a CSV file</span>
+</h4>
+    <p>The file <em>fe.csv</em> contains scores for a group of students on a final exam. Write a program to display the average score.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-3-files-in-different-locations-and-working-with-csv-files">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_04_05_Processing-a-CSV-file.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    </section>
+    
+    
+  </div>
+  
+
+<div><h2><span>14.4</span>
+<span> </span>
+<span>Handling exceptions</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Describe two exceptions that may occur when reading files.</li>
+    <li>Write <code><span>try</span></code>/<code><span>except</span></code> statements that handle built-in exceptions.</li>
+    </ul>
+    </section>
+    
+    <section><h3>Runtime errors</h3>
+    <p>Various errors may occur when reading a file:</p>
+    <ul>
+    <li><code>FileNotFoundError</code>: The filename or path is invalid.</li>
+    <li><code>IndexError</code>/<code>ValueError</code>: The file's format is invalid.</li>
+    <li>Other errors caused by invalid contents of a file.</li>
+    </ul>
+    <p>When an error occurs, the program terminates with an error message.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>14.4</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Typo in a file</h4>
+    <p>A file named food_order.txt has the following contents:</p>
+    <pre>    5 sandwiches
+    4 chips
+    1 pickle
+    soft drinks</pre>
+    <p>The following program expects each line of the file to begin with an integer:</p>
+    <pre>    <span>for</span> line <span>in</span> <span>open</span>(<span>"food_order.txt"</span>):
+        space = line.index(<span>" "</span>)
+        qty = <span>int</span>(line[:space])
+        item = line[space+<span>1</span>:-<span>1</span>]
+        print(qty, item)</pre>
+    <p>Unfortunately, the line <code><span>"soft drinks"</span></code> does not begin with an integer. As a result, the program terminates and displays an error message:</p>
+    <pre>    Traceback (most recent call last):
+      File <span>"food_order.py"</span>, line <span>3</span>
+        qty = <span>int</span>(line[:space])
+    ValueError: invalid literal <span>for</span> <span>int</span>() <span>with</span> base <span>10</span>: <span>'soft'</span></pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Common exceptions</span>
+</h4>
+    <p>What error might occur in each situation?</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>The line <code><span>"soft drinks"</span></code> is changed to <code><span>"3-4 soft drinks"</span></code>.</div>
+  <ol>
+            <li>
+                <div><code>FileNotFoundError</code></div>
+                
+            </li>
+            <li>
+                <div><code>IndexError</code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>for</span> line <span>in</span> <span>open</span>(<span>"food_order.text"</span>):</code>
+</div>
+  <ol>
+            <li>
+                <div><code>FileNotFoundError</code></div>
+                
+            </li>
+            <li>
+                <div><code>IndexError</code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>parts = line.split()
+qty = parts[<span>0</span>]
+item = parts[<span>1</span>]
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>FileNotFoundError</code></div>
+                
+            </li>
+            <li>
+                <div><code>IndexError</code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    <div><header><h3>
+  <span>Exploring further</span>
+</h3></header><section>
+<div>
+    <p>The <a href="https://openstax.org/r/100exceptions">Built-in Exceptions</a> page of the Python Standard Library explains the meaning of each exception.</p>
+    </div></section></div>
+    </section>
+    
+    <section><h3>Try and except</h3>
+    <p>Programs can be designed to handle exceptions, rather than terminate. A <span>try</span> statement runs code that might raise an exception. An <code><span>except</span></code> clause runs code in response to the exception.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>14.5</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Try to open a file</h4>
+    <p>The following program, named <em>try_open.py</em>, asks the user for a filename and counts the number of lines in the file.</p>
+    <pre>    name = <span>input</span>(<span>"Enter a filename: "</span>)
+    <span>try</span>:
+        file = <span>open</span>(name)
+        lines = file.readlines()
+        count = <span>len</span>(lines)
+        print(name, <span>"has"</span>, count, <span>"lines"</span>)
+    <span>except</span> FileNotFoundError:
+        print(<span>"File not found:"</span>, name)
+    print(<span>"Have a nice day!"</span>)</pre>
+    <p>When running this program with the input <em>try_open.py</em>, the name of the program file, the output is:</p>
+    <pre>    Enter a filename: try_open.py
+    try_open.py has 9 lines
+    Have a nice day!</pre>
+    <p>If the filename does not exist, a <code>FileNotFoundError</code> is raised on line 3. The program then jumps to the <code><span>except</span></code> clause on line 7 and continues to run. The resulting output is:</p>
+    <pre>    Enter a filename: try_open.txt
+    File not found: try_open.txt
+    Have a nice day!</pre>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Predicting output with exceptions</span>
+</h4>
+    <p>For each code snippet, what is the output?</p>
+    <!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>4<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>word = <span>"one"</span>
+<span>try</span>:
+  number = <span>int</span>(word)
+  print(word, <span>"equals"</span>, number)
+<span>except</span> ValueError:
+  print(word, <span>"is not a number"</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>one equals <span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>one <span>is</span> <span>not</span> a number</code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError: invalid literal <span>for</span> <span>int</span>() <span>with</span> base <span>10</span>: <span>'one'</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>5<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>word = <span>"one"</span>
+<span>try</span>:
+  number = <span>int</span>(word)
+  print(word, <span>"equals"</span>, number)
+<span>except</span> IndexError:
+  print(word, <span>"is not a number"</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>one equals <span>1</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>one <span>is</span> <span>not</span> a number</code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError: invalid literal <span>for</span> <span>int</span>() <span>with</span> base <span>10</span>: <span>'one'</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><!--
+###################################WARNING###################################
+Fell back to HTML parsing for the following content
+###################################WARNING###################################
+--><div>
+    <div>6<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>word = <span>"one"</span>
+<span>try</span>:
+  char = word[<span>3</span>]
+  print(<span>"The char is"</span>, char)
+<span>except</span>:
+  print(<span>"That didn't work"</span>)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>The char <span>is</span> e</code></div>
+                
+            </li>
+            <li>
+                <div><code>That didn<span>'t work</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>IndexError: string index out of <span>range</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Type analyzer</span>
+</h4>
+    <p>Analysis programs often need to find numbers in large bodies of text. How can a program tell if a string like <code><span>"123.45"</span></code> represents a number? One approach is to use exceptions:</p>
+    <ol>
+    <li>Try converting the string to an integer. If no <code>ValueError</code> is raised, then the string represents an integer.</li>
+    <li>Otherwise, try converting the string to a float. If no <code>ValueError</code> is raised, then the string represents a float.</li>
+    <li>Otherwise, the string does not represent a number.</li>
+    </ol>
+    <p>Implement the <code>get_type()</code> function using this approach. The provided main block calls <code>get_type()</code> for each word in a file. <code>get_type()</code> should return either <code><span>"int"</span></code>, <code><span>"float"</span></code>, or <code><span>"str"</span></code>, based on the word. The output for the provided data.txt is:</p>
+    <pre>    str: Hello
+    int: 100
+    str: times!
+    float: 3.14159
+    str: is
+    str: pi.</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-4-handling-exceptions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_05_06_Type-analyzer.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>United countries</span>
+</h4>
+    <p>Write a program that prompts the user to input a word and a filename. The program should print each line of the file that contains the word. Here is an example run of the program (user input in bold):</p>
+    <pre>    Enter a word: <strong>United</strong>
+    Enter a filename: <strong>countries.csv</strong>
+    United Arab Emirates,9890402,83600,118
+    United Kingdom,67886011,241930,281
+    United States of America,331002651,9147420,36</pre>
+    <p>This example uses a file named countries.csv based on the <a href="https://openstax.org/r/100countries">alphabetical list of countries</a> from Worldometer. Each line of the file includes a country's name, population, land area, and population density, separated by commas.</p>
+    <p>The user might incorrectly type the filename (Ex: <!--<kbd>--><em>countries.txt</em><!--</kbd>--> instead of <!--<kbd>--><em>countries.csv</em><!--</kbd>-->). Your program should output an error message if the file is not found, and keep prompting the user to input a filename until the file is found:</p>
+    <pre>    ...
+    Enter a filename: <strong>countries</strong>
+    File not found: countries
+    Enter a filename: <strong>countries.txt</strong>
+    File not found: countries.txt
+    Enter a filename: <strong>countries.csv</strong>
+    ...</pre>
+    <p>Hint: Try to open the file specified by the user. A <code>FileNotFoundError</code> is raised if the filename is invalid.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-4-handling-exceptions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_05_07_United-countries.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>14.5</span>
+<span> </span>
+<span>Raising exceptions</span>
+</h2>
+    
+    <section><h3>Learning objectives</h3>
+    <p>By the end of this section you should be able to</p>
+    <ul>
+    <li>Use a <code><span>raise</span></code> statement to indicate that user input is invalid.</li>
+    <li>Explain the flow of execution when an exception is raised.</li>
+    </ul>
+    </section>
+    
+    <section><h3>The raise statement</h3>
+    <p>A program can raise an exception when an error is detected. Raising an exception forces a program to deal with the error. If the exception is not handled using <code><span>try</span></code> and <code><span>except</span></code>, the program displays an error message and terminates.</p>
+    <div><header><h3>
+  <span>Example </span>
+  <span>14.6</span>
+  <span> </span>
+</h3></header><section>
+<div><h4>Invalid pizza size</h4>
+    <p>The following class represents a pizza for sale. The <code>SIZES</code> dictionary maps an abbreviation to a size's name and price. Line 11 checks if the size received by the constructor is in the dictionary. Line 12 raises a <code>ValueError</code> with specific error message.</p>
+    <table><tbody><tr><td><div>1</div></td><td><span><span>class</span> <span>Pizza</span>:</span></td></tr><tr><td><div>2</div></td><td> </td></tr><tr><td><div>3</div></td><td>        SIZES = {</td></tr><tr><td><div>4</div></td><td>            <span>"S"</span>: (<span>"Small"</span>, <span>5.99</span>),</td></tr><tr><td><div>5</div></td><td>            <span>"M"</span>: (<span>"Medium"</span>, <span>7.99</span>),</td></tr><tr><td><div>6</div></td><td>            <span>"L"</span>: (<span>"Large"</span>, <span>9.99</span>),</td></tr><tr><td><div>7</div></td><td>            <span>"XL"</span>: (<span>"X-Large"</span>, <span>11.99</span>),</td></tr><tr><td><div>8</div></td><td>        }</td></tr><tr><td><div>9</div></td><td> </td></tr><tr><td><div>10</div></td><td>        <span><span>def</span> <span>__init__</span>(<span>self, size</span>):</span></td></tr><tr><td><div>11</div></td><td>            <span>if</span> size <span>not</span> <span>in</span> Pizza.SIZES:</td></tr><tr><td><div>12</div></td><td>              <span>raise</span> ValueError(<span>f"Unknown size '<span>{size}</span>'"</span>)</td></tr><tr><td><div>13</div></td><td>            self.size = size</td></tr><tr><td><div>14</div></td><td> </td></tr><tr><td><div>15</div></td><td>        <span><span>def</span> <span>__str__</span>(<span>self</span>):</span></td></tr><tr><td><div>16</div></td><td>            name, price = Pizza.SIZES[self.size]</td></tr><tr><td><div>17</div></td><td>            <span>return</span> <span>f"<span>{name}</span> pizza for $<span>{price}</span>"</span></td></tr><tr><td><div>18</div></td><td>    </td></tr><tr><td><div>19</div></td><td>    <span>if</span> __name__ == <span>"__main__"</span>:</td></tr><tr><td><div>20</div></td><td>        p1 = Pizza(<span>"L"</span>)</td></tr><tr><td><div>21</div></td><td>        print(p1)</td></tr><tr><td><div>22</div></td><td>        p2 = Pizza(<span>"Z"</span>)</td></tr><tr><td><div>23</div></td><td>        print(p2)</td></tr></tbody></table>
+    <pre>    Large pizza <span>for</span> $<span>9.99</span>
+    Traceback (most recent call last):
+      File <span>"pizza.py"</span>, line <span>23</span>, <span>in</span> &lt;module&gt;
+        p2 = Pizza(<span>"Z"</span>)
+      File <span>"pizza.py"</span>, line <span>12</span>, <span>in</span> __init__
+        <span>raise</span> ValueError(<span>f"Unknown size '<span>{size}</span>'"</span>)
+    ValueError: Unknown size <span>'Z'</span></pre>
+    <p>Raising an exception in a constructor prevents an invalid object from being constructed. In the example, <code>p1</code> is constructed but <code>p2</code> is not constructed.</p>
+    </div></section></div>
+    <div><header><h3>
+  <span>Concepts in Practice</span>
+</h3></header><section>
+<div><h4>
+  <span>Predicting output with raise</span>
+</h4>
+    <p>For each code snippet, what is the output?</p>
+    <div>
+    <div>1<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <pre>p3 = Pizza(<span>"M"</span>)
+print(p3)
+</pre>
+</div>
+  <ol>
+            <li>
+                <div><code>Medium pizza <span>for</span> $<span>7.99</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>ValueError: Unknown size <span>'M'</span></code></div>
+                
+            </li>
+            <li>
+                <div><code>TypeError: missing argument</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>2<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>raise</span> PizzaError(<span>"Invalid size"</span>)</code>
+</div>
+  <ol>
+            <li>
+                <div><code>Invalid size</code></div>
+                
+            </li>
+            <li>
+                <div><code>PizzaError: Invalid size</code></div>
+                
+            </li>
+            <li>
+                <div><code>NameError: name <span>'PizzaError'</span> <span>is</span> <span>not</span> defined</code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div><div>
+    <div>3<span>. </span>
+
+<div>
+  
+  
+  <div>
+  <code><span>raise</span> ValueError</code>
+</div>
+  <ol>
+            <li>
+                <div><code>ValueError</code></div>
+                
+            </li>
+            <li>
+                <div><code>NameError: name <span>'ValueError'</span> <span>is</span> <span>not</span> defined</code></div>
+                
+            </li>
+            <li>
+                <div><code>SyntaxError: Missing parenthesis <span>in</span> call to <span>'ValueError'</span></code></div>
+                
+            </li>
+            </ol>
+</div>
+
+        
+        
+        
+        </div>
+    </div></div></section></div>
+    </section>
+   
+    
+   
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Language objects</span>
+</h4>
+    <p>The file top27.csv is based on Wikipedia's <a href="https://openstax.org/r/100languages">list of languages by number of native speakers</a>. A linguist would like to work with this data in an object-oriented way and has already defined a <code>Language</code> class. However, the code is not working correctly because of errors in the CSV file. (The CSV program cannot be changed because the program's purpose is to detect these kinds of errors.)</p>
+    <p>Your task is to modify the constructor to raise a <code>ValueError</code> in the following situations:</p>
+    <ul>
+    <li>If the line does not have exactly four values (separated by commas).</li>
+    <li>If the number of speakers is not a positive floating point number.</li>
+    </ul>
+    <p>Note: The provided top27.csv includes mistakes for English, Korean, and French. Your program should raise a <code>ValueError</code> only for these languages. No other errors (including <code>IndexError</code>) should be raised.</p>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-5-raising-exceptions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_06_08_Language-objects.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    <div><header><h3>
+  <span>Try It</span>
+</h3></header><section>
+<div><h4>
+  <span>Looking up keys</span>
+</h4>
+    <p>When looking up a value in a dictionary, a key has to match exactly. Ex: Given <code>fruit = {<span>"apple"</span>: <span>1</span>, <span>"banana"</span>: <span>2</span>}</code>, the expression <code>fruit[<span>"Apple"</span>]</code> raises a <code>KeyError</code> because <code><span>"Apple"</span></code> is not the same as <code><span>"apple"</span></code>. Likewise, <code>fruit[<span>"NANA"</span>]</code> raises a <code>KeyError</code> because <code><span>"nana"</span></code> does not exactly match <code><span>"banana"</span></code>.</p>
+    <p>Implement the <code>lookup()</code> function. This function tries to find a key in the dictionary that matches the search term. A key matches if the search term is a substring of the key, ignoring case. Ex: The key <code><span>"banana"</span></code> matches the search term <code><span>"NANA"</span></code>.</p>
+    <p>If no matching keys are found, <code>lookup()</code> should raise a <code>KeyError</code> with the message <code><span>"search term not found"</span></code>. If multiple matches are found, <code>lookup()</code> should raise a <code>KeyError</code> with the message <code><span>"multiple keys found"</span></code>. Otherwise, <code>lookup()</code> should return both the key and the value for the matching item in the dictionary.</p>
+    <p>Given the books.csv file, the output should be:</p>
+    <pre>    Found: ('Pride and Prejudice', 9780141439518)
+    Found: ('The Hobbit', 9780547928227)
+    Error: search term not found
+    Error: multiple keys found</pre>
+    <div>
+    <div><a href="http://openstax.org/books/introduction-python-programming/pages/14-5-raising-exceptions">Access multimedia content</a>
+<iframe src="/apps/archive/20260604.144757/resources/29976fd/interactive/coderunner/ch14/CodeRunner_14_06_09_Looking-up-keys.html" loading="lazy"><!-- no-selfclose --></iframe></div>
+    </div>
+    </div></section></div>
+    
+    
+  </div>
+  
+
+<div><h2><span>14.6</span>
+<span> </span>
+<span>Chapter summary</span>
+</h2>
+    
+    <p>Highlights from this chapter include:</p>
+    
+    <ul>
+    <li>Python can read and write data in files using the built-in <code><span>open</span>()</code> function.</li>
+    <li>Due to buffering, changes to a file may not be visible until the file is closed.</li>
+    <li>Newline characters need to be removed/added when reading/writing files.</li>
+    <li>Comma-separate-value (CSV) files are commonly used to represent data.</li>
+    <li>Exceptions that cause a program to terminate can be handled using <code><span>try</span></code> and <code><span>except</span></code>.</li>
+    <li>Raising an exception is an alternative way to return from a function when an error occurs.</li>
+    </ul>
+
+<div><table><thead>
+<tr>
+<th>Statement</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><p><code>file = <span>open</span>(<span>"myfile.txt"</span>)</code></p></td>
+<td>Open a file for reading.</td>
+</tr>
+<tr>
+<td><p><code>file = <span>open</span>(<span>"myfile.txt"</span>, <span>'w'</span>)</code></p></td>
+<td>Open a file for writing.</td>
+</tr>
+<tr>
+<td><p><code>file = <span>open</span>(<span>"myfile.txt"</span>, <span>'a'</span>)</code></p></td>
+<td>Open a file for appending.</td>
+</tr>
+<tr>
+<td><p><code>file.close()</code></p></td>
+<td>Close a file after making changes.</td>
+</tr>
+<tr>
+<td><p><code>data = file.read()</code></p></td>
+<td><p>Read the entire contents of a file. The variable <code>data</code> is a string.</p></td>
+</tr>
+<tr>
+<td><p><code>data = file.readline()</code></p></td>
+<td><p>Read the next line of a file. The variable <code>data</code> is a string.</p></td>
+</tr>
+<tr>
+<td><p><code>data = file.readlines()</code></p></td>
+<td><p>Read all lines of a file. The variable <code>data</code> is a list of strings.</p></td>
+</tr>
+<tr>
+<td><p><code>file.write(<span>"Have a nice day!\n"</span>)</code></p></td>
+<td><p>Writes a line to a file. In contrast to <code>print()</code>, the <code>write()</code> function does not automatically append a newline.</p></td>
+</tr>
+<tr>
+<td><p><code>file.write([<span>"Line 1\n"</span>, <span>"Line 2\n"</span>])</code></p></td>
+<td><p>Writes multiple lines to a file. As with <code>write()</code>, a newline is not automatically added at the end of each line.</p></td>
+</tr>
+<tr>
+<td><pre><span>try</span>:
+    <span># Statements</span>
+<span>except</span>:
+    <span># Statements</span>
+</pre></td>
+<td>Try to run statements that might raise an error. If any error is raised, run other statements.</td>
+</tr>
+<tr>
+<td><pre><span>try</span>:
+    <span># Statements</span>
+<span>except</span> ValueError:
+    <span># Statements</span>
+</pre></td>
+<td><p>Try to run statements that might raise a <code>ValueError</code>. If a <code>ValueError</code> is raised, run other statements.</p></td>
+</tr>
+<tr>
+<td><pre><span>try</span>:
+    <span># Statements</span>
+<span>except</span> ValueError <span>as</span> err:
+    <span># Statements</span>
+</pre></td>
+<td><p>Try to run statements that might raise a <code>ValueError</code>. If a <code>ValueError</code> is raised, run other statements. The variable <code>err</code> contains more details about the <code>ValueError</code>.</p></td>
+</tr>
+<tr>
+<td><pre><span>raise</span> ValueError
+</pre></td>
+<td><p>Raises a <code>ValueError</code> with no specific error message.</p></td>
+</tr>
+<tr>
+<td><pre><span>raise</span> ValueError(<span>"number is prime"</span>)
+</pre></td>
+<td><p>Raises a <code>ValueError</code> with the message <code><span>"number is prime"</span></code>.</p></td>
+</tr>
+</tbody></table><div>
+  <span>Table </span>
+  <span>14.3</span>
+  <span> </span>
+<span>Chapter 14 reference.</span>
+
+  <span> </span>
+</div>
+</div>
+
+
+  </div>
+  
+<p class="meta">OpenStax, Rice University. Licensed CC BY-NC-SA 4.0.</p></article></main><nav style="position:sticky;bottom:0;background:#123524;color:#fff;padding:.7rem;text-align:center"><a style="color:#fff" href="../../">Home</a> · <a style="color:#fff" href="../../openstax-textbooks/">Textbooks</a> · <a style="color:#fff" href="../../vi/books/introduction-python-programming/">Tiếng Việt</a></nav></body></html>
