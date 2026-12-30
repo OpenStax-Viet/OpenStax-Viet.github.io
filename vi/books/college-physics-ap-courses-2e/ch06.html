@@ -1,0 +1,2794 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Vật lý đại học cho khóa AP — Chương 6. Chuyển động tròn đều và hấp dẫn</title><style>body{font-family:Georgia,serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.65;color:#111}img{max-width:100%;height:auto}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #999;padding:.35em .6em}figcaption{font-size:.92em;color:#333}h1{line-height:1.25}</style></head><body><h1>Vật lý đại học cho khóa AP</h1><h2>Chương 6. Chuyển động tròn đều và hấp dẫn</h2><p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1dVrJBYpsbr25KaztlKZ0CxYSAOtKH67O" style="width:100%"></audio></p>
+<p>Nguồn: OpenStax, cấp phép CC BY-NC-SA 4.0. Bản đọc đầy đủ Chương 6, dịch tiếng Việt.</p>
+<div id="main-content" style="--content-text-scale:1"><div id="page_9f074aaf-1d3a-4477-bed2-e585c2545498"><div id="import-auto-id3121980"><figure><span id="import-auto-id2679274">
+                    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/aadf0e79c1e2be85f91a2f6510457275c7d280ed" alt="Hình cho thấy, từ phía trước, một xe Công thức Một màu đỏ và bạc rẽ qua một đường cong trong một cuộc đua trên đường Grand Prix Melbourne, với người lái trong ghế." loading="lazy" style="max-width:100%;height:auto"/>
+                </span>
+                
+            <figcaption>Hình 6.1 Xe đua Công thức 1 Giải Grand Prix Úc này di chuyển theo một đường tròn khi nó thực hiện khúc rẽ. Bánh xe của nó cũng quay nhanh — cái sau hoàn thành nhiều vòng quay, cái trước chỉ một phần của một vòng (một cung tròn). Cùng các nguyên lý vật lý liên quan trong mỗi điều. (ghi công: Richard Munckton)</figcaption></figure></div>
+
+<!--
+Chapter 6 Outline
+6.1 Rotation Angle and Angular Velocity
+6.2 Centripetal Acceleration
+6.3 Centripetal Force
+6.4 Fictitious Forces and Non-inertial Frames: The Coriolis Force
+6.5 Newton's Universal Law of Gravitation
+6.6 Satellites and Kepler's Laws: An Argument for Simplicity
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>6.1 Góc quay và vận tốc góc</li>
+<li>6.2 Gia tốc hướng tâm</li>
+<li>6.3 Lực hướng tâm</li>
+<li>6.4 Lực giả và hệ quy chiếu không quán tính: lực Coriolis</li>
+<li>6.5 Định luật vạn vật hấp dẫn của Newton</li>
+<li>6.6 Vệ tinh và các định luật Kepler: một lập luận cho sự đơn giản</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_9f074aaf-1d3a-4477-bed2-e585c2545498_titlecreatedbycookbook">Kết nối cho các khóa AP®</h2>
+    <p id="import-auto-id3130527">Nhiều chuyển động, như quỹ đạo bay của chim hay đường đi của Trái Đất quanh Mặt Trời, đều cong. Hãy nhớ định luật thứ nhất của Newton cho biết chuyển động diễn ra theo đường thẳng với tốc độ không đổi trừ khi có hợp ngoại lực. Vì vậy chúng ta sẽ nghiên cứu không chỉ chuyển động theo đường cong mà cả các lực gây ra nó, kể cả lực hấp dẫn. Chương này hỗ trợ Ý tưởng lớn 3 rằng tương tác giữa các vật được mô tả bằng lực, và do đó thay đổi chuyển động là kết quả của hợp lực tác dụng lên một vật. Trong chương này, ý tưởng đó được áp dụng cho chuyển động tròn đều. Ở một số khía cạnh, chương này là phần tiếp nối của Động lực học: các định luật chuyển động của Newton khi chúng ta nghiên cứu thêm ứng dụng của các định luật chuyển động của Newton.</p><p id="import-auto-id3172430">Chương này xét dạng chuyển động cong đơn giản nhất, chuyển động tròn đều, là chuyển động theo quỹ đạo tròn với tốc độ không đổi. Khi một vật chuyển động trên quỹ đạo tròn, độ lớn vận tốc của nó không đổi, nhưng hướng vận tốc thay đổi. Điều này có nghĩa có một gia tốc mà chúng ta gọi là gia tốc “hướng tâm” do hợp ngoại lực gây ra, cũng gọi là lực “hướng tâm” (Hiểu biết bền vững 3.B). Lực hướng tâm là hợp lực cộng mọi ngoại lực tác dụng lên vật (Kiến thức thiết yếu 3.B.1). Để xác định hợp lực, sơ đồ lực của vật tự do có thể hữu ích (Kiến thức thiết yếu 3.B.2).</p><p id="fs-id1511746">Nghiên cứu chủ đề này minh họa hầu hết các khái niệm liên quan đến chuyển động quay và dẫn đến nhiều chủ đề mới mà chúng ta gộp dưới tên chuyển động quay. Chuyển động này có thể mô tả bằng các biến động học (Kiến thức thiết yếu 3.A.1), nhưng ngoài các biến thẳng, chúng ta sẽ giới thiệu các biến góc. Chúng ta dùng nhiều cách mô tả chuyển động, cụ thể là bằng lời, đại số và đồ thị (Mục tiêu học tập 3.A.1.1). Chuyển động quay thuần túy xảy ra khi các điểm trong một vật chuyển động theo quỹ đạo tròn có tâm tại một điểm. Chuyển động tịnh tiến thuần túy là chuyển động không quay. Một số chuyển động kết hợp cả hai loại, như đĩa khúc côn cầu đang quay chuyển động trên băng. Một số tổ hợp của cả hai loại chuyển động được mô tả thuận tiện bằng lực quán tính xuất hiện do dùng hệ quy chiếu không quán tính (Hiểu biết bền vững 3.A).</p><p id="fs-id2006291">Hơn nữa, tính chất của chuyển động tròn đều có thể áp dụng cho chuyển động của các vật có khối lượng lớn trong trường hấp dẫn. Do đó, chương này hỗ trợ Ý tưởng lớn 1 rằng khối lượng hấp dẫn là tính chất quan trọng của một vật hoặc một hệ.</p><p id="fs-id1662029">Chúng ta có bằng chứng thực nghiệm rằng khối lượng hấp dẫn và khối lượng quán tính bằng nhau (Hiểu biết bền vững 1.C), và khối lượng hấp dẫn là thước đo cường độ tương tác hấp dẫn (Kiến thức thiết yếu 1.C.2). Vì vậy, chương này sẽ hỗ trợ Ý tưởng lớn 2 rằng trường tồn tại trong không gian có thể dùng để giải thích tương tác, vì mọi vật có khối lượng đều tạo trường hấp dẫn trong không gian (Hiểu biết bền vững 2.B). Về mặt toán học, chúng ta dùng định luật vạn vật hấp dẫn của Newton để đưa ra mô hình cho tương tác hấp dẫn giữa hai vật có khối lượng (Kiến thức thiết yếu 2.B.2). Chúng ta sẽ khám phá rằng mô hình này mô tả tương tác của một vật có khối lượng với một vật khác có khối lượng (Kiến thức thiết yếu 3.C.1), và cũng rằng lực hấp dẫn là lực tầm xa (Hiểu biết bền vững 3.C).</p><p id="fs-id1468857a">Các khái niệm trong chương này hỗ trợ:</p><p id="fs-id1468857">Ý tưởng lớn 1 Vật và hệ tính chất khối lượng và điện tích. Hệ cấu trúc trong.</p><p id="fs-id1959259">Hiểu biết bền vững 1.C Vật và hệ có tính chất khối lượng quán tính và khối lượng hấp dẫn được kiểm chứng bằng thực nghiệm là như nhau và thỏa mãn các nguyên lý bảo toàn.</p><p id="fs-id1723344">Kiến thức thiết yếu 1.C.2 Khối lượng hấp dẫn là tính chất của một vật hoặc một hệ quyết định cường độ tương tác hấp dẫn với các vật, hệ khác hoặc trường hấp dẫn.</p><p id="fs-id1479250">Kiến thức thiết yếu 1.C.3 Vật và hệ có tính chất khối lượng quán tính và khối lượng hấp dẫn được kiểm chứng bằng thực nghiệm là như nhau và thỏa mãn các nguyên lý bảo toàn.</p><p id="fs-id2003640">Ý tưởng lớn 2 Trường tồn tại không gian có thể dùng giải thích tương tác.</p><p id="fs-id1561062">Hiểu biết bền vững 2.B Trường hấp dẫn gây vật khối lượng.</p><p id="fs-id2177626">Kiến thức thiết yếu 2.B.2. Trường hấp dẫn do một vật đối xứng cầu có khối lượng gây ra là trường hướng tâm và, ở ngoài vật, biến thiên theo nghịch đảo bình phương khoảng cách hướng tâm từ tâm vật đó.</p><p id="fs-id1301033">Ý tưởng lớn 3 Tương tác vật vật khác có thể mô tả lực.</p><p id="fs-id1594852">Hiểu biết bền vững 3.A Mọi lực chia sẻ đặc tính chung định xét người quan sát hệ quy chiếu quán tính.</p><p id="fs-id1803487">Kiến thức thiết yếu 3.A.1. Người quan sát trong một hệ quy chiếu cụ thể có thể mô tả chuyển động của một vật bằng các đại lượng như vị trí, độ dịch chuyển, quãng đường, vận tốc, tốc độ và gia tốc.</p><p id="fs-id1534097">Kiến thức thiết yếu 3.A.3. Lực tác dụng lên một vật luôn do tương tác của vật đó với một vật khác.</p><p id="fs-id1994600">Hiểu biết bền vững 3.B Cổ điển, gia tốc vật tương tác vật khác có thể dự đoán dùng a= ∑ F/m a= ∑ F/m .</p><p id="fs-id1355798">Kiến thức thiết yếu 3.B.1 Nếu vật quan tâm tương tác số vật khác, hợp lực tổng vectơ lực riêng.</p><p id="fs-id1680661">Kiến thức thiết yếu 3.B.2 Sơ đồ lực của vật tự do là công cụ hữu ích để hình dung các lực tác dụng lên một vật duy nhất và viết các phương trình biểu diễn một tình huống vật lý.</p><p id="fs-id1477775">Hiểu biết bền vững 3.C Mức vĩ mô, lực phân loại lực tầm xa (tác dụng xa) hoặc lực tiếp xúc.</p><p id="fs-id1478552">Kiến thức thiết yếu 3.C.1. Lực hấp dẫn mô tả tương tác của một vật có khối lượng với một vật khác có khối lượng.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_44216d83-fe7e-461d-a5f4-9f3e2ffa284b"><h2 id="page_44216d83-fe7e-461d-a5f4-9f3e2ffa284b_titlecreatedbycookbook">6.1 Góc quay và vận tốc góc</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Định nghĩa độ dài cung, góc quay, bán kính cong và vận tốc góc.</li>
+<li>Tính vận tốc góc của chuyển động quay bánh xe ô tô.</li>
+</ul>
+  </section>
+    
+    <p id="import-auto-id1571938">Trong Động học, chúng ta đã nghiên cứu chuyển động dọc theo một đường thẳng và giới thiệu các khái niệm như độ dời, vận tốc và gia tốc. Động học hai chiều xử lý chuyển động trong hai chiều. Chuyển động ném là một trường hợp đặc biệt của động học hai chiều trong đó vật được ném vào không khí, trong khi chịu lực hấp dẫn, và hạ cánh cách một khoảng. Trong chương này, chúng ta xem xét các tình huống trong đó vật không hạ cánh mà chuyển động theo một đường cong. Chúng ta bắt đầu nghiên cứu chuyển động tròn đều bằng cách định nghĩa hai đại lượng góc cần để mô tả chuyển động quay.</p><section id="fs-id1488693"><h3>Góc quay</h3><p id="import-auto-id1917384">Khi các vật quay quanh một trục nào đó — ví dụ, khi đĩa CD (đĩa compact) trong Hình 6.2 quay quanh tâm của nó — mỗi điểm trong vật đi theo một cung tròn. Xem xét một đường từ tâm của đĩa CD đến cạnh của nó. Mỗi hố được sử dụng để ghi âm dọc theo đường này di chuyển qua cùng một góc trong cùng một lượng thời gian. Góc quay là lượng quay và tương tự với khoảng cách tuyến tính. Chúng ta định nghĩa góc quay ΔθΔθ là tỉ số của độ dài cung với bán kính cong:</p><div id="eip-211"><math><semantics><mrow><mrow><mrow><mrow><mtext>Δ</mtext><mi>θ</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>s</mi></mrow><mi>r</mi></mfrac></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mtext>Δ</mtext><mi>θ</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>s</mi></mrow><mi>r</mi></mfrac></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.1</span>
+</div>
+</div><div id="import-auto-id3402904"><figure><span id="import-auto-id3246430">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4bf1c18602c765189348b8e90ab8f780d6d2f128" alt="Hình cho thấy mặt sau của một đĩa compact. Có một phần bị trầy xước ở phía trên bên phải của đĩa C D, khoảng một phần năm kích thước của toàn bộ diện tích, với các điểm tròn bên trong rõ ràng. Hai đoạn đường được vẽ bao quanh diện tích bị trầy xước từ biên của đĩa C D đến phần nhựa giữa. Một mũi tên cong được vẽ giữa hai đoạn đường gần phần giữa này và góc delta theta được viết bên cạnh nó." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+      <figcaption>Hình 6.2 Mọi điểm trên một đĩa CD di chuyển theo các cung tròn. Các hố dọc theo một đường từ tâm đến cạnh đều di chuyển qua cùng một góc ΔθΔθ trong một thời gian ΔtΔt.</figcaption></figure></div>
+
+    <div id="import-auto-id3418263"><figure><span id="import-auto-id2601460">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fe64292de40cb167becd9db917e61329c5522eaa" alt="Một vòng tròn bán kính r và tâm O được trình bày. Một bán kính O-A của vòng tròn được quay qua góc delta theta quanh tâm O để kết thúc là bán kính O-B. Độ dài cung A-B được đánh dấu là delta s." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.3 Bán kính của một vòng tròn được quay qua một góc ΔθΔθ. Độ dài cung ΔsΔs được mô tả trên chu vi.</figcaption></figure></div><p id="import-auto-id3025908">Độ dài cungΔsΔs là khoảng cách di chuyển dọc theo một đường tròn như trình bày trong Hình 6.3 Lưu ý rằng rr là bán kính cong của đường tròn.</p><p id="import-auto-id1471752">Chúng ta biết rằng đối với một vòng quay hoàn chỉnh, độ dài cung là chu vi của một vòng tròn bán kính rr. Chu vi của một vòng tròn là 2πr2πr. Vì vậy đối với một vòng quay hoàn chỉnh góc quay là</p>
+
+    <div id="eip-191"><math><semantics><mrow><mrow><mrow><mrow><mrow><mtext>Δ</mtext><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>2π</mn><mi>r</mi></mrow><mi>r</mi></mfrac></mrow><mo>=</mo><mn>2π</mn></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mtext>Δ</mtext><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>2π</mn><mi>r</mi></mrow><mi>r</mi></mfrac></mrow><mo>=</mo><mn>2π</mn></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.2</span>
+</div>
+</div><p id="import-auto-id1842986">Kết quả này là cơ sở để định nghĩa các đơn vị được sử dụng để đo góc quay, ΔθΔθ là radian (rad), được định nghĩa sao cho</p><div id="eip-135"><math><semantics><mrow><mrow><mrow><mrow><mn>2π</mn><mrow><mspace/><mtext>rad </mtext><mo>=</mo><mtext> 1 revolution.</mtext></mrow></mrow></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mn>2π</mn><mrow><mspace/><mtext>rad </mtext><mo>=</mo><mtext> 1 revolution.</mtext></mrow></mrow></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.3</span>
+</div>
+</div><p id="eip-425">Một so sánh của một số góc hữu ích được biểu diễn cả bằng độ và radian được trình bày trong Bảng 6.1.</p><div id="import-auto-id2588905"><table><thead>
+
+<tr>
+            <th>Số đo độ</th>
+            <th>Số đo radian</th>
+          </tr></thead><tbody><tr>
+            <td>30º 30º</td>
+            <td>π 6 π 6</td>
+          </tr><tr>
+            <td>60º 60º</td>
+            <td>π 3 π 3</td>
+          </tr><tr>
+            <td>90º 90º</td>
+            <td>π 2 π 2</td>
+          </tr><tr>
+            <td>120º 120º</td>
+            <td>2π 3 2π 3</td>
+          </tr><tr>
+            <td>135º 135º</td>
+            <td>3π 4 3π 4</td>
+          </tr><tr>
+            <td>180º 180º</td>
+            <td>π π</td>
+          </tr></tbody></table><div>
+  <span>Bảng </span>
+  <span>6.1</span>
+  <span> </span>
+<span>Comparison of Angular Units</span>
+
+  <span> </span>
+</div>
+</div><div id="import-auto-id2442865"><figure><span id="import-auto-id3356541">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/52b7144af9ee930c980bcfdd16d3223d7821af7c" alt="Một vòng tròn được trình bày. Hai bán kính của vòng tròn, nghiêng ở một góc nhọn delta theta, được trình bày. Trên một trong các bán kính, hai điểm, một và hai được đánh dấu. Điểm một bên trong vòng tròn qua đó một cung giữa hai bán kính được trình bày. Điểm hai trên chu vi của vòng tròn. Hai độ dài cung là delta s một và delta s hai tương ứng cho hai điểm." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.4 Các điểm 1 và 2 quay qua cùng một góc (ΔθΔθ), nhưng điểm 2 di chuyển qua một độ dài cung ΔsΔs lớn hơn vì nó ở khoảng cách lớn hơn từ tâm quay (r)(r).</figcaption></figure></div><p id="import-auto-id1930108">Nếu Δθ=2πΔθ=2π rad, thì đĩa CD đã thực hiện một vòng quay hoàn chỉnh, và mọi điểm trên đĩa CD trở lại vị trí ban đầu của nó. Vì có 360º360º trong một vòng tròn hoặc một vòng quay, mối quan hệ giữa radian và độ vì vậy là</p><div id="eip-808"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mn>2</mn>
+                  <mi>π</mi>
+<mspace/>
+                  <mrow>
+                    <mtext>rad</mtext>
+                    <mo>=</mo>
+
+                      <mtext>360º</mtext>
+
+                  </mrow>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mn>2</mn>
+                  <mi>π</mi>
+<mspace/>
+                  <mrow>
+                    <mtext>rad</mtext>
+                    <mo>=</mo>
+
+                      <mtext>360º</mtext>
+
+                  </mrow>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.4</span>
+</div>
+</div><p id="import-auto-id2052087">vì vậy</p><div id="eip-873"><math><semantics><mrow><mrow><mrow><mrow><mn>1</mn><mrow><mrow><mspace/><mtext>rad</mtext><mo>=</mo><mfrac><mtext>360º</mtext><mn>2π</mn></mfrac></mrow><mo>≈</mo><mtext>57.</mtext></mrow><mn>3º</mn></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mn>1</mn><mrow><mrow><mspace/><mtext>rad</mtext><mo>=</mo><mfrac><mtext>360º</mtext><mn>2π</mn></mfrac></mrow><mo>≈</mo><mtext>57.</mtext></mrow><mn>3º</mn></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.5</span>
+</div>
+</div></section><section id="fs-id3104613"><h3>Vận tốc góc</h3>
+    <p id="import-auto-id2681279">Một vật đang quay nhanh như thế nào? Chúng ta định nghĩa vận tốc góc ωω là tốc độ thay đổi của một góc. Bằng ký hiệu, điều này là</p>
+
+    <div id="eip-759"><math><semantics><mrow><mrow><mrow><mrow><mi>ω</mi><mo>=</mo>
+
+<mfrac>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>θ</mi>
+  </mrow>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>t</mi>
+  </mrow>
+</mfrac>
+
+</mrow></mrow><mtext>,</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>ω</mi><mo>=</mo>
+
+<mfrac>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>θ</mi>
+  </mrow>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>t</mi>
+  </mrow>
+</mfrac>
+
+</mrow></mrow><mtext>,</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.6</span>
+</div>
+</div><p id="import-auto-id2604506">trong đó một sự quay góc ΔθΔθ diễn ra trong một thời gian ΔtΔt. Góc quay càng lớn trong một lượng thời gian nhất định, vận tốc góc càng lớn. Các đơn vị cho vận tốc góc là radian trên giây (rad/s).</p><p id="import-auto-id2621168">Vận tốc góc ωω tương tự với vận tốc tuyến tính vv. Để có mối quan hệ chính xác giữa vận tốc góc và tuyến tính, chúng ta lại xem xét một hố trên đĩa CD đang quay. Hố này di chuyển một độ dài cung ΔsΔs trong một thời gian ΔtΔt, và vì vậy nó có một vận tốc tuyến tính</p><div id="eip-400"><math><semantics><mrow><mrow><mrow><mrow><mi>v</mi><mo>=</mo>
+
+<mfrac>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>s</mi>
+  </mrow>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>t</mi>
+  </mrow>
+</mfrac>
+
+</mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>v</mi><mo>=</mo>
+
+<mfrac>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>s</mi>
+  </mrow>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>t</mi>
+  </mrow>
+</mfrac>
+
+</mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math>
+<div>
+  <span>6.7</span>
+</div>
+</div><p id="import-auto-id1840944">Từ Δθ=ΔsrΔθ=Δsr chúng ta thấy rằng Δs= r Δ θ Δs= r Δ θ . Thay thế điều này vào biểu thức cho vv cho</p><div id="eip-637"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>v</mi><mo>=</mo>
+
+<mfrac>
+  <mrow>
+    <mi>r</mi>
+    <mtext>Δ</mtext>
+    <mi>θ</mi>
+  </mrow>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>t</mi>
+  </mrow>
+</mfrac>
+
+</mrow><mo>=</mo><mi>rω</mi></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>v</mi><mo>=</mo>
+
+<mfrac>
+  <mrow>
+    <mi>r</mi>
+    <mtext>Δ</mtext>
+    <mi>θ</mi>
+  </mrow>
+  <mrow>
+    <mtext>Δ</mtext>
+    <mi>t</mi>
+  </mrow>
+</mfrac>
+
+</mrow><mo>=</mo><mi>rω</mi></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math>
+
+<div>
+  <span>6.8</span>
+</div>
+</div><p id="import-auto-id1549179">Chúng ta viết mối quan hệ này theo hai cách khác nhau và thu được hai hiểu biết khác nhau:</p>
+
+    <div id="eip-639"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>v</mi><mo>=</mo><mi>rω</mi></mrow><mi/><mtext> or </mtext><mrow><mi>ω</mi><mo>=</mo><mfrac><mi>v</mi><mi>r</mi></mfrac></mrow></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>v</mi><mo>=</mo><mi>rω</mi></mrow><mi/><mtext> or </mtext><mrow><mi>ω</mi><mo>=</mo><mfrac><mi>v</mi><mi>r</mi></mfrac></mrow></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.9</span>
+</div>
+</div><p id="import-auto-id2680923">Mối quan hệ đầu tiên trong v=rω or ω=vrv=rω or ω=vr nêu rằng vận tốc tuyến tính vv tỉ lệ với khoảng cách từ tâm quay, vì vậy, nó lớn nhất đối với một điểm trên vành (rr lớn nhất), như bạn có thể dự đoán. Chúng ta cũng có thể gọi tốc độ tuyến tính vv này của một điểm trên vành là tốc độ tiếp tuyến. Mối quan hệ thứ hai trong v=rω or ω=vrv=rω or ω=vr có thể được minh họa bằng cách xem xét lốp của một ô tô đang chuyển động. Lưu ý rằng tốc độ của một điểm trên vành lốp giống như tốc độ vv của ô tô. Xem Hình 6.5. Vì vậy ô tô di chuyển càng nhanh, lốp quay càng nhanh — vv lớn có nghĩa là ωω lớn, vì v=rωv=rω. Tương tự, một lốp bán kính lớn hơn quay với cùng vận tốc góc (ωω) sẽ tạo ra một tốc độ tuyến tính (vv) lớn hơn cho ô tô.</p>
+
+    <div id="import-auto-id2931190"><figure><span id="import-auto-id1449564">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/131983d99261e01e6599bd8b93b002fcaa80eb21" alt="Hình đã cho cho thấy bánh trước của một ô tô. Bán kính của bánh xe ô tô, r, được trình bày như một mũi tên và vận tốc tuyến tính, v, được trình bày với một mũi tên ngang màu xanh lá chỉ về phía phải. Vận tốc góc, omega, được trình bày với một mũi tên cong theo chiều kim đồng hồ trên bánh xe." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.5 Một ô tô chuyển động với vận tốc vv sang phải có một lốp quay với vận tốc góc ωω.Tốc độ của mặt lốp so với trục là vv, giống như nếu ô tô được nâng lên. Vì vậy ô tô di chuyển về phía trước với vận tốc tuyến tính v=rωv=rω, trong đó rr là bán kính lốp. Một vận tốc góc lớn hơn cho lốp có nghĩa là một vận tốc lớn hơn cho ô tô.</figcaption></figure></div><div id="fs-id2589253"><header><h3>Ví dụ 6.1</h3></header><section>
+<div><h4>Lốp ô tô quay nhanh như thế nào?</h4>
+    <p id="import-auto-id3402720">Tính vận tốc góc của một lốp ô tô bán kính 0.300 m khi ô tô di chuyển ở 15.0m/s15.0m/s (khoảng 54km/h54km/h). Xem Hình 6.5.</p><p id="import-auto-id2968606"/><h4>Chiến lược</h4>
+        <p id="fs-id1374481">Vì tốc độ tuyến tính của vành lốp giống như tốc độ của ô tô, chúng ta có v = 15.0 m/s . v = 15.0 m/s . Bán kính của lốp được cho là r = 0.300 m . r = 0.300 m . Biết vv và rr, chúng ta có thể sử dụng mối quan hệ thứ hai trong v=rω, ω=vrv=rω, ω=vr để tính vận tốc góc.</p><p id="import-auto-id2949936"/><h4>Lời giải</h4>
+    
+
+    <p id="eip-105">Để tính vận tốc góc, chúng ta sẽ sử dụng mối quan hệ sau:</p><div id="eip-97"><math><semantics><mrow><mrow><mrow><mrow><mi>ω</mi><mo>=</mo><mfrac><mi>v</mi><mi>r</mi></mfrac></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>ω</mi><mo>=</mo><mfrac><mi>v</mi><mi>r</mi></mfrac></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.10</span>
+</div>
+</div><p id="import-auto-id3199878">Thay thế các giá trị đã biết,</p>
+
+    <div id="eip-451"><math><semantics><mrow><mrow><mrow><mrow><mrow><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mtext>15</mtext><mtext>.</mtext><mn>0</mn><mspace/><mtext>m/s</mtext></mrow><mrow><mn>0</mn><mtext>.</mtext><mtext>300</mtext><mspace/><mtext>m</mtext></mrow></mfrac></mrow><mo>=</mo><mtext>50</mtext></mrow><mtext>.</mtext><mn>0</mn><mspace/><mtext>rad/s.</mtext></mrow></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mtext>15</mtext><mtext>.</mtext><mn>0</mn><mspace/><mtext>m/s</mtext></mrow><mrow><mn>0</mn><mtext>.</mtext><mtext>300</mtext><mspace/><mtext>m</mtext></mrow></mfrac></mrow><mo>=</mo><mtext>50</mtext></mrow><mtext>.</mtext><mn>0</mn><mspace/><mtext>rad/s.</mtext></mrow></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.11</span>
+</div>
+</div><p id="import-auto-id1889900"/><h4>Thảo luận</h4>
+    
+    <p id="import-auto-id956895">Khi chúng ta triệt tiêu các đơn vị trong phép tính trên, chúng ta được 50.0/s. Nhưng vận tốc góc phải có đơn vị rad/s. Vì radian thực ra không có đơn vị (radian được định nghĩa là một tỉ số khoảng cách), chúng ta có thể đơn giản chèn chúng vào đáp án cho vận tốc góc. Cũng lưu ý rằng nếu một máy xúc đất với lốp lớn hơn nhiều, chẳng hạn 1.20 m bán kính, đang chuyển động với cùng tốc độ 15.0 m/s, lốp của nó sẽ quay chậm hơn. Chúng sẽ có một vận tốc góc</p><div id="eip-971"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>ω</mi><mo>=</mo><mo>(</mo></mrow><mtext>15</mtext><mtext>.</mtext><mn>0</mn><mspace/><mtext>m/s</mtext><mrow><mo>)</mo><mo>/</mo><mo>(</mo></mrow><mn>1</mn><mtext>.</mtext><mtext>20</mtext><mspace/><mtext>m</mtext><mrow><mo>)</mo><mo>=</mo><mtext>12</mtext></mrow><mtext>.</mtext><mn>5</mn><mspace/><mtext>rad/s.</mtext></mrow></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>ω</mi><mo>=</mo><mo>(</mo></mrow><mtext>15</mtext><mtext>.</mtext><mn>0</mn><mspace/><mtext>m/s</mtext><mrow><mo>)</mo><mo>/</mo><mo>(</mo></mrow><mn>1</mn><mtext>.</mtext><mtext>20</mtext><mspace/><mtext>m</mtext><mrow><mo>)</mo><mo>=</mo><mtext>12</mtext></mrow><mtext>.</mtext><mn>5</mn><mspace/><mtext>rad/s.</mtext></mrow></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.12</span>
+</div>
+</div></div></section></div>
+    <p id="import-auto-id2415283">Cả ωω và vv đều có hướng (do đó chúng là vận tốc góc và tuyến tính, tương ứng). Vận tốc góc chỉ có hai hướng so với trục quay — nó hoặc theo chiều kim đồng hồ hoặc ngược chiều kim đồng hồ. Vận tốc tuyến tính tiếp tuyến với đường đi, như minh họa trong Hình 6.6.</p>
+    <div id="fs-id2584087"><header><h3>Thí nghiệm tại nhà</h3></header><section>
+<div>
+
+    <p id="import-auto-id1986367">Buộc một vật vào đầu một sợi dây và vung nó quanh trong một vòng tròn ngang trên đầu bạn (vung ở cổ tay). Duy trì tốc độ đều khi vật vung và đo vận tốc góc của chuyển động. Tốc độ gần đúng của vật là gì? Xác định một điểm gần tay bạn và thực hiện các phép đo thích hợp để tính tốc độ tuyến tính tại điểm này. Xác định các chuyển động tròn khác và đo vận tốc góc của chúng.</p>
+    </div></section></div><div id="import-auto-id1452850"><figure><span id="import-auto-id2604789">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/398aa584cabfd862d4d4246d2b4887bef071257a" alt="Hình đã cho cho thấy hình ảnh trên của một đĩa than kiểu cũ. Hai đoạn đường vuông góc được vẽ qua tâm của đĩa tròn, một thẳng đứng lên và một ngang sang phía phải. Hai con ruồi được trình bày tại các điểm cuối của các đường dọc gần biên của đĩa. Hai mũi tên cũng được vẽ vuông góc về phía phải qua các điểm cuối của các đường dọc này mô tả vận tốc tuyến tính. Một mũi tên cong cũng được vẽ tại phần tròn tâm của đĩa trình bày vận tốc góc." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.6 Khi một vật chuyển động trong một vòng tròn, ở đây một con ruồi trên cạnh của một đĩa than kiểu cũ, vận tốc tức thời của nó luôn tiếp tuyến với vòng tròn. Hướng của vận tốc góc là theo chiều kim đồng hồ trong trường hợp này.</figcaption></figure></div></section>
+     
+     <div id="eip-270"><header><h3>Vòng quay bọ rùa</h3></header><section>
+<div>
+
+ <p id="eip-id1169738118030">Tham gia cùng bọ rùa trong một cuộc khám phá chuyển động quay. Quay vòng quay ngựa gỗ để thay đổi góc của nó, hoặc chọn một vận tốc góc hoặc gia tốc góc không đổi. Khám phá chuyển động tròn liên quan như thế nào đến vị trí x,y, vận tốc và gia tốc của bọ bằng cách sử dụng vectơ hoặc đồ thị.</p>
+ <p id="para-00002">Nhấp để xem nội dung.</p>
+ </div></section></div>
+
+
+
+
+    
+    
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_96c50bd3-3f5f-42f6-8812-f3494e0f0888"><h2 id="page_96c50bd3-3f5f-42f6-8812-f3494e0f0888_titlecreatedbycookbook">6.2 Gia tốc hướng tâm</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Thiết lập biểu thức cho gia tốc hướng tâm.</li>
+<li>Giải thích máy ly tâm.</li>
+</ul>
+  </section>
+    
+    <p id="import-auto-id3008127">Chúng ta biết từ động học rằng gia tốc là một thay đổi trong vận tốc, hoặc trong độ lớn của nó hoặc trong hướng của nó, hoặc cả hai. Trong chuyển động tròn đều, hướng của vận tốc thay đổi liên tục, vì vậy luôn có một gia tốc liên quan, mặc dù độ lớn của vận tốc có thể không đổi. Bạn tự trải nghiệm gia tốc này khi bạn rẽ một góc trong ô tô của mình. (Nếu bạn giữ vô lăng ổn định trong một khúc rẽ và di chuyển với tốc độ không đổi, bạn đang trong chuyển động tròn đều.) Điều bạn nhận thấy là một gia tốc ngang vì bạn và ô tô đang thay đổi hướng. Đường cong càng sắc và tốc độ của bạn càng lớn, gia tốc này sẽ càng rõ ràng. Trong mục này chúng ta xem xét hướng và độ lớn của gia tốc đó.</p><p id="import-auto-id2422195">Hình 6.7 cho thấy một vật chuyển động theo một đường tròn với tốc độ không đổi. Hướng của vận tốc tức thời được trình bày tại hai điểm dọc theo đường đi. Gia tốc theo hướng của thay đổi vận tốc, chỉ trực tiếp về phía tâm quay (tâm của đường tròn). Việc chỉ này được trình bày bằng sơ đồ vectơ trong hình. Chúng ta gọi gia tốc của một vật chuyển động trong chuyển động tròn đều (phát sinh từ một lực ngoài tổng hợp) là gia tốc hướng tâm(acac); hướng tâm có nghĩa là "về phía tâm" hoặc "tìm tâm."</p><div id="import-auto-id1561888"><figure><span id="import-auto-id2595332">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/11e58ada3ac9ddc55f67ebca76ad3f26a96643fb" alt="Hình đã cho cho thấy một vòng tròn, với một tam giác có các đỉnh A B C tạo từ tâm đến biên. A tại tâm và các điểm B và C tại đường tròn. Các đường A B và A C đóng vai trò bán kính và B C là một dây. Delta theta được trình bày bên trong tam giác, và độ dài cung delta s và độ dài dây delta r cũng được cho. Tại điểm B, vận tốc của vật được trình bày là v một và tại điểm C, vận tốc của vật được trình bày là v hai. Dọc theo vòng tròn một phương trình được trình bày là delta v bằng v dưới 2 trừ v dưới 1." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.7 Các hướng của vận tốc của một vật tại hai điểm khác nhau được trình bày, và thay đổi vận tốc ΔvΔv được thấy chỉ trực tiếp về phía tâm cong. (Xem hình nhỏ.) Vì ac=Δv/Δtac=Δv/Δt, gia tốc cũng về phía tâm; acac được gọi là gia tốc hướng tâm. (Vì ΔθΔθ rất nhỏ, độ dài cung ΔsΔs bằng độ dài dây ΔrΔr đối với các chênh lệch thời gian nhỏ.)</figcaption></figure></div><p id="import-auto-id723408">Hướng của gia tốc hướng tâm về phía tâm cong, nhưng độ lớn của nó là gì? Lưu ý rằng tam giác được hình thành bởi các vectơ vận tốc và tam giác được hình thành bởi các bán kính rr và ΔsΔs là đồng dạng. Cả hai tam giác ABC và PQR đều là tam giác cân (hai cạnh bằng nhau). Hai cạnh bằng nhau của tam giác vectơ vận tốc là các tốc độ v1=v2=vv1=v2=v. Sử dụng các tính chất của hai tam giác đồng dạng, chúng ta được</p><div id="eip-829"><math><semantics><mrow><mrow><mrow><mrow><mfrac><mrow><mtext>Δ</mtext><mi>v</mi></mrow><mi>v</mi></mfrac><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>s</mi></mrow><mi>r</mi></mfrac></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mfrac><mrow><mtext>Δ</mtext><mi>v</mi></mrow><mi>v</mi></mfrac><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>s</mi></mrow><mi>r</mi></mfrac></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.13</span>
+</div>
+</div><p id="import-auto-id2588045">Gia tốc là Δv/ΔtΔv/Δt, và vì vậy chúng ta đầu tiên giải biểu thức này cho ΔvΔv:</p><div id="eip-0"><math><semantics><mrow><mrow><mrow><mrow><mrow><mtext>Δ</mtext><mi>v</mi><mo>=</mo><mfrac><mi>v</mi><mi>r</mi></mfrac></mrow><mtext>Δ</mtext><mi>s</mi></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mtext>Δ</mtext><mi>v</mi><mo>=</mo><mfrac><mi>v</mi><mi>r</mi></mfrac></mrow><mtext>Δ</mtext><mi>s</mi></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.14</span>
+</div>
+</div><p id="import-auto-id2398724">Sau đó chúng ta chia điều này cho ΔtΔt, cho</p><div id="eip-593"><math><semantics><mrow><mrow><mrow><mrow><mfrac><mrow><mtext>Δ</mtext><mi>v</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mrow><mfrac><mi>v</mi><mi>r</mi></mfrac><mo>×</mo><mfrac><mrow><mtext>Δ</mtext><mi>s</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac></mrow></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mfrac><mrow><mtext>Δ</mtext><mi>v</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mrow><mfrac><mi>v</mi><mi>r</mi></mfrac><mo>×</mo><mfrac><mrow><mtext>Δ</mtext><mi>s</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac></mrow></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.15</span>
+</div>
+</div><p id="import-auto-id3489731">Cuối cùng, lưu ý rằng Δv/Δt=acΔv/Δt=ac và Δs/Δt=vΔs/Δt=v, tốc độ tuyến tính hoặc tiếp tuyến, chúng ta thấy rằng độ lớn của gia tốc hướng tâm là</p><div id="eip-684"><math><semantics><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow></mrow><mtext>,</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow></mrow><mtext>,</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.16</span>
+</div>
+</div><p id="import-auto-id2429569">điều này là gia tốc của một vật trong một vòng tròn bán kính rr ở tốc độ vv. Vì vậy, gia tốc hướng tâm lớn hơn ở tốc độ cao và trong các đường cong sắc (bán kính nhỏ hơn), như bạn đã nhận thấy khi lái ô tô. Nhưng hơi đáng ngạc nhiên rằng acac tỉ lệ với bình phương tốc độ, hàm ý, ví dụ, khó gấp bốn lần để đi qua một đường cong ở 100 km/h so với ở 50 km/h. Một góc sắc có bán kính nhỏ, vì vậy acac lớn hơn đối với các khúc rẽ chặt hơn, như bạn có lẽ đã nhận thấy.</p><p id="import-auto-id1425762">Cũng hữu ích để biểu diễn acac theo vận tốc góc. Thay thế v=rωv=rω vào biểu thức trên, chúng ta thấy ac=rω2/r=rω2ac=rω2/r=rω2. Chúng ta có thể biểu diễn độ lớn của gia tốc hướng tâm bằng một trong hai phương trình:</p><div id="eip-740"><math><semantics><mrow><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow><mi/><mi>; </mi><mrow><mspace/><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><msup><mi>rω</mi><mrow><mn>2</mn></mrow></msup></mrow></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow><mi/><mi>; </mi><mrow><mspace/><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><msup><mi>rω</mi><mrow><mn>2</mn></mrow></msup></mrow></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.17</span>
+</div>
+</div><p id="import-auto-id3089950">Nhớ lại rằng hướng của acac về phía tâm. Bạn có thể sử dụng bất kỳ biểu thức nào thuận tiện hơn, như minh họa trong các ví dụ dưới đây.</p><p id="import-auto-id2441429">Một máy ly tâm (xem Hình 6.8b) là một thiết bị quay được sử dụng để tách các mẫu có mật độ khác nhau. Gia tốc hướng tâm cao làm giảm đáng kể thời gian cần để sự tách xảy ra, và làm cho sự tách khả thi với các mẫu nhỏ. Máy ly tâm được sử dụng trong nhiều ứng dụng trong khoa học và y học, bao gồm tách các huyền phù tế bào đơn như vi khuẩn, vi rút và tế bào máu khỏi một môi trường lỏng và tách các đại phân tử, chẳng hạn ADN và protein, khỏi một dung dịch. Máy ly tâm thường được đánh giá theo gia tốc hướng tâm của chúng so với gia tốc do trọng lực (g)(g); gia tốc hướng tâm tối đa vài trăm nghìn g g là khả thi trong chân không. Máy ly tâm người, máy ly tâm cực kỳ lớn, đã được sử dụng để kiểm tra khả năng chịu đựng của các nhà du hành vũ trụ đối với các tác động của gia tốc lớn hơn trọng lực Trái Đất.</p><div id="fs-id3386265"><header><h3>Ví dụ 6.2</h3></header><section>
+<div><h4>Gia tốc hướng tâm của một ô tô quanh một đường cong so sánh như thế nào với gia tốc do trọng lực?</h4>
+    <p id="import-auto-id3086245">Độ lớn của gia tốc hướng tâm của một ô tô đi theo một đường cong bán kính 500 m ở tốc độ 25.0 m/s (khoảng 90 km/h) là gì? So sánh gia tốc với gia tốc do trọng lực cho đường cong khá nhẹ này được đi ở tốc độ đường cao tốc. Xem Hình 6.8(a).</p><p id="import-auto-id3079956"/><h4>Chiến lược</h4>
+    
+    <p id="import-auto-id3358891">Vì vv và rr được cho, biểu thức đầu tiên trong ac=v2r; ac=rω2ac=v2r; ac=rω2 là thuận tiện nhất để sử dụng.</p><p id="import-auto-id1447129"/><h4>Lời giải</h4>
+    
+    <p id="import-auto-id2057486">Nhập các giá trị đã cho của v=25.0m/sv=25.0m/s và r=500 mr=500 m vào biểu thức đầu tiên cho acac cho</p><div id="eip-122"><math><semantics><mrow><mrow><mrow><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow><mo>=</mo><mfrac><mrow><mo>(</mo><mtext>25</mtext><mtext>.</mtext><mn>0</mn><mspace/><mtext>m/s</mtext><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow><mtext>500 m</mtext></mfrac></mrow><mo>=</mo><mn>1</mn></mrow><mtext>.</mtext><mtext>25</mtext><mspace/><msup><mtext>m/s</mtext><mrow><mn>2</mn></mrow></msup></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow><mo>=</mo><mfrac><mrow><mo>(</mo><mtext>25</mtext><mtext>.</mtext><mn>0</mn><mspace/><mtext>m/s</mtext><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow><mtext>500 m</mtext></mfrac></mrow><mo>=</mo><mn>1</mn></mrow><mtext>.</mtext><mtext>25</mtext><mspace/><msup><mtext>m/s</mtext><mrow><mn>2</mn></mrow></msup></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.18</span>
+</div>
+</div><p id="import-auto-id1816308"/><h4>Thảo luận</h4>
+    
+    <p id="import-auto-id1425882">Để so sánh điều này với gia tốc do trọng lực (g=9.80m/s2)(g=9.80m/s2), chúng ta lấy tỉ số ac/g=1.25m/s2/9.80m/s2=0.128ac/g=1.25m/s2/9.80m/s2=0.128. Vì vậy, ac=0.128 gac=0.128 g và đáng chú ý đặc biệt nếu bạn không đeo dây an toàn.</p></div></section></div>
+
+    
+
+    <div id="import-auto-id3033074"><figure><span id="import-auto-id1248074">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/29d20960146674de13cffa8ad4a2f6cadadd7227" alt="Trong hình a, một ô tô được trình bày từ trên đang chạy trên một con đường tròn quanh một đường tròn. Tâm của công viên được gọi là tâm của vòng tròn này và khoảng cách từ điểm này đến ô tô được lấy là bán kính r. Vận tốc tuyến tính được trình bày theo hướng vuông góc về phía trước của ô tô, được trình bày là v gia tốc hướng tâm được trình bày với một mũi tên chỉ về phía tâm quay. Trong hình b, một máy ly tâm được trình bày một vật có khối lượng m đang quay trong nó với tốc độ không đổi. Vật ở khoảng cách bằng bán kính, r, của máy ly tâm. Gia tốc hướng tâm được trình bày về phía tâm quay, và vận tốc, v được trình bày vuông góc với vật theo hướng chiều kim đồng hồ." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+      <figcaption>Hình 6.8 (a) Ô tô đi theo một đường tròn với tốc độ không đổi được gia tốc vuông góc với vận tốc của nó, như trình bày. Độ lớn của gia tốc hướng tâm này được tìm trong Ví dụ 6.2. (b) Một hạt có khối lượng trong một máy ly tâm đang quay với vận tốc góc không đổi . Nó phải được gia tốc vuông góc với vận tốc của nó hoặc nó sẽ tiếp tục theo một đường thẳng. Độ lớn của gia tốc cần thiết được tìm trong Ví dụ 6.3.</figcaption></figure></div>
+       
+       <div id="fs-id2598952"><header><h3>Ví dụ 6.3</h3></header><section>
+<div><h4>Gia tốc hướng tâm trong một máy siêu ly tâm lớn như thế nào?</h4>
+    <p id="import-auto-id1410313">Tính gia tốc hướng tâm của một điểm cách trục của một máy siêu ly tâm quay ở 7.5 × 10 4 rev/min. 7.5 × 10 4 rev/min. 7.50 cm. Xác định tỉ số của gia tốc này với gia tốc do trọng lực. Xem Hình 6.8(b).</p><p id="import-auto-id3105981"/><h4>Chiến lược</h4>
+    
+    <p id="import-auto-id3385601">Thuật ngữ rev/min là viết tắt của vòng quay trên phút. Bằng cách chuyển đổi điều này thành radian trên giây, chúng ta được vận tốc góc ωω. Vì rr được cho, chúng ta có thể sử dụng biểu thức thứ hai trong phương trình a c = v 2 r ; a c = rω 2 a c = v 2 r ; a c = rω 2 để tính gia tốc hướng tâm.</p><p id="import-auto-id1140598"/><h4>Lời giải</h4>
+    
+    <p id="import-auto-id2849150">Để chuyển đổi 7 . 50 × 10 4 rev / min 7 . 50 × 10 4 rev / min thành radian trên giây, chúng ta sử dụng các thực tế rằng một vòng quay là 2πrad2πrad và một phút là 60.0 s. Vì vậy,</p><div id="eip-458"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>ω</mi><mo>=</mo></mrow>
+
+<mtext>7.50</mtext><mo>×</mo><msup><mtext>10</mtext><mtext>4</mtext></msup><mrow><mspace/><mrow><mrow><mfrac><mtext>rev</mtext><mtext>min</mtext></mfrac><mo>×</mo><mfrac><mrow><mn>2π</mn><mspace/><mtext>rad</mtext></mrow><mtext>1 rev</mtext></mfrac></mrow><mo>×</mo><mfrac><mrow><mn>1</mn><mspace/><mtext> min</mtext></mrow><mrow><mtext>60</mtext><mtext>.</mtext><mtext>0 s</mtext></mrow></mfrac></mrow><mo>=</mo><mtext>7854</mtext></mrow><mtext> rad/s.</mtext></mrow></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>ω</mi><mo>=</mo></mrow>
+
+<mtext>7.50</mtext><mo>×</mo><msup><mtext>10</mtext><mtext>4</mtext></msup><mrow><mspace/><mrow><mrow><mfrac><mtext>rev</mtext><mtext>min</mtext></mfrac><mo>×</mo><mfrac><mrow><mn>2π</mn><mspace/><mtext>rad</mtext></mrow><mtext>1 rev</mtext></mfrac></mrow><mo>×</mo><mfrac><mrow><mn>1</mn><mspace/><mtext> min</mtext></mrow><mrow><mtext>60</mtext><mtext>.</mtext><mtext>0 s</mtext></mrow></mfrac></mrow><mo>=</mo><mtext>7854</mtext></mrow><mtext> rad/s.</mtext></mrow></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.19</span>
+</div>
+</div><p id="import-auto-id3191658">Bây giờ gia tốc hướng tâm được cho bởi biểu thức thứ hai trong ac=v2r; ac=rω2ac=v2r; ac=rω2 là</p><div id="eip-969"><math><semantics><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><msup><mi>rω</mi><mrow><mn>2</mn></mrow></msup></mrow></mrow><mtext>.</mtext><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><msup><mi>rω</mi><mrow><mn>2</mn></mrow></msup></mrow></mrow><mtext>.</mtext><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>6.20</span>
+</div>
+</div><p id="import-auto-id1926483">Chuyển đổi 7.50 cm thành mét và thay thế các giá trị đã biết cho</p>
+    <div id="eip-576"><math><semantics><mrow><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mo>(</mo></mrow><mn>0</mn><mtext>.</mtext><mtext>0750 m</mtext><mo>)</mo><mo>(</mo><mtext>7854 rad/s</mtext><mrow><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn></mrow><mtext>.</mtext><mrow><mtext>63</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>6</mn></mrow></msup></mrow><mspace/><msup><mtext> m/s</mtext><mrow><mn>2</mn></mrow></msup></mrow></mrow><mrow/><mo>.</mo></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mo>(</mo></mrow><mn>0</mn><mtext>.</mtext><mtext>0750 m</mtext><mo>)</mo><mo>(</mo><mtext>7854 rad/s</mtext><mrow><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn></mrow><mtext>.</mtext><mrow><mtext>63</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>6</mn></mrow></msup></mrow><mspace/><msup><mtext> m/s</mtext><mrow><mn>2</mn></mrow></msup></mrow></mrow><mrow/><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.21</span>
+</div>
+</div><p id="import-auto-id2673973">Lưu ý rằng radian không có đơn vị bị loại bỏ để có các đơn vị đúng cho gia tốc hướng tâm. Lấy tỉ số của acac với gg cho</p><div id="eip-736"><math><semantics><mrow><mrow><mrow><mrow><mrow><mfrac><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mi>g</mi></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mtext>.</mtext><mrow><mtext>63</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>6</mn></mrow></msup></mrow></mrow><mrow><mn>9</mn><mtext>.</mtext><mtext>80</mtext></mrow></mfrac></mrow><mo>=</mo><mn>4</mn><mtext>.</mtext><mrow><mtext>72</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow></mrow></mrow><mrow/><mo>.</mo></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mfrac><msub><mi>a</mi><mrow><mtext>c</mtext></mrow></msub><mi>g</mi></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mtext>.</mtext><mrow><mtext>63</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>6</mn></mrow></msup></mrow></mrow><mrow><mn>9</mn><mtext>.</mtext><mtext>80</mtext></mrow></mfrac></mrow><mo>=</mo><mn>4</mn><mtext>.</mtext><mrow><mtext>72</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow></mrow></mrow><mrow/><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.22</span>
+</div>
+</div><p id="import-auto-id871156"/><h4>Thảo luận</h4>
+    
+    <p id="import-auto-id2604418">Kết quả cuối cùng này có nghĩa là gia tốc hướng tâm mạnh gấp 472,000 lần gg. Không có gì ngạc nhiên khi các máy ly tâm ωω cao như vậy được gọi là máy siêu ly tâm. Các gia tốc cực kỳ lớn liên quan làm giảm nhiều thời gian cần để gây ra sự lắng đọng của tế bào máu hoặc các vật liệu khác.</p></div></section></div>
+    
+    <p id="import-auto-id2584043">Tất nhiên, một lực ngoài tổng hợp cần thiết để gây ra bất kỳ gia tốc nào, đúng như Newton đã đề xuất trong định luật chuyển động thứ hai của ông. Vì vậy một lực ngoài tổng hợp cần thiết để gây ra một gia tốc hướng tâm. Trong Lực hướng tâm, chúng ta sẽ xem xét các lực liên quan trong chuyển động tròn.</p>
+    
+    <div id="eip-401"><header><h3>Khám phá PhET</h3></header><section>
+<div><h4>Chuyển động bọ rùa 2D</h4>
+      <p id="eip-id1169738009397">Học vectơ vị trí, vận tốc và gia tốc. Di chuyển bọ rùa bằng cách đặt vị trí, vận tốc hoặc gia tốc, và xem vectơ thay đổi thế nào. Chọn chuyển động tuyến tính, tròn hoặc elip, và ghi và phát lại chuyển động phân tích hành vi.</p>
+      <p id="para-00002">Nhấp để xem nội dung.</p>
+      </div></section></div>
+    
+    
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_584a0fe8-56d0-497c-8f3d-8b0e3f0359a1"><h2 id="page_584a0fe8-56d0-497c-8f3d-8b0e3f0359a1_titlecreatedbycookbook">6.3 Lực hướng tâm</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Tính hệ số ma sát trên một lốp ô tô.</li>
+<li>Tính tốc độ và góc lý tưởng của một ô tô trên một khúc rẽ.</li>
+</ul>
+  </section>
+    
+    <p id="import-auto-id2589409">Bất kỳ lực hoặc kết hợp lực nào cũng có thể gây ra một gia tốc hướng tâm hoặc hướng kính. Chỉ một vài ví dụ là lực căng trong dây trên một bóng buộc, lực hấp dẫn của Trái Đất lên Mặt Trăng, ma sát giữa giày trượt patin và sàn sân trượt, lực của một con đường nghiêng lên một ô tô, và các lực lên ống của một máy ly tâm đang quay.</p>
+    
+    <p id="import-auto-id3025916">Bất kỳ lực tổng hợp nào gây ra chuyển động tròn đều được gọi là một lực hướng tâm. Hướng của một lực hướng tâm về phía tâm cong, giống như hướng của gia tốc hướng tâm. Theo định luật chuyển động thứ hai của Newton, lực tổng hợp là khối lượng nhân gia tốc: tổng F=maF=ma. Đối với chuyển động tròn đều, gia tốc là gia tốc hướng tâm — a=aca=ac. Vì vậy, độ lớn của lực hướng tâm FcFc là</p><div id="eip-696"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <msub>
+                    <mtext>F</mtext>
+
+                      <mrow>
+                        <mtext>c</mtext>
+                      </mrow>
+
+                  </msub>
+                  <mo>=</mo>
+                  <msub>
+                    <mrow><mi>m</mi>
+                    <mtext>a</mtext>
+                                            </mrow>
+                        <mtext>c</mtext>
+
+
+                  </msub>
+                </mrow><mo>.</mo>
+              </mrow>
+
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <msub>
+                    <mtext>F</mtext>
+
+                      <mrow>
+                        <mtext>c</mtext>
+                      </mrow>
+
+                  </msub>
+                  <mo>=</mo>
+                  <msub>
+                    <mrow><mi>m</mi>
+                    <mtext>a</mtext>
+                                            </mrow>
+                        <mtext>c</mtext>
+
+
+                  </msub>
+                </mrow><mo>.</mo>
+              </mrow>
+
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.23</span>
+</div>
+</div><p id="import-auto-id3397174">Bằng cách sử dụng các biểu thức cho gia tốc hướng tâm acac từ ac=v2r;ac=rω2ac=v2r;ac=rω2, chúng ta được hai biểu thức cho lực hướng tâm FcFc theo khối lượng, vận tốc, vận tốc góc và bán kính cong:</p><div id="eip-562"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <msub>
+                      <mi>F</mi>
+
+                        <mrow>
+                          <mi>c</mi>
+                        </mrow>
+
+                    </msub>
+                    <mo>=</mo>
+                    <mi>m</mi>
+                  </mrow>
+                  <mfrac>
+                    <msup>
+                      <mi>v</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                    <mi>r</mi>
+                  </mfrac>
+                  <mi>;</mi>
+<mspace/>
+                  <mrow>
+                    <msub>
+                      <mi>F</mi>
+
+                        <mrow>
+                          <mi>c</mi>
+                        </mrow>
+
+                    </msub>
+                    <mo>=</mo>
+                    <mstyle>
+                      <mrow>
+                        <mtext>mr</mtext>
+                      </mrow>
+                    </mstyle>
+                  </mrow>
+                  <msup>
+                    <mi>ω</mi>
+
+                      <mrow>
+                        <mn>2</mn>
+                      </mrow>
+
+                  </msup>
+                </mrow><mo>.</mo>
+              </mrow>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <msub>
+                      <mi>F</mi>
+
+                        <mrow>
+                          <mi>c</mi>
+                        </mrow>
+
+                    </msub>
+                    <mo>=</mo>
+                    <mi>m</mi>
+                  </mrow>
+                  <mfrac>
+                    <msup>
+                      <mi>v</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                    <mi>r</mi>
+                  </mfrac>
+                  <mi>;</mi>
+<mspace/>
+                  <mrow>
+                    <msub>
+                      <mi>F</mi>
+
+                        <mrow>
+                          <mi>c</mi>
+                        </mrow>
+
+                    </msub>
+                    <mo>=</mo>
+                    <mstyle>
+                      <mrow>
+                        <mtext>mr</mtext>
+                      </mrow>
+                    </mstyle>
+                  </mrow>
+                  <msup>
+                    <mi>ω</mi>
+
+                      <mrow>
+                        <mn>2</mn>
+                      </mrow>
+
+                  </msup>
+                </mrow><mo>.</mo>
+              </mrow>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.24</span>
+</div>
+</div><p id="import-auto-id2616689">Bạn có thể sử dụng bất kỳ biểu thức nào cho lực hướng tâm thuận tiện hơn. Lực hướng tâm FcFc luôn vuông góc với đường đi và chỉ về phía tâm cong, vì acac vuông góc với vận tốc và chỉ về phía tâm cong.</p><p id="import-auto-id3105986">Lưu ý rằng nếu bạn giải biểu thức đầu tiên cho rr, bạn được</p>
+    
+    <div id="eip-58"><math><semantics><mrow><mrow><mrow><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>mv</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><msub><mi>F</mi><mrow><mi>c</mi></mrow></msub></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>mv</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><msub><mi>F</mi><mrow><mi>c</mi></mrow></msub></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.25</span>
+</div>
+</div><p id="import-auto-id1410994">Điều này hàm ý rằng đối với một khối lượng và vận tốc nhất định, một lực hướng tâm lớn gây ra một bán kính cong nhỏ — tức là, một đường cong chặt.</p>
+
+    
+
+    <div id="import-auto-id2601650"><figure><span id="import-auto-id1581195">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b0b6d1b912e067a3581bb36bbfc7e7d1dcd184fe" alt="Hình đã cho bao gồm hai nửa vòng tròn, một trên cái kia. Nửa vòng tròn trên lớn hơn và cái dưới nhỏ hơn. Trong cả hai hình, hướng của đường đi được cho dọc theo nửa vòng tròn theo hướng ngược chiều kim đồng hồ. Một điểm được trình bày trên đường đi, nơi bán kính từ vòng tròn, r, được trình bày với một mũi tên từ tâm của vòng tròn. Tại cùng điểm, lực hướng tâm được trình bày theo hướng ngược lại với mũi tên bán kính đó. Vận tốc, v, được trình bày dọc theo điểm này theo hướng lên trái và vuông góc với lực. Trong cả hai hình, vận tốc giống nhau, nhưng bán kính nhỏ hơn và lực hướng tâm lớn hơn trong hình dưới." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.9 Lực ma sát cung cấp lực hướng tâm và bằng về số với nó. Lực hướng tâm vuông góc với vận tốc và gây ra chuyển động tròn đều. FcFc càng lớn, bán kính cong rr càng nhỏ và đường cong càng sắc. Đường cong thứ hai có cùng vv, nhưng một FcFc lớn hơn tạo ra một r′r′ nhỏ hơn.</figcaption></figure></div><div id="fs-id3130274"><header><h3>Ví dụ 6.4</h3></header><section>
+<div><h4>Lốp ô tô cần hệ số ma sát nào trên một đường cong phẳng?</h4>
+    <p id="import-auto-id1849101">(a) Tính lực hướng tâm tác dụng lên một ô tô 900 kg đi qua một đường cong bán kính 500 m ở 25.0 m/s.</p>
+    <p id="import-auto-id1409542">(b) Giả sử một đường cong không nghiêng, tìm hệ số ma sát tĩnh tối thiểu, giữa lốp và đường, ma sát tĩnh là lý do giữ ô tô không trượt (xem Hình 6.10).</p>
+    <p id="import-auto-id3205483"/><h4>Chiến lược và lời giải cho (a)</h4>
+    
+    <p id="import-auto-id1418337">Chúng ta biết rằng F c = mv 2 r F c = mv 2 r . Vì vậy,</p><div id="eip-211"><math><semantics><mrow>
+ 
+  <mrow>
+   <mrow>
+    <mrow>
+     <msub>
+      <mi>F</mi>
+      <mtext>c</mtext>
+     </msub>
+
+     <mo>=</mo>
+
+     <mfrac>
+      <msup>
+       <mi>mv</mi>
+        <mtext>2</mtext>
+      </msup>
+      <mi>r</mi>
+     </mfrac>
+
+     <mo>=</mo>
+
+     <mfrac>
+      <mrow>
+       <mo>(</mo>
+       <mtext>900 kg</mtext>
+       <mo>)</mo>
+       <mo>(</mo>
+       <mtext>25.0 m/s</mtext>
+       <msup>
+        <mo>)</mo>
+        <mtext>2</mtext>
+       </msup>
+      </mrow>
+      <mrow>
+       <mo>(</mo>
+       <mtext>500 m</mtext>
+       <mo>)</mo>
+      </mrow>
+     </mfrac>
+
+     <mo>=</mo>
+
+     <mtext>1125 N.</mtext>
+    </mrow>
+   </mrow>
+  </mrow>
+ 
+</mrow><annotation-xml><mrow>
+   <mrow>
+    <mrow>
+     <msub>
+      <mi>F</mi>
+      <mtext>c</mtext>
+     </msub>
+
+     <mo>=</mo>
+
+     <mfrac>
+      <msup>
+       <mi>mv</mi>
+        <mtext>2</mtext>
+      </msup>
+      <mi>r</mi>
+     </mfrac>
+
+     <mo>=</mo>
+
+     <mfrac>
+      <mrow>
+       <mo>(</mo>
+       <mtext>900 kg</mtext>
+       <mo>)</mo>
+       <mo>(</mo>
+       <mtext>25.0 m/s</mtext>
+       <msup>
+        <mo>)</mo>
+        <mtext>2</mtext>
+       </msup>
+      </mrow>
+      <mrow>
+       <mo>(</mo>
+       <mtext>500 m</mtext>
+       <mo>)</mo>
+      </mrow>
+     </mfrac>
+
+     <mo>=</mo>
+
+     <mtext>1125 N.</mtext>
+    </mrow>
+   </mrow>
+  </mrow></annotation-xml></semantics></math><div>
+  <span>6.26</span>
+</div>
+</div><p id="import-auto-id3102728"/><h4>Chiến lược cho (b)</h4>
+      <p id="fs-id3078905">Hình 6.10 cho thấy các lực tác dụng lên ô tô trên một đường cong không nghiêng (mặt đất bằng phẳng). Ma sát sang trái, giữ ô tô không trượt, và vì nó là lực ngang duy nhất tác dụng lên ô tô, ma sát là lực hướng tâm trong trường hợp này. Chúng ta biết rằng ma sát tĩnh tối đa (tại đó lốp lăn nhưng không trượt) là μsNμsN, trong đó μsμs là hệ số ma sát tĩnh và N là lực pháp tuyến. Lực pháp tuyến bằng trọng lượng của ô tô trên mặt đất bằng phẳng, vì vậy N=mgN=mg. Vì vậy lực hướng tâm trong tình huống này là</p><div id="eip-109"><math><semantics><mrow><mrow><mrow><mrow><mrow><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mi>f</mi></mrow><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mrow><mi>N</mi><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mstyle><mrow><mtext>mg</mtext></mrow></mstyle></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mrow><msub><mi>F</mi><mrow><mtext>c</mtext></mrow></msub><mo>=</mo><mi>f</mi></mrow><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mrow><mi>N</mi><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mstyle><mrow><mtext>mg</mtext></mrow></mstyle></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.27</span>
+</div>
+</div><p id="import-auto-id3098784">Bây giờ chúng ta có một mối quan hệ giữa lực hướng tâm và hệ số ma sát. Sử dụng biểu thức đầu tiên cho FcFc từ phương trình</p><div id="eip-735"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mtable>
+                      <mtr>
+                        <mtd>
+                          <mrow>
+                            <mrow>
+                              <msub>
+                                <mi>F</mi>
+
+                                  <mrow>
+                                    <mtext>c</mtext>
+                                  </mrow>
+
+                              </msub>
+                              <mo>=</mo>
+                              <mi>m</mi>
+                            </mrow>
+                            <mfrac>
+                              <msup>
+                                <mi>v</mi>
+
+                                  <mrow>
+                                    <mn>2</mn>
+                                  </mrow>
+
+                              </msup>
+                              <mi>r</mi>
+                            </mfrac>
+                            <mrow/>
+                          </mrow>
+                        </mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd>
+                          <mrow>
+                            <mrow>
+                              <msub>
+                                <mi>F</mi>
+
+                                  <mrow>
+                                    <mtext>c</mtext>
+                                  </mrow>
+
+                              </msub>
+                              <mo>=</mo>
+                                <mrow>
+                                  <mtext>mr</mtext>
+                                </mrow>
+                            </mrow>
+                            <msup>
+                              <mi>ω</mi>
+
+                                <mrow>
+                                  <mn>2</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow>
+                        </mtd>
+                      </mtr>
+                    </mtable>
+                    <mo>}</mo>
+                  </mrow>
+                  <mi>,</mi>
+                </mrow>
+              </mrow>
+          </mrow>
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mtable>
+                      <mtr>
+                        <mtd>
+                          <mrow>
+                            <mrow>
+                              <msub>
+                                <mi>F</mi>
+
+                                  <mrow>
+                                    <mtext>c</mtext>
+                                  </mrow>
+
+                              </msub>
+                              <mo>=</mo>
+                              <mi>m</mi>
+                            </mrow>
+                            <mfrac>
+                              <msup>
+                                <mi>v</mi>
+
+                                  <mrow>
+                                    <mn>2</mn>
+                                  </mrow>
+
+                              </msup>
+                              <mi>r</mi>
+                            </mfrac>
+                            <mrow/>
+                          </mrow>
+                        </mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd>
+                          <mrow>
+                            <mrow>
+                              <msub>
+                                <mi>F</mi>
+
+                                  <mrow>
+                                    <mtext>c</mtext>
+                                  </mrow>
+
+                              </msub>
+                              <mo>=</mo>
+                                <mrow>
+                                  <mtext>mr</mtext>
+                                </mrow>
+                            </mrow>
+                            <msup>
+                              <mi>ω</mi>
+
+                                <mrow>
+                                  <mn>2</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow>
+                        </mtd>
+                      </mtr>
+                    </mtable>
+                    <mo>}</mo>
+                  </mrow>
+                  <mi>,</mi>
+                </mrow>
+              </mrow>
+          </mrow></annotation-xml></semantics></math><div>
+  <span>6.28</span>
+</div>
+</div><div id="eip-18"><math><semantics><mrow><mrow><mrow><mrow><mi>m</mi><mrow><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mstyle><mrow><mtext>mg</mtext></mrow></mstyle></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>m</mi><mrow><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac><mo>=</mo><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub></mrow><mstyle><mrow><mtext>mg</mtext></mrow></mstyle></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.29</span>
+</div>
+</div><p id="import-auto-id1467842">Chúng ta giải điều này cho μsμs, lưu ý rằng khối lượng triệt tiêu, và được</p><div id="eip-99"><math><semantics><mrow><mrow><mrow><mrow><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mstyle><mrow><mtext>rg</mtext></mrow></mstyle></mfrac></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mstyle><mrow><mtext>rg</mtext></mrow></mstyle></mfrac></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.30</span>
+</div>
+</div><p id="import-auto-id937261"/><h4>Lời giải cho (b)</h4>
+        <p id="fs-id1916407">Thay thế các giá trị đã biết,</p>
+    <div id="eip-971"><math><semantics><mrow><mrow><mrow><mrow><mrow><mrow><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mtext>25.0 m/s</mtext><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow><mrow><mo>(</mo><mtext>500 m</mtext><mo>)</mo><mo>(</mo><mn>9</mn><mtext>.</mtext><msup><mtext>80 m/s</mtext><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mfrac></mrow><mo>=</mo><mn>0</mn></mrow><mtext>.</mtext><mtext>13</mtext></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mrow><msub><mi>μ</mi><mrow><mtext>s</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mtext>25.0 m/s</mtext><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow><mrow><mo>(</mo><mtext>500 m</mtext><mo>)</mo><mo>(</mo><mn>9</mn><mtext>.</mtext><msup><mtext>80 m/s</mtext><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></mfrac></mrow><mo>=</mo><mn>0</mn></mrow><mtext>.</mtext><mtext>13</mtext></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.31</span>
+</div>
+</div><p id="eip-508">(Vì hệ số ma sát là gần đúng, đáp án chỉ được cho đến hai chữ số.)</p><p id="import-auto-id1348664"/><h4>Thảo luận</h4>
+      <p id="fs-id2397853">Chúng ta cũng có thể giải phần (a) bằng cách sử dụng biểu thức đầu tiên trong F c = m v 2 r F c = mr ω 2 } , F c = m v 2 r F c = mr ω 2 } , vì m,m,v,v, và rr được cho. Hệ số ma sát được tìm trong phần (b) nhỏ hơn nhiều so với thường được tìm thấy giữa lốp và đường. Ô tô vẫn sẽ đi qua đường cong nếu hệ số lớn hơn 0.13, vì ma sát tĩnh là một lực đáp ứng, có thể nhận một giá trị nhỏ hơn nhưng không lớn hơn μsNμsN. Một hệ số cao hơn cũng sẽ cho phép ô tô đi qua đường cong ở tốc độ cao hơn, nhưng nếu hệ số ma sát nhỏ hơn, tốc độ an toàn sẽ nhỏ hơn 25 m/s. Lưu ý rằng khối lượng triệt tiêu, hàm ý rằng trong ví dụ này, không quan trọng ô tô chở nặng như thế nào để đi qua khúc rẽ. Khối lượng triệt tiêu vì ma sát được giả sử tỉ lệ với lực pháp tuyến, đến lượt nó tỉ lệ với khối lượng. Nếu bề mặt đường nghiêng, lực pháp tuyến sẽ nhỏ hơn như sẽ được thảo luận dưới đây.</p></div></section></div>
+
+    
+
+    <div id="import-auto-id3184285"><figure><span id="import-auto-id3017370">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f93588011ad99291c3273385d2d1a0a56a5091c3" alt="Trong hình đã cho, một ô tô được trình bày từ phía sau, đang rẽ sang trái. Trọng lượng, w, của ô tô được trình bày với một mũi tên xuống và N với một mũi tên lên ở phía sau ô tô. Tại bánh sau bên phải, lực hướng tâm được trình bày cùng với công thức phương trình của nó trong một mũi tên ngang sang trái. Sơ đồ vật tự do cho thấy ba vectơ, một hướng lên, mô tả N, một hướng xuống, mô tả w, và một sang trái, mô tả lực hướng tâm." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+      <figcaption>Hình 6.10 Ô tô này trên mặt đất bằng phẳng đang di chuyển ra xa và rẽ sang trái. Lực hướng tâm làm ô tô rẽ theo một đường tròn là do ma sát giữa lốp và đường. Một hệ số ma sát tối thiểu cần thiết, hoặc ô tô sẽ di chuyển theo một đường cong bán kính lớn hơn và rời khỏi đường.</figcaption></figure></div>
+
+      
+
+      <p id="import-auto-id3200990">Bây giờ hãy xem xét các đường cong nghiêng, nơi độ dốc của đường giúp bạn đi qua đường cong. Xem Hình 6.11. Góc θθ càng lớn, bạn có thể đi qua đường cong càng nhanh. Đường đua cho xe đạp cũng như ô tô, ví dụ, thường có các đường cong nghiêng dốc. Trong một "đường cong nghiêng lý tưởng," góc θθ sao cho bạn có thể đi qua đường cong ở một tốc độ nhất định mà không cần sự hỗ trợ của ma sát giữa lốp và đường. Chúng ta sẽ suy ra một biểu thức cho θθ cho một đường cong nghiêng lý tưởng và xem xét một ví dụ liên quan đến nó.</p>
+    
+    <p id="import-auto-id2441377">Đối với nghiêng lý tưởng, lực ngoài tổng hợp bằng lực hướng tâm ngang khi không có ma sát. Các thành phần của lực pháp tuyến N theo hướng ngang và dọc phải bằng lực hướng tâm và trọng lượng của ô tô, tương ứng. Trong các trường hợp trong đó các lực không song song, thuận tiện nhất là xem xét các thành phần dọc theo các trục vuông góc — trong trường hợp này, hướng dọc và ngang.</p>
+    
+    <p id="import-auto-id1580876">Hình 6.11 cho thấy một sơ đồ vật tự do cho một ô tô trên một đường cong nghiêng không ma sát. Nếu góc θθ lý tưởng cho tốc độ và bán kính, thì lực ngoài tổng hợp sẽ bằng lực hướng tâm cần thiết. Hai lực ngoài duy nhất tác dụng lên ô tô là trọng lượng ww của nó và lực pháp tuyến của đường NN. (Một bề mặt không ma sát chỉ có thể tác dụng một lực vuông góc với bề mặt — tức là, một lực pháp tuyến.) Hai lực này phải cộng lại để cho một lực ngoài tổng hợp ngang về phía tâm cong và có độ lớn mv2/rmv2/r. Vì đây là lực quan trọng và nó ngang, chúng ta sử dụng một hệ tọa độ với các trục dọc và ngang. Chỉ lực pháp tuyến có một thành phần ngang, và vì vậy điều này phải bằng lực hướng tâm — tức là,</p>
+    
+    <div id="eip-584"><math><semantics><mrow><mrow><mrow><mrow><mi>N</mi><mspace/><mtext>sin</mtext><mspace/><mrow><mi>θ</mi><mo>=</mo><mfrac><mrow><msup><mi>mv</mi><mrow><mn>2</mn></mrow></msup></mrow><mi>r</mi></mfrac></mrow></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>N</mi><mspace/><mtext>sin</mtext><mspace/><mrow><mi>θ</mi><mo>=</mo><mfrac><mrow><msup><mi>mv</mi><mrow><mn>2</mn></mrow></msup></mrow><mi>r</mi></mfrac></mrow></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.32</span>
+</div>
+</div><p id="import-auto-id3305945">Vì ô tô không rời khỏi bề mặt đường, lực dọc tổng hợp phải bằng không, có nghĩa là các thành phần dọc của hai lực ngoài phải bằng về độ lớn và ngược hướng. Từ hình, chúng ta thấy rằng thành phần dọc của lực pháp tuyến là NcosθNcosθ, và lực dọc duy nhất khác là trọng lượng của ô tô. Những điều này phải bằng về độ lớn; vì vậy,</p><div id="eip-125"><math><semantics><mrow><mrow><mrow><mrow><mi>N</mi><mspace/><mtext>cos</mtext><mspace/><mrow><mi>θ</mi><mo>=</mo><mstyle><mrow><mtext>mg</mtext></mrow></mstyle></mrow></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>N</mi><mspace/><mtext>cos</mtext><mspace/><mrow><mi>θ</mi><mo>=</mo><mstyle><mrow><mtext>mg</mtext></mrow></mstyle></mrow></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.33</span>
+</div>
+</div><p id="import-auto-id2598289">Bây giờ chúng ta có thể kết hợp hai phương trình cuối để loại bỏ NN và có một biểu thức cho θθ, như mong muốn. Giải phương trình thứ hai cho N=mg/(cosθ)N=mg/(cosθ), và thay thế điều này vào phương trình đầu tiên cho</p><div id="eip-713"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                    <mstyle>
+                      <mrow>
+                        <mtext>mg</mtext>
+                      </mrow>
+                    </mstyle>
+                  </mrow>
+                  <mrow>
+                    <mfrac>
+                      <mrow>
+                        <mtext>sin</mtext><mspace/>
+                        <mi>θ</mi>
+                      </mrow>
+                      <mrow>
+                        <mtext>cos</mtext><mspace/>
+                        <mi>θ</mi>
+                      </mrow>
+                    </mfrac>
+                    <mo>=</mo>
+                    <mfrac>
+
+                        <mrow>
+                          <msup>                      <mstyle>
+                            <mtext>mv</mtext>
+                                                  </mstyle>
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+
+                      <mi>r</mi>
+                    </mfrac>
+                  </mrow>
+                </mrow>
+              </mrow>
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                    <mstyle>
+                      <mrow>
+                        <mtext>mg</mtext>
+                      </mrow>
+                    </mstyle>
+                  </mrow>
+                  <mrow>
+                    <mfrac>
+                      <mrow>
+                        <mtext>sin</mtext><mspace/>
+                        <mi>θ</mi>
+                      </mrow>
+                      <mrow>
+                        <mtext>cos</mtext><mspace/>
+                        <mi>θ</mi>
+                      </mrow>
+                    </mfrac>
+                    <mo>=</mo>
+                    <mfrac>
+
+                        <mrow>
+                          <msup>                      <mstyle>
+                            <mtext>mv</mtext>
+                                                  </mstyle>
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+
+                      <mi>r</mi>
+                    </mfrac>
+                  </mrow>
+                </mrow>
+              </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.34</span>
+</div>
+</div><div id="eip-285"><math><semantics><mrow><mrow><mrow><mtable><mtr>
+<mtd><mtext>mg</mtext><mspace/><mtext>tan</mtext><mo>(</mo><mi>θ</mi><mo>)</mo></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mfrac><mrow><msup><mi>mv</mi><mn>2</mn></msup></mrow><mi>r</mi></mfrac></mtd>
+</mtr>
+<mtr><mtd><mtext>tan</mtext><mspace/><mi>θ</mi></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mstyle><mrow><mtext>rg.</mtext></mrow></mstyle></mfrac></mtd>
+</mtr></mtable></mrow></mrow></mrow><annotation-xml><mrow><mrow><mtable><mtr>
+<mtd><mtext>mg</mtext><mspace/><mtext>tan</mtext><mo>(</mo><mi>θ</mi><mo>)</mo></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mfrac><mrow><msup><mi>mv</mi><mn>2</mn></msup></mrow><mi>r</mi></mfrac></mtd>
+</mtr>
+<mtr><mtd><mtext>tan</mtext><mspace/><mi>θ</mi></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mstyle><mrow><mtext>rg.</mtext></mrow></mstyle></mfrac></mtd>
+</mtr></mtable></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.35</span>
+</div>
+</div><p id="import-auto-id1562443">Lấy tang ngược cho</p>
+    
+    <div id="eip-239"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>θ</mi><mo>=</mo><msup><mtext>tan</mtext><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup></mrow><mfenced><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mstyle><mrow><mtext>rg</mtext></mrow></mstyle></mfrac></mfenced></mrow></mrow><mrow/><mrow><mspace/><mtext> (ideally banked curve, no friction).</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>θ</mi><mo>=</mo><msup><mtext>tan</mtext><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup></mrow><mfenced><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mstyle><mrow><mtext>rg</mtext></mrow></mstyle></mfrac></mfenced></mrow></mrow><mrow/><mrow><mspace/><mtext> (ideally banked curve, no friction).</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.36</span>
+</div>
+</div><p id="import-auto-id2667857">Biểu thức này có thể được hiểu bằng cách xem xét θθ phụ thuộc vào vv và rr như thế nào. Một θθ lớn sẽ được thu được đối với một vv lớn và một rr nhỏ. Tức là, đường phải nghiêng dốc cho tốc độ cao và đường cong sắc. Ma sát giúp, vì nó cho phép bạn đi qua đường cong ở tốc độ lớn hơn hoặc nhỏ hơn so với nếu đường cong không ma sát. Lưu ý rằng θθ không phụ thuộc vào khối lượng của phương tiện.</p>
+
+    
+
+    <div id="import-auto-id1571739"><figure><span id="import-auto-id2456078">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fb1a087c73cb6cc31b52d9df150bab5522549d1b" alt="Trong hình này, một ô tô từ phía sau được trình bày, rẽ sang trái, trên một sườn dốc nghiêng xuống sang trái. Một điểm ở giữa phía sau ô tô được trình bày trình bày một vectơ hướng xuống mô tả trọng lượng, w, và một mũi tên hướng lên mô tả lực N, là một đường tuyến tính dọc theo ô tô và ở một góc theta với mũi tên thẳng lên. Sườn dốc ở một góc theta với bề mặt ngang dưới sườn dốc. Các giá trị lực, N nhân sin theta bằng lực hướng tâm, lực tổng hợp lên ô tô và N cos theta bằng w được cho dưới ô tô." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.11 Ô tô trên đường cong nghiêng này đang di chuyển ra xa và rẽ sang trái.</figcaption></figure></div><div id="fs-id982366"><header><h3>Ví dụ 6.5</h3></header><section>
+<div><h4>Tốc độ lý tưởng để đi qua một đường cong chặt nghiêng dốc là gì?</h4>
+    <p id="import-auto-id3062348">Các đường cong trên một số đường thử nghiệm và đường đua, chẳng hạn Đường đua quốc tế Daytona ở Florida, nghiêng rất dốc. Độ nghiêng này, với sự hỗ trợ của ma sát lốp và cấu hình ô tô rất ổn định, cho phép các đường cong được đi ở tốc độ rất cao. Để minh họa, tính tốc độ mà một đường cong bán kính 100 m nghiêng ở 65.0° nên được lái nếu đường không ma sát.</p>
+    <p id="import-auto-id1927008"/><h4>Chiến lược</h4>
+    
+    <p id="import-auto-id3123411">Đầu tiên chúng ta lưu ý rằng mọi số hạng trong biểu thức cho góc lý tưởng của một đường cong nghiêng ngoại trừ tốc độ đều đã biết; vì vậy, chúng ta chỉ cần sắp xếp lại nó sao cho tốc độ xuất hiện ở vế trái và sau đó thay thế các đại lượng đã biết.</p>
+    <p id="import-auto-id3484355"/><h4>Lời giải</h4>
+    
+    <p id="import-auto-id2392096">Bắt đầu với</p>
+    <div id="eip-895"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mtext>tan</mtext><mspace/>
+                  <mrow>
+                    <mi>θ</mi>
+                    <mo>=</mo>
+                    <mfrac>
+                      <msup>
+                        <mi>v</mi>
+
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+
+                      </msup>
+                      <mstyle>
+                        <mrow>
+                          <mtext>rg</mtext>
+                        </mrow>
+                      </mstyle>
+                    </mfrac>
+                  </mrow>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mtext>tan</mtext><mspace/>
+                  <mrow>
+                    <mi>θ</mi>
+                    <mo>=</mo>
+                    <mfrac>
+                      <msup>
+                        <mi>v</mi>
+
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+
+                      </msup>
+                      <mstyle>
+                        <mrow>
+                          <mtext>rg</mtext>
+                        </mrow>
+                      </mstyle>
+                    </mfrac>
+                  </mrow>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.37</span>
+</div>
+</div><p id="import-auto-id2397201">chúng ta được</p>
+    <div id="eip-6"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>v</mi><mo>=</mo><mo>(</mo></mrow><mstyle><mrow><mtext>rg</mtext><mspace/></mrow></mstyle><mtext>tan</mtext><mspace/><mi>θ</mi><msup><mo>)</mo><mrow><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></mrow></msup></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>v</mi><mo>=</mo><mo>(</mo></mrow><mstyle><mrow><mtext>rg</mtext><mspace/></mrow></mstyle><mtext>tan</mtext><mspace/><mi>θ</mi><msup><mo>)</mo><mrow><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></mrow></msup></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.38</span>
+</div>
+</div><p id="import-auto-id3375232">Lưu ý rằng tan 65.0º = 2.14, chúng ta được</p>
+    <div id="eip-571"><math><semantics><mrow><mrow><mrow>
+<mtable>
+<mtr><mtd><mi>v</mi></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mrow><mrow><msup><mfenced><mrow><mo>(</mo><mtext>100 m</mtext><mo>)</mo><mo>(</mo><mn>9.80 m</mn><msup><mtext>/s</mtext><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>2</mn><mtext>.</mtext><mtext>14</mtext><mo>)</mo></mrow></mfenced><mrow><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></mrow></msup></mrow></mrow></mrow>
+</mtd>
+</mtr>
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mtext>45.8 m/s.</mtext></mrow></mtd>
+</mtr></mtable></mrow></mrow></mrow><annotation-xml><mrow><mrow>
+<mtable>
+<mtr><mtd><mi>v</mi></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mrow><mrow><msup><mfenced><mrow><mo>(</mo><mtext>100 m</mtext><mo>)</mo><mo>(</mo><mn>9.80 m</mn><msup><mtext>/s</mtext><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>2</mn><mtext>.</mtext><mtext>14</mtext><mo>)</mo></mrow></mfenced><mrow><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></mrow></msup></mrow></mrow></mrow>
+</mtd>
+</mtr>
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mtext>45.8 m/s.</mtext></mrow></mtd>
+</mtr></mtable></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.39</span>
+</div>
+</div><p id="import-auto-id1995411"/><h4>Thảo luận</h4>
+       <p id="fs-id1967548">Điều này chỉ khoảng 165 km/h, nhất quán với một đường cong nghiêng rất dốc và khá sắc. Ma sát lốp cho phép một phương tiện đi qua đường cong ở tốc độ cao hơn đáng kể.</p>
+    <p id="import-auto-id3007417">Các phép tính tương tự với những phép tính trong các ví dụ trước có thể được thực hiện cho nhiều tình huống thú vị trong đó lực hướng tâm liên quan — một số trong số này được trình bày trong phần Bài toán và Bài tập của chương này.</p></div></section></div>
+    
+    <div id="fs-id1398255"><header><h3>Thí nghiệm tại nhà</h3></header><section>
+<div>
+
+    <p id="import-auto-id1446432">Nhờ một người bạn hoặc người thân vung một gậy gôn hoặc một vợt quần vợt. Thực hiện các phép đo thích hợp để ước tính gia tốc hướng tâm của đầu gậy hoặc vợt. Bạn có thể chọn làm điều này chuyển động chậm.</p>
+    </div></section></div><div id="eip-52"><header><h3>Khám phá PhET</h3></header><section>
+<div><h4>Trọng lực và quỹ đạo</h4><p id="eip-id1169737830697">Di chuyển mặt trời, trái đất, mặt trăng và trạm vũ trụ trong mô phỏng này để xem nó ảnh hưởng như thế nào đến lực hấp dẫn và đường quỹ đạo của chúng. Hình dung kích thước và khoảng cách giữa các thiên thể khác nhau, và tắt trọng lực để xem điều gì sẽ xảy ra nếu không có nó!</p>
+   
+</div></section></div>  
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_86cc09b6-80c6-43ad-b80f-187571f45107"><h2 id="page_86cc09b6-80c6-43ad-b80f-187571f45107_titlecreatedbycookbook">6.4 Lực giả và hệ quy chiếu không quán tính: lực Coriolis</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+    <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+    <ul id="list-00001">
+<li>Thảo luận hệ quy chiếu quán tính.</li>
+<li>Thảo luận hệ quy chiếu không quán tính.</li>
+<li>Mô tả các tác động của lực Coriolis.</li>
+</ul>
+    </section>
+        
+        <p id="import-auto-id1977561">Cất cánh trong một máy bay phản lực, rẽ một góc trong một ô tô, đi vòng quay ngựa gỗ, và chuyển động tròn của một xoáy thuận nhiệt đới có điểm gì chung? Mỗi điều thể hiện lực giả — các lực không thật phát sinh từ chuyển động và có thể dường như thật, vì hệ quy chiếu của người quan sát đang gia tốc hoặc quay.</p>
+        
+        <p id="import-auto-id2604274">Khi cất cánh trong một máy bay phản lực, hầu hết mọi người sẽ đồng ý cảm thấy như thể bạn đang bị đẩy ngược vào ghế khi máy bay gia tốc xuống đường băng. Tuy nhiên một nhà vật lý sẽ nói rằng bạn có xu hướng đứng yên trong khi ghế đẩy về phía trước lên bạn, và không có lực thật nào ngược lại lên bạn. Một trải nghiệm còn phổ biến hơn xảy ra khi bạn đi qua một đường cong chặt trong ô tô của mình — chẳng hạn, sang phải. Bạn cảm thấy như thể bạn bị ném (tức là, bị ép) về phía trái so với ô tô. Một lần nữa, một nhà vật lý sẽ nói rằng bạn đang đi theo một đường thẳng nhưng ô tô di chuyển sang phải, và không có lực thật nào lên bạn sang trái. Nhớ lại định luật thứ nhất của Newton.</p>
+        
+        
+        
+        <div id="import-auto-id2398724"><figure><span id="import-auto-id3257984">
+                    <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/13c7472369ae4f5094a14dcb024ad011797cecb6" alt="Trong hình a, có một cô gái lái một ô tô rẽ về phía phải. Một vectơ lực giả đang tác dụng lên cơ thể cô ấy về phía trái. Trong hình b, vectơ lực thực tế tác dụng lên cơ thể cô gái được trình bày về phía phải." loading="lazy" style="max-width:100%;height:auto"/></span>
+                
+            <figcaption>Hình 6.12 (a) Người lái ô tô cảm thấy mình bị ép sang trái so với ô tô khi cô ấy rẽ phải. Đây là một lực giả phát sinh từ việc sử dụng ô tô làm hệ quy chiếu. (b) Trong hệ quy chiếu của Trái Đất, người lái di chuyển theo một đường thẳng, tuân theo định luật thứ nhất của Newton, và ô tô di chuyển sang phải. Không có lực thật nào sang trái lên người lái so với Trái Đất. Có một lực thật sang phải lên ô tô để làm nó rẽ.</figcaption></figure></div>
+        
+        <p id="import-auto-id2590834">Chúng ta có thể hòa giải các quan điểm này bằng cách xem xét các hệ quy chiếu được sử dụng. Hãy tập trung vào người trong một ô tô. Hành khách theo bản năng sử dụng ô tô làm hệ quy chiếu, trong khi một nhà vật lý sử dụng Trái Đất. Nhà vật lý chọn Trái Đất vì nó rất gần một hệ quy chiếu quán tính — một hệ trong đó mọi lực đều thật (tức là, trong đó mọi lực có một nguồn gốc vật lý có thể xác định). Trong một hệ quy chiếu như vậy, các định luật chuyển động của Newton có dạng được cho trong Động lực học: các định luật chuyển động của Newton Ô tô là một hệ quy chiếu không quán tính vì nó được gia tốc sang bên. Lực sang trái được hành khách ô tô cảm nhận là một lực giả không có nguồn gốc vật lý. Không có gì thật đẩy họ sang trái — ô tô, cũng như người lái, thực ra đang gia tốc sang phải.</p><p id="import-auto-id2397476">Bây giờ hãy đi một chuyến đi tưởng tượng trên một vòng quay ngựa gỗ — cụ thể, một vòng quay ngựa gỗ sân chơi quay nhanh. Bạn lấy vòng quay ngựa gỗ làm hệ quy chiếu của mình vì bạn quay cùng nhau. Trong hệ không quán tính đó, bạn cảm thấy một lực giả, được đặt tên là lực ly tâm (không nhầm lẫn với lực hướng tâm), cố ném bạn ra. Bạn phải bám chặt để chống lại lực ly tâm. Trong hệ quy chiếu của Trái Đất, không có lực nào cố ném bạn ra. Thay vào đó bạn phải bám để làm mình đi theo một vòng tròn vì nếu không bạn sẽ đi theo một đường thẳng, ngay ra khỏi vòng quay ngựa gỗ.</p>
+        
+        
+        
+        <div id="import-auto-id2058202"><figure><span id="import-auto-id2626101">
+                        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/83f8e99f4bf086cfd618a2cd53cba010d3501f83" alt="Trong hình a, nhìn xuống sự quay ngược chiều kim đồng hồ của một vòng quay ngựa gỗ, chúng ta thấy một đứa trẻ ngồi trên một con ngựa quay theo hướng ngược chiều kim đồng hồ với vận tốc góc omega. Lực giả bằng lực ly tâm tại điểm tiếp xúc giữa cột mang ngựa và bề mặt vòng quay ngựa gỗ, từ tâm của đế tròn về phía ngoài. Đây là hệ quy chiếu quay của vòng quay ngựa gỗ. Trong hình b, hệ quy chiếu quán tính của vòng quay ngựa gỗ được cho, nơi hai con ngựa mang trẻ em được thấy quay với vận tốc góc omega theo hướng ngược chiều kim đồng hồ. Lực tổng hợp của con ngựa đầu tiên bằng lực hướng tâm, được trình bày ở đây với một mũi tên từ con ngựa đầu tiên về phía tâm của đế tròn. Một bóng của con ngựa thứ hai được trình bày đi qua phía phải của con ngựa đầu tiên theo hướng thẳng, lực tổng hợp của nó bằng không. Một đường chấm từ con ngựa thứ hai cũng như con ngựa đầu tiên được trình bày gặp nhau tại điểm tâm tạo một góc." loading="lazy" style="max-width:100%;height:auto"/>
+                    </span>
+                            
+                <figcaption>Hình 6.13 (a) Một người đi trên vòng quay ngựa gỗ cảm thấy như thể anh ta đang bị ném ra. Lực giả này được gọi là lực ly tâm — nó giải thích chuyển động của người đi trong hệ quy chiếu quay. (b) Trong một hệ quy chiếu quán tính và theo các định luật của Newton, quán tính của anh ta mang anh ta đi chứ không phải một lực thật (người đi không tô bóng có Fnet=0Fnet=0 và đi theo một đường thẳng). Một lực thật, FcentripetalFcentripetal, cần thiết để gây ra một đường tròn.</figcaption></figure></div>                 
+                         
+        <p id="import-auto-id3295097">Tác động quán tính này, mang bạn ra xa tâm quay nếu không có lực hướng tâm để gây ra chuyển động tròn, được sử dụng tốt trong máy ly tâm (xem Hình 6.14). Một máy ly tâm quay một mẫu rất nhanh, như đã đề cập trước đó trong chương này. Nhìn từ hệ quy chiếu quay, lực ly tâm giả ném các hạt ra ngoài, đẩy nhanh sự lắng đọng của chúng. Vận tốc góc càng lớn, lực ly tâm càng lớn. Nhưng điều thực sự xảy ra là quán tính của các hạt mang chúng dọc theo một đường tiếp tuyến với vòng tròn trong khi ống nghiệm bị ép theo một đường tròn bởi một lực hướng tâm.</p>
+        
+        
+        
+        <div id="import-auto-id2521081"><figure><span id="import-auto-id2680923">
+                <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/428bb87b0191d92985bf0cce0b777d668c085f57" alt="Một ống nghiệm được lắp trong một máy ly tâm. Máy ly tâm đang quay về phía trái. Vectơ lực quán tính lên một hạt bên trong chất lỏng được hướng về phía trái. Lực ly tâm được hướng về phía đáy của ống nghiệm. Vận tốc góc được đánh dấu là omega." loading="lazy" style="max-width:100%;height:auto"/>
+            </span>
+            
+        <figcaption>Hình 6.14 Máy ly tâm sử dụng quán tính để thực hiện nhiệm vụ của chúng. Các hạt trong trầm tích chất lỏng đi ra vì quán tính của chúng mang chúng ra xa tâm quay. Vận tốc góc lớn của máy ly tâm đẩy nhanh sự lắng đọng. Cuối cùng, các hạt sẽ tiếp xúc với thành ống nghiệm, sau đó sẽ cung cấp lực hướng tâm cần thiết để làm chúng chuyển động theo một vòng tròn bán kính không đổi.</figcaption></figure></div><p id="import-auto-id1514230">Bây giờ hãy xem xét điều gì xảy ra nếu một thứ gì đó chuyển động trong một hệ quy chiếu quay. Ví dụ, điều gì xảy ra nếu bạn trượt một quả bóng trực tiếp ra xa tâm của vòng quay ngựa gỗ, như trình bày trong Hình 6.15? Quả bóng đi theo một đường thẳng so với Trái Đất (giả sử ma sát không đáng kể) và một đường cong sang phải trên bề mặt vòng quay ngựa gỗ. Một người đứng cạnh vòng quay ngựa gỗ thấy quả bóng chuyển động thẳng và vòng quay ngựa gỗ quay bên dưới nó. Trong hệ quy chiếu của vòng quay ngựa gỗ, chúng ta giải thích đường cong rõ ràng sang phải bằng cách sử dụng một lực giả, được gọi là lực Coriolis, làm quả bóng cong sang phải. Lực Coriolis giả có thể được sử dụng bởi bất kỳ ai trong hệ quy chiếu đó để giải thích tại sao các vật đi theo các đường cong và cho phép chúng ta áp dụng các định luật của Newton trong các hệ quy chiếu không quán tính.</p><div id="import-auto-id1471752"><figure><span id="import-auto-id2062693">
+                <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bdd1c021017ccd95e057b4533ee17ca00d721706" alt="Trong hình, một đứa trẻ trên một vòng quay ngựa gỗ được trình bày. Một người trượt một quả bóng từ tâm từ điểm A về phía điểm B. Đường đi được quả bóng bao phủ trên vòng quay ngựa gỗ được trình bày, là một đường cong. Quả bóng đến một điểm xa điểm B." loading="lazy" style="max-width:100%;height:auto"/>
+            </span>
+            
+        <figcaption>Hình 6.15 Nhìn xuống sự quay ngược chiều kim đồng hồ của một vòng quay ngựa gỗ, chúng ta thấy rằng một quả bóng trượt thẳng về phía cạnh đi theo một đường cong sang phải. Người trượt quả bóng về phía điểm B, bắt đầu tại điểm A. Cả hai điểm quay đến các vị trí tô bóng (A’ và B’) được trình bày trong thời gian quả bóng đi theo đường cong trong hệ quay và một đường thẳng trong hệ của Trái Đất.</figcaption></figure></div><p id="import-auto-id2691475">Cho đến bây giờ, chúng ta đã xem xét Trái Đất là một hệ quy chiếu quán tính với ít hoặc không lo lắng về các tác động do sự quay của nó. Tuy nhiên các tác động như vậy tồn tại — trong sự quay của các hệ thống thời tiết, ví dụ. Hầu hết các hệ quả của sự quay của Trái Đất có thể được hiểu định tính bằng phép tương tự với vòng quay ngựa gỗ. Nhìn từ trên Bắc Cực, Trái Đất quay ngược chiều kim đồng hồ, cũng như vòng quay ngựa gỗ trong Hình 6.15. Như trên vòng quay ngựa gỗ, bất kỳ chuyển động nào trong bán cầu bắc của Trái Đất trải nghiệm một lực Coriolis sang phải. Điều ngược lại xảy ra trong bán cầu nam; ở đó, lực sang trái. Vì vận tốc góc của Trái Đất nhỏ, lực Coriolis thường không đáng kể, nhưng đối với các chuyển động quy mô lớn, chẳng hạn mẫu gió, nó có các tác động đáng kể.</p>
+        
+        <p id="import-auto-id2056376">Lực Coriolis làm các cơn bão ở bán cầu bắc quay theo hướng ngược chiều kim đồng hồ, trong khi các xoáy thuận nhiệt đới (điều bão được gọi dưới đường xích đạo) ở bán cầu nam quay theo hướng chiều kim đồng hồ. Các thuật ngữ bão, bão nhiệt đới và bão xoáy là các tên đặc thù khu vực cho xoáy thuận nhiệt đới, các hệ thống bão đặc trưng bởi tâm áp thấp, gió mạnh và mưa lớn. Hình 6.16 giúp trình bày các sự quay này diễn ra như thế nào. Không khí chảy về phía bất kỳ vùng áp thấp nào, và xoáy thuận nhiệt đới chứa áp suất đặc biệt thấp. Vì vậy gió chảy về phía tâm của một xoáy thuận nhiệt đới hoặc một hệ thống thời tiết áp thấp tại bề mặt. Ở bán cầu bắc, các gió hướng vào trong này bị lệch sang phải, như trình bày trong hình, tạo ra một sự lưu thông ngược chiều kim đồng hồ tại bề mặt cho các vùng áp thấp thuộc bất kỳ loại nào. Áp thấp tại bề mặt liên quan đến không khí bốc lên, cũng tạo ra sự làm mát và hình thành mây, làm các mẫu áp thấp khá rõ ràng từ không gian. Ngược lại, lưu thông gió quanh các vùng áp cao là theo chiều kim đồng hồ ở bán cầu bắc nhưng ít rõ ràng hơn vì áp cao liên quan đến không khí chìm xuống, tạo ra bầu trời trong.</p>
+        
+        <p id="import-auto-id2398818">Sự quay của xoáy thuận nhiệt đới và đường đi của một quả bóng trên vòng quay ngựa gỗ cũng có thể được giải thích bằng quán tính và sự quay của hệ bên dưới. Khi các hệ không quán tính được sử dụng, các lực giả, chẳng hạn lực Coriolis, phải được phát minh để giải thích đường cong. Không có nguồn vật lý có thể xác định cho các lực giả này. Trong một hệ quán tính, quán tính giải thích đường đi, và không có lực nào được thấy không có một nguồn có thể xác định. Cả hai quan điểm đều cho phép chúng ta mô tả tự nhiên, nhưng một quan điểm trong một hệ quán tính là đơn giản nhất và đúng nhất, theo nghĩa mọi lực có nguồn gốc và giải thích thật.</p>
+        
+        
+        
+        <div id="import-auto-id2962993"><figure><span id="import-auto-id2968886">
+                <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b2e642295f05847a270a449d34450e5e662cc865" alt="Hình a là một ảnh vệ tinh của một cơn bão quay theo hướng ngược chiều kim đồng hồ. Các hình b, c, và d là sơ đồ. Trong hình b, có bốn mũi tên hướng về phía một vùng áp thấp tại một điểm từ Bắc, Đông, Tây và Nam. Gần mỗi mũi tên có một vectơ chấm màu xanh lá quay về phía phải tại đầu mũi tên của nó trình bày hướng của lực Coriolis. Trong hình c, có một vòng tròn nhỏ hướng ngược chiều kim đồng hồ trên vùng áp thấp, trình bày rằng gió bị lệch bởi lực Coriolis. Trong hình d, một vùng áp cao được trình bày. Quanh nó có bốn vectơ màu xanh lá hướng về phía phải của chúng gần đầu mũi tên. Hình e là một ảnh vệ tinh của một xoáy thuận nhiệt đới ở bán cầu nam. Hướng của xoáy thuận này là theo chiều kim đồng hồ." loading="lazy" style="max-width:100%;height:auto"/>
+            </span>
+            
+        <figcaption>Hình 6.16 (a) Sự quay ngược chiều kim đồng hồ của cơn bão bán cầu bắc này là một hệ quả chính của lực Coriolis. (ghi công: NASA) (b) Không có lực Coriolis, không khí sẽ chảy thẳng vào một vùng áp thấp, chẳng hạn vùng được tìm thấy trong xoáy thuận nhiệt đới. (c) Lực Coriolis làm lệch gió sang phải, tạo ra một sự quay ngược chiều kim đồng hồ. (d) Gió chảy ra xa một vùng áp cao cũng bị lệch sang phải, tạo ra một sự quay theo chiều kim đồng hồ. (e) Hướng quay ngược lại được tạo ra bởi lực Coriolis ở bán cầu nam, dẫn đến xoáy thuận nhiệt đới. (ghi công: NASA)</figcaption></figure></div>
+       
+     
+       
+     
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_df3cd28b-1aba-4abc-84d7-54224fbd2a78"><h2 id="page_df3cd28b-1aba-4abc-84d7-54224fbd2a78_titlecreatedbycookbook">6.5 Định luật vạn vật hấp dẫn của Newton</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Giải thích lực hấp dẫn của Trái Đất.</li>
+<li>Mô tả tác động hấp dẫn của Mặt Trăng lên Trái Đất.</li>
+<li>Thảo luận tình trạng không trọng lượng trong không gian.</li>
+<li>Xem xét thí nghiệm Cavendish</li>
+</ul>
+  </section>
+    
+    <p id="import-auto-id1985819">Đau chân, một quả táo rơi, và quỹ đạo của Mặt Trăng có điểm gì chung? Mỗi điều được gây ra bởi lực hấp dẫn. Chân của chúng ta bị căng bởi việc đỡ trọng lượng của chúng ta — lực hấp dẫn của Trái Đất lên chúng ta. Một quả táo rơi khỏi một cây vì cùng lực tác dụng vài mét trên bề mặt Trái Đất. Và Mặt Trăng quay quanh Trái Đất vì trọng lực có thể cung cấp lực hướng tâm cần thiết ở khoảng cách hàng trăm triệu mét. Thực tế, cùng lực làm các hành tinh quay quanh Mặt Trời, các ngôi sao quay quanh tâm thiên hà, và các thiên hà cụm lại với nhau. Trọng lực là một ví dụ khác về sự đơn giản nền tảng trong tự nhiên. Nó là lực yếu nhất trong bốn lực cơ bản được tìm thấy trong tự nhiên, và theo một số cách ít được hiểu nhất. Nó là một lực tác dụng ở khoảng cách, không có tiếp xúc vật lý, và được biểu diễn bằng một công thức hợp lệ mọi nơi trong vũ trụ, đối với khối lượng và khoảng cách thay đổi từ nhỏ bé đến khổng lồ.</p>
+    
+    <p id="import-auto-id2588782">Ngài Isaac Newton là nhà khoa học đầu tiên định nghĩa chính xác lực hấp dẫn, và trình bày rằng nó có thể giải thích cả các vật rơi và chuyển động thiên văn. Xem Hình 6.17. Nhưng Newton không phải người đầu tiên nghi ngờ rằng cùng lực gây ra cả trọng lượng của chúng ta và chuyển động của các hành tinh. Người tiền nhiệm của ông Galileo Galilei đã khẳng định rằng các vật rơi và chuyển động hành tinh có cùng nguyên nhân. Một số người cùng thời với Newton, chẳng hạn Robert Hooke, Christopher Wren, và Edmund Halley, cũng đã đạt một số tiến bộ hướng tới hiểu hấp dẫn. Nhưng Newton là người đầu tiên đề xuất một dạng toán học chính xác và sử dụng dạng đó để trình bày rằng chuyển động của các thiên thể nên là các đường conic — vòng tròn, elip, parabol và hyperbol. Dự đoán lý thuyết này là một chiến thắng lớn — đã được biết trong một thời gian rằng mặt trăng, hành tinh và sao chổi đi theo các đường như vậy, nhưng không ai có thể đề xuất một cơ chế làm chúng đi theo các đường này chứ không phải các đường khác. Các nhà khoa học và nhà toán học nổi bật khác của thời đó, đặc biệt những người ngoài nước Anh, miễn cưỡng chấp nhận các nguyên lý của Newton. Phải nhờ công trình của một triết gia, nhà văn và nhà khoa học nổi bật khác, Émilie du Châtelet, để thiết lập hấp dẫn Newton là định luật chính xác và bao quát. Du Châtelet, người trước đó đã đặt nền tảng cho hiểu biết về bảo toàn năng lượng cũng như nguyên lý rằng ánh sáng không có khối lượng, đã dịch và bổ sung công trình quan trọng của Newton. Bà cũng sử dụng giải tích để giải thích trọng lực, điều này giúp dẫn đến sự chấp nhận của nó.</p><div id="import-auto-id2409649"><figure><span id="import-auto-id1570917">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f2779cc14ce24bb64e63f651a4cfc61f70555d44" alt="Hình bên trái cho thấy một hình ảnh đồ họa của một người ngồi dưới một cây cẩn thận nhìn về phía một quả táo rơi khỏi cây trên anh ta. Có một hình ảnh của một con sông sau anh ta và một hình ảnh của Mặt Trời trên bầu trời. Hình bên phải cho thấy một người ngồi tại một bàn cầm một compa chống lại một cuốn sách mở. Cô ấy đang mặc một chiếc váy thanh lịch và có một mô hình thiên văn sau cô ấy." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.17 Theo các ghi chép ban đầu, Newton được truyền cảm hứng để tạo kết nối giữa các vật rơi và chuyển động thiên văn khi ông thấy một quả táo rơi khỏi một cây và nhận ra rằng nếu lực hấp dẫn có thể mở rộng trên mặt đất đến một cây, nó cũng có thể đến Mặt Trời. Cảm hứng từ quả táo của Newton là một phần của văn hóa dân gian toàn thế giới và thậm chí có thể dựa trên thực tế. Định luật vạn vật hấp dẫn của Newton và các định luật chuyển động của ông đã trả lời các câu hỏi rất cũ về tự nhiên và đưa ra sự hỗ trợ to lớn cho khái niệm về sự đơn giản và thống nhất nền tảng trong tự nhiên. Như nhiều khám phá cách mạng, nó không được chấp nhận ngay lập tức. Nhà khoa học và triết gia Pháp nổi bật Émilie du Châtelet đã giúp thiết lập lý thuyết của Newton ở Pháp và châu Âu lục địa.</figcaption></figure></div><p id="import-auto-id1922568">Lực hấp dẫn tương đối đơn giản. Nó luôn hấp dẫn, và nó chỉ phụ thuộc vào các khối lượng liên quan và khoảng cách giữa chúng. Nêu bằng ngôn ngữ hiện đại, định luật vạn vật hấp dẫn của Newton nêu rằng mọi hạt trong vũ trụ hút mọi hạt khác với một lực dọc theo một đường nối chúng. Lực tỉ lệ trực tiếp với tích khối lượng của chúng và tỉ lệ nghịch với bình phương khoảng cách giữa chúng.</p>
+
+    
+
+    <div id="import-auto-id2406145"><figure><span id="import-auto-id3356604">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d67bf2458b970dffe7b17d192514b7ccc7c8e9f0" alt="Hình đã cho cho thấy hai vật tròn, một với khối lượng lớn hơn M ở phía phải, và một khác với khối lượng nhỏ hơn m ở phía trái. Một điểm ở tâm của mỗi vật được trình bày, với cả hai mô tả khối tâm của các vật tại các điểm này. Một đường được vẽ nối tâm của các vật và được ghi nhãn là r. Hai mũi tên đỏ, một từ mỗi tâm của các vật, được vẽ về phía nhau và được ghi nhãn là F, độ lớn của lực hấp dẫn lên cả hai vật." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.18 Hấp dẫn hấp dẫn dọc theo một đường nối các khối tâm của hai vật này. Độ lớn của lực giống nhau trên mỗi vật, nhất quán với định luật thứ ba của Newton.</figcaption></figure></div><div id="fs-id1985511"><header><h3>Cảnh báo hiểu lầm</h3></header><section>
+<div>
+    <p id="import-auto-id1916708">Độ lớn của lực trên mỗi vật (một vật có khối lượng lớn hơn vật kia) giống nhau, nhất quán với định luật thứ ba của Newton.</p>
+    </div></section></div>
+    
+    <p id="import-auto-id2963071">Các vật chúng ta đang xử lý có xu hướng lớn. Để đơn giản hóa tình huống chúng ta giả sử rằng vật hành xử như thể toàn bộ khối lượng của nó tập trung tại một điểm cụ thể được gọi là khối tâm (CM). Khái niệm khối tâm áp dụng cả cho một vật đơn, mở rộng và cho một hệ các vật có thể đang chuyển động tương đối với nhau. Khối tâm là vị trí trung bình của khối lượng nếu chúng ta chia vật (hoặc hệ) thành các mảnh có khối lượng bằng nhau. Khối tâm của một hệ các vật sẽ đáp ứng với các lực ngoài như thể mọi khối lượng của hệ tập trung ở đó. Đối với hai vật có khối lượng mm và MM với khoảng cách rr giữa các khối tâm của chúng, phương trình cho định luật vạn vật hấp dẫn của Newton là</p><div id="eip-492"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>F</mi><mo>=</mo><mi>G</mi></mrow><mfrac><mstyle><mrow><mtext>mM</mtext></mrow></mstyle><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>F</mi><mo>=</mo><mi>G</mi></mrow><mfrac><mstyle><mrow><mtext>mM</mtext></mrow></mstyle><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.40</span>
+</div>
+</div><p id="import-auto-id2400686">trong đó FF là độ lớn của lực hấp dẫn và GG là một yếu tố tỉ lệ được gọi là hằng số hấp dẫn. GG là một hằng số hấp dẫn phổ quát — tức là, nó được nghĩ là giống nhau mọi nơi trong vũ trụ. Nó đã được đo bằng thực nghiệm là</p><div id="eip-939"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>G</mi>
+                    <mo>=</mo>
+                    <mn>6</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>674</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                        <mrow>
+                          <mrow>
+                            <mo>−</mo>
+                            <mtext>11</mtext>
+                          </mrow>
+                        </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mfrac>
+                    <mrow>
+                      <mtext>N</mtext>
+                      <mo>⋅</mo>
+                      <msup>
+                        <mtext>m</mtext>
+
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+
+                      </msup>
+                    </mrow>
+                    <msup>
+                      <mtext>kg</mtext>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>G</mi>
+                    <mo>=</mo>
+                    <mn>6</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>674</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                        <mrow>
+                          <mrow>
+                            <mo>−</mo>
+                            <mtext>11</mtext>
+                          </mrow>
+                        </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mfrac>
+                    <mrow>
+                      <mtext>N</mtext>
+                      <mo>⋅</mo>
+                      <msup>
+                        <mtext>m</mtext>
+
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+
+                      </msup>
+                    </mrow>
+                    <msup>
+                      <mtext>kg</mtext>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.41</span>
+</div>
+</div><p id="import-auto-id2611373">theo đơn vị SI. Lưu ý rằng các đơn vị của GG sao cho một lực tính bằng newton được thu được từ F=GmMr2F=GmMr2, khi xem xét khối lượng tính bằng kilogam và khoảng cách tính bằng mét. Ví dụ, hai khối lượng 1.000 kg cách nhau 1.000 m sẽ trải nghiệm một hấp dẫn hấp dẫn 6.674×10−11N6.674×10−11N. Đây là một lực cực kỳ nhỏ. Độ lớn nhỏ của lực hấp dẫn nhất quán với trải nghiệm hằng ngày. Chúng ta không biết rằng ngay cả các vật lớn như núi tác dụng lực hấp dẫn lên chúng ta. Thực tế, trọng lượng cơ thể của chúng ta là lực hút của toàn bộ Trái Đất lên chúng ta với khối lượng 6×1024kg6×1024kg.</p><p id="import-auto-id3399613">Nhớ lại rằng gia tốc do trọng lực gg khoảng 9.80 m/s29.80 m/s2 trên Trái Đất. Bây giờ chúng ta có thể xác định tại sao điều này như vậy. Trọng lượng của một vật mg là lực hấp dẫn giữa nó và Trái Đất. Thay thế mg cho FF trong định luật vạn vật hấp dẫn của Newton cho</p><div id="eip-171"><math><semantics><mrow><mrow><mrow><mrow><mrow><mstyle><mrow><mtext>mg</mtext></mrow></mstyle><mo>=</mo><mi>G</mi></mrow><mfrac><mstyle><mrow><mtext>mM</mtext></mrow></mstyle><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mstyle><mrow><mtext>mg</mtext></mrow></mstyle><mo>=</mo><mi>G</mi></mrow><mfrac><mstyle><mrow><mtext>mM</mtext></mrow></mstyle><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.42</span>
+</div>
+</div><p id="import-auto-id2598999">trong đó mm là khối lượng của vật, MM là khối lượng của Trái Đất, và rr là khoảng cách đến tâm Trái Đất (khoảng cách giữa các khối tâm của vật và Trái Đất). Xem Hình 6.19. Khối lượng mm của vật triệt tiêu, để lại một phương trình cho gg:</p><div id="eip-713"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>g</mi><mo>=</mo><mi>G</mi></mrow><mfrac><mi>M</mi><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>g</mi><mo>=</mo><mi>G</mi></mrow><mfrac><mi>M</mi><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.43</span>
+</div>
+</div><p id="import-auto-id1350038">Thay thế các giá trị đã biết cho khối lượng và bán kính của Trái Đất (đến ba chữ số có nghĩa),</p>
+    
+    <div id="eip-216"><math><semantics><mrow><mrow><mrow><mrow><mi>g</mi><mo>=</mo><mrow><mfenced><mrow><mn>6</mn><mtext>.</mtext><mrow><mtext>67</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mtext>11</mtext></mrow></mrow></msup></mrow><mfrac><mrow><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>kg</mtext><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mfenced><mo>×</mo><mfrac><mrow><mn>5</mn><mtext>.</mtext><mrow><mtext>98</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mtext>24</mtext></mrow></msup></mrow><mspace/><mtext>kg</mtext></mrow><mrow><mo>(</mo><mn>6</mn><mtext>.</mtext><mrow><mtext>38</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>6</mn></mrow></msup></mrow><mspace/><mtext>m</mtext><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>g</mi><mo>=</mo><mrow><mfenced><mrow><mn>6</mn><mtext>.</mtext><mrow><mtext>67</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mtext>11</mtext></mrow></mrow></msup></mrow><mfrac><mrow><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>kg</mtext><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mfenced><mo>×</mo><mfrac><mrow><mn>5</mn><mtext>.</mtext><mrow><mtext>98</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mtext>24</mtext></mrow></msup></mrow><mspace/><mtext>kg</mtext></mrow><mrow><mo>(</mo><mn>6</mn><mtext>.</mtext><mrow><mtext>38</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>6</mn></mrow></msup></mrow><mspace/><mtext>m</mtext><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.44</span>
+</div>
+</div><p id="import-auto-id3177920">và chúng ta được một giá trị cho gia tốc của một vật rơi:</p>
+    
+    <div id="eip-206"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>g</mi>
+                    <mo>=</mo>
+                    <mn>9</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mtext>80</mtext>
+                  <mspace/>
+                  <msup>
+                    <mtext>m/s</mtext>
+
+                      <mrow>
+                        <mn>2</mn>
+
+                      </mrow>
+
+                  </msup>
+<mo>.</mo>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+          </mrow>
+
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>g</mi>
+                    <mo>=</mo>
+                    <mn>9</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mtext>80</mtext>
+                  <mspace/>
+                  <msup>
+                    <mtext>m/s</mtext>
+
+                      <mrow>
+                        <mn>2</mn>
+
+                      </mrow>
+
+                  </msup>
+<mo>.</mo>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.45</span>
+</div>
+</div><div id="import-auto-id2448812"><figure><span id="import-auto-id1475306">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a05dd135b45915b559d904b1089fd73657033cd0" alt="Hình đã cho cho thấy hai hình ảnh tròn cạnh nhau. Hình ảnh tròn lớn hơn ở bên trái cho thấy Trái Đất, với một bản đồ châu Phi trên nó ở tâm, và góc phần tư đầu tiên trong vòng tròn là một sơ đồ đường trình bày các lớp dưới bề mặt Trái Đất. Hình ảnh tròn thứ hai cho thấy một ngôi nhà trên bề mặt Trái Đất và một mũi tên đường dọc từ tâm của nó đến điểm xuống trong vòng tròn là khoảng cách bán kính của nó từ bề mặt Trái Đất. Một đường tương tự trình bày bán kính của Trái Đất cũng được vẽ trong góc phần tư đầu tiên của hình ảnh đầu tiên theo cách nghiêng từ điểm tâm đến đường tròn." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.19 Khoảng cách giữa các khối tâm của Trái Đất và một vật trên bề mặt của nó rất gần giống như bán kính của Trái Đất, vì Trái Đất lớn hơn nhiều so với vật.</figcaption></figure></div><p id="import-auto-id3047246">Đây là giá trị dự kiến và không phụ thuộc vào khối lượng của vật. Định luật hấp dẫn của Newton đưa quan sát của Galileo rằng mọi khối lượng rơi với cùng gia tốc tiến thêm một bước, giải thích quan sát theo một lực làm các vật rơi — thực tế, theo một lực hút tồn tại phổ quát giữa các khối lượng.</p>
+    
+    <div id="fs-id1588288"><header><h3>Thí nghiệm tại nhà</h3></header><section>
+<div>
+
+    <p id="import-auto-id2600596">Lấy một viên bi, một quả bóng và một cái thìa và thả chúng từ cùng độ cao. Chúng có chạm sàn cùng lúc không? Nếu bạn cũng thả một mảnh giấy, nó có hành xử như các vật khác không? Giải thích quan sát của bạn.</p>
+    </div></section></div><div id="fs-id1921551"><header><h3>Kết nối</h3></header><section>
+<div>
+
+    <p id="import-auto-id1411938">Các nỗ lực vẫn đang được thực hiện để hiểu lực hấp dẫn. Như chúng ta sẽ thấy trong Vật lý hạt, vật lý hiện đại đang khám phá các kết nối của trọng lực với các lực khác, không gian và thời gian. Thuyết tương đối rộng thay đổi quan điểm của chúng ta về hấp dẫn, dẫn chúng ta nghĩ về hấp dẫn như làm cong không gian và thời gian.</p></div></section></div><p id="import-auto-id2421209">Trong ví dụ sau, chúng ta thực hiện một so sánh tương tự với một so sánh do chính Newton thực hiện. Ông lưu ý rằng nếu lực hấp dẫn làm Mặt Trăng quay quanh Trái Đất, thì gia tốc do trọng lực nên bằng gia tốc hướng tâm của Mặt Trăng trong quỹ đạo của nó. Newton thấy rằng hai gia tốc đồng ý "khá gần."</p>
+    
+    <div id="fs-id3174863"><header><h3>Ví dụ 6.6</h3></header><section>
+<div><h4>Lực hấp dẫn của Trái Đất là lực hướng tâm làm Mặt Trăng chuyển động theo một đường cong</h4>
+    <p id="import-auto-id3201539">(a) Tìm gia tốc do trọng lực của Trái Đất tại khoảng cách của Mặt Trăng.</p>
+    <p id="import-auto-id1412810">(b) Tính gia tốc hướng tâm cần để giữ Mặt Trăng trong quỹ đạo của nó (giả sử một quỹ đạo tròn quanh một Trái Đất cố định), và so sánh nó với giá trị của gia tốc do trọng lực của Trái Đất bạn vừa tìm thấy.</p>
+    <p id="import-auto-id2209681"/><h4>Chiến lược cho (a)</h4>
+    
+    <p id="import-auto-id2415283">Phép tính này giống như phép tính tìm gia tốc do trọng lực tại bề mặt Trái Đất, ngoại trừ rrlà khoảng cách từ tâm Trái Đất đến tâm Mặt Trăng. Bán kính của quỹ đạo gần tròn của Mặt Trăng là 3.84×108m3.84×108m.</p><p id="import-auto-id1229298"/><h4>Lời giải cho (a)</h4>
+    
+    <p id="import-auto-id3035856">Thay thế các giá trị đã biết vào biểu thức cho gg được tìm thấy ở trên, nhớ rằng MM là khối lượng của Trái Đất không phải Mặt Trăng, cho</p><div id="eip-972"><math><semantics><mrow><mrow><mrow>
+<mtable>
+<mtr><mtd><mi>g</mi></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mrow><mrow><mrow><mrow><mi>G</mi></mrow><mrow><mfrac><mi>M</mi><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac><mo>=</mo><mrow><mfenced><mrow><mn>6</mn><mtext>.</mtext><mrow><mtext>67</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mtext>11</mtext></mrow></mrow></msup></mrow><mfrac><mrow><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>kg</mtext><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mfenced><mo>×</mo><mfrac><mrow><mn>5</mn><mtext>.</mtext><mrow><mtext>98</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mtext>24</mtext></mrow></msup></mrow><mspace/><mtext>kg</mtext></mrow><mrow><mo>(</mo><mn>3</mn><mtext>.</mtext><mrow><mtext>84</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>8</mn></mrow></msup></mrow><mspace/><mtext>m</mtext><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></mrow></mrow></mrow></mrow></mtd>
+</mtr>
+
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mrow><mrow><mn>2</mn></mrow><mtext>.</mtext><mrow><mtext>70</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>3</mn></mrow></mrow></msup></mrow><mspace/><msup><mtext>m/s.</mtext><mrow><mn>2</mn></mrow></msup></mrow></mtd>
+</mtr></mtable><mrow/></mrow></mrow></mrow><annotation-xml><mrow><mrow>
+<mtable>
+<mtr><mtd><mi>g</mi></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mrow><mrow><mrow><mrow><mi>G</mi></mrow><mrow><mfrac><mi>M</mi><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac><mo>=</mo><mrow><mfenced><mrow><mn>6</mn><mtext>.</mtext><mrow><mtext>67</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mtext>11</mtext></mrow></mrow></msup></mrow><mfrac><mrow><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>kg</mtext><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mfenced><mo>×</mo><mfrac><mrow><mn>5</mn><mtext>.</mtext><mrow><mtext>98</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mtext>24</mtext></mrow></msup></mrow><mspace/><mtext>kg</mtext></mrow><mrow><mo>(</mo><mn>3</mn><mtext>.</mtext><mrow><mtext>84</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>8</mn></mrow></msup></mrow><mspace/><mtext>m</mtext><msup><mo>)</mo><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></mrow></mrow></mrow></mrow></mtd>
+</mtr>
+
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mrow><mrow><mn>2</mn></mrow><mtext>.</mtext><mrow><mtext>70</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>3</mn></mrow></mrow></msup></mrow><mspace/><msup><mtext>m/s.</mtext><mrow><mn>2</mn></mrow></msup></mrow></mtd>
+</mtr></mtable><mrow/></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.46</span>
+</div>
+</div><p id="import-auto-id2401376"/><h4>Chiến lược cho (b)</h4>
+    
+    <p id="import-auto-id2443770">Gia tốc hướng tâm có thể được tính bằng một trong hai dạng của</p>
+    <div id="eip-859"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mtable>
+                      <mtr>
+                        <mtd>
+                          <mrow>
+                            <mrow>
+                              <msub>
+                                <mi>a</mi>
+
+                                  <mrow>
+                                    <mi>c</mi>
+                                  </mrow>
+
+                              </msub>
+                              <mo>=</mo>
+                              <mfrac>
+                                <msup>
+                                  <mi>v</mi>
+
+                                    <mrow>
+                                      <mn>2</mn>
+                                    </mrow>
+
+                                </msup>
+                                <mi>r</mi>
+                              </mfrac>
+                            </mrow>
+                            <mrow/>
+                          </mrow>
+                        </mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd>
+                          <mrow>
+                            <msub>
+                              <mi>a</mi>
+
+                                <mrow>
+                                  <mi>c</mi>
+                                </mrow>
+
+                            </msub>
+                            <mo>=</mo>
+                            <msup>
+                              <mi>rω</mi>
+
+                                <mrow>
+                                  <mn>2</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow>
+                        </mtd>
+                      </mtr>
+                    </mtable>
+                    <mo>}</mo>
+                  </mrow>
+                  <mtext>.</mtext>
+                </mrow>
+              </mrow>
+          </mrow>
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mtable>
+                      <mtr>
+                        <mtd>
+                          <mrow>
+                            <mrow>
+                              <msub>
+                                <mi>a</mi>
+
+                                  <mrow>
+                                    <mi>c</mi>
+                                  </mrow>
+
+                              </msub>
+                              <mo>=</mo>
+                              <mfrac>
+                                <msup>
+                                  <mi>v</mi>
+
+                                    <mrow>
+                                      <mn>2</mn>
+                                    </mrow>
+
+                                </msup>
+                                <mi>r</mi>
+                              </mfrac>
+                            </mrow>
+                            <mrow/>
+                          </mrow>
+                        </mtd>
+                      </mtr>
+                      <mtr>
+                        <mtd>
+                          <mrow>
+                            <msub>
+                              <mi>a</mi>
+
+                                <mrow>
+                                  <mi>c</mi>
+                                </mrow>
+
+                            </msub>
+                            <mo>=</mo>
+                            <msup>
+                              <mi>rω</mi>
+
+                                <mrow>
+                                  <mn>2</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow>
+                        </mtd>
+                      </mtr>
+                    </mtable>
+                    <mo>}</mo>
+                  </mrow>
+                  <mtext>.</mtext>
+                </mrow>
+              </mrow>
+          </mrow></annotation-xml></semantics></math><div>
+  <span>6.47</span>
+</div>
+</div><p id="import-auto-id2639919">Chúng ta chọn sử dụng dạng thứ hai:</p>
+    <div id="eip-562"><math><semantics><mrow><mrow><mrow><mrow><msub><mi>a</mi><mrow><mi>c</mi></mrow></msub><mo>=</mo><msup><mi>rω</mi><mrow><mn>2</mn></mrow></msup></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><msub><mi>a</mi><mrow><mi>c</mi></mrow></msub><mo>=</mo><msup><mi>rω</mi><mrow><mn>2</mn></mrow></msup></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.48</span>
+</div>
+</div><p id="import-auto-id2598708">trong đó ωω là vận tốc góc của Mặt Trăng quanh Trái Đất.</p>
+    <p id="import-auto-id3455550"/><h4>Lời giải cho (b)</h4>
+    
+    <p id="import-auto-id2042988">Cho rằng chu kỳ (thời gian cần để thực hiện một vòng quay hoàn chỉnh) của quỹ đạo Mặt Trăng là 27.3 ngày, (d) và sử dụng</p><div id="eip-281"><math><semantics><mrow>
+        
+          <mrow>
+<mn>1 d</mn>
+                    <mo>×</mo>
+<mn>24</mn>
+                        <mfrac>
+                          <mtext>hr</mtext>                          <mtext>d</mtext>
+
+                        </mfrac>
+                      <mo>×</mo>
+<mn>60</mn>
+                      <mfrac>
+                          <mn>min</mn>
+                          <mtext>hr</mtext>
+                      </mfrac>
+                      <mo>×</mo>
+                    <mn>60</mn>
+                   <mfrac>
+                          <mn>s</mn>
+                          <mtext>min</mtext>
+                      </mfrac>
+                      <mo>=</mo>
+                      <mtext>86,400 s</mtext>
+
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+<mn>1 d</mn>
+                    <mo>×</mo>
+<mn>24</mn>
+                        <mfrac>
+                          <mtext>hr</mtext>                          <mtext>d</mtext>
+
+                        </mfrac>
+                      <mo>×</mo>
+<mn>60</mn>
+                      <mfrac>
+                          <mn>min</mn>
+                          <mtext>hr</mtext>
+                      </mfrac>
+                      <mo>×</mo>
+                    <mn>60</mn>
+                   <mfrac>
+                          <mn>s</mn>
+                          <mtext>min</mtext>
+                      </mfrac>
+                      <mo>=</mo>
+                      <mtext>86,400 s</mtext>
+
+          </mrow></annotation-xml></semantics></math> <div>
+  <span>6.49</span>
+</div>
+</div><p id="eip-605">chúng ta thấy rằng</p><div id="eip-54"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mrow>
+                      <mrow>
+                        <mi>ω</mi>
+                        <mo>=</mo>
+                        <mfrac>
+                         <mrow>
+                          <mtext>Δ</mtext>
+                          <mi>θ</mi>
+                         </mrow>
+                         <mrow>
+                          <mtext>Δ</mtext>
+                          <mi>t</mi>
+                         </mrow>
+                        </mfrac>
+                      </mrow>
+                      <mo>=</mo>
+                      <mfrac>
+                        <mrow>
+                          <mn>2π</mn><mspace/>
+                          <mtext> rad</mtext>
+                        </mrow>
+                        <mrow>
+                          <mo>(</mo>
+                          <mtext>27</mtext>
+                          <mtext>.</mtext>
+                          <mtext>3 d</mtext>
+                          <mo>)</mo>
+                          <mo>(</mo>
+                          <mtext>86,400 s/d</mtext>
+                          <mo>)</mo>
+                        </mrow>
+                      </mfrac>
+                    </mrow>
+                    <mo>=</mo>
+                    <mn>2</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>66</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                        <mrow>
+                          <mrow>
+                            <mo>−</mo>
+                            <mn>6</mn>
+                          </mrow>
+                        </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mfrac>
+                    <mtext>rad</mtext>
+                    <mtext>s</mtext>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+<mo>.</mo>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mrow>
+                      <mrow>
+                        <mi>ω</mi>
+                        <mo>=</mo>
+                        <mfrac>
+                         <mrow>
+                          <mtext>Δ</mtext>
+                          <mi>θ</mi>
+                         </mrow>
+                         <mrow>
+                          <mtext>Δ</mtext>
+                          <mi>t</mi>
+                         </mrow>
+                        </mfrac>
+                      </mrow>
+                      <mo>=</mo>
+                      <mfrac>
+                        <mrow>
+                          <mn>2π</mn><mspace/>
+                          <mtext> rad</mtext>
+                        </mrow>
+                        <mrow>
+                          <mo>(</mo>
+                          <mtext>27</mtext>
+                          <mtext>.</mtext>
+                          <mtext>3 d</mtext>
+                          <mo>)</mo>
+                          <mo>(</mo>
+                          <mtext>86,400 s/d</mtext>
+                          <mo>)</mo>
+                        </mrow>
+                      </mfrac>
+                    </mrow>
+                    <mo>=</mo>
+                    <mn>2</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>66</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                        <mrow>
+                          <mrow>
+                            <mo>−</mo>
+                            <mn>6</mn>
+                          </mrow>
+                        </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mfrac>
+                    <mtext>rad</mtext>
+                    <mtext>s</mtext>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+<mo>.</mo>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.50</span>
+</div>
+</div><p id="import-auto-id3209830">Gia tốc hướng tâm là</p>
+    <div id="eip-959"><math><semantics><mrow>
+        
+          <mrow>
+            <mrow>
+              <mtable>
+                <mtr><mtd> <msub>
+                                <mi>a</mi>
+
+                                  <mrow>
+                                    <mi>c</mi>
+                                  </mrow>
+
+                              </msub></mtd>
+<mtd>                              <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+
+                      <mrow>
+                        <mrow>
+                          <mrow>
+                            <mrow>
+
+
+                              <msup>
+                                <mi>rω</mi>
+
+                                  <mrow>
+                                    <mn>2</mn>
+                                  </mrow>
+
+                              </msup>
+                            </mrow>
+                            <mo>=</mo>
+                            <mo>(</mo>
+                          </mrow>
+                          <mn>3</mn>
+                          <mtext>.</mtext>
+                          <mrow>
+                            <mtext>84</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mn>8</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>m</mtext>
+                          <mo>)</mo>
+                          <mo>(</mo>
+                          <mn>2</mn>
+                          <mtext>.</mtext>
+                          <mrow>
+                            <mtext>66</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mrow>
+                                    <mo>−</mo>
+                                    <mn>6</mn>
+                                  </mrow>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>rad/s</mtext>
+                          <msup>
+                            <mo>)</mo>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                      <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <mrow>
+                      <mtext>2.72</mtext>
+                      <mo>×</mo>
+                      <msup>
+                        <mtext>10</mtext>
+
+                          <mrow>
+                            <mrow>
+                              <mo>−</mo>
+                              <mn>3</mn>
+                            </mrow>
+                          </mrow>
+
+                      </msup>
+                    </mrow><mspace/>
+                    <msup>
+                      <mtext>m/s.</mtext>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+                    </msup>
+                  </mrow></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+
+          </mrow>
+      </mrow><annotation-xml><mrow>
+            <mrow>
+              <mtable>
+                <mtr><mtd> <msub>
+                                <mi>a</mi>
+
+                                  <mrow>
+                                    <mi>c</mi>
+                                  </mrow>
+
+                              </msub></mtd>
+<mtd>                              <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+
+                      <mrow>
+                        <mrow>
+                          <mrow>
+                            <mrow>
+
+
+                              <msup>
+                                <mi>rω</mi>
+
+                                  <mrow>
+                                    <mn>2</mn>
+                                  </mrow>
+
+                              </msup>
+                            </mrow>
+                            <mo>=</mo>
+                            <mo>(</mo>
+                          </mrow>
+                          <mn>3</mn>
+                          <mtext>.</mtext>
+                          <mrow>
+                            <mtext>84</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mn>8</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>m</mtext>
+                          <mo>)</mo>
+                          <mo>(</mo>
+                          <mn>2</mn>
+                          <mtext>.</mtext>
+                          <mrow>
+                            <mtext>66</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mrow>
+                                    <mo>−</mo>
+                                    <mn>6</mn>
+                                  </mrow>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>rad/s</mtext>
+                          <msup>
+                            <mo>)</mo>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                      <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <mrow>
+                      <mtext>2.72</mtext>
+                      <mo>×</mo>
+                      <msup>
+                        <mtext>10</mtext>
+
+                          <mrow>
+                            <mrow>
+                              <mo>−</mo>
+                              <mn>3</mn>
+                            </mrow>
+                          </mrow>
+
+                      </msup>
+                    </mrow><mspace/>
+                    <msup>
+                      <mtext>m/s.</mtext>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+                    </msup>
+                  </mrow></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>6.51</span>
+</div>
+</div><p id="import-auto-id1449846">Hướng của gia tốc về phía tâm Trái Đất.</p>
+    <p id="import-auto-id2070280"/><h4>Thảo luận</h4>
+    
+    <p id="import-auto-id3361664">Gia tốc hướng tâm của Mặt Trăng được tìm thấy trong (b) khác ít hơn 1% so với gia tốc do trọng lực của Trái Đất được tìm thấy trong (a). Sự đồng ý này là gần đúng vì quỹ đạo của Mặt Trăng hơi elip, và Trái Đất không đứng yên (thay vào đó hệ Trái Đất-Mặt Trăng quay quanh khối tâm của nó, nằm khoảng 1700 km dưới bề mặt Trái Đất). Hàm ý rõ ràng là lực hấp dẫn của Trái Đất làm Mặt Trăng quay quanh Trái Đất.</p>
+    </div></section></div>
+    
+    <p id="import-auto-id3254894">Tại sao Trái Đất không đứng yên khi Mặt Trăng quay quanh nó? Điều này vì, như dự kiến từ định luật thứ ba của Newton, nếu Trái Đất tác dụng một lực lên Mặt Trăng, thì Mặt Trăng nên tác dụng một lực bằng và ngược lại lên Trái Đất (xem Hình 6.20). Chúng ta không cảm nhận tác động của Mặt Trăng lên chuyển động của Trái Đất, vì trọng lực của Mặt Trăng di chuyển cơ thể chúng ta cùng với Trái Đất nhưng có các dấu hiệu khác trên Trái Đất trình bày rõ ràng tác động của lực hấp dẫn của Mặt Trăng như thảo luận trong Vệ tinh và các định luật Kepler: một lập luận cho sự đơn giản.</p><div id="import-auto-id1955361"><figure><span id="import-auto-id1462138">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c8b1d64d75dd8d90dc134c018c0a037f5134d2bc" alt="Hình a cho thấy Trái Đất và Mặt Trăng quanh nó quay quanh theo một đường tròn được trình bày ở đây là một vòng tròn quanh Trái Đất với một mũi tên trên nó trình bày hướng ngược chiều kim đồng hồ của Mặt Trăng. Khối tâm của vòng tròn được trình bày ở đây với một điểm trên Trái Đất không phải tâm của Trái Đất mà chỉ ở bên phải tâm của nó. Hình b cho thấy Mặt Trời và sự quay ngược chiều kim đồng hồ của Trái Đất quanh nó, theo một đường elip, có dao động. Dọc theo đường này khối tâm của Trái Đất-Mặt Trăng cũng được trình bày; nó đi theo đường elip không dao động." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.20 (a) Trái Đất và Mặt Trăng quay xấp xỉ một lần một tháng quanh khối tâm chung của chúng. (b) Khối tâm của chúng quay quanh Mặt Trời trong một quỹ đạo elip, nhưng đường đi của Trái Đất quanh Mặt Trời có "dao động" trong đó. Các dao động tương tự trong đường đi của các ngôi sao đã được quan sát và được xem là bằng chứng trực tiếp về các hành tinh quay quanh các ngôi sao đó. Điều này quan trọng vì ánh sáng phản xạ của các hành tinh thường quá mờ để được quan sát.</figcaption></figure></div><section id="fs-id1927792"><h3>Thủy triều</h3>
+    <p id="import-auto-id1933204">Thủy triều đại dương là một kết quả rất quan sát được của trọng lực Mặt Trăng tác dụng lên Trái Đất. Hình 6.21 là một hình vẽ đơn giản hóa vị trí của Mặt Trăng so với thủy triều. Vì nước dễ chảy trên bề mặt Trái Đất, một thủy triều cao được tạo ra ở phía Trái Đất gần Mặt Trăng nhất, nơi lực kéo hấp dẫn của Mặt Trăng mạnh nhất. Tại sao cũng có một thủy triều cao ở phía đối diện của Trái Đất? Đáp án là Trái Đất bị kéo về phía Mặt Trăng nhiều hơn nước ở phía xa, vì Trái Đất gần Mặt Trăng hơn. Vì vậy nước ở phía Trái Đất gần Mặt Trăng nhất bị kéo ra xa Trái Đất, và Trái Đất bị kéo ra xa nước ở phía xa. Khi Trái Đất quay, chỗ phồng thủy triều (một tác động của các lực thủy triều giữa một vệ tinh tự nhiên đang quay quanh và hành tinh chính mà nó quay quanh) giữ hướng của nó với Mặt Trăng. Vì vậy có hai thủy triều mỗi ngày (chu kỳ thủy triều thực tế khoảng 12 giờ và 25.2 phút), vì Mặt Trăng cũng di chuyển trong quỹ đạo của nó mỗi ngày).</p>
+
+    <div id="import-auto-id2404894"><figure><span id="import-auto-id2002799">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/54e14c9ea4218254f80da8f04c894dd2210e8f76" alt="Hình đã cho cho thấy một elip, bên trong đó có một hình ảnh tròn của Trái Đất. Có một mũi tên cong ở phần dưới của hình ảnh Trái Đất chỉ theo hướng ngược chiều kim đồng hồ. Phía phải và trái của elip được ghi nhãn là Thủy triều cao và phía trên và dưới được ghi nhãn là Thủy triều thấp. Bên cạnh hình ảnh này một hình ảnh tròn của Mặt Trăng cũng được cho với các điểm trình bày các hố trên nó. Một vectơ thẳng đứng lên từ đỉnh của nó cũng được trình bày, cho thấy hướng vận tốc của Mặt Trăng." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.21 Mặt Trăng gây ra thủy triều đại dương bằng cách hút nước ở phía gần nhiều hơn Trái Đất, và bằng cách hút Trái Đất nhiều hơn nước ở phía xa. Khoảng cách và kích thước không theo tỉ lệ. Đối với biểu diễn đơn giản hóa này của hệ Trái Đất-Mặt Trăng, có hai thủy triều cao và hai thủy triều thấp mỗi ngày tại bất kỳ vị trí nào, vì Trái Đất quay dưới chỗ phồng thủy triều.</figcaption></figure></div><p id="import-auto-id2590545">Mặt Trời cũng ảnh hưởng đến thủy triều, mặc dù nó có khoảng một nửa tác động của Mặt Trăng. Tuy nhiên, các thủy triều lớn nhất, được gọi là thủy triều xuân, xảy ra khi Trái Đất, Mặt Trăng và Mặt Trời thẳng hàng. Các thủy triều nhỏ nhất, được gọi là thủy triều kém, xảy ra khi Mặt Trời ở một góc 90º90º với sự thẳng hàng Trái Đất-Mặt Trăng.</p><div id="import-auto-id1849515"><figure><span id="import-auto-id3180320">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3ce01c6f2f100ad78060edb04ca8891ef4b286e7" alt="Hình a cho thấy một elip, bên trong đó có một hình ảnh tròn của Trái Đất. Có một mũi tên cong ở phần dưới của hình ảnh Trái Đất chỉ theo hướng ngược chiều kim đồng hồ. Bên cạnh hình ảnh này một hình ảnh tròn của Mặt Trăng cũng được cho với các điểm trình bày các hố trên nó. Một vectơ thẳng đứng lên từ đỉnh của nó cũng được vẽ, trình bày hướng vận tốc. Ở phía phải của hình ảnh, một hình ảnh của Mặt Trời cũng được trình bày, có dạng tròn với các dao động nhọn khắp biên của nó. Hình b cho thấy một elip, bên trong đó có một hình ảnh tròn của Trái Đất. Có một mũi tên cong ở phần dưới của hình ảnh Trái Đất chỉ theo hướng ngược chiều kim đồng hồ. Bên cạnh hình ảnh này một hình ảnh tròn của Mặt Trăng cũng được cho với các điểm trình bày các hố trên nó. Một vectơ thẳng đứng xuống từ đáy của nó cũng được vẽ, trình bày hướng vận tốc. Ở phía phải của hình ảnh, một hình ảnh của Mặt Trời cũng được trình bày, có dạng tròn và các dao động nhọn khắp biên của nó. Hình c cho thấy một elip, bên trong đó có một hình ảnh tròn của Trái Đất. Có một mũi tên cong ở phần dưới của hình ảnh Trái Đất chỉ theo hướng ngược chiều kim đồng hồ. Bên cạnh hình ảnh này một hình ảnh tròn của Mặt Trăng cũng được cho với các điểm trình bày các hố trên nó. Một vectơ ngang về phía phải từ phía phải của nó cũng được vẽ, trình bày hướng vận tốc. Ở phía phải của hình ảnh, một hình ảnh của Mặt Trời cũng được trình bày, có dạng tròn và các dao động nhọn khắp biên của nó." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.22 (a, b) Thủy triều xuân: các thủy triều cao nhất xảy ra khi Trái Đất, Mặt Trăng và Mặt Trời thẳng hàng. (c) Thủy triều kém: các thủy triều thấp nhất xảy ra khi Mặt Trời nằm ở 90º90º với sự thẳng hàng Trái Đất-Mặt Trăng. Lưu ý rằng hình này không được vẽ theo tỉ lệ.</figcaption></figure></div><p id="import-auto-id3262630">Thủy triều không độc nhất đối với Trái Đất mà xảy ra trong nhiều hệ thiên văn. Các thủy triều cực đoan nhất xảy ra nơi lực hấp dẫn mạnh nhất và thay đổi nhanh nhất, chẳng hạn gần lỗ đen (xem Hình 6.23). Một số ứng cử viên có khả năng cho lỗ đen đã được quan sát trong thiên hà của chúng ta. Những thứ này có khối lượng lớn hơn Mặt Trời nhưng chỉ có đường kính vài kilômét. Các lực thủy triều gần chúng lớn đến mức chúng thực sự có thể xé vật chất khỏi một ngôi sao đồng hành.</p><div id="import-auto-id3051120"><figure><span id="import-auto-id2398724">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e81788fa069959ab47f95dbd52fc0bfd6ae79f63" alt="Hình cho thấy một ngôi sao trên bầu trời gần một lỗ đen. Lực thủy triều của lỗ đen đang xé vật chất khỏi bề mặt của ngôi sao." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.23 Một lỗ đen là một vật với trọng lực mạnh đến mức ngay cả ánh sáng không thể thoát khỏi nó. Lỗ đen này được tạo ra bởi siêu tân tinh của một ngôi sao trong một hệ hai ngôi sao. Các lực thủy triều được tạo ra bởi lỗ đen lớn đến mức nó xé vật chất khỏi ngôi sao đồng hành. Vật chất này bị nén và nóng lên khi nó bị hút vào lỗ đen, tạo ra ánh sáng và tia X quan sát được từ Trái Đất.</figcaption></figure></div></section>
+  
+  <section id="fs-id1999730"><h3>"Không trọng lượng" và vi trọng lực</h3>
+    <p id="import-auto-id2971741">Trái ngược với lực hấp dẫn to lớn gần lỗ đen là trường hấp dẫn rõ ràng được các nhà du hành vũ trụ quay quanh Trái Đất trải nghiệm. Tác động của "không trọng lượng" lên một nhà du hành vũ trụ ở quỹ đạo trong nhiều tháng là gì? Hoặc tác động của không trọng lượng lên sự phát triển của cây là gì? Không trọng lượng không có nghĩa là một nhà du hành vũ trụ không bị lực hấp dẫn tác dụng. Không có "trọng lực bằng không" trong quỹ đạo của một nhà du hành vũ trụ. Thuật ngữ chỉ có nghĩa là nhà du hành vũ trụ đang rơi tự do, gia tốc với gia tốc do trọng lực. Nếu một cáp thang máy đứt, hành khách bên trong sẽ rơi tự do và sẽ trải nghiệm không trọng lượng. Bạn có thể trải nghiệm các giai đoạn ngắn không trọng lượng trong một số trò chơi ở công viên giải trí.</p>
+
+    <div id="import-auto-id1849514"><figure><span id="import-auto-id3180330">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/eb0d1d62157213e09cd24695500a10d9cee189af" alt="Hình cho thấy một số nhà du hành vũ trụ nổi bên trong Trạm Vũ trụ Quốc tế" loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.24 Các nhà du hành vũ trụ trải nghiệm không trọng lượng trên Trạm Vũ trụ Quốc tế. (ghi công: NASA)</figcaption></figure></div><p id="import-auto-id1422346">Vi trọng lực đề cập đến một môi trường trong đó gia tốc tổng hợp rõ ràng của một vật nhỏ so với gia tốc được tạo ra bởi Trái Đất tại bề mặt của nó. Nhiều chủ đề sinh học và vật lý thú vị đã được nghiên cứu trong ba thập kỷ qua với sự hiện diện của vi trọng lực. Mối quan tâm ngay lập tức là tác động lên các nhà du hành vũ trụ của thời gian dài trong không gian bên ngoài, chẳng hạn tại Trạm Vũ trụ Quốc tế. Các nhà nghiên cứu đã quan sát rằng cơ sẽ teo (mất đi) trong môi trường này. Cũng có một sự mất khối lượng xương tương ứng. Nghiên cứu tiếp tục về sự thích nghi tim mạch với chuyến bay vũ trụ. Trên Trái Đất, huyết áp thường cao hơn ở bàn chân so với ở đầu, vì cột máu cao hơn tác dụng một lực hướng xuống lên nó, do trọng lực. Khi đứng, 70% máu của bạn dưới mức tim, trong khi ở tư thế ngang, điều ngược lại xảy ra. Sự vắng mặt của chênh lệch áp suất này có sự khác biệt gì lên tim?</p>
+    <p id="import-auto-id2453606">Một số phát hiện trong sinh lý học người trong không gian có thể quan trọng về mặt lâm sàng đối với việc quản lý bệnh tật trở lại Trái Đất. Theo một ghi chú hơi tiêu cực, chuyến bay vũ trụ được biết là ảnh hưởng đến hệ miễn dịch người, có thể làm các thành viên phi hành đoàn dễ bị bệnh truyền nhiễm hơn. Các thí nghiệm được bay trong không gian cũng đã trình bày rằng một số vi khuẩn phát triển nhanh hơn trong vi trọng lực so với trên Trái Đất. Tuy nhiên, theo một ghi chú tích cực, các nghiên cứu cho thấy sản xuất kháng sinh vi sinh có thể tăng gấp hai trong các nuôi cấy trồng trong không gian. Người ta hy vọng có thể hiểu các cơ chế này để các thành công tương tự có thể đạt được trên mặt đất. Trong một lĩnh vực khác của nghiên cứu không gian vật lý, tinh thể vô cơ và tinh thể protein đã được trồng trong không gian bên ngoài có chất lượng cao hơn nhiều so với bất kỳ tinh thể nào trồng trên Trái Đất, vì vậy các nghiên cứu tinh thể học về cấu trúc của chúng có thể cho kết quả tốt hơn nhiều.</p>
+    <p id="import-auto-id2035009">Cây đã tiến hóa với kích thích trọng lực và với cảm biến trọng lực. Rễ phát triển xuống và chồi phát triển lên. Cây có thể cung cấp một hệ hỗ trợ sự sống cho các nhiệm vụ không gian dài hạn bằng cách tái tạo khí quyển, làm sạch nước và sản xuất thực phẩm. Một số nghiên cứu đã cho thấy sự phát triển và phát triển của cây không bị ảnh hưởng bởi trọng lực, nhưng vẫn có sự không chắc chắn về các thay đổi cấu trúc trong cây trồng trong một môi trường vi trọng lực.</p>
+    </section>
+    
+    <section id="fs-id2963380"><h3>Thí nghiệm Cavendish: khi đó và bây giờ</h3>
+    <p id="import-auto-id2658323">Như đã lưu ý trước đó, hằng số hấp dẫn phổ quát GG được xác định bằng thực nghiệm. Định nghĩa này đầu tiên được thực hiện chính xác bởi Henry Cavendish (1731–1810), một nhà khoa học người Anh, vào năm 1798, hơn 100 năm sau khi Newton công bố định luật vạn vật hấp dẫn của ông. Phép đo GG rất cơ bản và quan trọng vì nó xác định sức mạnh của một trong bốn lực trong tự nhiên. Thí nghiệm của Cavendish rất khó vì ông đo hấp dẫn hấp dẫn nhỏ bé giữa hai khối lượng kích thước thông thường (tối đa hàng chục kilogam), sử dụng thiết bị như trong Hình 6.25. Đáng chú ý, giá trị của ông cho GG khác ít hơn 1% so với giá trị hiện đại tốt nhất.</p><p id="import-auto-id1941298">Một hệ quả quan trọng của việc biết GG là một giá trị chính xác cho khối lượng của Trái Đất cuối cùng có thể được thu được. Điều này được thực hiện bằng cách đo gia tốc do trọng lực chính xác nhất có thể và sau đó tính khối lượng của Trái Đất MM từ mối quan hệ định luật vạn vật hấp dẫn của Newton cho</p>
+    <div id="eip-176"><math><semantics><mrow><mrow><mrow><mrow><mrow><mstyle><mrow><mtext>mg</mtext></mrow></mstyle><mo>=</mo><mi>G</mi></mrow><mfrac><mstyle><mrow><mtext>mM</mtext></mrow></mstyle><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mstyle><mrow><mtext>mg</mtext></mrow></mstyle><mo>=</mo><mi>G</mi></mrow><mfrac><mstyle><mrow><mtext>mM</mtext></mrow></mstyle><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>,</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.52</span>
+</div>
+</div><p id="import-auto-id1575651">trong đó mm là khối lượng của vật, MM là khối lượng của Trái Đất, và rr là khoảng cách đến tâm Trái Đất (khoảng cách giữa các khối tâm của vật và Trái Đất). Xem Hình 6.18. Khối lượng mm của vật triệt tiêu, để lại một phương trình cho gg:</p><div id="eip-150"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>g</mi><mo>=</mo><mi>G</mi></mrow><mfrac><mi>M</mi><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>g</mi><mo>=</mo><mi>G</mi></mrow><mfrac><mi>M</mi><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.53</span>
+</div>
+</div><p id="import-auto-id1362546">Sắp xếp lại để giải cho MM cho</p>
+    <div id="eip-857"><math><semantics><mrow><mrow><mrow><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><msup><mi>gr</mi><mrow><mn>2</mn></mrow></msup></mrow><mi>G</mi></mfrac></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><msup><mi>gr</mi><mrow><mn>2</mn></mrow></msup></mrow><mi>G</mi></mfrac></mrow></mrow><mrow/><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.54</span>
+</div>
+</div><p id="import-auto-id2956916">Vì vậy MM có thể được tính vì mọi đại lượng ở vế phải, bao gồm bán kính của Trái Đất rr, đều đã biết từ các phép đo trực tiếp. Chúng ta sẽ thấy trong Vệ tinh và các định luật Kepler: một lập luận cho sự đơn giản rằng việc biết GG cũng cho phép xác định khối lượng thiên văn. Thú vị là, trong mọi hằng số cơ bản trong vật lý, GG cho đến nay là hằng số được xác định kém nhất.</p><p id="import-auto-id2930159">Thí nghiệm Cavendish cũng được sử dụng để khám phá các khía cạnh khác của trọng lực. Một trong những câu hỏi thú vị nhất là liệu lực hấp dẫn có phụ thuộc vào chất cũng như khối lượng — ví dụ, liệu một kilogam chì tác dụng cùng lực kéo hấp dẫn như một kilogam nước. Một nhà khoa học người Hungary tên Roland von Eötvös đã tiên phong cuộc điều tra này vào đầu thế kỷ 20. Ông thấy, với độ chính xác năm phần tỉ, rằng lực hấp dẫn không phụ thuộc vào chất. Các thí nghiệm như vậy tiếp tục ngày nay, và đã cải thiện các phép đo của Eötvös. Các thí nghiệm loại Cavendish chẳng hạn những thí nghiệm của Eric Adelberger và những người khác tại Đại học Washington, cũng đã đặt các giới hạn nghiêm ngặt lên khả năng của một lực thứ năm và đã xác minh một dự đoán chính của thuyết tương đối rộng — rằng năng lượng hấp dẫn đóng góp vào khối lượng nghỉ. Các phép đo đang diễn ra ở đó sử dụng một cân xoắn và một tấm song song (không phải hình cầu, như Cavendish đã sử dụng) để xem xét định luật hấp dẫn của Newton hoạt động như thế nào trên các khoảng cách dưới milimét. Trên quy mô nhỏ này, các tác động hấp dẫn có rời khỏi định luật nghịch đảo bình phương không? Cho đến nay, không có độ lệch nào được quan sát.</p><div id="import-auto-id2055450"><figure><span id="import-auto-id1999963">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/69df41f15dea06389647e33c45c17901a0c03fff" alt="Trong hình, có một giá đỡ tròn tại sàn giữ hai thanh trọng lượng trên nó gắn qua một vật dạng cốc ngược lắp trên giá đỡ. Thanh đầu tiên trên này là một tấm phẳng ngang và chứa hai hình cầu khối lượng M tại đầu của nó. Ngay trên thanh này là một thanh dạng gậy giữ hai vật hình cầu khối lượng m tại đầu của nó. Trên thanh này là gương tại tâm của thiết bị hướng về phía đông. Sự quay của thiết bị này trên trục của giá đỡ là ngược chiều kim đồng hồ. Một nguồn sáng ở phía phải của thiết bị phát ra một tia sáng về phía gương sau đó được phản xạ về phía một thanh thang đo ở phía phải thiết bị dưới nguồn sáng." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+      <figcaption>Hình 6.25 Cavendish đã sử dụng một thiết bị như thế này để đo hấp dẫn hấp dẫn giữa hai hình cầu treo (mm) và hai hình cầu trên giá đỡ (MM) bằng cách quan sát lượng xoắn (vặn) được tạo ra trong sợi. Khoảng cách giữa các khối lượng có thể thay đổi để kiểm tra sự phụ thuộc của lực vào khoảng cách. Các thí nghiệm hiện đại loại này tiếp tục khám phá trọng lực.</figcaption></figure></div>
+    </section>
+
+
+
+
+    
+    
+      
+      
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_4a4407ed-0969-4018-806f-6ea728d6efb4"><h2 id="page_4a4407ed-0969-4018-806f-6ea728d6efb4_titlecreatedbycookbook">6.6 Vệ tinh và các định luật Kepler: một lập luận cho sự đơn giản</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Nêu các định luật Kepler về chuyển động hành tinh.</li>
+<li>Suy ra định luật Kepler thứ ba cho các quỹ đạo tròn.</li>
+<li>Thảo luận mô hình Ptolemaic của vũ trụ.</li>
+</ul>
+  </section>
+    
+    <p id="import-auto-id1818552">Các ví dụ về quỹ đạo hấp dẫn rất nhiều. Hàng trăm vệ tinh nhân tạo quay quanh Trái Đất cùng với hàng nghìn mảnh vụn. Quỹ đạo của Mặt Trăng quanh Trái Đất đã hấp dẫn con người từ thời xa xưa. Quỹ đạo của các hành tinh, tiểu hành tinh, sao băng và sao chổi quanh Mặt Trời không kém thú vị. Nếu chúng ta nhìn xa hơn, chúng ta thấy số lượng gần như không tưởng tượng được của các ngôi sao, thiên hà và các thiên thể khác quay quanh nhau và tương tác qua trọng lực.</p>
+    
+    <p id="import-auto-id3004537">Mọi chuyển động này được chi phối bởi lực hấp dẫn, và có thể mô tả chúng đến các mức độ chính xác khác nhau. Các mô tả chính xác của các hệ phức tạp phải được thực hiện với các máy tính lớn. Tuy nhiên, chúng ta có thể mô tả một lớp quỹ đạo quan trọng mà không sử dụng máy tính, và chúng ta sẽ thấy việc nghiên cứu chúng là hướng dẫn. Các quỹ đạo này có các đặc điểm sau:</p>
+    
+    <ol id="fs-id2953600"><li id="import-auto-id1405601">Một khối lượng nhỏ mm quay quanh một khối lượng lớn hơn nhiều MM. Điều này cho phép chúng ta xem chuyển động như thể MM đứng yên — thực tế, như thể từ một hệ quy chiếu quán tính đặt trên MM — mà không có lỗi đáng kể. Khối lượng mm là vệ tinh của MM, nếu quỹ đạo bị ràng buộc hấp dẫn.</li>
+<li>Hệ bị cô lập khỏi các khối lượng khác. Điều này cho phép chúng ta bỏ qua bất kỳ tác động nhỏ nào do các khối lượng bên ngoài.</li>
+    </ol><p id="import-auto-id2437647">Các điều kiện được thỏa mãn, đến xấp xỉ tốt, bởi các vệ tinh của Trái Đất (bao gồm Mặt Trăng), bởi các vật quay quanh Mặt Trời, và bởi các vệ tinh của các hành tinh khác. Về mặt lịch sử, các hành tinh được nghiên cứu đầu tiên, và có một bộ cổ điển ba định luật, được gọi là các định luật Kepler về chuyển động hành tinh, mô tả quỹ đạo của mọi vật thỏa mãn hai điều kiện trước (không chỉ các hành tinh trong hệ mặt trời của chúng ta). Các định luật mô tả này được đặt tên cho nhà thiên văn học người Đức Johannes Kepler (1571–1630), người đã nghĩ ra chúng sau khi nghiên cứu cẩn thận (trong khoảng 20 năm) một lượng lớn quan sát chuyển động hành tinh được ghi chép tỉ mỉ do Tycho Brahe (1546–1601) thực hiện. Việc thu thập cẩn thận và ghi chép chi tiết các phương pháp và dữ liệu như vậy là dấu ấn của khoa học tốt. Dữ liệu cấu thành bằng chứng từ đó các diễn giải và ý nghĩa mới có thể được xây dựng.</p><section id="fs-id1996819"><h3>Các định luật Kepler về chuyển động hành tinh</h3>
+    <p id="import-auto-id1864170">Định luật thứ nhất của Kepler</p>
+    <p id="import-auto-id2971620">Quỹ đạo của mỗi hành tinh quanh Mặt Trời là một elip với Mặt Trời tại một tiêu điểm.</p>
+
+    <div id="import-auto-id1519172"><figure><span id="import-auto-id1569955">
+                <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/da0f504ebb81a5c2b59a70092cfbbdeb5f61b690" alt="Trong hình a, một elip được trình bày trên các trục tọa độ. Hai tiêu điểm của elip được nối đến một điểm m trên elip. Một bút chì được trình bày tại điểm m. Trong hình b đường elip của một hành tinh được trình bày. Tại tiêu điểm trái f-một của đường Mặt Trời được trình bày. Hành tinh được trình bày ngay trên Mặt Trời trên đường elip." loading="lazy" style="max-width:100%;height:auto"/></span>
+
+        <figcaption>Hình 6.26 (a) Một elip là một đường cong đóng sao cho tổng khoảng cách từ một điểm trên đường cong đến hai tiêu điểm (f1f1 và f2f2) là một hằng số. Bạn có thể vẽ một elip như trình bày bằng cách đặt một ghim tại mỗi tiêu điểm, và sau đó đặt một sợi dây quanh một bút chì và các ghim và vạch một đường trên giấy. Một vòng tròn là một trường hợp đặc biệt của một elip trong đó hai tiêu điểm trùng nhau (vì vậy bất kỳ điểm nào trên vòng tròn đều cách tâm cùng khoảng cách). (b) Đối với bất kỳ quỹ đạo hấp dẫn đóng nào, mm đi theo một đường elip với MM tại một tiêu điểm. Định luật thứ nhất của Kepler nêu thực tế này cho các hành tinh quay quanh Mặt Trời.</figcaption></figure></div>
+        <p id="import-auto-id3199790">Định luật thứ hai của Kepler</p>
+    <p id="import-auto-id3197156">Mỗi hành tinh di chuyển sao cho một đường tưởng tượng vẽ từ Mặt Trời đến hành tinh quét các diện tích bằng nhau trong các thời gian bằng nhau (xem Hình 6.27).</p><p id="import-auto-id3210216">Định luật thứ ba của Kepler</p>
+    <p id="import-auto-id3176881">Tỉ số bình phương chu kỳ của bất kỳ hai hành tinh nào quanh Mặt Trời bằng tỉ số lập phương khoảng cách trung bình của chúng từ Mặt Trời. Ở dạng phương trình, điều này là</p>
+    <div id="eip-976"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mfrac>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                  <mo>=</mo>
+                  <mfrac>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+            <mrow><mtext>,</mtext></mrow>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mfrac>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                  <mo>=</mo>
+                  <mfrac>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+            <mrow><mtext>,</mtext></mrow>
+          </mrow></annotation-xml></semantics></math><div>
+  <span>6.55</span>
+</div>
+</div><p id="import-auto-id2030306">trong đó TT là chu kỳ (thời gian cho một quỹ đạo) và rr là bán kính trung bình. Phương trình này chỉ hợp lệ để so sánh hai khối lượng nhỏ quay quanh cùng một khối lượng lớn. Quan trọng nhất, đây chỉ là một phương trình mô tả, không cho thông tin về nguyên nhân của sự bằng nhau.</p>
+
+    <div id="import-auto-id1318502"><figure><span id="import-auto-id1531870">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6aef987c4efbe92be36790020648f109a3b12873" alt="Trong hình, đường elip của một hành tinh được trình bày. Mặt Trời tại tiêu điểm trái. Ba vùng tô bóng M A B, M C D và M E F được đánh dấu trên hình bằng cách nối Mặt Trời đến ba cặp điểm A B, C D, và E F trên đường elip. Vận tốc của hành tinh được trình bày trên hành tinh theo hướng tiếp tuyến với đường đi." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 6.27 Các vùng tô bóng có diện tích bằng nhau. Cần thời gian bằng nhau để mm đi từ A đến B, từ C đến D, từ E đến F. Khối lượng mm di chuyển nhanh nhất khi nó gần MM nhất. Định luật thứ hai của Kepler ban đầu được nghĩ ra cho các hành tinh quay quanh Mặt Trời, nhưng nó có tính hợp lệ rộng hơn.</figcaption></figure></div><p id="import-auto-id3449928">Lưu ý lại rằng trong khi, vì lý do lịch sử, các định luật Kepler được nêu cho các hành tinh quay quanh Mặt Trời, chúng thực ra hợp lệ cho mọi vật thỏa mãn hai điều kiện đã nêu trước đó.</p>
+    <div id="fs-id3008247"><header><h3>Ví dụ 6.7</h3></header><section>
+<div><h4>Tìm thời gian cho một quỹ đạo của một vệ tinh Trái Đất</h4>
+    <p id="import-auto-id3018158">Cho rằng Mặt Trăng quay quanh Trái Đất mỗi 27.3 d và nó ở khoảng cách trung bình 3.84×108m3.84×108m từ tâm Trái Đất, tính chu kỳ của một vệ tinh nhân tạo quay quanh ở độ cao trung bình 1500 km trên bề mặt Trái Đất.</p><p id="import-auto-id2031914"/><h4>Chiến lược</h4>
+    
+    <p id="import-auto-id1890433">Chu kỳ, hoặc thời gian cho một quỹ đạo, liên quan đến bán kính của quỹ đạo bởi định luật thứ ba của Kepler, được cho ở dạng toán học trong T 1 2 T 2 2 = r 1 3 r 2 3 T 1 2 T 2 2 = r 1 3 r 2 3 . Hãy sử dụng chỉ số dưới 1 cho Mặt Trăng và chỉ số dưới 2 cho vệ tinh. Chúng ta được yêu cầu tìm T2T2. Thông tin đã cho cho chúng ta biết rằng bán kính quỹ đạo của Mặt Trăng là r1=3.84×108mr1=3.84×108m, và chu kỳ của Mặt Trăng là T1=27.3 dT1=27.3 d. Chiều cao của vệ tinh nhân tạo trên bề mặt Trái Đất được cho, và vì vậy chúng ta phải cộng bán kính của Trái Đất (6380 km) để được r2=(1500+6380)km=7880kmr2=(1500+6380)km=7880km. Bây giờ mọi đại lượng đều đã biết, và vì vậy T2T2 có thể được tìm thấy.</p><p id="import-auto-id1413147"/><h4>Lời giải</h4>
+    
+    <p id="import-auto-id3068820">Định luật thứ ba của Kepler là</p>
+    <div id="eip-618"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mfrac>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                  <mo>=</mo>
+                  <mfrac>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+<mrow><mtext>.</mtext></mrow>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mfrac>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                  <mo>=</mo>
+                  <mfrac>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+<mrow><mtext>.</mtext></mrow>
+          </mrow></annotation-xml></semantics></math><div>
+  <span>6.56</span>
+</div>
+</div><p id="import-auto-id2599970">Để giải cho T2T2, chúng ta nhân chéo và lấy căn bậc hai, cho</p>
+    <div id="eip-113"><math><semantics><mrow><mrow><mrow><mrow><msubsup><mi>T</mi><mn>2</mn><mrow><mn> 2</mn></mrow></msubsup><mo>=</mo><mrow><msubsup><mi>T</mi><mn>1</mn><mn> 2</mn></msubsup><msup><mfenced><mfrac><msub><mi>r</mi><mrow><mn>2</mn></mrow></msub><msub><mi>r</mi><mrow><mn>1</mn></mrow></msub></mfrac></mfenced><mrow><mrow><mn>3</mn></mrow></mrow></msup></mrow></mrow></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><msubsup><mi>T</mi><mn>2</mn><mrow><mn> 2</mn></mrow></msubsup><mo>=</mo><mrow><msubsup><mi>T</mi><mn>1</mn><mn> 2</mn></msubsup><msup><mfenced><mfrac><msub><mi>r</mi><mrow><mn>2</mn></mrow></msub><msub><mi>r</mi><mrow><mn>1</mn></mrow></msub></mfrac></mfenced><mrow><mrow><mn>3</mn></mrow></mrow></msup></mrow></mrow></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.57</span>
+</div>
+</div><div id="eip-925"><math><semantics><mrow><mrow><mrow><mrow><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mrow><msub><mi>T</mi><mrow><mn>1</mn></mrow></msub><msup><mfenced><mfrac><msub><mi>r</mi><mrow><mn>2</mn></mrow></msub><msub><mi>r</mi><mrow><mn>1</mn></mrow></msub></mfrac></mfenced><mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></mrow></msup></mrow></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mrow><msub><mi>T</mi><mrow><mn>1</mn></mrow></msub><msup><mfenced><mfrac><msub><mi>r</mi><mrow><mn>2</mn></mrow></msub><msub><mi>r</mi><mrow><mn>1</mn></mrow></msub></mfrac></mfenced><mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></mrow></msup></mrow></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.58</span>
+</div>
+</div><p id="import-auto-id1324788">Thay giá trị đã biết cho</p>
+    <div id="eip-552"><math><semantics><mrow><mrow><mrow>
+<mtable>
+<mtr><mtd><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mrow><mrow><mrow><mrow><mtext>27.3 d</mtext></mrow><mrow><mo>×</mo><mfrac><mrow><mtext>24.0 h</mtext></mrow><mtext>d</mtext></mfrac></mrow><mo>×</mo><msup><mfenced><mfrac><mrow><mtext>7880 km</mtext></mrow><mrow><mn>3.84</mn><mrow><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext> km</mtext></mrow></mfrac></mfenced><mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></mrow></msup></mrow></mrow></mrow></mtd></mtr>
+
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mtext>1.93 h.</mtext></mrow></mtd>
+</mtr></mtable><mrow/></mrow></mrow></mrow><annotation-xml><mrow><mrow>
+<mtable>
+<mtr><mtd><msub><mi>T</mi><mrow><mn>2</mn></mrow></msub></mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mrow><mrow><mrow><mrow><mtext>27.3 d</mtext></mrow><mrow><mo>×</mo><mfrac><mrow><mtext>24.0 h</mtext></mrow><mtext>d</mtext></mfrac></mrow><mo>×</mo><msup><mfenced><mfrac><mrow><mtext>7880 km</mtext></mrow><mrow><mn>3.84</mn><mrow><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext> km</mtext></mrow></mfrac></mfenced><mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></mrow></msup></mrow></mrow></mrow></mtd></mtr>
+
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mtext>1.93 h.</mtext></mrow></mtd>
+</mtr></mtable><mrow/></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.59</span>
+</div>
+</div><p id="import-auto-id3112710"/><h4>Thảo luận</h4> This is a reasonable period for a satellite in a fairly low orbit. It is interesting that any satellite at this altitude will orbit in the same amount of time. This fact is related to the condition that the satellite’s mass is small compared with that of Earth. 
+    </div></section></div>
+    <p id="import-auto-id2991832">Mọi người ngay lập tức tìm kiếm ý nghĩa sâu hơn khi các định luật áp dụng rộng rãi, như các định luật Kepler, được khám phá. Newton là người thực hiện bước khổng lồ tiếp theo khi ông đề xuất định luật vạn vật hấp dẫn. Trong khi Kepler có thể khám phá điều gì đang xảy ra, Newton khám phá rằng lực hấp dẫn là nguyên nhân.</p></section>
+    
+    <section id="fs-id982181"><h3>Suy ra định luật thứ ba của Kepler cho các quỹ đạo tròn</h3>
+    <p id="import-auto-id2661224">Chúng ta sẽ suy ra định luật thứ ba của Kepler, bắt đầu với các định luật chuyển động của Newton và định luật vạn vật hấp dẫn của ông. Điểm là để chứng minh rằng lực hấp dẫn là nguyên nhân cho các định luật Kepler (mặc dù chúng ta sẽ chỉ suy ra định luật thứ ba).</p>
+    <p id="import-auto-id3112857">Hãy xem xét một quỹ đạo tròn của một khối lượng nhỏ mm quanh một khối lượng lớn MM, thỏa mãn hai điều kiện đã nêu ở đầu mục này. Trọng lực cung cấp lực hướng tâm cho khối lượng mm. Bắt đầu với định luật thứ hai của Newton áp dụng cho chuyển động tròn,</p><div id="eip-729"><math><semantics><mrow><mrow><mrow><mrow><mrow><mrow><msub><mi>F</mi><mrow><mrow><mtext>net</mtext></mrow></mrow></msub><mo>=</mo><mstyle><mrow><msub><mtext>ma</mtext><mrow><mtext>c</mtext></mrow></msub></mrow></mstyle></mrow><mo>=</mo><mi>m</mi></mrow><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mrow><msub><mi>F</mi><mrow><mrow><mtext>net</mtext></mrow></mrow></msub><mo>=</mo><mstyle><mrow><msub><mtext>ma</mtext><mrow><mtext>c</mtext></mrow></msub></mrow></mstyle></mrow><mo>=</mo><mi>m</mi></mrow><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.60</span>
+</div>
+</div><p id="import-auto-id3093322">Lực ngoài tổng hợp lên khối lượng mm là trọng lực, và vì vậy chúng ta thay thế lực hấp dẫn cho FnetFnet:</p><div id="eip-623"><math><semantics><mrow><mrow><mrow><mrow><mi>G</mi><mrow><mfrac><mstyle><mrow><mtext>mM</mtext></mrow></mstyle><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac><mo>=</mo><mi>m</mi></mrow><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>G</mi><mrow><mfrac><mstyle><mrow><mtext>mM</mtext></mrow></mstyle><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac><mo>=</mo><mi>m</mi></mrow><mfrac><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mi>r</mi></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.61</span>
+</div>
+</div><p id="import-auto-id2953376">Khối lượng mm triệt tiêu, cho</p>
+    <div id="eip-457"><math><semantics><mrow><mrow><mrow><mrow><mi>G</mi><mrow><mfrac><mi>M</mi><mi>r</mi></mfrac><mo>=</mo><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>G</mi><mrow><mfrac><mi>M</mi><mi>r</mi></mfrac><mo>=</mo><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup></mrow></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.62</span>
+</div>
+</div><p id="import-auto-id2601035">Thực tế mm triệt tiêu là một khía cạnh khác của thực tế thường được lưu ý rằng tại một vị trí nhất định mọi khối lượng rơi với cùng gia tốc. Ở đây chúng ta thấy rằng tại một bán kính quỹ đạo rr nhất định, mọi khối lượng quay quanh với cùng tốc độ. (Điều này được hàm ý bởi kết quả của ví dụ đã làm trước đó.) Bây giờ, để đến định luật thứ ba của Kepler, chúng ta phải đưa chu kỳ TT vào phương trình. Theo định nghĩa, chu kỳ TT là thời gian cho một quỹ đạo hoàn chỉnh. Bây giờ tốc độ trung bình vv là chu vi chia cho chu kỳ — tức là,</p>
+    <div id="eip-519"><math><semantics><mrow><mrow><mrow><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2π</mn><mi/><mi>r</mi></mrow><mi>T</mi></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2π</mn><mi/><mi>r</mi></mrow><mi>T</mi></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.63</span>
+</div>
+</div><p id="import-auto-id3163870">Thay thế điều này vào phương trình trước cho</p>
+     <div id="eip-362"><math><semantics><mrow><mrow><mrow><mrow><mi>G</mi><mrow><mfrac><mstyle><mrow><mtext>M</mtext></mrow></mstyle><mi>r</mi></mfrac><mo>=</mo></mrow><mfrac><mrow><msup><mi>4π</mi><mn>2</mn></msup><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mi>G</mi><mrow><mfrac><mstyle><mrow><mtext>M</mtext></mrow></mstyle><mi>r</mi></mfrac><mo>=</mo></mrow><mfrac><mrow><msup><mi>4π</mi><mn>2</mn></msup><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.64</span>
+</div>
+</div><p id="import-auto-id2423172">Giải cho T2T2 cho</p>
+    <div id="eip-444"><math><semantics><mrow><mrow><mrow><mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><msup><mn>4π</mn><mrow><mn>2</mn></mrow></msup><mstyle><mrow><mtext>GM</mtext></mrow></mstyle></mfrac></mrow><msup><mi>r</mi><mrow><mn>3</mn></mrow></msup></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><msup><mn>4π</mn><mrow><mn>2</mn></mrow></msup><mstyle><mrow><mtext>GM</mtext></mrow></mstyle></mfrac></mrow><msup><mi>r</mi><mrow><mn>3</mn></mrow></msup></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.65</span>
+</div>
+</div><p id="import-auto-id2680923">Sử dụng các chỉ số dưới 1 và 2 để biểu thị hai vệ tinh khác nhau, và lấy tỉ số của phương trình cuối cho vệ tinh 1 với vệ tinh 2 cho</p>
+    <div id="eip-209"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mfrac>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                  <mo>=</mo>
+                  <mfrac>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+           <mrow><mtext>.</mtext></mrow>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mfrac>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>T</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 2</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                  <mo>=</mo>
+                  <mfrac>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>1</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                    <msubsup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+
+                        <mrow>
+                          <mn> 3</mn>
+                        </mrow>
+
+                    </msubsup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+           <mrow><mtext>.</mtext></mrow>
+          </mrow></annotation-xml></semantics></math><div>
+  <span>6.66</span>
+</div>
+</div><p id="import-auto-id3258221">Đây là định luật thứ ba của Kepler. Lưu ý rằng định luật thứ ba của Kepler chỉ hợp lệ để so sánh các vệ tinh của cùng một vật mẹ, vì chỉ khi đó khối lượng của vật mẹ MM mới triệt tiêu.</p>
+    <p id="import-auto-id1397083">Bây giờ xem xét điều chúng ta được nếu chúng ta giải T2=4π2GMr3T2=4π2GMr3 cho tỉ số r3/T2r3/T2. Chúng ta được một mối quan hệ có thể được sử dụng để xác định khối lượng MM của một vật mẹ từ quỹ đạo của các vệ tinh của nó:</p><div id="eip-658"><math><semantics><mrow><mrow><mrow><mrow><mrow><mfrac><msup><mi>r</mi><mrow><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mfrac><mo>=</mo><mfrac><mi>G</mi><msup><mn>4π</mn><mrow><mn>2</mn></mrow></msup></mfrac></mrow><mi>M</mi></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mfrac><msup><mi>r</mi><mrow><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mfrac><mo>=</mo><mfrac><mi>G</mi><msup><mn>4π</mn><mrow><mn>2</mn></mrow></msup></mfrac></mrow><mi>M</mi></mrow></mrow><mrow><mtext>.</mtext></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>6.67</span>
+</div>
+</div><p id="import-auto-id3103939">Nếu rr và TT đã biết cho một vệ tinh, thì khối lượng MM của vật mẹ có thể được tính. Nguyên lý này đã được sử dụng rộng rãi để tìm khối lượng của các thiên thể có vệ tinh. Hơn nữa, tỉ số r3/T2r3/T2 nên là một hằng số cho mọi vệ tinh của cùng một vật mẹ (vì r3/T2=GM/4π2r3/T2=GM/4π2). (Xem Bảng 6.2).</p>
+    <p id="import-auto-id1980230">Rõ ràng từ Bảng 6.2 rằng tỉ số r3/T2r3/T2 là hằng số, ít nhất đến chữ số thứ ba, cho mọi vệ tinh được liệt kê của Mặt Trời, và cho những vệ tinh của Sao Mộc. Các biến thiên nhỏ trong tỉ số đó có hai nguyên nhân — sự không chắc chắn trong dữ liệu rr và TT, và sự nhiễu loạn của quỹ đạo do các vật khác. Thú vị là, các nhiễu loạn đó có thể — và đã được — sử dụng để dự đoán vị trí của các hành tinh và mặt trăng mới. Đây là một sự xác minh khác của định luật vạn vật hấp dẫn của Newton.</p>
+    <div id="fs-id3184618"><header><h3>Kết nối</h3></header><section>
+<div>
+    <p id="import-auto-id2407026">Định luật vạn vật hấp dẫn của Newton được sửa đổi bởi thuyết tương đối rộng của Einstein, như chúng ta sẽ thấy trong Vật lý hạt. Trọng lực của Newton không sai nghiêm trọng — nó đã và vẫn là một xấp xỉ cực kỳ tốt cho hầu hết các tình huống. Sự sửa đổi của Einstein rõ ràng nhất trong các trường hấp dẫn cực kỳ lớn, chẳng hạn gần lỗ đen. Tuy nhiên, thuyết tương đối rộng cũng giải thích các hiện tượng như các độ lệch nhỏ nhưng đã biết từ lâu của quỹ đạo hành tinh Sao Thủy khỏi các dự đoán cổ điển.</p></div></section></div>
+    </section>
+    
+    <section id="fs-id2660034"><h3>Lập luận cho sự đơn giản</h3>
+    <p id="import-auto-id2402527">Sự phát triển của định luật vạn vật hấp dẫn bởi Newton đóng một vai trò then chốt trong lịch sử tư tưởng. Trong khi vượt quá phạm vi của văn bản này để bao quát lịch sử đó chi tiết, chúng ta lưu ý một số điểm quan trọng. Định nghĩa hành tinh được đặt vào năm 2006 bởi Liên minh Thiên văn Quốc tế (IAU) nêu rằng trong hệ mặt trời, một hành tinh là một thiên thể:</p><ol id="fs-id2639331"><li id="import-auto-id2616838">ở trong quỹ đạo quanh Mặt Trời,</li>
+    <li id="import-auto-id1981098">có khối lượng đủ để giả định cân bằng thủy tĩnh và</li>
+    <li id="import-auto-id3063189">đã làm sạch vùng lân cận quanh quỹ đạo của nó.</li>
+    </ol>
+    <p id="import-auto-id1368664">Một vật không phải vệ tinh chỉ thỏa mãn hai tiêu chí đầu tiên trên được phân loại là "hành tinh lùn."</p><p id="import-auto-id1999918">Vào năm 2006, Sao Diêm Vương bị hạ cấp thành một 'hành tinh lùn' sau khi các nhà khoa học sửa đổi định nghĩa của họ về điều cấu thành một hành tinh "thật."</p>
+
+
+    <div id="import-auto-id2453905"><table><thead>
+<tr>
+            <th>Vật mẹ</th>
+            <th>Vệ tinh</th>
+            <th>Bán kính quỹ đạo trung bình r(km)</th>
+            <th>Chu kỳ T(y)</th>
+            <th>r3 / T2 (km3 / y2)</th>
+          </tr></thead><tbody>
+<tr>
+            <td>Trái Đất</td>
+            <td>Mặt Trăng</td>
+            <td>3.84 × 10 5 3.84 × 10 5</td>
+            <td>0.07481</td>
+            <td>1 . 01 × 10 19 1 . 01 × 10 19</td>
+          </tr><tr>
+            <td>Mặt Trời</td>
+            <td>Thủy ngân</td>
+            <td>5 . 79 × 10 7 5 . 79 × 10 7</td>
+            <td>0.2409</td>
+            <td>3 . 34 × 10 24 3 . 34 × 10 24</td>
+          </tr>
+
+
+
+          <tr>
+                <td>
+
+                  </td><td>Sao Kim</td>
+                  <td>1 . 082 × 10 8 1 . 082 × 10 8</td>
+                  <td>0.6150</td>
+                  <td>3 . 35 × 10 24 3 . 35 × 10 24</td>
+                </tr>
+                <tr>
+
+                  <td>Trái Đất</td>
+                  <td>1 . 496 × 10 8 1 . 496 × 10 8</td>
+                  <td>1.000</td>
+                  <td>3 . 35 × 10 24 3 . 35 × 10 24</td>
+                </tr>
+                <tr>
+
+                  <td>Sao Hỏa</td>
+                  <td>2 . 279 × 10 8 2 . 279 × 10 8</td>
+                  <td>1.881</td>
+                  <td>3 . 35 × 10 24 3 . 35 × 10 24</td>
+                </tr>
+                <tr>
+
+                  <td>Sao Mộc</td>
+                  <td>7 . 783 × 10 8 7 . 783 × 10 8</td>
+                  <td>11.86</td>
+                  <td>3 . 35 × 10 24 3 . 35 × 10 24</td>
+                </tr>
+                <tr>
+
+                  <td>Sao Thổ</td>
+                  <td>1 . 427 × 10 9 1 . 427 × 10 9</td>
+                  <td>29.46</td>
+                  <td>3 . 35 × 10 24 3 . 35 × 10 24</td>
+                </tr>
+                <tr>
+
+                  <td>Sao Hải Vương</td>
+                  <td>4 . 497 × 10 9 4 . 497 × 10 9</td>
+                  <td>164.8</td>
+                  <td>3 . 35 × 10 24 3 . 35 × 10 24</td>
+                </tr>
+                <tr>
+
+                  <td>Sao Diêm Vương</td>
+                  <td>5 . 90 × 10 9 5 . 90 × 10 9</td>
+                  <td>248.3</td>
+                  <td>3 . 33 × 10 24 3 . 33 × 10 24</td>
+                </tr>
+
+
+            <tr>
+
+            <td>Sao Mộc</td>
+            <td>Io</td>
+            <td>4 . 22 × 10 5 4 . 22 × 10 5</td>
+            <td>0.00485 (1.77 d)</td>
+            <td>3 . 19 × 10 21 3 . 19 × 10 21</td>
+          </tr>
+
+
+
+                <tr>
+                    <td>
+                  </td><td>Europa</td>
+                  <td>6 . 71 × 10 5 6 . 71 × 10 5</td>
+                  <td>0.00972 (3.55 d)</td>
+                  <td>3 . 20 × 10 21 3 . 20 × 10 21</td>
+                </tr>
+                <tr>
+
+                  <td>Ganymede</td>
+                  <td>1 . 07 × 10 6 1 . 07 × 10 6</td>
+                  <td>0.0196 (7.16 d)</td>
+                  <td>3 . 19 × 10 21 3 . 19 × 10 21</td>
+                </tr>
+                <tr>
+
+                  <td>Callisto</td>
+                  <td>1 . 88 × 10 6 1 . 88 × 10 6</td>
+                  <td>0.0457 (16.19 d)</td>
+                  <td>3 . 20 × 10 21 3 . 20 × 10 21</td>
+                </tr>
+
+
+
+          </tbody></table><div>
+  <span>Bảng </span>
+  <span>6.2</span>
+  <span> </span>
+<span>Orbital Data and Kepler’s Third Law</span>
+
+  <span> </span>
+</div>
+</div><p id="import-auto-id2584260">Định luật vạn vật hấp dẫn là một ví dụ tốt về một nguyên lý vật lý áp dụng rất rộng rãi. Phương trình đơn đó cho lực hấp dẫn mô tả mọi tình huống trong đó trọng lực tác dụng. Nó cho một nguyên nhân cho một số lượng lớn các tác động, chẳng hạn quỹ đạo của các hành tinh và mặt trăng trong hệ mặt trời. Nó là hiện thân của sự thống nhất và đơn giản nền tảng của vật lý.</p>
+    <p id="import-auto-id2931172">Trước các khám phá của Kepler, Copernicus, Galileo, Newton và những người khác, hệ mặt trời được nghĩ là quay quanh Trái Đất như trình bày trong Hình 6.28(a). Điều này được gọi là quan điểm Ptolemaic, cho triết gia Hy Lạp sống vào thế kỷ thứ hai sau Công nguyên. Mô hình này đặc trưng bởi một danh sách các thực tế cho chuyển động của các hành tinh không có giải thích nguyên nhân và kết quả. Có xu hướng có một quy tắc khác nhau cho mỗi thiên thể và một sự thiếu đơn giản chung.</p><p id="import-auto-id1348233">Hình 6.28(b) biểu diễn mô hình hiện đại hoặc Copernican. Trong mô hình này, một bộ quy tắc nhỏ và một lực nền tảng đơn giải thích không chỉ mọi chuyển động trong hệ mặt trời, mà mọi tình huống khác liên quan đến trọng lực. Độ rộng và sự đơn giản của các định luật vật lý là thuyết phục. Khi kiến thức của chúng ta về tự nhiên đã phát triển, sự đơn giản cơ bản của các định luật của nó đã trở nên ngày càng rõ ràng.</p><div id="import-auto-id1577966"><figure><span id="import-auto-id1383120">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9231b6137bfed1feb17afa66be629f063d0f6399" alt="Trong hình a đường đi của các hành tinh khác nhau được trình bày dưới dạng các vòng tròn đồng tâm chấm với Trái Đất tại tâm với Mặt Trăng của nó. Mặt Trời cũng được trình bày quay quanh Trái Đất. Mỗi hành tinh được ghi nhãn với tên của nó. Trên các hành tinh Sao Thủy, Sao Kim, Sao Hỏa, Sao Mộc và Sao Thổ các vòng ngoại luân màu xanh lá được trình bày. Trong hình b quan điểm Copernican của hành tinh được trình bày. Mặt Trời được trình bày tại tâm của hệ mặt trời. Các hành tinh được trình bày di chuyển quanh Mặt Trời." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+      <figcaption>Hình 6.28 (a) Mô hình Ptolemaic của vũ trụ có Trái Đất tại tâm với Mặt Trăng, các hành tinh, Mặt Trời và các ngôi sao quay quanh nó trong các chồng chất phức tạp của các đường tròn. Mô hình địa tâm này, có thể được làm chính xác dần bằng cách thêm nhiều vòng tròn hơn, hoàn toàn mô tả, không chứa gợi ý về nguyên nhân của các chuyển động này. (b) Mô hình Copernican có Mặt Trời tại tâm của hệ mặt trời. Nó được giải thích đầy đủ bởi một số lượng nhỏ các định luật vật lý, bao gồm định luật vạn vật hấp dẫn của Newton.</figcaption></figure></div>
+        </section>
+     
+     
+    
+    
+   
+   
+  </div>
+  
+</div>
+<nav><p><a href="ch05.html">Chương trước</a> · <a href="index.html">Mọi chương</a></p></nav></body></html>
