@@ -1,0 +1,835 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Vật Lý Đại Học Tập Hai — Chương 15 Mạch điện xoay chiều</title><style>body{font-family:Georgia,serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.65;color:#111}img{max-width:100%;height:auto}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #999;padding:.35em .6em}figcaption{font-size:.92em;color:#333}h1{line-height:1.25}</style></head><body><h1>Vật Lý Đại Học Tập Hai</h1><h2>Chương 15 Mạch điện xoay chiều</h2><p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1iOeB-WZHyr8Ndy-49In_aBbcFITEt4D0" style="width:100%"></audio></p>
+<p>Nguồn: OpenStax, cấp phép CC BY-NC-SA 4.0. Bản đọc đầy đủ Chương 15, dịch tiếng Việt.</p>
+<div id="main-content" style="--content-text-scale:1"><div id="page_eae3078c-588e-43d7-937e-a6148a533eb8"><div id="CNX_UPhysics_32_00_PowerLines"><figure>
+<span id="fs-id1172101782640">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e155428b79feea57b422e2c2217ce64c3f30a3b8" alt="Ảnh các đường dây điện." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.1 Dòng điện chúng ta lấy vào nhà là dòng điện xoay chiều (ac). Các đường dây điện truyền dòng xoay chiều đến các khu dân cư của chúng ta, nơi các trạm điện địa phương và máy biến áp phân phối nó đến nhà chúng ta. Trong chương này, chúng ta thảo luận cách một máy biến áp hoạt động và cách nó cho phép chúng ta truyền điện ở điện áp rất cao với tổn thất nhiệt tối thiểu trên đường dây.</figcaption></figure></div>
+
+
+
+
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>15.1 Nguồn điện xoay chiều</li>
+<li>15.2 Mạch điện xoay chiều đơn giản</li>
+<li>15.3 Mạch RLC nối tiếp với dòng xoay chiều</li>
+<li>15.4 Công suất trong mạch điện xoay chiều</li>
+<li>15.5 Cộng hưởng trong mạch điện xoay chiều</li>
+<li>15.6 Máy biến áp</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_eae3078c-588e-43d7-937e-a6148a533eb8_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1172101780322">Điện năng được đưa đến nhà chúng ta bằng dòng điện xoay chiều (ac) qua các đường dây truyền tải điện áp cao. Như đã giải thích trong phần Máy biến áp, máy biến áp sau đó có thể thay đổi biên độ của hiệu điện thế xoay chiều thành dạng hữu ích hơn. Điều này cho phép chúng ta truyền điện ở điện áp rất cao, giảm thiểu tổn thất nhiệt điện trở trên đường dây, rồi cấp điện đó cho các hộ gia đình ở điện áp thấp hơn, an toàn hơn. Vì hiệu điện thế không đổi không bị ảnh hưởng bởi máy biến áp, khả năng này khó đạt được hơn với truyền tải dòng điện một chiều.</p><p id="fs-id1172101918981">Trong chương này, chúng ta dùng các định luật Kirchhoff để phân tích bốn mạch điện đơn giản trong đó dòng xoay chiều chạy. Chúng ta đã thảo luận việc sử dụng điện trở, tụ điện và cuộn cảm trong các mạch có pin. Các linh kiện này cũng là một phần của mạch điện xoay chiều. Tuy nhiên, vì cần dòng xoay chiều, nguồn suất điện động không đổi do pin cung cấp được thay bằng nguồn điện áp xoay chiều, nguồn này tạo ra suất điện động dao động.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_6907b470-a301-4b23-9d15-9e58cb799e8a"><h2 id="page_6907b470-a301-4b23-9d15-9e58cb799e8a_titlecreatedbycookbook">15.1 Nguồn điện xoay chiều</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích sự khác nhau giữa dòng điện một chiều (dc) và dòng điện xoay chiều (ac)</li>
+<li>Định nghĩa các đặc trưng của dòng điện và điện áp xoay chiều, chẳng hạn như biên độ hay giá trị đỉnh và tần số</li>
+</ul></section></div>
+
+<p id="fs-id1172101747831">Hầu hết các ví dụ đã xét cho đến nay trong cuốn sách này, đặc biệt những ví dụ dùng pin, đều có nguồn điện áp không đổi. Vì vậy, một khi dòng điện đã được thiết lập, nó không đổi. Dòng điện một chiều (dc) là dòng điện tích chỉ chảy theo một chiều. Đó là trạng thái ổn định của một mạch điện áp không đổi.</p>
+
+<p id="fs-id1172101904658">Tuy nhiên, hầu hết các ứng dụng quen thuộc đều dùng nguồn điện áp biến thiên theo thời gian. Dòng điện xoay chiều (ac) là dòng điện tích định kỳ đổi chiều. Dòng xoay chiều được tạo ra bởi một suất điện động xoay chiều, suất điện động này được tạo ra trong nhà máy điện, như đã mô tả trong phần Điện trường cảm ứng. Nếu nguồn xoay chiều biến thiên tuần hoàn, đặc biệt là hình sin, mạch được gọi là mạch điện xoay chiều. Các ví dụ gồm điện thương mại và điện dân dụng phục vụ rất nhiều nhu cầu của chúng ta.</p>
+
+<p id="fs-id1172101787952">Điện áp và tần số xoay chiều thường dùng trong doanh nghiệp và hộ gia đình khác nhau trên khắp thế giới. Trong một ngôi nhà điển hình, hiệu điện thế giữa hai phía của một ổ điện thay đổi hình sin với tần số 60 hoặc 50 Hz và biên độ 170 hoặc 311 V, tùy thuộc bạn sống ở Hoa Kỳ hay châu Âu, theo thứ tự đó. Hầu hết mọi người biết hiệu điện thế của ổ điện là 120 V hoặc 220 V ở Hoa Kỳ hoặc châu Âu, nhưng như sẽ giải thích sau trong chương, các điện áp này không phải là giá trị đỉnh nêu ở đây mà liên quan đến các điện áp thông thường chúng ta thấy ở ổ điện. Hình 15.2 cho thấy đồ thị điện áp và dòng điện theo thời gian đối với điện một chiều và xoay chiều điển hình ở Hoa Kỳ.</p><div id="CNX_UPhysics_32_01_DcAcPower"><figure><span id="fs-id1172101783477">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/65f2da80dab8afad3c5bf8ce08ad5560d60568e6" alt="Hình a và b cho thấy đồ thị điện áp và dòng điện theo thời gian. Hình a cho thấy điện áp một chiều và dòng điện một chiều dưới dạng các đường nằm ngang trên đồ thị, với giá trị y dương. Dòng điện có giá trị y thấp hơn điện áp. Hình b cho thấy điện áp xoay chiều và dòng điện xoay chiều dưới dạng sóng hình sin trên đồ thị, với điện áp có biên độ lớn hơn dòng điện. Chúng có cùng bước sóng. Nửa bước sóng có giá trị x là 8.33 và một bước sóng có giá trị x là 16.6. Các giá trị y cực đại của điện áp và dòng điện được ghi V0 và I0 theo thứ tự và các giá trị y cực tiểu được ghi trừ V0 và trừ I0 theo thứ tự." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.2 (a) Điện áp và dòng điện một chiều không đổi theo thời gian, một khi dòng điện đã được thiết lập. (b) Điện áp và dòng điện theo thời gian khá khác đối với điện xoay chiều. Trong ví dụ này, cho thấy điện xoay chiều 60 Hz và thời gian t tính bằng mili giây, điện áp và dòng điện có dạng hình sin và cùng pha đối với một mạch điện trở đơn giản. Tần số và điện áp đỉnh của các nguồn xoay chiều khác nhau rất nhiều.</figcaption></figure></div><p id="fs-id1172101910311">Giả sử chúng ta nối một điện trở với một nguồn điện áp xoay chiều và xác định điện áp và dòng điện trên điện trở biến thiên theo thời gian như thế nào. Hình 15.3 cho thấy sơ đồ một mạch đơn giản với nguồn điện áp xoay chiều. Điện áp dao động hình sin theo thời gian ở một tần số cố định, như hình vẽ, trên các cực của pin hoặc trên điện trở. Vì vậy, điện áp xoay chiều, hay “điện áp tại ổ cắm”, có thể được cho bởi</p>
+
+<div id="fs-id1172101775485"><header/><section>
+<div id="fs-id1172101898257"><math><semantics><mrow><mrow><mi>v</mi><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mtext>ω</mtext><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>v</mi><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mtext>ω</mtext><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.1</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172101884424">trong đó v là điện áp tại thời điểm t, V0V0 là điện áp đỉnh, và ωω là tần số góc tính bằng radian trên giây. Đối với một ngôi nhà điển hình ở Hoa Kỳ, V0=170VV0=170V và ω=120πrad/sω=120πrad/s, trong khi ở châu Âu, V0=311VV0=311V và ω=100πrad/s.ω=100πrad/s.</p><p id="fs-id1172101633667">Đối với mạch điện trở đơn giản này, I=V/RI=V/R, vì vậy dòng điện xoay chiều, nghĩa là dòng điện dao động hình sin theo thời gian ở tần số cố định, là</p>
+
+<div id="fs-id1172101614892"><header/><section>
+<div id="fs-id1172101613871"><math><semantics><mrow><mrow><mi>i</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mtext>ω</mtext><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>i</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mtext>ω</mtext><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.2</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172101756397">trong đó i là dòng điện tại thời điểm t và I0I0 là dòng điện đỉnh và bằng V0/RV0/R. Trong ví dụ này, điện áp và dòng điện được gọi là cùng pha, nghĩa là các dạng hàm hình sin của chúng có đỉnh, đáy và nút ở cùng vị trí. Chúng dao động đồng bộ với nhau, như cho thấy trong Hình 15.2(b). Trong các phương trình này, và trong toàn chương này, chúng ta dùng chữ thường (chẳng hạn i) để chỉ các giá trị tức thời và chữ hoa (chẳng hạn I) để chỉ các giá trị cực đại, hay giá trị đỉnh.</p>
+
+<div id="CNX_UPhysics_32_01_SimpleCir"><figure>
+<span id="fs-id1172101655670">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/939cdd3768c3c3ff93b1cb78cb7e7fbf0fcdf6cb" alt="Hình cho thấy một sóng sin xoay chiều. Một mạch được cho thấy ở trên, chỉ đến sóng. Nó được ghi nguồn V và có một nguồn điện áp xoay chiều nối với một điện trở. Nguồn được ghi dương ở một phía và âm ở phía kia. Một mạch ở dưới, ghi điện trở V, cũng chỉ đến sóng. Nó tương tự mạch trên nhưng với cực của nguồn đảo ngược." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.3 Hiệu điện thế V giữa các cực của một nguồn điện áp xoay chiều dao động, vì vậy nguồn và điện trở có các sóng sin xoay chiều chồng lên nhau. Biểu thức toán học của v được cho bởi v=V0sinωt.v=V0sinωt.</figcaption></figure></div>
+
+<p id="fs-id1172101777629">Dòng điện trong điện trở luân phiên qua lại giống như điện áp điều khiển, vì I=V/RI=V/R. Nếu điện trở là bóng đèn huỳnh quang, chẳng hạn, nó sáng lên và mờ đi 120 lần mỗi giây khi dòng điện liên tục đi qua không. Nhấp nháy 120 Hz quá nhanh để mắt bạn phát hiện, nhưng nếu bạn vẫy tay qua lại giữa mặt bạn và một đèn huỳnh quang, bạn sẽ thấy hiệu ứng hoạt nghiệm của dòng xoay chiều.</p>
+
+<div id="fs-id1172101694734"><header><h3>Kiểm tra mức hiểu 15.1</h3></header><section>
+<div>
+<div id="fs-id1172101776132"><header/><section>
+<div id="fs-id1172101794957"><div>
+<p id="fs-id1172101643454">Nếu xét một nguồn điện áp xoay chiều châu Âu, hiệu thời gian giữa các lần qua không trên đồ thị điện áp xoay chiều theo thời gian là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_b00da6b7-de8e-4aa0-adde-74d5fa64536a"><h2 id="page_b00da6b7-de8e-4aa0-adde-74d5fa64536a_titlecreatedbycookbook">15.2 Mạch điện xoay chiều đơn giản</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích giản đồ vectơ pha và áp dụng chúng cho mạch điện xoay chiều có điện trở, tụ điện và cuộn cảm</li>
+<li>Định nghĩa điện kháng đối với điện trở, tụ điện và cuộn cảm để giúp hiểu dòng điện trong mạch hoạt động như thế nào so với mỗi thiết bị này</li></ul></section></div>
+
+<p id="fs-id1172101904658">Trong mục này, chúng ta nghiên cứu các mô hình đơn giản của nguồn điện áp xoay chiều nối với ba linh kiện mạch: (1) một điện trở, (2) một tụ điện, và (3) một cuộn cảm. Công suất do nguồn điện áp xoay chiều cấp có suất điện động được cho bởi</p>
+
+<div id="fs-id1172101907714"><math><semantics><mrow><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101927817">như cho thấy trong Hình 15.4. Hàm sin này giả sử chúng ta bắt đầu ghi điện áp khi nó là v=0Vv=0V tại thời điểm t=0s.t=0s. Có thể có một hằng số pha làm dịch hàm khi chúng ta bắt đầu đo điện áp, tương tự hằng số pha trong các sóng chúng ta đã nghiên cứu trong phần Sóng. Tuy nhiên, vì chúng ta tự do chọn khi nào bắt đầu xét điện áp, chúng ta có thể bỏ qua hằng số pha này lúc này. Chúng ta có thể đo điện áp này trên các linh kiện mạch bằng một trong hai phương pháp: (1) cách tiếp cận định lượng dựa trên kiến thức của chúng ta về mạch điện, hoặc (2) cách tiếp cận đồ họa được giải thích trong các mục sắp tới.</p>
+
+<div id="CNX_UPhysics_32_02_acout"><figure>
+<span id="fs-id1172101890377">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b88f94805d304135f5540424ec3440aac0eb4b52" alt="Hình cho thấy một sóng sin với các giá trị cực đại và cực tiểu của điện áp là V0 và trừ V0 theo thứ tự. Mỗi độ dốc dương của sóng, tại trục x, đánh dấu một bước sóng hoàn chỉnh. Các điểm này được ghi theo thứ tự: 2 pi chia omega, 4 pi chia omega và 6 pi chia omega." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.4 (a) Đầu ra v(t)=V0sinωtv(t)=V0sinωt của một máy phát điện xoay chiều. (b) Ký hiệu dùng để biểu diễn nguồn điện áp xoay chiều trong sơ đồ mạch.</figcaption></figure></div>
+
+<section id="fs-id1172101766503"><h3>Điện trở</h3>
+<p id="fs-id1172101753438">Trước tiên, xét một điện trở nối với một nguồn điện áp xoay chiều. Từ quy tắc vòng Kirchhoff, điện áp tức thời trên điện trở của Hình 15.5(a) là</p>
+<div id="fs-id1172101918913"><math><semantics><mrow><mrow><msub><mi>v</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101756482">và dòng điện tức thời qua điện trở là</p>
+<div id="fs-id1172101912680"><math><semantics><mrow><mrow><msub><mi>i</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mi>R</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mi>R</mi></mfrac><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mi>R</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mi>R</mi></mfrac><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<div id="CNX_UPhysics_32_02_acresistor"><figure>
+<span id="fs-id1172101804233">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7e649edf0ddbab55720f5290fc21c054bb50cede" alt="Hình a cho thấy một mạch với một nguồn điện áp xoay chiều nối với một điện trở. Nguồn được ghi V0 sin omega t. Hình b cho thấy sóng sin của điện áp và dòng điện xoay chiều trên cùng đồ thị. Điện áp có biên độ lớn hơn dòng điện và giá trị cực đại của nó được ghi V0 trên trục y. Giá trị cực đại của dòng điện được ghi I0. Đường cong điện áp được ghi V chỉ số dưới R ngoặc t ngoặc bằng V0 sin omega t. Đường cong dòng điện được ghi I chỉ số dưới R ngoặc t ngoặc bằng I0 sin omega t." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.5 (a) Một điện trở nối với một nguồn điện áp xoay chiều. (b) Dòng điện iR(t)iR(t) qua điện trở và điện áp vR(t)vR(t) trên điện trở. Hai đại lượng này cùng pha.</figcaption></figure></div>
+<p id="fs-id1172101715678">Ở đây, I0=V0/RI0=V0/R là biên độ của dòng điện biến thiên theo thời gian. Đồ thị của iR(t)iR(t) và vR(t)vR(t) được cho thấy trong Hình 15.5(b). Cả hai đường cong đạt cực đại và cực tiểu tại cùng thời điểm, tức là dòng điện qua và điện áp trên điện trở cùng pha.</p>
+<p id="fs-id1172101905956">Các biểu diễn đồ họa của quan hệ pha giữa dòng điện và điện áp thường hữu ích trong phân tích mạch điện xoay chiều. Các biểu diễn như vậy được gọi là giản đồ vectơ pha. Giản đồ vectơ pha cho iR(t)iR(t) được cho thấy trong Hình 15.6(a), với dòng điện trên trục tung. Mũi tên (hay vectơ pha) đang quay ngược chiều kim đồng hồ với tần số góc không đổi ω,ω, vì vậy chúng ta đang xem nó tại một thời điểm. Nếu độ dài của mũi tên tương ứng với biên độ dòng điện I0,I0, hình chiếu của mũi tên quay lên trục tung là iR(t)=I0sinωt,iR(t)=I0sinωt, đó là dòng điện tức thời.</p>
+<div id="CNX_UPhysics_32_02_phasorres_a"><figure>
+<span id="fs-id1172101764982">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/062eafd76411af61890d248fd0379a0776e8545f" alt="Hình cho thấy các trục tọa độ. Một mũi tên ghi V0 bắt đầu từ gốc tọa độ và chỉ lên và sang phải tạo góc omega t với trục x. Một mũi tên ghi omega được cho thấy gần đầu của nó, vuông góc với nó, chỉ lên và sang trái. Đầu của mũi tên V0 tạo một giao điểm y ghi V chỉ số dưới C ngoặc t ngoặc. Một mũi tên ghi I0 bắt đầu tại gốc tọa độ và chỉ lên và sang trái. Nó vuông góc với V0. Nó tạo một giao điểm y ghi i chỉ số dưới C ngoặc t ngoặc. Một mũi tên ghi omega được cho thấy gần đầu của nó, vuông góc với nó, chỉ xuống và sang trái." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.6 (a) Giản đồ vectơ pha biểu diễn dòng điện qua điện trở của Hình 15.5. (b) Giản đồ vectơ pha biểu diễn cả iR(t)iR(t) và vR(t)vR(t).</figcaption></figure></div>
+<p id="fs-id1172101749242">Trục tung trên giản đồ vectơ pha có thể là điện áp hoặc dòng điện, tùy thuộc vectơ pha đang được xét. Ngoài ra, nhiều đại lượng có thể được vẽ trên cùng một giản đồ vectơ pha. Chẳng hạn, cả dòng điện iR(t)iR(t) và điện áp vR(t)vR(t) đều được cho thấy trong giản đồ của Hình 15.6(b). Vì chúng có cùng tần số và cùng pha, các vectơ pha của chúng chỉ cùng hướng và quay cùng nhau. Độ dài tương đối của hai vectơ pha là tùy ý vì chúng biểu diễn các đại lượng khác nhau; tuy nhiên, tỉ số độ dài của hai vectơ pha có thể được biểu diễn bằng điện trở, vì một là vectơ pha điện áp và vectơ kia là vectơ pha dòng điện.</p>
+</section>
+
+<section id="fs-id1172101752376"><h3>Tụ điện</h3>
+<p id="fs-id1172101664237">Bây giờ chúng ta xét một tụ điện nối với một nguồn điện áp xoay chiều. Từ quy tắc vòng Kirchhoff, điện áp tức thời trên tụ điện của Hình 15.7(a) là</p>
+<div id="fs-id1172101895890"><math><semantics><mrow><mrow><msub><mi>v</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101694487">Nhớ lại điện tích trong một tụ điện được cho bởi Q=CV.Q=CV. Điều này đúng tại mọi thời điểm đo trong chu kỳ xoay chiều của điện áp. Do đó, điện tích tức thời trên tụ điện là</p>
+<div id="fs-id1172101753850"><math><semantics><mrow><mrow><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>C</mi><msub><mi>v</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>C</mi><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>C</mi><msub><mi>v</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>C</mi><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101804971">Vì dòng điện trong mạch là tốc độ điện tích đi vào (hoặc rời khỏi) tụ điện,</p>
+<div id="fs-id1172101774445"><math><semantics><mrow><mrow><msub><mi>i</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>ω</mi><mi>C</mi><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>ω</mi><mi>C</mi><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101756960">trong đó I0=ωCV0I0=ωCV0 là biên độ dòng điện. Dùng quan hệ lượng giác cosωt=sin(ωt+π/2),cosωt=sin(ωt+π/2), chúng ta có thể biểu diễn dòng điện tức thời là</p>
+<div id="fs-id1172101939710"><math><semantics><mrow><mrow><msub><mi>i</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mi>ω</mi><mi>t</mi><mo>+</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mi>ω</mi><mi>t</mi><mo>+</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101920493">Chia V0V0 cho I0I0, chúng ta thu được một phương trình trông tương tự định luật Ohm:</p>
+<div id="fs-id1172101891511"><header/><section>
+<div id="fs-id1172101611081"><math><semantics><mrow><mrow><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo>=</mo><msub><mi>X</mi><mi>C</mi></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo>=</mo><msub><mi>X</mi><mi>C</mi></msub><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.3</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1172101615113">Đại lượng XCXC tương tự điện trở trong mạch một chiều theo nghĩa cả hai đại lượng đều là tỉ số của điện áp với dòng điện. Do đó, chúng có cùng đơn vị, ôm. Tuy nhiên, hãy nhớ rằng tụ điện tích trữ và phóng điện năng, trong khi điện trở tiêu tán nó. Đại lượng XCXC được gọi là dung kháng của tụ điện, hay sự cản trở của tụ điện đối với sự thay đổi dòng điện. Nó phụ thuộc nghịch với tần số của nguồn xoay chiều—tần số cao dẫn đến dung kháng thấp.</p>
+<div id="CNX_UPhysics_32_02_accap"><figure>
+<span id="fs-id1172101905593">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8a8c6229862e20fed56d0b983fc218848173079d" alt="Hình a cho thấy một mạch với một nguồn điện áp xoay chiều nối với một tụ điện. Nguồn được ghi V0 sin omega t. Hình b cho thấy sóng sin của điện áp và dòng điện xoay chiều trên cùng đồ thị. Điện áp có biên độ lớn hơn dòng điện và giá trị cực đại của nó được ghi V0 trên trục y. Giá trị cực đại của dòng điện được ghi I0. Hai đường cong có cùng bước sóng nhưng lệch pha một phần tư bước sóng. Đường cong điện áp được ghi V chỉ số dưới C ngoặc t ngoặc bằng V0 sin omega t. Đường cong dòng điện được ghi I chỉ số dưới C ngoặc t ngoặc bằng I0 sin ngoặc omega t cộng pi chia 2 ngoặc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.7 (a) Một tụ điện nối với một máy phát điện xoay chiều. (b) Dòng điện iC(t)iC(t) qua tụ điện và điện áp vC(t)vC(t) trên tụ điện. Lưu ý iC(t)iC(t) sớm pha hơn vC(t)vC(t) một lượng π/2π/2 rad.</figcaption></figure></div>
+<p id="fs-id1172101730820">So sánh các biểu thức của vC(t)vC(t) và iC(t)iC(t) cho thấy có độ lệch pha π/2radπ/2rad giữa chúng. Khi hai đại lượng này được vẽ cùng nhau, dòng điện đạt đỉnh trước điện áp một phần tư chu kỳ (hay π/2radπ/2rad), như minh họa trong Hình 15.7(b). Dòng điện qua tụ điện sớm pha hơn điện áp trên tụ điện một lượng π/2rad,π/2rad, hay một phần tư chu kỳ.</p>
+<p id="fs-id1172101664189">Giản đồ vectơ pha tương ứng được cho thấy trong Hình 15.8. Ở đây, quan hệ giữa iC(t)iC(t) và vC(t)vC(t) được biểu diễn bằng cách cho các vectơ pha của chúng quay với cùng tần số góc, với vectơ pha dòng điện sớm pha π/2rad.π/2rad.</p>
+<div id="CNX_UPhysics_32_02_phasorcap"><figure>
+<span id="fs-id1172101716023">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fceed0e08e557f4342ec4814329034e9f97adf0f" alt="Hình cho thấy các trục tọa độ. Một mũi tên ghi V0 bắt đầu từ gốc tọa độ và chỉ lên và sang phải tạo góc omega t với trục x. Một mũi tên ghi omega được cho thấy gần đầu của nó, vuông góc với nó, chỉ lên và sang trái. Đầu của mũi tên V0 tạo một giao điểm y ghi V chỉ số dưới C ngoặc t ngoặc. Một mũi tên ghi I0 bắt đầu tại gốc tọa độ và chỉ lên và sang trái. Nó vuông góc với V0. Nó tạo một giao điểm y ghi i chỉ số dưới C ngoặc t ngoặc. Một mũi tên ghi omega được cho thấy gần đầu của nó, vuông góc với nó, chỉ xuống và sang trái." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.8 Giản đồ vectơ pha cho tụ điện của Hình 15.7. Vectơ pha dòng điện sớm pha hơn vectơ pha điện áp một lượng π/2π/2 rad khi cả hai quay với cùng tần số góc.</figcaption></figure></div>
+<p id="fs-id1172101717698">Đến điểm này, chúng ta đã chỉ dùng các giá trị đỉnh của dòng điện hoặc điện áp trong thảo luận, cụ thể là I0I0 và V0.V0. Tuy nhiên, nếu chúng ta lấy trung bình các giá trị dòng điện hoặc điện áp, các giá trị này bằng không. Vì vậy, chúng ta thường dùng một quy ước thứ hai gọi là giá trị căn quân phương, hay giá trị rms, trong các thảo luận về dòng điện và điện áp. rms hoạt động ngược với thuật ngữ. Trước tiên, bạn bình phương hàm, tiếp theo, bạn lấy giá trị trung bình, rồi bạn tìm căn bậc hai. Kết quả là, các giá trị rms của dòng điện và điện áp không bằng không. Các thiết bị và dụng cụ thường được ghi với các giá trị rms cho hoạt động của chúng, thay vì giá trị đỉnh. Chúng ta chỉ các giá trị rms bằng chỉ số dưới gắn với chữ hoa (chẳng hạn IrmsIrms).</p>
+<p id="fs-id1172101986438">Mặc dù tụ điện về cơ bản là một mạch hở, một dòng điện rms, hay căn quân phương của dòng điện, xuất hiện trong một mạch có điện áp xoay chiều đặt vào tụ điện. Xét rằng</p>
+<div id="fs-id1172101969905"><header/><section>
+<div id="fs-id1172101642042"><math><semantics><mrow><mrow><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.4</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1172101923994">trong đó I0I0 là dòng điện đỉnh trong một hệ xoay chiều. Điện áp rms, hay căn quân phương của điện áp, là</p>
+<div id="fs-id1172101802989"><header/><section>
+<div id="fs-id1172101782170"><math><semantics><mrow><mrow><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.5</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1172101642973">trong đó V0V0 là điện áp đỉnh trong một hệ xoay chiều. Dòng điện rms xuất hiện vì điện áp liên tục đảo chiều, nạp và phóng tụ điện. Nếu tần số tiến đến không, đó sẽ là điện áp một chiều, XCXC tiến đến vô cực, và dòng điện bằng không một khi tụ điện đã được nạp. Ở tần số rất cao, điện kháng của tụ điện tiến đến không—nó có điện kháng không đáng kể và không cản dòng điện (nó hoạt động như một dây đơn giản).</p>
+</section>
+
+<section id="fs-id1172101734420"><h3>Cuộn cảm</h3>
+<p id="fs-id1172101642944">Cuối cùng, chúng ta xét một cuộn cảm nối với một nguồn điện áp xoay chiều. Từ quy tắc vòng Kirchhoff, điện áp trên cuộn cảm L của Hình 15.9(a) là</p>
+<div id="fs-id1172101790116"><math><semantics><mrow><mrow><msub><mi>v</mi><mi>L</mi></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mi>L</mi></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.6</span>
+</div>
+</div>
+<p id="fs-id1172101915675">Suất điện động trên một cuộn cảm bằng ε=−L(diL/dt);ε=−L(diL/dt); tuy nhiên, hiệu điện thế trên cuộn cảm là vL(t)=LdiL(t)/dtvL(t)=LdiL(t)/dt, vì nếu chúng ta xét rằng điện áp quanh vòng phải bằng không, điện áp thu được từ nguồn xoay chiều phải tiêu tán qua cuộn cảm. Vì vậy, nối điều này với nguồn điện áp xoay chiều, chúng ta có</p>
+<div id="fs-id1172101922756"><math><semantics><mrow><mrow><mfrac><mrow><mi>d</mi><msub><mi>i</mi><mi>L</mi></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mi>L</mi></mfrac><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mfrac><mrow><mi>d</mi><msub><mi>i</mi><mi>L</mi></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mi>L</mi></mfrac><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<div id="CNX_UPhysics_32_02_acinduct"><figure>
+<span id="fs-id1172101963395">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/827e4b94a1e0322d423428478a93c00f7626d8f3" alt="Hình a cho thấy một mạch với một nguồn điện áp xoay chiều nối với một cuộn cảm. Nguồn được ghi V0 sin omega t. Hình b cho thấy sóng sin của điện áp và dòng điện xoay chiều trên cùng đồ thị. Điện áp có biên độ nhỏ hơn dòng điện và giá trị cực đại của nó được ghi V0 trên trục y. Giá trị cực đại của dòng điện được ghi I0. Hai đường cong có cùng bước sóng nhưng lệch pha một phần tư bước sóng. Đường cong điện áp được ghi V chỉ số dưới L ngoặc t ngoặc bằng V0 sin omega t. Đường cong dòng điện được ghi I chỉ số dưới L ngoặc t ngoặc bằng I0 sin ngoặc omega t trừ pi chia 2 ngoặc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.9 (a) Một cuộn cảm nối với một máy phát điện xoay chiều. (b) Dòng điện iL(t)iL(t) qua cuộn cảm và điện áp vL(t)vL(t) trên cuộn cảm. Ở đây iL(t)iL(t) trễ pha hơn vL(t)vL(t) một lượng π/2π/2 rad.</figcaption></figure></div>
+<p id="fs-id1172101988586">Dòng điện iL(t)iL(t) được tìm bằng cách tích phân phương trình này. Vì mạch không chứa nguồn suất điện động không đổi, không có dòng điện ổn định trong mạch. Do đó, chúng ta có thể đặt hằng số tích phân, đại diện cho dòng điện ổn định trong mạch, bằng không, và chúng ta có</p>
+<div id="fs-id1172101896479"><math><semantics><mrow><mrow><msub><mi>i</mi><mi>L</mi></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><mi>ω</mi><mi>L</mi></mrow></mfrac><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><mi>ω</mi><mi>L</mi></mrow></mfrac><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mi>ω</mi><mi>t</mi><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mi>ω</mi><mi>t</mi><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mi>L</mi></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><mi>ω</mi><mi>L</mi></mrow></mfrac><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><mi>ω</mi><mi>L</mi></mrow></mfrac><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mi>ω</mi><mi>t</mi><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mi>ω</mi><mi>t</mi><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.7</span>
+</div>
+</div>
+<p id="fs-id1172101751940">trong đó I0=V0/ωL.I0=V0/ωL. Quan hệ giữa V0V0 và I0I0 cũng có thể được viết dưới dạng tương tự định luật Ohm:</p>
+<div id="fs-id1172101883504"><header/><section>
+<div id="fs-id1172101883508"><math><semantics><mrow><mrow><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mi>ω</mi><mi>L</mi><mo>=</mo><msub><mi>X</mi><mi>L</mi></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mi>ω</mi><mi>L</mi><mo>=</mo><msub><mi>X</mi><mi>L</mi></msub><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.8</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1172101895592">Đại lượng XLXL được gọi là cảm kháng của cuộn cảm, hay sự cản trở của cuộn cảm đối với sự thay đổi dòng điện; đơn vị của nó cũng là ôm. Lưu ý XLXL biến thiên tỉ lệ thuận với tần số của nguồn xoay chiều—tần số cao gây cảm kháng cao.</p>
+<p id="fs-id1172101663129">Độ lệch pha π/2π/2 rad xảy ra giữa dòng điện qua và điện áp trên cuộn cảm. Từ Phương trình 15.6 và Phương trình 15.7, dòng điện qua một cuộn cảm trễ pha hơn hiệu điện thế trên một cuộn cảm một lượng π/2radπ/2rad, hay một phần tư chu kỳ. Giản đồ vectơ pha cho trường hợp này được cho thấy trong Hình 15.10.</p>
+<div id="CNX_UPhysics_32_02_phasorind"><figure>
+<span id="fs-id1172101970403">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/286daa5fa3a19e82af916ea26743f40597ea8f8e" alt="Hình cho thấy các trục tọa độ. Một mũi tên ghi V0 bắt đầu từ gốc tọa độ và chỉ lên và sang phải tạo góc omega t với trục x. Một mũi tên ghi omega được cho thấy gần đầu của nó, vuông góc với nó, chỉ lên và sang trái. Đầu của mũi tên V0 tạo một giao điểm y ghi V chỉ số dưới L ngoặc t ngoặc. Một mũi tên ghi I0 bắt đầu tại gốc tọa độ và chỉ xuống và sang phải. Nó vuông góc với V0. Giao điểm của nó trên trục y âm được ghi i chỉ số dưới L ngoặc t ngoặc. Một mũi tên ghi omega được cho thấy gần đầu của nó, vuông góc với nó, chỉ lên và sang phải." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.10 Giản đồ vectơ pha cho cuộn cảm của Hình 15.9. Vectơ pha dòng điện trễ pha hơn vectơ pha điện áp một lượng π/2π/2 rad khi cả hai quay với cùng tần số góc.</figcaption></figure></div>
+<div id="fs-id1172101731993"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1172101731996">Một hoạt hình từ University of New South Wales AC Circuits minh họa một số khái niệm chúng ta thảo luận trong chương này. Họ cũng bao gồm các giản đồ sóng và vectơ pha tiến triển theo thời gian để bạn có thể có hình dung tốt hơn về cách mỗi thứ thay đổi theo thời gian.</p>
+</div></section></div>
+<div id="fs-id1172101788195"><header><h3>Ví dụ 15.1</h3></header><section>
+<div>
+<p id="fs-id1172101788197"/><h4>Mạch điện xoay chiều đơn giản</h4>
+An ac generator produces an emf of amplitude 10 V at a frequency <span><math><semantics><mrow><mrow><mi>f</mi><mo>=</mo><mn>60</mn><mspace/><mtext>Hz</mtext><mtext>.</mtext></mrow></mrow><annotation-xml><mrow><mi>f</mi><mo>=</mo><mn>60</mn><mspace/><mtext>Hz</mtext><mtext>.</mtext></mrow></annotation-xml></semantics></math></span> Determine the voltages across and the currents through the circuit elements when the generator is connected to (a) a <span><math><semantics><mrow><mrow><mn>100</mn><mo>-</mo><mtext>Ω</mtext></mrow></mrow><annotation-xml><mrow><mn>100</mn><mo>-</mo><mtext>Ω</mtext></mrow></annotation-xml></semantics></math></span> resistor, (b) a <span><math><semantics><mrow><mrow><mn>10</mn><mo>-</mo><mi>μ</mi><mtext>F</mtext></mrow></mrow><annotation-xml><mrow><mn>10</mn><mo>-</mo><mi>μ</mi><mtext>F</mtext></mrow></annotation-xml></semantics></math></span> capacitor, and (c) a 15-mH inductor.
+<p id="fs-id1172101922001"/><h4>Chiến lược</h4>
+The entire AC voltage across each device is the same as the source voltage. We can find the currents by finding the reactance <em>X</em> of each device and solving for the peak current using <span><math><semantics><mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mrow><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mtext>/</mtext><mi>X</mi></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mrow><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mtext>/</mtext><mi>X</mi></mrow><mo>.</mo></mrow></annotation-xml></semantics></math></span>
+<p id="fs-id1172101920379"/><h4>Lời giải</h4>
+The voltage across the terminals of the source is
+<div id="fs-id1172101949855"><math><semantics><mrow><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><mo>(</mo><mn>10</mn><mspace/><mtext>V</mtext><mo>)</mo><mspace/><mtext>sin</mtext><mspace/><mn>120</mn><mi>π</mi><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><mo>(</mo><mn>10</mn><mspace/><mtext>V</mtext><mo>)</mo><mspace/><mtext>sin</mtext><mspace/><mn>120</mn><mi>π</mi><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101773536">trong đó ω=2πf=120πrad/sω=2πf=120πrad/s là tần số góc. Vì v(t) cũng là điện áp trên mỗi phần tử, chúng ta có</p>
+<div id="fs-id1172101759446"><math><semantics><mrow><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>v</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>v</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>v</mi><mi>L</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>10</mn><mspace/><mtext>V</mtext><mo>)</mo><mspace/><mtext>sin</mtext><mspace/><mn>120</mn><mi>π</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>v</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>v</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>v</mi><mi>L</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>10</mn><mspace/><mtext>V</mtext><mo>)</mo><mspace/><mtext>sin</mtext><mspace/><mn>120</mn><mi>π</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101976501">a. Khi R=100Ω,R=100Ω, biên độ của dòng điện qua điện trở là</p>
+<div id="fs-id1172101994903"><math><semantics><mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mrow><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mtext>/</mtext><mi>R</mi></mrow><mo>=</mo><mrow><mrow><mn>10</mn><mspace/><mtext>V</mtext></mrow><mtext>/</mtext><mrow><mn>100</mn></mrow></mrow><mspace/><mtext>Ω</mtext><mo>=</mo><mn>0.10</mn><mspace/><mtext>A,</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mrow><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mtext>/</mtext><mi>R</mi></mrow><mo>=</mo><mrow><mrow><mn>10</mn><mspace/><mtext>V</mtext></mrow><mtext>/</mtext><mrow><mn>100</mn></mrow></mrow><mspace/><mtext>Ω</mtext><mo>=</mo><mn>0.10</mn><mspace/><mtext>A,</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101994858">so</p>
+<div id="fs-id1172101971087"><math><semantics><mrow><mrow><msub><mi>i</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>0.10</mn><mspace/><mtext>A</mtext><mo>)</mo><mspace/><mtext>sin</mtext><mspace/><mn>120</mn><mi>π</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>0.10</mn><mspace/><mtext>A</mtext><mo>)</mo><mspace/><mtext>sin</mtext><mspace/><mn>120</mn><mi>π</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101939535">b. Từ Phương trình 15.3, dung kháng là</p>
+<div id="fs-id1172101775338"><math><semantics><mrow><mrow><msub><mi>X</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mn>120</mn><mi>π</mi><mspace/><mtext>rad/s</mtext><mo>)</mo><mo>(</mo><mn>10</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><mtext>F</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>265</mn><mspace/><mtext>Ω</mtext><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>X</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mn>120</mn><mi>π</mi><mspace/><mtext>rad/s</mtext><mo>)</mo><mo>(</mo><mn>10</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><mtext>F</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>265</mn><mspace/><mtext>Ω</mtext><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101943242">vì vậy giá trị cực đại của dòng điện là</p>
+<div id="fs-id1172101949891"><math><semantics><mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msub><mi>X</mi><mi>C</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>265</mn><mspace/><mtext>Ω</mtext></mrow></mfrac><mo>=</mo><mn>3.8</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−2</mn></mrow></msup><mspace/><mtext>A</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msub><mi>X</mi><mi>C</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>265</mn><mspace/><mtext>Ω</mtext></mrow></mfrac><mo>=</mo><mn>3.8</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−2</mn></mrow></msup><mspace/><mtext>A</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101949172">và dòng điện tức thời được cho bởi</p>
+<div id="fs-id1172101971148"><math><semantics><mrow><mrow><msub><mi>i</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>3.8</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−2</mn></mrow></msup><mspace/><mtext>A</mtext><mo>)</mo><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mn>120</mn><mi>π</mi><mi>t</mi><mo>+</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>3.8</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−2</mn></mrow></msup><mspace/><mtext>A</mtext><mo>)</mo><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mn>120</mn><mi>π</mi><mi>t</mi><mo>+</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101949344">c. Từ Phương trình 15.8, cảm kháng là</p>
+<div id="fs-id1172101949347"><math><semantics><mrow><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>=</mo><mi>ω</mi><mi>L</mi><mo>=</mo><mo>(</mo><mn>120</mn><mi>π</mi><mspace/><mtext>rad/s</mtext><mo>)</mo><mo>(</mo><mn>15</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mspace/><mtext>H</mtext><mo>)</mo><mo>=</mo><mn>5.7</mn><mspace/><mtext>Ω</mtext><mtext>.</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>=</mo><mi>ω</mi><mi>L</mi><mo>=</mo><mo>(</mo><mn>120</mn><mi>π</mi><mspace/><mtext>rad/s</mtext><mo>)</mo><mo>(</mo><mn>15</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mspace/><mtext>H</mtext><mo>)</mo><mo>=</mo><mn>5.7</mn><mspace/><mtext>Ω</mtext><mtext>.</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101986262">Do đó dòng điện cực đại là</p>
+<div id="fs-id1172101986265"><math><semantics><mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>5.7</mn><mspace/><mtext>Ω</mtext></mrow></mfrac><mo>=</mo><mn>1.8</mn><mspace/><mtext>A</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>5.7</mn><mspace/><mtext>Ω</mtext></mrow></mfrac><mo>=</mo><mn>1.8</mn><mspace/><mtext>A</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101969434">và dòng điện tức thời là</p>
+<div id="fs-id1172101996054"><math><semantics><mrow><mrow><msub><mi>i</mi><mi>L</mi></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mn>1.8</mn><mspace/><mtext>A</mtext></mrow><mo>)</mo></mrow><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mn>120</mn><mi>π</mi><mi>t</mi><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mi>L</mi></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mn>1.8</mn><mspace/><mtext>A</mtext></mrow><mo>)</mo></mrow><mspace/><mtext>sin</mtext><mspace/><mrow><mo>(</mo><mrow><mn>120</mn><mi>π</mi><mi>t</mi><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><mo>)</mo></mrow><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101963327"/><h4>Ý nghĩa</h4>
+Although the voltage across each device is the same, the peak current has different values, depending on the reactance. The reactance for each device depends on the values of resistance, capacitance, or inductance.
+</div></section></div>
+<div id="fs-id1172101963336"><header><h3>Kiểm tra mức hiểu 15.2</h3></header><section>
+<div>
+<div id="fs-id1172101963339"><header/><section>
+<div id="fs-id1172101963341"><div>
+<p id="fs-id1172101963343">Lặp lại Ví dụ 15.1 đối với một nguồn xoay chiều có biên độ 20 V và tần số 100 Hz.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_24eb3aad-a730-43af-a6f4-c64e2e1f7fbc"><h2 id="page_24eb3aad-a730-43af-a6f4-c64e2e1f7fbc_titlecreatedbycookbook">15.3 Mạch RLC nối tiếp với dòng xoay chiều</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Mô tả dòng điện biến thiên như thế nào trong một điện trở, một tụ điện và một cuộn cảm khi mắc nối tiếp với một nguồn điện xoay chiều</li>
+<li>Dùng vectơ pha để hiểu góc pha của một mạch điện xoay chiều điện trở, tụ điện và cuộn cảm và hiểu góc pha đó có nghĩa gì</li>
+<li>Tính tổng trở của một mạch</li></ul></section></div>
+
+<p id="fs-id1172101802132">Mạch điện xoay chiều cho thấy trong Hình 15.11, gọi là mạch RLC nối tiếp, là tổ hợp nối tiếp của một điện trở, tụ điện và cuộn cảm nối với một nguồn xoay chiều. Nó tạo ra suất điện động</p>
+
+<div id="fs-id1172101922707"><math><semantics><mrow><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<div id="CNX_UPhysics_32_03_acrlc"><figure>
+<span id="fs-id1172101929030">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f8e1f2c4ce18f4e9dcc754b2c39ff25365fe98c0" alt="Hình a cho thấy một mạch với một nguồn điện áp xoay chiều nối với một điện trở, một tụ điện và một cuộn cảm mắc nối tiếp. Nguồn được ghi V0 sin omega t. Hình b cho thấy sóng sin của điện áp và dòng điện xoay chiều trên cùng đồ thị. Điện áp có biên độ lớn hơn dòng điện và giá trị cực đại của nó được ghi V0 trên trục y. Giá trị cực đại của dòng điện được ghi I0. Hai đường cong có cùng bước sóng nhưng lệch pha. Đường cong điện áp được ghi V ngoặc t ngoặc bằng V0 sin omega t. Đường cong dòng điện được ghi I ngoặc t ngoặc bằng I0 sin ngoặc omega t trừ phi ngoặc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.11 (a) Một mạch RLC nối tiếp. (b) So sánh điện áp đầu ra của máy phát và dòng điện. Giá trị độ lệch pha ϕϕ phụ thuộc vào các giá trị của R, C và L.</figcaption></figure></div>
+
+<p id="fs-id1172101922646">Vì các phần tử mắc nối tiếp, cùng một dòng điện chảy qua mỗi phần tử tại mọi thời điểm. Pha tương đối giữa dòng điện và suất điện động không rõ ràng khi cả ba phần tử đều có mặt. Do đó, chúng ta biểu diễn dòng điện bằng biểu thức tổng quát</p>
+
+<div id="fs-id1172101672875"><math><semantics><mrow><mrow><mi>i</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mo>(</mo><mi>ω</mi><mi>t</mi><mo>−</mo><mi>ϕ</mi><mo>)</mo><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>i</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mo>(</mo><mi>ω</mi><mi>t</mi><mo>−</mo><mi>ϕ</mi><mo>)</mo><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101777629">trong đó I0I0 là biên độ dòng điện và ϕϕ là góc pha giữa dòng điện và điện áp đặt vào. Vì vậy góc pha là lượng mà điện áp và dòng điện lệch pha với nhau trong một mạch. Nhiệm vụ của chúng ta là tìm I0andϕ.I0andϕ.</p>
+
+<p id="fs-id1172101766503">Một giản đồ vectơ pha liên quan đến i(t),vR(t),vC(t),andvL(t)i(t),vR(t),vC(t),andvL(t) hữu ích để phân tích mạch. Như cho thấy trong Hình 15.12, vectơ pha biểu diễn vR(t)vR(t) chỉ cùng hướng với vectơ pha của i(t);i(t); biên độ của nó là VR=I0R.VR=I0R. Vectơ pha vC(t)vC(t) trễ pha hơn vectơ pha i(t) một lượng π/2π/2 rad và có biên độ VC=I0XC.VC=I0XC. Vectơ pha của vL(t)vL(t) sớm pha hơn vectơ pha i(t) một lượng π/2π/2 rad và có biên độ VL=I0XL.VL=I0XL.</p>
+
+<div id="CNX_UPhysics_32_03_phasorrlc"><figure>
+<span id="fs-id1172101685495">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/87e122554977b8264c6536c876e3f85122ab5644" alt="Hình cho thấy các trục tọa độ, với bốn mũi tên bắt đầu từ gốc tọa độ. Mũi tên V chỉ số dưới R chỉ lên và sang phải, tạo góc omega t trừ phi với trục x. Giao điểm y của nó là V chỉ số dưới R ngoặc t ngoặc. Mũi tên I0 dọc theo mũi tên V chỉ số dưới R, nhưng ngắn hơn nó. Mũi tên V chỉ số dưới L chỉ lên và sang trái và vuông góc với V chỉ số dưới R. Nó tạo một giao điểm y V chỉ số dưới L ngoặc t ngoặc. Mũi tên V chỉ số dưới C chỉ xuống và sang phải. Nó vuông góc với V chỉ số dưới R. Nó tạo một giao điểm y V chỉ số dưới C ngoặc t ngoặc. Ba mũi tên ghi omega mỗi vuông góc với V chỉ số dưới R, V chỉ số dưới L và V chỉ số dưới C, cho thấy gần đầu của chúng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.12 Giản đồ vectơ pha cho mạch RLC nối tiếp của Hình 15.11.</figcaption></figure></div>
+
+<p id="fs-id1172101748335">Tại bất kỳ thời điểm nào, điện áp trên tổ hợp RLC là vR(t)+vL(t)+vC(t)=v(t),vR(t)+vL(t)+vC(t)=v(t), suất điện động của nguồn. Vì một thành phần của tổng các vectơ là tổng các thành phần của các vectơ riêng lẻ—chẳng hạn, (A+B)y=Ay+By(A+B)y=Ay+By —hình chiếu của tổng vectơ các vectơ pha lên trục tung là tổng các hình chiếu tung của các vectơ pha riêng lẻ. Do đó, nếu chúng ta cộng vectơ các vectơ pha biểu diễn vR(t),vL(t),andvC(t)vR(t),vL(t),andvC(t) rồi tìm hình chiếu của vectơ tổng lên trục tung, chúng ta thu được</p>
+
+<div id="fs-id1172101699260"><math><semantics><mrow><mrow><msub><mi>v</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mi>v</mi><mi>L</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mi>v</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mi>R</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mi>v</mi><mi>L</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mi>v</mi><mi>C</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101928599">Tổng vectơ của các vectơ pha được cho thấy trong Hình 15.13. Vectơ pha tổng có biên độ V0V0 và hướng ở góc ϕϕ so với vectơ pha vR(t),vR(t), hay i(t)i(t). Hình chiếu của vectơ pha tổng này lên trục tung là v(t)=V0sinωt.v(t)=V0sinωt. Chúng ta có thể dễ dàng xác định các đại lượng chưa biết I0I0 và ϕϕ từ hình học của giản đồ vectơ pha. Đối với góc pha,</p>
+
+<div id="fs-id1172101792122"><math><semantics><mrow><mrow><mi>ϕ</mi><mo>=</mo><msup><mrow><mtext>tan</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mfrac><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>−</mo><msub><mi>V</mi><mi>C</mi></msub></mrow><mrow><msub><mi>V</mi><mi>R</mi></msub></mrow></mfrac><mo>=</mo><msup><mrow><mtext>tan</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mrow><mi>X</mi></mrow><mrow><mi>L</mi></mrow></msub><mo>−</mo><msub><mi>I</mi><mn>0</mn></msub><msub><mi>X</mi><mi>C</mi></msub></mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mi>R</mi></mrow></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>ϕ</mi><mo>=</mo><msup><mrow><mtext>tan</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mfrac><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>−</mo><msub><mi>V</mi><mi>C</mi></msub></mrow><mrow><msub><mi>V</mi><mi>R</mi></msub></mrow></mfrac><mo>=</mo><msup><mrow><mtext>tan</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mrow><mi>X</mi></mrow><mrow><mi>L</mi></mrow></msub><mo>−</mo><msub><mi>I</mi><mn>0</mn></msub><msub><mi>X</mi><mi>C</mi></msub></mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mi>R</mi></mrow></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101763384">và sau khi rút gọn I0,I0, điều này trở thành</p>
+
+<div id="fs-id1172101732514"><header/><section>
+<div id="fs-id1172101939335"><math><semantics><mrow><mrow><mi>ϕ</mi><mo>=</mo><msup><mrow><mtext>tan</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mfrac><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ϕ</mi><mo>=</mo><msup><mrow><mtext>tan</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mfrac><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.9</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172101752740">Hơn nữa, từ định lý Pythagore,</p>
+
+<div id="fs-id1172101752520"><math><semantics><mrow><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><msub><mi>V</mi><mi>R</mi></msub><msup><mrow/><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>−</mo><msub><mi>V</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>I</mi><mn>0</mn></msub><mi>R</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>I</mi><mn>0</mn></msub><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><msub><mi>V</mi><mi>R</mi></msub><msup><mrow/><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>−</mo><msub><mi>V</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>I</mi><mn>0</mn></msub><mi>R</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>I</mi><mn>0</mn></msub><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<div id="CNX_UPhysics_32_03_vectorsum"><figure>
+<span id="fs-id1172101884687">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5ec060b426a6d6db8fc2895c69eed92336b718b1" alt="Ba mũi tên bắt đầu từ gốc tọa độ trên trục tọa độ. Mũi tên V chỉ số dưới R chỉ lên và sang phải, tạo góc omega t trừ phi với trục x. Mũi tên V0 chỉ lên và sang phải, tạo góc omega t với trục x. Nó tạo góc phi với mũi tên V chỉ số dưới R. Nó tạo một giao điểm y ghi V0 sin omega t. Mũi tên thứ ba được ghi V chỉ số dưới L trừ V chỉ số dưới C. Nó chỉ lên và sang trái và vuông góc với mũi tên V chỉ số dưới R. Các đường chấm chỉ ra hình chữ nhật tạo thành với cạnh dài hơn là V chỉ số dưới R và cạnh ngắn hơn là V chỉ số dưới L trừ V chỉ số dưới C, sẽ có mũi tên V0 làm đường chéo. Một mũi tên ghi omega được cho thấy gần đầu của V chỉ số dưới R, vuông góc với nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.13 Vectơ tổng của các vectơ pha của vL(t)vL(t), vC(t)vC(t) và vR(t)vR(t) bằng vectơ pha của v(t)=V0sinωt.v(t)=V0sinωt. Vectơ pha i(t) (không cho thấy) thẳng hàng với vectơ pha vR(t)vR(t).</figcaption></figure></div>
+
+<p id="fs-id1172101754294">Do đó biên độ dòng điện là phiên bản xoay chiều của định luật Ohm:</p>
+
+<div id="fs-id1172101912095"><header/><section>
+<div id="fs-id1172101904392"><math><semantics><mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mi>Z</mi></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mi>Z</mi></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.10</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172101806968">trong đó</p>
+
+<div id="fs-id1172101760119"><header/><section>
+<div id="fs-id1172101939380"><math><semantics><mrow><mrow><mi>Z</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mrow><annotation-xml><mrow><mi>Z</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></annotation-xml></semantics></math><div>
+  <span>15.11</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172101775838">được gọi là tổng trở của mạch. Đơn vị của nó là ôm, và nó là tương tự xoay chiều của điện trở trong mạch một chiều, đo hiệu ứng kết hợp của điện trở, dung kháng và cảm kháng (Hình 15.14).</p>
+
+<div id="CNX_UPhysics_32_03_powerlines"><figure><span id="fs-id1172101762878">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f7c411178bc650e00c2e6e3e0b30042896b27535" alt="Ảnh các tụ điện công suất tại một trạm điện." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.14 Các tụ điện công suất được dùng để cân bằng tổng trở của điện cảm hiệu dụng trong các đường dây truyền tải.</figcaption></figure></div><p id="fs-id1172101897433">Mạch RLC tương tự bánh xe ô tô chạy trên đường gợn sóng (Hình 15.15). Các gờ cách đều trên đường đẩy bánh xe lên xuống; theo cách tương tự, nguồn điện áp tăng và giảm. Bộ giảm xóc hoạt động như điện trở của mạch RLC, làm tắt dần và giới hạn biên độ dao động. Năng lượng trong hệ bánh xe chuyển qua lại giữa động năng và thế năng tích trữ trong lò xo ô tô, tương tự sự chuyển đổi giữa dòng điện cực đại, với năng lượng tích trữ trong cuộn cảm, và không có dòng điện, với năng lượng tích trữ trong điện trường của tụ điện. Biên độ chuyển động của bánh xe cực đại nếu các gờ trên đường bị va chạm ở tần số cộng hưởng, điều chúng ta mô tả chi tiết hơn trong phần Cộng hưởng trong mạch điện xoay chiều.</p>
+
+<div id="CNX_UPhysics_32_03_Shock"><figure>
+<span id="fs-id1172101996069">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4057925971412c02eecd11e00d19da9732c17f71" alt="Hình cho thấy một bánh xe ô tô. Các mũi tên cho thấy chuyển động lên xuống của lò xo giảm xóc của nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.15 Trên ô tô, bộ giảm xóc làm tắt dần chuyển động và tiêu tán năng lượng. Điều này rất giống điện trở trong mạch RLC. Khối lượng và lò xo xác định tần số cộng hưởng.</figcaption></figure></div>
+
+<div id="fs-id1172101889869"><header><h3>Chiến lược giải bài toán</h3></header><section>
+<div><h4>Mạch điện xoay chiều</h4>
+<p id="fs-id1172101804948">Để phân tích một mạch điện xoay chiều chứa điện trở, tụ điện và cuộn cảm, hữu ích khi nghĩ đến điện kháng của mỗi thiết bị và tìm điện kháng tương đương dùng các quy tắc chúng ta đã dùng cho điện trở tương đương trước đây. Vectơ pha là phương pháp tuyệt vời để xác định suất điện động của mạch có pha dương hay âm (cụ thể, sớm pha hay trễ pha hơn các giá trị khác). Một cách ghi nhớ “ELI the ICE man” đôi khi được dùng để nhớ rằng suất điện động (E) sớm pha hơn dòng điện (I) trong cuộn cảm (L) và dòng điện (I) sớm pha hơn suất điện động (E) trong tụ điện (C).</p>
+<p id="fs-id1172101772377">Dùng các bước sau để xác định suất điện động của mạch bằng vectơ pha:</p>
+<ol id="fs-id1172101887375">
+<li>Vẽ các vectơ pha cho điện áp trên mỗi thiết bị: điện trở, tụ điện và cuộn cảm, gồm góc pha trong mạch.</li>
+<li>Nếu có cả tụ điện và cuộn cảm, tìm điện áp thực từ hai vectơ pha này, vì chúng đối song song.</li>
+<li>Tìm vectơ pha tương đương từ vectơ pha ở bước 2 và vectơ pha của điện trở dùng lượng giác hoặc các thành phần của vectơ pha. Vectơ pha tương đương tìm được là suất điện động của mạch.</li>
+</ol>
+</div></section></div>
+
+<div id="fs-id1172101794402"><header><h3>Ví dụ 15.2</h3></header><section>
+<div>
+<p id="fs-id1172101703993"/><h4>Một mạch RLC nối tiếp</h4>
+The output of an ac generator connected to an <em>RLC</em> series combination has a frequency of 200 Hz and an amplitude of 0.100 V. If <span><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><mn>4.00</mn><mspace/><mtext>Ω</mtext><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><mn>4.00</mn><mspace/><mtext>Ω</mtext><mo>,</mo></mrow></annotation-xml></semantics></math></span> <span><math><semantics><mrow><mrow><mi>L</mi><mo>=</mo><mn>3.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mspace/><mtext>H,</mtext></mrow></mrow><annotation-xml><mrow><mi>L</mi><mo>=</mo><mn>3.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mspace/><mtext>H,</mtext></mrow></annotation-xml></semantics></math></span> and <span><math><semantics><mrow><mrow><mi>C</mi><mo>=</mo><mn>8.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−4</mn></mrow></msup><mspace/><mtext>F,</mtext></mrow></mrow><annotation-xml><mrow><mi>C</mi><mo>=</mo><mn>8.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−4</mn></mrow></msup><mspace/><mtext>F,</mtext></mrow></annotation-xml></semantics></math></span> what are (a) the capacitive reactance, (b) the inductive reactance, (c) the impedance, (d) the current amplitude, and (e) the phase difference between the current and the emf of the generator?
+<p id="fs-id1172101804220"/><h4>Chiến lược</h4>
+The reactances and impedance in (a)–(c) are found by substitutions into <a href="15-2-simple-ac-circuits">Equation 15.3</a>, <a href="15-2-simple-ac-circuits">Equation 15.8</a>, and <a href="15-3-rlc-series-circuits-with-ac#fs-id1172101939380">Equation 15.11</a>, respectively. The current amplitude is calculated from the peak voltage and the impedance. The phase difference between the current and the emf is calculated by the inverse tangent of the difference between the reactances divided by the resistance.
+<p id="fs-id1172101796119"/><h4>Lời giải</h4>
+<ol id="fs-id1172101927051">
+<li>Từ Phương trình 15.3, dung kháng là XC=1ωC=12π(200Hz)(8.00×10−4F)=0.995Ω.XC=1ωC=12π(200Hz)(8.00×10−4F)=0.995Ω.</li>
+<li>Từ Phương trình 15.8, cảm kháng là XL=ωL=2π(200Hz)(3.00×10−3H)=3.77Ω.XL=ωL=2π(200Hz)(3.00×10−3H)=3.77Ω.</li>
+<li>Thay các giá trị của R, XCXC và XLXL vào Phương trình 15.11, chúng ta thu được tổng trở Z=(4.00Ω)2+(3.77Ω−0.995Ω)2=4.87Ω.Z=(4.00Ω)2+(3.77Ω−0.995Ω)2=4.87Ω.</li>
+<li>Biên độ dòng điện là I0=V0Z=0.100V4.87Ω=2.05×10−2A.I0=V0Z=0.100V4.87Ω=2.05×10−2A.</li>
+<li>Từ Phương trình 15.9, độ lệch pha giữa dòng điện và suất điện động là ϕ=tan−1XL−XCR=tan−12.77Ω4.00Ω=0.607rad.ϕ=tan−1XL−XCR=tan−12.77Ω4.00Ω=0.607rad.</li>
+</ol>
+<p id="fs-id1172101794791"/><h4>Ý nghĩa</h4>
+The phase angle is positive because the reactance of the inductor is larger than the reactance of the capacitor.
+</div></section></div>
+
+<div id="fs-id1172101766885"><header><h3>Kiểm tra mức hiểu 15.3</h3></header><section>
+<div>
+<div id="fs-id1172101766888"><header/><section>
+<div id="fs-id1172101970203"><div>
+<p id="fs-id1172101970205">Tìm điện áp trên điện trở, tụ điện và cuộn cảm trong mạch của Hình 15.11 dùng v(t)=V0sinωtv(t)=V0sinωt làm đầu ra của máy phát điện xoay chiều.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_c47bf2b0-2118-4a1d-bc94-3b0296f0828e"><h2 id="page_c47bf2b0-2118-4a1d-bc94-3b0296f0828e_titlecreatedbycookbook">15.4 Công suất trong mạch điện xoay chiều</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Mô tả công suất trung bình từ một mạch điện xoay chiều có thể được viết như thế nào theo dòng điện và điện áp đỉnh và dòng điện và điện áp rms</li>
+<li>Xác định quan hệ giữa góc pha của dòng điện và điện áp và công suất trung bình, gọi là hệ số công suất</li></ul></section></div>
+
+<p id="fs-id1172102029913">Một phần tử mạch tiêu tán hoặc tạo công suất theo P=IV,P=IV, trong đó I là dòng điện qua phần tử và V là điện áp trên nó. Vì dòng điện và điện áp đều phụ thuộc thời gian trong mạch điện xoay chiều, công suất tức thời p(t)=i(t)v(t)p(t)=i(t)v(t) cũng phụ thuộc thời gian. Đồ thị p(t) đối với các phần tử mạch khác nhau được cho thấy trong Hình 15.16. Đối với điện trở, i(t) và v(t) cùng pha và vì vậy luôn có cùng dấu (xem Hình 15.5). Đối với tụ điện hoặc cuộn cảm, dấu tương đối của i(t) và v(t) thay đổi trong một chu kỳ do độ lệch pha của chúng (xem Hình 15.7 và Hình 15.9). Do đó, p(t) dương tại một số thời điểm và âm tại các thời điểm khác, cho thấy các phần tử dung và cảm tạo công suất tại một số thời điểm và hấp thụ nó tại các thời điểm khác.</p>
+
+<div id="CNX_UPhysics_32_04_acpower"><figure>
+<span id="fs-id1172101949168">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e03f02e481b3d83dee55a99cda25d50fc1ddc0d6" alt="Hình a đến d cho thấy sóng sin trên đồ thị P theo t. Tất cả có cùng biên độ và tần số. Hình a được ghi điện trở. P trung bình bằng một nửa I0 V0. Sóng sin ở trên trục x, với giá trị y cực tiểu là 0. Nó bắt đầu từ một đáy. Hình b được ghi tụ điện. P trung bình bằng 0. Vị trí cân bằng của sóng sin dọc trục x. Nó bắt đầu tại cân bằng với độ dốc dương. Hình c được ghi cuộn cảm. P trung bình bằng 0. Vị trí cân bằng của sóng sin dọc trục x. Nó bắt đầu tại cân bằng với độ dốc âm. Hình d được ghi nguồn xoay chiều. P trung bình bằng một nửa I0 V0 cos phi. Vị trí cân bằng của sóng sin ở trên trục x, với giá trị y cực tiểu của sóng là âm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.16 Đồ thị công suất tức thời đối với các phần tử mạch khác nhau. (a) Đối với điện trở, Pave=I0V0/2,Pave=I0V0/2, trong khi đối với (b) tụ điện và (c) cuộn cảm, Pave=0.Pave=0. (d) Đối với nguồn, Pave=I0V0(cosϕ)/2,Pave=I0V0(cosϕ)/2, có thể dương, âm hoặc bằng không, tùy thuộc ϕ.ϕ.</figcaption></figure></div>
+
+<p id="fs-id1172101643952">Vì công suất tức thời thay đổi cả độ lớn và dấu trong một chu kỳ, nó hiếm khi có ý nghĩa thực tiễn. Điều chúng ta hầu như luôn quan tâm là công suất trung bình theo thời gian, chúng ta gọi là công suất trung bình. Nó được định nghĩa bằng trung bình theo thời gian của công suất tức thời trong một chu kỳ:</p>
+
+<div id="fs-id1172101627320"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mi>d</mi><mi>t</mi><mo>,</mo></mrow></mrow></mstyle></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mi>d</mi><mi>t</mi><mo>,</mo></mrow></mrow></mstyle></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101634360">trong đó T=2π/ωT=2π/ω là chu kỳ dao động. Với các phép thay v(t)=V0sinωtv(t)=V0sinωt và i(t)=I0sin(ωt−ϕ),i(t)=I0sin(ωt−ϕ), tích phân này trở thành</p>
+
+<div id="fs-id1172101611267"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub></mrow><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mspace/><mtext>sin</mtext><mspace/><mo>(</mo><mi>ω</mi><mi>t</mi><mo>−</mo><mi>ϕ</mi><mo>)</mo></mrow></mrow></mstyle><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mspace/><mi>d</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub></mrow><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mspace/><mtext>sin</mtext><mspace/><mo>(</mo><mi>ω</mi><mi>t</mi><mo>−</mo><mi>ϕ</mi><mo>)</mo></mrow></mrow></mstyle><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mspace/><mi>d</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172102002090">Dùng quan hệ lượng giác sin(A−B)=sinAcosB−sinBcosA,sin(A−B)=sinAcosB−sinBcosA, chúng ta thu được</p>
+
+<div id="fs-id1172101989892"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mspace/><mi>ϕ</mi></mrow><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mspace/><msup><mtext>sin</mtext><mn>2</mn></msup><mspace/><mi>ω</mi><mi>t</mi><mi>d</mi><mi>t</mi><mo>−</mo></mrow></mrow></mstyle><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ϕ</mi></mrow><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mrow><mspace/><mtext>sin</mtext><mspace/></mrow><mi>ω</mi><mi>t</mi><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mi>d</mi><mi>t</mi></mrow></mrow></mstyle><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mspace/><mi>ϕ</mi></mrow><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mspace/><msup><mtext>sin</mtext><mn>2</mn></msup><mspace/><mi>ω</mi><mi>t</mi><mi>d</mi><mi>t</mi><mo>−</mo></mrow></mrow></mstyle><mfrac><mrow><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ϕ</mi></mrow><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mrow><mspace/><mtext>sin</mtext><mspace/></mrow><mi>ω</mi><mi>t</mi><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mi>d</mi><mi>t</mi></mrow></mrow></mstyle><mo>.</mo></mrow></annotation-xml></semantics></math></div><p id="fs-id1172101738417">Đánh giá hai tích phân này cho</p>
+
+<div id="fs-id1172101662157"><math><semantics><mrow><mrow><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><msup><mrow><mspace/><mtext>sin</mtext><mspace/></mrow><mn>2</mn></msup><mi>ω</mi><mi>t</mi><mi>d</mi><mi>t</mi></mrow></mrow></mstyle><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></mrow><annotation-xml><mrow><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><msup><mrow><mspace/><mtext>sin</mtext><mspace/></mrow><mn>2</mn></msup><mi>ω</mi><mi>t</mi><mi>d</mi><mi>t</mi></mrow></mrow></mstyle><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172102028016">và</p>
+
+<div id="fs-id1172101758038"><math><semantics><mrow><mrow><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mi>d</mi><mi>t</mi></mrow></mrow></mstyle><mo>=</mo><mn>0</mn><mo>.</mo></mrow></mrow><annotation-xml><mrow><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mtext>cos</mtext><mspace/><mi>ω</mi><mi>t</mi><mi>d</mi><mi>t</mi></mrow></mrow></mstyle><mo>=</mo><mn>0</mn><mo>.</mo></mrow></annotation-xml></semantics></math></div><p id="fs-id1172102103970">Do đó, công suất trung bình liên quan đến một phần tử mạch được cho bởi</p>
+
+<div id="fs-id1172102013714"><header/><section>
+<div id="fs-id1172101736047"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mspace/><mi>ϕ</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mspace/><mi>ϕ</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.12</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172102031785">Trong các ứng dụng kỹ thuật, cosϕcosϕ được gọi là hệ số công suất, là lượng mà công suất cấp trong mạch nhỏ hơn cực đại lý thuyết của mạch do điện áp và dòng điện lệch pha. Đối với điện trở, ϕ=0,ϕ=0, vì vậy công suất trung bình tiêu tán là</p>
+
+<div id="fs-id1172101995857"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101988662">So sánh p(t) và PavePave được cho thấy trong Hình 15.16(d). Để làm cho Pave=(1/2)I0V0Pave=(1/2)I0V0 trông giống đối tác một chiều của nó, chúng ta dùng các giá trị rms IrmsandVrmsIrmsandVrms của dòng điện và điện áp. Theo định nghĩa, các giá trị này là</p>
+
+<div id="fs-id1172101763044"><math><semantics><mrow><mrow><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>i</mi><mrow><mtext>ave</mtext></mrow><mn>2</mn></msubsup></mrow></msqrt><mspace/><mtext>and</mtext><mspace/><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>v</mi><mrow><mtext>ave</mtext></mrow><mn>2</mn></msubsup></mrow></msqrt><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>i</mi><mrow><mtext>ave</mtext></mrow><mn>2</mn></msubsup></mrow></msqrt><mspace/><mtext>and</mtext><mspace/><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msubsup><mi>v</mi><mrow><mtext>ave</mtext></mrow><mn>2</mn></msubsup></mrow></msqrt><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101774278">trong đó</p>
+
+<div id="fs-id1172101692897"><math><semantics><mrow><mrow><msubsup><mi>i</mi><mrow><mtext>ave</mtext></mrow><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo><mi>d</mi><mi>t</mi><mspace/><mtext>and </mtext><mspace/></mrow></mrow></mstyle><msubsup><mi>v</mi><mrow><mtext>ave</mtext></mrow><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo><mi>d</mi><mi>t</mi></mrow></mrow></mstyle><mo>.</mo></mrow></mrow><annotation-xml><mrow><msubsup><mi>i</mi><mrow><mtext>ave</mtext></mrow><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo><mi>d</mi><mi>t</mi><mspace/><mtext>and </mtext><mspace/></mrow></mrow></mstyle><msubsup><mi>v</mi><mrow><mtext>ave</mtext></mrow><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo><mi>d</mi><mi>t</mi></mrow></mrow></mstyle><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101733403">Với i(t)=I0sin(ωt−ϕ)andv(t)=V0sinωt,i(t)=I0sin(ωt−ϕ)andv(t)=V0sinωt, chúng ta thu được</p>
+
+<div id="fs-id1172102051367"><math><semantics><mrow><mrow><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>and</mtext><mspace/><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><msub><mi>V</mi><mn>0</mn></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><msub><mi>I</mi><mn>0</mn></msub><mspace/><mtext>and</mtext><mspace/><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><msub><mi>V</mi><mn>0</mn></msub><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172102027110">Sau đó chúng ta có thể viết công suất trung bình tiêu tán bởi một điện trở,</p>
+
+<div id="fs-id1172102001599"><header/><section>
+<div id="fs-id1172102049240"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><msubsup><mi>I</mi><mrow><mtext>rms</mtext></mrow><mn>2</mn></msubsup><mi>R</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>I</mi><mn>0</mn></msub><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mo>=</mo><msubsup><mi>I</mi><mrow><mtext>rms</mtext></mrow><mn>2</mn></msubsup><mi>R</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.13</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172102030507">Phương trình này nhấn mạnh thêm vì sao giá trị rms được chọn trong thảo luận thay vì giá trị đỉnh. Cả hai phương trình công suất trung bình đều đúng đối với Phương trình 15.13, nhưng các giá trị rms trong công thức cho biểu diễn gọn hơn, vì vậy thừa số 1/2 thêm không cần thiết.</p>
+
+<p id="fs-id1172102050274">Điện áp và dòng điện xoay chiều thường được mô tả theo các giá trị rms của chúng. Chẳng hạn, 110 V từ ổ điện gia đình là giá trị rms. Biên độ của nguồn này là 1102V=156 V.1102V=156 V. Vì hầu hết đồng hồ đo xoay chiều được hiệu chuẩn theo giá trị rms, một vôn kế xoay chiều điển hình đặt trên ổ điện gia đình sẽ đọc 110 V.</p>
+
+<p id="fs-id1172101912598">Đối với tụ điện và cuộn cảm, ϕ=π/2and−π/2rad,ϕ=π/2and−π/2rad, theo thứ tự đó. Vì cosπ/2=cos(−π/2)=0,cosπ/2=cos(−π/2)=0, chúng ta thấy từ Phương trình 15.12 rằng công suất trung bình tiêu tán bởi một trong hai phần tử này là Pave=0.Pave=0. Tụ điện và cuộn cảm hấp thụ năng lượng từ mạch trong một nửa chu kỳ rồi phóng nó trở lại mạch trong nửa chu kỳ kia. Hành vi này được minh họa trong các đồ thị của Hình 15.16, (b) và (c), cho thấy p(t) dao động hình sin quanh không.</p>
+
+<p id="fs-id1172101929388">Góc pha đối với một máy phát điện xoay chiều có thể có bất kỳ giá trị nào. Nếu cosϕ&gt;0,cosϕ&gt;0, máy phát tạo công suất; nếu cosϕ&lt;0,cosϕ&lt;0, nó hấp thụ công suất. Theo giá trị rms, công suất trung bình của một máy phát điện xoay chiều được viết là</p>
+
+<div id="fs-id1172102050441"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mspace/><mtext>cos</mtext><mspace/><mi>ϕ</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mspace/><mtext>cos</mtext><mspace/><mi>ϕ</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101949588">Đối với máy phát trong mạch RLC,</p>
+
+<div id="fs-id1172101998891"><math><semantics><mrow><mrow><mtext>tan</mtext><mspace/><mi>ϕ</mi><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mi>R</mi></mfrac></mrow></mrow><annotation-xml><mrow><mtext>tan</mtext><mspace/><mi>ϕ</mi><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub></mrow><mi>R</mi></mfrac></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172102078510">và</p>
+
+<div id="fs-id1172102078590"><math><semantics><mrow><mrow><mtext>cos</mtext><mspace/><mi>ϕ</mi><mo>=</mo><mfrac><mi>R</mi><mrow><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mi>R</mi><mi>Z</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>cos</mtext><mspace/><mi>ϕ</mi><mo>=</mo><mfrac><mi>R</mi><mrow><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mi>R</mi><mi>Z</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172102134028">Do đó công suất trung bình của máy phát là</p>
+
+<div id="fs-id1172102033252"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mspace/><mtext>cos</mtext><mspace/><mi>ϕ</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub></mrow><mi>Z</mi></mfrac><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mfrac><mi>R</mi><mi>Z</mi></mfrac><mo>=</mo><mfrac><mrow><msubsup><mi>V</mi><mrow><mtext>rms</mtext></mrow><mn>2</mn></msubsup><mi>R</mi></mrow><mrow><msup><mi>Z</mi><mn>2</mn></msup></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mtext>rms</mtext></mrow></msub><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mspace/><mtext>cos</mtext><mspace/><mi>ϕ</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub></mrow><mi>Z</mi></mfrac><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub><mfrac><mi>R</mi><mi>Z</mi></mfrac><mo>=</mo><mfrac><mrow><msubsup><mi>V</mi><mrow><mtext>rms</mtext></mrow><mn>2</mn></msubsup><mi>R</mi></mrow><mrow><msup><mi>Z</mi><mn>2</mn></msup></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.14</span>
+</div>
+</div>
+
+<p id="fs-id1172102067677">Điều này cũng có thể viết là</p>
+
+<div id="fs-id1172102133782"><math><semantics><mrow><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><msubsup><mi>I</mi><mrow><mtext>rms</mtext></mrow><mn>2</mn></msubsup><mi>R</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>P</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><msubsup><mi>I</mi><mrow><mtext>rms</mtext></mrow><mn>2</mn></msubsup><mi>R</mi><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172102104464">điều này chỉ ra rằng công suất do máy phát tạo ra bị tiêu tán trong điện trở. Như chúng ta có thể thấy, định luật Ohm đối với dòng xoay chiều rms được tìm bằng cách chia điện áp rms cho tổng trở.</p>
+
+<div id="fs-id1172102104328"><header><h3>Ví dụ 15.3</h3></header><section>
+<div>
+<p id="fs-id1172102104305"/><h4>Công suất đầu ra của một máy phát</h4>
+An ac generator whose emf is given by
+<div id="fs-id1172102104195"><math><semantics><mrow><mrow><mi>v</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mn>4.00</mn><mspace/><mtext>V</mtext></mrow><mo>)</mo></mrow><mspace/><mtext>sin</mtext><mspace/><mrow><mo>[</mo><mrow><mrow><mo>(</mo><mrow><mn>1.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>4</mn></msup><mrow><mrow><mtext>rad</mtext></mrow><mtext>/</mtext><mtext>s</mtext></mrow></mrow><mo>)</mo></mrow><mi>t</mi></mrow><mo>]</mo></mrow></mrow></mrow><annotation-xml><mrow><mi>v</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mn>4.00</mn><mspace/><mtext>V</mtext></mrow><mo>)</mo></mrow><mspace/><mtext>sin</mtext><mspace/><mrow><mo>[</mo><mrow><mrow><mo>(</mo><mrow><mn>1.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>4</mn></msup><mrow><mrow><mtext>rad</mtext></mrow><mtext>/</mtext><mtext>s</mtext></mrow></mrow><mo>)</mo></mrow><mi>t</mi></mrow><mo>]</mo></mrow></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101918508">được nối với một mạch RLC trong đó L=2.00×10−3HL=2.00×10−3H, C=4.00×10−6FC=4.00×10−6F, và R=5.00ΩR=5.00Ω. (a) Điện áp rms trên máy phát là bao nhiêu? (b) Tổng trở của mạch là bao nhiêu? (c) Công suất đầu ra trung bình của máy phát là bao nhiêu?</p>
+<p id="fs-id1172101982165"/><h4>Chiến lược</h4>
+The rms voltage is the amplitude of the voltage times <span><math><semantics><mrow><mrow><mrow><mn>1</mn><mtext>/</mtext><mrow><msqrt><mn>2</mn></msqrt></mrow></mrow></mrow></mrow><annotation-xml><mrow><mrow><mn>1</mn><mtext>/</mtext><mrow><msqrt><mn>2</mn></msqrt></mrow></mrow></mrow></annotation-xml></semantics></math></span>. The impedance of the circuit involves the resistance and the reactances of the capacitor and the inductor. The average power is calculated by <a href="15-4-power-in-an-ac-circuit#fs-id1172102033252">Equation 15.14</a>, or more specifically, the last part of the equation, because we have the impedance of the circuit <em>Z</em>, the rms voltage <span><math><semantics><mrow><mrow><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub></mrow></mrow><annotation-xml><mrow><msub><mi>V</mi><mrow><mtext>rms</mtext></mrow></msub></mrow></annotation-xml></semantics></math></span>, and the resistance <em>R</em>.
+<p id="fs-id1172101986185"/><h4>Lời giải</h4>
+<ol id="fs-id1172101989178">
+<li>Vì V0=4.00V,V0=4.00V, điện áp rms trên máy phát là Vrms=12(4.00V)=2.83V.Vrms=12(4.00V)=2.83V.</li>
+<li>Tổng trở của mạch là Z=R2+(XL−XC)2={(5.00Ω)2+[(1.00×104rad/s)(2.00×10−3H)−1(1.00×104rad/s)(4.00×10−6F)]2}1/2=7.07Ω.Z=R2+(XL−XC)2={(5.00Ω)2+[(1.00×104rad/s)(2.00×10−3H)−1(1.00×104rad/s)(4.00×10−6F)]2}1/2=7.07Ω.</li>
+<li>Từ Phương trình 15.14, công suất trung bình truyền đến mạch là Pave=Vrms2RZ2=(2.83V)2(5.00Ω)(7.07Ω)2=0.801W.Pave=Vrms2RZ2=(2.83V)2(5.00Ω)(7.07Ω)2=0.801W.</li>
+</ol>
+<p id="fs-id1172101995786"/><h4>Ý nghĩa</h4>
+If the resistance is much larger than the reactance of the capacitor or inductor, the average power is a dc circuit equation of <span><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><mrow><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><mtext>/</mtext><mi>R</mi></mrow><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><mrow><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><mtext>/</mtext><mi>R</mi></mrow><mo>,</mo></mrow></annotation-xml></semantics></math></span> where <em>V</em> replaces the rms voltage.
+</div></section></div>
+
+<div id="fs-id1172102019731"><header><h3>Kiểm tra mức hiểu 15.4</h3></header><section>
+<div>
+<div id="fs-id1172102019827"><header/><section>
+<div id="fs-id1172102019830"><div>
+<p id="fs-id1172102019832">Một vôn kế xoay chiều gắn trên các cực của một máy phát điện xoay chiều 45 Hz đọc 7.07 V. Viết biểu thức cho suất điện động của máy phát.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1172102020245"><header><h3>Kiểm tra mức hiểu 15.5</h3></header><section>
+<div>
+<div id="fs-id1172102044545"><header/><section>
+<div id="fs-id1172102044547"><div>
+<p id="fs-id1172102078096">Chứng tỏ điện áp rms trên một điện trở, một tụ điện và một cuộn cảm trong mạch điện xoay chiều trong đó dòng điện rms là IrmsIrms được cho bởi IrmsR,IrmsXC,andIrmsXL,IrmsR,IrmsXC,andIrmsXL, theo thứ tự đó. Xác định các giá trị này đối với các linh kiện của mạch RLC của Phương trình 15.12.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_d7989e35-9741-4433-9c8e-0bd2906b6ab8"><h2 id="page_d7989e35-9741-4433-9c8e-0bd2906b6ab8_titlecreatedbycookbook">15.5 Cộng hưởng trong mạch điện xoay chiều</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Xác định tần số góc cộng hưởng xoay chiều đỉnh đối với một mạch RLC</li>
+<li>Giải thích độ rộng của đường cong công suất trung bình theo tần số góc và ý nghĩa của nó dùng các thuật ngữ như băng thông và hệ số phẩm chất</li></ul></section></div>
+
+<p id="fs-id1172100859886">Trong mạch RLC nối tiếp của Hình 15.11, biên độ dòng điện là, từ Phương trình 15.10,</p>
+
+<div id="fs-id1172100799858"><math><semantics><mrow><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><mtext>ω</mtext><mi>L</mi><mo>−</mo><mrow><mn>1</mn><mtext>/</mtext><mrow><mtext>ω</mtext><mi>C</mi></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mrow><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mrow><mo>(</mo><mrow><mtext>ω</mtext><mi>L</mi><mo>−</mo><mrow><mn>1</mn><mtext>/</mtext><mrow><mtext>ω</mtext><mi>C</mi></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.15</span>
+</div>
+</div>
+
+<p id="fs-id1172100915011">Nếu chúng ta có thể thay đổi tần số của máy phát điện xoay chiều trong khi giữ biên độ điện áp đầu ra của nó không đổi, dòng điện thay đổi tương ứng. Đồ thị I0I0 theo ωω được cho thấy trong Hình 15.17.</p>
+
+<div id="CNX_UPhysics_32_05_ivsw"><figure>
+<span id="fs-id1172100726653">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8f5f65b83798f57060b13b7902793322deec04f4" alt="Hình cho thấy đồ thị I0 theo omega. Đường cong lên dần, có một đỉnh tù ở giữa rồi xuống dần đến giá trị ban đầu của nó. Giá trị y tại đỉnh là V0 chia R và giá trị x là omega 0." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.17 Tại tần số cộng hưởng của mạch RLC, ω0=1/LC,ω0=1/LC, biên độ dòng điện ở giá trị cực đại.</figcaption></figure></div>
+
+<p id="fs-id1172100785250">Trong phần Dao động, chúng ta gặp một đồ thị tương tự trong đó biên độ của một dao động điều hòa tắt dần được vẽ theo tần số góc của một lực điều khiển hình sin (xem Dao động cưỡng bức). Sự tương tự này hơn cả trùng hợp, như đã cho thấy trước đây bằng việc áp dụng quy tắc vòng Kirchhoff cho mạch của Hình 15.11. Điều này cho</p><div id="fs-id1172100744720"><math><semantics><mrow><mrow><mi>L</mi><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>i</mi><mi>R</mi><mo>+</mo><mfrac><mi>q</mi><mi>C</mi></mfrac><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mtext>ω</mtext><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>L</mi><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>i</mi><mi>R</mi><mo>+</mo><mfrac><mi>q</mi><mi>C</mi></mfrac><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mtext>ω</mtext><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.16</span>
+</div>
+</div>
+
+<p id="fs-id1172100584131">or</p>
+
+<div id="fs-id1172100746864"><math><semantics><mrow><mrow><mi>L</mi><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>q</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>R</mi><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><mi>q</mi><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mtext>ω</mtext><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>L</mi><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>q</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>R</mi><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><mi>q</mi><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mtext>ω</mtext><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172100659302">trong đó chúng ta đã thay dq(t)/dt cho i(t). So sánh Phương trình 15.16 và, từ phần Dao động, Dao động tắt dần đối với chuyển động điều hòa tắt dần rõ ràng chứng tỏ mạch RLC nối tiếp được điều khiển là tương tự điện của dao động điều hòa tắt dần được điều khiển.</p><p id="fs-id1172100876537">Tần số cộng hưởng f0f0 của mạch RLC là tần số tại đó biên độ dòng điện cực đại và mạch sẽ dao động nếu không được điều khiển bởi nguồn điện áp. Bằng cách quan sát, điều này tương ứng với tần số góc ω0=2πf0ω0=2πf0 tại đó tổng trở Z trong Phương trình 15.15 cực tiểu, hay khi</p>
+
+<div id="fs-id1172100815006"><math><semantics><mrow><mrow><msub><mtext>ω</mtext><mn>0</mn></msub><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mtext>ω</mtext><mn>0</mn></msub><mi>C</mi></mrow></mfrac></mrow></mrow><annotation-xml><mrow><msub><mtext>ω</mtext><mn>0</mn></msub><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mtext>ω</mtext><mn>0</mn></msub><mi>C</mi></mrow></mfrac></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172100664791">và</p>
+
+<div id="fs-id1172100831401"><header/><section>
+<div id="fs-id1172100657430"><math><semantics><mrow><mrow><msub><mtext>ω</mtext><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>L</mi><mi>C</mi></mrow></mfrac></mrow></msqrt><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mtext>ω</mtext><mn>0</mn></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>L</mi><mi>C</mi></mrow></mfrac></mrow></msqrt><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.17</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172100732198">Đây là tần số góc cộng hưởng của mạch. Thay ω0ω0 vào Phương trình 15.9, Phương trình 15.10 và Phương trình 15.11, chúng ta thấy tại cộng hưởng,</p>
+
+<div id="fs-id1172100760871"><math><semantics><mrow><mrow><mi>ϕ</mi><mo>=</mo><msup><mrow><mtext>tan</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mtext>,</mtext><mtext> </mtext><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mrow><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mtext>/</mtext><mrow><mi>R</mi><mo>,</mo></mrow></mrow><mtext> </mtext><mspace/><mtext>and</mtext><mspace/><mtext> </mtext><mi>Z</mi><mo>=</mo><mi>R</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ϕ</mi><mo>=</mo><msup><mrow><mtext>tan</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mtext>,</mtext><mtext> </mtext><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mrow><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow><mtext>/</mtext><mrow><mi>R</mi><mo>,</mo></mrow></mrow><mtext> </mtext><mspace/><mtext>and</mtext><mspace/><mtext> </mtext><mi>Z</mi><mo>=</mo><mi>R</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172100781156">Vì vậy, tại cộng hưởng, mạch RLC thuần trở, với suất điện động đặt vào và dòng điện cùng pha.</p>
+
+<p id="fs-id1172100757806">Điều gì xảy ra với công suất tại cộng hưởng? Phương trình 15.14 cho chúng ta biết công suất trung bình truyền từ máy phát điện xoay chiều đến tổ hợp RLC thay đổi theo tần số như thế nào. Ngoài ra, PavePave đạt cực đại khi Z, phụ thuộc tần số, cực tiểu, tức là khi XL=XCandZ=R.XL=XCandZ=R. Vì vậy, tại cộng hưởng, công suất đầu ra trung bình của nguồn trong mạch RLC nối tiếp cực đại. Từ Phương trình 15.14, cực đại này là Vrms2/R.Vrms2/R.</p>
+
+<p id="fs-id1172100638065">Hình 15.18 là đồ thị điển hình của PavePave theo ωω trong vùng công suất đầu ra cực đại. Băng thông ΔωΔω của đỉnh cộng hưởng được định nghĩa là khoảng tần số góc ωω trong đó công suất trung bình PavePave lớn hơn một nửa giá trị cực đại của Pave.Pave. Độ sắc nét của đỉnh được mô tả bằng một đại lượng không thứ nguyên gọi là hệ số phẩm chất Q của mạch. Theo định nghĩa,</p>
+
+<div id="fs-id1172100836100"><header/><section>
+<div id="fs-id1172100858447"><math><semantics><mrow><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><msub><mtext>ω</mtext><mn>0</mn></msub></mrow><mrow><mtext>Δ</mtext><mtext>ω</mtext></mrow></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><msub><mtext>ω</mtext><mn>0</mn></msub></mrow><mrow><mtext>Δ</mtext><mtext>ω</mtext></mrow></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.18</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172100556251">trong đó ω0ω0 là tần số góc cộng hưởng. Q cao cho thấy đỉnh cộng hưởng sắc nét. Chúng ta có thể cho Q theo các tham số mạch là</p>
+
+<div id="fs-id1172100639871"><header/><section>
+<div id="fs-id1172100780758"><math><semantics><mrow><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><msub><mtext>ω</mtext><mn>0</mn></msub><mi>L</mi></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><msub><mtext>ω</mtext><mn>0</mn></msub><mi>L</mi></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.19</span>
+</div>
+</div>
+</section></div>
+
+<div id="CNX_UPhysics_32_05_band"><figure>
+<span id="fs-id1172100667039">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1348e5afbe7d6b34124b68c31d0462a0eed1424e" alt="Hình cho thấy đồ thị P trung bình theo omega. Đường cong lên dần, có một đỉnh tù ở giữa rồi xuống dần đến giá trị ban đầu của nó. Giá trị y tại đỉnh là V bình phương chỉ số dưới rms chia R và giá trị x là omega 0. Giá trị y gần giữa đường cong là V bình phương chỉ số dưới rms chia 2R. Độ rộng của đường cong gần giữa được ghi delta omega." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.18 Giống dòng điện, công suất trung bình truyền từ máy phát điện xoay chiều đến mạch RLC đạt đỉnh tại tần số cộng hưởng.</figcaption></figure></div>
+
+<p id="fs-id1172100627991">Mạch cộng hưởng thường được dùng để cho qua hoặc loại bỏ các khoảng tần số chọn lọc. Điều này được thực hiện bằng cách điều chỉnh giá trị của một phần tử và do đó “điều hưởng” mạch đến một tần số cộng hưởng cụ thể. Chẳng hạn, trong radio, máy thu được điều hưởng đến đài mong muốn bằng cách điều chỉnh tần số cộng hưởng của mạch của nó để khớp tần số của đài. Nếu mạch điều hưởng có Q cao, nó sẽ có băng thông nhỏ, vì vậy tín hiệu từ các đài khác ở tần số dù chỉ hơi khác tần số cộng hưởng gặp tổng trở cao và không được mạch cho qua. Điện thoại di động hoạt động tương tự, liên lạc bằng tín hiệu khoảng 1 GHz được điều hưởng bởi mạch cuộn cảm-tụ điện. Một trong những ứng dụng phổ biến nhất của tụ điện là dùng trong mạch định thời xoay chiều, dựa trên việc đạt tần số cộng hưởng. Máy dò kim loại cũng dùng sự dịch tần số cộng hưởng trong việc phát hiện kim loại (Hình 15.19).</p>
+
+<div id="CNX_UPhysics_32_05_swim"><figure><span id="fs-id1172100526304">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4d40f1ad118e0833558dcf9311303eaca1859fac" alt="Ảnh một thợ lặn dưới nước dùng máy dò kim loại." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.19 Khi máy dò kim loại đến gần một miếng kim loại, độ tự cảm của một cuộn dây của nó thay đổi. Điều này gây dịch tần số cộng hưởng của mạch chứa cuộn dây. Sự dịch đó được mạch phát hiện và truyền đến thợ lặn bằng tai nghe. (ghi công: sửa đổi tác phẩm của Eric Lippmann, Hải quân Hoa Kỳ)</figcaption></figure></div><div id="fs-id1172100517213"><header><h3>Ví dụ 15.4</h3></header><section>
+<div>
+<p id="fs-id1172100598834"/><h4>Cộng hưởng trong mạch RLC nối tiếp</h4>(a) What is the resonant frequency of a circuit using the voltage and LRC values all wired in series from <a href="15-3-rlc-series-circuits-with-ac">Example 15.2</a>? (b) If the ac generator is set to this frequency without changing the amplitude of the output voltage, what is the amplitude of the current?<p id="fs-id1172100882291"/><h4>Chiến lược</h4>
+The resonant frequency for a <em>RLC</em> circuit is calculated from <a href="15-5-resonance-in-an-ac-circuit#fs-id1172100657430">Equation 15.17</a>, which comes from a balance between the reactances of the capacitor and the inductor. Since the circuit is at resonance, the impedance is equal to the resistor. Then, the peak current is calculated by the voltage divided by the resistance.
+<p id="fs-id1172100876587"/><h4>Lời giải</h4>
+<ol id="fs-id1172100618230">
+<li>Tần số cộng hưởng được tìm từ Phương trình 15.17: f0=12π1LC=12π1(3.00×10−3H)(8.00×10−4F)=1.03×102Hz.f0=12π1LC=12π1(3.00×10−3H)(8.00×10−4F)=1.03×102Hz.</li>
+<li>Tại cộng hưởng, tổng trở của mạch thuần trở, và biên độ dòng điện là I0=0.100V4.00Ω=2.50×10−2A.I0=0.100V4.00Ω=2.50×10−2A.</li>
+</ol>
+<p id="fs-id1172100781040"/><h4>Ý nghĩa</h4>
+If the circuit were not set to the resonant frequency, we would need the impedance of the entire circuit to calculate the current.
+</div></section></div>
+
+<div id="fs-id1172100841992"><header><h3>Ví dụ 15.5</h3></header><section>
+<div>
+<p id="fs-id1172100766614"/><h4>Truyền công suất trong mạch RLC nối tiếp tại cộng hưởng</h4>
+(a) What is the resonant angular frequency of an <em>RLC</em> circuit with <span><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><mn>0.200</mn><mspace/><mtext>Ω</mtext><mtext>,</mtext></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><mn>0.200</mn><mspace/><mtext>Ω</mtext><mtext>,</mtext></mrow></annotation-xml></semantics></math></span> <span><math><semantics><mrow><mrow><mi>L</mi><mo>=</mo><mn>4.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mspace/><mtext>H,</mtext></mrow></mrow><annotation-xml><mrow><mi>L</mi><mo>=</mo><mn>4.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mspace/><mtext>H,</mtext></mrow></annotation-xml></semantics></math></span> and <span><math><semantics><mrow><mrow><mi>C</mi><mo>=</mo><mn>2.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><mspace/><mtext>F?</mtext></mrow></mrow><annotation-xml><mrow><mi>C</mi><mo>=</mo><mn>2.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><mspace/><mtext>F?</mtext></mrow></annotation-xml></semantics></math></span> (b) If an ac source of constant amplitude 4.00 V is set to this frequency, what is the average power transferred to the circuit? (c) Determine <em>Q</em> and the bandwidth of this circuit.
+<p id="fs-id1172100620759"/><h4>Chiến lược</h4>
+The resonant angular frequency is calculated from <a href="15-5-resonance-in-an-ac-circuit#fs-id1172100657430">Equation 15.17</a>. The average power is calculated from the rms voltage and the resistance in the circuit. The quality factor is calculated from <a href="15-5-resonance-in-an-ac-circuit#fs-id1172100780758">Equation 15.19</a> and by knowing the resonant frequency. The bandwidth is calculated from <a href="15-5-resonance-in-an-ac-circuit#fs-id1172100858447">Equation 15.18</a> and by knowing the quality factor.
+<p id="fs-id1172100858423"/><h4>Lời giải</h4>
+<ol id="fs-id1172100845573">
+<li>Tần số góc cộng hưởng là ω0=1LC=1(4.00×10−3H)(2.00×10−6F)=1.12×104rad/s.ω0=1LC=1(4.00×10−3H)(2.00×10−6F)=1.12×104rad/s.</li>
+<li>Tại tần số này, công suất trung bình truyền đến mạch cực đại. Nó là Pave=Vrms2R=[(1/2)(4.00V)]20.200Ω=40.0W.Pave=Vrms2R=[(1/2)(4.00V)]20.200Ω=40.0W.</li>
+<li>Hệ số phẩm chất của mạch là Q=ω0LR=(1.12×104rad/s)(4.00×10−3H)0.200Ω=224.Q=ω0LR=(1.12×104rad/s)(4.00×10−3H)0.200Ω=224.</li>
+</ol>
+<p id="fs-id1172100639150">Sau đó chúng ta tìm băng thông</p>
+<div id="fs-id1172100876222"><math><semantics><mrow><mrow><mtext>Δ</mtext><mtext>ω</mtext><mo>=</mo><mfrac><mrow><msub><mtext>ω</mtext><mn>0</mn></msub></mrow><mi>Q</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1.12</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>4</mn></msup><mspace/><mtext>rad/s</mtext></mrow><mrow><mn>224</mn></mrow></mfrac><mo>=</mo><mn>50.0</mn><mspace/><mtext>rad/s</mtext><mtext>.</mtext></mrow></mrow><annotation-xml><mrow><mtext>Δ</mtext><mtext>ω</mtext><mo>=</mo><mfrac><mrow><msub><mtext>ω</mtext><mn>0</mn></msub></mrow><mi>Q</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1.12</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>4</mn></msup><mspace/><mtext>rad/s</mtext></mrow><mrow><mn>224</mn></mrow></mfrac><mo>=</mo><mn>50.0</mn><mspace/><mtext>rad/s</mtext><mtext>.</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172100916265"/><h4>Ý nghĩa</h4>
+If a narrower bandwidth is desired, a lower resistance or higher inductance would help. However, a lower resistance increases the power transferred to the circuit, which may not be desirable, depending on the maximum power that could possibly be transferred.
+</div></section></div>
+
+<div id="fs-id1172100796341"><header><h3>Kiểm tra mức hiểu 15.6</h3></header><section>
+<div>
+<div id="fs-id1172100796345"><header/><section>
+<div id="fs-id1172100867248"><div>
+<p id="fs-id1172100867250">Trong mạch của Hình 15.11, L=2.0×10−3H,L=2.0×10−3H, C=5.0×10−4F,C=5.0×10−4F, và R=40Ω.R=40Ω. (a) Tần số cộng hưởng là bao nhiêu? (b) Tổng trở của mạch tại cộng hưởng là bao nhiêu? (c) Nếu biên độ điện áp là 10 V, i(t) tại cộng hưởng là bao nhiêu? (d) Tần số của máy phát điện xoay chiều bây giờ được thay đổi thành 200 Hz. Tính độ lệch pha giữa dòng điện và suất điện động của máy phát.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1172100754660"><header><h3>Kiểm tra mức hiểu 15.7</h3></header><section>
+<div>
+<div id="fs-id1172100754663"><header/><section>
+<div id="fs-id1172100842006"><div>
+<p id="fs-id1172100842009">Điều gì xảy ra với tần số cộng hưởng của mạch RLC nối tiếp khi các đại lượng sau tăng gấp 4 lần: (a) điện dung, (b) độ tự cảm, và (c) điện trở?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1172100800113"><header><h3>Kiểm tra mức hiểu 15.8</h3></header><section>
+<div>
+<div id="fs-id1172100800116"><header/><section>
+<div id="fs-id1172100800118"><div>
+<p id="fs-id1172100769034">Tần số góc cộng hưởng của mạch RLC nối tiếp là 4.0×102rad/s.4.0×102rad/s. Một nguồn xoay chiều hoạt động ở tần số này truyền công suất trung bình 2.0×10−2W2.0×10−2W đến mạch. Điện trở của mạch là 0.50Ω.0.50Ω. Viết biểu thức cho suất điện động của nguồn.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_cfbd18c1-599a-4186-b44b-ab3abf973de2"><h2 id="page_cfbd18c1-599a-4186-b44b-ab3abf973de2_titlecreatedbycookbook">15.6 Máy biến áp</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích vì sao các nhà máy điện truyền điện ở điện áp cao và dòng điện thấp và cách họ làm điều này</li>
+<li>Phát triển các quan hệ giữa dòng điện, điện áp và số vòng dây trong máy biến áp tăng áp và hạ áp</li></ul></section></div>
+
+<p id="fs-id1172101805352">Mặc dù điện xoay chiều được tạo ra ở điện áp tương đối thấp, nó được gửi qua các đường dây truyền tải ở điện áp rất cao (cao đến 500 kV). Cùng một công suất có thể được truyền ở các điện áp khác nhau vì công suất là tích IrmsVrms.IrmsVrms. (Để đơn giản, chúng ta bỏ qua hệ số pha cosϕ.)cosϕ.) Vì vậy một nhu cầu công suất cụ thể có thể được đáp ứng bằng điện áp thấp và dòng điện cao hoặc bằng điện áp cao và dòng điện thấp. Ưu điểm của lựa chọn điện áp cao/dòng điện thấp là nó dẫn đến tổn thất ôm Irms2RIrms2R thấp hơn trong các đường dây truyền tải, tổn thất này có thể đáng kể trong các đường dây dài nhiều ki-lô-mét (Hình 15.20).</p>
+
+<div id="CNX_UPhysics_32_06_StepUpDown"><figure>
+<span id="fs-id1172102128913">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/808f0aff743d24dc4cbf3365400cc5f86f04cb17" alt="Hình cho thấy một nhà máy điện ở bên trái. Nhà máy này được nối với một máy biến áp tăng áp qua một đường dây 12 kV. Máy biến áp được nối với một đường dây truyền tải điện áp cao 400 kV. Đường dây này được nối với một máy biến áp hạ áp tại một trạm biến áp. Từ đây, một đường dây 13 kV đi đến một máy biến áp hạ áp trên một cột điện. Từ đây một đường dây 240 V đi đến một ngôi nhà." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.20 Điện áp rms từ một nhà máy điện cuối cùng cần được hạ từ 12 kV xuống 240 V để nó có thể được đưa vào nhà một cách an toàn. Một đường dây truyền tải điện áp cao cho phép dòng điện thấp được truyền qua một trạm biến áp trên khoảng cách dài.</figcaption></figure></div>
+
+<p id="fs-id1172101665421">Thông thường, các suất điện động xoay chiều tạo ra tại các nhà máy điện được “tăng” lên điện áp rất cao trước khi được truyền qua các đường dây điện; sau đó, chúng phải được “hạ” xuống các giá trị tương đối an toàn (110 hoặc 220 V rms) trước khi được đưa vào nhà. Thiết bị biến đổi điện áp từ giá trị này sang giá trị khác dùng cảm ứng là máy biến áp (Hình 15.21).</p>
+
+<div id="CNX_UPhysics_32_06_Twork"><figure>
+<span id="fs-id1172101707104">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0dda2e5d58aedea82e70669236f6503c938f58a4" alt="Ảnh các máy biến áp trên một cột điện. Có ba máy biến áp, mỗi được bao trong một hộp hình trụ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.21 Máy biến áp được dùng để hạ điện áp cao trong các đường dây truyền tải xuống 110 đến 220 V dùng trong nhà. (ghi công: sửa đổi tác phẩm của “Fortyseven”/Flickr)</figcaption></figure></div>
+
+<p id="fs-id1172101707700">Như Hình 15.22 minh họa, một máy biến áp về cơ bản gồm hai cuộn dây riêng biệt, hay cuộn dây quấn, quấn quanh một lõi sắt mềm. Cuộn sơ cấp có NPNP vòng, hay vòng dây, và được nối với một điện áp xoay chiều vP(t).vP(t). Cuộn thứ cấp có NSNS vòng dây và được nối với một điện trở tải RS.RS. Chúng ta giả sử trường hợp lý tưởng trong đó mọi đường sức từ đều bị giới hạn trong lõi để cùng một từ thông xuyên qua mỗi vòng của cả cuộn sơ cấp và thứ cấp. Chúng ta cũng bỏ qua tổn thất năng lượng do trễ từ, do nhiệt ôm trong các cuộn dây, và do nhiệt ôm của dòng điện xoáy cảm ứng trong lõi. Một máy biến áp tốt có thể có tổn thất thấp đến 1% công suất truyền, vì vậy đây không phải giả thiết tồi.</p>
+
+<div id="CNX_UPhysics_32_06_Transformr"><figure>
+<span id="fs-id1172101659335">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4690e4794903cd20ec055bd198c429ac65d26023" alt="Hình cho thấy một lõi sắt mềm ở giữa. Lõi này có dạng một vòng chữ nhật. Có các cuộn dây trên nhánh trái của nó, nối với một nguồn điện áp. Chúng được ghi N chỉ số dưới p vòng dây. Dòng điện qua chúng là i chỉ số dưới p ngoặc t ngoặc. Điện áp trên hai đầu các cuộn dây là v chỉ số dưới p ngoặc t ngoặc. Các cuộn dây trên nhánh phải của lõi được nối với một điện trở R chỉ số dưới s. Các cuộn dây được ghi N chỉ số dưới s vòng dây. Chúng nhiều hơn các cuộn dây trên nhánh trái. Dòng điện trong mạch phải là i chỉ số dưới s ngoặc t ngoặc. Điện áp trên các cuộn dây là v chỉ số dưới s ngoặc t ngoặc. Dòng điện trong mạch trái chảy vào các cuộn dây từ trên. Dòng điện trong mạch phải chảy ra khỏi cuộn dây từ trên." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 15.22 Một máy biến áp tăng áp (nhiều vòng dây trong cuộn thứ cấp hơn trong cuộn sơ cấp). Hai cuộn dây được quấn quanh một lõi sắt mềm.</figcaption></figure></div>
+
+<p id="fs-id1172101971593">Để phân tích mạch máy biến áp, trước tiên chúng ta xét cuộn sơ cấp. Điện áp đầu vào vP(t)vP(t) bằng hiệu điện thế cảm ứng trên cuộn sơ cấp. Từ định luật Faraday, hiệu điện thế cảm ứng là −NP(dΦ/dt),−NP(dΦ/dt), trong đó ΦΦ là từ thông qua một vòng của cuộn sơ cấp. Vì vậy,</p>
+
+<div id="fs-id1172101643370"><math><semantics><mrow><mrow><msub><mi>v</mi><mtext>P</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mtext>−</mtext><msub><mi>N</mi><mtext>P</mtext></msub><mfrac><mrow><mi>d</mi><mtext>Φ</mtext></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mtext>P</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mtext>−</mtext><msub><mi>N</mi><mtext>P</mtext></msub><mfrac><mrow><mi>d</mi><mtext>Φ</mtext></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101659213">Tương tự, điện áp đầu ra vS(t)vS(t) cấp cho điện trở tải phải bằng hiệu điện thế cảm ứng trên cuộn thứ cấp. Vì máy biến áp lý tưởng, từ thông qua mọi vòng của cuộn thứ cấp cũng là Φ,Φ, và</p>
+
+<div id="fs-id1172101688829"><math><semantics><mrow><mrow><msub><mi>v</mi><mtext>S</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mtext>−</mtext><msub><mi>N</mi><mtext>S</mtext></msub><mfrac><mrow><mi>d</mi><mtext>Φ</mtext></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mtext>S</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mtext>−</mtext><msub><mi>N</mi><mtext>S</mtext></msub><mfrac><mrow><mi>d</mi><mtext>Φ</mtext></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101753574">Kết hợp hai phương trình cuối, chúng ta có</p>
+
+<div id="fs-id1172101611322"><math><semantics><mrow><mrow><msub><mi>v</mi><mtext>S</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow></mfrac><msub><mi>v</mi><mtext>P</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mtext>S</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow></mfrac><msub><mi>v</mi><mtext>P</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.20</span>
+</div>
+</div>
+
+<p id="fs-id1172101789907">Do đó, với các giá trị thích hợp của NSandNP,NSandNP, điện áp đầu vào vP(t)vP(t) có thể được “tăng” (NS&gt;NP)(NS&gt;NP) hoặc “hạ” (NS&lt;NPNS&lt;NP) thành vS(t),vS(t), điện áp đầu ra. Điều này thường được viết tắt là phương trình máy biến áp,</p>
+
+<div id="fs-id1172102118314"><header/><section>
+<div id="fs-id1172102001994"><math><semantics><mrow><mrow><mfrac><mrow><msub><mi>V</mi><mtext>S</mtext></msub></mrow><mrow><msub><mi>V</mi><mtext>P</mtext></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><mfrac><mrow><msub><mi>V</mi><mtext>S</mtext></msub></mrow><mrow><msub><mi>V</mi><mtext>P</mtext></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.21</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172102138569">phương trình này cho thấy tỉ số điện áp thứ cấp với sơ cấp trong một máy biến áp bằng tỉ số số vòng dây trong các cuộn dây của chúng. Đối với máy biến áp tăng áp, tăng điện áp và giảm dòng điện, tỉ số này lớn hơn một; đối với máy biến áp hạ áp, giảm điện áp và tăng dòng điện, tỉ số này nhỏ hơn một.</p>
+
+<p id="fs-id1172101895240">Từ định luật bảo toàn năng lượng, công suất đưa vào tại bất kỳ thời điểm nào bởi vP(t)vP(t) đến cuộn sơ cấp phải bằng công suất tiêu tán trong điện trở của mạch thứ cấp; vì vậy,</p>
+
+<div id="fs-id1172102041085"><math><semantics><mrow><mrow><msub><mi>i</mi><mtext>P</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><msub><mi>v</mi><mtext>P</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>i</mi><mtext>S</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><msub><mi>v</mi><mtext>S</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mtext>P</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><msub><mi>v</mi><mtext>P</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>i</mi><mtext>S</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><msub><mi>v</mi><mtext>S</mtext></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101615513">Khi kết hợp với Phương trình 15.20, điều này cho</p>
+
+<div id="fs-id1172101910780"><math><semantics><mrow><mrow><msub><mi>i</mi><mtext>S</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow></mfrac><msub><mi>i</mi><mtext>P</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>i</mi><mtext>S</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow></mfrac><msub><mi>i</mi><mtext>P</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>15.22</span>
+</div>
+</div>
+
+<p id="fs-id1172101662758">Nếu điện áp được tăng, dòng điện được giảm, và ngược lại.</p>
+
+<p id="fs-id1172101762756">Cuối cùng, chúng ta có thể dùng iS(t)=vS(t)/RSiS(t)=vS(t)/RS, cùng với Phương trình 15.20 và Phương trình 15.22, để thu được</p>
+
+<div id="fs-id1172101759086"><math><semantics><mrow><mrow><msub><mi>v</mi><mtext>P</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>i</mi><mtext>P</mtext></msub><mrow><mo>[</mo><mrow><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><msub><mi>R</mi><mtext>S</mtext></msub></mrow><mo>]</mo></mrow><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mtext>P</mtext></msub><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>i</mi><mtext>P</mtext></msub><mrow><mo>[</mo><mrow><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><msub><mi>R</mi><mtext>S</mtext></msub></mrow><mo>]</mo></mrow><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172101988631">điều này cho chúng ta biết điện áp đầu vào vP(t)vP(t) “thấy” không phải điện trở RSRS mà là một điện trở</p>
+
+<div id="fs-id1172101971584"><math><semantics><mrow><mrow><msub><mi>R</mi><mtext>P</mtext></msub><mo>=</mo><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><msub><mi>R</mi><mtext>S</mtext></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>R</mi><mtext>P</mtext></msub><mo>=</mo><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>N</mi><mtext>P</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>S</mtext></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><msub><mi>R</mi><mtext>S</mtext></msub><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172102044150">Phân tích của chúng ta dựa trên các giá trị tức thời của điện áp và dòng điện. Tuy nhiên, các phương trình thu được không giới hạn ở các giá trị tức thời; chúng cũng đúng đối với các giá trị cực đại và rms.</p>
+
+<div id="fs-id1172101793315"><header><h3>Ví dụ 15.6</h3></header><section>
+<div>
+<p id="fs-id1172101695735"/><h4>Một máy biến áp hạ áp</h4>
+A transformer on a utility pole steps the rms voltage down from 12 kV to 240 V. The transmission line resistance is 200 Ω. (a) What is the ratio of the number of secondary turns to the number of primary turns? (b) If the input current to the transformer is 2.0 A, what is the output current? (c) Determine the power loss in the transmission line. (d) Find the power loss if there were no transformer and the output power were kept the same.
+<p id="fs-id1172101754077"/><h4>Chiến lược</h4>
+The number of turns related to the voltages is found from <a href="15-6-transformers#fs-id1172101611322">Equation 15.20</a>. The output current is calculated using <a href="15-6-transformers#fs-id1172101910780">Equation 15.22</a>.
+<p id="fs-id1172101774445"/><h4>Lời giải</h4>
+<ol id="fs-id1172101663804">
+<li>Dùng Phương trình 15.20 với các giá trị rms VPVP và VS,VS, chúng ta có NSNP=240V12×103V=150,NSNP=240V12×103V=150, vì vậy cuộn sơ cấp có số vòng dây gấp 50 lần cuộn thứ cấp.</li>
+<li>Từ Phương trình 15.22, dòng điện rms đầu ra ISIS được tìm dùng phương trình máy biến áp với dòng điện IS=NPNSIPIS=NPNSIP 15.23 sao cho IS=NPNSIP=(50)(2.0A)=100A.IS=NPNSIP=(50)(2.0A)=100A.</li>
+<li>Tổn thất công suất trong đường dây truyền tải được tính là Ploss=IP2R=(2.0A)2(200Ω)=800W.Ploss=IP2R=(2.0A)2(200Ω)=800W.</li>
+<li>Nếu không có máy biến áp, điện sẽ phải được gửi ở 240 V để hoạt động cho các ngôi nhà này, và tổn thất công suất sẽ là Ploss=IS2R=(100A)2(200Ω)=2×106W.Ploss=IS2R=(100A)2(200Ω)=2×106W. Vì vậy, khi điện cần được truyền, chúng ta muốn tránh tổn thất công suất. Vì vậy, các đường dây được gửi với điện áp cao và dòng điện thấp và được điều chỉnh bằng máy biến áp trước khi điện được gửi vào nhà.</li>
+</ol>
+<p id="fs-id1172101664339"/><h4>Ý nghĩa</h4>
+This application of a step-down transformer allows a home that uses 240-V outlets to have 100 A available to draw upon. This can power many devices in the home.
+</div></section></div>
+
+<div id="fs-id1172102052944"><header><h3>Kiểm tra mức hiểu 15.9</h3></header><section>
+<div>
+<div id="fs-id1172102052196"><header/><section>
+<div id="fs-id1172101796866"><div>
+<p id="fs-id1172102021662">Một máy biến áp hạ điện áp đường dây từ 110 xuống 9.0 V để dòng điện 0.50 A có thể được cấp cho một chuông cửa. (a) Tỉ số số vòng dây trong cuộn sơ cấp và thứ cấp là bao nhiêu? (b) Dòng điện trong cuộn sơ cấp là bao nhiêu? (c) Điện trở mà nguồn 110 V thấy là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<nav><p><a href="ch14.html">Chương trước</a> · <a href="index.html">Mọi chương</a> · <a href="ch16.html">Chương sau</a></p></nav></body></html>
