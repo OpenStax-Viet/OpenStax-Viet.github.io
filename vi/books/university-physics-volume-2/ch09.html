@@ -1,0 +1,1224 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Vật Lý Đại Học Tập Hai — Chương 9 Dòng điện và điện trở</title><style>body{font-family:Georgia,serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.65;color:#111}img{max-width:100%;height:auto}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #999;padding:.35em .6em}figcaption{font-size:.92em;color:#333}h1{line-height:1.25}</style></head><body><h1>Vật Lý Đại Học Tập Hai</h1><h2>Chương 9 Dòng điện và điện trở</h2><p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1F4xr4CyE9OR_SsaZFONtZfsN6isfDryw" style="width:100%"></audio></p>
+<p>Nguồn: OpenStax, cấp phép CC BY-NC-SA 4.0. Bản đọc đầy đủ Chương 9, dịch tiếng Việt.</p>
+<div id="main-content" style="--content-text-scale:1"><div id="page_592ddad5-86c1-4479-8af1-6dcfe75cb021"><div id="CNX_UPhysics_26_00_MRISuperCo"><figure>
+<span id="fs-id1170902742744">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0c3b2b2b887d4b799b0204f2ed61587a9defb42b" alt="Hình trái cho thấy hình cột sống người chụp dùng chụp cộng hưởng từ. Hình trái là ảnh thiết bị chụp cộng hưởng từ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.1 Chụp cộng hưởng từ (MRI) dùng nam châm siêu dẫn và tạo ra hình ảnh độ phân giải cao mà không có nguy cơ bức xạ. Hình bên trái cho thấy khoảng cách giữa các đốt sống dọc theo cột sống người, với vòng tròn chỉ nơi các đốt sống quá gần nhau do thoát vị đĩa đệm. Bên phải là hình thiết bị MRI, bao quanh bệnh nhân ở mọi phía. Cần một lượng lớn dòng điện để vận hành các nam châm điện (ghi công bên phải: sửa đổi từ tác phẩm của Viện Y tế Quốc gia, Bộ Y tế và Dịch vụ Nhân sinh).</figcaption></figure></div>
+
+
+
+
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>9.1 Dòng điện</li>
+<li>9.2 Mô hình dẫn điện trong kim loại</li>
+<li>9.3 Điện trở suất và điện trở</li>
+<li>9.4 Định luật Ohm</li>
+<li>9.5 Năng lượng điện và công suất điện</li>
+<li>9.6 Chất siêu dẫn</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_592ddad5-86c1-4479-8af1-6dcfe75cb021_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1170901585534">Trong chương này, chúng ta nghiên cứu dòng điện qua một vật liệu, trong đó dòng điện là tốc độ dòng chảy của điện tích. Chúng ta cũng xét một đặc tính của vật liệu gọi là điện trở. Điện trở là thước đo mức độ vật liệu cản trở dòng điện tích, và sẽ thấy điện trở phụ thuộc vào nhiệt độ. Nói chung, vật dẫn tốt, chẳng hạn đồng, vàng hoặc bạc, có điện trở rất thấp. Một số vật liệu, gọi là chất siêu dẫn, có điện trở bằng không ở nhiệt độ rất thấp.</p><p id="fs-id1170902794762">Cần dòng điện lớn để vận hành nam châm điện. Chất siêu dẫn có thể dùng để chế tạo nam châm điện mạnh gấp 10 lần nam châm điện thông thường mạnh nhất. Các nam châm siêu dẫn này được dùng trong chế tạo thiết bị chụp cộng hưởng từ (MRI) có thể tạo hình ảnh độ phân giải cao của cơ thể người. Hình mở đầu chương cho thấy hình MRI các đốt sống của một người và chính thiết bị MRI. Nam châm siêu dẫn còn nhiều ứng dụng khác. Ví dụ, nam châm siêu dẫn được dùng trong Máy gia tốc hạt lớn (LHC) để làm cong đường đi của proton trong vòng.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_34bb3ddd-a4b7-48e5-a251-d1c5d3732124"><h2 id="page_34bb3ddd-a4b7-48e5-a251-d1c5d3732124_titlecreatedbycookbook">9.1 Dòng điện</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Mô tả dòng điện</li>
+<li>Định nghĩa đơn vị của dòng điện</li>
+<li>Giải thích chiều dòng điện</li>
+</ul></section></div>
+
+<p id="fs-id1170901858079">Cho đến nay, chúng ta chủ yếu xét các điện tích tĩnh. Khi điện tích chuyển động, chúng được gia tốc đáp ứng với điện trường tạo bởi hiệu điện thế. Các điện tích mất thế năng và nhận động năng khi đi qua một hiệu điện thế, nơi điện trường sinh công lên điện tích.</p>
+
+<p id="fs-id1170901598927">Mặc dù điện tích không cần vật liệu để chảy qua, phần lớn chương này bàn về hiểu chuyển động của điện tích qua vật liệu. Tốc độ điện tích chảy qua một vị trí — tức lượng điện tích trên đơn vị thời gian — gọi là dòng điện. Khi điện tích chảy qua một môi trường, dòng điện phụ thuộc vào điện áp đặt vào, vật liệu mà điện tích chảy qua và trạng thái của vật liệu. Đặc biệt đáng quan tâm là chuyển động của điện tích trong dây dẫn. Trong các chương trước, điện tích được gia tốc do lực điện trường cung cấp, mất thế năng và nhận động năng. Trong chương này, chúng ta bàn tình huống lực do điện trường cung cấp trong vật dẫn, nơi điện tích mất động năng cho vật liệu và đạt vận tốc không đổi, gọi là “vận tốc trôi”. Điều này tương tự một vật rơi qua khí quyển và mất động năng cho không khí, đạt vận tốc cuối không đổi.</p>
+
+<p id="fs-id1170899458552">Nếu bạn từng học một khóa sơ cứu hoặc an toàn, bạn có thể đã nghe rằng trong trường hợp điện giật, dòng điện, chứ không phải điện áp, là yếu tố quan trọng đối với mức độ nghiêm trọng của cú giật và lượng tổn thương cho cơ thể người. Dòng điện đo bằng đơn vị gọi là ampe; bạn có thể đã nhận thấy cầu dao trong nhà và cầu chì trong xe được định mức bằng ampe. Nhưng ampe là gì và nó đo điều gì?</p>
+
+<section id="fs-id1170902905171"><h3>Định nghĩa dòng điện và ampe</h3>
+<p id="fs-id1170903024076">Dòng điện được định nghĩa là tốc độ dòng chảy của điện tích. Khi có dòng điện lớn, chẳng hạn dòng dùng để chạy tủ lạnh, một lượng lớn điện tích chuyển qua dây trong thời gian ngắn. Nếu dòng điện nhỏ, chẳng hạn dòng dùng để vận hành máy tính cầm tay, một lượng nhỏ điện tích chuyển qua mạch trong thời gian dài.</p>
+<div id="fs-id1170903046329"><header><h3>Cường độ dòng điện</h3></header><section>
+<div>
+<p id="fs-id1170901701596">Dòng điện trung bình I là tốc độ dòng chảy của điện tích,</p>
+<div id="fs-id1170901711183"><math><semantics><mrow><mrow><msub><mi>I</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>I</mi><mrow><mtext>ave</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.1</span>
+</div>
+</div>
+<p id="fs-id1170902920879">trong đó ΔQΔQ là lượng điện tích ròng đi qua một diện tích mặt cắt cho trước trong thời gian ΔtΔt (Hình 9.2). Đơn vị SI của dòng điện là ampe (A), đặt theo nhà vật lý Pháp André-Marie Ampère (1775–1836). Vì I=ΔQΔtI=ΔQΔt, ta thấy một ampe được định nghĩa là một culông điện tích đi qua một diện tích cho trước trong một giây:</p><div id="fs-id1170903037375"><math><semantics><mrow><mrow><mn>1</mn><mtext>A</mtext><mo>≡</mo><mn>1</mn><mfrac><mtext>C</mtext><mtext>s</mtext></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mn>1</mn><mtext>A</mtext><mo>≡</mo><mn>1</mn><mfrac><mtext>C</mtext><mtext>s</mtext></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.2</span>
+</div>
+</div>
+<p id="fs-id1170902930695">Dòng điện tức thời, hay đơn giản là dòng điện, là đạo hàm theo thời gian của điện tích chảy và được tìm bằng cách lấy giới hạn của dòng điện trung bình khi Δt→0Δt→0:</p>
+<div id="fs-id1170902770244"><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><munder><mrow><mtext>lim</mtext></mrow><mrow><mtext>Δ</mtext><mi>t</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><munder><mrow><mtext>lim</mtext></mrow><mrow><mtext>Δ</mtext><mi>t</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.3</span>
+</div>
+</div>
+</div></section></div>
+<p id="fs-id1170902622043">Hầu hết thiết bị điện được định mức bằng ampe cần cho vận hành đúng, cũng như cầu chì và cầu dao.</p>
+<div id="CNX_UPhysics_26_01_RateOfFlow"><figure>
+<span id="fs-id1170902610586">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c1706e7a722de04a624e55f4ac4f3d4d5728f977" alt="Hình trái cho thấy hình cột sống người chụp dùng chụp cộng hưởng từ. Hình trái là ảnh thiết bị chụp cộng hưởng từ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.2 Tốc độ dòng chảy của điện tích là dòng điện. Một ampe là dòng của một culông điện tích qua một diện tích trong một giây. Dòng một ampe sẽ do 6.25×10186.25×1018 electron chảy qua diện tích A mỗi giây tạo ra.</figcaption></figure></div>
+<div id="fs-id1170902884663"><header><h3>Ví dụ 9.1</h3></header><section>
+<div>
+<p id="fs-id1170901748623"/><h4>Tính dòng điện trung bình</h4>
+The main purpose of a battery in a car or truck is to run the electric <span id="term-00004">starter motor</span>, which starts the engine. The operation of starting the vehicle requires a large current to be supplied by the battery. Once the engine starts, a device called an alternator takes over supplying the electric power required for running the vehicle and for charging the battery.
+<p id="fs-id1170901570952">(a) Dòng điện trung bình liên quan là bao nhiêu khi ắc quy xe tải đưa 720 C điện tích chuyển động trong 4.00 s khi khởi động động cơ? (b) Mất bao lâu để 1.00 C điện tích chảy từ ắc quy?</p>
+<p id="fs-id1170903096262"/><h4>Chiến lược</h4>
+We can use the definition of the average current in the equation <span><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac></mrow></annotation-xml></semantics></math></span> to find the average current in part (a), since charge and time are given. For part (b), once we know the average current, we can its definition <span><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac></mrow></annotation-xml></semantics></math></span> to find the time required for 1.00 C of charge to flow from the battery.
+<p id="fs-id1170902697267"/><h4>Lời giải</h4>
+a. Entering the given values for charge and time into the definition of current gives
+<div id="fs-id1170902870471"><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>720</mn><mspace/><mtext>C</mtext></mrow><mrow><mn>4.00</mn><mspace/><mtext>s</mtext></mrow></mfrac><mo>=</mo><mn>180</mn><mspace/><mtext>C/s</mtext><mo>=</mo><mn>180</mn><mspace/><mtext>A</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>720</mn><mspace/><mtext>C</mtext></mrow><mrow><mn>4.00</mn><mspace/><mtext>s</mtext></mrow></mfrac><mo>=</mo><mn>180</mn><mspace/><mtext>C/s</mtext><mo>=</mo><mn>180</mn><mspace/><mtext>A</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170903035916">b. Giải quan hệ I=ΔQΔtI=ΔQΔt theo thời gian ΔtΔt và thay các giá trị đã biết của điện tích và dòng điện cho</p>
+<div id="fs-id1170901761099"><math><semantics><mrow><mrow><mtext>Δ</mtext><mi>t</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mi>I</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1.00</mn><mspace/><mtext>C</mtext></mrow><mrow><mn>180</mn><mspace/><mtext>C/s</mtext></mrow></mfrac><mo>=</mo><mn>5.56</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mtext>s</mtext><mo>=</mo><mn>5.56</mn><mspace/><mtext>ms</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Δ</mtext><mi>t</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>Q</mi></mrow><mi>I</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1.00</mn><mspace/><mtext>C</mtext></mrow><mrow><mn>180</mn><mspace/><mtext>C/s</mtext></mrow></mfrac><mo>=</mo><mn>5.56</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mtext>s</mtext><mo>=</mo><mn>5.56</mn><mspace/><mtext>ms</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170903020342"/><h4>Ý nghĩa</h4>
+a. This large value for current illustrates the fact that a large charge is moved in a small amount of time. The currents in these “starter motors” are fairly large to overcome the inertia of the engine. b. A high current requires a short time to supply a large amount of charge. This large current is needed to supply the large amount of energy needed to start the engine.
+</div></section></div>
+<div id="fs-id1170901492568"><header><h3>Ví dụ 9.2</h3></header><section>
+<div>
+<p id="fs-id1170902933272"/><h4>Tính dòng điện tức thời</h4>
+Consider a charge moving through a cross-section of a wire where the charge is modeled as <span><math><semantics><mrow><mrow><mi>Q</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>Q</mi><mi>M</mi></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><mi>τ</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow></mrow><annotation-xml><mrow><mi>Q</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>Q</mi><mi>M</mi></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><mi>τ</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow></annotation-xml></semantics></math></span>. Here, <span><math><semantics><mrow><mrow><msub><mi>Q</mi><mi>M</mi></msub></mrow></mrow><annotation-xml><mrow><msub><mi>Q</mi><mi>M</mi></msub></mrow></annotation-xml></semantics></math></span> is the charge after a long period of time, as time approaches infinity, with units of coulombs, and <span><math><semantics><mrow><mi>τ</mi></mrow><annotation-xml><mi>τ</mi></annotation-xml></semantics></math></span> is a time constant with units of seconds (see <a href="9-1-electrical-current#CNX_UPhysics_26_01_Ex01_02a">Hình 9.3</a>). What is the current through the wire?
+<div id="CNX_UPhysics_26_01_Ex01_02a"><figure>
+<span id="fs-id1170901980636">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/11aabdc8c1c5cbd61bc053a44b0d2673c2e33134" alt="Hình là đồ thị điện tích Q vẽ so thời gian. Khi thời gian không, điện tích không. Điện tích tăng theo thời gian tiến tối đa." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.3 Đồ thị điện tích chuyển qua mặt cắt của dây theo thời gian.</figcaption></figure></div>
+<p id="fs-id1170901559328"/><h4>Chiến lược</h4>
+The current through the cross-section can be found from <span><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></annotation-xml></semantics></math></span>. Notice from the figure that the charge increases to <span><math><semantics><mrow><mrow><msub><mi>Q</mi><mi>M</mi></msub></mrow></mrow><annotation-xml><mrow><msub><mi>Q</mi><mi>M</mi></msub></mrow></annotation-xml></semantics></math></span> and the derivative decreases, approaching zero, as time increases (<a href="9-1-electrical-current#CNX_UPhysics_26_01_Ex01_02b">Hình 9.4</a>).
+<p id="fs-id1170903063122"/><h4>Lời giải</h4>
+The derivative can be found using <span><math><semantics><mrow><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>e</mi><mi>u</mi></msup><mo>=</mo><msup><mi>e</mi><mi>u</mi></msup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>e</mi><mi>u</mi></msup><mo>=</mo><msup><mi>e</mi><mi>u</mi></msup><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></annotation-xml></semantics></math></span>.
+<div id="fs-id1170902933249"><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mo>[</mo><mrow><msub><mi>Q</mi><mi>M</mi></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><mi>τ</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mi>M</mi></msub></mrow><mi>τ</mi></mfrac><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><mi>τ</mi></mrow></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mo>[</mo><mrow><msub><mi>Q</mi><mi>M</mi></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><mi>τ</mi></mrow></msup></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mi>M</mi></msub></mrow><mi>τ</mi></mfrac><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><mi>τ</mi></mrow></msup><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<div id="CNX_UPhysics_26_01_Ex01_02b"><figure>
+<span id="fs-id1170902900859">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7a91507309030e4d91064e74316db0e27f70c655" alt="Hình là đồ thị dòng điện I vẽ so thời gian. Khi thời gian không, dòng điện tối đa. Dòng điện giảm theo thời gian tiến không." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.4 Đồ thị dòng điện chảy qua dây theo thời gian.</figcaption></figure></div>
+<p id="fs-id1170903132277"/><h4>Ý nghĩa</h4>
+The current through the wire in question decreases exponentially, as shown in <a href="9-1-electrical-current#CNX_UPhysics_26_01_Ex01_02b">Hình 9.4</a>. In later chapters, it will be shown that a time-dependent current appears when a capacitor charges or discharges through a resistor. Recall that a capacitor is a device that stores charge. You will learn about the resistor in <a href="9-2-model-of-conduction-in-metals">Model of Conduction in Metals</a>.
+</div></section></div>
+<div id="fs-id1170902958475"><header><h3>Kiểm tra mức hiểu 9.1</h3></header><section>
+<div>
+<div id="fs-id1170901485537"><header/><section>
+<div id="fs-id1170902930491"><div>
+<p id="fs-id1170901750030">Máy tính cầm tay thường dùng pin mặt trời nhỏ để cung cấp năng lượng cần để hoàn thành các phép tính cần cho kỳ thi vật lý tiếp theo của bạn. Dòng điện cần để chạy máy tính có thể nhỏ tới 0.30 mA. Mất bao lâu để 1.00 C điện tích chảy từ pin mặt trời? Pin mặt trời có thể dùng thay ắc quy để khởi động động cơ đốt trong truyền thống hiện dùng trong hầu hết ô tô và xe tải không?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1170901701701"><header><h3>Kiểm tra mức hiểu 9.2</h3></header><section>
+<div>
+<div id="fs-id1170901603193"><header/><section>
+<div id="fs-id1170901584324"><div>
+<p id="fs-id1170901609113">Cầu dao trong nhà được định mức bằng ampe, thường trong khoảng 10 ampe đến 30 ampe, và dùng để bảo vệ cư dân khỏi hại và thiết bị khỏi hư hỏng do dòng lớn. Một cầu dao 15 ampe có thể dùng để bảo vệ vài ổ cắm trong phòng khách, trong khi một cầu dao 20 ampe có thể dùng để bảo vệ tủ lạnh trong bếp. Bạn có thể suy ra điều gì từ đó về dòng điện các thiết bị khác nhau dùng?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1167583691778"><h3>Dòng điện trong mạch</h3>
+<p id="fs-id1170902741542">Trong các đoạn trước, chúng ta định nghĩa dòng điện là điện tích chảy qua diện tích mặt cắt trên đơn vị thời gian. Để điện tích chảy qua một thiết bị, chẳng hạn đèn pha trong Hình 9.5, phải có đường hoàn chỉnh (hay mạch) từ cực dương đến cực âm. Xét một mạch đơn giản gồm ắc quy ô tô, công tắc, đèn pha và dây cung cấp đường dòng điện giữa các thành phần. Để đèn sáng, phải có đường hoàn chỉnh cho dòng điện chảy. Nói cách khác, điện tích phải có thể rời cực dương của ắc quy, đi qua thành phần, và trở về cực âm của ắc quy. Công tắc ở đó để điều khiển mạch. Phần (a) của hình cho thấy mạch đơn giản gồm ắc quy ô tô, công tắc, đường dẫn và đèn pha. Cũng cho thấy sơ đồ mạch [phần (b)]. Sơ đồ là biểu diễn đồ họa của mạch và rất hữu ích để hình dung các đặc điểm chính của mạch. Sơ đồ dùng ký hiệu chuẩn để biểu diễn các thành phần trong mạch và đường liền để biểu diễn dây nối các thành phần. Ắc quy được biểu diễn bằng một loạt đường dài và ngắn, biểu diễn chồng volta lịch sử. Đèn được biểu diễn bằng vòng tròn với vòng lặp bên trong, biểu diễn dây tóc của bóng đèn sợi đốt. Công tắc được biểu diễn bằng hai điểm với thanh dẫn nối hai điểm và dây nối các thành phần được biểu diễn bằng đường liền. Sơ đồ ở phần (c) cho thấy chiều dòng điện khi công tắc đóng.</p>
+<div id="CNX_UPhysics_26_01_Circuit"><figure>
+<span id="fs-id1170901503402">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/522be22070fd14b1b4d2e1a9a5551265f2734045" alt="Hình này cho thấy ba hình một hàng. Hình trái là Hình A. Hình A là sơ đồ đèn pha nối pin công tắc thêm mạch. Hình B là sơ đồ công tắc mở. Hình C là sơ đồ công tắc đóng và dòng điện chảy qua mạch." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.5 (a) Mạch điện đơn giản gồm đèn pha (đèn), ắc quy và công tắc. Khi công tắc đóng, đường không gián đoạn cho dòng điện chảy được cung cấp bởi dây dẫn nối tải với các cực của ắc quy. (b) Trong sơ đồ này, ắc quy được biểu diễn bằng các đường song song, giống các bản trong thiết kế gốc của ắc quy. Các đường dài hơn chỉ cực dương. Dây dẫn được biểu diễn bằng đường liền. Công tắc được biểu diễn, ở vị trí mở, bằng hai cực với một đường biểu diễn thanh dẫn có thể tiếp xúc giữa hai cực. Đèn được biểu diễn bằng vòng tròn bao quanh dây tóc, như thấy trong bóng đèn sợi đốt. (c) Khi công tắc đóng, mạch hoàn chỉnh và dòng điện chảy từ cực dương đến cực âm của ắc quy.</figcaption></figure></div>
+<p id="fs-id1170901641945">Khi công tắc đóng trong Hình 9.5(c), có đường hoàn chỉnh cho điện tích chảy, từ cực dương của ắc quy, qua công tắc, rồi qua đèn pha và trở về cực âm của ắc quy. Lưu ý chiều dòng điện là từ dương đến âm. Chiều dòng điện quy ước luôn được biểu diễn theo chiều điện tích dương sẽ chảy, từ cực dương đến cực âm.</p>
+<p id="fs-id1170902940482">Dòng điện quy ước chảy từ cực dương đến cực âm, nhưng tùy tình huống thực tế, điện tích dương, điện tích âm, hoặc cả hai có thể chuyển động. Trong dây kim loại, ví dụ, dòng điện do electron mang — tức điện tích âm chuyển động. Trong dung dịch ion, chẳng hạn nước muối, cả điện tích dương và âm đều chuyển động. Điều này cũng đúng trong tế bào thần kinh. Máy phát Van de Graaff, dùng cho nghiên cứu hạt nhân, có thể tạo dòng điện tích dương thuần, chẳng hạn proton. Trong Máy gia tốc Tevatron tại Fermilab, trước khi ngừng hoạt động năm 2011, các chùm proton và phản proton chuyển động ngược chiều được cho va chạm. Proton dương nên dòng điện của chúng cùng chiều chuyển động. Phản proton mang điện âm nên dòng điện của chúng ngược chiều hạt thực tế chuyển động.</p>
+<p id="fs-id1170901741204">Hình 9.6 cho thấy cái nhìn gần hơn về dòng điện chảy qua dây. Hình minh họa chuyển động của các hạt mang điện tạo thành dòng điện. Việc dòng điện quy ước được lấy theo chiều điện tích dương sẽ chảy có thể truy về nhà khoa học và chính khách Mỹ Benjamin Franklin vào những năm 1700. Không biết các hạt tạo nên nguyên tử (cụ thể proton, electron và neutron), Franklin tin rằng dòng điện chảy từ vật liệu có nhiều “chất lỏng điện” hơn đến vật liệu có ít “chất lỏng điện” này hơn. Ông đặt thuật ngữ dương cho vật liệu có nhiều chất lỏng điện hơn và âm cho vật liệu thiếu chất lỏng điện. Ông suy đoán dòng điện sẽ chảy từ vật liệu có nhiều chất lỏng điện hơn — vật liệu dương — đến vật liệu âm, có ít chất lỏng điện hơn. Franklin gọi chiều dòng điện này là dòng điện dương. Đây là tư duy khá tiến bộ đối với một người không biết gì về nguyên tử.</p>
+<div id="CNX_UPhysics_26_01_CurrentI"><figure>
+<span id="fs-id1170903049935">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d2c983e0498dcb4a8e3e14f1d300e1a45d2840c5" alt="Hình A là sơ đồ điện tích dương chảy trái sang phải qua dây diện tích mặt cắt A. Hình B là sơ đồ điện tích âm chảy phải sang trái qua dây diện tích mặt cắt A." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.6 Dòng điện I là tốc độ điện tích chuyển qua diện tích A, chẳng hạn mặt cắt của dây. Dòng điện quy ước được định nghĩa chuyển động theo chiều điện trường. (a) Điện tích dương chuyển động theo chiều điện trường, cùng chiều dòng điện quy ước. (b) Điện tích âm chuyển động ngược chiều điện trường. Dòng điện quy ước ngược chiều chuyển động của điện tích âm. Dòng electron đôi khi gọi là dòng điện tử.</figcaption></figure></div>
+<p id="fs-id1170901645759">Nay chúng ta biết vật liệu dương nếu có số proton lớn hơn electron, và âm nếu có số electron lớn hơn proton. Trong kim loại dẫn điện, dòng điện chủ yếu do electron chảy từ vật liệu âm đến vật liệu dương, nhưng vì lý do lịch sử, chúng ta xét dòng điện dương và dòng điện được biểu diễn chảy từ cực dương của pin đến cực âm.</p>
+<p id="fs-id1170901595052">Điều quan trọng là nhận ra điện trường hiện diện trong vật dẫn và chịu trách nhiệm tạo dòng điện (Hình 9.6). Trong các chương trước, chúng ta xét trường hợp điện tĩnh, nơi điện tích trong vật dẫn nhanh chóng phân bố lại trên bề mặt vật dẫn để triệt tiêu điện trường ngoài và khôi phục cân bằng. Trong trường hợp mạch điện, điện tích bị ngăn không bao giờ đạt cân bằng bởi nguồn điện thế ngoài, chẳng hạn pin. Năng lượng cần để chuyển điện tích do điện thế từ pin cung cấp.</p>
+<p id="fs-id1170901581033">Mặc dù điện trường chịu trách nhiệm về chuyển động của điện tích trong vật dẫn, công điện trường thực hiện lên điện tích không làm tăng động năng của điện tích. Chúng ta sẽ cho thấy điện trường chịu trách nhiệm giữ điện tích chuyển động với “vận tốc trôi”.</p>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_6ec2eeb0-9630-4866-90f0-e7c84a64ceac"><h2 id="page_6ec2eeb0-9630-4866-90f0-e7c84a64ceac_titlecreatedbycookbook">9.2 Mô hình dẫn điện trong kim loại</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Định nghĩa vận tốc trôi của điện tích chuyển qua kim loại</li>
+<li>Định nghĩa vectơ mật độ dòng điện</li>
+<li>Mô tả hoạt động của đèn sợi đốt</li>
+</ul></section></div>
+
+<p id="fs-id1170899295950">Khi electron chuyển qua dây dẫn, chúng không chuyển động với vận tốc không đổi, tức electron không chuyển động thẳng với tốc độ không đổi. Thay vào đó, chúng tương tác và va chạm với nguyên tử và electron tự do khác trong vật dẫn. Do đó, electron chuyển động kiểu zig-zag và trôi qua dây. Chúng ta cũng nên lưu ý mặc dù thuận tiện khi bàn chiều dòng điện, dòng điện là đại lượng vô hướng. Khi bàn vận tốc của điện tích trong dòng điện, thích hợp hơn là bàn mật độ dòng điện. Chúng ta sẽ trở lại ý này cuối mục.</p>
+
+<section id="fs-id1170901924740"><h3>Vận tốc trôi</h3>
+<p id="fs-id1170901605351">Tín hiệu điện chuyển động rất nhanh. Cuộc trò chuyện điện thoại do dòng điện trong dây mang đi qua khoảng cách lớn mà không có độ trễ đáng chú ý. Đèn sáng ngay khi công tắc đèn chuyển sang vị trí ‘bật’. Hầu hết tín hiệu điện do dòng điện mang đi với tốc độ cỡ 108m/s108m/s, một phần đáng kể của tốc độ ánh sáng. Điều thú vị là các điện tích riêng lẻ tạo thành dòng điện chuyển động chậm hơn nhiều tính trung bình, thường trôi với tốc độ cỡ 10−4m/s10−4m/s. Làm sao dung hòa hai tốc độ này, và nó cho chúng ta biết gì về vật dẫn tiêu chuẩn?</p>
+<p id="fs-id1170902030946">Tốc độ cao của tín hiệu điện xuất phát từ việc electron hành xử như chất lỏng không nén được. Do đó, khi điện tích tự do bị ép vào dây, như Hình 9.7, một điện tích khác rời đi gần như ngay lập tức, mang tín hiệu nhanh về phía trước. Tín hiệu được truyền nhanh như sóng xung kích điện chuyển qua hệ với tốc độ gần tốc độ ánh sáng. Chính xác, tín hiệu chuyển động nhanh này, hay sóng xung kích, là sự thay đổi lan truyền nhanh của điện trường do điều chỉnh cũng nhanh của điện tích bề mặt.</p>
+<div id="CNX_UPhysics_26_02_VolCond"><figure>
+<span id="fs-id1170903083252">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/69864efe788ef373f3e22bc7664434dd9655b682" alt="Hình là sơ đồ electron chảy trái sang phải qua dây." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.7 Khi các hạt tích điện bị ép vào thể tích vật dẫn này, một số bằng nhau nhanh chóng bị ép rời đi. Lực đẩy giữa các điện tích cùng dấu làm khó tăng số điện tích trong một thể tích. Vậy, khi một điện tích đi vào, một điện tích khác rời đi gần như ngay lập tức, mang tín hiệu nhanh về phía trước.</figcaption></figure></div>
+<p id="fs-id1170901495277">Vật dẫn tốt có số lượng lớn điện tích tự do. Trong kim loại, điện tích tự do là electron tự do. (Thực tế, vật dẫn điện tốt thường cũng là vật dẫn nhiệt tốt, vì số lượng lớn electron tự do có thể vận chuyển năng lượng nhiệt cũng như mang dòng điện.) Hình 9.8 cho thấy electron tự do chuyển qua vật dẫn thông thường thế nào. Khoảng cách một electron riêng lẻ có thể chuyển giữa các va chạm với nguyên tử hoặc electron khác khá nhỏ. Do đó đường đi electron trông gần như ngẫu nhiên, giống chuyển động của nguyên tử trong chất khí. Nhưng có điện trường trong vật dẫn khiến electron trôi theo chiều đã chỉ (ngược trường, vì chúng âm). Vận tốc trôi v→dv→d là vận tốc trung bình của điện tích tự do. Vận tốc trôi khá nhỏ, vì có rất nhiều điện tích tự do. Nếu có ước lượng mật độ electron tự do trong vật dẫn, chúng ta có thể tính vận tốc trôi cho dòng điện cho trước. Mật độ càng lớn, vận tốc cần cho dòng điện cho trước càng thấp.</p>
+<div id="CNX_UPhysics_26_02_FreeElect"><figure>
+<span id="fs-id1170903036843">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/56341112d42152ffcb53b5393964b0c62c7aa60f" alt="Hình là sơ đồ đường va chạm electron chuyển vận tốc vd trái sang phải qua dây." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.8 Electron tự do chuyển trong vật dẫn va chạm nhiều với electron khác và hạt khác. Đường đi điển hình của một electron được biểu diễn. Vận tốc trung bình của điện tích tự do gọi là vận tốc trôi v→dv→d và đối với electron, nó ngược chiều điện trường. Va chạm thường truyền năng lượng cho vật dẫn, đòi hỏi cung cấp năng lượng liên tục để duy trì dòng điện ổn định.</figcaption></figure></div>
+<p id="fs-id1170902782132">Va chạm electron tự do truyền năng lượng cho nguyên tử của vật dẫn. Điện trường sinh công chuyển electron qua một khoảng cách, nhưng công đó không làm tăng động năng (cũng không tốc độ) của electron. Công được truyền cho nguyên tử của vật dẫn, thường làm tăng nhiệt độ. Do đó, cần cung cấp công suất liên tục để giữ dòng điện chảy. (Ngoại lệ là chất siêu dẫn, vì lý do chúng ta sẽ khám phá trong chương sau. Chất siêu dẫn có thể có dòng điện ổn định mà không cần cung cấp năng lượng liên tục — tiết kiệm năng lượng lớn.) Đối với vật dẫn không phải chất siêu dẫn, việc cung cấp năng lượng có thể hữu ích, như trong dây tóc bóng đèn sợi đốt (Hình 9.9). Việc cung cấp năng lượng cần để tăng nhiệt độ dây tóc tungsten, để dây tóc phát sáng.</p>
+<div id="CNX_UPhysics_26_02_IncandBulb"><figure>
+<span id="fs-id1170902643925">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/72a51bc344369f5b5a2585add955e78c309371f0" alt="Hình trái là sơ đồ bóng sợi đốt. Nó cho thấy điểm tiếp xúc ngăn cách điện phần còn lại bóng. Dây đi điểm tiếp xúc dây tóc tungsten. Dây và dây tóc tungsten bao vỏ thủy tinh. Hình phải là ảnh bóng sợi đốt dây tóc phát sáng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.9 Đèn sợi đốt có thiết kế đơn giản. Dây tóc tungsten được đặt trong vỏ thủy tinh hút chân không một phần. Một đầu dây tóc gắn với đế vặn, làm từ vật liệu dẫn điện. Đầu thứ hai của dây tóc gắn với tiếp điểm thứ hai ở đế bóng đèn. Hai tiếp điểm được ngăn bởi vật liệu cách điện. Dòng điện chảy qua dây tóc, và nhiệt độ dây tóc trở nên đủ lớn để khiến dây tóc phát sáng và tạo ánh sáng. Tuy nhiên, các bóng đèn này không hiệu quả năng lượng lắm, như rõ từ nhiệt tỏa ra từ bóng đèn. Năm 2012, Hoa Kỳ, cùng nhiều nước khác, bắt đầu loại bỏ dần đèn sợi đốt để ưu tiên đèn hiệu quả năng lượng hơn, chẳng hạn đèn diode phát sáng (LED) và đèn huỳnh quang compact (CFL) (ghi công bên phải: sửa đổi từ tác phẩm của Serge Saint).</figcaption></figure></div>
+<p id="fs-id1170901584129">Chúng ta có thể thu biểu thức quan hệ giữa dòng điện và vận tốc trôi bằng cách xét số điện tích tự do trong một đoạn dây, như minh họa Hình 9.10. Số điện tích tự do trên đơn vị thể tích, hay mật độ số của điện tích tự do, được ký hiệu n trong đó n=số điện tíchthể tíchn=số điện tíchthể tích. Giá trị n phụ thuộc vật liệu. Đoạn tô bóng có thể tích AvddtAvddt, nên số điện tích tự do trong thể tích là nAvddtnAvddt. Điện tích dQ trong đoạn này do đó là qnAvddtqnAvddt, trong đó q là lượng điện tích trên mỗi hạt tải. (Độ lớn điện tích của electron là q=1.60×10−19Cq=1.60×10−19C.) Dòng điện là điện tích chuyển trên đơn vị thời gian; do đó, nếu mọi điện tích ban đầu chuyển ra khỏi đoạn này trong thời gian dt, dòng điện là</p>
+<div id="fs-id1170901536188"><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>q</mi><mi>n</mi><mi>A</mi><msub><mi>v</mi><mtext>d</mtext></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>q</mi><mi>n</mi><mi>A</mi><msub><mi>v</mi><mtext>d</mtext></msub><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170901930327">Sắp xếp lại các số hạng cho</p>
+<div id="fs-id1170902764614"><header/><section>
+<div id="fs-id1170902606422"><math><semantics><mrow><mrow><msub><mi>v</mi><mtext>d</mtext></msub><mo>=</mo><mfrac><mi>I</mi><mrow><mi>n</mi><mi>q</mi><mi>A</mi></mrow></mfrac></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mtext>d</mtext></msub><mo>=</mo><mfrac><mi>I</mi><mrow><mi>n</mi><mi>q</mi><mi>A</mi></mrow></mfrac></mrow></annotation-xml></semantics></math><div>
+  <span>9.4</span>
+</div>
+</div></section></div>
+<p id="fs-id1170901492568">trong đó vdvd là vận tốc trôi, n là mật độ điện tích tự do, A là diện tích mặt cắt của dây, và I là dòng điện qua dây. Các hạt tải dòng điện mỗi hạt có điện tích q và chuyển động với vận tốc trôi độ lớn vdvd.</p>
+<div id="CNX_UPhysics_26_02_Charges"><figure>
+<span id="fs-id1170902845790">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1695430a0774110b4a71897a130662dc7e098b5e" alt="Hình là sơ đồ điện tích q chảy trái sang phải tốc độ Vd qua dây diện tích mặt cắt A." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.10 Mọi điện tích trong thể tích tô bóng của dây này chuyển ra trong thời gian dt, có vận tốc trôi độ lớn vdvd.</figcaption></figure></div>
+<p id="fs-id1170903033130">Lưu ý vận tốc trôi đơn giản không phải toàn bộ câu chuyện. Tốc độ electron đôi khi lớn hơn nhiều vận tốc trôi của nó. Ngoài ra, không phải mọi electron trong vật dẫn đều có thể chuyển động tự do, và những electron chuyển động có thể chuyển nhanh hơn hoặc chậm hơn vận tốc trôi một chút. Vậy chúng ta muốn nói gì về electron tự do?</p>
+<p id="fs-id1170903043787">Nguyên tử trong vật dẫn kim loại được xếp dạng cấu trúc mạng. Một số electron đủ xa hạt nhân nguyên tử nên không chịu lực hút của hạt nhân mạnh như electron bên trong. Đây là electron tự do. Chúng không bị ràng buộc với một nguyên tử duy nhất mà thay vào đó có thể chuyển động tự do giữa các nguyên tử trong “biển” electron. Khi điện trường được đặt, các electron tự do này đáp ứng bằng cách gia tốc. Khi chuyển động, chúng va chạm với nguyên tử trong mạng và với electron khác, tạo năng lượng nhiệt, và vật dẫn nóng hơn. Trong chất cách điện, tổ chức nguyên tử và cấu trúc không cho phép electron tự do như vậy.</p>
+<p id="fs-id1170901545531">Như bạn biết, điện năng thường được cung cấp cho thiết bị qua dây tròn làm từ vật liệu dẫn điện (đồng, nhôm, bạc hoặc vàng) dạng bện hoặc đặc. Đường kính dây quyết định khả năng mang dòng — đường kính càng lớn, khả năng mang dòng càng lớn. Mặc dù khả năng mang dòng do đường kính quyết định, dây thường không được đặc trưng trực tiếp bằng đường kính. Thay vào đó, dây thường được bán theo đơn vị gọi là “gauge”. Dây được sản xuất bằng cách cho vật liệu qua khuôn tròn gọi là “khuôn kéo”. Để làm dây mỏng hơn, nhà sản xuất kéo dây qua nhiều khuôn có đường kính mỏng dần. Trong lịch sử, gauge của dây liên quan số quá trình kéo cần để sản xuất dây. Vì lý do này, gauge càng lớn, đường kính càng nhỏ. Tại Hoa Kỳ, American Wire Gauge (AWG) được phát triển để chuẩn hóa hệ thống. Dây điện gia dụng thường gồm dây 10-gauge (đường kính 2.588-mm) đến 14-gauge (đường kính 1.628-mm). Thiết bị dùng để đo gauge của dây được biểu diễn Hình 9.11.</p>
+<div id="CNX_UPhysics_26_02_WireGaugeD"><figure><span id="fs-id1170902787818">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7eb9593afa7e6215fd7810c91899404417956d84" alt="Hình là ảnh thiết bị dùng đo gauge dây điện. Số gauge cao hơn chỉ dây mỏng hơn." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.11 Thiết bị đo gauge của dây điện. Như bạn thấy, số gauge cao hơn chỉ dây mỏng hơn. (ghi công: Joseph J. Trout)</figcaption></figure></div><div id="fs-id1170902849224"><header><h3>Ví dụ 9.3</h3></header><section>
+<div>
+<p id="fs-id1170903140126"/><h4>Tính vận tốc trôi trong một dây thông thường</h4>
+Calculate the drift velocity of electrons in a copper wire with a diameter of 2.053 mm (12-gauge) carrying a 20.0-A current, given that there is one free electron per copper atom. (Household wiring often contains 12-gauge copper wire, and the maximum current allowed in such wire is usually 20.0 A.) The density of copper is <span><math><semantics><mrow><mrow><mn>8.80</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><msup><mrow><mspace/><mtext>kg/m</mtext></mrow><mn>3</mn></msup></mrow></mrow><annotation-xml><mrow><mn>8.80</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><msup><mrow><mspace/><mtext>kg/m</mtext></mrow><mn>3</mn></msup></mrow></annotation-xml></semantics></math></span> and the atomic mass of copper is 63.54 g/mol.
+<p id="fs-id1170901606204"/><h4>Chiến lược</h4>
+We can calculate the drift velocity using the equation <span><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mi>n</mi><mi>q</mi><mi>A</mi><msub><mi>v</mi><mtext>d</mtext></msub></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mi>n</mi><mi>q</mi><mi>A</mi><msub><mi>v</mi><mtext>d</mtext></msub></mrow></annotation-xml></semantics></math></span>. The current is <span><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mn>20.00</mn><mspace/><mtext>A</mtext></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mn>20.00</mn><mspace/><mtext>A</mtext></mrow></annotation-xml></semantics></math></span> and <span><math><semantics><mrow><mrow><mi>q</mi><mo>=</mo><mn>1.60</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−19</mn></mrow></msup><mtext>C</mtext></mrow></mrow><annotation-xml><mrow><mi>q</mi><mo>=</mo><mn>1.60</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−19</mn></mrow></msup><mtext>C</mtext></mrow></annotation-xml></semantics></math></span> is the charge of an electron. We can calculate the area of a cross-section of the wire using the formula <span><math><semantics><mrow><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></mrow><annotation-xml><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></annotation-xml></semantics></math></span>, where <em>r</em> is one-half the diameter. The given diameter is 2.053 mm, so <em>r</em> is 1.0265 mm. We are given the density of copper, <span><math><semantics><mrow><mrow><mn>8.80</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><msup><mrow><mspace/><mtext>kg/m</mtext></mrow><mn>3</mn></msup></mrow></mrow><annotation-xml><mrow><mn>8.80</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><msup><mrow><mspace/><mtext>kg/m</mtext></mrow><mn>3</mn></msup></mrow></annotation-xml></semantics></math></span>, and the atomic mass of copper is <span><math><semantics><mrow><mrow><mn>63.54</mn><mspace/><mtext>g/mol</mtext></mrow></mrow><annotation-xml><mrow><mn>63.54</mn><mspace/><mtext>g/mol</mtext></mrow></annotation-xml></semantics></math></span>. We can use these two quantities along with Avogadro’s number, <span><math><semantics><mrow><mrow><mn>6.02</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>23</mn></mrow></msup><mspace/><mtext>atoms/mol</mtext></mrow></mrow><annotation-xml><mrow><mn>6.02</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>23</mn></mrow></msup><mspace/><mtext>atoms/mol</mtext></mrow></annotation-xml></semantics></math></span>, to determine <em>n</em>, the number of free electrons per cubic meter.
+<p id="fs-id1170902719520"/><h4>Lời giải</h4>
+First, we calculate the density of free electrons in copper. There is one free electron per copper atom. Therefore, the number of free electrons is the same as the number of copper atoms per <span><math><semantics><mrow><mrow><msup><mtext>m</mtext><mn>3</mn></msup></mrow></mrow><annotation-xml><mrow><msup><mtext>m</mtext><mn>3</mn></msup></mrow></annotation-xml></semantics></math></span>. We can now find <em>n</em> as follows:
+<div id="fs-id1170902871161"><math><semantics><mrow><mtable><mtr><mtd><mi>n</mi></mtd><mtd><mo>=</mo><mfrac><mrow><mn>1</mn><mspace/><msup><mi>e</mi><mo>−</mo></msup></mrow><mrow><mtext>atom</mtext></mrow></mfrac><mspace/><mo>×</mo><mspace/><mfrac><mrow><mn>6.02</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>23</mn></mrow></msup><mtext>atoms</mtext></mrow><mrow><mtext>mol</mtext></mrow></mfrac><mspace/><mo>×</mo><mspace/><mfrac><mrow><mn>1</mn><mspace/><mtext>mol</mtext></mrow><mrow><mn>63.54</mn><mspace/><mtext>g</mtext></mrow></mfrac><mspace/><mo>×</mo><mspace/><mfrac><mrow><mn>1000</mn><mspace/><mtext>g</mtext></mrow><mrow><mtext>kg</mtext></mrow></mfrac><mspace/><mo>×</mo><mspace/><mfrac><mrow><mn>8.80</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>3</mn></msup><mtext>kg</mtext></mrow><mrow><mn>1</mn><msup><mrow><mspace/><mtext>m</mtext></mrow><mn>3</mn></msup></mrow></mfrac></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mn>8.34</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>28</mn></msup><msup><mi>e</mi><mo>−</mo></msup><mtext>/</mtext><msup><mtext>m</mtext><mn>3</mn></msup><mo>.</mo></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><mi>n</mi></mtd><mtd><mo>=</mo><mfrac><mrow><mn>1</mn><mspace/><msup><mi>e</mi><mo>−</mo></msup></mrow><mrow><mtext>atom</mtext></mrow></mfrac><mspace/><mo>×</mo><mspace/><mfrac><mrow><mn>6.02</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>23</mn></mrow></msup><mtext>atoms</mtext></mrow><mrow><mtext>mol</mtext></mrow></mfrac><mspace/><mo>×</mo><mspace/><mfrac><mrow><mn>1</mn><mspace/><mtext>mol</mtext></mrow><mrow><mn>63.54</mn><mspace/><mtext>g</mtext></mrow></mfrac><mspace/><mo>×</mo><mspace/><mfrac><mrow><mn>1000</mn><mspace/><mtext>g</mtext></mrow><mrow><mtext>kg</mtext></mrow></mfrac><mspace/><mo>×</mo><mspace/><mfrac><mrow><mn>8.80</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>3</mn></msup><mtext>kg</mtext></mrow><mrow><mn>1</mn><msup><mrow><mspace/><mtext>m</mtext></mrow><mn>3</mn></msup></mrow></mfrac></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mn>8.34</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>28</mn></msup><msup><mi>e</mi><mo>−</mo></msup><mtext>/</mtext><msup><mtext>m</mtext><mn>3</mn></msup><mo>.</mo></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1170902600096">Diện tích mặt cắt của dây là</p>
+<div id="fs-id1170901580802"><math><semantics><mrow><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mi>π</mi><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2.05</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mtext>m</mtext></mrow><mn>2</mn></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>=</mo><mn>3.30</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><msup><mtext>m</mtext><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mi>π</mi><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2.05</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mtext>m</mtext></mrow><mn>2</mn></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>=</mo><mn>3.30</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><msup><mtext>m</mtext><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170901761010">Sắp xếp lại I=nqAvdI=nqAvd để tách vận tốc trôi cho</p>
+<div id="fs-id1170903077405"><math><semantics><mrow><mrow><msub><mi>v</mi><mtext>d</mtext></msub><mo>=</mo><mfrac><mi>I</mi><mrow><mi>n</mi><mi>q</mi><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>20.00</mn><mspace/><mtext>A</mtext></mrow><mrow><mo>(</mo><mn>8.34</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>28</mn></mrow></msup><mtext>/</mtext><msup><mtext>m</mtext><mn>3</mn></msup><mo>)</mo><mo>(</mo><mn>−1.60</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−19</mn></mrow></msup><mtext>C)(</mtext><mn>3.30</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>−6</mn></msup><msup><mtext>m</mtext><mn>2</mn></msup><mo>)</mo></mrow></mfrac><mo>=</mo><mn>−4.54</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>−4</mn></msup><mspace/><mtext>m/s</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>v</mi><mtext>d</mtext></msub><mo>=</mo><mfrac><mi>I</mi><mrow><mi>n</mi><mi>q</mi><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>20.00</mn><mspace/><mtext>A</mtext></mrow><mrow><mo>(</mo><mn>8.34</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>28</mn></mrow></msup><mtext>/</mtext><msup><mtext>m</mtext><mn>3</mn></msup><mo>)</mo><mo>(</mo><mn>−1.60</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−19</mn></mrow></msup><mtext>C)(</mtext><mn>3.30</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>−6</mn></msup><msup><mtext>m</mtext><mn>2</mn></msup><mo>)</mo></mrow></mfrac><mo>=</mo><mn>−4.54</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>−4</mn></msup><mspace/><mtext>m/s</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170902901193"/><h4>Ý nghĩa</h4>
+The minus sign indicates that the negative charges are moving in the direction opposite to conventional current. The small value for drift velocity (on the order of <span><math><semantics><mrow><mrow><msup><mn>10</mn><mn>−4</mn></msup><mspace/><mtext>m/s</mtext><mo>)</mo></mrow></mrow><annotation-xml><mrow><msup><mn>10</mn><mn>−4</mn></msup><mspace/><mtext>m/s</mtext><mo>)</mo></mrow></annotation-xml></semantics></math></span> confirms that the signal moves on the order of <span><math><semantics><mrow><mrow><msup><mrow><mn>10</mn></mrow><mrow><mn>12</mn></mrow></msup></mrow></mrow><annotation-xml><mrow><msup><mrow><mn>10</mn></mrow><mrow><mn>12</mn></mrow></msup></mrow></annotation-xml></semantics></math></span> times faster (about <span><math><semantics><mrow><mrow><msup><mn>10</mn><mn>8</mn></msup><mspace/><mtext>m/s</mtext><mo>)</mo></mrow></mrow><annotation-xml><mrow><msup><mn>10</mn><mn>8</mn></msup><mspace/><mtext>m/s</mtext><mo>)</mo></mrow></annotation-xml></semantics></math></span> than the charges that carry it.
+</div></section></div>
+<div id="fs-id1170902940253"><header><h3>Kiểm tra mức hiểu 9.3</h3></header><section>
+<div>
+<div id="fs-id1170902643840"><header/><section>
+<div id="fs-id1170901761145"><div>
+<p id="fs-id1170902620690">Trong Ví dụ 9.4, vận tốc trôi được tính cho dây đồng đường kính 2.053-mm (12-gauge) mang dòng 20-ampe. Vận tốc trôi có thay đổi đối với dây đường kính 1.628-mm (14-gauge) mang cùng dòng 20-ampe không?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+<section id="fs-id1170901640524"><h3>Mật độ dòng điện</h3>
+<p id="fs-id1170902719921">Mặc dù thường thuận tiện gắn dấu âm hoặc dương để chỉ chiều tổng thể chuyển động của điện tích, dòng điện là đại lượng vô hướng, I=dQdtI=dQdt. Thường cần bàn chi tiết chuyển động của điện tích, thay vì bàn chuyển động tổng thể của điện tích. Trong trường hợp như vậy, cần bàn mật độ dòng điện, J→J→, một đại lượng vectơ. Mật độ dòng điện là dòng điện tích qua diện tích vô cùng nhỏ, chia cho diện tích. Mật độ dòng điện phải tính đến độ lớn và chiều cục bộ của dòng điện tích, thay đổi từ điểm này sang điểm khác. Đơn vị mật độ dòng điện là ampe trên mét vuông, và chiều được định nghĩa là chiều dòng ròng của điện tích dương qua diện tích.</p>
+<p id="fs-id1170902783469">Quan hệ giữa dòng điện và mật độ dòng điện có thể thấy Hình 9.12. Dòng điện vi phân qua diện tích dA→dA→ được tìm như</p>
+<div id="fs-id1170902902890"><math><semantics><mrow><mrow><mi>d</mi><mi>I</mi><mo>=</mo><mstyle><mover><mi>J</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>A</mi><mo>→</mo></mover></mstyle><mo>=</mo><mi>J</mi><mi>d</mi><mi>A</mi><mspace/><mtext>cos</mtext><mspace/><mi>θ</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>I</mi><mo>=</mo><mstyle><mover><mi>J</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>A</mi><mo>→</mo></mover></mstyle><mo>=</mo><mi>J</mi><mi>d</mi><mi>A</mi><mspace/><mtext>cos</mtext><mspace/><mi>θ</mi><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170901756020">trong đó θθ là góc giữa diện tích và mật độ dòng điện. Tổng dòng điện đi qua diện tích dA→dA→ có thể tìm bằng tích phân trên diện tích,</p>
+<div id="fs-id1170903074449"><header/><section>
+<div id="fs-id1170901831038"><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mstyle><mrow><munder><mo>∬</mo><mrow><mtext>area</mtext></mrow></munder><mrow><mstyle><mover><mi>J</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>A</mi><mo>→</mo></mover></mstyle></mrow></mrow></mstyle><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mstyle><mrow><munder><mo>∬</mo><mrow><mtext>area</mtext></mrow></munder><mrow><mstyle><mover><mi>J</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>A</mi><mo>→</mo></mover></mstyle></mrow></mrow></mstyle><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.5</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1170903011403">Xét độ lớn mật độ dòng điện, là dòng điện chia cho diện tích:</p>
+<div id="fs-id1170901646362"><math><semantics><mrow><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mrow><mo>|</mo><mi>q</mi><mo>|</mo></mrow><mi>A</mi><msub><mi>v</mi><mtext>d</mtext></msub></mrow><mi>A</mi></mfrac><mo>=</mo><mi>n</mi><mrow><mo>|</mo><mi>q</mi><mo>|</mo></mrow><msub><mi>v</mi><mtext>d</mtext></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mrow><mo>|</mo><mi>q</mi><mo>|</mo></mrow><mi>A</mi><msub><mi>v</mi><mtext>d</mtext></msub></mrow><mi>A</mi></mfrac><mo>=</mo><mi>n</mi><mrow><mo>|</mo><mi>q</mi><mo>|</mo></mrow><msub><mi>v</mi><mtext>d</mtext></msub><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170901487623">Do đó, mật độ dòng điện là J→=nqv→dJ→=nqv→d. Nếu q dương, v→dv→d cùng chiều điện trường E→E→. Nếu q âm, v→dv→d ngược chiều E→E→. Dù thế nào, chiều mật độ dòng điện J→J→ theo chiều điện trường E→E→.</p>
+<div id="CNX_UPhysics_26_02_CurDensity"><figure>
+<span id="fs-id1170902617054">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7a383c5629d175ae2b600635991b77bc0d7badf8" alt="Hình là sơ đồ dòng điện chảy qua dây. Mật độ dòng điện J tạo góc theta dA." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.12 Mật độ dòng điện J→J→ được định nghĩa là dòng điện đi qua diện tích mặt cắt vô cùng nhỏ chia cho diện tích. Chiều mật độ dòng điện là chiều dòng ròng của điện tích dương và độ lớn bằng dòng điện chia cho diện tích vô cùng nhỏ.</figcaption></figure></div>
+<div id="fs-id1170902637861"><header><h3>Ví dụ 9.4</h3></header><section>
+<div>
+<p id="fs-id1170902680627"/><h4>Tính mật độ dòng điện trong dây</h4>
+The current supplied to a lamp with a 100-W light bulb is 0.87 amps. The lamp is wired using a copper wire with diameter 2.588 mm (10-gauge). Find the magnitude of the current density.
+<p id="fs-id1170901753060"/><h4>Chiến lược</h4>
+The current density is the current moving through an infinitesimal cross-sectional area divided by the area. We can calculate the magnitude of the current density using <span><math><semantics><mrow><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac></mrow></mrow><annotation-xml><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac></mrow></annotation-xml></semantics></math></span>. The current is given as 0.87 A. The cross-sectional area can be calculated to be <span><math><semantics><mrow><mrow><mi>A</mi><mo>=</mo><mn>5.26</mn><msup><mrow><mspace/><mtext>mm</mtext></mrow><mn>2</mn></msup></mrow></mrow><annotation-xml><mrow><mi>A</mi><mo>=</mo><mn>5.26</mn><msup><mrow><mspace/><mtext>mm</mtext></mrow><mn>2</mn></msup></mrow></annotation-xml></semantics></math></span>.
+<p id="fs-id1170901633728"/><h4>Lời giải</h4>
+Calculate the current density using the given current <span><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mn>0.87</mn><mspace/><mtext>A</mtext></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mn>0.87</mn><mspace/><mtext>A</mtext></mrow></annotation-xml></semantics></math></span> and the area, found to be <span><math><semantics><mrow><mrow><mi>A</mi><mo>=</mo><mn>5.26</mn><msup><mrow><mspace/><mtext>mm</mtext></mrow><mn>2</mn></msup></mrow></mrow><annotation-xml><mrow><mi>A</mi><mo>=</mo><mn>5.26</mn><msup><mrow><mspace/><mtext>mm</mtext></mrow><mn>2</mn></msup></mrow></annotation-xml></semantics></math></span>.
+<div id="fs-id1170903069993"><math><semantics><mrow><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac><mo>=</mo><mfrac><mrow><mn>0.87</mn><mspace/><mtext>A</mtext></mrow><mrow><mn>5.26</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1.65</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>5</mn></msup><mfrac><mtext>A</mtext><mrow><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac></mrow><mo>.</mo></mrow><annotation-xml><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac><mo>=</mo><mfrac><mrow><mn>0.87</mn><mspace/><mtext>A</mtext></mrow><mrow><mn>5.26</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1.65</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>5</mn></msup><mfrac><mtext>A</mtext><mrow><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac></mrow><mo>.</mo></annotation-xml></semantics></math></div>
+<p id="fs-id1170903052910"/><h4>Ý nghĩa</h4>
+The current density in a conducting wire depends on the current through the conducting wire and the cross-sectional area of the wire. For a given current, as the diameter of the wire increases, the charge density decreases.
+</div></section></div>
+<div id="fs-id1170901930584"><header><h3>Kiểm tra mức hiểu 9.4</h3></header><section>
+<div>
+<div id="fs-id1170902836206"><header/><section>
+<div id="fs-id1170902900752"><div>
+<p id="fs-id1170903045206">Mật độ dòng điện tỉ lệ với dòng điện và tỉ lệ nghịch với diện tích. Nếu mật độ dòng điện trong dây dẫn tăng, điều gì xảy ra với vận tốc trôi của điện tích trong dây?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1170901691985">Ý nghĩa của mật độ dòng điện là gì? Mật độ dòng điện tỉ lệ với dòng điện, và dòng điện là số điện tích đi qua diện tích mặt cắt mỗi giây. Điện tích chuyển qua vật dẫn, được gia tốc bởi lực điện do điện trường cung cấp. Điện trường được tạo khi điện áp đặt qua vật dẫn. Trong Định luật Ohm, chúng ta sẽ dùng quan hệ này giữa mật độ dòng điện và điện trường để xét quan hệ giữa dòng điện qua vật dẫn và điện áp đặt vào.</p>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_02850854-071f-4033-b059-24aa8a5f8f97"><h2 id="page_02850854-071f-4033-b059-24aa8a5f8f97_titlecreatedbycookbook">9.3 Điện trở suất và điện trở</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Phân biệt điện trở và điện trở suất</li>
+<li>Định nghĩa thuật ngữ độ dẫn điện</li>
+<li>Mô tả thành phần điện gọi là điện trở</li>
+<li>Phát biểu quan hệ giữa điện trở của một điện trở và chiều dài, diện tích mặt cắt và điện trở suất của nó</li>
+<li>Phát biểu quan hệ giữa điện trở suất và nhiệt độ</li>
+</ul></section></div>
+
+<p id="fs-id1170902247299">Điều gì thúc đẩy dòng điện? Chúng ta có thể nghĩ các thiết bị khác nhau — chẳng hạn pin, máy phát, ổ cắm tường, v.v. — cần để duy trì dòng điện. Mọi thiết bị như vậy tạo hiệu điện thế và gọi là nguồn điện áp. Khi nguồn điện áp nối với vật dẫn, nó đặt hiệu điện thế V tạo điện trường. Điện trường, đến lượt, tác dụng lực lên điện tích tự do, gây dòng điện. Lượng dòng điện không chỉ phụ thuộc độ lớn điện áp, mà còn đặc tính vật liệu dòng điện chảy qua. Vật liệu có thể chống lại dòng điện tích, và thước đo mức vật liệu chống lại dòng điện tích gọi là điện trở suất. Điện trở suất này tương tự thô với ma sát giữa hai vật liệu chống lại chuyển động.</p>
+
+<section id="fs-id1170902101646"><h3>Điện trở suất</h3><p id="fs-id1170904071735">Khi điện áp đặt vào vật dẫn, điện trường E→E→ được tạo, và điện tích trong vật dẫn cảm nhận lực do điện trường. Mật độ dòng điện J→J→ kết quả phụ thuộc điện trường và tính chất vật liệu. Sự phụ thuộc này có thể rất phức tạp. Trong một số vật liệu, gồm kim loại ở nhiệt độ cho trước, mật độ dòng điện xấp xỉ tỉ lệ với điện trường. Trong trường hợp này, mật độ dòng điện có thể mô hình hóa như</p>
+<div id="fs-id1170902091058"><math><semantics><mrow><mrow><mstyle><mover><mi>J</mi><mo>→</mo></mover></mstyle><mo>=</mo><mi>σ</mi><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle></mrow><mo>,</mo></mrow><annotation-xml><mrow><mstyle><mover><mi>J</mi><mo>→</mo></mover></mstyle><mo>=</mo><mi>σ</mi><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle></mrow><mo>,</mo></annotation-xml></semantics></math></div>
+<p id="fs-id1170902196879">trong đó σσ là độ dẫn điện. Độ dẫn điện tương tự độ dẫn nhiệt và là thước đo khả năng dẫn hoặc truyền điện của vật liệu. Vật dẫn có độ dẫn điện cao hơn chất cách điện. Vì độ dẫn điện là σ=J/Eσ=J/E, đơn vị là</p>
+<div id="fs-id1170902341973"><math><semantics><mrow><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mrow><mo>[</mo><mi>J</mi><mo>]</mo></mrow></mrow><mrow><mrow><mo>[</mo><mi>E</mi><mo>]</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mrow><mtext>A/m</mtext></mrow><mn>2</mn></msup></mrow><mrow><mtext>V/m</mtext></mrow></mfrac><mo>=</mo><mfrac><mtext>A</mtext><mrow><mtext>V</mtext><mo>·</mo><mtext>m</mtext></mrow></mfrac></mrow><mo>.</mo></mrow><annotation-xml><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mrow><mo>[</mo><mi>J</mi><mo>]</mo></mrow></mrow><mrow><mrow><mo>[</mo><mi>E</mi><mo>]</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mrow><mtext>A/m</mtext></mrow><mn>2</mn></msup></mrow><mrow><mtext>V/m</mtext></mrow></mfrac><mo>=</mo><mfrac><mtext>A</mtext><mrow><mtext>V</mtext><mo>·</mo><mtext>m</mtext></mrow></mfrac></mrow><mo>.</mo></annotation-xml></semantics></math></div>
+<p id="fs-id1170902286743">Ở đây, chúng ta định nghĩa đơn vị tên ohm với ký hiệu Hy Lạp omega viết hoa, ΩΩ. Đơn vị đặt theo Georg Simon Ohm, người chúng ta sẽ bàn sau trong chương này. ΩΩ dùng để tránh nhầm với số 0. Một ohm bằng một vôn trên ampe: 1Ω=1V/A1Ω=1V/A. Do đó đơn vị độ dẫn điện là (Ω·m)−1(Ω·m)−1.</p><p id="fs-id1170902366254">Độ dẫn điện là tính chất nội tại của vật liệu. Tính chất nội tại khác của vật liệu là điện trở suất, hay điện trở suất điện. Điện trở suất của vật liệu là thước đo mức vật liệu chống lại dòng điện mạnh thế nào. Ký hiệu điện trở suất là chữ Hy Lạp rho viết thường, ρρ, và điện trở suất là nghịch đảo độ dẫn điện:</p>
+<div id="fs-id1170903886090"><math><semantics><mrow><mrow><mi>ρ</mi><mo>=</mo><mfrac><mn>1</mn><mi>σ</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ρ</mi><mo>=</mo><mfrac><mn>1</mn><mi>σ</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170902088859">Đơn vị điện trở suất trong hệ SI là ohm-mét (Ω·m)(Ω·m). Chúng ta có thể định nghĩa điện trở suất theo điện trường và mật độ dòng điện,</p>
+<div id="fs-id1170902304226"><header/><section>
+<div id="fs-id1170902437828"><math><semantics><mrow><mrow><mi>ρ</mi><mo>=</mo><mfrac><mi>E</mi><mi>J</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ρ</mi><mo>=</mo><mfrac><mi>E</mi><mi>J</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.6</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1170902090732">Điện trở suất càng lớn, trường cần để tạo mật độ dòng điện cho trước càng lớn. Điện trở suất càng thấp, mật độ dòng điện do điện trường cho trước tạo ra càng lớn. Vật dẫn tốt có độ dẫn điện cao và điện trở suất thấp. Chất cách điện tốt có độ dẫn điện thấp và điện trở suất cao. Bảng 9.1 liệt kê giá trị điện trở suất và độ dẫn điện cho các vật liệu khác nhau.</p>
+<div id="fs-id1170904007386"><table><thead>
+<tr>
+<th>Vật liệu</th>
+<th>Độ dẫn điện, σσ(Ω·m)−1(Ω·m)−1</th>
+<th>Điện trở suất, ρρ(Ω·m)(Ω·m)</th>
+<th>Hệ số nhiệt độ, αα(°C)−1(°C)−1</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Vật dẫn</td>
+<td>
+</td><td>
+</td><td>
+</td></tr>
+<tr>
+<td>Bạc</td>
+<td>6.29×1076.29×107</td>
+<td>1.59×10−81.59×10−8</td>
+<td>0.0038</td>
+</tr>
+<tr>
+<td>Đồng</td>
+<td>5.95×1075.95×107</td>
+<td>1.68×10−81.68×10−8</td>
+<td>0.0039</td>
+</tr>
+<tr>
+<td>Vàng</td>
+<td>4.10×1074.10×107</td>
+<td>2.44×10−82.44×10−8</td>
+<td>0.0034</td>
+</tr>
+<tr>
+<td>Nhôm</td>
+<td>3.77×1073.77×107</td>
+<td>2.65×10−82.65×10−8</td>
+<td>0.0039</td>
+</tr>
+<tr>
+<td>Vonfram</td>
+<td>1.79×1071.79×107</td>
+<td>5.60×10−85.60×10−8</td>
+<td>0.0045</td>
+</tr>
+<tr>
+<td>Sắt</td>
+<td>1.03×1071.03×107</td>
+<td>9.71×10−89.71×10−8</td>
+<td>0.0065</td>
+</tr>
+<tr>
+<td>Bạch kim</td>
+<td>0.94×1070.94×107</td>
+<td>10.60×10−810.60×10−8</td>
+<td>0.0039</td>
+</tr>
+<tr>
+<td>Thép</td>
+<td>0.50×1070.50×107</td>
+<td>20.00×10−820.00×10−8</td>
+<td>
+</td></tr>
+<tr>
+<td>Chì</td>
+<td>0.45×1070.45×107</td>
+<td>22.00×10−822.00×10−8</td>
+<td>
+</td></tr>
+<tr>
+<td>Manganin (hợp kim Cu, Mn, Ni)</td>
+<td>0.21×1070.21×107</td>
+<td>48.20×10−848.20×10−8</td>
+<td>0.000002</td>
+</tr>
+<tr>
+<td>Constantan (hợp kim Cu, Ni)</td>
+<td>0.20×1070.20×107</td>
+<td>49.00×10−849.00×10−8</td>
+<td>0.00003</td>
+</tr>
+<tr>
+<td>Thủy ngân</td>
+<td>0.10×1070.10×107</td>
+<td>98.00×10−898.00×10−8</td>
+<td>0.0009</td>
+</tr>
+<tr>
+<td>Nichrome (hợp kim Ni, Fe, Cr)</td>
+<td>0.10×1070.10×107</td>
+<td>100.00×10−8100.00×10−8</td>
+<td>0.0004</td>
+</tr>
+<tr>
+<td>Chất bán dẫn[1]</td>
+<td>
+</td><td>
+</td><td>
+</td></tr>
+<tr>
+<td>Cacbon (tinh khiết)</td>
+<td>2.86×1042.86×104</td>
+<td>3.50×10−53.50×10−5</td>
+<td>−0.0005</td>
+</tr>
+<tr>
+<td>Cacbon</td>
+<td>(2.86−1.67)×10−6(2.86−1.67)×10−6</td>
+<td>(3.5−60)×10−5(3.5−60)×10−5</td>
+<td>−0.0005</td>
+</tr>
+<tr>
+<td>Gecmani (tinh khiết)</td>
+<td>
+</td><td>600×10−3600×10−3</td>
+<td>−0.048</td>
+</tr>
+<tr>
+<td>Gecmani</td>
+<td>
+</td><td>(1−600)×10−3(1−600)×10−3</td>
+<td>−0.050</td>
+</tr>
+<tr>
+<td>Silic (tinh khiết)</td>
+<td>
+</td><td>2300</td>
+<td>−0.075</td>
+</tr>
+<tr>
+<td>Silic</td>
+<td>
+</td><td>0.1−23000.1−2300</td>
+<td>−0.07</td>
+</tr>
+<tr>
+<td>Chất cách điện</td>
+<td>
+</td><td>
+</td><td>
+</td></tr>
+<tr>
+<td>Hổ phách</td>
+<td>2.00×10−152.00×10−15</td>
+<td>5×10145×1014</td>
+<td>
+</td></tr>
+<tr>
+<td>Thủy tinh</td>
+<td>10−9−10−1410−9−10−14</td>
+<td>109−1014109−1014</td>
+<td>
+</td></tr>
+<tr>
+<td>Lucite</td>
+<td>&lt;10−13&lt;10−13</td>
+<td>&gt;1013&gt;1013</td>
+<td>
+</td></tr>
+<tr>
+<td>Mica</td>
+<td>10−11−10−1510−11−10−15</td>
+<td>1011−10151011−1015</td>
+<td>
+</td></tr>
+<tr>
+<td>Thạch anh (nóng chảy)</td>
+<td>1.33×10–181.33×10–18</td>
+<td>75×101675×1016</td>
+<td>
+</td></tr>
+<tr>
+<td>Cao su (cứng)</td>
+<td>10−13−10−1610−13−10−16</td>
+<td>1013−10161013−1016</td>
+<td>
+</td></tr>
+<tr>
+<td>Lưu huỳnh</td>
+<td>10−1510−15</td>
+<td>10151015</td>
+<td>
+</td></tr>
+<tr>
+<td>TeflonTM</td>
+<td>&lt;10−13&lt;10−13</td>
+<td>&gt;1013&gt;1013</td>
+<td>
+</td></tr>
+<tr>
+<td>Gỗ</td>
+<td>10−8−10−1110−8−10−11</td>
+<td>108−1011108−1011</td>
+<td>
+</td></tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>9.1</span>
+  <span> </span>
+<span>Resistivities and Conductivities of Various Materials at 20 °C</span>
+
+  <span> </span>
+<span>[1] Values depend strongly on amounts and types of impurities.</span>
+
+</div>
+</div><p id="fs-id1170902043469">Các vật liệu liệt kê trong bảng được tách thành các loại vật dẫn, chất bán dẫn và chất cách điện, dựa trên nhóm rộng điện trở suất. Vật dẫn có điện trở suất nhỏ nhất, và chất cách điện lớn nhất; chất bán dẫn có điện trở suất trung gian. Vật dẫn có mật độ điện tích tự do thay đổi nhưng lớn, trong khi hầu hết điện tích trong chất cách điện bị ràng buộc với nguyên tử và không tự do chuyển động. Chất bán dẫn trung gian, có ít điện tích tự do hơn nhiều so với vật dẫn, nhưng có tính chất khiến số điện tích tự do phụ thuộc mạnh loại và lượng tạp chất trong chất bán dẫn. Các tính chất độc đáo này của chất bán dẫn được dùng trong điện tử hiện đại, như chúng ta sẽ khám phá trong các chương sau.</p>
+
+<div id="fs-id1170902236548"><header><h3>Kiểm tra mức hiểu 9.5</h3></header><section>
+<div>
+<div id="fs-id1170903869133"><header/><section>
+<div id="fs-id1170903869136"><div>
+<p id="fs-id1170902275630">Dây đồng thường dùng cho dây nối dài và dây điện nhà vì vài lý do. Đồng có độ dẫn điện cao nhất, và do đó điện trở suất thấp nhất, trong mọi kim loại không quý. Cũng quan trọng là độ bền kéo, trong đó độ bền kéo là thước đo lực cần để kéo vật đến điểm đứt. Độ bền kéo của vật liệu là lượng ứng suất kéo tối đa nó có thể chịu trước khi đứt. Đồng có độ bền kéo cao, 2×108Nm22×108Nm2. Đặc tính quan trọng thứ ba là độ dẻo. Độ dẻo là thước đo khả năng vật liệu được kéo thành dây và thước đo tính linh hoạt của vật liệu, và đồng có độ dẻo cao. Tóm lại, để vật dẫn là ứng viên phù hợp làm dây, có ít nhất ba đặc tính quan trọng: điện trở suất thấp, độ bền kéo cao và độ dẻo cao. Vật liệu nào khác được dùng làm dây và ưu nhược điểm là gì?</p></div></div>
+
+</section></div>
+</div></section></div>
+</section><section id="fs-id1170902190824"><h3>Sự phụ thuộc nhiệt độ của điện trở suất</h3>
+<p id="fs-id1170902190830">Nhìn lại Bảng 9.1, bạn sẽ thấy cột ghi “Hệ số nhiệt độ”. Điện trở suất của một số vật liệu phụ thuộc mạnh nhiệt độ. Trong một số vật liệu, chẳng hạn đồng, điện trở suất tăng khi nhiệt độ tăng. Thực tế, trong hầu hết kim loại dẫn điện, điện trở suất tăng khi nhiệt độ tăng. Nhiệt độ tăng gây rung động tăng của nguyên tử trong cấu trúc mạng kim loại, cản trở chuyển động electron. Trong vật liệu khác, chẳng hạn carbon, điện trở suất giảm khi nhiệt độ tăng. Trong nhiều vật liệu, sự phụ thuộc xấp xỉ tuyến tính và có thể mô hình hóa bằng phương trình tuyến tính:</p>
+<div id="fs-id1170902167483"><header/><section>
+<div id="fs-id1170902167487"><math><semantics><mrow><mrow><mi>ρ</mi><mo>≈</mo><msub><mi>ρ</mi><mn>0</mn></msub><mrow><mo>[</mo><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mrow><mo>(</mo><mrow><mi>T</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>ρ</mi><mo>≈</mo><msub><mi>ρ</mi><mn>0</mn></msub><mrow><mo>[</mo><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mrow><mo>(</mo><mrow><mi>T</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.7</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1170902277237">trong đó ρρ là điện trở suất của vật liệu ở nhiệt độ T, αα là hệ số nhiệt độ của vật liệu, và ρ0ρ0 là điện trở suất ở T0T0, thường lấy T0=20.00°CT0=20.00°C.</p>
+<p id="fs-id1170902289983">Cũng lưu ý hệ số nhiệt độ αα âm đối với chất bán dẫn liệt kê Bảng 9.1, nghĩa điện trở suất của chúng giảm khi nhiệt độ tăng. Chúng trở thành vật dẫn tốt hơn ở nhiệt độ cao hơn, vì khuấy động nhiệt tăng làm tăng số điện tích tự do sẵn sàng mang dòng điện. Tính chất giảm ρρ theo nhiệt độ này cũng liên quan loại và lượng tạp chất hiện diện trong chất bán dẫn.</p>
+</section>
+
+<section id="fs-id1170902166213"><h3>Điện trở</h3>
+<p id="fs-id1170902101661">Nay chúng ta xét điện trở của dây hoặc thành phần. Điện trở là thước đo độ khó cho dòng điện đi qua dây hoặc thành phần. Điện trở phụ thuộc điện trở suất. Điện trở suất là đặc tính vật liệu dùng để chế tạo dây hoặc thành phần điện khác, trong khi điện trở là đặc tính của dây hoặc thành phần.</p>
+<p id="fs-id1170904008039">Để tính điện trở, xét một đoạn dây dẫn có diện tích mặt cắt A, chiều dài L và điện trở suất ρ.ρ. Pin được nối qua vật dẫn, cung cấp hiệu điện thế ΔVΔV qua nó (Hình 9.13). Hiệu điện thế tạo điện trường tỉ lệ với mật độ dòng điện, theo E→=ρJ→E→=ρJ→.</p>
+<div id="CNX_UPhysics_26_03_Resistance"><figure>
+<span id="fs-id1170902166722">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/16b26c9d73dec4805c451c364a4dc876d8fa8848" alt="Hình là sơ đồ pin nối vật dẫn diện tích mặt cắt A. Dòng điện chảy phía điện thế cao phía điện thế thấp vật dẫn." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.13 Điện thế do pin cung cấp được đặt vào một đoạn vật dẫn có diện tích mặt cắt A và chiều dài L.</figcaption></figure></div>
+<p id="fs-id1170902142896">Độ lớn điện trường qua đoạn vật dẫn bằng điện áp chia cho chiều dài, E=V/LE=V/L, và độ lớn mật độ dòng điện bằng dòng điện chia cho diện tích mặt cắt, J=I/A.J=I/A. Như với điện dung, chúng ta dùng V biểu diễn hiệu điện thế ΔV qua điện trở. Dùng thông tin này và nhớ điện trường tỉ lệ với điện trở suất và mật độ dòng điện, chúng ta thấy điện áp tỉ lệ với dòng điện:</p>
+<div id="fs-id1170904154734"><math><semantics><mrow><mtable><mtr><mtd><mi>E</mi><mo>=</mo><mi>ρ</mi><mi>J</mi></mtd></mtr><mtr><mtd><mfrac><mi>V</mi><mi>L</mi></mfrac><mo>=</mo><mi>ρ</mi><mfrac><mi>I</mi><mi>A</mi></mfrac></mtd></mtr><mtr><mtd><mi>V</mi><mo>=</mo><mrow><mo>(</mo><mrow><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac></mrow><mo>)</mo></mrow><mi>I</mi><mo>.</mo></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><mi>E</mi><mo>=</mo><mi>ρ</mi><mi>J</mi></mtd></mtr><mtr><mtd><mfrac><mi>V</mi><mi>L</mi></mfrac><mo>=</mo><mi>ρ</mi><mfrac><mi>I</mi><mi>A</mi></mfrac></mtd></mtr><mtr><mtd><mi>V</mi><mo>=</mo><mrow><mo>(</mo><mrow><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac></mrow><mo>)</mo></mrow><mi>I</mi><mo>.</mo></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<div id="fs-id1170902233189"><header><h3>Điện trở</h3></header><section>
+<div>
+<p id="fs-id1170902256794">Tỉ số điện áp trên dòng điện được định nghĩa là điện trở R:</p>
+<div id="fs-id1170902153167"><math><semantics><mrow><mrow><mi>R</mi><mo>≡</mo><mfrac><mi>V</mi><mi>I</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>≡</mo><mfrac><mi>V</mi><mi>I</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.8</span>
+</div>
+</div>
+<p id="fs-id1170902568442">Điện trở của đoạn hình trụ của vật dẫn bằng điện trở suất của vật liệu nhân chiều dài chia cho diện tích:</p>
+<div id="fs-id1170903794024"><math><semantics><mrow><mrow><mi>R</mi><mo>≡</mo><mfrac><mi>V</mi><mi>I</mi></mfrac><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>≡</mo><mfrac><mi>V</mi><mi>I</mi></mfrac><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.9</span>
+</div>
+</div>
+</div></section></div>
+<p id="fs-id1170902284213">Đơn vị điện trở là ohm, ΩΩ. Với điện áp cho trước, điện trở càng cao, dòng điện càng thấp.</p>
+<section id="fs-id1170902197997"><h4>Điện trở</h4>
+<p id="fs-id1170902139275">Thành phần phổ biến trong mạch điện tử là điện trở. Điện trở có thể dùng để giảm dòng điện hoặc cung cấp sụt áp. Hình 9.14 cho thấy ký hiệu dùng cho điện trở trong sơ đồ mạch. Hai tiêu chuẩn thường dùng cho sơ đồ mạch do Viện Tiêu chuẩn Quốc gia Mỹ (ANSI, phát âm “AN-see”) và Ủy ban Kỹ thuật Điện Quốc tế (IEC) cung cấp. Cả hai hệ thống đều thường dùng. Chúng ta dùng tiêu chuẩn ANSI trong sách này vì nhận diện trực quan, nhưng lưu ý đối với mạch lớn, phức tạp hơn, tiêu chuẩn IEC có thể trình bày gọn hơn, dễ đọc hơn.</p>
+<div id="CNX_UPhysics_26_03_ResistorSym"><figure>
+<span id="fs-id1170904233616">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/39f55762b231dd0b217f3a80db615f224f7e128c" alt="Hình A cho thấy ký hiệu ANSI điện trở. Hình B cho thấy ký hiệu IEC điện trở." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.14 Ký hiệu điện trở dùng trong sơ đồ mạch. (a) Ký hiệu ANSI; (b) ký hiệu IEC.</figcaption></figure></div>
+</section>
+<section id="fs-id1170902151904"><h4>Sự phụ thuộc vật liệu và hình dạng của điện trở</h4><p id="fs-id1170904257874">Điện trở có thể mô hình hóa như hình trụ có diện tích mặt cắt A và chiều dài L, làm từ vật liệu có điện trở suất ρρ (Hình 9.15). Điện trở của điện trở là R=ρLAR=ρLA.</p>
+<div id="CNX_UPhysics_26_03_Cylinder"><figure>
+<span id="fs-id1170904067766">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d30243ea6bfc039890c47f97f664303fe14b1218" alt="Hình là sơ đồ điện trở. Nó hình trụ đều chiều dài L và diện tích mặt cắt A." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.15 Mô hình điện trở như hình trụ đều chiều dài L và diện tích mặt cắt A. Điện trở của nó đối với dòng điện tương tự điện trở ống đối với dòng chất lưu. Hình trụ càng dài, điện trở càng lớn. Diện tích mặt cắt A càng lớn, điện trở càng nhỏ.</figcaption></figure></div>
+<p id="fs-id1170900497975">Vật liệu phổ biến nhất dùng làm điện trở là carbon. Vệt carbon được quấn quanh lõi gốm, và hai dây đồng được gắn. Loại điện trở thứ hai là điện trở màng kim loại, cũng có lõi gốm. Vệt làm từ vật liệu oxide kim loại, có tính bán dẫn tương tự carbon. Lại nữa, dây đồng được đưa vào các đầu điện trở. Điện trở sau đó được sơn và đánh dấu để nhận diện. Điện trở có bốn dải màu, như Hình 9.16.</p>
+<div id="CNX_UPhysics_26_03_Resistor"><figure>
+<span id="fs-id1170904243888">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/af51000116f8c5643d99ec2e4aa64d39b0e0b72a" alt="Hình là sơ đồ điện trở. Nó chứa bốn dải màu: đỏ, đen, xanh lá và xám." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.16 Nhiều điện trở giống hình trên. Bốn dải dùng để nhận diện điện trở. Hai dải màu đầu biểu diễn hai chữ số đầu của điện trở. Màu thứ ba là hệ số nhân. Màu thứ tư biểu diễn dung sai của điện trở. Điện trở biểu diễn có điện trở 20×105Ω±10%20×105Ω±10%.</figcaption></figure></div>
+<p id="fs-id1170902099762">Điện trở trải nhiều bậc độ lớn. Một số chất cách điện gốm, chẳng hạn dùng đỡ đường dây điện, có điện trở 1012Ω1012Ω hoặc hơn. Người khô có thể có điện trở tay đến chân 105Ω105Ω, trong khi điện trở tim người khoảng 103Ω103Ω. Đoạn dây đồng đường kính lớn dài một mét có thể có điện trở 10−5Ω10−5Ω, và chất siêu dẫn hoàn toàn không có điện trở ở nhiệt độ thấp. Như chúng ta đã thấy, điện trở liên quan hình dạng vật và vật liệu cấu tạo nó.</p>
+<div id="fs-id1170902043472"><header><h3>Ví dụ 9.5</h3></header><section>
+<div>
+<p id="fs-id1170904138987"/><h4>Mật độ dòng điện, điện trở và điện trường cho dây mang dòng điện</h4>
+Calculate the current density, resistance, and electrical field of a 5-m length of copper wire with a diameter of 2.053 mm (12-gauge) carrying a current of <span><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mn>10</mn><mspace/><mtext>mA</mtext></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mn>10</mn><mspace/><mtext>mA</mtext></mrow></annotation-xml></semantics></math></span>.
+<p id="fs-id1170902234200"/><h4>Chiến lược</h4>
+We can calculate the current density by first finding the cross-sectional area of the wire, which is <span><math><semantics><mrow><mrow><mi>A</mi><mo>=</mo><mn>3.31</mn><mspace/><msup><mrow><mtext>mm</mtext></mrow><mn>2</mn></msup><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>A</mi><mo>=</mo><mn>3.31</mn><mspace/><msup><mrow><mtext>mm</mtext></mrow><mn>2</mn></msup><mo>,</mo></mrow></annotation-xml></semantics></math></span> and the definition of current density <span><math><semantics><mrow><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac></mrow></mrow><annotation-xml><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac></mrow></annotation-xml></semantics></math></span>. The resistance can be found using the length of the wire <span><math><semantics><mrow><mrow><mi>L</mi><mo>=</mo><mn>5.00</mn><mspace/><mtext>m</mtext></mrow></mrow><annotation-xml><mrow><mi>L</mi><mo>=</mo><mn>5.00</mn><mspace/><mtext>m</mtext></mrow></annotation-xml></semantics></math></span>, the area, and the resistivity of copper <span><math><semantics><mrow><mrow><mi>ρ</mi><mo>=</mo><mn>1.68</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−8</mn></mrow></msup><mspace/><mtext>Ω</mtext><mspace/><mo>·</mo><mtext>m</mtext></mrow></mrow><annotation-xml><mrow><mi>ρ</mi><mo>=</mo><mn>1.68</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−8</mn></mrow></msup><mspace/><mtext>Ω</mtext><mspace/><mo>·</mo><mtext>m</mtext></mrow></annotation-xml></semantics></math></span>, where <span><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac></mrow></annotation-xml></semantics></math></span>. The resistivity and current density can be used to find the electrical field.
+<p id="fs-id1170904051096"/><h4>Lời giải</h4>
+First, we calculate the current density:
+<div id="fs-id1170904173988"><math><semantics><mrow><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mtext>A</mtext></mrow><mrow><mn>3.31</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>3.02</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mfrac><mtext>A</mtext><mrow><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>J</mi><mo>=</mo><mfrac><mi>I</mi><mi>A</mi></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mtext>A</mtext></mrow><mrow><mn>3.31</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>3.02</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mfrac><mtext>A</mtext><mrow><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170902239750">Điện trở của dây là</p>
+<div id="fs-id1170904058178"><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac><mo>=</mo><mrow><mo>(</mo><mrow><mn>1.68</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−8</mn></mrow></msup><mspace/><mtext>Ω</mtext><mspace/><mo>·</mo><mtext>m</mtext></mrow><mo>)</mo></mrow><mfrac><mrow><mn>5.00</mn><mspace/><mtext>m</mtext></mrow><mrow><mn>3.31</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>0.025</mn><mspace/><mtext>Ω</mtext><mspace/><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac><mo>=</mo><mrow><mo>(</mo><mrow><mn>1.68</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−8</mn></mrow></msup><mspace/><mtext>Ω</mtext><mspace/><mo>·</mo><mtext>m</mtext></mrow><mo>)</mo></mrow><mfrac><mrow><mn>5.00</mn><mspace/><mtext>m</mtext></mrow><mrow><mn>3.31</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>0.025</mn><mspace/><mtext>Ω</mtext><mspace/><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170902150008">Cuối cùng, chúng ta có thể tìm điện trường:</p>
+<div id="fs-id1170902286907"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mi>ρ</mi><mi>J</mi><mo>=</mo><mn>1.68</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−8</mn></mrow></msup><mspace/><mtext>Ω</mtext><mspace/><mo>·</mo><mtext>m</mtext><mrow><mo>(</mo><mrow><mn>3.02</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mfrac><mtext>A</mtext><mrow><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>=</mo><mn>5.07</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−5</mn></mrow></msup><mfrac><mtext>V</mtext><mtext>m</mtext></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mi>ρ</mi><mi>J</mi><mo>=</mo><mn>1.68</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−8</mn></mrow></msup><mspace/><mtext>Ω</mtext><mspace/><mo>·</mo><mtext>m</mtext><mrow><mo>(</mo><mrow><mn>3.02</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mfrac><mtext>A</mtext><mrow><msup><mtext>m</mtext><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>=</mo><mn>5.07</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−5</mn></mrow></msup><mfrac><mtext>V</mtext><mtext>m</mtext></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170902350530"/><h4>Ý nghĩa</h4>
+From these results, it is not surprising that copper is used for wires for carrying current because the resistance is quite small. Note that the current density and electrical field are independent of the length of the wire, but the voltage depends on the length.
+</div></section></div>
+<div id="fs-id1170902207159"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1170902291331">Tham gia mô phỏng dưới đây để thấy ảnh hưởng của diện tích mặt cắt, chiều dài và điện trở suất của dây lên điện trở của vật dẫn. Điều chỉnh biến bằng thanh trượt và xem điện trở nhỏ hơn hay lớn hơn.</p><div>
+  <div><a href="https://openstax.org/l/21resistwire">Access multimedia content</a>
+<iframe src="https://openstax.org/l/21resistwire" loading="lazy"><!-- no-selfclose --></iframe></div>
+  </div>
+</div></section></div>
+<p id="fs-id1170904129190">Điện trở của vật cũng phụ thuộc nhiệt độ, vì R0R0 tỉ lệ trực tiếp với ρ.ρ. Đối với hình trụ, chúng ta biết R=ρLAR=ρLA, nên nếu L và A không thay đổi nhiều theo nhiệt độ, R có cùng phụ thuộc nhiệt độ như ρ.ρ. (Xét hệ số giãn nở tuyến tính cho thấy chúng khoảng hai bậc độ lớn nhỏ hơn hệ số nhiệt độ điển hình của điện trở suất, nên ảnh hưởng nhiệt độ lên L và A khoảng hai bậc độ lớn nhỏ hơn lên ρ.)ρ.) Do đó,</p>
+<div id="fs-id1170902346965"><header/><section>
+<div id="fs-id1170902307361"><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi><mo>)</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi><mo>)</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.10</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1170902125609">là phụ thuộc nhiệt độ của điện trở vật, trong đó R0R0 là điện trở ban đầu (thường lấy 20.00°C)20.00°C) và R là điện trở sau thay đổi nhiệt độ ΔT.ΔT. Mã màu cho điện trở của điện trở ở nhiệt độ T=20.00°CT=20.00°C.</p>
+<p id="fs-id1170902386907">Nhiều nhiệt kế dựa trên ảnh hưởng nhiệt độ lên điện trở (Hình 9.17). Một trong các nhiệt kế phổ biến nhất dựa trên thermistor, tinh thể bán dẫn có phụ thuộc nhiệt độ mạnh, điện trở của nó được đo để thu nhiệt độ. Thiết bị nhỏ, nên nhanh đạt cân bằng nhiệt với phần cơ thể người nó chạm.</p>
+<div id="CNX_UPhysics_26_03_Thermom"><figure>
+<span id="fs-id1170902243895">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/362935dd14cdc5cacb0e25c638779c62f92e3425" alt="Hình là ảnh hai nhiệt kế miệng số." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.17 Các nhiệt kế quen thuộc này dựa trên đo tự động điện trở phụ thuộc nhiệt độ của thermistor.</figcaption></figure></div>
+<div id="fs-id1170902304682"><header><h3>Ví dụ 9.6</h3></header><section>
+<div>
+<p id="fs-id1170902304685"/><h4>Tính điện trở</h4>
+Although caution must be used in applying <span><math><semantics><mrow><mrow><mi>ρ</mi><mo>=</mo><msub><mi>ρ</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi><mo>)</mo></mrow></mrow><annotation-xml><mrow><mi>ρ</mi><mo>=</mo><msub><mi>ρ</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi><mo>)</mo></mrow></annotation-xml></semantics></math></span> and <span><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi><mo>)</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi><mo>)</mo></mrow></annotation-xml></semantics></math></span> for temperature changes greater than <span><math><semantics><mrow><mrow><mn>100</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></mrow><annotation-xml><mrow><mn>100</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></annotation-xml></semantics></math></span>, for tungsten, the equations work reasonably well for very large temperature changes. A tungsten filament at <span><math><semantics><mrow><mrow><mn>20</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></mrow><annotation-xml><mrow><mn>20</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></annotation-xml></semantics></math></span> has a resistance of <span><math><semantics><mrow><mrow><mn>0.350</mn><mspace/><mtext>Ω</mtext></mrow></mrow><annotation-xml><mrow><mn>0.350</mn><mspace/><mtext>Ω</mtext></mrow></annotation-xml></semantics></math></span>. What would the resistance be if the temperature is increased to <span><math><semantics><mrow><mrow><mn>2850</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></mrow><annotation-xml><mrow><mn>2850</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></annotation-xml></semantics></math></span>?
+<p id="fs-id1170902180089"/><h4>Chiến lược</h4>
+This is a straightforward application of <span><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi><mo>)</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi><mo>)</mo></mrow></annotation-xml></semantics></math></span>, since the original resistance of the filament is given as <span><math><semantics><mrow><mrow><msub><mi>R</mi><mn>0</mn></msub><mo>=</mo><mn>0.350</mn><mspace/><mtext>Ω</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>R</mi><mn>0</mn></msub><mo>=</mo><mn>0.350</mn><mspace/><mtext>Ω</mtext></mrow></annotation-xml></semantics></math></span> and the temperature change is <span><math><semantics><mrow><mrow><mtext>Δ</mtext><mi>T</mi><mo>=</mo><mn>2830</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></mrow><annotation-xml><mrow><mtext>Δ</mtext><mi>T</mi><mo>=</mo><mn>2830</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></annotation-xml></semantics></math></span>.
+<p id="fs-id1170902085628"/><h4>Lời giải</h4>
+The resistance of the hotter filament <em>R</em> is obtained by entering known values into the above equation:
+<div id="fs-id1170902069982"><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi></mrow><mo>)</mo></mrow><mo>=</mo><mspace/><mrow><mo>(</mo><mrow><mn>0.350</mn><mspace/><mtext>Ω</mtext></mrow><mo>)</mo></mrow><mrow><mo>[</mo><mrow><mn>1</mn><mo>+</mo><mspace/><mrow><mo>(</mo><mrow><mfrac><mrow><mn>4.5</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>−3</mn></msup></mrow><mrow><mtext>°</mtext><mtext>C</mtext></mrow></mfrac></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>2830</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mo>=</mo><mn>4.8</mn><mspace/><mtext>Ω</mtext><mspace/><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mtext>Δ</mtext><mi>T</mi></mrow><mo>)</mo></mrow><mo>=</mo><mspace/><mrow><mo>(</mo><mrow><mn>0.350</mn><mspace/><mtext>Ω</mtext></mrow><mo>)</mo></mrow><mrow><mo>[</mo><mrow><mn>1</mn><mo>+</mo><mspace/><mrow><mo>(</mo><mrow><mfrac><mrow><mn>4.5</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>−3</mn></msup></mrow><mrow><mtext>°</mtext><mtext>C</mtext></mrow></mfrac></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>2830</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mo>=</mo><mn>4.8</mn><mspace/><mtext>Ω</mtext><mspace/><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170902438152"/><h4>Ý nghĩa</h4>
+Notice that the resistance changes by more than a factor of 10 as the filament warms to the high temperature and the current through the filament depends on the resistance of the filament and the voltage applied. If the filament is used in an incandescent light bulb, the initial current through the filament when the bulb is first energized will be higher than the current after the filament reaches the operating temperature.
+</div></section></div>
+<div id="fs-id1170902075185"><header><h3>Kiểm tra mức hiểu 9.6</h3></header><section>
+<div>
+<div id="fs-id1170902217128"><header/><section>
+<div id="fs-id1170902217130"><div>
+<p id="fs-id1170902217132">Cảm biến biến dạng là thiết bị điện đo biến dạng, như dưới đây. Nó gồm lớp nền cách điện linh hoạt đỡ mẫu lá dẫn. Điện trở lá thay đổi khi lớp nền bị kéo. Điện trở cảm biến biến dạng thay đổi thế nào? Cảm biến biến dạng có bị ảnh hưởng thay đổi nhiệt độ không?</p>
+<span id="fs-id1170902049378">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/611fc0c00abaa24cb3a1a5cc36653cc4bf4b193e" alt="Hình là sơ đồ thiết bị cảm biến biến dạng gồm mẫu dẫn lắng bề mặt cách điện. Tiếp điểm kim loại tạo hai đệm lớn gốc mẫu dẫn." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1170902155638"><header><h3>Ví dụ 9.7</h3></header><section>
+<div>
+<p id="fs-id1170902155640"/><h4>Điện trở cáp đồng trục</h4>
+Long cables can sometimes act like antennas, picking up electronic noise, which are signals from other equipment and appliances. Coaxial cables are used for many applications that require this noise to be eliminated. For example, they can be found in the home in cable TV connections or other audiovisual connections. Coaxial cables consist of an inner conductor of radius <span><math><semantics><mrow><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow></mrow><annotation-xml><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow></annotation-xml></semantics></math></span> surrounded by a second, outer concentric conductor with radius <span><math><semantics><mrow><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></mrow><annotation-xml><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></annotation-xml></semantics></math></span> (<a href="9-3-resistivity-and-resistance#CNX_UPhysics_26_03_coax">Hình 9.18</a>). The space between the two is normally filled with an insulator such as polyethylene plastic. A small amount of radial leakage current occurs between the two conductors. Determine the resistance of a coaxial cable of length <em>L</em>.
+<div id="CNX_UPhysics_26_03_coax"><figure>
+<span id="fs-id1170902134627">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b9850b677503fee614d71bb0517abab156f86cc8" alt="Hình là sơ đồ cáp đồng trục. Nó gồm lõi kim loại trung tâm bao cách điện điện môi. Lá chắn kim loại bao quanh cách điện điện môi. Toàn bộ cụm đưa vỏ nhựa." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.18 Cáp đồng trục gồm hai vật dẫn đồng tâm ngăn bởi cách điện. Chúng thường dùng trong truyền hình cáp hoặc kết nối nghe nhìn khác.</figcaption></figure></div>
+<p id="fs-id1170902298793"/><h4>Chiến lược</h4>
+We cannot use the equation <span><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>L</mi><mi>A</mi></mfrac></mrow></annotation-xml></semantics></math></span> directly. Instead, we look at concentric cylindrical shells, with thickness <em>dr</em>, and integrate.
+<p id="fs-id1170902143015"/><h4>Lời giải</h4>
+We first find an expression for <em>dR</em> and then integrate from <span><math><semantics><mrow><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow></mrow><annotation-xml><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow></annotation-xml></semantics></math></span> to <span><math><semantics><mrow><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></mrow><annotation-xml><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></annotation-xml></semantics></math></span>,
+<div id="fs-id1170902095121"><math><semantics><mrow><mtable><mtr/><mtr><mtd><mi>d</mi><mi>R</mi></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mi>ρ</mi><mi>A</mi></mfrac><mi>d</mi><mi>r</mi><mo>=</mo><mfrac><mi>ρ</mi><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi></mrow></mfrac><mi>d</mi><mi>r</mi><mo>,</mo></mtd></mtr><mtr><mtd><mi>R</mi></mtd><mtd><mo>=</mo></mtd><mtd><mstyle><mrow><munderover><mo>∫</mo><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></munderover><mrow><mi>d</mi><mi>R</mi></mrow></mrow></mstyle><mo>=</mo><mstyle><mrow><munderover><mo>∫</mo><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></munderover><mrow><mfrac><mi>ρ</mi><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi></mrow></mfrac><mi>d</mi><mi>r</mi></mrow></mrow></mstyle><mo>=</mo><mfrac><mi>ρ</mi><mrow><mn>2</mn><mi>π</mi><mi>L</mi></mrow></mfrac><mstyle><mrow><munderover><mo>∫</mo><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></munderover><mrow><mfrac><mn>1</mn><mi>r</mi></mfrac><mi>d</mi><mi>r</mi></mrow></mrow></mstyle><mo>=</mo><mfrac><mi>ρ</mi><mrow><mn>2</mn><mi>π</mi><mi>L</mi></mrow></mfrac><mtext>ln</mtext><mspace/><mfrac><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow></mfrac><mo>.</mo></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr/><mtr><mtd><mi>d</mi><mi>R</mi></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mi>ρ</mi><mi>A</mi></mfrac><mi>d</mi><mi>r</mi><mo>=</mo><mfrac><mi>ρ</mi><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi></mrow></mfrac><mi>d</mi><mi>r</mi><mo>,</mo></mtd></mtr><mtr><mtd><mi>R</mi></mtd><mtd><mo>=</mo></mtd><mtd><mstyle><mrow><munderover><mo>∫</mo><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></munderover><mrow><mi>d</mi><mi>R</mi></mrow></mrow></mstyle><mo>=</mo><mstyle><mrow><munderover><mo>∫</mo><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></munderover><mrow><mfrac><mi>ρ</mi><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi></mrow></mfrac><mi>d</mi><mi>r</mi></mrow></mrow></mstyle><mo>=</mo><mfrac><mi>ρ</mi><mrow><mn>2</mn><mi>π</mi><mi>L</mi></mrow></mfrac><mstyle><mrow><munderover><mo>∫</mo><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow></munderover><mrow><mfrac><mn>1</mn><mi>r</mi></mfrac><mi>d</mi><mi>r</mi></mrow></mrow></mstyle><mo>=</mo><mfrac><mi>ρ</mi><mrow><mn>2</mn><mi>π</mi><mi>L</mi></mrow></mfrac><mtext>ln</mtext><mspace/><mfrac><mrow><msub><mi>r</mi><mtext>o</mtext></msub></mrow><mrow><msub><mi>r</mi><mtext>i</mtext></msub></mrow></mfrac><mo>.</mo></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1170902307418"/><h4>Ý nghĩa</h4>
+The resistance of a coaxial cable depends on its length, the inner and outer radii, and the resistivity of the material separating the two conductors. Since this resistance is not infinite, a small leakage current occurs between the two conductors. This leakage current leads to the attenuation (or weakening) of the signal being sent through the cable.
+</div></section></div>
+<div id="fs-id1170902307427"><header><h3>Kiểm tra mức hiểu 9.7</h3></header><section>
+<div>
+<div id="fs-id1170902359328"><header/><section>
+<div id="fs-id1170902359330"><div>
+<p id="fs-id1170902359333">Điện trở giữa hai vật dẫn của cáp đồng trục phụ thuộc điện trở suất vật liệu ngăn hai vật dẫn, chiều dài cáp và bán kính trong và ngoài của hai vật dẫn. Nếu bạn thiết kế cáp đồng trục, điện trở giữa hai vật dẫn phụ thuộc các biến này thế nào?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1170902200189"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1170902359339">Xem mô phỏng này để thấy điện áp đặt và điện trở vật liệu dòng điện chảy qua ảnh hưởng dòng điện qua vật liệu thế nào. Bạn có thể hình dung va chạm electron và nguyên tử vật liệu ảnh hưởng nhiệt độ vật liệu.</p>
+</div></section></div>
+</section>
+
+
+</section>
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_a7dfdf47-5742-4be9-a6ae-4398ce8f93d7"><h2 id="page_a7dfdf47-5742-4be9-a6ae-4398ce8f93d7_titlecreatedbycookbook">9.4 Định luật Ohm</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Mô tả định luật Ohm</li>
+<li>Nhận ra khi định luật Ohm áp dụng và khi không</li>
+</ul></section></div>
+
+<p id="fs-id1170903770990">Chúng ta đã bàn ba tính chất điện đến nay trong chương: dòng điện, điện áp và điện trở. Hóa ra nhiều vật liệu biểu hiện quan hệ đơn giản giữa các giá trị tính chất này, gọi là định luật Ohm. Nhiều vật liệu khác không biểu hiện quan hệ này, nên dù gọi định luật Ohm, nó không được coi là định luật tự nhiên, như định luật Newton hoặc định luật nhiệt động lực học. Nhưng nó rất hữu ích cho tính toán liên quan vật liệu tuân theo định luật Ohm.</p>
+
+<section id="fs-id1170902282495"><h3>Mô tả định luật Ohm</h3>
+<p id="fs-id1170902208457">Dòng điện chảy qua hầu hết chất tỉ lệ trực tiếp điện áp V đặt vào nó. Nhà vật lý Đức Georg Simon Ohm (1787–1854) là người đầu tiên chứng minh thực nghiệm dòng điện trong dây kim loại tỉ lệ trực tiếp điện áp đặt vào:</p>
+<div id="fs-id1170904127776"><math><semantics><mrow><mrow><mi>I</mi><mspace/><mtext>∝</mtext><mspace/><mi>V</mi></mrow><mo>.</mo></mrow><annotation-xml><mrow><mi>I</mi><mspace/><mtext>∝</mtext><mspace/><mi>V</mi></mrow><mo>.</mo></annotation-xml></semantics></math></div>
+<p id="fs-id1170902129518">Quan hệ quan trọng này là cơ sở định luật Ohm. Nó có thể xem là quan hệ nhân quả, với điện áp là nguyên nhân và dòng điện là hệ quả. Đây là định luật thực nghiệm, tức hiện tượng quan sát thực nghiệm, như ma sát. Quan hệ tuyến tính như vậy không luôn xảy ra. Bất kỳ vật liệu, thành phần hoặc thiết bị nào tuân theo định luật Ohm, trong đó dòng điện qua thiết bị tỉ lệ điện áp đặt vào, gọi là vật liệu ohmic hoặc thành phần ohmic. Bất kỳ vật liệu hoặc thành phần nào không tuân theo định luật Ohm gọi là vật liệu không ohmic hoặc thành phần không ohmic.</p>
+</section>
+
+<section id="fs-id1170902102040"><h3>Thí nghiệm của Ohm</h3>
+<p id="fs-id1170903886772">Trong bài báo xuất bản năm 1827, Georg Ohm mô tả thí nghiệm trong đó ông đo điện áp qua và dòng điện qua các mạch điện đơn giản khác nhau chứa các chiều dài dây khác nhau. Thí nghiệm tương tự biểu diễn Hình 9.19. Thí nghiệm này dùng để quan sát dòng điện qua điện trở do điện áp đặt vào. Trong mạch đơn giản này, điện trở nối nối tiếp với pin. Điện áp đo bằng vôn kế, phải đặt qua điện trở (song song với điện trở). Dòng điện đo bằng ampe kế, phải thẳng hàng với điện trở (nối tiếp với điện trở).</p>
+<div id="CNX_UPhysics_26_04_OhmsSetup"><figure>
+<span id="fs-id1170900368438">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/063ca7e319b83608808152ade5a5c68b2c0ce72f" alt="Hình là sơ đồ vật điện trở mạch ampe kế và vôn kế gồm chuỗi. Pin hành động nguồn dòng điện. Hình trái dòng điện chảy chiều kim đồng hồ; hình phải dòng điện chảy ngược chiều kim đồng hồ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.19 Bố trí thí nghiệm dùng để xác định điện trở là thiết bị ohmic hay không ohmic. (a) Khi pin gắn, dòng điện chảy theo chiều kim đồng hồ và vôn kế và ampe kế có số đọc dương. (b) Khi dây pin đổi, dòng điện chảy ngược chiều kim đồng hồ và vôn kế và ampe kế có số đọc âm.</figcaption></figure></div>
+<p id="fs-id1170900432880">Trong phiên bản cập nhật thí nghiệm gốc của Ohm, vài phép đo dòng điện được thực hiện cho vài điện áp khác nhau. Khi pin nối như Hình 9.19(a), dòng điện chảy theo chiều kim đồng hồ và số đọc vôn kế và ampe kế dương. Hành vi dòng điện có thay đổi nếu dòng điện chảy ngược chiều không? Để dòng điện chảy ngược chiều, dây pin có thể đổi. Khi dây pin đổi, số đọc vôn kế và ampe kế âm vì dòng điện chảy ngược chiều, trong trường hợp này ngược chiều kim đồng hồ. Kết quả thí nghiệm tương tự biểu diễn Hình 9.20.</p>
+<div id="CNX_UPhysics_26_04_OhmsResult"><figure>
+<span id="fs-id1170902197336">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ade9ee53ce09709fb3e6fb756b8f2eebb0cefe68" alt="Hình là đồ thị dòng điện so điện áp. Có quan hệ tuyến tính điện áp và dòng điện và đồ thị qua gốc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.20 Điện trở đặt trong mạch với pin. Điện áp đặt thay đổi từ −10.00 V đến +10.00 V, tăng theo bước 1.00-V. Đồ thị cho thấy giá trị điện áp so với dòng điện điển hình người thí nghiệm bình thường có thể tìm.</figcaption></figure></div>
+<p id="fs-id1170903802926">Trong thí nghiệm này, điện áp đặt qua điện trở thay đổi từ −10.00 đến +10.00 V, theo bước 1.00 V. Dòng điện qua điện trở và điện áp qua điện trở được đo. Đồ thị điện áp so với dòng điện được vẽ, và kết quả xấp xỉ tuyến tính. Độ dốc đường là điện trở, hay điện áp chia cho dòng điện. Kết quả này gọi là định luật Ohm:</p>
+<div id="fs-id1170904225551"><header/><section>
+<div id="fs-id1170904054935"><math><semantics><mrow><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.11</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1170904153095">trong đó V là điện áp đo bằng vôn qua vật đang xét, I là dòng điện đo qua vật bằng ampe, và R là điện trở đơn vị ohm. Như đã nói trước, bất kỳ thiết bị nào biểu hiện quan hệ tuyến tính giữa điện áp và dòng điện gọi là thiết bị ohmic. Do đó điện trở là thiết bị ohmic.</p>
+<div id="fs-id1170902116601"><header><h3>Ví dụ 9.8</h3></header><section>
+<div>
+<p id="fs-id1170904061676"/><h4>Đo điện trở</h4>
+A carbon resistor at room temperature <span><math><semantics><mrow><mrow><mrow><mo>(</mo><mrow><mn>20</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow><mo>)</mo></mrow></mrow></mrow><annotation-xml><mrow><mrow><mo>(</mo><mrow><mn>20</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow><mo>)</mo></mrow></mrow></annotation-xml></semantics></math></span> is attached to a 9.00-V battery and the current measured through the resistor is 3.00 mA. (a) What is the resistance of the resistor measured in ohms? (b) If the temperature of the resistor is increased to <span><math><semantics><mrow><mrow><mn>60</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></mrow><annotation-xml><mrow><mn>60</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></annotation-xml></semantics></math></span> by heating the resistor, what is the current through the resistor?
+<p id="fs-id1170904162440"/><h4>Chiến lược</h4>
+(a) The resistance can be found using Ohm’s law. Ohm’s law states that <span><math><semantics><mrow><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow></mrow><annotation-xml><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow></annotation-xml></semantics></math></span>, so the resistance can be found using <span><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><mi>V</mi><mtext>/</mtext><mi>I</mi></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><mi>V</mi><mtext>/</mtext><mi>I</mi></mrow></annotation-xml></semantics></math></span>.
+<p id="fs-id1172101651417">(b) Đầu tiên, điện trở phụ thuộc nhiệt độ nên điện trở mới sau khi điện trở được nung có thể tìm dùng R=R0(1+αΔT)R=R0(1+αΔT). Dòng điện có thể tìm dùng định luật Ohm dạng I=V/RI=V/R.</p>
+<p id="fs-id1170902304688"/><h4>Lời giải</h4>
+<ol id="fs-id1172101939764">
+<li>Dùng định luật Ohm và giải điện trở cho điện trở ở nhiệt độ phòng: R=VI=9.00V3.00×10−3A=3.00×103Ω=3.00kΩ.R=VI=9.00V3.00×10−3A=3.00×103Ω=3.00kΩ.</li>
+<li>Điện trở ở 60°C60°C có thể tìm dùng R=R0(1+αΔT)R=R0(1+αΔT) trong đó hệ số nhiệt độ của carbon là α=−0.0005α=−0.0005. R=R0(1+αΔT)=3.00×103(1−0.0005(60°C−20°C))=2.94kΩR=R0(1+αΔT)=3.00×103(1−0.0005(60°C−20°C))=2.94kΩ. Dòng điện qua điện trở đã nung là I=VR=9.00V2.94×103Ω=3.06×10−3A=3.06mA.I=VR=9.00V2.94×103Ω=3.06×10−3A=3.06mA.</li>
+</ol>
+<p id="fs-id1170902257173"/><h4>Ý nghĩa</h4>
+A change in temperature of <span><math><semantics><mrow><mrow><mn>40</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></mrow><annotation-xml><mrow><mn>40</mn><mspace/><mtext>°</mtext><mtext>C</mtext></mrow></annotation-xml></semantics></math></span> resulted in a 2.00% change in current. This may not seem like a very great change, but changing electrical characteristics can have a strong effect on the circuits. For this reason, many electronic appliances, such as computers, contain fans to remove the heat dissipated by components in the electric circuits.
+</div></section></div>
+<div id="fs-id1170904166900"><header><h3>Kiểm tra mức hiểu 9.8</h3></header><section>
+<div>
+<div id="fs-id1170904041592"><header/><section>
+<div id="fs-id1170904146178"><div>
+<p id="fs-id1170902267917">Điện áp cung cấp cho nhà bạn thay đổi như V(t)=Vmaxsin(2πft)V(t)=Vmaxsin(2πft). Nếu điện trở nối qua điện áp này, định luật Ohm V=IRV=IR vẫn còn hiệu lực không?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1170902123546"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1170902289644">Xem dạng phương trình định luật Ohm liên quan mạch đơn giản thế nào bằng tham gia mô phỏng dưới đây. Điều chỉnh điện áp và điện trở, và xem dòng điện thay đổi theo định luật Ohm. Kích thước ký hiệu trong phương trình thay đổi khớp sơ đồ mạch.</p><div>
+  <div><a href="https://openstax.org/l/21ohmslaw">Access multimedia content</a>
+<iframe src="https://openstax.org/l/21ohmslaw" loading="lazy"><!-- no-selfclose --></iframe></div>
+  </div>
+</div></section></div>
+<p id="fs-id1170902152787">Thiết bị không ohmic không biểu hiện quan hệ tuyến tính giữa điện áp và dòng điện. Một thiết bị như vậy là phần tử mạch bán dẫn gọi là diode. Diode là thiết bị mạch cho phép dòng điện chảy chỉ một chiều. Sơ đồ mạch đơn giản gồm pin, diode và điện trở biểu diễn Hình 9.21. Mặc dù chúng ta không bao quát lý thuyết diode trong mục này, diode có thể kiểm tra để xem nó là thiết bị ohmic hay không ohmic.</p>
+<div id="CNX_UPhysics_26_04_Diode"><figure>
+<span id="fs-id1170903721355">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/00b6634af47b27e17365dcccc9bd9cb4234fd234" alt="Hình là sơ đồ diode mạch ampe kế, vôn kế và điện trở gồm chuỗi. Hình trái anode dương và cathode âm; hình phải anode âm và cathode dương." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.21 Diode là thiết bị bán dẫn cho phép dòng điện chảy chỉ nếu diode phân cực thuận, nghĩa anode dương và cathode âm.</figcaption></figure></div>
+<p id="fs-id1170903891278">Đồ thị dòng điện so với điện áp biểu diễn Hình 9.22. Lưu ý hành vi diode biểu diễn dòng điện so với điện áp, trong khi vận hành điện trở biểu diễn điện áp so với dòng điện. Diode gồm anode và cathode. Khi anode ở điện thế âm và cathode ở điện thế dương, như phần (a), diode được nói có phân cực ngược. Với phân cực ngược, diode có điện trở cực lớn và có rất ít dòng điện — về cơ bản dòng bằng không — qua diode và điện trở. Khi điện áp đặt vào mạch tăng, dòng điện vẫn về cơ bản bằng không, đến khi điện áp đạt điện áp đánh thủng và diode dẫn dòng, như Hình 9.22. Khi pin và điện thế qua diode đảo, làm anode dương và cathode âm, diode dẫn và dòng điện chảy qua diode nếu điện áp lớn hơn 0.7 V. Điện trở diode gần bằng không. (Đây là lý do điện trở trong mạch; nếu không có nó, dòng điện sẽ trở nên rất lớn.) Bạn có thể thấy từ đồ thị Hình 9.22 điện áp và dòng điện không có quan hệ tuyến tính. Do đó, diode là ví dụ thiết bị không ohmic.</p>
+<div id="CNX_UPhysics_26_04_DiodeRead"><figure>
+<span id="fs-id1170902199101">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3916faff6ec634a9f3a6d6cdd6cb05abdc2d9a5a" alt="Hình là đồ thị dòng điện so điện áp. Khi điện áp qua diode âm và nhỏ, có rất ít dòng điện qua diode. Khi điện áp đạt điện áp đánh thủng, dòng điện tăng mạnh. Khi điện áp qua diode dương và lớn hơn 0.7 V, diode dẫn. Khi điện áp đặt tăng, dòng điện qua diode tăng, nhưng điện áp qua diode vẫn xấp xỉ 0.7 V." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.22 Khi điện áp qua diode âm và nhỏ, có rất ít dòng điện qua diode. Khi điện áp đạt điện áp đánh thủng, diode dẫn. Khi điện áp qua diode dương và lớn hơn 0.7 V (giá trị điện áp thực tế phụ thuộc diode), diode dẫn. Khi điện áp đặt tăng, dòng điện qua diode tăng, nhưng điện áp qua diode vẫn xấp xỉ 0.7 V.</figcaption></figure></div>
+<p id="fs-id1170902345248">Định luật Ohm thường phát biểu V=IRV=IR, nhưng ban đầu nó được phát biểu như quan điểm vi mô, theo mật độ dòng điện, độ dẫn điện và điện trường. Quan điểm vi mô này gợi ý tỉ lệ V∝IV∝I xuất phát từ vận tốc trôi electron tự do trong kim loại do điện trường đặt vào. Như đã nói trước, mật độ dòng điện tỉ lệ điện trường đặt vào. Việc tái phát biểu định luật Ohm được ghi công Gustav Kirchhoff, tên người chúng ta sẽ thấy lại chương sau.</p>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_92415cc1-e255-48f7-8267-ffe40f43452a"><h2 id="page_92415cc1-e255-48f7-8267-ffe40f43452a_titlecreatedbycookbook">9.5 Năng lượng điện và công suất điện</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Biểu diễn công suất điện theo điện áp và dòng điện</li>
+<li>Mô tả công suất tiêu tán bởi điện trở trong mạch điện</li>
+<li>Tính hiệu quả năng lượng và hiệu quả chi phí của thiết bị</li>
+</ul></section></div>
+
+<p id="fs-id1170902157862">Trong mạch điện, năng lượng điện liên tục chuyển thành dạng năng lượng khác. Ví dụ, khi dòng điện chảy trong vật dẫn, năng lượng điện chuyển thành năng lượng nhiệt trong vật dẫn. Điện trường, do nguồn điện áp cung cấp, gia tốc electron tự do, tăng động năng của chúng trong thời gian ngắn. Động năng tăng này chuyển thành năng lượng nhiệt qua va chạm với ion cấu trúc mạng vật dẫn. Trong Công và động năng, chúng ta định nghĩa công suất là tốc độ công do lực thực hiện đo bằng watt. Công suất cũng có thể định nghĩa là tốc độ năng lượng truyền. Trong mục này, chúng ta bàn tốc độ theo thời gian truyền năng lượng, hay công suất, trong mạch điện.</p>
+
+<section id="fs-id1170902274398"><h3>Công suất trong mạch điện</h3>
+<p id="fs-id1170902535355">Công suất được nhiều người liên hệ với điện. Đường dây truyền tải điện có thể hiện trong đầu. Chúng ta cũng nghĩ bóng đèn theo định mức công suất watt của chúng. Biểu thức công suất điện là gì?</p>
+<p id="fs-id1170904140937">Hãy so sánh bóng 25-W với bóng 60-W (Hình 9.23(a)). Bóng 60-W phát sáng sáng hơn bóng 25-W. Mặc dù không biểu diễn, bóng đèn 60-W cũng ấm hơn bóng 25-W. Nhiệt và ánh sáng tạo từ chuyển đổi năng lượng điện. Động năng electron mất trong va chạm chuyển thành nội năng vật dẫn và bức xạ. Điện áp, dòng điện và điện trở liên quan công suất điện thế nào?</p><div id="CNX_UPhysics_26_05_LightBulbs"><figure>
+<span id="fs-id1170902247090">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7d10aef98f7ec148a12832ffcfbfb94f88ef908a" alt="Hình A cho thấy ảnh hai bóng sợi đốt phát sáng. Hình B cho thấy ảnh bóng huỳnh quang compact phát sáng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.23 (a) Hình trên là hai bóng sợi đốt: bóng 25-W (trái) và bóng 60-W (phải). Bóng 60-W cung cấp ánh sáng cường độ cao hơn bóng 25-W. Năng lượng điện cung cấp cho bóng đèn chuyển thành nhiệt và ánh sáng. (b) Bóng huỳnh quang compact (CFL) này phát cùng cường độ ánh sáng như bóng 60-W, nhưng ở 1/4 đến 1/10 công suất đầu vào. (ghi công a: sửa đổi từ tác phẩm của “Dickbauch”/Wikimedia Commons và Greg Westfall; ghi công b: sửa đổi từ tác phẩm của “dbgg1979”/Flickr)</figcaption></figure></div>
+<p id="fs-id1170902204281">Để tính công suất điện, xét hiệu điện thế tồn tại qua vật liệu (Hình 9.24). Điện thế V1V1 cao hơn điện thế tại V2V2, và hiệu điện thế là ΔV=V2−V1ΔV=V2−V1. Như bàn trong Điện thế, điện trường tồn tại giữa hai điện thế, chỉ từ điện thế cao hơn đến điện thế thấp hơn. Nhớ điện thế định nghĩa là thế năng trên điện tích, V=U/qV=U/q, và điện tích QQ mất thế năng chuyển qua hiệu điện thế.</p><div id="CNX_UPhysics_26_05_PowerDer"><figure><span id="fs-id1170902299825">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/73208517e58fd753a39beefc5b2211f95bd77a8a" alt="Hình là sơ đồ điện tích điểm chuyển qua vật dẫn khu vực điện thế cao hơn V1 khu vực điện thế thấp hơn V2. Khoảng cách khu vực Delta L." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.24 Khi có hiệu điện thế qua vật dẫn, điện trường hiện diện chỉ theo chiều từ điện thế cao hơn đến điện thế thấp hơn.</figcaption></figure></div><p id="fs-id1170902068595">Nếu điện tích dương, điện tích chịu lực do điện trường F→=ma→=QE→F→=ma→=QE→. Lực này cần để giữ điện tích chuyển động. Lực này không tác dụng gia tốc điện tích qua toàn bộ khoảng cách ΔLΔL vì tương tác điện tích với nguyên tử và electron tự do trong vật liệu. Tốc độ, và do đó động năng, của điện tích không tăng trong toàn bộ hành trình qua ΔLΔL, và điện tích đi qua diện tích A2A2 có cùng vận tốc trôi vdvd như điện tích đi qua diện tích A1A1. Tuy nhiên, công thực hiện lên điện tích, bởi điện trường, thay đổi thế năng. Vì thay đổi hiệu điện thế âm, điện trường được tìm là</p><div id="fs-id1170902205277"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mrow><mo>(</mo><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow></mrow><mrow><mtext>Δ</mtext><mi>L</mi></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mtext>Δ</mtext><mi>V</mi></mrow><mrow><mtext>Δ</mtext><mi>L</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mrow><mo>(</mo><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow></mrow><mrow><mtext>Δ</mtext><mi>L</mi></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mtext>Δ</mtext><mi>V</mi></mrow><mrow><mtext>Δ</mtext><mi>L</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div><p id="fs-id1170903870810">Công thực hiện lên điện tích bằng lực điện nhân chiều dài lực đặt,</p>
+<div id="fs-id1170902220107"><math><semantics><mrow><mrow><mi>W</mi><mo>=</mo><mi>F</mi><mtext>Δ</mtext><mi>L</mi><mo>=</mo><mrow><mo>(</mo><mrow><mi>Q</mi><mi>E</mi></mrow><mo>)</mo></mrow><mtext>Δ</mtext><mi>L</mi><mo>=</mo><mi>Q</mi><mrow><mo>(</mo><mrow><mo>–</mo><mfrac><mrow><mtext>Δ</mtext><mi>V</mi></mrow><mrow><mtext>Δ</mtext><mi>L</mi></mrow></mfrac></mrow><mo>)</mo></mrow><mtext>Δ</mtext><mi>L</mi><mo>= –</mo><mi>Q</mi><mtext>Δ</mtext><mi>V</mi><mo>=</mo><mtext>–Δ</mtext><mi>U</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>W</mi><mo>=</mo><mi>F</mi><mtext>Δ</mtext><mi>L</mi><mo>=</mo><mrow><mo>(</mo><mrow><mi>Q</mi><mi>E</mi></mrow><mo>)</mo></mrow><mtext>Δ</mtext><mi>L</mi><mo>=</mo><mi>Q</mi><mrow><mo>(</mo><mrow><mo>–</mo><mfrac><mrow><mtext>Δ</mtext><mi>V</mi></mrow><mrow><mtext>Δ</mtext><mi>L</mi></mrow></mfrac></mrow><mo>)</mo></mrow><mtext>Δ</mtext><mi>L</mi><mo>= –</mo><mi>Q</mi><mtext>Δ</mtext><mi>V</mi><mo>=</mo><mtext>–Δ</mtext><mi>U</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div><p id="fs-id1170902126275">Điện tích chuyển với vận tốc trôi vdvd nên công thực hiện lên điện tích dẫn đến mất thế năng, nhưng động năng trung bình vẫn không đổi. Thế năng điện mất xuất hiện dạng năng lượng nhiệt trong vật liệu. Ở thang vi mô, truyền năng lượng do va chạm giữa điện tích và phân tử vật liệu, dẫn đến tăng nhiệt độ vật liệu. Mất thế năng dẫn đến tăng nhiệt độ vật liệu, tiêu tán dạng bức xạ. Trong điện trở, nó tiêu tán dạng nhiệt, và trong bóng đèn, nó tiêu tán dạng nhiệt và ánh sáng.</p>
+<p id="fs-id1170904170390">Công suất vật liệu tiêu tán dạng nhiệt và ánh sáng bằng tốc độ thay đổi theo thời gian của công:</p>
+<div id="fs-id1170902385622"><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>U</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>Q</mi><mtext>Δ</mtext><mi>V</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mi>I</mi><mi>V</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mtext>Δ</mtext><mi>U</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>Q</mi><mtext>Δ</mtext><mi>V</mi></mrow><mrow><mtext>Δ</mtext><mi>t</mi></mrow></mfrac><mo>=</mo><mi>I</mi><mi>V</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div><p id="fs-id1170902134134">Với điện trở, sụt áp qua điện trở tiêu tán dạng nhiệt. Định luật Ohm phát biểu điện áp qua điện trở bằng dòng điện nhân điện trở, V=IRV=IR. Do đó công suất điện trở tiêu tán là</p>
+<div id="fs-id1170902437618"><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi><mo>=</mo><mi>I</mi><mrow><mo>(</mo><mrow><mi>I</mi><mi>R</mi></mrow><mo>)</mo></mrow><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><mspace/><mtext>or</mtext><mspace/><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi><mo>=</mo><mrow><mo>(</mo><mrow><mfrac><mi>V</mi><mi>R</mi></mfrac></mrow><mo>)</mo></mrow><mi>V</mi><mo>=</mo><mfrac><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi><mo>=</mo><mi>I</mi><mrow><mo>(</mo><mrow><mi>I</mi><mi>R</mi></mrow><mo>)</mo></mrow><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><mspace/><mtext>or</mtext><mspace/><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi><mo>=</mo><mrow><mo>(</mo><mrow><mfrac><mi>V</mi><mi>R</mi></mfrac></mrow><mo>)</mo></mrow><mi>V</mi><mo>=</mo><mfrac><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170902264590">Nếu điện trở nối với pin, công suất tiêu tán dạng năng lượng bức xạ bởi dây và điện trở bằng P=IV=I2R=V2RP=IV=I2R=V2R. Công suất pin cung cấp bằng dòng điện nhân điện áp, P=IVP=IV.</p>
+<div id="fs-id1170903905040"><header><h3>Công suất điện</h3></header><section>
+<div>
+<p id="fs-id1170903806059">Công suất điện bất kỳ thiết bị nào nhận hoặc mất có dạng</p>
+<div id="fs-id1170903888872"><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.12</span>
+</div>
+</div>
+<p id="fs-id1170902347467">Công suất điện trở tiêu tán có dạng</p>
+<div id="fs-id1170904156987"><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><mfrac><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><mfrac><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>9.13</span>
+</div>
+</div>
+</div></section></div>
+<p id="fs-id1170904146177">Hiểu biết khác nhau có thể thu từ ba biểu thức khác nhau công suất điện. Ví dụ, P=V2/RP=V2/R hàm ý điện trở nối với nguồn điện áp cho trước càng thấp, công suất cung cấp càng lớn. Hơn nữa, vì điện áp bình phương trong P=V2/RP=V2/R, ảnh hưởng đặt điện áp cao hơn có lẽ lớn hơn mong đợi. Do đó, khi điện áp gấp đôi cho bóng 25-W, công suất của nó gần gấp bốn khoảng 100 W, làm cháy nó. Nếu điện trở bóng vẫn không đổi, công suất của nó sẽ đúng 100 W, nhưng ở nhiệt độ cao hơn, điện trở của nó cũng cao hơn.</p>
+<div id="fs-id1170902335576"><header><h3>Ví dụ 9.9</h3></header><section>
+<div>
+<p id="fs-id1170903742181"/><h4>Tính công suất trong thiết bị điện</h4>
+A DC winch motor is rated at 20.00 A with a voltage of 115 V. When the motor is running at its maximum power, it can lift an object with a weight of 4900.00 N a distance of 10.00 m, in 30.00 s, at a constant speed. (a) What is the power consumed by the motor? (b) What is the power used in lifting the object? Ignore air resistance. (c) Assuming that the difference in the power consumed by the motor and the power used lifting the object are dissipated as heat by the resistance of the motor, estimate the resistance of the motor?
+<p id="fs-id1170903991064"/><h4>Chiến lược</h4>(a) The power consumed by the motor can be found using <span><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi></mrow></annotation-xml></semantics></math></span>. (b) The power used in lifting the object at a constant speed can be found using <span><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><mi>F</mi><mi>v</mi></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><mi>F</mi><mi>v</mi></mrow></annotation-xml></semantics></math></span>, where the speed is the distance divided by the time. The upward force supplied by the motor is equal to the weight of the object because the acceleration is zero. (c) The resistance of the motor can be found using <span><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow></annotation-xml></semantics></math></span>.<p id="fs-id1170904096461"/><h4>Lời giải</h4>
+<ol id="fs-id1172101752705">
+<li>Công suất động cơ tiêu thụ bằng P=IVP=IV và dòng điện cho 20.00 A và điện áp 115.00 V: P=IV=(20.00A)115.00V=2300.00W.P=IV=(20.00A)115.00V=2300.00W.</li>
+<li>Công suất dùng nâng vật bằng P=FvP=Fv trong đó lực bằng trọng lượng vật (4900 N) và độ lớn vận tốc là v=10.00m30.00s=0.33msv=10.00m30.00s=0.33ms, P=Fv=(4900N)0.33m/s=1633.33W.P=Fv=(4900N)0.33m/s=1633.33W.</li>
+<li>Hiệu công suất bằng 2300.00W−1633.33W=666.67W2300.00W−1633.33W=666.67W và điện trở có thể tìm dùng P=I2RP=I2R: R=PI2=666.67W(20.00A)2=1.67Ω.R=PI2=666.67W(20.00A)2=1.67Ω.</li>
+</ol>
+<p id="fs-id1170903934346"/><h4>Ý nghĩa</h4>The resistance of the motor is quite small. The resistance of the motor is due to many windings of copper wire. The power dissipated by the motor can be significant since the thermal power dissipated by the motor would be quite large due to this small resistance; however, due to back emf, the current drawn by the motor is very small.</div></section></div>
+<div id="fs-id1170903895539"><header><h3>Kiểm tra mức hiểu 9.9</h3></header><section>
+<div>
+<div id="fs-id1170902380718"><header/><section>
+<div id="fs-id1170904037219"><div>
+<p id="fs-id1170903885840">Động cơ điện có hiệu suất khá cao. Động cơ 100-hp có thể có hiệu suất 90% và động cơ 1-hp có thể có hiệu suất 80%. Tại sao quan trọng dùng động cơ hiệu năng cao?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1170902291100">Cầu chì (Hình 9.25) là thiết bị bảo vệ mạch khỏi dòng quá cao. Cầu chì về cơ bản là đoạn dây ngắn giữa hai tiếp điểm. Như chúng ta đã thấy, khi dòng điện chạy qua vật dẫn, động năng hạt tải điện tích chuyển thành năng lượng nhiệt trong vật dẫn. Đoạn dây trong cầu chì chịu căng và có điểm nóng chảy thấp. Dây được thiết kế nóng lên và đứt ở dòng định mức. Cầu chì bị phá hủy và phải thay, nhưng nó bảo vệ phần còn lại mạch. Cầu chì tác động nhanh, nhưng có độ trễ thời gian nhỏ trong khi dây nóng lên và đứt.</p>
+<div id="CNX_UPhysics_26_5_BlownFuse"><figure>
+<span id="fs-id1170902109144">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4f9445a09e88f51b97c0419b1d0b80a91f9c2190" alt="Hình là ảnh cầu chì cháy dây đứt bên trong." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.25 Cầu chì gồm đoạn dây giữa hai tiếp điểm. Khi dòng điện đi qua dây lớn hơn dòng định mức, dây nóng chảy, ngắt kết nối. Hình là cầu chì “cháy” nơi dây đứt bảo vệ mạch (ghi công: sửa đổi từ tác phẩm của “Shardayyy”/Flickr).</figcaption></figure></div>
+<p id="fs-id1170902166259">Cầu dao cũng định mức dòng tối đa, và mở để bảo vệ mạch, nhưng có thể đặt lại. Cầu dao phản ứng nhanh hơn nhiều. Vận hành cầu dao không trong phạm vi chương này và sẽ bàn chương sau. Phương pháp khác bảo vệ thiết bị và người là thiết bị ngắt mạch lỗi đất (GFCI), phổ biến trong phòng tắm và bếp. Ổ cắm GFCI đáp ứng rất nhanh thay đổi dòng điện. Các ổ cắm này mở khi có thay đổi từ trường do vật dẫn mang dòng tạo, cũng ngoài phạm vi chương này và bao quát chương sau.</p>
+</section>
+
+<section id="fs-id1170902556068"><h3>Chi phí điện</h3>
+<p id="fs-id1170902297284">Bạn càng dùng nhiều thiết bị điện và chúng càng để bật lâu, hóa đơn điện càng cao. Sự thật quen thuộc này dựa quan hệ giữa năng lượng và công suất. Bạn trả cho năng lượng dùng. Vì P=dEdtP=dEdt, chúng ta thấy</p>
+<div id="fs-id1170902299692"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mstyle><mrow><mo>∫</mo><mrow><mi>P</mi><mi>d</mi><mi>t</mi></mrow></mrow></mstyle></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mstyle><mrow><mo>∫</mo><mrow><mi>P</mi><mi>d</mi><mi>t</mi></mrow></mrow></mstyle></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1170903878451">là năng lượng thiết bị dùng công suất P trong khoảng thời gian t sử dụng. Nếu công suất cung cấp tốc độ không đổi, năng lượng có thể tìm E=PtE=Pt. Ví dụ, càng nhiều bóng đèn cháy, P dùng càng lớn; chúng càng bật lâu, t càng lớn.</p><p id="fs-id1170904095862">Đơn vị năng lượng trên hóa đơn điện là kilowatt-giờ (kW·h)(kW·h), phù hợp quan hệ E=PtE=Pt. Dễ ước lượng chi phí vận hành thiết bị điện nếu bạn có ý niệm tốc độ tiêu thụ công suất watt hoặc kilowatt, thời gian chúng bật giờ, và chi phí mỗi kilowatt-giờ cho tiện ích điện. Kilowatt-giờ, như mọi đơn vị năng lượng chuyên biệt khác chẳng hạn calo thực phẩm, có thể chuyển thành joule. Bạn có thể chứng minh 1kW·h=3.6×106J1kW·h=3.6×106J.</p>
+<p id="fs-id1170903877818">Năng lượng điện (E) dùng có thể giảm bằng giảm thời gian sử dụng hoặc giảm tiêu thụ công suất thiết bị đó. Điều này không chỉ giảm chi phí mà còn dẫn đến giảm tác động môi trường. Cải tiến chiếu sáng là một trong cách nhanh nhất giảm năng lượng điện dùng trong nhà hoặc doanh nghiệp. Khoảng 20% sử dụng năng lượng nhà đi vào chiếu sáng, và con số cơ sở thương mại gần 40%. Đèn huỳnh quang khoảng bốn lần hiệu quả hơn đèn sợi đốt — đúng cả ống dài và đèn huỳnh quang compact (CFL). (Xem Hình 9.23(b).) Do đó, bóng sợi đốt 60-W có thể thay CFL 15-W, có cùng độ sáng và màu. CFL có ống cong trong quả cầu hoặc ống dạng xoắn, mọi nối đế vặn tiêu chuẩn vừa ổ đèn sợi đốt tiêu chuẩn. (Vấn đề gốc màu, nhấp nháy, hình dạng và đầu tư ban đầu cao CFL đã giải quyết những năm gần đây.)</p>
+<p id="fs-id1170902348131">Truyền nhiệt từ CFL này ít hơn, và chúng kéo dài tới 10 lần lâu hơn bóng sợi đốt. Ý nghĩa đầu tư bóng như vậy giải quyết ví dụ sau. LED trắng mới (cụm LED nhỏ) còn hiệu quả hơn (gấp đôi CFL) và kéo dài năm lần lâu hơn CFL.</p>
+<div id="fs-id1170902163361"><header><h3>Ví dụ 9.10</h3></header><section>
+<div>
+<p id="fs-id1170902267536"/><h4>Tính hiệu quả chi phí LED</h4>
+The typical replacement for a 100-W incandescent bulb is a 20-W LED. The 20-W LED can provide the same amount of light output as the 100-W incandescent light bulb. What is the cost savings for using the LED in place of the incandescent bulb for one year, assuming $0.10 per kilowatt-hour is the average energy rate charged by the power company? Assume that the bulb is turned on for three hours a day.
+<p id="fs-id1170904037465"/><h4>Chiến lược</h4>
+(a) Calculate the energy used during the year for each bulb, using <span><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mi>P</mi><mi>t</mi></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mi>P</mi><mi>t</mi></mrow></annotation-xml></semantics></math></span>.
+<p id="fs-id1172101770360">(b) Nhân năng lượng với chi phí.</p>
+<p id="fs-id1170902301866"/><h4>Lời giải</h4>
+<ol id="fs-id1172099418089">
+<li>Tính công suất mỗi bóng. EIncandescent=Pt=100W(1kW1000W)(3hday)(365days)=109.5kW·hELED=Pt=20W(1kW1000W)(3hday)(365days)=21.90kW·h.EIncandescent=Pt=100W(1kW1000W)(3hday)(365days)=109.5kW·hELED=Pt=20W(1kW1000W)(3hday)(365days)=21.90kW·h.</li>
+<li>Tính chi phí mỗi loại. costIncandescent=109.5kW-h($0.10kW·h)=$10.95costLED=21.90kW-h($0.10kW·h)=$2.19.costIncandescent=109.5kW-h($0.10kW·h)=$10.95costLED=21.90kW-h($0.10kW·h)=$2.19.</li>
+</ol>
+<p id="fs-id1170902434640"/><h4>Ý nghĩa</h4>
+An LED uses 80% less energy than the incandescent bulb, saving $8.76 over the incandescent bulb for one year. The LED can cost $20.00 and the 100-W incandescent bulb can cost $0.75, which should be calculated into the computation. A typical lifespan of an incandescent bulb is 1200 hours and is 50,000 hours for the LED. The incandescent bulb would last 1.08 years at 3 hours a day and the LED would last 45.66 years. The initial cost of the LED is high, but the cost to the home owner will be $0.69 for the incandescent bulbs versus $0.44 for the LEDs per year. (Note that the LEDs are coming down in price.) The cost savings per year is approximately $8.50, and that is just for one bulb.
+</div></section></div>
+<div id="fs-id1170904170303"><header><h3>Kiểm tra mức hiểu 9.10</h3></header><section>
+<div>
+<div id="fs-id1170902118377"><header/><section>
+<div id="fs-id1170902095011"><div>
+<p id="fs-id1170903818572">Hiệu suất các bóng đèn khác nhau có phải cân nhắc duy nhất khi so sánh các bóng đèn khác nhau không?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1170902191239">Đổi bóng đèn từ bóng sợi đốt sang CFL hoặc LED là cách đơn giản giảm tiêu thụ năng lượng nhà và địa điểm thương mại. Bóng CFL vận hành cơ chế rất khác đèn sợi đốt. Cơ chế phức tạp và ngoài phạm vi chương này, nhưng đây là mô tả rất chung cơ chế. Bóng CFL chứa argon và hơi thủy ngân trong ống dạng xoắn. Bóng CFL dùng “ballast” tăng điện áp bóng CFL dùng. Ballast tạo dòng điện, đi qua hỗn hợp khí và kích thích phân tử khí. Phân tử khí kích thích tạo ánh sáng tử ngoại (UV), đến lượt kích thích lớp phủ huỳnh quang mặt trong ống. Lớp phủ này huỳnh quang phổ nhìn thấy, phát ánh sáng nhìn thấy. Ống huỳnh quang truyền thống và bóng CFL có độ trễ thời gian ngắn tới vài giây trong khi hỗn hợp đang “ấm lên” và phân tử đạt trạng thái kích thích. Nên lưu ý các bóng này chứa thủy ngân, độc, nhưng nếu bóng vỡ, thủy ngân không bao giờ giải phóng. Ngay cả bóng vỡ, thủy ngân có xu hướng ở lại lớp phủ huỳnh quang. Lượng cũng khá nhỏ và lợi thế tiết kiệm năng lượng có thể vượt bất lợi dùng thủy ngân.</p>
+<p id="fs-id1170903794626">Bóng đèn CFL đang được thay LED, trong đó LED là “diode phát sáng”. Diode đã bàn ngắn thiết bị không ohmic, làm vật liệu bán dẫn, về cơ bản cho phép dòng điện một chiều. LED là loại diode đặc biệt làm vật liệu bán dẫn thấm tạp chất tổ hợp và nồng độ cho phép năng lượng thêm từ chuyển động electron trong kích thích điện chuyển thành ánh sáng nhìn thấy. Thiết bị bán dẫn sẽ giải thích chi tiết hơn Vật lý vật chất ngưng tụ.</p>
+<p id="fs-id1170902186640">LED thương mại nhanh chóng trở thành tiêu chuẩn chiếu sáng thương mại và dân cư, thay bóng sợi đốt và CFL. Chúng thiết kế phổ nhìn thấy và cấu tạo gallium pha tạp nguyên tử arsenic và phosphorous. Màu LED phát phụ thuộc vật liệu dùng chất bán dẫn và dòng điện. Những năm đầu phát triển LED, LED nhỏ trên bảng mạch đỏ, xanh lá và vàng, nhưng LED nay có thể lập trình tạo hàng triệu màu ánh sáng cũng như nhiều sắc thái ánh sáng trắng khác nhau.</p>
+</section>
+
+<section id="fs-id1170904057694"><h3>So sánh bóng đèn sợi đốt, bóng đèn CFL và LED</h3><p id="fs-id1170904031249">Tiết kiệm năng lượng có thể đáng kể khi thay bóng đèn sợi đốt hoặc bóng đèn CFL bằng LED. Bóng đèn định mức lượng công suất bóng tiêu thụ, và lượng đầu ra ánh sáng đo lumen. Lumen (lm) là đơn vị dẫn xuất SI quang thông và là thước đo tổng lượng ánh sáng nhìn thấy nguồn phát. Bóng đèn sợi đốt 60-W có thể thay bóng CFL 13- đến 15-W hoặc LED 6- đến 8-W, cả ba có đầu ra ánh sáng xấp xỉ 800 lm. Bảng đầu ra ánh sáng một số bóng đèn thường dùng xuất hiện Bảng 9.2.</p>
+<p id="fs-id1170902446623">Tuổi thọ ba loại bóng khác đáng kể. LED có tuổi thọ 50,000 giờ, trong khi CFL có tuổi thọ 8000 giờ và sợi đốt chỉ 1200 giờ. LED bền nhất, dễ chịu xử lý thô chẳng hạn rung và va. Bóng đèn sợi đốt ít dung thứ cùng xử lý vì dây tóc và thủy tinh dễ vỡ. Bóng CFL cũng ít bền hơn LED vì cấu tạo thủy tinh. Lượng nhiệt phát là 3.4 btu/h LED 8-W, 85 btu/h bóng sợi đốt 60-W, và 30 btu/h bóng CFL. Như đã đề cập trước, nhược điểm chính bóng CFL là chứa thủy ngân, độc tố thần kinh, và phải thải bỏ chất thải nguy hại. Từ dữ liệu này, dễ hiểu tại sao LED nhanh chóng trở thành tiêu chuẩn chiếu sáng.</p>
+<div id="fs-id1170904037425"><table><thead>
+<tr>
+<th>Đầu ra ánh sáng(lumen)</th>
+<th>LED(watt)</th>
+<th>Bóng đèn sợi đốt(watt)</th>
+<th>Bóng đèn CFL(watt)</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>450</td>
+<td>4−5</td>
+<td>40</td>
+<td>9−13</td>
+</tr>
+<tr>
+<td>800</td>
+<td>6−8</td>
+<td>60</td>
+<td>13−15</td>
+</tr>
+<tr>
+<td>1100</td>
+<td>9−13</td>
+<td>75</td>
+<td>18−25</td>
+</tr>
+<tr>
+<td>1600</td>
+<td>16−20</td>
+<td>100</td>
+<td>23−30</td>
+</tr>
+<tr>
+<td>2600</td>
+<td>25−28</td>
+<td>150</td>
+<td>30−55</td>
+</tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>9.2</span>
+  <span> </span>
+<span>Light Output of LEDs, Incandescent, and CFL Light Bulbs</span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+<section id="fs-id1170902305816"><h3>Tóm tắt quan hệ</h3>
+<p id="fs-id1170904052041">Trong chương này, chúng ta đã bàn quan hệ giữa điện áp, dòng điện, điện trở và công suất. Hình 9.26 cho thấy tóm tắt quan hệ giữa các đại lượng đo được này thiết bị ohmic. (Nhớ thiết bị ohmic tuân theo định luật Ohm V=IRV=IR.) Ví dụ, nếu bạn cần tính công suất, dùng phần hồng, cho thấy P=VIP=VI, P=V2RP=V2R, và P=I2RP=I2R.</p>
+<div id="CNX_UPhysics_26_05_EqCircle"><figure><span id="fs-id1170902235145">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bf6d8bed916c8ba381b58f6bcc09e0d319e32964" alt="Hình cho thấy vòng tròn chứng minh quan hệ công suất Watt, dòng điện Ampere, điện áp Volt và điện trở Ohm. Dòng điện biểu diễn điện áp chia điện trở, công suất chia điện áp và căn bậc hai công suất chia điện trở. Điện trở biểu diễn điện áp bình phương chia công suất, điện áp chia dòng điện và công suất chia dòng điện bình phương. Điện áp biểu diễn công suất chia dòng điện, căn bậc hai tích công suất và điện trở, tích dòng điện và điện trở. Công suất biểu diễn tích dòng điện bình phương và điện trở, điện áp chia điện trở bình phương và tích điện áp và dòng điện." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.26 Vòng tròn này cho thấy tóm tắt phương trình quan hệ giữa công suất, dòng điện, điện áp và điện trở.</figcaption></figure></div><p id="fs-id1170902131469">Phương trình bạn dùng phụ thuộc giá trị bạn cho, hoặc bạn đo. Ví dụ nếu bạn cho dòng điện và điện trở, dùng P=I2RP=I2R. Mặc dù mọi tổ hợp có thể trông áp đảo, đừng quên chúng đều tổ hợp chỉ hai phương trình, định luật Ohm (V=IR)(V=IR) và công suất (P=IV)(P=IV).</p>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_f15da70e-6a52-4835-b999-7833596fef81"><h2 id="page_f15da70e-6a52-4835-b999-7833596fef81_titlecreatedbycookbook">9.6 Chất siêu dẫn</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Mô tả hiện tượng siêu dẫn</li>
+<li>Liệt kê ứng dụng siêu dẫn</li>
+</ul></section></div>
+
+<p id="fs-id1170902868337">Chạm nguồn điện máy tính xách tay hoặc thiết bị khác. Nó có lẽ cảm thấy hơi ấm. Nhiệt đó là sản phẩm phụ không mong muốn quá trình chuyển điện gia dụng thành dòng điện thiết bị bạn có thể dùng. Mặc dù điện năng khá hiệu quả, tổn thất khác liên quan nó. Như bàn mục công suất và năng lượng, truyền điện năng tạo tổn thất đường dây I2RI2R. Tổn thất đường dây này tồn tại dù công suất tạo nhà máy điện thông thường (dùng than, dầu hoặc khí), nhà máy hạt nhân, nhà máy mặt trời, nhà máy thủy điện hoặc trang trại gió. Tổn thất này có thể giảm, nhưng không loại bỏ, bằng truyền dùng điện áp cao hơn. Sẽ tuyệt vời nếu tổn thất đường dây này có thể loại bỏ, nhưng điều đó đòi hỏi đường dây truyền tải điện trở bằng không. Trong thế giới quan tâm toàn cầu không lãng phí năng lượng, giảm hoặc loại bỏ năng lượng nhiệt không mong muốn này sẽ là thành tựu đáng kể. Điều này có thể không?</p>
+
+<section id="fs-id1170902917469"><h3>Điện trở thủy ngân</h3>
+<p id="fs-id1170903048833">Năm 1911, Heike Kamerlingh Onnes Đại học Leiden, nhà vật lý Hà Lan, đang xem phụ thuộc nhiệt độ điện trở nguyên tố thủy ngân. Ông làm lạnh mẫu thủy ngân và nhận thấy hành vi quen thuộc phụ thuộc tuyến tính điện trở nhiệt độ; nhiệt độ giảm, điện trở giảm. Kamerlingh Onnes tiếp tục làm lạnh mẫu thủy ngân, dùng heli lỏng. Khi nhiệt độ tiến gần 4.2K(−269.2°C)4.2K(−269.2°C), điện trở đột ngột về không (Hình 9.27). Nhiệt độ này gọi nhiệt độ tới hạn TcTc thủy ngân. Mẫu thủy ngân vào pha điện trở hoàn toàn không. Hiện tượng này gọi siêu dẫn. (Lưu ý: Nếu bạn nối dây ohmmeter ba chữ số qua vật dẫn, số đọc thường hiện 0.00Ω0.00Ω. Điện trở vật dẫn thực tế không không, nó nhỏ hơn 0.01Ω0.01Ω.) Có phương pháp khác nhau đo điện trở rất nhỏ, chẳng hạn phương pháp bốn điểm, nhưng ohmmeter không phương pháp chấp nhận được dùng kiểm tra điện trở siêu dẫn.</p>
+<div id="CNX_UPhysics_26_06_Resistance"><figure>
+<span id="fs-id1170901914385">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/36057c72285948bd9e236565f326be24c78e563a" alt="Hình cho thấy điện trở Ohm vẽ so dòng điện Kelvin. Điện trở không đến 4.2 K. Nhiệt độ đó nó tăng mạnh sau đó tiếp tục tăng chậm và tuyến tính nhiệt độ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.27 Điện trở mẫu thủy ngân không nhiệt độ rất thấp — nó chất siêu dẫn tới nhiệt độ khoảng 4.2 K. Trên nhiệt độ tới hạn đó, điện trở nhảy đột ngột rồi tăng gần tuyến tính nhiệt độ.</figcaption></figure></div>
+</section>
+
+<section id="fs-id1170902633972"><h3>Vật liệu siêu dẫn khác</h3>
+<p id="fs-id1170901493637">Khi nghiên cứu tiếp tục, vài vật liệu khác tìm thấy vào pha siêu dẫn, nhiệt độ đạt gần không tuyệt đối. Năm 1941, hợp kim niobium-nitride tìm thấy có thể trở siêu dẫn Tc=16K(−257°C)Tc=16K(−257°C) và năm 1953, vanadium-silicon tìm thấy trở siêu dẫn Tc=17.5K(−255.7°C).Tc=17.5K(−255.7°C). Nhiệt độ chuyển siêu dẫn từ từ bò cao hơn. Lạ, nhiều vật liệu làm vật dẫn tốt, chẳng hạn đồng, bạc và vàng, không biểu hiện siêu dẫn. Tưởng tượng tiết kiệm năng lượng nếu đường dây truyền tải trạm phát điện có thể làm siêu dẫn nhiệt độ gần nhiệt độ phòng! Điện trở không ohm nghĩa không tổn thất I2RI2R và thúc đẩy lớn giảm tiêu thụ năng lượng. Vấn đề Tc=17.5KTc=17.5K vẫn rất lạnh và khoảng nhiệt độ heli lỏng. Nhiệt độ này, không hiệu quả chi phí truyền năng lượng điện yêu cầu làm lạnh.</p>
+<p id="fs-id1170901863071">Bước nhảy lớn thấy năm 1986, đội nghiên cứu, dẫn dắt Dr. Ching Wu Chu Đại học Houston, chế tạo hợp chất gốm giòn nhiệt độ chuyển Tc=92K(−181°C)Tc=92K(−181°C). Vật liệu gốm, gồm yttrium barium copper oxide (YBCO), chất cách điện nhiệt độ phòng. Mặc dù nhiệt độ này vẫn khá lạnh, gần điểm sôi nitơ lỏng, chất lỏng thường dùng làm lạnh. Bạn có thể nhận thấy xe tải lạnh chạy đường cao tốc ghi “Liquid Nitrogen Cooled.”</p>
+<p id="fs-id1170902880514">Gốm YBCO vật liệu có thể hữu ích truyền năng lượng điện tiết kiệm chi phí giảm tổn thất I2RI2R lớn hơn chi phí làm lạnh cáp siêu dẫn, làm khả thi tài chính. Có và đang có nhiều vấn đề kỹ thuật vượt qua. Ví dụ, khác cáp điện truyền thống, linh hoạt và độ bền kéo khá, gốm giòn và sẽ vỡ thay vì giãn áp lực. Quá trình khá đơn giản cáp truyền thống, chẳng hạn tạo kết nối, trở khó làm gốm. Vấn đề khó và phức tạp, nhà khoa học vật liệu và kỹ sư đưa giải pháp đổi mới.</p>
+<p id="fs-id1170901588048">Hệ quả thú vị điện trở về không là một khi dòng điện thiết lập chất siêu dẫn, nó tồn tại không nguồn điện áp đặt. Vòng dòng chất siêu dẫn đã thiết lập và vòng dòng quan sát tồn tại nhiều năm không suy giảm.</p>
+<p id="fs-id1170901636063">Điện trở không không hiện tượng thú vị duy nhất xảy vật liệu đạt nhiệt độ chuyển. Hiệu ứng thứ hai loại trừ từ trường. Đây gọi hiệu ứng Meissner (Hình 9.28). Nam châm vĩnh cửu nhẹ đặt trên mẫu siêu dẫn sẽ lơ lửng vị trí ổn định trên chất siêu dẫn. Tàu tốc độ cao phát triển lơ lửng nam châm siêu dẫn mạnh, loại bỏ ma sát thường trải tàu và đường ray. Nhật Bản, tuyến thử Yamanashi Maglev mở 3 tháng 4, 1997. Tháng 4 2015, phương tiện thử MLX01 đạt tốc độ 374 mph (603 km/h).</p>
+<div id="CNX_UPhysics_26_06_Meissner"><figure><span id="fs-id1170901539524">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/263d55f43ff6e36de8ac2fe743c6ec6b3d28a39d" alt="Hình cho thấy ảnh nam châm nhỏ hình khối lơ lửng bề mặt chất siêu dẫn." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.28 Nam châm nhỏ, mạnh lơ lửng trên chất siêu dẫn làm lạnh nhiệt độ nitơ lỏng. Nam châm lơ lửng chất siêu dẫn loại trừ từ trường. (ghi công: Joseph J. Trout)</figcaption></figure></div><p id="fs-id1170901800920">Bảng 9.3 cho thấy danh sách chọn nguyên tố, hợp chất và chất siêu dẫn nhiệt độ cao, cùng nhiệt độ tới hạn chúng trở siêu dẫn. Mỗi phần sắp xếp nhiệt độ tới hạn cao nhất đến thấp nhất. Cũng liệt kê từ trường tới hạn số vật liệu. Đây cường độ từ trường phá hủy siêu dẫn. Cuối cùng, loại chất siêu dẫn liệt kê.</p>
+<p id="fs-id1170903020342">Có hai loại chất siêu dẫn. Có 30 kim loại thuần biểu hiện điện trở suất không dưới nhiệt độ tới hạn và biểu hiện hiệu ứng Meissner, tính chất loại trừ từ trường bên trong chất siêu dẫn chất siêu dẫn nhiệt độ dưới nhiệt độ tới hạn. Kim loại này gọi chất siêu dẫn Loại I. Siêu dẫn chỉ tồn tại dưới nhiệt độ tới hạn và dưới cường độ từ trường tới hạn. Chất siêu dẫn Loại I mô tả tốt lý thuyết BCS (mô tả sau). Chất siêu dẫn Loại I ứng dụng thực tế hạn chế cường độ từ trường tới hạn cần phá hủy siêu dẫn khá thấp.</p>
+<p id="fs-id1170901756965">Chất siêu dẫn Loại II tìm thấy có từ trường tới hạn cao hơn nhiều và do đó mang mật độ dòng cao hơn nhiều vẫn trạng thái siêu dẫn. Tập hợp gốm khác nhau chứa barium-copper-oxide có nhiệt độ tới hạn cao hơn nhiều chuyển trạng thái siêu dẫn. Vật liệu siêu dẫn thuộc phân loại phụ chất siêu dẫn Loại II thường phân loại chất siêu dẫn nhiệt độ cao.</p>
+</section>
+
+<section id="fs-id1170901769865"><h3>Giới thiệu lý thuyết BCS</h3>
+<p id="fs-id1170901584541">Chất siêu dẫn Loại I, cùng số chất siêu dẫn Loại II có thể mô hình hóa dùng lý thuyết BCS, John Bardeen, Leon Cooper và Robert Schrieffer đề xuất. Mặc dù lý thuyết ngoài phạm vi chương này, tóm tắt ngắn lý thuyết cung cấp đây. (Chi tiết hơn cung cấp Vật lý vật chất ngưng tụ.) Lý thuyết xét cặp electron và chúng liên kết tương tác rung mạng. Qua tương tác mạng tinh thể, electron gần mức năng lượng Fermi cảm lực hút nhỏ và tạo cặp (cặp Cooper), và liên kết gọi tương tác phonon. Electron đơn fermion, hạt tuân theo nguyên lý loại trừ Pauli. Nguyên lý loại trừ Pauli cơ học lượng tử phát biểu hai fermion giống hệt (hạt spin bán nguyên) không thể chiếm cùng trạng thái lượng tử đồng thời. Mỗi electron có bốn số lượng tử (n,l,ml,ms)(n,l,ml,ms). Số lượng tử chính (n) mô tả năng lượng electron, số lượng tử mômen động lượng quỹ đạo (l) chỉ khoảng cách có khả năng nhất hạt nhân, số lượng tử từ (ml)(ml) mô tả mức năng lượng lớp phụ, và số lượng tử spin electron (ms)(ms) mô tả định hướng spin electron, lên hoặc xuống. Vật liệu vào trạng thái siêu dẫn, cặp electron hành xử giống boson hơn, có thể ngưng tụ cùng mức năng lượng và không cần tuân theo nguyên lý loại trừ Pauli. Cặp electron có năng lượng thấp hơn chút và để khe năng lượng trên chúng cỡ 0.001 eV. Khe năng lượng này ức chế tương tác va chạm dẫn điện trở suất thông thường. Vật liệu dưới nhiệt độ tới hạn, năng lượng nhiệt nhỏ hơn khe dải và vật liệu biểu hiện điện trở suất không.</p>
+<div id="fs-id1170903044999"><table><thead>
+<tr>
+<th>Vật liệu</th>
+<th>Ký hiệu hoặc công thức</th>
+<th>Nhiệt độ tới hạnTc (K)</th>
+<th>Từ trường tới hạnHc (T)</th>
+<th>Loại</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Nguyên tố</td>
+</tr>
+<tr>
+<td>Chì</td>
+<td>Pb</td>
+<td>7.19</td>
+<td>0.08</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Lanthanum</td>
+<td>La</td>
+<td>(αα) 4.90 − (ββ) 6.30</td>
+<td> </td>
+<td>I</td>
+</tr>
+<tr>
+<td>Tantalum</td>
+<td>Ta</td>
+<td>4.48</td>
+<td>0.09</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Thủy ngân</td>
+<td>Hg</td>
+<td>(αα) 4.15 − (ββ) 3.95</td>
+<td>0.04</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Thiếc</td>
+<td>Sn</td>
+<td>3.72</td>
+<td>0.03</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Indium</td>
+<td>In</td>
+<td>3.40</td>
+<td>0.03</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Thallium</td>
+<td>Tl</td>
+<td>2.39</td>
+<td>0.03</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Rhenium</td>
+<td>Re</td>
+<td>2.40</td>
+<td>0.03</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Thorium</td>
+<td>Th</td>
+<td>1.37</td>
+<td>0.013</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Protactinium</td>
+<td>Pa</td>
+<td>1.40</td>
+<td> </td>
+<td>I</td>
+</tr>
+<tr>
+<td>Nhôm</td>
+<td>Al</td>
+<td>1.20</td>
+<td>0.01</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Gallium</td>
+<td>Ga</td>
+<td>1.10</td>
+<td>0.005</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Kẽm</td>
+<td>Zn</td>
+<td>0.86</td>
+<td>0.014</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Titanium</td>
+<td>Ti</td>
+<td>0.39</td>
+<td>0.01</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Urani</td>
+<td>U</td>
+<td>(αα) 0.68 − (ββ) 1.80</td>
+<td> </td>
+<td>I</td>
+</tr>
+<tr>
+<td>Cadmium</td>
+<td>Cd</td>
+<td>11.4</td>
+<td>4.00</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Hợp chất</td>
+</tr>
+<tr>
+<td>Niobium-germanium</td>
+<td>Nb3Ge</td>
+<td>23.20</td>
+<td>37.00</td>
+<td>II</td>
+</tr>
+<tr>
+<td>Niobium-thiếc</td>
+<td>Nb3Sn</td>
+<td>18.30</td>
+<td>30.00</td>
+<td>II</td>
+</tr>
+<tr>
+<td>Niobium-nitrite</td>
+<td>NbN</td>
+<td>16.00</td>
+<td> </td>
+<td>II</td>
+</tr>
+<tr>
+<td>Niobium-titanium</td>
+<td>NbTi</td>
+<td>10.00</td>
+<td>15.00</td>
+<td>II</td>
+</tr>
+<tr>
+<td>Oxide nhiệt độ cao</td>
+</tr>
+<tr>
+<td> </td>
+<td>HgBa2CaCu2O8</td>
+<td>134.00</td>
+<td> </td>
+<td>II</td>
+</tr>
+<tr>
+<td> </td>
+<td>Tl2Ba2Ca2Cu3O10</td>
+<td>125.00</td>
+<td> </td>
+<td>II</td>
+</tr>
+<tr>
+<td> </td>
+<td>YBa2Cu3O7</td>
+<td>92.00</td>
+<td>120.00</td>
+<td>II</td>
+</tr>
+</tbody></table><div>
+  <span>Bảng </span>
+  <span>9.3</span>
+  <span> </span>
+<span>Superconductor Critical Temperatures</span>
+
+  <span> </span>
+</div>
+</div>
+</section>
+
+<section id="fs-id1170902900792"><h3>Ứng dụng chất siêu dẫn</h3>
+<p id="fs-id1170902775785">Chất siêu dẫn có thể dùng làm nam châm siêu dẫn. Nam châm này mạnh gấp 10 lần nam châm điện mạnh nhất. Nam châm này hiện dùng chụp cộng hưởng từ (MRI), tạo hình ảnh chất lượng cao bên trong cơ thể không bức xạ nguy hiểm.</p>
+<p id="fs-id1170901642486">Ứng dụng thú vị khác siêu dẫn SQUID (thiết bị giao thoa lượng tử siêu dẫn). SQUID từ kế rất nhạy dùng đo từ trường cực tinh tế. Vận hành SQUID dựa vòng siêu dẫn chứa mối nối Josephson. Mối nối Josephson kết quả dự đoán lý thuyết B. D. Josephson thực hiện bài báo xuất bản 1962. Bài báo, Josephson mô tả siêu dòng chảy hai miếng chất siêu dẫn ngăn lớp cách điện mỏng. Hiện tượng này nay gọi hiệu ứng Josephson. SQUID gồm vòng dòng siêu dẫn chứa hai mối nối Josephson, Hình 9.29. Vòng đặt từ trường thậm chí rất yếu, có hiệu ứng giao thoa phụ thuộc cường độ từ trường.</p>
+<div id="CNX_UPhysics_26_06_SQUID"><figure>
+<span id="fs-id1170901609787">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/aee8ab5293cb42e67eb8ba3d9ee340cb34c156f6" alt="Hình cho thấy sơ đồ SQUID. Dòng điện vào vòng và tách hai đường. Hai mối nối Josephson đặt phía đối diện vòng. Từ trường qua vòng vuông góc dòng điện chảy qua nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 9.29 SQUID (thiết bị giao thoa lượng tử siêu dẫn) dùng vòng dòng siêu dẫn và hai mối nối Josephson phát hiện từ trường thấp tới 10−14T10−14T (từ trường Trái Đất cỡ 0.3×10−5T0.3×10−5T).</figcaption></figure></div>
+<p id="fs-id1170902695779">Siêu dẫn hiện tượng hấp dẫn và hữu ích. Nhiệt độ tới hạn gần điểm sôi nitơ lỏng, siêu dẫn ứng dụng đặc biệt MRI, máy gia tốc hạt và tàu tốc độ cao. Chúng ta sẽ đạt trạng thái vật liệu vào pha siêu dẫn nhiệt độ gần nhiệt độ phòng không? Dường như còn xa, nhưng nhà khoa học 1911 hỏi chúng ta đạt nhiệt độ nitơ lỏng gốm không, họ có thể nghĩ không khả thi.</p>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<nav><p><a href="ch08.html">Chương trước</a> · <a href="index.html">Mọi chương</a> · <a href="ch10.html">Chương sau</a></p></nav></body></html>
