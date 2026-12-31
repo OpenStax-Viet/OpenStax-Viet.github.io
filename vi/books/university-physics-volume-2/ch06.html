@@ -1,0 +1,887 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Vật lý đại học — Tập 2 — Chương 6. Định luật Gauss</title><style>body{font-family:Georgia,serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.65;color:#111}img{max-width:100%;height:auto}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #999;padding:.35em .6em}figcaption{font-size:.92em;color:#333}h1{line-height:1.25}</style></head><body><h1>Vật lý đại học — Tập 2</h1><h2>Chương 6. Định luật Gauss</h2><p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1teLjUp0gtAKA9rdYwpoiag1aOhezMSw-" style="width:100%"></audio></p>
+<p>Nguồn: OpenStax, cấp phép CC BY-NC-SA 4.0. Bản đọc đầy đủ Chương 6, dịch tiếng Việt.</p>
+<div id="main-content" style="--content-text-scale:1"><div id="page_c5a91797-d81b-45da-99e3-37820077aa24"><div id="CNX_UPhysics_23_00_Waterfall"><figure>
+<span id="fs-id1172099746237">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f7b266e07b5ac4ff594082f8bdacee65867ae0a7" alt="Ảnh một thác nước." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.1 Chương này giới thiệu khái niệm thông lượng, liên quan một đại lượng vật lý và diện tích mà nó chảy qua. Mặc dù chúng ta giới thiệu khái niệm này với điện trường, khái niệm có thể được dùng cho nhiều đại lượng khác, như dòng chất lưu. (ghi công: sửa đổi từ tác phẩm của “Alessandro”/Flickr)</figcaption></figure></div>
+
+
+
+
+
+
+
+
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>6.1 Thông lượng điện</li>
+<li>6.2 Giải thích định luật Gauss</li>
+<li>6.3 Áp dụng định luật Gauss</li>
+<li>6.4 Vật dẫn trong cân bằng tĩnh điện</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_c5a91797-d81b-45da-99e3-37820077aa24_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1172099745770">Thông lượng là một khái niệm tổng quát và áp dụng rộng rãi trong vật lý. Tuy nhiên, trong chương này, chúng ta tập trung vào thông lượng của điện trường. Điều này cho phép chúng ta giới thiệu định luật Gauss, đặc biệt hữu ích để tìm điện trường của các phân bố điện tích thể hiện tính đối xứng không gian. Các chủ đề chính thảo luận ở đây là</p><ol id="fs-id1172099650242">
+<li>Thông lượng điện. Chúng ta định nghĩa thông lượng điện cho cả mặt mở và mặt kín.</li>
+<li>Định luật Gauss. Chúng ta suy ra định luật Gauss cho một phân bố điện tích tùy ý và xét vai trò của thông lượng điện trong định luật Gauss.</li>
+<li>Tính điện trường bằng định luật Gauss. Trọng tâm chính của chương này là giải thích cách dùng định luật Gauss để tìm điện trường của các phân bố điện tích đối xứng không gian. Chúng ta thảo luận tầm quan trọng của việc chọn một mặt Gauss và cung cấp các ví dụ liên quan đến ứng dụng của định luật Gauss.</li>
+<li>Điện trường trong vật dẫn. Định luật Gauss cung cấp hiểu biết hữu ích về sự vắng mặt của điện trường trong vật liệu dẫn điện.</li>
+</ol><p id="fs-id1172099674928">Cho đến nay, chúng ta đã thấy rằng trường tĩnh điện bắt đầu và kết thúc tại các điện tích điểm và trường của một điện tích điểm biến thiên tỉ lệ nghịch với bình phương khoảng cách từ điện tích đó. Các đặc điểm này của trường tĩnh điện dẫn đến một mối quan hệ toán học quan trọng được gọi là định luật Gauss. Định luật này được đặt tên để vinh danh nhà toán học và nhà khoa học người Đức phi thường Karl Friedrich Gauss (Hình 6.2). Định luật Gauss cho chúng ta một cách thanh lịch đơn giản để tìm điện trường, và, như bạn sẽ thấy, nó có thể dễ dùng hơn nhiều so với phương pháp tích phân mô tả trong chương trước. Tuy nhiên, có một điều kiện — định luật Gauss có một hạn chế ở chỗ, mặc dù luôn đúng, nó chỉ có thể được áp dụng dễ dàng cho các phân bố điện tích có tính đối xứng nhất định.</p><div id="CNX_UPhysics_23_00_Gauss"><figure>
+<span id="fs-id1172099681635">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/02bccfea1e09ca8ff3c88d037093b355118b12ea" alt="Ảnh Karl Friedrich Gauss." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.2 Karl Friedrich Gauss (1777–1855) là một nhà toán học huyền thoại của thế kỷ mười chín. Mặc dù những đóng góp chính của ông thuộc lĩnh vực toán học, ông cũng làm công việc quan trọng trong vật lý và thiên văn học.</figcaption></figure></div>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_ed1c7a4a-fbf2-449e-8402-9008dd427749"><h2 id="page_ed1c7a4a-fbf2-449e-8402-9008dd427749_titlecreatedbycookbook">6.1 Thông lượng điện</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Định nghĩa khái niệm thông lượng</li>
+<li>Mô tả thông lượng điện</li>
+<li>Tính thông lượng điện cho một tình huống cho trước</li></ul></section></div>
+
+<p id="fs-id1172098672300">Khái niệm thông lượng mô tả bao nhiêu của một thứ gì đó đi qua một diện tích cho trước. Hình thức hơn, nó là tích vô hướng của một trường vectơ (trong chương này, điện trường) với một diện tích. Bạn có thể hình dung thông lượng của một điện trường như một thước đo số đường sức điện đi qua một diện tích (Hình 6.3). Diện tích càng lớn, càng nhiều đường sức đi qua nó và do đó, thông lượng càng lớn; tương tự, điện trường càng mạnh (đại diện bởi mật độ đường lớn hơn), thông lượng càng lớn. Mặt khác, nếu diện tích được quay sao cho mặt phẳng thẳng hàng với các đường sức, không đường nào sẽ đi qua và sẽ không có thông lượng.</p>
+
+<div id="CNX_UPhysics_23_01_Flux"><figure>
+<span id="fs-id1172098270986">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4a4f0056703fc9befadde9abdb4b94df9c86dbf5" alt="Hình cho thấy một diện tích được tô bóng ở tâm. Một số mũi tên hướng sang phải được thể hiện phía sau, phía trước và đi qua diện tích được tô bóng. Chúng được ký hiệu điện trường." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.3 Thông lượng của một điện trường qua diện tích được tô bóng nắm bắt thông tin về “số” đường sức điện đi qua diện tích. Giá trị số của thông lượng điện phụ thuộc vào độ lớn của điện trường và diện tích, cũng như hướng tương đối của diện tích so với hướng của điện trường.</figcaption></figure></div>
+
+<p id="fs-id1172100990521">Một phép tương tự vĩ mô có thể giúp bạn tưởng tượng điều này là đặt một vòng hula trong một dòng sông chảy. Khi bạn thay đổi góc của vòng so với hướng của dòng chảy, nhiều hay ít dòng chảy sẽ đi qua vòng. Tương tự, lượng dòng chảy qua vòng phụ thuộc vào cường độ của dòng chảy và kích thước của vòng. Một lần nữa, thông lượng là một khái niệm tổng quát; chúng ta cũng có thể dùng nó để mô tả lượng ánh sáng mặt trời chiếu vào một tấm pin mặt trời hoặc lượng năng lượng một kính thiên văn nhận từ một ngôi sao xa, ví dụ.</p>
+
+<p id="fs-id1172100634655">Để định lượng ý tưởng này, Hình 6.4(a) cho thấy một mặt phẳng S1S1 có diện tích A1A1 vuông góc với điện trường đồng đều E→=Ey^.E→=Ey^. Nếu N đường sức đi qua S1S1, thì chúng ta biết từ định nghĩa đường sức điện (Điện tích và điện trường) rằng N/A1∝E,N/A1∝E, hoặc N∝EA1.N∝EA1.</p>
+
+<p id="fs-id1172098786731">Đại lượng EA1EA1 là thông lượng điện qua S1S1. Chúng ta đại diện thông lượng điện qua một mặt mở như S1S1 bằng ký hiệu ΦΦ. Thông lượng điện là một đại lượng vô hướng và có đơn vị SI là newton-mét vuông trên culông (N·m2/CN·m2/C). Lưu ý rằng N∝EA1N∝EA1 cũng có thể được viết là N∝ΦN∝Φ, chứng minh rằng thông lượng điện là một thước đo số đường sức cắt một mặt.</p>
+
+<div id="CNX_UPhysics_23_01_FluxCalc"><figure>
+<span id="fs-id1172098351973">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/de1ff0b2fcb9dda5a9b3cb5f8d539dfd831a074e" alt="Hình a cho thấy một diện tích hình chữ nhật được tô bóng trong mặt phẳng xz. Điều này được ký hiệu S1. Có ba mũi tên ký hiệu E đi qua S1. Chúng song song với trục y và hướng dọc theo trục y dương. Hình b, cũng có mặt phẳng S1 và các mũi tên E. Một mặt phẳng khác, ký hiệu S2 tạo một góc theta với mặt phẳng S1. Đường giao của chúng song song với trục x. Một mũi tên ký hiệu n mũ 2 tạo một góc theta với E." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.4 (a) Một mặt phẳng S1S1 có diện tích A1A1 vuông góc với điện trường Ej^Ej^. N đường sức cắt mặt S1S1. (b) Một mặt S2S2 có diện tích A2A2 mà hình chiếu của nó lên mặt phẳng xz là S1S1. Cùng một số đường sức cắt mỗi mặt.</figcaption></figure></div>
+
+<p id="fs-id1172100578005">Bây giờ hãy xét một mặt phẳng không vuông góc với trường. Chúng ta sẽ đại diện thông lượng điện như thế nào? Hình 6.4(b) cho thấy một mặt S2S2 có diện tích A2A2 nghiêng một góc θθ so với mặt phẳng xz và hình chiếu của nó trong mặt phẳng đó là S1S1 (diện tích A1A1). Các diện tích liên quan bởi A2cosθ=A1.A2cosθ=A1. Vì cùng một số đường sức cắt cả S1S1 và S2S2, thông lượng qua cả hai mặt phải như nhau. Do đó thông lượng qua S2S2 là Φ=EA1=EA2cosθ.Φ=EA1=EA2cosθ. Ký hiệu n^2n^2 là một vectơ đơn vị pháp tuyến với S2S2 (xem Hình 6.4(b)), chúng ta thu được</p>
+
+<div id="fs-id1172098756487"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mo>·</mo><msub><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mn>2</mn></msub><msub><mi>A</mi><mn>2</mn></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mo>·</mo><msub><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mn>2</mn></msub><msub><mi>A</mi><mn>2</mn></msub><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<div id="fs-id1172100668484"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1172098530404">Hãy xem video này để quan sát điều gì xảy ra với thông lượng khi diện tích thay đổi kích thước và góc, hoặc điện trường thay đổi cường độ.</p>
+</div></section></div>
+
+<section id="fs-id1172096056495"><h3>Vectơ diện tích</h3>
+<p id="fs-id1172098566784">Để thảo luận thông lượng của một trường vectơ, hữu ích khi giới thiệu một vectơ diện tích A→.A→. Điều này cho phép chúng ta viết phương trình cuối ở dạng gọn hơn. Độ lớn của vectơ diện tích nên là gì? Hướng của vectơ diện tích nên là gì? Ý nghĩa của cách bạn trả lời câu hỏi trước là gì?</p>
+<p id="fs-id1172098806547">Vectơ diện tích của một mặt phẳng có diện tích A có độ lớn và hướng sau:</p>
+<ul id="fs-id1172100618375">
+<li>Độ lớn bằng diện tích (A)</li>
+<li>Hướng dọc theo pháp tuyến của mặt (n^n^); tức là, vuông góc với mặt.</li>
+</ul>
+<p id="fs-id1172100562052">Vì pháp tuyến của một mặt phẳng có thể hướng theo bất kỳ hướng nào từ mặt, hướng của vectơ diện tích của một mặt mở cần được chọn, như thể hiện trong Hình 6.5.</p>
+<div id="CNX_UPhysics_23_01_AreaVector"><figure>
+<span id="fs-id1172098479591">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b9e06db6ea071f92a32176dc0f468192efc92bd1" alt="Hình cho thấy hai mặt phẳng ngang ký hiệu A. Mặt phẳng đầu tiên có hai mũi tên hướng lên từ mặt phẳng. Mũi tên dài hơn được ký hiệu vectơ A và mũi tên ngắn hơn được ký hiệu n mũ. Mặt phẳng thứ hai có cùng hai mũi tên hướng xuống từ mặt phẳng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.5 Hướng của vectơ diện tích của một mặt mở cần được chọn; nó có thể là một trong hai trường hợp hiển thị ở đây. Vectơ diện tích của một phần của một mặt kín được định nghĩa hướng từ bên trong không gian kín ra bên ngoài. Quy tắc này cho một hướng duy nhất.</figcaption></figure></div>
+<p id="fs-id1172098757208">Vì n^n^ là một pháp tuyến đơn vị với một mặt, nó có hai hướng có thể tại mọi điểm trên mặt đó (Hình 6.6(a)). Đối với một mặt mở, chúng ta có thể dùng bất kỳ hướng nào, miễn là chúng ta nhất quán trên toàn bộ mặt. Phần (c) của hình cho thấy một số trường hợp.</p>
+<div id="CNX_UPhysics_23_01_NormVec"><figure>
+<span id="fs-id1172098310629">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e27a37bd0a5349f9825876bea23fbf48d58e3835" alt="Hình a cho thấy một mặt hình chữ nhật cong. Hai mũi tên bắt nguồn từ một điểm tại tâm của nó và hướng theo hướng ngược nhau. Cả hai đều vuông góc với mặt. Chúng được ký hiệu n mũ 1 và n mũ 2. Hình b cho thấy một mặt 3 chiều có hình dạng phần nào giống một bóng đèn. Có năm mũi tên ký hiệu n mũ, bắt nguồn từ các điểm khác nhau trên mặt và hướng ra ngoài, vuông góc với mặt. Hình c cho thấy ba mặt hình chữ nhật ký hiệu S1, S2 và S3. Hai mũi tên ký hiệu n mũ vuông góc với S1 và hướng theo hướng ngược nhau. Ba mũi tên ký hiệu n mũ vuông góc với S2, một mũi tên hướng ngược với hai mũi tên còn lại. Có ba mũi tên vuông góc với S3. Mọi mũi tên hướng ra ngoài từ cùng một phía của mặt." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.6 (a) Hai vectơ pháp tuyến tiềm năng phát sinh tại mọi điểm trên một mặt. (b) Pháp tuyến hướng ra ngoài được dùng để tính thông lượng qua một mặt kín. (c) Chỉ S3S3 đã được cho một tập hợp nhất quán các vectơ pháp tuyến cho phép chúng ta định nghĩa thông lượng qua mặt.</figcaption></figure></div>
+<p id="fs-id1172098617689">Tuy nhiên, nếu một mặt là kín, thì mặt bao quanh một thể tích. Trong trường hợp đó, hướng của vectơ pháp tuyến tại bất kỳ điểm nào trên mặt hướng từ bên trong ra bên ngoài. Trên một mặt kín như mặt của Hình 6.6(b), n^n^ được chọn là pháp tuyến hướng ra ngoài tại mọi điểm, để nhất quán với quy ước dấu cho điện tích.</p>
+</section>
+
+<section id="fs-id1172098374145"><h3>Thông lượng điện</h3>
+<p id="fs-id1172100742195">Bây giờ chúng ta đã định nghĩa vectơ diện tích của một mặt, chúng ta có thể định nghĩa thông lượng điện của một điện trường đồng đều qua một diện tích phẳng là tích vô hướng của điện trường và vectơ diện tích, như định nghĩa trong Tích của các vectơ:</p>
+<div id="fs-id1172098629562"><header/><section>
+<div id="fs-id1172098279918"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover><mspace/><mo>(</mo><mtext>uniform</mtext><mspace/><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>,</mo><mspace/><mtext>flat surface</mtext><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover><mspace/><mo>(</mo><mtext>uniform</mtext><mspace/><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>,</mo><mspace/><mtext>flat surface</mtext><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.1</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1172098453991">Hình 6.7 cho thấy điện trường của một hệ bản song song nhiễm điện trái dấu và một hộp tưởng tượng giữa các bản. Điện trường giữa các bản đồng đều và hướng từ bản dương về phía bản âm. Một phép tính thông lượng của trường này qua các mặt khác nhau của hộp cho thấy thông lượng ròng qua hộp bằng không. Tại sao thông lượng triệt tiêu ở đây?</p>
+<div id="CNX_UPhysics_23_01_FluxCube"><figure>
+<span id="fs-id1172098797376">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/658f293ce4ee69a471eef16f2921f44d71ec2d4b" alt="Một khối lập phương ABCDKFGH được thể hiện ở tâm. Một mặt phẳng chéo được thể hiện trong nó từ KF đến BC. Mặt trên của khối lập phương, FGHK có một mặt phẳng ký hiệu trừ q hơi phía trên nó và song song với nó. Tương tự, một mặt phẳng khác được ký hiệu cộng q được thể hiện hơi phía dưới mặt đáy của khối lập phương, song song với nó. Các mũi tên đỏ nhỏ được thể hiện hướng lên từ mặt phẳng đáy, hướng lên mặt đáy của khối lập phương, hướng lên từ mặt trên của khối lập phương và hướng lên mặt phẳng trên. Chúng được ký hiệu vectơ E." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.7 Thông lượng điện qua một khối lập phương, đặt giữa hai bản nhiễm điện. Thông lượng điện qua mặt đáy (ABCD) âm, vì E→E→ ngược hướng với pháp tuyến của mặt. Thông lượng điện qua mặt trên (FGHK) dương, vì điện trường và pháp tuyến cùng hướng. Thông lượng điện qua các mặt còn lại bằng không, vì điện trường vuông góc với các vectơ pháp tuyến của những mặt đó. Thông lượng điện ròng qua khối lập phương là tổng thông lượng qua sáu mặt. Ở đây, thông lượng ròng qua khối lập phương bằng không. Độ lớn của thông lượng qua hình chữ nhật BCKF bằng độ lớn của thông lượng qua cả mặt trên và mặt đáy.</figcaption></figure></div>
+<p id="fs-id1172096024892">Lý do là các nguồn của điện trường ở bên ngoài hộp. Do đó, nếu bất kỳ đường sức điện nào vào thể tích của hộp, nó cũng phải thoát ra đâu đó trên mặt vì không có điện tích bên trong để các đường đáp xuống. Do đó, khá tổng quát, thông lượng điện qua một mặt kín bằng không nếu không có nguồn điện trường, dù điện tích dương hay âm, bên trong thể tích bao quanh. Nói chung, khi đường sức rời (hoặc “chảy ra khỏi”) một mặt kín, ΦΦ dương; khi chúng vào (hoặc “chảy vào”) mặt, ΦΦ âm.</p>
+<p id="fs-id1172098257502">Bất kỳ mặt trơn, không phẳng nào cũng có thể được thay bằng một tập hợp các mặt nhỏ, xấp xỉ phẳng, như thể hiện trong Hình 6.8. Nếu chúng ta chia một mặt S thành các mảnh nhỏ, thì chúng ta nhận thấy rằng, khi các mảnh trở nên nhỏ hơn, chúng có thể được xấp xỉ bằng các mặt phẳng. Điều này tương tự cách chúng ta xử lý bề mặt Trái Đất như phẳng cục bộ, mặc dù chúng ta biết rằng toàn cục, nó xấp xỉ hình cầu.</p>
+<div id="CNX_UPhysics_23_01_Surfaces"><figure>
+<span id="fs-id1172096342404">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2b4ed6a8b627e46c71c37d64280547ae33a04435" alt="Hình cho thấy một mặt gợn sóng ký hiệu S. Ba mũi tên ký hiệu n mũ bắt nguồn từ ba mảnh khác nhau trên mặt. Các mũi tên dài hơn ký hiệu vectơ E cũng bắt nguồn từ mỗi mảnh. Một hình chiếu phóng to của một mảnh được thể hiện ở bên. Nó cho thấy n mũ vuông góc với mảnh." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.8 Một mặt được chia thành các mảnh để tìm thông lượng.</figcaption></figure></div>
+<p id="fs-id1172100937034">Để theo dõi các mảnh, chúng ta có thể đánh số chúng từ 1 đến N. Bây giờ, chúng ta định nghĩa vectơ diện tích cho mỗi mảnh là diện tích của mảnh hướng theo hướng pháp tuyến. Hãy ký hiệu vectơ diện tích cho mảnh thứ i là δA→i.δA→i. (Chúng ta đã dùng ký hiệu δδ để nhắc chúng ta rằng diện tích là của một mảnh nhỏ tùy ý.) Với các mảnh đủ nhỏ, chúng ta có thể xấp xỉ điện trường trên bất kỳ mảnh cho trước nào là đồng đều. Hãy ký hiệu điện trường trung bình tại vị trí của mảnh thứ i là E→i.E→i.</p>
+<div id="fs-id1172098563909"><math><semantics><mrow><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>i</mi></msub><mo>=</mo><mtext>average electric field over the</mtext><mspace/><mi>i</mi><mtext>th patch</mtext><mtext>.</mtext></mrow></mrow><annotation-xml><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>i</mi></msub><mo>=</mo><mtext>average electric field over the</mtext><mspace/><mi>i</mi><mtext>th patch</mtext><mtext>.</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172096195568">Do đó, chúng ta có thể viết thông lượng điện ΦiΦi qua diện tích của mảnh thứ i là</p>
+<div id="fs-id1172100575814"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mi>i</mi></msub><mo>=</mo><msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow><mi>i</mi></msub><mo>·</mo><mi>δ</mi><msub><mrow><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover></mrow><mi>i</mi></msub><mspace/><mo>(</mo><mi>i</mi><mtext>th patch</mtext><mo>)</mo><mtext>.</mtext></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mi>i</mi></msub><mo>=</mo><msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow><mi>i</mi></msub><mo>·</mo><mi>δ</mi><msub><mrow><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover></mrow><mi>i</mi></msub><mspace/><mo>(</mo><mi>i</mi><mtext>th patch</mtext><mo>)</mo><mtext>.</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172100992708">Thông lượng qua mỗi mảnh riêng lẻ có thể được xây dựng theo cách này rồi cộng lại để cho chúng ta một ước lượng của thông lượng ròng qua toàn bộ mặt S, mà chúng ta ký hiệu đơn giản là ΦΦ.</p>
+<div id="fs-id1172098440776"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><msub><mtext>Φ</mtext><mi>i</mi></msub></mrow></mstyle><mo>=</mo><mstyle><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow><mi>i</mi></msub></mrow></mstyle><mo>·</mo><mi>δ</mi><msub><mrow><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover></mrow><mi>i</mi></msub><mspace/><mo>(</mo><mi>N</mi><mspace/><mtext>patch estimate</mtext><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><msub><mtext>Φ</mtext><mi>i</mi></msub></mrow></mstyle><mo>=</mo><mstyle><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow><mi>i</mi></msub></mrow></mstyle><mo>·</mo><mi>δ</mi><msub><mrow><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover></mrow><mi>i</mi></msub><mspace/><mo>(</mo><mi>N</mi><mspace/><mtext>patch estimate</mtext><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172100919425">Ước lượng thông lượng này trở nên tốt hơn khi chúng ta giảm kích thước của các mảnh. Tuy nhiên, khi bạn dùng các mảnh nhỏ hơn, bạn cần nhiều mảnh hơn để bao phủ cùng một mặt. Trong giới hạn các mảnh vô cùng nhỏ, chúng có thể được coi là có diện tích dA và pháp tuyến đơn vị n^n^. Vì các phần tử vô cùng nhỏ, chúng có thể được giả định là phẳng, và E→iE→i có thể được coi là hằng số trên bất kỳ phần tử nào. Sau đó thông lượng dΦdΦ qua một diện tích dA được cho bởi dΦ=E→·n^dA.dΦ=E→·n^dA. Nó dương khi góc giữa E→iE→i và n^n^ nhỏ hơn 90°90° và âm khi góc lớn hơn 90°90°. Thông lượng ròng là tổng của các phần tử thông lượng vô cùng nhỏ trên toàn bộ mặt. Với các mảnh vô cùng nhỏ, bạn cần vô hạn mảnh, và giới hạn của tổng trở thành một tích phân mặt. Với ∫S∫S đại diện tích phân trên S,</p>
+<div id="fs-id1172096290714"><header/><section>
+<div id="fs-id1172100985834"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mstyle><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub></mrow></mstyle><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mi>d</mi><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover></mrow><mspace/><mo>(</mo><mtext>open surface</mtext><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mstyle><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub></mrow></mstyle><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mi>d</mi><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover></mrow><mspace/><mo>(</mo><mtext>open surface</mtext><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.2</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1172100647329">Về mặt thực tế, tích phân mặt được tính bằng cách lấy nguyên hàm của cả hai chiều định nghĩa diện tích, với các cạnh của mặt đang xét là các giới hạn của tích phân.</p>
+<p id="fs-id1172100632200">Để phân biệt giữa thông lượng qua một mặt mở như mặt của Hình 6.4 và thông lượng qua một mặt kín (một mặt bao quanh hoàn toàn một thể tích nào đó), chúng ta đại diện thông lượng qua một mặt kín bằng</p>
+<div id="fs-id1172100630485"><header/><section>
+<div id="fs-id1172098654835"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mi>d</mi><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover></mrow></mrow></mstyle><mspace/><mo>(</mo><mtext>closed surface</mtext><mo>)</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mi>d</mi><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover></mrow></mrow></mstyle><mspace/><mo>(</mo><mtext>closed surface</mtext><mo>)</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.3</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1172100857156">trong đó vòng tròn qua ký hiệu tích phân đơn giản có nghĩa là mặt là kín, và chúng ta đang lấy tích phân trên toàn bộ nó. Nếu bạn chỉ lấy tích phân trên một phần của một mặt kín, điều đó có nghĩa là bạn đang xử lý một tập con của nó như một mặt mở.</p>
+<div id="fs-id1172098284994"><header><h3>Ví dụ 6.1</h3></header><section>
+<div>
+<p id="fs-id1172098286268"/><h4>Thông lượng của một điện trường đồng đều</h4>
+A constant electric field of magnitude <span><math><semantics><mrow><mrow><msub><mi>E</mi><mn>0</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>E</mi><mn>0</mn></msub></mrow></annotation-xml></semantics></math></span> points in the direction of the positive <em>z</em>-axis (<a href="6-1-electric-flux#CNX_UPhysics_23_01_Field">Hình 6.9</a>). What is the electric flux through a rectangle with sides <em>a</em> and <em>b</em> in the (a) <em>xy</em>-plane and in the (b) <em>xz</em>-plane?
+<div id="CNX_UPhysics_23_01_Field"><figure>
+<span id="fs-id1172098373867">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c6a8e83e1870f844afed2a0541aec760d3033751" alt="Một mảnh hình chữ nhật được thể hiện trong mặt phẳng xy. Cạnh của nó dọc theo trục x có chiều dài a và cạnh của nó dọc theo trục y có chiều dài b. Các mũi tên ký hiệu E dưới 0 bắt nguồn từ mặt phẳng và hướng theo hướng z dương." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.9 Tính thông lượng của E0E0 qua một mặt hình chữ nhật.</figcaption></figure></div>
+<p id="fs-id1172100650519"/><h4>Chiến lược</h4>
+Apply the definition of flux: <span><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover><mspace/><mo>(</mo><mtext>uniform</mtext><mspace/><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>)</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover><mspace/><mo>(</mo><mtext>uniform</mtext><mspace/><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>)</mo></mrow></annotation-xml></semantics></math></span>, where the definition of dot product is crucial.
+<p id="fs-id1172098647841"/><h4>Lời giải</h4>
+<ol id="fs-id1172101006401">
+<li>Trong trường hợp này, Φ=E→0·A→=E0A=E0ab.Φ=E→0·A→=E0A=E0ab.</li>
+<li>Ở đây, hướng của vectơ diện tích hoặc dọc theo trục y dương hoặc về phía trục y âm. Do đó, tích vô hướng của điện trường với vectơ diện tích bằng không, cho thông lượng bằng không.</li>
+</ol>
+<p id="fs-id1172098722733"/><h4>Ý nghĩa</h4>
+The relative directions of the electric field and area can cause the flux through the area to be zero.
+</div></section></div>
+<div id="fs-id1172100990627"><header><h3>Ví dụ 6.2</h3></header><section>
+<div>
+<p id="fs-id1172093793551"/><h4>Thông lượng của một điện trường đồng đều qua một mặt kín</h4>
+A constant electric field of magnitude <span><math><semantics><mrow><mrow><msub><mi>E</mi><mn>0</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>E</mi><mn>0</mn></msub></mrow></annotation-xml></semantics></math></span> points in the direction of the positive <em>z</em>-axis (<a href="6-1-electric-flux#CNX_UPhysics_23_01_Fluxcube1">Hình 6.10</a>). What is the net electric flux through a cube?
+<div id="CNX_UPhysics_23_01_Fluxcube1"><figure>
+<span id="fs-id1172096159364">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/658f293ce4ee69a471eef16f2921f44d71ec2d4b" alt="Một khối lập phương ABCDKFGH được thể hiện ở tâm. Một mặt phẳng chéo được thể hiện trong nó từ KF đến BC. Mặt trên của khối lập phương, FGHK có một mặt phẳng ký hiệu trừ q hơi phía trên nó và song song với nó. Tương tự, một mặt phẳng khác được ký hiệu cộng q được thể hiện hơi phía dưới mặt đáy của khối lập phương, song song với nó. Các mũi tên đỏ nhỏ được thể hiện hướng lên từ mặt phẳng đáy, hướng lên mặt đáy của khối lập phương, hướng lên từ mặt trên của khối lập phương và hướng lên mặt phẳng trên. Chúng được ký hiệu vectơ E." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.10 Tính thông lượng của E0E0 qua một mặt khối lập phương kín.</figcaption></figure></div>
+<p id="fs-id1172100627083"/><h4>Chiến lược</h4>
+Apply the definition of flux: <span><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover><mspace/><mo>(</mo><mtext>uniform</mtext><mspace/><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>)</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mover><mstyle><mtext>A</mtext></mstyle><mo>→</mo></mover><mspace/><mo>(</mo><mtext>uniform</mtext><mspace/><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>)</mo></mrow></annotation-xml></semantics></math></span>, noting that a closed surface eliminates the ambiguity in the direction of the area vector.
+<p id="fs-id1172098374546"/><h4>Lời giải</h4>
+Through the top face of the cube, <span><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mn>0</mn></msub><mo>·</mo><mstyle><mover><mtext>A</mtext><mo>→</mo></mover></mstyle><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mi>A</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mn>0</mn></msub><mo>·</mo><mstyle><mover><mtext>A</mtext><mo>→</mo></mover></mstyle><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mi>A</mi><mo>.</mo></mrow></annotation-xml></semantics></math></span>
+<p id="fs-id1172098528361">Qua mặt đáy của khối lập phương, Φ=E→0·A→=−E0A,Φ=E→0·A→=−E0A, vì vectơ diện tích ở đây hướng xuống dưới.</p>
+<p id="fs-id1172098564438">Dọc theo bốn mặt còn lại, hướng của vectơ diện tích vuông góc với hướng của điện trường. Do đó, tích vô hướng của điện trường với vectơ diện tích bằng không, cho thông lượng bằng không.</p>
+<p id="fs-id1172100645451">Thông lượng ròng là Φnet=E0A−E0A+0+0+0+0=0Φnet=E0A−E0A+0+0+0+0=0.</p>
+<p id="fs-id1172100552812"/><h4>Ý nghĩa</h4>
+The net flux of a uniform electric field through a closed surface is zero.
+</div></section></div>
+<div id="fs-id1172100735843"><header><h3>Ví dụ 6.3</h3></header><section>
+<div>
+<p id="fs-id1172100946552"/><h4>Thông lượng điện qua một mặt phẳng, phương pháp tích phân</h4>
+A uniform electric field <span><math><semantics><mrow><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle></annotation-xml></semantics></math></span> of magnitude 10 N/C is directed parallel to the <em>yz</em>-plane at <span><math><semantics><mrow><mrow><mn>30</mn><mtext>°</mtext></mrow></mrow><annotation-xml><mrow><mn>30</mn><mtext>°</mtext></mrow></annotation-xml></semantics></math></span> above the <em>xy</em>-plane, as shown in <a href="6-1-electric-flux#CNX_UPhysics_23_01_PlaneAngle">Hình 6.11</a>. What is the electric flux through the plane surface of area <span><math><semantics><mrow><mrow><mn>6.0</mn><mspace/><msup><mrow><mtext>m</mtext></mrow><mn>2</mn></msup></mrow></mrow><annotation-xml><mrow><mn>6.0</mn><mspace/><msup><mrow><mtext>m</mtext></mrow><mn>2</mn></msup></mrow></annotation-xml></semantics></math></span> located in the <em>xz</em>-plane? Assume that <span><math><semantics><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle></annotation-xml></semantics></math></span> points in the positive <em>y</em>-direction.
+<div id="CNX_UPhysics_23_01_PlaneAngle"><figure>
+<span id="fs-id1172100668302">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5263f2a50504ca549fb2737f2f2397db436b71ee" alt="Một mặt hình chữ nhật S được thể hiện trong mặt phẳng xz. Ba mũi tên ký hiệu n mũ bắt nguồn từ ba điểm trên mặt và hướng theo hướng y dương. Ba mũi tên dài hơn ký hiệu vectơ E cũng bắt nguồn từ cùng các điểm. Chúng tạo một góc 30 độ với n mũ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.11 Điện trường tạo ra một thông lượng điện ròng qua mặt S.</figcaption></figure></div>
+<p id="fs-id1172096056007"/><h4>Chiến lược</h4>
+Apply <span><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle></mrow></annotation-xml></semantics></math></span>, where the direction and magnitude of the electric field are constant.
+<p id="fs-id1172098516408"/><h4>Lời giải</h4>
+The angle between the uniform electric field <span><math><semantics><mrow><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow></mrow><annotation-xml><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow></annotation-xml></semantics></math></span> and the unit normal <span><math><semantics><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle></annotation-xml></semantics></math></span> to the planar surface is <span><math><semantics><mrow><mrow><mn>30</mn><mtext>°</mtext></mrow></mrow><annotation-xml><mrow><mn>30</mn><mtext>°</mtext></mrow></annotation-xml></semantics></math></span>. Since both the direction and magnitude are constant, <em>E</em> comes outside the integral. All that is left is a surface integral over <em>dA</em>, which is <em>A</em>. Therefore, using the open-surface equation, we find that the electric flux through the surface is
+<div id="fs-id1172100657354"><math><semantics><mrow><mtable><mtr><mtd><mtext>Φ</mtext></mtd><mtd><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mi>E</mi><mi>A</mi><mspace/><mtext>cos</mtext><mspace/><mi>θ</mi></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mo>(</mo><mn>10</mn><mspace/><mtext>N/C</mtext><mo>)</mo><mo>(</mo><mn>6.0</mn><mspace/><msup><mtext>m</mtext><mn>2</mn></msup><mo>)</mo><mo>(</mo><mspace/><mtext>cos</mtext><mspace/><mn>30</mn><mtext>°</mtext><mo>)</mo><mo>=</mo><mn>52</mn><mspace/><mtext>N</mtext><mo>·</mo><msup><mtext>m</mtext><mn>2</mn></msup><mtext>/C</mtext><mtext>.</mtext></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><mtext>Φ</mtext></mtd><mtd><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mi>E</mi><mi>A</mi><mspace/><mtext>cos</mtext><mspace/><mi>θ</mi></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mo>(</mo><mn>10</mn><mspace/><mtext>N/C</mtext><mo>)</mo><mo>(</mo><mn>6.0</mn><mspace/><msup><mtext>m</mtext><mn>2</mn></msup><mo>)</mo><mo>(</mo><mspace/><mtext>cos</mtext><mspace/><mn>30</mn><mtext>°</mtext><mo>)</mo><mo>=</mo><mn>52</mn><mspace/><mtext>N</mtext><mo>·</mo><msup><mtext>m</mtext><mn>2</mn></msup><mtext>/C</mtext><mtext>.</mtext></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1172098449309"/><h4>Ý nghĩa</h4>
+Again, the relative directions of the field and the area matter, and the general equation with the integral will simplify to the simple dot product of area and electric field.
+</div></section></div>
+<div id="fs-id1172098776801"><header><h3>Kiểm tra mức hiểu 6.1</h3></header><section>
+<div>
+<div id="fs-id1172098500747"><header/><section>
+<div id="fs-id1172098601912"><div>
+<p id="fs-id1172098792852">Góc giữa điện trường và mặt thể hiện trong Hình 6.11 trong ví dụ trước nên là bao nhiêu để không có thông lượng điện nào đi qua mặt?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1172098267632"><header><h3>Ví dụ 6.4</h3></header><section>
+<div>
+<p id="fs-id1172098391580"/><h4>Điện trường không đồng nhất</h4>
+What is the total flux of the electric field <span><math><semantics><mrow><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>=</mo><mi>c</mi><msup><mi>y</mi><mn>2</mn></msup><mstyle><mover><mtext>k</mtext><mo>^</mo></mover></mstyle></mrow></mrow><annotation-xml><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>=</mo><mi>c</mi><msup><mi>y</mi><mn>2</mn></msup><mstyle><mover><mtext>k</mtext><mo>^</mo></mover></mstyle></mrow></annotation-xml></semantics></math></span> through the rectangular surface shown in <a href="6-1-electric-flux#CNX_UPhysics_23_01_RectNonConst">Hình 6.12</a>?
+<div id="CNX_UPhysics_23_01_RectNonConst"><figure>
+<span id="fs-id1172100510739">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0f0127d4ef91bc0489b599c37e5955ff5fedb435" alt="Một hình chữ nhật ký hiệu S được thể hiện trong mặt phẳng xy. Cạnh của nó dọc theo trục y có chiều dài a và cạnh dọc theo trục x đo b. Một dải được đánh dấu trên hình chữ nhật, với chiều dài của nó song song với trục x. Chiều dài của nó là b và chiều rộng của nó là dy. Diện tích của nó được ký hiệu dA bằng b dy. Hai mũi tên được thể hiện vuông góc với S, n mũ bằng k mũ và vectơ E bằng cy bình phương k mũ. Chúng hướng theo hướng z dương." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.12 Vì điện trường không hằng số trên mặt, một phép tích phân là cần thiết để xác định thông lượng.</figcaption></figure></div>
+<p id="fs-id1172100985170"/><h4>Chiến lược</h4>
+Apply <span><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle></mrow></annotation-xml></semantics></math></span>. We assume that the unit normal <span><math><semantics><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle></annotation-xml></semantics></math></span> to the given surface points in the positive <em>z</em>-direction, so <span><math><semantics><mrow><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mo>=</mo><mstyle><mover><mtext>k</mtext><mo>^</mo></mover></mstyle><mtext>.</mtext></mrow></mrow><annotation-xml><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mo>=</mo><mstyle><mover><mtext>k</mtext><mo>^</mo></mover></mstyle><mtext>.</mtext></mrow></annotation-xml></semantics></math></span> Since the electric field is not uniform over the surface, it is necessary to divide the surface into infinitesimal strips along which <span><math><semantics><mrow><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow></mrow><annotation-xml><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow></annotation-xml></semantics></math></span> is essentially constant. As shown in <a href="6-1-electric-flux#CNX_UPhysics_23_01_RectNonConst">Hình 6.12</a>, these strips are parallel to the <em>x</em>-axis, and each strip has an area <span><math><semantics><mrow><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>b</mi><mspace/><mi>d</mi><mi>y</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>b</mi><mspace/><mi>d</mi><mi>y</mi><mo>.</mo></mrow></annotation-xml></semantics></math></span>
+<p id="fs-id1172096089432"/><h4>Lời giải</h4>
+From the open surface integral, we find that the net flux through the rectangular surface is
+<div id="fs-id1172100576229"><math><semantics><mrow><mtable><mtr><mtd><mtext>Φ</mtext></mtd><mtd><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>a</mi></msubsup><mrow><mo>(</mo><mi>c</mi><msup><mi>y</mi><mn>2</mn></msup><mstyle><mover><mtext>k</mtext><mo>^</mo></mover></mstyle><mo>)</mo><mo>·</mo><mstyle><mover><mtext>k</mtext><mo>^</mo></mover></mstyle><mo>(</mo><mi>b</mi><mspace/><mi>d</mi><mi>y</mi><mo>)</mo></mrow></mrow></mstyle></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mi>c</mi><mi>b</mi><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>a</mi></msubsup><mrow><msup><mi>y</mi><mn>2</mn></msup><mspace/><mi>d</mi><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></mrow></mstyle><mspace/><msup><mi>a</mi><mn>3</mn></msup><mi>b</mi><mi>c</mi><mo>.</mo></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><mtext>Φ</mtext></mtd><mtd><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>a</mi></msubsup><mrow><mo>(</mo><mi>c</mi><msup><mi>y</mi><mn>2</mn></msup><mstyle><mover><mtext>k</mtext><mo>^</mo></mover></mstyle><mo>)</mo><mo>·</mo><mstyle><mover><mtext>k</mtext><mo>^</mo></mover></mstyle><mo>(</mo><mi>b</mi><mspace/><mi>d</mi><mi>y</mi><mo>)</mo></mrow></mrow></mstyle></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mi>c</mi><mi>b</mi><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>a</mi></msubsup><mrow><msup><mi>y</mi><mn>2</mn></msup><mspace/><mi>d</mi><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></mrow></mstyle><mspace/><msup><mi>a</mi><mn>3</mn></msup><mi>b</mi><mi>c</mi><mo>.</mo></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1172100559802"/><h4>Ý nghĩa</h4>
+For a non-constant electric field, the integral method is required.
+</div></section></div>
+<div id="fs-id1172100549343"><header><h3>Kiểm tra mức hiểu 6.2</h3></header><section>
+<div>
+<div id="fs-id1172098448844"><header/><section>
+<div id="fs-id1172100982764"><div>
+<p id="fs-id1172098651700">Nếu điện trường trong Ví dụ 6.4 là E→=mxk^,E→=mxk^, thông lượng qua diện tích hình chữ nhật là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_bf4d4fc5-eda2-4c38-bc8e-c87be535a008"><h2 id="page_bf4d4fc5-eda2-4c38-bc8e-c87be535a008_titlecreatedbycookbook">6.2 Giải thích định luật Gauss</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Phát biểu định luật Gauss</li>
+<li>Giải thích các điều kiện mà định luật Gauss có thể được dùng</li>
+<li>Áp dụng định luật Gauss trong các hệ thích hợp</li></ul></section></div>
+
+<p id="fs-id1172098591315">Bây giờ chúng ta có thể xác định thông lượng điện qua một mặt kín tùy ý do một phân bố điện tích tùy ý. Chúng ta thấy rằng nếu một mặt kín không có điện tích nào bên trong nơi một đường sức điện có thể kết thúc, thì bất kỳ đường sức điện nào vào mặt tại một điểm nhất thiết phải thoát ra tại một điểm khác của mặt. Do đó, nếu một mặt kín không có điện tích nào bên trong thể tích bao quanh, thì thông lượng điện qua mặt bằng không. Bây giờ, điều gì xảy ra với thông lượng điện nếu có một số điện tích bên trong thể tích bao quanh? Định luật Gauss cho một câu trả lời định lượng cho câu hỏi này.</p>
+
+<p id="fs-id1172098657247">Để cảm nhận điều gì mong đợi, hãy tính thông lượng điện qua một mặt cầu quanh một điện tích điểm dương q, vì chúng ta đã biết điện trường trong tình huống như vậy. Hãy nhớ rằng khi chúng ta đặt điện tích điểm tại gốc của một hệ tọa độ, điện trường tại một điểm P cách điện tích tại gốc một khoảng r được cho bởi</p>
+
+<div id="fs-id1172098361596"><math><semantics><mrow><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>,</mo></mrow></annotation-xml></semantics></math></div><p id="fs-id1172098405621">trong đó r^r^ là vectơ đơn vị xuyên tâm từ điện tích tại gốc đến điểm P. Chúng ta có thể dùng điện trường này để tìm thông lượng qua mặt cầu bán kính R, như thể hiện trong Hình 6.13.</p>
+
+<div id="CNX_UPhysics_23_02_ChargeSphere"><figure>
+<span id="fs-id1172100754611">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/329c37d4b1e300bf6c57f7b7791ce65a65295084" alt="Một quả cầu ký hiệu S bán kính R được thể hiện. Tại tâm của nó, là một vòng tròn nhỏ với một dấu cộng, ký hiệu q. Một mảnh nhỏ trên quả cầu được ký hiệu dA. Hai mũi tên hướng ra ngoài từ đây, vuông góc với bề mặt của quả cầu. Mũi tên nhỏ hơn được ký hiệu n mũ bằng r mũ. Mũi tên dài hơn được ký hiệu vectơ E." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.13 Một mặt cầu kín bao quanh một điện tích điểm q.</figcaption></figure></div>
+
+<p id="fs-id1167742832652">Sau đó chúng ta áp dụng Φ=∫SE→·n^dAΦ=∫SE→·n^dA cho hệ này và thay các giá trị đã biết. Trên mặt cầu, n^=r^n^=r^ và r=Rr=R, vì vậy đối với một diện tích vô cùng nhỏ dA,</p>
+
+<div id="fs-id1167740844651"><math><semantics><mrow><mrow><mi>d</mi><mtext>Φ</mtext><mo>=</mo><mover><mstyle><mi>E</mi></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mover><mi>r</mi><mo>^</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>r</mi><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mspace/><mi>d</mi><mi>A</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>d</mi><mtext>Φ</mtext><mo>=</mo><mover><mstyle><mi>E</mi></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mover><mi>r</mi><mo>^</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>r</mi><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mspace/><mi>d</mi><mi>A</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172098403360">Bây giờ chúng ta tìm thông lượng ròng bằng cách lấy tích phân thông lượng này trên mặt của mặt cầu:</p>
+
+<div id="fs-id1172098357924"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mo>(</mo><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><mfrac><mi>q</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mo>(</mo><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><mfrac><mi>q</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172098695802">trong đó tổng diện tích mặt của mặt cầu là 4πR2.4πR2. Điều này cho thông lượng qua mặt cầu kín tại bán kính r là</p>
+
+<div id="fs-id1172096017111"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mfrac><mi>q</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mfrac><mi>q</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.4</span>
+</div>
+</div>
+
+<p id="fs-id1172100634386">Một sự kiện đáng chú ý về phương trình này là thông lượng độc lập với kích thước của mặt cầu. Điều này có thể được quy trực tiếp cho sự kiện rằng điện trường của một điện tích điểm giảm như 1/r21/r2 theo khoảng cách, điều này vừa triệt tiêu tốc độ tăng r2r2 của diện tích mặt.</p>
+
+<section id="fs-id1172100724076"><h3>Bức tranh đường sức điện</h3>
+<p id="fs-id1172096090448">Một cách khác để thấy tại sao thông lượng qua một mặt cầu kín độc lập với bán kính của mặt là nhìn vào các đường sức điện. Lưu ý rằng mọi đường sức từ q xuyên qua mặt tại bán kính R1R1 cũng xuyên qua mặt tại R2R2 (Hình 6.14).</p>
+<div id="CNX_UPhysics_23_02_FluxSurf"><figure>
+<span id="fs-id1172098795568">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6eb4fc46304dab351e0e921f5d05767780e7f48c" alt="Hình cho thấy ba vòng tròn đồng tâm. Vòng nhỏ nhất tại tâm được ký hiệu q, vòng giữa có bán kính R1 và vòng lớn nhất có bán kính R2. Tám mũi tên tỏa ra ngoài từ tâm theo cả tám hướng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.14 Thông lượng qua các mặt cầu bán kính R1R1 và R2R2 bao quanh một điện tích q bằng nhau, độc lập với kích thước của mặt, vì mọi đường sức điện xuyên qua một mặt từ hướng bên trong ra bên ngoài cũng xuyên qua mặt còn lại theo cùng hướng.</figcaption></figure></div>
+<p id="fs-id1172098685971">Do đó, số ròng đường sức điện đi qua hai mặt từ hướng bên trong ra bên ngoài bằng nhau. Số ròng đường sức điện này, thu được bằng cách trừ số đường theo hướng từ bên ngoài vào bên trong khỏi số đường theo hướng từ bên trong ra bên ngoài, cho một thước đo trực quan của thông lượng điện qua các mặt.</p>
+<p id="fs-id1172098617689">Bạn có thể thấy rằng nếu không có điện tích nào được bao gồm trong một mặt kín, thì thông lượng điện qua nó phải bằng không. Một đường sức điển hình vào mặt tại dA1dA1 và rời tại dA2.dA2. Mọi đường vào mặt cũng phải rời mặt đó. Do đó “dòng chảy” ròng của các đường sức vào hoặc ra khỏi mặt bằng không (Hình 6.15(a)). Điều tương tự xảy ra nếu các điện tích bằng nhau và trái dấu được bao gồm bên trong mặt kín, sao cho tổng điện tích bao gồm bằng không (phần (b)). Một mặt bao gồm cùng một lượng điện tích có cùng số đường sức cắt nó, bất kể hình dạng hoặc kích thước của mặt, miễn là mặt bao quanh cùng một lượng điện tích (phần (c)).</p>
+<div id="CNX_UPhysics_23_02_FluxLines"><figure><span id="fs-id1172096028560">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/96364bd548f215f3d2964314a6488707fca4dfc2" alt="Hình a cho thấy một hình dạng 3 chiều không đều ký hiệu S. Một vòng tròn nhỏ với một dấu cộng, ký hiệu q bên ngoài nó. Ba mũi tên ký hiệu vectơ E bắt nguồn từ q và đi qua S. Các mảnh nơi các mũi tên xuyên qua bề mặt của S được làm nổi bật. Mảnh nơi một mũi tên vào hình dạng được ký hiệu dA1 và mảnh nơi mũi tên thoát ra khỏi hình dạng được ký hiệu dA2. Hình b cho thấy một hình bầu dục với hai vòng tròn nhỏ bên trong nó. Chúng được ký hiệu cộng và trừ. Ba mũi tên từ bên ngoài hình bầu dục hướng đến vòng tròn ký hiệu trừ. Ba mũi tên hướng từ cộng đến trừ. Ba mũi tên hướng từ cộng đến bên ngoài hình bầu dục. Hình c có một hình dạng không đều ký hiệu S2. Trong nó là một vòng tròn tên S1. Tại tâm của nó là một vòng tròn nhỏ ký hiệu cộng. Sáu mũi tên tỏa ra ngoài từ đây theo các hướng khác nhau." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.15 Hiểu thông lượng theo đường sức. (a) Thông lượng điện qua một mặt kín do một điện tích bên ngoài mặt đó bằng không. (b) Các điện tích được bao quanh, nhưng vì điện tích ròng bao gồm bằng không, thông lượng ròng qua mặt kín cũng bằng không. (c) Hình dạng và kích thước của các mặt bao quanh một điện tích không quan trọng vì mọi mặt bao quanh cùng một điện tích có cùng thông lượng.</figcaption></figure></div></section>
+
+<section id="fs-id1172098673604"><h3>Phát biểu định luật Gauss</h3>
+<p id="fs-id1172098501263">Định luật Gauss tổng quát hóa kết quả này cho trường hợp bất kỳ số điện tích nào và bất kỳ vị trí nào của các điện tích trong không gian bên trong mặt kín. Theo định luật Gauss, thông lượng của điện trường E→E→ qua bất kỳ mặt kín nào, cũng gọi là mặt Gauss, bằng điện tích ròng bao quanh (qenc)(qenc) chia cho độ điện thẩm của không gian tự do (ε0)(ε0):</p>
+<div id="fs-id1172100742195"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mrow><mtext>Closed Surface</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mrow><mtext>Closed Surface</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172096096446">Phương trình này đúng cho các điện tích thuộc bất kỳ dấu nào, vì chúng ta định nghĩa vectơ diện tích của một mặt kín hướng ra ngoài. Nếu điện tích bao quanh âm (xem Hình 6.16(b)), thì thông lượng qua SorS'SorS' âm.</p>
+<div id="CNX_UPhysics_23_02_PosNeg"><figure>
+<span id="fs-id1172096157690">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1a18344ccaf1bd9585b0d0b5c68f0e7b74a7772f" alt="Hình a có một hình dạng không đều ký hiệu S. Trong nó là một vòng tròn ký hiệu S phẩy. Tại tâm của nó là một vòng tròn nhỏ ký hiệu cộng. Sáu mũi tên tỏa ra ngoài từ đây theo các hướng khác nhau. Hình b có cùng hình dạng không đều S và vòng tròn S phẩy. Tại tâm của nó là một vòng tròn nhỏ ký hiệu trừ. Sáu mũi tên từ các hướng khác nhau tỏa vào trong đến trừ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.16 Thông lượng điện qua bất kỳ mặt kín nào bao quanh một điện tích điểm q được cho bởi định luật Gauss. (a) Điện tích bao quanh dương. (b) Điện tích bao quanh âm.</figcaption></figure></div>
+<p id="fs-id1172100729705">Mặt Gauss không cần tương ứng với một vật thật, vật lý; thực tế, hiếm khi nó sẽ như vậy. Nó là một cấu trúc toán học có thể có bất kỳ hình dạng nào, miễn là nó kín. Tuy nhiên, vì mục tiêu của chúng ta là lấy tích phân thông lượng trên nó, chúng ta có xu hướng chọn các hình dạng có tính đối xứng cao.</p>
+<p id="fs-id1172096194777">Nếu các điện tích là điện tích điểm rời rạc, thì chúng ta chỉ cộng chúng. Nếu điện tích được mô tả bởi một phân bố liên tục, thì chúng ta cần lấy tích phân thích hợp để tìm tổng điện tích nằm bên trong thể tích bao quanh. Ví dụ, thông lượng qua mặt Gauss S của Hình 6.17 là Φ=(q1+q2+q5)/ε0.Φ=(q1+q2+q5)/ε0. Lưu ý rằng qencqenc đơn giản là tổng của các điện tích điểm. Nếu phân bố điện tích là liên tục, chúng ta sẽ cần lấy tích phân thích hợp để tính tổng điện tích trong mặt Gauss.</p>
+<div id="CNX_UPhysics_23_02_MultiCharge"><figure><span id="fs-id1172100551468">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e325376fc896d93e9d6c4ff151b53d77559c82af" alt="Hình cho thấy một hình dạng không đều ký hiệu S. Trong nó là các điện tích ký hiệu dương q1 và âm q2 và q5. Bên ngoài S là các điện tích ký hiệu dương q3, q4, q6 và q N trừ 1 và âm q7 và q N." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.17 Thông lượng qua mặt Gauss thể hiện, do phân bố điện tích, là Φ=(q1+q2+q5)/ε0.Φ=(q1+q2+q5)/ε0.</figcaption></figure></div><p id="fs-id1172100731744">Hãy nhớ rằng nguyên lý chồng chất đúng cho điện trường. Do đó, điện trường tổng tại bất kỳ điểm nào, bao gồm những điểm trên mặt Gauss đã chọn, là tổng của mọi điện trường hiện diện tại điểm này. Điều này cho phép chúng ta viết định luật Gauss theo điện trường tổng.</p>
+<div id="fs-id1172098756510"><header><h3>Định luật Gauss</h3></header><section>
+<div>
+<p id="fs-id1172096342582">Thông lượng ΦΦ của điện trường E→E→ qua bất kỳ mặt kín S nào (một mặt Gauss) bằng điện tích ròng bao quanh (qenc)(qenc) chia cho độ điện thẩm của không gian tự do (ε0):(ε0):</p>
+<div id="fs-id1172098294896"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo></mrow></mrow></mstyle><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo></mrow></mrow></mstyle><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.5</span>
+</div>
+</div>
+</div></section></div>
+<p id="fs-id1172096083512">Để dùng định luật Gauss hiệu quả, bạn phải hiểu rõ mỗi thuật ngữ trong phương trình đại diện điều gì. Trường E→E→ là điện trường tổng tại mọi điểm trên mặt Gauss. Trường tổng này bao gồm đóng góp từ các điện tích cả bên trong và bên ngoài mặt Gauss. Tuy nhiên, qencqenc chỉ là điện tích bên trong mặt Gauss. Cuối cùng, mặt Gauss là bất kỳ mặt kín nào trong không gian. Mặt đó có thể trùng với mặt thực tế của một vật dẫn, hoặc nó có thể là một mặt hình học tưởng tượng. Yêu cầu duy nhất áp đặt lên một mặt Gauss là nó kín (Hình 6.18).</p>
+<div id="CNX_UPhysics_23_02_Klein"><figure>
+<span id="fs-id1172098674152">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9a0e0f0ac83d14eae1e2c4342293ef1dac087757" alt="Hình cho thấy một chai trông giống một bình úp ngược mà cổ của nó kéo dài, cong lên, xoắn, đưa vào trong chai và nối với đáy của nó, do đó chỉ có một mặt." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.18 Một chai Klein chứa một phần chất lỏng. Chai Klein có thể được dùng làm mặt Gauss không?</figcaption></figure></div>
+<div id="fs-id1172098374900"><header><h3>Ví dụ 6.5</h3></header><section>
+<div>
+<p id="fs-id1172098410503"/><h4>Thông lượng điện qua các mặt Gauss</h4>
+Calculate the electric flux through each Gaussian surface shown in <a href="6-2-explaining-gausss-law#CNX_UPhysics_23_02_GauExample">Hình 6.19</a>.
+<div id="CNX_UPhysics_23_02_GauExample"><figure>
+<span id="fs-id1172098673786">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8b8187acf272addb6eb5966e5e0c1cb01a52d4d2" alt="Các hình a đến d cho thấy các hình dạng không đều và hình e cho thấy một khối lập phương. Hình a có một điện tích bên trong hình dạng ký hiệu cộng 2.0 mu C. Hình b có một điện tích bên trong hình dạng ký hiệu trừ 2.0 mu C. Hình c có một điện tích bên trong hình dạng ký hiệu cộng 2.0 mu C và hai điện tích bên ngoài ký hiệu cộng 4 mu C và trừ 2.0 mu C. Hình d có ba điện tích bên trong hình dạng ký hiệu trừ 1.0 mu C, trừ 4.0 mu C và cộng 6.0 mu C và hai điện tích bên ngoài hình dạng ký hiệu trừ 5.0 mu C và cộng 4.0 mu C. Hình e có ba điện tích bên trong ký hiệu cộng 4.0 mu C, cộng 6.0 mu C và trừ 10.0 mu C và hai điện tích bên ngoài khối lập phương ký hiệu cộng 5.0 mu C và 3.0 mu C." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.19 Các mặt Gauss và điện tích khác nhau.</figcaption></figure></div>
+<p id="fs-id1172100622369"/><h4>Chiến lược</h4>
+From Gauss’s law, the flux through each surface is given by <span><math><semantics><mrow><mrow><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mtext>/</mtext><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mrow><mo>,</mo></mrow></mrow><annotation-xml><mrow><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mtext>/</mtext><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mrow><mo>,</mo></mrow></annotation-xml></semantics></math></span> where <span><math><semantics><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow></mrow><annotation-xml><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow></annotation-xml></semantics></math></span> is the charge enclosed by that surface.
+<p id="fs-id1172096037958"/><h4>Lời giải</h4>
+For the surfaces and charges shown, we find
+<ol id="fs-id1172100699379">
+<li>Φ=2.0μCε0=2.3×105N·m2/C.Φ=2.0μCε0=2.3×105N·m2/C.</li>
+<li>Φ=−2.0μCε0=−2.3×105N·m2/C.Φ=−2.0μCε0=−2.3×105N·m2/C.</li>
+<li>Φ=2.0μCε0=2.3×105N·m2/C.Φ=2.0μCε0=2.3×105N·m2/C.</li>
+<li>Φ=−4.0μC+6.0μC−1.0μCε0=1.1×105N·m2/C.Φ=−4.0μC+6.0μC−1.0μCε0=1.1×105N·m2/C.</li>
+<li>Φ=4.0μC+6.0μC−10.0μCε0=0.Φ=4.0μC+6.0μC−10.0μCε0=0.</li>
+</ol>
+<p id="fs-id1172100842015"/><h4>Ý nghĩa</h4>
+In the special case of a closed surface, the flux calculations become a sum of charges. In the next section, this will allow us to work with more complex systems.
+</div></section></div>
+<div id="fs-id1172100730613"><header><h3>Kiểm tra mức hiểu 6.3</h3></header><section>
+<div>
+<div id="fs-id1172098371394"><header/><section>
+<div id="fs-id1172096233521"><div>
+<p id="fs-id1172100840658">Tính thông lượng điện qua mặt khối lập phương kín cho mỗi phân bố điện tích thể hiện trong Hình 6.20.</p>
+<div id="CNX_UPhysics_23_02_CYU"><figure>
+<span id="fs-id1172100589169">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/01fc1592282bc35b24793b57333f284247294ea2" alt="Các hình a đến d cho thấy một hình hộp chữ nhật với một góc tại gốc của các trục tọa độ. Trong hình a, có một điện tích cộng 3.0 mu C trên bề mặt song song với mặt phẳng yz. Trong hình b, có một điện tích trừ 3.0 mu C trên bề mặt song song với mặt phẳng yz. Trong hình c, có một điện tích cộng 3.0 mu C trên bề mặt song song với mặt phẳng yz, một điện tích trừ 3.0 mu C trên trục y bên ngoài hình dạng và một điện tích cộng 6.0 mu C bên ngoài hình dạng. Trong hình d, có một điện tích trừ 3.0 mu C trên trục y bên ngoài hình dạng và các điện tích cộng 3.0 mu C và cộng 6.0 mu C bên ngoài hình dạng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.20 Một mặt Gauss khối lập phương với các phân bố điện tích khác nhau.</figcaption></figure></div>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1172098522322"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1172100904504">Dùng mô phỏng này để điều chỉnh độ lớn của điện tích và bán kính của mặt Gauss quanh nó. Xem điều này ảnh hưởng thế nào đến thông lượng tổng và độ lớn của điện trường tại mặt Gauss.</p>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_ecd1291a-d92d-495d-9f03-1afb30d91d63"><h2 id="page_ecd1291a-d92d-495d-9f03-1afb30d91d63_titlecreatedbycookbook">6.3 Áp dụng định luật Gauss</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích đối xứng cầu, đối xứng trụ và đối xứng phẳng là gì</li>
+<li>Nhận ra liệu một hệ cho trước có sở hữu một trong các đối xứng này hay không</li>
+<li>Áp dụng định luật Gauss để xác định điện trường của một hệ có một trong các đối xứng này</li></ul></section></div>
+
+<p id="fs-id1172099707061">Định luật Gauss rất hữu ích trong việc xác định các biểu thức cho điện trường, mặc dù định luật không trực tiếp về điện trường; nó về thông lượng điện. Hóa ra trong các tình huống có tính đối xứng nhất định (cầu, trụ, hoặc phẳng) trong phân bố điện tích, chúng ta có thể suy ra điện trường dựa trên kiến thức về thông lượng điện. Trong các hệ này, chúng ta có thể tìm một mặt Gauss S trên đó điện trường có độ lớn hằng số. Hơn nữa, nếu E→E→ song song với n^n^ ở mọi nơi trên mặt, thì E→·n^=E.E→·n^=E. (Nếu E→E→ và n^n^ đối song song ở mọi nơi trên mặt, thì E→·n^=−E.E→·n^=−E.) Sau đó định luật Gauss đơn giản hóa thành</p>
+
+<div id="fs-id1172099732024"><header/><section>
+<div id="fs-id1172102126502"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mi>E</mi></mrow></mrow></mstyle><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mi>E</mi><mi>A</mi><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mi>E</mi></mrow></mrow></mstyle><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mi>E</mi><mi>A</mi><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.6</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1172101904335">trong đó A là diện tích của mặt. Lưu ý rằng các đối xứng này dẫn đến việc biến đổi tích phân thông lượng thành tích của độ lớn điện trường và một diện tích thích hợp. Khi bạn dùng thông lượng này trong biểu thức cho định luật Gauss, bạn thu được một phương trình đại số mà bạn có thể giải cho độ lớn của điện trường, trông như</p>
+
+<div id="fs-id1172099378549"><math><semantics><mrow><mrow><mi>E</mi><mo>~</mo><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub><mspace/><mtext>area</mtext></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>~</mo><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub><mspace/><mtext>area</mtext></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1172099532381">Hướng của điện trường tại điểm P thu được từ tính đối xứng của phân bố điện tích và loại điện tích trong phân bố. Do đó, định luật Gauss có thể được dùng để xác định E→.E→. Đây là tóm tắt các bước chúng ta sẽ tuân theo:</p><div id="fs-id1172099905440"><header><h3>Chiến lược giải bài toán</h3></header><section>
+<div><h4>Định luật Gauss</h4>
+<ol id="fs-id1172101781402">
+<li>Nhận diện tính đối xứng không gian của phân bố điện tích. Đây là một bước đầu quan trọng cho phép chúng ta chọn mặt Gauss thích hợp. Ví dụ, một điện tích điểm cô lập có đối xứng cầu, và một đường điện tích vô hạn có đối xứng trụ.</li>
+<li>Chọn một mặt Gauss có cùng tính đối xứng như phân bố điện tích và nhận diện các hệ quả của nó. Với lựa chọn này, E→·n^E→·n^ dễ dàng xác định trên mặt Gauss.</li>
+<li>Đánh giá tích phân ∮SE→·n^dA∮SE→·n^dA trên mặt Gauss, tức là, tính thông lượng qua mặt. Tính đối xứng của mặt Gauss cho phép chúng ta đưa E→·n^E→·n^ ra ngoài tích phân.</li>
+<li>Xác định lượng điện tích bao quanh bởi mặt Gauss. Đây là một đánh giá của vế phải của phương trình đại diện định luật Gauss. Thường cần thực hiện một phép tích phân để thu điện tích ròng bao quanh.</li>
+<li>Đánh giá điện trường của phân bố điện tích. Trường nay có thể được tìm bằng kết quả của bước 3 và 4.</li>
+</ol>
+</div></section></div>
+
+<p id="fs-id1172099549855">Về cơ bản, chỉ có ba loại đối xứng cho phép định luật Gauss được dùng để suy ra điện trường. Chúng là</p>
+
+<ul id="fs-id1172097567913">
+<li>Một phân bố điện tích có đối xứng cầu</li>
+<li>Một phân bố điện tích có đối xứng trụ</li>
+<li>Một phân bố điện tích có đối xứng phẳng</li>
+</ul>
+
+<p id="fs-id1172099744051">Để khai thác tính đối xứng, chúng ta thực hiện các phép tính trong các hệ tọa độ thích hợp và dùng loại mặt Gauss đúng cho tính đối xứng đó, áp dụng bốn bước còn lại.</p>
+
+<section id="fs-id1172099544731"><h3>Phân bố điện tích có đối xứng cầu</h3>
+<p id="fs-id1172101907322">Một phân bố điện tích có đối xứng cầu nếu mật độ điện tích chỉ phụ thuộc vào khoảng cách từ một điểm trong không gian và không phụ thuộc vào hướng. Nói cách khác, nếu bạn quay hệ, nó không trông khác đi. Ví dụ, nếu một quả cầu bán kính R được nhiễm điện đồng đều với mật độ điện tích ρ0ρ0 thì phân bố có đối xứng cầu (Hình 6.21(a)). Mặt khác, nếu một quả cầu bán kính R được nhiễm điện sao cho nửa trên của quả cầu có mật độ điện tích đồng đều ρ1ρ1 và nửa dưới có mật độ điện tích đồng đều ρ2≠ρ1,ρ2≠ρ1, thì quả cầu không có đối xứng cầu vì mật độ điện tích phụ thuộc vào hướng (Hình 6.21(b)). Như vậy, không phải hình dạng của vật mà đúng hơn là hình dạng của phân bố điện tích xác định liệu một hệ có đối xứng cầu hay không.</p>
+<p id="fs-id1172097228876">Hình 6.21(c) cho thấy một quả cầu với bốn lớp vỏ khác nhau, mỗi lớp có mật độ điện tích đồng đều của riêng nó. Mặc dù đây là một tình huống mà mật độ điện tích trong toàn bộ quả cầu không đồng đều, hàm mật độ điện tích chỉ phụ thuộc vào khoảng cách từ tâm và không phụ thuộc vào hướng. Do đó, phân bố điện tích này có đối xứng cầu.</p>
+<div id="CNX_UPhysics_23_03_Symmetry"><figure>
+<span id="fs-id1172097148519">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c8b9f0981bf74c5adf030fda739f93b09561871c" alt="Hình a cho thấy một quả cầu tô màu đồng đều ký hiệu rho 0. Hình được ký hiệu đối xứng cầu. Hình b cho thấy một quả cầu mà nửa trên và nửa dưới của nó tô màu khác nhau. Bán cầu trên được ký hiệu rho 1 và bán cầu dưới được ký hiệu rho 2. Hình được ký hiệu không đối xứng cầu. Hình c cho thấy một quả cầu, cắt để cho thấy nhiều quả cầu đồng tâm màu khác nhau trong nó. Hình được ký hiệu đối xứng cầu." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.21 Minh họa các hệ đối xứng cầu và không đối xứng. Các tô bóng khác nhau chỉ ra các mật độ điện tích khác nhau. Điện tích trên các vật hình cầu không nhất thiết có nghĩa là các điện tích được phân bố với đối xứng cầu. Đối xứng cầu chỉ xảy ra khi mật độ điện tích không phụ thuộc vào hướng. Trong (a), các điện tích được phân bố đồng đều trong một quả cầu. Trong (b), nửa trên của quả cầu có mật độ điện tích khác nửa dưới; do đó, (b) không có đối xứng cầu. Trong (c), các điện tích nằm trong các lớp vỏ cầu có mật độ điện tích khác nhau, điều này có nghĩa là mật độ điện tích chỉ là một hàm của khoảng cách xuyên tâm từ tâm; do đó, hệ có đối xứng cầu.</figcaption></figure></div>
+<p id="fs-id1172099892112">Một cách tốt để xác định liệu bài toán của bạn có đối xứng cầu hay không là nhìn vào hàm mật độ điện tích trong tọa độ cầu, ρ(r,θ,ϕ)ρ(r,θ,ϕ). Nếu mật độ điện tích chỉ là một hàm của r, tức là ρ=ρ(r)ρ=ρ(r), thì bạn có đối xứng cầu. Nếu mật độ phụ thuộc vào θθ hoặc ϕϕ, bạn có thể thay đổi nó bằng phép quay; do đó, bạn sẽ không có đối xứng cầu.</p>
+<section id="fs-id1172101676296"><h4>Hệ quả của tính đối xứng</h4>
+<p id="fs-id1172101918575">Trong mọi trường hợp đối xứng cầu, điện trường tại bất kỳ điểm nào phải hướng xuyên tâm, vì điện tích và do đó, trường phải bất biến dưới phép quay. Do đó, dùng tọa độ cầu với gốc của chúng tại tâm của phân bố điện tích cầu, chúng ta có thể viết ra dạng mong đợi của điện trường tại một điểm P nằm cách tâm một khoảng r:</p>
+<div id="fs-id1172101889198"><math><semantics><mrow><mrow><mtext>Spherical symmetry:</mtext><mspace/><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>=</mo><msub><mi>E</mi><mi>P</mi></msub><mo>(</mo><mi>r</mi><mo>)</mo><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>,</mo></mrow></mrow><annotation-xml><mrow><mtext>Spherical symmetry:</mtext><mspace/><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>=</mo><msub><mi>E</mi><mi>P</mi></msub><mo>(</mo><mi>r</mi><mo>)</mo><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.7</span>
+</div>
+</div>
+<p id="fs-id1172099835778">trong đó r^r^ là vectơ đơn vị hướng theo hướng từ gốc đến điểm trường P. Thành phần xuyên tâm EPEP của điện trường có thể dương hoặc âm. Khi EP&gt;0,EP&gt;0, điện trường tại P hướng ra xa gốc, và khi EP&lt;0,EP&lt;0, điện trường tại P hướng về phía gốc.</p>
+</section>
+<section id="fs-id1172099924204"><h4>Mặt Gauss và tính thông lượng</h4>
+<p id="fs-id1172099753215">Bây giờ chúng ta có thể dùng dạng điện trường này để thu thông lượng của điện trường qua mặt Gauss. Đối với đối xứng cầu, mặt Gauss là một mặt cầu kín có cùng tâm như tâm của phân bố điện tích. Như vậy, hướng của vectơ diện tích của một phần tử diện tích trên mặt Gauss tại bất kỳ điểm nào song song với hướng của điện trường tại điểm đó, giả định điện tích ròng dương dẫn đến cả hai vectơ hướng xuyên tâm ra ngoài (Hình 6.22). Nếu điện tích ròng âm bên trong mặt Gauss, điện trường sẽ hướng đối song song với vectơ diện tích.</p>
+<div id="CNX_UPhysics_23_03_GaussianSf"><figure>
+<span id="fs-id1172099381104">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/78b272ebc20a790ec435ab97065b80ff883e3f35" alt="Hình cho thấy một vòng tròn ký hiệu các điện tích với tâm O và bán kính R. Một vòng tròn đồng tâm lớn hơn thể hiện bằng đường chấm được ký hiệu mặt Gauss. Một mũi tên ký hiệu r đánh dấu bán kính của vòng tròn ngoài. Một mũi tên ký hiệu r mũ được thể hiện dọc theo r. Một mảnh nhỏ nơi r chạm mặt Gauss được làm nổi bật và ký hiệu P. Từ đây, một mũi tên khác hướng ra ngoài cùng hướng với r. Điều này được ký hiệu vectơ E dưới P. Một mũi tên khác bắt nguồn từ đầu của vectơ E dưới P và hướng ra ngoài cùng hướng. Nó được ký hiệu delta vectơ A." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.22 Điện trường tại bất kỳ điểm nào của mặt Gauss cầu cho một phân bố điện tích đối xứng cầu song song với vectơ phần tử diện tích tại điểm đó, cho thông lượng là tích của độ lớn điện trường và giá trị của diện tích. Lưu ý rằng bán kính R của phân bố điện tích và bán kính r của mặt Gauss là các đại lượng khác nhau.</figcaption></figure></div>
+<p id="fs-id1172097382100">Độ lớn của điện trường E→E→ phải như nhau ở mọi nơi trên một mặt Gauss cầu đồng tâm với phân bố. Đối với một mặt cầu bán kính r,</p>
+<div id="fs-id1172099490588"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><msub><mi>E</mi><mi>P</mi></msub></mrow></mrow></mstyle><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><msub><mi>E</mi><mi>P</mi></msub><mspace/><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><msub><mi>E</mi><mi>P</mi></msub></mrow></mrow></mstyle><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><msub><mi>E</mi><mi>P</mi></msub><mspace/><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+</section>
+<section id="fs-id1172101808782"><h4>Dùng định luật Gauss</h4>
+<p id="fs-id1172101747858">Theo định luật Gauss, thông lượng qua một mặt kín bằng tổng điện tích bao quanh trong mặt kín chia cho độ điện thẩm của chân không ε0ε0. Đặt qencqenc là tổng điện tích bao quanh trong khoảng cách r từ gốc, đó là không gian bên trong mặt cầu Gauss bán kính r. Điều này cho mối quan hệ sau cho định luật Gauss:</p>
+<div id="fs-id1172099576643"><math><semantics><mrow><mrow><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>E</mi><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>E</mi><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172099719015">Do đó, điện trường tại điểm P cách tâm của một phân bố điện tích đối xứng cầu một khoảng r có độ lớn và hướng sau:</p>
+<div id="fs-id1172102139764"><math><semantics><mrow><mrow><mtext>Magnitude:</mtext><mspace/><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mtext>Magnitude:</mtext><mspace/><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow></annotation-xml></semantics></math><div>
+  <span>6.8</span>
+</div>
+</div>
+<p id="fs-id1172099599555">Hướng: xuyên tâm từ O đến P hoặc từ P đến O.</p>
+<p id="fs-id1172099882531">Hướng của trường tại điểm P phụ thuộc vào việc điện tích trong quả cầu dương hay âm. Đối với một điện tích ròng dương bao quanh trong mặt Gauss, hướng là từ O đến P, và đối với một điện tích ròng âm, hướng là từ P đến O. Đây là tất cả chúng ta cần cho một điện tích điểm, và bạn sẽ nhận thấy kết quả trên giống hệt kết quả cho một điện tích điểm. Tuy nhiên, định luật Gauss trở nên thực sự hữu ích trong các trường hợp điện tích chiếm một thể tích hữu hạn.</p>
+</section>
+<section id="fs-id1172099575952"><h4>Tính điện tích bao quanh</h4>
+<p id="fs-id1172099567421">Trường hợp thú vị hơn là khi một phân bố điện tích cầu chiếm một thể tích, và việc hỏi điện trường bên trong phân bố điện tích là gì do đó trở nên liên quan. Trong trường hợp này, điện tích bao quanh phụ thuộc vào khoảng cách r của điểm trường so với bán kính của phân bố điện tích R, như thể hiện trong Hình 6.23.</p>
+<div id="CNX_UPhysics_23_03_EoutEin"><figure>
+<span id="fs-id1172099877962">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c8721c3673e9b73a18111de823972b77076f0b5e" alt="Hình a cho thấy một vòng tròn chấm S với tâm O và bán kính r, và một vòng tròn đồng tâm lớn hơn bán kính R. Một mũi tên nhỏ hướng ra ngoài từ S. Điều này được ký hiệu vectơ E dưới trong. S được ký hiệu mặt Gauss cho vectơ E dưới trong. Hình b cho thấy một vòng tròn chấm S với tâm O và bán kính r, và một vòng tròn đồng tâm nhỏ hơn bán kính R. Một mũi tên nhỏ hướng ra ngoài từ S. Điều này được ký hiệu vectơ E dưới ngoài. S được ký hiệu mặt Gauss cho vectơ E dưới ngoài." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.23 Một phân bố điện tích đối xứng cầu và mặt Gauss dùng để tìm trường (a) bên trong và (b) bên ngoài phân bố.</figcaption></figure></div>
+<p id="fs-id1172101945583">Nếu điểm P nằm bên ngoài phân bố điện tích — tức là, nếu r≥Rr≥R — thì mặt Gauss chứa P bao quanh mọi điện tích trong quả cầu. Trong trường hợp này, qencqenc bằng tổng điện tích trong quả cầu. Mặt khác, nếu điểm P nằm trong phân bố điện tích cầu, tức là, nếu r&lt;R,r&lt;R, thì mặt Gauss bao quanh một quả cầu nhỏ hơn quả cầu phân bố điện tích. Trong trường hợp này, qencqenc nhỏ hơn tổng điện tích hiện diện trong quả cầu. Tham chiếu Hình 6.23, chúng ta có thể viết qencqenc là</p>
+<div id="fs-id1172099647494"><math><semantics><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><msub><mi>q</mi><mrow><mtext>tot</mtext></mrow></msub><mo>(</mo><mtext>total charge</mtext><mo>)</mo><mspace/><mtext>if</mtext><mspace/><mi>r</mi><mo>≥</mo><mi>R</mi></mtd></mtr><mtr><mtd><msub><mi>q</mi><mrow><mtext>within</mtext><mspace/><mi>r</mi><mspace/><mtext>&lt;</mtext><mspace/><mi>R</mi></mrow></msub><mo>(</mo><mtext>only charge within</mtext><mspace/><mi>r</mi><mspace/><mtext>&lt;</mtext><mspace/><mi>R</mi><mo>)</mo><mspace/><mtext>if</mtext><mspace/><mi>r</mi><mspace/><mtext>&lt;</mtext><mspace/><mi>R</mi></mtd></mtr></mtable></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><msub><mi>q</mi><mrow><mtext>tot</mtext></mrow></msub><mo>(</mo><mtext>total charge</mtext><mo>)</mo><mspace/><mtext>if</mtext><mspace/><mi>r</mi><mo>≥</mo><mi>R</mi></mtd></mtr><mtr><mtd><msub><mi>q</mi><mrow><mtext>within</mtext><mspace/><mi>r</mi><mspace/><mtext>&lt;</mtext><mspace/><mi>R</mi></mrow></msub><mo>(</mo><mtext>only charge within</mtext><mspace/><mi>r</mi><mspace/><mtext>&lt;</mtext><mspace/><mi>R</mi><mo>)</mo><mspace/><mtext>if</mtext><mspace/><mi>r</mi><mspace/><mtext>&lt;</mtext><mspace/><mi>R</mi></mtd></mtr></mtable></mrow><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101881535">Trường tại một điểm bên ngoài phân bố điện tích cũng được gọi là E→outE→out, và trường tại một điểm bên trong phân bố điện tích được gọi là E→in.E→in. Tập trung vào hai loại điểm trường, hoặc bên trong hoặc bên ngoài phân bố điện tích, bây giờ chúng ta có thể viết độ lớn của điện trường là</p>
+<div id="fs-id1172099625222"><math><semantics><mrow><mrow><mi>P</mi><mspace/><mtext>outside sphere</mtext><mspace/><msub><mi>E</mi><mrow><mtext>out</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mrow><msub><mi>q</mi><mrow><mtext>tot</mtext></mrow></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mi>P</mi><mspace/><mtext>outside sphere</mtext><mspace/><msub><mi>E</mi><mrow><mtext>out</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mrow><msub><mi>q</mi><mrow><mtext>tot</mtext></mrow></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow></annotation-xml></semantics></math><div>
+  <span>6.9</span>
+</div>
+</div>
+<div id="fs-id1172097145255"><math><semantics><mrow><mrow><mi>P</mi><mspace/><mtext>inside sphere</mtext><mspace/><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mrow><msub><mi>q</mi><mrow><mtext>within</mtext><mspace/><mi>r</mi><mspace/><mtext>&lt;</mtext><mspace/><mi>R</mi></mrow></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>P</mi><mspace/><mtext>inside sphere</mtext><mspace/><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mrow><msub><mi>q</mi><mrow><mtext>within</mtext><mspace/><mi>r</mi><mspace/><mtext>&lt;</mtext><mspace/><mi>R</mi></mrow></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.10</span>
+</div>
+</div>
+<p id="fs-id1172099451833">Lưu ý rằng điện trường bên ngoài một phân bố điện tích đối xứng cầu giống hệt điện trường của một điện tích điểm tại tâm có điện tích bằng tổng điện tích của phân bố điện tích cầu. Điều này đáng chú ý vì các điện tích không chỉ nằm tại tâm. Bây giờ chúng ta làm ra các ví dụ cụ thể về phân bố điện tích cầu, bắt đầu với trường hợp một quả cầu nhiễm điện đồng đều.</p>
+<div id="fs-id1172101926498"><header><h3>Ví dụ 6.6</h3></header><section>
+<div>
+<p id="fs-id1172099892044"/><h4>Quả cầu nhiễm điện đồng đều</h4>
+A sphere of radius <em>R</em>, such as that shown in <a href="6-3-applying-gausss-law#CNX_UPhysics_23_03_EoutEin">Hình 6.23</a>, has a uniform volume charge density <span><math><semantics><mrow><mrow><msub><mi>ρ</mi><mn>0</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>ρ</mi><mn>0</mn></msub></mrow></annotation-xml></semantics></math></span>. Find the electric field at a point outside the sphere and at a point inside the sphere.
+<p id="fs-id1172102071087"/><h4>Chiến lược</h4>
+Apply the Gauss’s law problem-solving strategy, where we have already worked out the flux calculation.
+<p id="fs-id1172099497942"/><h4>Lời giải</h4>
+The charge enclosed by the Gaussian surface is given by
+<div id="fs-id1172097185354"><math><semantics><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><msub><mrow><mstyle><mrow><mo>∫</mo><mi>ρ</mi></mrow></mstyle></mrow><mn>0</mn></msub><mi>d</mi><mi>V</mi><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>r</mi></msubsup><mrow><msub><mi>ρ</mi><mn>0</mn></msub><mn>4</mn><mi>π</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mn>2</mn></msup><mi>d</mi><msup><mi>r</mi><mo>′</mo></msup><mo>=</mo></mrow></mrow></mstyle><msub><mi>ρ</mi><mn>0</mn></msub><mrow><mo>(</mo><mrow><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow><mo>)</mo></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><msub><mrow><mstyle><mrow><mo>∫</mo><mi>ρ</mi></mrow></mstyle></mrow><mn>0</mn></msub><mi>d</mi><mi>V</mi><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>r</mi></msubsup><mrow><msub><mi>ρ</mi><mn>0</mn></msub><mn>4</mn><mi>π</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mn>2</mn></msup><mi>d</mi><msup><mi>r</mi><mo>′</mo></msup><mo>=</mo></mrow></mrow></mstyle><msub><mi>ρ</mi><mn>0</mn></msub><mrow><mo>(</mo><mrow><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow><mo>)</mo></mrow><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172099374569">Câu trả lời cho biên độ điện trường sau đó có thể được viết ra ngay lập tức cho một điểm bên ngoài quả cầu, ký hiệu Eout,Eout, và một điểm bên trong quả cầu, ký hiệu Ein.Ein.</p>
+<div id="fs-id1172099545299"><math><semantics><mrow><mtable><mtr><mtd><msub><mi>E</mi><mrow><mtext>out</mtext></mrow></msub></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mrow><msub><mi>q</mi><mrow><mtext>tot</mtext></mrow></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace/><msub><mi>q</mi><mrow><mtext>tot</mtext></mrow></msub><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>R</mi><mn>3</mn></msup><mspace/><msub><mi>ρ</mi><mn>0</mn></msub><mo>,</mo></mtd></mtr><mtr><mtd><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>ρ</mi><mn>0</mn></msub><mi>r</mi></mrow><mrow><mn>3</mn><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>,</mo><mspace/><mtext>since</mtext><mspace/><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mspace/><msub><mi>ρ</mi><mn>0</mn></msub><mo>.</mo></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><msub><mi>E</mi><mrow><mtext>out</mtext></mrow></msub></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mrow><msub><mi>q</mi><mrow><mtext>tot</mtext></mrow></msub></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace/><msub><mi>q</mi><mrow><mtext>tot</mtext></mrow></msub><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>R</mi><mn>3</mn></msup><mspace/><msub><mi>ρ</mi><mn>0</mn></msub><mo>,</mo></mtd></mtr><mtr><mtd><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>ρ</mi><mn>0</mn></msub><mi>r</mi></mrow><mrow><mn>3</mn><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>,</mo><mspace/><mtext>since</mtext><mspace/><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup><mspace/><msub><mi>ρ</mi><mn>0</mn></msub><mo>.</mo></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1172099399293">Thú vị khi lưu ý rằng độ lớn của điện trường tăng bên trong vật liệu khi bạn đi ra ngoài, vì lượng điện tích bao quanh bởi mặt Gauss tăng theo thể tích. Cụ thể, điện tích bao quanh tăng ∝r3∝r3, trong khi trường từ mỗi phần tử điện tích vô cùng nhỏ giảm ∝1/r2∝1/r2 với kết quả ròng là điện trường trong phân bố tăng cường độ tuyến tính theo bán kính. Độ lớn của điện trường bên ngoài quả cầu giảm khi bạn đi xa các điện tích, vì điện tích bao gồm vẫn như nhau nhưng khoảng cách tăng. Hình 6.24 hiển thị sự biến thiên của độ lớn điện trường theo khoảng cách từ tâm của một quả cầu nhiễm điện đồng đều.</p>
+<div id="CNX_UPhysics_23_03_NonConduct"><figure>
+<span id="fs-id1172099512202">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/275e9cb9da20970c48cb6f10bea5e729823a180a" alt="Hình cho thấy một đồ thị E so với r. Đường cong tăng theo đường thẳng ký hiệu E tỉ lệ với r, đạt đỉnh và giảm theo đường cong ký hiệu E tỉ lệ với 1 trên r bình phương. Đỉnh có giá trị x là R và giá trị y là E dưới R." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.24 Điện trường của một quả cầu không dẫn điện, nhiễm điện đồng đều tăng bên trong quả cầu đến cực đại tại bề mặt rồi giảm như 1/r21/r2. Ở đây, ER=ρ0R3ε0ER=ρ0R3ε0. Điện trường do một phân bố điện tích cầu có mật độ điện tích đồng đều và tổng điện tích Q như một hàm của khoảng cách từ tâm của phân bố.</figcaption></figure></div>
+<p id="fs-id1172101946569">Hướng của điện trường tại bất kỳ điểm P nào là xuyên tâm ra ngoài từ gốc nếu ρ0ρ0 dương, và vào trong (tức là, về phía tâm) nếu ρ0ρ0 âm. Điện trường tại một số điểm không gian đại diện được hiển thị trong Hình 6.25 mà tọa độ xuyên tâm r của chúng là r=R/2r=R/2, r=Rr=R, và r=2Rr=2R.</p>
+<div id="CNX_UPhysics_23_03_EFieldVect"><figure>
+<span id="fs-id1172102027506">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cbc20c9096d34fee8e7d5453d6106ecc089f5e93" alt="Hình cho thấy ba vòng tròn đồng tâm. Vòng nhỏ nhất là chấm và ký hiệu r bằng R trên 2. Vòng giữa được ký hiệu r bằng R và vòng lớn nhất, cũng chấm, được ký hiệu r bằng 2R. Các mũi tên ký hiệu vectơ E bắt nguồn từ mỗi vòng tròn và hướng ra ngoài, vuông góc với vòng tròn. Những mũi tên trên vòng tròn ngoài nhỏ nhất và những mũi tên trên vòng tròn giữa dài nhất." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.25 Các vectơ điện trường bên trong và bên ngoài một quả cầu nhiễm điện đồng đều.</figcaption></figure></div>
+<p id="fs-id1172099729968"/><h4>Ý nghĩa</h4>
+Notice that <span><math><semantics><mrow><mrow><msub><mi>E</mi><mrow><mtext>out</mtext></mrow></msub></mrow></mrow><annotation-xml><mrow><msub><mi>E</mi><mrow><mtext>out</mtext></mrow></msub></mrow></annotation-xml></semantics></math></span> has the same form as the equation of the electric field of an isolated point charge. In determining the electric field of a uniform spherical charge distribution, we can therefore assume that all of the charge inside the appropriate spherical Gaussian surface is located at the center of the distribution.
+</div></section></div>
+<div id="fs-id1172099661256"><header><h3>Ví dụ 6.7</h3></header><section>
+<div>
+<p id="fs-id1172099508186"/><h4>Quả cầu nhiễm điện không đồng đều</h4>
+A non-conducting sphere of radius <em>R</em> has a non-uniform charge density that varies with the distance from its center as given by
+<div id="fs-id1172099514306"><math><semantics><mrow><mrow><mi>ρ</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>a</mi><msup><mi>r</mi><mi>n</mi></msup><mspace/><mo>(</mo><mi>r</mi><mo>≤</mo><mi>R</mi><mo>;</mo><mi>n</mi><mo>≥</mo><mn>0</mn><mo>)</mo><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>ρ</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>a</mi><msup><mi>r</mi><mi>n</mi></msup><mspace/><mo>(</mo><mi>r</mi><mo>≤</mo><mi>R</mi><mo>;</mo><mi>n</mi><mo>≥</mo><mn>0</mn><mo>)</mo><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172099647118">trong đó a là một hằng số. Chúng ta yêu cầu n≥0n≥0 để mật độ điện tích không không xác định tại r=0r=0. Tìm điện trường tại một điểm bên ngoài quả cầu và tại một điểm bên trong quả cầu.</p>
+<p id="fs-id1172099511549"/><h4>Chiến lược</h4>
+Apply the Gauss’s law strategy given above, where we work out the enclosed charge integrals separately for cases inside and outside the sphere.
+<p id="fs-id1172099546037"/><h4>Lời giải</h4>
+Since the given charge density function has only a radial dependence and no dependence on direction, we have a spherically symmetrical situation. Therefore, the magnitude of the electric field at any point is given above and the direction is radial. We just need to find the enclosed charge <span><math><semantics><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>,</mo></mrow></annotation-xml></semantics></math></span> which depends on the location of the field point.
+<p id="fs-id1172101891960">Một lưu ý về ký hiệu: chúng ta dùng r′r′ để định vị các điện tích trong phân bố điện tích và r để định vị (các) điểm trường tại (các) mặt Gauss. Chữ R được dùng cho bán kính của phân bố điện tích.</p>
+<p id="fs-id1172102082055">Vì mật độ điện tích không hằng số ở đây, chúng ta cần lấy tích phân hàm mật độ điện tích trên thể tích bao quanh bởi mặt Gauss. Do đó, chúng ta thiết lập bài toán cho các điện tích trong một lớp vỏ cầu, giả sử giữa r′r′ và r′+dr′,r′+dr′, như thể hiện trong Hình 6.26. Thể tích điện tích trong lớp vỏ có chiều rộng vô cùng nhỏ bằng tích của diện tích mặt 4πr′24πr′2 và độ dày dr′dr′. Nhân thể tích với mật độ tại vị trí này, là ar′nar′n, cho điện tích trong lớp vỏ:</p>
+<div id="fs-id1172102001235"><math><semantics><mrow><mrow><mi>d</mi><mi>q</mi><mo>=</mo><mi>a</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mi>n</mi></msup><mspace/><mn>4</mn><mi>π</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mn>2</mn></msup><mi>d</mi><msup><mi>r</mi><mo>′</mo></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>q</mi><mo>=</mo><mi>a</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mi>n</mi></msup><mspace/><mn>4</mn><mi>π</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mn>2</mn></msup><mi>d</mi><msup><mi>r</mi><mo>′</mo></msup><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<div id="CNX_UPhysics_23_03_SpherSym"><figure>
+<span id="fs-id1172099493181">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7479876a9acce4758b24972e1280c17415a032d7" alt="Hình cho thấy bốn vòng tròn đồng tâm. Bắt đầu từ vòng nhỏ nhất, bán kính của chúng được ký hiệu: r phẩy, r phẩy cộng d r phẩy, R và r. Vòng tròn ngoài cùng là chấm và ký hiệu mặt Gauss." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.26 Đối xứng cầu với phân bố điện tích không đồng đều. Trong loại bài toán này, chúng ta cần bốn bán kính: R là bán kính của phân bố điện tích, r là bán kính của mặt Gauss, r′r′ là bán kính trong của lớp vỏ cầu, và r′+dr′r′+dr′ là bán kính ngoài của lớp vỏ cầu. Lớp vỏ cầu được dùng để tính điện tích bao quanh trong mặt Gauss. Phạm vi cho r′r′ là từ 0 đến r cho trường tại một điểm bên trong phân bố điện tích và từ 0 đến R cho trường tại một điểm bên ngoài phân bố điện tích. Nếu r&gt;Rr&gt;R, thì mặt Gauss bao quanh thể tích lớn hơn phân bố điện tích, nhưng thể tích bổ sung không đóng góp vào qencqenc.</figcaption></figure></div>
+<p id="fs-id1172102142810">(a) Trường tại một điểm bên ngoài phân bố điện tích. Trong trường hợp này, mặt Gauss, chứa điểm trường P, có bán kính r lớn hơn bán kính R của phân bố điện tích, r&gt;Rr&gt;R. Do đó, mọi điện tích của phân bố điện tích được bao quanh trong mặt Gauss. Lưu ý rằng không gian giữa r′=Rr′=R và r′=rr′=r trống điện tích và do đó không đóng góp vào tích phân trên thể tích bao quanh bởi mặt Gauss:</p>
+<div id="fs-id1172099387854"><math><semantics><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mstyle><mrow><mo>∫</mo><mspace/><mrow><mi>d</mi><mi>q</mi></mrow></mrow></mstyle><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>R</mi></msubsup><mspace/><mrow><mi>a</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mi>n</mi></msup></mrow></mrow></mstyle><mspace/><mn>4</mn><mi>π</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mn>2</mn></msup><mi>d</mi><msup><mi>r</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mi>a</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac><msup><mi>R</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mstyle><mrow><mo>∫</mo><mspace/><mrow><mi>d</mi><mi>q</mi></mrow></mrow></mstyle><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>R</mi></msubsup><mspace/><mrow><mi>a</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mi>n</mi></msup></mrow></mrow></mstyle><mspace/><mn>4</mn><mi>π</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mn>2</mn></msup><mi>d</mi><msup><mi>r</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mi>a</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac><msup><mi>R</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msup><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172099601248">Điều này được dùng trong kết quả tổng quát cho E→outE→out ở trên để thu điện trường tại một điểm bên ngoài phân bố điện tích là</p>
+<div id="fs-id1172099897568"><math><semantics><mrow><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mrow><mtext>out</mtext></mrow></msub><mo>=</mo><mrow><mo>[</mo><mrow><mfrac><mrow><mi>a</mi><msup><mi>R</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msup></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub><mo>(</mo><mi>n</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mfrac></mrow><mo>]</mo></mrow><mfrac><mn>1</mn><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mrow><mtext>out</mtext></mrow></msub><mo>=</mo><mrow><mo>[</mo><mrow><mfrac><mrow><mi>a</mi><msup><mi>R</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msup></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub><mo>(</mo><mi>n</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mfrac></mrow><mo>]</mo></mrow><mfrac><mn>1</mn><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101985346">trong đó r^r^ là một vectơ đơn vị theo hướng từ gốc đến điểm trường tại mặt Gauss.</p>
+<p id="fs-id1172099757446">(b) Trường tại một điểm bên trong phân bố điện tích. Mặt Gauss nay bị chôn bên trong phân bố điện tích, với r&lt;Rr&lt;R. Do đó, chỉ những điện tích trong phân bố nằm trong khoảng cách r từ tâm của phân bố điện tích cầu mới tính trong rencrenc:</p>
+<div id="fs-id1172099471211"><math><semantics><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>r</mi></msubsup><mrow><mi>a</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mi>n</mi></msup><mn>4</mn><mi>π</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mn>2</mn></msup><mspace/><mi>d</mi><msup><mi>r</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mi>a</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac><msup><mi>r</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msup></mrow></mrow></mstyle><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>r</mi></msubsup><mrow><mi>a</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mi>n</mi></msup><mn>4</mn><mi>π</mi><msup><msup><mi>r</mi><mo>′</mo></msup><mn>2</mn></msup><mspace/><mi>d</mi><msup><mi>r</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mi>a</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac><msup><mi>r</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msup></mrow></mrow></mstyle><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172099388438">Bây giờ, dùng kết quả tổng quát ở trên cho E→in,E→in, chúng ta tìm điện trường tại một điểm cách tâm một khoảng r và nằm trong phân bố điện tích là</p>
+<div id="fs-id1172099379312"><math><semantics><mrow><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mrow><mtext>in</mtext></mrow></msub><mo>=</mo><mrow><mo>[</mo><mrow><mfrac><mi>a</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub><mo>(</mo><mi>n</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mfrac></mrow><mo>]</mo></mrow><msup><mi>r</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mrow><mtext>in</mtext></mrow></msub><mo>=</mo><mrow><mo>[</mo><mrow><mfrac><mi>a</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub><mo>(</mo><mi>n</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mfrac></mrow><mo>]</mo></mrow><msup><mi>r</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172102098508">trong đó thông tin hướng được bao gồm bằng cách dùng vectơ xuyên tâm đơn vị.</p>
+</div></section></div>
+<div id="fs-id1172099655627"><header><h3>Kiểm tra mức hiểu 6.4</h3></header><section>
+<div>
+<div id="fs-id1172101804653"><header/><section>
+<div id="fs-id1172094901087"><div>
+<p id="fs-id1172099467845">Kiểm tra rằng các điện trường cho quả cầu rút gọn thành các giá trị đúng cho một điện tích điểm.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+</section>
+
+<section id="fs-id1172101801869"><h3>Phân bố điện tích có đối xứng trụ</h3>
+<p id="fs-id1172101812754">Một phân bố điện tích có đối xứng trụ nếu mật độ điện tích chỉ phụ thuộc vào khoảng cách r từ trục của một hình trụ và không được biến thiên dọc theo trục hoặc theo hướng quanh trục. Nói cách khác, nếu hệ của bạn biến thiên nếu bạn quay nó quanh trục, hoặc dịch nó dọc theo trục, bạn không có đối xứng trụ.</p>
+<p id="fs-id1172102150058">Hình 6.27 cho thấy bốn tình huống trong đó các điện tích được phân bố trong một hình trụ. Một mật độ điện tích đồng đều ρ0ρ0 trong một dây thẳng vô hạn có đối xứng trụ, và một hình trụ dài vô hạn có mật độ điện tích hằng số ρ0ρ0 cũng vậy. Một hình trụ dài vô hạn có các mật độ điện tích khác nhau dọc theo chiều dài của nó, như mật độ điện tích ρ1ρ1 cho z&gt;0z&gt;0 và ρ2≠ρ1ρ2≠ρ1 cho z&lt;0z&lt;0, không có đối xứng trụ dùng được cho khóa học này. Một hình trụ trong đó mật độ điện tích biến thiên theo hướng, như mật độ điện tích ρ1ρ1 cho 0≤θ&lt;π0≤θ&lt;π và ρ2≠ρ1ρ2≠ρ1 cho π≤θ&lt;2ππ≤θ&lt;2π, cũng không. Một hệ với các lớp vỏ trụ đồng tâm, mỗi lớp có mật độ điện tích đồng đều, mặc dù khác nhau trong các lớp vỏ khác nhau, như trong Hình 6.27(d), có đối xứng trụ nếu chúng dài vô hạn. Yêu cầu chiều dài vô hạn là do mật độ điện tích thay đổi dọc theo trục của một hình trụ hữu hạn. Trong các hệ thực, chúng ta không có hình trụ vô hạn; tuy nhiên, nếu vật hình trụ dài hơn đáng kể so với bán kính từ nó mà chúng ta quan tâm, thì phép gần đúng một hình trụ vô hạn trở nên hữu ích.</p>
+<div id="CNX_UPhysics_23_03_CylSymm"><figure>
+<span id="fs-id1172099467123">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/68007c31fa73310fa0d50abf8e41689965ad4b08" alt="Các hình a đến d cho thấy một hình trụ. Trong hình a, ký hiệu đối xứng trụ, hình trụ được tô màu đồng đều và ký hiệu rho không. Trong hình b, ký hiệu không đối xứng trụ, nửa trên và nửa dưới của hình trụ khác màu. Phần trên được ký hiệu rho 1 và phần dưới được ký hiệu rho 2. Trong hình c, ký hiệu không đối xứng trụ, nửa trái và nửa phải của hình trụ khác màu. Phần trái được ký hiệu rho 1 và phần phải được ký hiệu rho 2. Trong hình d, nhiều phần đồng tâm được thấy trong hình trụ. Hình được ký hiệu đối xứng trụ." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.27 Để xác định liệu một phân bố điện tích cho trước có đối xứng trụ hay không, hãy nhìn vào mặt cắt ngang của một hình trụ “dài vô hạn”. Nếu mật độ điện tích không phụ thuộc vào góc cực của mặt cắt ngang hoặc dọc theo trục, thì bạn có đối xứng trụ. (a) Mật độ điện tích hằng số trong hình trụ; (b) nửa trên của hình trụ có mật độ điện tích khác nửa dưới; (c) nửa trái của hình trụ có mật độ điện tích khác nửa phải; (d) các điện tích hằng số trong các vòng trụ khác nhau, nhưng mật độ không phụ thuộc vào góc cực. Trường hợp (a) và (d) có đối xứng trụ, trong khi (b) và (c) không.</figcaption></figure></div>
+<section id="fs-id1172101754010"><h4>Hệ quả của tính đối xứng</h4>
+<p id="fs-id1172099716869">Trong mọi trường hợp đối xứng trụ, điện trường E→PE→P tại bất kỳ điểm P nào cũng phải thể hiện đối xứng trụ.</p>
+<p id="fs-id1172101732867">Đối xứng trụ: E→P=EP(r)r^E→P=EP(r)r^,</p>
+<p id="fs-id1172099508338">trong đó chúng ta xét một điện tích ròng dương bên trong mặt Gauss, r là khoảng cách từ trục và r^r^ là một vectơ đơn vị hướng vuông góc ra xa trục (Hình 6.28).</p>
+<div id="CNX_UPhysics_23_03_ElecField"><figure>
+<span id="fs-id1172099512260">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3ed29683e3a4aa64916e59bf9dc250b67a346729" alt="Một hình trụ được thể hiện bằng đường chấm. Một phần hình tròn trong hình trụ, tại tâm của nó được làm nổi bật. Bán kính của vòng tròn và của hình trụ được ký hiệu r. Điểm nơi r chạm hình trụ được ký hiệu P. Một mũi tên ký hiệu r mũ bắt nguồn từ P và hướng ra ngoài cùng đường với r." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.28 Điện trường trong một tình huống đối xứng trụ chỉ phụ thuộc vào khoảng cách từ trục. Hướng của điện trường hướng ra xa trục đối với các điện tích dương và về phía trục đối với các điện tích âm.</figcaption></figure></div>
+</section>
+<section id="fs-id1172099643326"><h4>Mặt Gauss và tính thông lượng</h4>
+<p id="fs-id1172099548416">Để sử dụng hướng và sự phụ thuộc hàm của điện trường, chúng ta chọn một mặt Gauss kín có hình dạng một hình trụ có cùng trục như trục của phân bố điện tích. Thông lượng qua mặt này có bán kính s và chiều cao L dễ tính nếu chúng ta chia nhiệm vụ của mình thành hai phần: (a) thông lượng qua các đầu phẳng và (b) thông lượng qua mặt cong (Hình 6.29).</p>
+<div id="CNX_UPhysics_23_03_GaussSurf"><figure>
+<span id="fs-id1172101737830">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3ab95aaa076601c240165acfc6cf1e03ced3dd10" alt="Hình cho thấy một hình trụ chiều dài L. Một đường vuông góc với trục nối trục với điểm P trên bề mặt của hình trụ. Một mũi tên ký hiệu delta vectơ A hướng ra ngoài từ P cùng hướng với đường. Một mũi tên khác ký hiệu vectơ E dưới P bắt nguồn từ đầu của mũi tên đầu tiên và hướng cùng hướng. Một mũi tên thứ ba ký hiệu delta vectơ A hướng ra ngoài từ mặt trên của hình trụ, vuông góc với nó. Một mũi tên ký hiệu vectơ E bắt nguồn từ đáy của mũi tên thứ ba và vuông góc với nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.29 Mặt Gauss trong trường hợp đối xứng trụ. Điện trường tại một mảnh hoặc song song hoặc vuông góc với pháp tuyến của mảnh của mặt Gauss.</figcaption></figure></div>
+<p id="fs-id1172101922462">Điện trường vuông góc với mặt bên hình trụ và song song với các nắp đầu phẳng của mặt. Thông lượng qua phần hình trụ là</p>
+<div id="fs-id1172102071248"><math><semantics><mrow><mrow><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mi>E</mi><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>E</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi><mo>)</mo></mrow></mrow></mstyle></mrow></mrow></mstyle><mo>,</mo></mrow></mrow><annotation-xml><mrow><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mi>E</mi><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>E</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi><mo>)</mo></mrow></mrow></mstyle></mrow></mrow></mstyle><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172099510507">trong khi thông lượng qua các nắp đầu bằng không vì E→·n^=0E→·n^=0 ở đó. Như vậy, thông lượng là</p>
+<div id="fs-id1172097227552"><math><semantics><mrow><mrow><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo></mrow></mrow></mstyle><mi>E</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi><mo>)</mo><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi><mi>E</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo></mrow></mrow></mstyle><mi>E</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi><mo>)</mo><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi><mi>E</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+</section>
+<section id="fs-id1172101771037"><h4>Dùng định luật Gauss</h4>
+<p id="fs-id1172101911131">Theo định luật Gauss, thông lượng phải bằng lượng điện tích trong thể tích bao quanh bởi mặt này, chia cho độ điện thẩm của không gian tự do. Khi bạn thực hiện phép tính cho một hình trụ chiều dài L, bạn thấy rằng qencqenc của định luật Gauss tỉ lệ trực tiếp với L. Hãy viết nó là điện tích trên đơn vị chiều dài (λenc)(λenc) nhân chiều dài L:</p>
+<div id="fs-id1172099812198"><math><semantics><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub><mi>L</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub><mi>L</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101735657">Do đó, định luật Gauss cho bất kỳ phân bố điện tích đối xứng trụ nào cho độ lớn sau của điện trường cách trục một khoảng r:</p>
+<div id="fs-id1172102115873"><math><semantics><mrow><mrow><mtext>Magnitude:</mtext><mspace/><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><mn>2</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mn>1</mn><mi>r</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>Magnitude:</mtext><mspace/><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub></mrow><mrow><mn>2</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mn>1</mn><mi>r</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172102105970">Điện tích trên đơn vị chiều dài λencλenc phụ thuộc vào việc điểm trường ở bên trong hay bên ngoài hình trụ phân bố điện tích, cũng như chúng ta đã thấy đối với phân bố cầu.</p>
+</section>
+<section id="fs-id1172101613640"><h4>Tính điện tích bao quanh</h4>
+<p id="fs-id1172101766912">Đặt R là bán kính của hình trụ trong đó các điện tích được phân bố theo cách đối xứng trụ. Đặt điểm trường P cách trục một khoảng s. (Mặt bên của mặt Gauss bao gồm điểm trường P.) Khi r&gt;Rr&gt;R (tức là, khi P ở bên ngoài phân bố điện tích), mặt Gauss bao gồm mọi điện tích trong hình trụ bán kính R và chiều dài L. Khi r&lt;Rr&lt;R (P nằm bên trong phân bố điện tích), thì chỉ điện tích trong một hình trụ bán kính s và chiều dài L được bao quanh bởi mặt Gauss:</p>
+<div id="fs-id1172101839816"><math><semantics><mrow><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub><mi>L</mi><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mo>(</mo><mtext>total charge</mtext><mo>)</mo><mspace/><mtext>if</mtext><mspace/><mi>r</mi><mo>≥</mo><mi>R</mi></mtd></mtr><mtr><mtd><mo>(</mo><mtext>only charge within</mtext><mspace/><mi>r</mi><mo>&lt;</mo><mi>R</mi><mo>)</mo><mspace/><mtext>if</mtext><mspace/><mi>r</mi><mo>&lt;</mo><mi>R</mi></mtd></mtr></mtable></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub><mi>L</mi><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mo>(</mo><mtext>total charge</mtext><mo>)</mo><mspace/><mtext>if</mtext><mspace/><mi>r</mi><mo>≥</mo><mi>R</mi></mtd></mtr><mtr><mtd><mo>(</mo><mtext>only charge within</mtext><mspace/><mi>r</mi><mo>&lt;</mo><mi>R</mi><mo>)</mo><mspace/><mtext>if</mtext><mspace/><mi>r</mi><mo>&lt;</mo><mi>R</mi></mtd></mtr></mtable></mrow><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<div id="fs-id1172101759628"><header><h3>Ví dụ 6.8</h3></header><section>
+<div>
+<p id="fs-id1172099484567"/><h4>Lớp vỏ trụ nhiễm điện đồng đều</h4>
+A very long non-conducting cylindrical shell of radius <em>R</em> has a uniform surface charge density<span><math><semantics><mrow><mrow><msub><mi>σ</mi><mn>0</mn></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>σ</mi><mn>0</mn></msub><mo>.</mo></mrow></annotation-xml></semantics></math></span> Find the electric field (a) at a point outside the shell and (b) at a point inside the shell.
+<p id="fs-id1172099622836"/><h4>Chiến lược</h4>
+Apply the Gauss’s law strategy given earlier, where we treat the cases inside and outside the shell separately.
+<p id="fs-id1172101681104"/><h4>Lời giải</h4>
+<ol id="fs-id1172099410679">
+<li><strong>Electric field at a point outside the shell.</strong> For a point outside the cylindrical shell, the Gaussian surface is the surface of a cylinder of radius <math><semantics><mrow><mrow><mi>r</mi><mo>&gt;</mo><mi>R</mi></mrow></mrow><annotation-xml><mrow><mi>r</mi><mo>&gt;</mo><mi>R</mi></mrow></annotation-xml></semantics></math> and length <em>L</em>, as shown in <a href="6-3-applying-gausss-law#CNX_UPhysics_23_03_Cylinder">Hình 6.30</a>. The charge enclosed by the Gaussian cylinder is equal to the charge on the cylindrical shell of length <em>L</em>. Therefore, <math><semantics><mrow><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub></mrow></mrow><annotation-xml><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub></mrow></annotation-xml></semantics></math> is given by
+<div id="fs-id1172099477256"><math><semantics><mrow><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mn>0</mn></msub><mn>2</mn><mi>π</mi><mspace/><mi>R</mi><mi>L</mi></mrow><mi>L</mi></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mspace/><mi>R</mi><msub><mi>σ</mi><mn>0</mn></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mn>0</mn></msub><mn>2</mn><mi>π</mi><mspace/><mi>R</mi><mi>L</mi></mrow><mi>L</mi></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mspace/><mi>R</mi><msub><mi>σ</mi><mn>0</mn></msub><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<div id="CNX_UPhysics_23_03_Cylinder"><figure>
+<span id="fs-id1172101882824">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/07e3f4b400ba79d5212e55778f9a55517ac29208" alt="Hai hình trụ chia sẻ cùng trục được thể hiện. Hình trụ ngoài có chiều dài L, nhỏ hơn chiều dài của hình trụ trong. Một đường vuông góc với trục nối trục với điểm P trên bề mặt của hình trụ ngoài. Một mũi tên ký hiệu r mũ hướng ra ngoài từ P cùng hướng với đường. Một mũi tên khác ký hiệu vectơ E dưới ngoài bắt nguồn từ đầu của mũi tên đầu tiên và hướng cùng hướng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.30 Một mặt Gauss bao quanh một lớp vỏ trụ.</figcaption></figure></div><span><br/></span>
+Hence, the electric field at a point <em>P</em> outside the shell at a distance <em>r</em> away from the axis is
+<div id="fs-id1172102148537"><math><semantics><mrow><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>R</mi><msub><mi>σ</mi><mn>0</mn></msub></mrow><mrow><mn>2</mn><mi>π</mi><msub><mi>ε</mi><mi>o</mi></msub></mrow></mfrac><mspace/><mfrac><mn>1</mn><mi>r</mi></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>=</mo><mfrac><mrow><mi>R</mi><msub><mi>σ</mi><mn>0</mn></msub></mrow><mrow><msub><mi>ε</mi><mi>o</mi></msub></mrow></mfrac><mspace/><mfrac><mn>1</mn><mi>r</mi></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mspace/><mo>(</mo><mi>r</mi><mo>&gt;</mo><mi>R</mi><mo>)</mo></mrow></mrow><annotation-xml><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>R</mi><msub><mi>σ</mi><mn>0</mn></msub></mrow><mrow><mn>2</mn><mi>π</mi><msub><mi>ε</mi><mi>o</mi></msub></mrow></mfrac><mspace/><mfrac><mn>1</mn><mi>r</mi></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mo>=</mo><mfrac><mrow><mi>R</mi><msub><mi>σ</mi><mn>0</mn></msub></mrow><mrow><msub><mi>ε</mi><mi>o</mi></msub></mrow></mfrac><mspace/><mfrac><mn>1</mn><mi>r</mi></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle><mspace/><mo>(</mo><mi>r</mi><mo>&gt;</mo><mi>R</mi><mo>)</mo></mrow></annotation-xml></semantics></math></div>
+where <math><semantics><mrow><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></annotation-xml></semantics></math> is a unit vector, perpendicular to the axis and pointing away from it, as shown in the figure. The electric field at <em>P</em> points in the direction of <math><semantics><mrow><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></annotation-xml></semantics></math> given in <a href="6-3-applying-gausss-law#CNX_UPhysics_23_03_Cylinder">Hình 6.30</a> if <math><semantics><mrow><mrow><msub><mi>σ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></mrow><annotation-xml><mrow><msub><mi>σ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></annotation-xml></semantics></math> and in the opposite direction to <math><semantics><mrow><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></annotation-xml></semantics></math> if <math><semantics><mrow><mrow><msub><mi>σ</mi><mn>0</mn></msub><mo>&lt;</mo><mn>0</mn></mrow></mrow><annotation-xml><mrow><msub><mi>σ</mi><mn>0</mn></msub><mo>&lt;</mo><mn>0</mn></mrow></annotation-xml></semantics></math>.</li>
+<li><strong>Electric field at a point inside the shell.</strong> For a point inside the cylindrical shell, the Gaussian surface is a cylinder whose radius <em>r</em> is less than <em>R</em> (<a href="6-3-applying-gausss-law#CNX_UPhysics_23_03_Cylinderin">Hình 6.31</a>). This means no charges are included inside the Gaussian surface:
+<div id="fs-id1172099488851"><math><semantics><mrow><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mn>0</mn><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>λ</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><mn>0</mn><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<div id="CNX_UPhysics_23_03_Cylinderin"><figure>
+<span id="fs-id1172099523070">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/934744110f7a7ec824dfe0e359926c51e991679a" alt="Hai hình trụ chia sẻ cùng trục được thể hiện. Hình trụ trong có chiều dài L, nhỏ hơn chiều dài của hình trụ ngoài. Một mũi tên ký hiệu E dưới trong bắt nguồn từ một điểm P trên hình trụ trong và hướng ra ngoài, vuông góc với trục." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.31 Một mặt Gauss bên trong một lớp vỏ trụ.</figcaption></figure></div><span><br/></span>
+This gives the following equation for the magnitude of the electric field <math><semantics><mrow><mrow><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub></mrow></mrow><annotation-xml><mrow><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub></mrow></annotation-xml></semantics></math> at a point whose <em>r</em> is less than <em>R</em> of the shell of charges.
+<div id="fs-id1172097169823"><math><semantics><mrow><mrow><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub><mspace/><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi><mo>=</mo><mn>0</mn><mspace/><mo>(</mo><mi>r</mi><mo>&lt;</mo><mi>R</mi><mo>)</mo><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub><mspace/><mn>2</mn><mi>π</mi><mi>r</mi><mi>L</mi><mo>=</mo><mn>0</mn><mspace/><mo>(</mo><mi>r</mi><mo>&lt;</mo><mi>R</mi><mo>)</mo><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+This gives us
+<div id="fs-id1172099558484"><math><semantics><mrow><mrow><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub><mo>=</mo><mn>0</mn><mspace/><mo>(</mo><mi>r</mi><mo>&lt;</mo><mi>R</mi><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>E</mi><mrow><mtext>in</mtext></mrow></msub><mo>=</mo><mn>0</mn><mspace/><mo>(</mo><mi>r</mi><mo>&lt;</mo><mi>R</mi><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math></div></li>
+</ol>
+<p id="fs-id1172097200069"/><h4>Ý nghĩa</h4>
+Notice that the result inside the shell is exactly what we should expect: No enclosed charge means zero electric field. Outside the shell, the result becomes identical to a wire with uniform charge <span><math><semantics><mrow><mrow><mi>R</mi><msub><mi>σ</mi><mn>0</mn></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><msub><mi>σ</mi><mn>0</mn></msub><mo>.</mo></mrow></annotation-xml></semantics></math></span>
+</div></section></div>
+<div id="fs-id1172101791798"><header><h3>Kiểm tra mức hiểu 6.5</h3></header><section>
+<div>
+<div id="fs-id1172101748994"><header/><section>
+<div id="fs-id1172099490260"><div>
+<p id="fs-id1172101882987">Một dây thẳng mỏng có mật độ điện tích dài đồng đều λ0.λ0. Tìm điện trường cách dây một khoảng d, trong đó d nhỏ hơn nhiều so với chiều dài của dây.</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+</section>
+
+<section id="fs-id1172099514777"><h3>Phân bố điện tích có đối xứng phẳng</h3>
+<p id="fs-id1172099612973">Một đối xứng phẳng của mật độ điện tích thu được khi các điện tích được trải đồng đều trên một mặt phẳng lớn. Trong đối xứng phẳng, mọi điểm trong một mặt phẳng song song với mặt phẳng điện tích đều giống hệt nhau đối với các điện tích.</p>
+<section id="fs-id1172102081770"><h4>Hệ quả của tính đối xứng</h4>
+<p id="fs-id1172099499344">Chúng ta lấy mặt phẳng của phân bố điện tích là mặt phẳng xy và chúng ta tìm điện trường tại một điểm không gian P có tọa độ (x, y, z). Vì mật độ điện tích như nhau tại mọi tọa độ (x, y) trong mặt phẳng z=0z=0, do tính đối xứng, điện trường tại P không thể phụ thuộc vào tọa độ x hoặc y của điểm P, như thể hiện trong Hình 6.32. Do đó, điện trường tại P chỉ có thể phụ thuộc vào khoảng cách từ mặt phẳng và có hướng hoặc về phía mặt phẳng hoặc ra xa mặt phẳng. Tức là, điện trường tại P chỉ có thành phần z khác không.</p>
+<p id="fs-id1172102023351">Điện tích đồng đều trong mặt phẳng xy: E→=E(z)z^E→=E(z)z^</p>
+<p id="fs-id1172102098319">trong đó z là khoảng cách từ mặt phẳng và z^z^ là vectơ đơn vị pháp tuyến với mặt phẳng. Lưu ý rằng trong hệ này, E(z)=E(−z),E(z)=E(−z), mặc dù tất nhiên chúng hướng ngược nhau.</p>
+<div id="CNX_UPhysics_23_03_Components"><figure>
+<span id="fs-id1172101807663">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4be9dabc8424f6020613a68665c7a3f90cf38b3d" alt="Hình cho thấy một mặt phẳng. Các điểm q1 và q2 trên mặt phẳng, cách đều tâm của nó. Các đường nối các điểm này với một điểm P phía trên mặt phẳng. Các mũi tên ký hiệu vectơ E1 và vectơ E2 bắt nguồn từ điểm P và hướng theo hướng ngược với các đường nối P với q1 và q2 tương ứng. Một mũi tên thứ ba từ P chia đôi góc tạo bởi hai mũi tên đầu tiên. Điều này được ký hiệu vectơ E dưới ròng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.32 Các thành phần của điện trường song song với một mặt phẳng điện tích triệt tiêu hai điện tích nằm đối xứng từ điểm trường P. Do đó, trường tại bất kỳ điểm nào hướng thẳng đứng từ mặt phẳng điện tích. Đối với bất kỳ điểm P và điện tích q1,q1, chúng ta luôn có thể tìm một q2q2 có hiệu ứng này.</figcaption></figure></div>
+</section>
+<section id="fs-id1172101732248"><h4>Mặt Gauss và tính thông lượng</h4>
+<p id="fs-id1172101797449">Trong trường hợp hiện tại, một mặt Gauss tiện lợi là một hộp, vì điện trường mong đợi chỉ hướng theo một hướng. Để giữ hộp Gauss đối xứng quanh mặt phẳng điện tích, chúng ta lấy nó bắc qua mặt phẳng điện tích, sao cho một mặt chứa điểm trường P được lấy song song với mặt phẳng điện tích. Trong Hình 6.33, các mặt I và II của mặt Gauss (hộp) song song với mặt phẳng vô hạn đã được tô bóng. Chúng là các mặt duy nhất gây ra thông lượng khác không vì điện trường và các vectơ diện tích của các mặt còn lại vuông góc với nhau.</p>
+<div id="CNX_UPhysics_23_03_ThinSheet"><figure>
+<span id="fs-id1172101989784">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0111fca55009a9f08d7948eb41742cf971f713f6" alt="Hình cho thấy một hình hộp chữ nhật và một mặt phẳng qua tâm của nó. Mặt trên và mặt đáy của hình hộp chữ nhật song song với mặt phẳng và được ký hiệu Slide 1 và Slide 2 tương ứng. Một mũi tên ký hiệu vectơ E dưới P bắt nguồn từ điểm P tại tâm của mặt trên và hướng lên, vuông góc với mặt. Một mũi tên khác ký hiệu delta vectơ A cũng hướng lên từ mặt trên. Hai mũi tên ký hiệu vectơ E và delta vectơ A hướng xuống từ mặt đáy. Một mũi tên delta vectơ A bắt nguồn từ mặt phải và hướng ra ngoài, vuông góc với mặt. Một mũi tên khác bắt nguồn từ đáy của nó. Nó được ký hiệu vectơ E và hướng lên." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.33 Một tấm nhiễm điện mỏng và hộp Gauss để tìm điện trường tại điểm trường P. Pháp tuyến của mỗi mặt của hộp từ bên trong hộp ra bên ngoài. Trên hai mặt của hộp, các điện trường song song với các vectơ diện tích, và trên bốn mặt còn lại, các điện trường vuông góc với các vectơ diện tích.</figcaption></figure></div>
+<p id="fs-id1172099742651">Đặt A là diện tích của mặt được tô bóng ở mỗi phía của mặt phẳng và EPEP là độ lớn của điện trường tại điểm P. Vì các mặt I và II cách mặt phẳng cùng một khoảng cách, điện trường có cùng độ lớn tại các điểm trong các mặt phẳng này, mặc dù hướng của điện trường tại các điểm này trong hai mặt phẳng ngược nhau.</p>
+<p id="fs-id1172101797859">Độ lớn tại I hoặc II: E(z)=EP.E(z)=EP.</p>
+<p id="fs-id1172102104227">Nếu điện tích trên mặt phẳng dương, thì hướng của điện trường và các vectơ diện tích như thể hiện trong Hình 6.33. Do đó, chúng ta tìm thông lượng điện trường qua hộp</p>
+<div id="fs-id1172097273905"><math><semantics><mrow><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow><mi>P</mi></msub><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><msub><mi>E</mi><mi>P</mi></msub><mi>A</mi><mo>+</mo><msub><mi>E</mi><mi>P</mi></msub><mi>A</mi><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>2</mn><msub><mi>E</mi><mi>P</mi></msub><mi>A</mi></mrow></mrow></mstyle></mrow></mrow><annotation-xml><mrow><mtext>Φ</mtext><mo>=</mo><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mrow><mi>P</mi></msub><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><msub><mi>E</mi><mi>P</mi></msub><mi>A</mi><mo>+</mo><msub><mi>E</mi><mi>P</mi></msub><mi>A</mi><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>2</mn><msub><mi>E</mi><mi>P</mi></msub><mi>A</mi></mrow></mrow></mstyle></mrow></annotation-xml></semantics></math><div>
+  <span>6.11</span>
+</div>
+</div>
+<p id="fs-id1172101881771">trong đó các số không là cho thông lượng qua các mặt còn lại của hộp. Lưu ý rằng nếu điện tích trên mặt phẳng âm, hướng của điện trường và các vectơ diện tích cho các mặt phẳng I và II ngược nhau, và chúng ta thu được một dấu âm cho thông lượng. Theo định luật Gauss, thông lượng phải bằng qenc/ε0qenc/ε0. Từ Hình 6.33, chúng ta thấy rằng các điện tích bên trong thể tích bao quanh bởi hộp Gauss nằm trên một diện tích A của mặt phẳng xy. Do đó,</p>
+<div id="fs-id1172099455884"><math><semantics><mrow><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><msub><mi>σ</mi><mn>0</mn></msub><mi>A</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>q</mi><mrow><mtext>enc</mtext></mrow></msub><mo>=</mo><msub><mi>σ</mi><mn>0</mn></msub><mi>A</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.12</span>
+</div>
+</div>
+<p id="fs-id1172099417222">Dùng các phương trình cho thông lượng và điện tích bao quanh trong định luật Gauss, chúng ta có thể ngay lập tức xác định điện trường tại một điểm ở độ cao z từ một mặt phẳng nhiễm điện đồng đều trong mặt phẳng xy:</p>
+<div id="fs-id1172102149348"><math><semantics><mrow><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mn>0</mn></msub></mrow><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mn>0</mn></msub></mrow><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172102078868">Hướng của trường phụ thuộc vào dấu của điện tích trên mặt phẳng và phía của mặt phẳng nơi điểm trường P nằm. Lưu ý rằng phía trên mặt phẳng, n^=+z^n^=+z^, trong khi phía dưới mặt phẳng, n^=−z^n^=−z^.</p>
+<p id="fs-id1172101782572">Bạn có thể ngạc nhiên khi lưu ý rằng điện trường thực sự không phụ thuộc vào khoảng cách từ mặt phẳng; đây là một hiệu ứng của giả định rằng mặt phẳng là vô hạn. Về mặt thực tế, kết quả đưa ra ở trên vẫn là một phép gần đúng hữu ích cho các mặt phẳng hữu hạn gần tâm.</p>
+</section>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_1d0ed2df-6f68-4481-889e-6fe583792c2c"><h2 id="page_1d0ed2df-6f68-4481-889e-6fe583792c2c_titlecreatedbycookbook">6.4 Vật dẫn trong cân bằng tĩnh điện</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Mô tả điện trường trong một vật dẫn ở cân bằng</li>
+<li>Mô tả điện trường ngay bên ngoài bề mặt của một vật dẫn nhiễm điện ở cân bằng</li>
+<li>Giải thích tại sao nếu trường không như mô tả trong hai mục tiêu đầu tiên, vật dẫn không ở cân bằng</li></ul></section></div>
+
+<p id="fs-id1172098770469">Cho đến nay, chúng ta nói chung đã làm việc với các điện tích chiếm một thể tích trong một vật cách điện. Bây giờ chúng ta nghiên cứu điều gì xảy ra khi các điện tích tự do được đặt trên một vật dẫn. Nói chung, trong sự hiện diện của một điện trường (nói chung bên ngoài), điện tích tự do trong một vật dẫn phân bố lại và rất nhanh đạt cân bằng tĩnh điện. Phân bố điện tích tạo thành và điện trường của nó có nhiều tính chất thú vị, mà chúng ta có thể nghiên cứu với sự giúp đỡ của định luật Gauss.</p>
+
+<section id="fs-id1172098517728"><h3>Điện trường bên trong một vật dẫn biến mất</h3>
+<p id="fs-id1172098272587">Nếu một điện trường hiện diện bên trong một vật dẫn, nó tác dụng lực lên các electron tự do (cũng gọi là electron dẫn), là các electron trong vật liệu không liên kết với một nguyên tử. Các electron tự do này sau đó tăng tốc. Tuy nhiên, điện tích chuyển động theo định nghĩa có nghĩa là điều kiện không tĩnh, trái với giả định của chúng ta. Do đó, khi cân bằng tĩnh điện đạt được, điện tích được phân bố theo cách sao cho điện trường bên trong vật dẫn biến mất.</p>
+<p id="fs-id1172100964615">Nếu bạn đặt một mảnh kim loại gần một điện tích dương, các electron tự do trong kim loại bị hút về phía điện tích dương bên ngoài và di chuyển tự do về phía vùng đó. Vùng các electron di chuyển đến sau đó có dư electron so với các proton trong các nguyên tử và vùng từ đó các electron đã di chuyển có nhiều proton hơn electron. Hậu quả là, kim loại phát triển một vùng âm gần điện tích và một vùng dương ở đầu xa (Hình 6.34). Như chúng ta đã thấy trong chương trước, sự tách ra của điện tích có độ lớn bằng nhau và loại đối ngược này được gọi là phân cực. Nếu bạn lấy điện tích bên ngoài đi, các electron di chuyển trở lại và trung hòa vùng dương.</p>
+<div id="CNX_UPhysics_23_04_Polarize"><figure>
+<span id="fs-id1172100746881">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b2ce40b538f3af0ed88055f21a30d0c1579b12a8" alt="Hình cho thấy một quả cầu và một điện tích dương q cách nó một khoảng. Phía của quả cầu đối diện q được ký hiệu A và phía đối diện được ký hiệu B. Các dấu trừ và dấu cộng được thể hiện tại các bề mặt trong của quả cầu ở các phía A và B tương ứng. Chúng được ký hiệu trừ sigma A và cộng sigma B tương ứng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.34 Phân cực của một quả cầu kim loại bởi một điện tích điểm bên ngoài +q+q. Phía gần của kim loại có điện tích mặt trái dấu so với phía xa của kim loại. Quả cầu được gọi là bị phân cực. Khi bạn lấy điện tích bên ngoài đi, phân cực của kim loại cũng biến mất.</figcaption></figure></div>
+<p id="fs-id1172098423859">Phân cực của kim loại chỉ xảy ra trong sự hiện diện của các điện tích bên ngoài. Bạn có thể nghĩ điều này theo điện trường. Điện tích bên ngoài tạo ra một điện trường bên ngoài. Khi kim loại được đặt trong vùng của điện trường này, các electron và proton của kim loại chịu lực điện do điện trường bên ngoài này, nhưng chỉ các electron dẫn tự do di chuyển trong kim loại trên các khoảng cách vĩ mô. Chuyển động của các electron dẫn dẫn đến phân cực, tạo ra một điện trường cảm ứng cộng thêm vào điện trường bên ngoài (Hình 6.35). Điện trường ròng là tổng vectơ của các trường của +q+q và các mật độ điện tích mặt −σA−σA và +σB.+σB. Điều này có nghĩa là trường ròng bên trong vật dẫn khác trường bên ngoài vật dẫn.</p>
+<div id="CNX_UPhysics_23_04_PolEField"><figure>
+<span id="fs-id1172100528493">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fa541579bd04d06758def0506d0ccae9ec92bab8" alt="Hình cho thấy một quả cầu và một điện tích q cách nó một khoảng. Phía của quả cầu đối diện q được ký hiệu A và phía đối diện được ký hiệu B. Các bề mặt trong của quả cầu ở các phía A và B được ký hiệu trừ sigma A và cộng sigma B tương ứng. Một điểm P trên quả cầu. Hai mũi tên bắt nguồn từ P. Chúng được ký hiệu vectơ E dưới A và vectơ E dưới B. Một đường chấm chia đôi góc tạo bởi hai mũi tên và nối P với q. Một mũi tên thứ ba bắt nguồn từ P và hướng theo hướng ngược với q. Điều này được ký hiệu vectơ E dưới q." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.35 Trong sự hiện diện của một điện tích bên ngoài q, các điện tích trong một kim loại phân bố lại. Điện trường tại bất kỳ điểm nào có ba đóng góp, từ +q+q và các điện tích cảm ứng −σA−σA và +σB.+σB. Lưu ý rằng phân bố điện tích mặt sẽ không đồng đều trong trường hợp này.</figcaption></figure></div>
+<p id="fs-id1172098768519">Sự phân bố lại các điện tích là sao cho tổng của ba đóng góp tại bất kỳ điểm P nào bên trong vật dẫn là</p>
+<div id="fs-id1172096058165"><math><semantics><mrow><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>=</mo><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>q</mi></msub><mo>+</mo><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>B</mi></msub><mo>+</mo><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>A</mi></msub><mo>=</mo><mstyle><mover><mn>0</mn><mo>→</mo></mover></mstyle><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>P</mi></msub><mo>=</mo><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>q</mi></msub><mo>+</mo><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>B</mi></msub><mo>+</mo><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mi>A</mi></msub><mo>=</mo><mstyle><mover><mn>0</mn><mo>→</mo></mover></mstyle><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172098460801">Bây giờ, nhờ định luật Gauss, chúng ta biết rằng không có điện tích ròng bao quanh bởi một mặt Gauss hoàn toàn nằm trong thể tích của vật dẫn ở cân bằng. Tức là, qenc=0qenc=0 và do đó</p>
+<div id="fs-id1172096094453"><math><semantics><mrow><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mrow><mtext>net</mtext></mrow></msub><mo>=</mo><mstyle><mover><mn>0</mn><mo>→</mo></mover></mstyle><mspace/><mo>(</mo><mtext>at points inside a conductor</mtext><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mrow><mtext>net</mtext></mrow></msub><mo>=</mo><mstyle><mover><mn>0</mn><mo>→</mo></mover></mstyle><mspace/><mo>(</mo><mtext>at points inside a conductor</mtext><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.13</span>
+</div>
+</div>
+</section>
+
+<section id="fs-id1172096082423"><h3>Điện tích trên một vật dẫn</h3>
+<p id="fs-id1172098721143">Một tính chất thú vị của một vật dẫn trong cân bằng tĩnh là các điện tích thừa trên vật dẫn cuối cùng ở trên bề mặt ngoài của vật dẫn, bất kể chúng bắt nguồn từ đâu. Hình 6.36 minh họa một hệ trong đó chúng ta đưa một điện tích dương bên ngoài vào trong khoang của một kim loại rồi chạm nó vào bề mặt trong. Ban đầu, bề mặt trong của khoang nhiễm điện âm và bề mặt ngoài của vật dẫn nhiễm điện dương. Khi chúng ta chạm bề mặt trong của khoang, điện tích cảm ứng bị trung hòa, để bề mặt ngoài và toàn bộ kim loại nhiễm điện với một điện tích dương ròng.</p>
+<div id="CNX_UPhysics_23_04_InsideSurf"><figure>
+<span id="fs-id1172098464102">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a5b47a4e8b909741d6bfb42f6e2da5d155f1b7f7" alt="Một hình bên trái cho thấy một vòng tròn được tô bóng với một khoang trong nó. Một thanh với một quả bóng ở đầu được đưa vào khoang theo cách sao cho nó không chạm vòng tròn được tô bóng. Quả bóng có một dấu cộng trên nó. Khoang có các dấu trừ quanh nó. Vòng tròn được tô bóng có các dấu cộng bên ngoài nó. Một mũi tên hướng từ hình này đến một hình bên phải. Mũi tên được ký hiệu chạm bên trong khoang. Hình bên phải tương tự hình bên trái, ngoại trừ quả bóng chạm cạnh của khoang. Không có dấu trên quả bóng hoặc quanh khoang. Bên ngoài vòng tròn được tô bóng có các dấu cộng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.36 Điện tích trên một vật dẫn di chuyển đến bề mặt ngoài bất kể bạn đặt chúng ban đầu ở đâu.</figcaption></figure></div>
+<p id="fs-id1172098401584">Để thấy tại sao điều này xảy ra, lưu ý rằng mặt Gauss trong Hình 6.37 (đường đứt nét) theo đường viền của bề mặt thực tế của vật dẫn và nằm cách nó một khoảng vô cùng nhỏ bên trong. Vì E=0E=0 ở mọi nơi bên trong một vật dẫn,</p>
+<div id="fs-id1172098677904"><math><semantics><mrow><mrow><mstyle><mrow><msub><mo>∮</mo><mi>s</mi></msub><mrow><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mi>d</mi><mi>A</mi><mo>=</mo><mn>0</mn></mrow></mrow></mstyle><mo>.</mo></mrow></mrow><annotation-xml><mrow><mstyle><mrow><msub><mo>∮</mo><mi>s</mi></msub><mrow><mstyle><mover><mtext>E</mtext><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mi>d</mi><mi>A</mi><mo>=</mo><mn>0</mn></mrow></mrow></mstyle><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172100757668">Như vậy, từ định luật Gauss, không có điện tích ròng bên trong mặt Gauss. Nhưng mặt Gauss nằm ngay dưới bề mặt thực tế của vật dẫn; hậu quả là, không có điện tích ròng bên trong vật dẫn. Bất kỳ điện tích dư nào cũng phải nằm trên bề mặt của nó.</p><div id="CNX_UPhysics_23_04_Gausurface"><figure>
+<span id="fs-id1172100760732">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/38652722d46943652689c6e673bcb3c941ab6556" alt="Hình cho thấy một hình dạng không đều. Một đường chấm được thể hiện ngay bên trong đường viền của hình dạng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.37 Đường đứt nét đại diện một mặt Gauss nằm ngay dưới bề mặt thực tế của vật dẫn.</figcaption></figure></div>
+<p id="fs-id1172096082694">Tính chất đặc biệt này của vật dẫn là cơ sở cho một phương pháp cực kỳ chính xác do Plimpton và Lawton phát triển năm 1936 để kiểm chứng định luật Gauss và, tương ứng, định luật Coulomb. Một phác họa thiết bị của họ được thể hiện trong Hình 6.38. Hai lớp vỏ cầu được nối với nhau qua một điện kế E, một thiết bị có thể phát hiện một lượng điện tích rất nhỏ chảy từ lớp vỏ này sang lớp vỏ kia. Khi công tắc S được ném sang trái, điện tích được đặt lên lớp vỏ ngoài bởi pin B. Điện tích sẽ chảy qua điện kế đến lớp vỏ trong không?</p>
+<p id="fs-id1172098362378">Không. Làm vậy sẽ có nghĩa là vi phạm định luật Gauss. Plimpton và Lawton không phát hiện dòng chảy nào và, biết độ nhạy của điện kế của họ, kết luận rằng nếu sự phụ thuộc xuyên tâm trong định luật Coulomb là 1/r(2+δ)1/r(2+δ), δδ sẽ nhỏ hơn 2×10−92×10−91. Các phép đo gần đây hơn đặt δδ nhỏ hơn 3×10−163×10−162, một con số nhỏ đến mức tính đúng đắn của định luật Coulomb dường như không thể tranh cãi.</p><div id="CNX_UPhysics_23_04_Trancharge"><figure>
+<span id="fs-id1172100909376">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/90b9436191c138433b7ace8e755988c3149680ed" alt="Hình cho thấy một vòng tròn ký hiệu E. Nó được bao quanh bởi hai vòng tròn đồng tâm có khe trong chúng. Chúng được ký hiệu hai quả cầu dẫn điện đồng tâm. Hai đầu cực của E được nối, một đầu với mỗi vòng tròn. Vòng tròn ngoài được nối với một công tắc S, chuyển giữa hai đầu cực của một pin. Có một bản nghiêng ở đỉnh các vòng tròn ký hiệu gương để xem điện kế. Một người xem gương qua một ống ngắm. Đường nhìn được phản xạ từ gương đến E." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.38 Biểu diễn thiết bị dùng bởi Plimpton và Lawton. Bất kỳ sự chuyển điện tích nào giữa các quả cầu được phát hiện bởi điện kế E.</figcaption></figure></div>
+</section>
+
+<section id="fs-id1172096157782"><h3>Điện trường tại bề mặt của một vật dẫn</h3>
+<p id="fs-id1172096288028">Nếu điện trường có một thành phần song song với bề mặt của một vật dẫn, các điện tích tự do trên bề mặt sẽ di chuyển, một tình huống trái với giả định cân bằng tĩnh điện. Do đó, điện trường luôn vuông góc với bề mặt của một vật dẫn.</p>
+<p id="fs-id1172100648269">Tại bất kỳ điểm nào ngay phía trên bề mặt của một vật dẫn, mật độ điện tích mặt σσ và độ lớn của điện trường E liên quan bởi</p><div id="fs-id1172098410845"><header/><section>
+<div id="fs-id1172100583917"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>6.14</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1172096082038">Để thấy điều này, hãy xét một hình trụ Gauss vô cùng nhỏ bao quanh một điểm trên bề mặt của vật dẫn, như trong Hình 6.39. Hình trụ có một mặt đầu bên trong và một mặt đầu bên ngoài bề mặt. Chiều cao và diện tích mặt cắt ngang của hình trụ lần lượt là δδ và ΔAΔA. Các mặt bên của hình trụ vuông góc với bề mặt của vật dẫn, và các mặt đầu của nó song song với bề mặt. Vì hình trụ vô cùng nhỏ, mật độ điện tích σσ về cơ bản hằng số trên bề mặt bao quanh, vì vậy tổng điện tích bên trong hình trụ Gauss là σΔAσΔA. Bây giờ E vuông góc với bề mặt của vật dẫn bên ngoài vật dẫn và biến mất trong nó, vì nếu không, các điện tích sẽ tăng tốc, và chúng ta sẽ không ở cân bằng. Do đó thông lượng điện chỉ cắt mặt đầu ngoài của mặt Gauss và có thể được viết là EΔAEΔA, vì hình trụ được giả định đủ nhỏ để E xấp xỉ hằng số trên diện tích đó. Từ định luật Gauss,</p>
+<div id="fs-id1172098601455"><math><semantics><mrow><mrow><mi>E</mi><mtext>Δ</mtext><mi>A</mi><mo>=</mo><mfrac><mrow><mi>σ</mi><mtext>Δ</mtext><mi>A</mi></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mtext>Δ</mtext><mi>A</mi><mo>=</mo><mfrac><mrow><mi>σ</mi><mtext>Δ</mtext><mi>A</mi></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172096297420">Như vậy,</p>
+<div id="fs-id1172100517064"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<div id="CNX_UPhysics_23_04_Infinite"><figure>
+<span id="fs-id1172098419712">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8d3cbe6386cab5d09467de2da7fc640e01600ec4" alt="Một bề mặt ký hiệu sigma có các dấu cộng trên nó. Một điểm P trên bề mặt tạo tâm của một hình trụ. Một mũi tên ký hiệu vectơ E dọc theo trục của hình trụ và thoát ra từ mặt trên của nó. Mặt trên của hình trụ được ký hiệu delta A và mặt đáy được ký hiệu vectơ E bằng không. Chúng song song với bề mặt sigma. Chiều dài của hình trụ được ký hiệu sigma." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.39 Một mặt Gauss hình trụ vô cùng nhỏ bao quanh điểm P, nằm trên bề mặt của vật dẫn. Trường E→E→ vuông góc với bề mặt của vật dẫn bên ngoài vật dẫn và biến mất trong nó.</figcaption></figure></div>
+<div id="fs-id1172098354573"><header><h3>Ví dụ 6.9</h3></header><section>
+<div>
+<p id="fs-id1172098747744"/><h4>Điện trường của một bản dẫn điện</h4>
+The infinite conducting plate in <a href="6-4-conductors-in-electrostatic-equilibrium#CNX_UPhysics_23_04_SideView">Hình 6.40</a> has a uniform surface charge density <span><math><semantics><mrow><mi>σ</mi></mrow><annotation-xml><mi>σ</mi></annotation-xml></semantics></math></span> on each of its faces. Note the plate has some finite thickness and therefore two surfaces. Use Gauss’s law to find the electric field outside the plate. Compare this result with that previously calculated directly.
+<div id="CNX_UPhysics_23_04_SideView"><figure>
+<span id="fs-id1172100944421">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/58d26124ef4748c99d2f9071df4abee2c5acebed" alt="Một dải được tô bóng ký hiệu E bằng không có các dấu cộng trên cả hai cạnh trong của nó. Một hình chữ nhật ký hiệu A được thể hiện bên phải dải sao cho nó bao quanh hai dấu cộng. Hai mũi tên trong này vuông góc với chiều dài của dải và hướng sang phải. Chúng được ký hiệu vectơ E." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.40 Hình chiếu bên của một bản dẫn điện vô hạn và hình trụ Gauss có diện tích mặt cắt ngang A.</figcaption></figure></div>
+<p id="fs-id1172098376092"/><h4>Chiến lược</h4>
+For this case, we use a cylindrical Gaussian surface, a side view of which is shown.
+<p id="fs-id1172098723111"/><h4>Lời giải</h4>
+The flux calculation is similar to that for an infinite sheet of charge from the previous chapter with one major exception: The left face of the Gaussian surface is inside the conductor where <span><math><semantics><mrow><mrow><mover><mstyle><mi>E</mi></mstyle><mo>→</mo></mover><mo>=</mo><mstyle><mover><mn>0</mn><mo>→</mo></mover></mstyle><mo>,</mo></mrow></mrow><annotation-xml><mrow><mover><mstyle><mi>E</mi></mstyle><mo>→</mo></mover><mo>=</mo><mstyle><mover><mn>0</mn><mo>→</mo></mover></mstyle><mo>,</mo></mrow></annotation-xml></semantics></math></span> so the total flux through the Gaussian surface is <em>EA</em> rather than 2<em>EA</em>. Then from Gauss’ law,
+<div id="fs-id1172098377354"><math><semantics><mrow><mrow><mi>E</mi><mi>A</mi><mo>=</mo><mfrac><mrow><mi>σ</mi><mi>A</mi></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac></mrow></mrow><annotation-xml><mrow><mi>E</mi><mi>A</mi><mo>=</mo><mfrac><mrow><mi>σ</mi><mi>A</mi></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172101029742">và điện trường bên ngoài bản là</p>
+<div id="fs-id1172098592167"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>σ</mi></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>σ</mi></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172100753065"/><h4>Ý nghĩa</h4>
+This result is in agreement with the result from the previous section, and consistent with the rule stated above.
+</div></section></div>
+<div id="fs-id1172098703893"><header><h3>Ví dụ 6.10</h3></header><section>
+<div>
+<p id="fs-id1172100586038"/><h4>Điện trường giữa các bản song song nhiễm điện trái dấu</h4>
+Two large conducting plates carry equal and opposite charges, with a surface charge density <span><math><semantics><mrow><mi>σ</mi></mrow><annotation-xml><mi>σ</mi></annotation-xml></semantics></math></span> of magnitude <span><math><semantics><mrow><mrow><mn>6.81</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−7</mn></mrow></msup><mspace/><msup><mrow><mtext>C/m</mtext></mrow><mn>2</mn></msup><mo>,</mo></mrow></mrow><annotation-xml><mrow><mn>6.81</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−7</mn></mrow></msup><mspace/><msup><mrow><mtext>C/m</mtext></mrow><mn>2</mn></msup><mo>,</mo></mrow></annotation-xml></semantics></math></span> as shown in <a href="6-4-conductors-in-electrostatic-equilibrium#CNX_UPhysics_23_04_Oppcharge">Hình 6.41</a>. The separation between the plates is <span><math><semantics><mrow><mrow><mi>l</mi><mo>=</mo><mn>6.50</mn><mspace/><mtext>mm</mtext></mrow></mrow><annotation-xml><mrow><mi>l</mi><mo>=</mo><mn>6.50</mn><mspace/><mtext>mm</mtext></mrow></annotation-xml></semantics></math></span>. What is the electric field between the plates?
+<div id="CNX_UPhysics_23_04_Oppcharge"><figure>
+<span id="fs-id1172098454617">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1eef11647671d3f6f47b70a88d52441ad3fe00f1" alt="Hai bản song song được thể hiện, cách nhau một khoảng l. Bản trái có các dấu cộng bên trong bề mặt phải của nó. Bản phải có các dấu trừ bên trong bề mặt trái của nó. Các mũi tên từ bản trái đến bản phải được ký hiệu vectơ E. Một điện tích dương giữa các bản có một mũi tên từ nó, hướng sang phải." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.41 Điện trường giữa các bản song song nhiễm điện trái dấu. Một điện tích thử được thả tại bản dương.</figcaption></figure></div>
+<p id="fs-id1172101007536"/><h4>Chiến lược</h4>
+Note that the electric field at the surface of one plate only depends on the charge on that plate. Thus, apply <span><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mi>σ</mi><mtext>/</mtext><msub><mi>ε</mi><mn>0</mn></msub></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mi>σ</mi><mtext>/</mtext><msub><mi>ε</mi><mn>0</mn></msub></mrow></annotation-xml></semantics></math></span> with the given values.
+<p id="fs-id1172098408646"/><h4>Lời giải</h4>
+The electric field is directed from the positive to the negative plate, as shown in the figure, and its magnitude is given by
+<div id="fs-id1172098407988"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>σ</mi></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6.81</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−7</mn></mrow></msup><mspace/><msup><mrow><mtext>C/m</mtext></mrow><mn>2</mn></msup></mrow><mrow><mn>8.85</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−12</mn></mrow></msup><mspace/><msup><mrow><mtext>C</mtext></mrow><mn>2</mn></msup><msup><mrow><mtext>/N m</mtext></mrow><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>7.69</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>4</mn></msup><mspace/><mtext>N/C</mtext><mtext>.</mtext></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>σ</mi></mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6.81</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−7</mn></mrow></msup><mspace/><msup><mrow><mtext>C/m</mtext></mrow><mn>2</mn></msup></mrow><mrow><mn>8.85</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−12</mn></mrow></msup><mspace/><msup><mrow><mtext>C</mtext></mrow><mn>2</mn></msup><msup><mrow><mtext>/N m</mtext></mrow><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>7.69</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>4</mn></msup><mspace/><mtext>N/C</mtext><mtext>.</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172098314122"/><h4>Ý nghĩa</h4>
+This formula is applicable to more than just a plate. Furthermore, two-plate systems will be important later.
+</div></section></div>
+<div id="fs-id1172096215540"><header><h3>Ví dụ 6.11</h3></header><section>
+<div>
+<p id="fs-id1172096037218"/><h4>Một quả cầu dẫn điện</h4>
+The isolated conducting sphere (<a href="6-4-conductors-in-electrostatic-equilibrium#CNX_UPhysics_23_04_Isolate">Hình 6.42</a>) has a radius <em>R</em> and an excess charge <em>q</em>. What is the electric field both inside and outside the sphere?
+<div id="CNX_UPhysics_23_04_Isolate"><figure>
+<span id="fs-id1172100976604">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/41cdeb6145a71c7c3030159becb7b9516364ca10" alt="Hai vòng tròn đồng tâm được thể hiện. Vòng nhỏ hơn, bán kính R, có các dấu cộng quanh bên trong nó. Vòng lớn hơn, bán kính r được thể hiện bằng đường chấm và ký hiệu S, mặt Gauss." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.42 Một quả cầu dẫn điện cô lập.</figcaption></figure></div>
+<p id="fs-id1172096097143"/><h4>Chiến lược</h4>
+The sphere is isolated, so its surface change distribution and the electric field of that distribution are spherically symmetrical. We can therefore represent the field as <span><math><semantics><mrow><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>=</mo><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mrow></mrow><annotation-xml><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>=</mo><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mrow></annotation-xml></semantics></math></span>. To calculate <em>E</em>(<em>r</em>), we apply Gauss’s law over a closed spherical surface <em>S</em> of radius <em>r</em> that is concentric with the conducting sphere.
+<p id="fs-id1172098766160"/><h4>Lời giải</h4>
+Since <em>r</em> is constant and <span><math><semantics><mrow><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mo>=</mo><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mrow></mrow><annotation-xml><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mo>=</mo><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mrow></annotation-xml></semantics></math></span> on the sphere,
+<div id="fs-id1172098674211"><math><semantics><mrow><mrow><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow></mrow></mstyle><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mspace/><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mrow><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover><mo>·</mo><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle><mspace/><mi>d</mi><mi>A</mi><mo>=</mo><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow></mrow></mstyle><mstyle><mrow><msub><mo>∮</mo><mi>S</mi></msub><mspace/><mrow><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mspace/><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172096294384">Đối với r&lt;Rr&lt;R, S nằm trong vật dẫn, vì vậy qenc=0,qenc=0, và định luật Gauss cho</p>
+<div id="fs-id1172096212116"><math><semantics><mrow><mrow><mi>E</mi><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172096499078">như mong đợi bên trong một vật dẫn. Nếu r&gt;Rr&gt;R, S bao quanh vật dẫn vì vậy qenc=q.qenc=q. Từ định luật Gauss,</p>
+<div id="fs-id1172100716239"><math><semantics><mrow><mrow><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mspace/><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mfrac><mi>q</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>(</mo><mi>r</mi><mo>)</mo><mspace/><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mfrac><mi>q</mi><mrow><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1172100525893">Do đó điện trường của quả cầu có thể được viết là</p>
+<div id="fs-id1172098406250"><math><semantics><mrow><mtable><mtr><mtd><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mtd><mtd><mo>=</mo></mtd><mtd><mstyle><mover><mn>0</mn><mo>→</mo></mover></mstyle></mtd><mtd/><mtd><mo>(</mo><mi>r</mi><mo>&lt;</mo><mi>R</mi><mo>)</mo><mo>,</mo></mtd></mtr><mtr><mtd><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mtd><mtd/><mtd><mo>(</mo><mi>r</mi><mo>≥</mo><mi>R</mi><mo>)</mo><mo>.</mo></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mtd><mtd><mo>=</mo></mtd><mtd><mstyle><mover><mn>0</mn><mo>→</mo></mover></mstyle></mtd><mtd/><mtd><mo>(</mo><mi>r</mi><mo>&lt;</mo><mi>R</mi><mo>)</mo><mo>,</mo></mtd></mtr><mtr><mtd><mover><mstyle><mtext>E</mtext></mstyle><mo>→</mo></mover></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mspace/><mfrac><mi>q</mi><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mstyle><mover><mtext>r</mtext><mo>^</mo></mover></mstyle></mtd><mtd/><mtd><mo>(</mo><mi>r</mi><mo>≥</mo><mi>R</mi><mo>)</mo><mo>.</mo></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1172098258757"/><h4>Ý nghĩa</h4>
+Notice that in the region <span><math><semantics><mrow><mrow><mi>r</mi><mo>≥</mo><mi>R</mi></mrow></mrow><annotation-xml><mrow><mi>r</mi><mo>≥</mo><mi>R</mi></mrow></annotation-xml></semantics></math></span>, the electric field due to a charge <em>q</em> placed on an isolated conducting sphere of radius <em>R</em> is identical to the electric field of a point charge <em>q</em> located at the center of the sphere. The difference between the charged metal and a point charge occurs only at the space points inside the conductor. For a point charge placed at the center of the sphere, the electric field is not zero at points of space occupied by the sphere, but a conductor with the same amount of charge has a zero electric field at those points (<a href="6-4-conductors-in-electrostatic-equilibrium#CNX_UPhysics_23_04_SphField">Hình 6.43</a>). However, there is no distinction at the outside points in space where <span><math><semantics><mrow><mrow><mi>r</mi><mo>&gt;</mo><mi>R</mi></mrow></mrow><annotation-xml><mrow><mi>r</mi><mo>&gt;</mo><mi>R</mi></mrow></annotation-xml></semantics></math></span>, and we can replace the isolated charged spherical conductor by a point charge at its center with impunity.
+<div id="CNX_UPhysics_23_04_SphField"><figure>
+<span id="fs-id1172100647841">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e4582193d3fcc96f88933495f2c0b055d69227ce" alt="Một vòng tròn ký hiệu vectơ E dưới trong bằng không được thể hiện. Các mũi tên quanh nó tỏa ra ngoài. Chúng được ký hiệu vectơ E dưới ngoài." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.43 Điện trường của một quả cầu kim loại nhiễm điện dương. Điện trường bên trong bằng không, và điện trường bên ngoài giống điện trường của một điện tích điểm tại tâm, mặc dù điện tích trên quả cầu kim loại ở bề mặt.</figcaption></figure></div>
+</div></section></div>
+<div id="fs-id1172100670588"><header><h3>Kiểm tra mức hiểu 6.6</h3></header><section>
+<div>
+<div id="fs-id1172100984041"><header/><section>
+<div id="fs-id1172098421666"><div>
+<p id="fs-id1172100945737">Hệ trên sẽ thay đổi thế nào nếu có các vật nhiễm điện bên ngoài quả cầu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1172098284874">Đối với một vật dẫn có khoang, nếu chúng ta đặt một điện tích +q+q bên trong khoang, thì sự tách điện tích diễn ra trong vật dẫn, với lượng điện tích −q−q trên bề mặt trong và lượng điện tích +q+q tại bề mặt ngoài (Hình 6.44(a)). Đối với cùng vật dẫn với một điện tích +q+q bên ngoài nó, không có điện tích dư trên bề mặt trong; cả điện tích cảm ứng dương và âm đều nằm trên bề mặt ngoài (Hình 6.44(b)).</p>
+<div id="CNX_UPhysics_23_04_ChargeIn"><figure>
+<span id="fs-id1172100905816">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/efeb86b6b57142b9ed74cc8f11cc88ec2e217b3a" alt="Hình a cho thấy một quả cầu kim loại với một khoang trong nó. Quả cầu được ký hiệu vectơ E bằng không. Nó có các dấu cộng quanh nó. Khoang có các dấu trừ quanh nó. Một điện tích dương cộng q trong khoang. Hình b cho thấy cùng quả cầu kim loại với một khoang trong nó. Quả cầu được ký hiệu vectơ E bằng không. Không có gì trong khoang. Một điện tích dương ký hiệu cộng q bên ngoài quả cầu. Phía của quả cầu đối diện q có các dấu trừ trên nó. Phía đối diện có các dấu cộng trên nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 6.44 (a) Một điện tích bên trong một khoang trong một kim loại. Phân bố điện tích tại bề mặt ngoài không phụ thuộc vào cách các điện tích được phân bố tại bề mặt trong, vì điện trường bên trong thân kim loại bằng không. Tuy nhiên, độ lớn của điện tích trên bề mặt ngoài phụ thuộc vào độ lớn của điện tích bên trong. (b) Một điện tích bên ngoài một vật dẫn chứa một khoang trong. Khoang vẫn không có điện tích. Phân cực điện tích trên vật dẫn xảy ra tại bề mặt.</figcaption></figure></div>
+<p id="fs-id1172096393671">Nếu một vật dẫn có hai khoang, một khoang có điện tích −qa−qa bên trong nó và khoang còn lại có điện tích +qb,+qb, phân cực của vật dẫn dẫn đến +qa+qa trên bề mặt trong của khoang a, −qb−qb trên bề mặt trong của khoang b, và qb−qaqb−qa trên bề mặt ngoài (Hình 6.45). Các điện tích trên các bề mặt có thể không trải đồng đều; sự trải của chúng phụ thuộc vào hình học. Quy tắc duy nhất tuân theo là khi cân bằng đã đạt được, phân bố điện tích trong một vật dẫn là sao cho điện trường bởi phân bố điện tích trong vật dẫn triệt tiêu điện trường của các điện tích bên ngoài tại mọi điểm không gian bên trong thân vật dẫn.</p>
+<div id="CNX_UPhysics_23_04_DoublCharge"><figure><span id="fs-id1172096230122">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4eb4d8c86fc17facf15ca570fd58345107333456" alt="Hình cho thấy một quả cầu dẹt, ký hiệu vectơ E bằng không. Nó có hai khoang cầu trong nó. Bề mặt ngoài của quả cầu dẹt được ký hiệu không có điện tích cảm ứng bên ngoài. Khoang trái có một điện tích âm q_a bên trong nó, bên trái. Bề mặt trái của khoang này có nhiều dấu cộng trên nó và bề mặt phải có một dấu cộng duy nhất trên nó. Khoang phải có một điện tích dương q_b bên trong nó, bên phải. Bề mặt phải của khoang này có nhiều dấu trừ trên nó và bề mặt trái có một dấu trừ duy nhất trên nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span><figcaption>Hình 6.45 Nếu một vật dẫn có hai khoang, một khoang có điện tích – qa– qa bên trong nó và khoang còn lại có điện tích + qb+ qb, phân cực của vật dẫn dẫn đến + qa+ qa trên bề mặt trong của khoang a, - qb- qb trên bề mặt trong của khoang b, và qb- qaqb- qa trên bề mặt ngoài.</figcaption></figure></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+<div><h3>Chú thích cuối trang</h3><ul><li id="fs-id1167582803639">1S. Plimpton và W. Lawton. 1936. “Một kiểm tra rất chính xác định luật lực Coulomb giữa các điện tích.” Physical Review 50, Số 11: 1066, doi:10.1103/PhysRev.50.1066</li><li id="fs-id1167582672665">2E. Williams, J. Faller, và H. Hill. 1971. “Kiểm tra thực nghiệm mới định luật Coulomb: giới hạn trên trong phòng thí nghiệm về khối lượng nghỉ của photon.” Physical Review Letters 26, Số 12: 721, doi:10.1103/PhysRevLett.26.721</li></ul></div></div>
+<nav><p><a href="ch05.html">Chương trước</a> · <a href="index.html">Mọi chương</a></p></nav></body></html>
