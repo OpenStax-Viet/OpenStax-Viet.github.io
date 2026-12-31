@@ -1,0 +1,844 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Vật Lý Đại Học Tập Hai — Chương 14 Điện cảm</title><style>body{font-family:Georgia,serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.65;color:#111}img{max-width:100%;height:auto}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #999;padding:.35em .6em}figcaption{font-size:.92em;color:#333}h1{line-height:1.25}</style></head><body><h1>Vật Lý Đại Học Tập Hai</h1><h2>Chương 14 Điện cảm</h2><p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1KEg9W2dAmnQYOk9St3nOOZzIB1Y1qXHV" style="width:100%"></audio></p>
+<p>Nguồn: OpenStax, cấp phép CC BY-NC-SA 4.0. Bản đọc đầy đủ Chương 14, dịch tiếng Việt.</p>
+<div id="main-content" style="--content-text-scale:1"><div id="page_801c406f-fea1-4e64-8040-45b77e0bd82a"><div id="CNX_UPhysics_31_00_CO"><figure><span id="fs-id1167133325846">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9731fdd93599cf17e986c283a76f5243cbb535b5" alt="Ảnh một điện thoại di động trên một thảm nối với một bộ sạc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.1 Một thảm sạc điện thoại thông minh chứa một cuộn dây nhận dòng điện xoay chiều, hay dòng điện liên tục tăng và giảm. Dòng điện biến thiên cảm ứng một emf trong điện thoại thông minh, emf này nạp pin của nó. Lưu ý hộp đen chứa phích cắm điện cũng chứa một máy biến áp (thảo luận trong Mạch điện xoay chiều) sửa đổi dòng điện từ ổ cắm để phù hợp nhu cầu của điện thoại thông minh. (ghi công: sửa đổi từ tác phẩm của “LG”/Flickr)</figcaption></figure></div>
+
+  
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>14.1 Hỗ cảm</li>
+<li>14.2 Tự cảm và cuộn cảm</li>
+<li>14.3 Năng lượng trong từ trường</li>
+<li>14.4 Mạch RL</li>
+<li>14.5 Dao động trong mạch LC</li>
+<li>14.6 Mạch nối tiếp RLC</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_801c406f-fea1-4e64-8040-45b77e0bd82a_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1167133804965">Trong Cảm ứng điện từ, chúng ta đã thảo luận một từ thông biến thiên theo thời gian cảm ứng một emf trong một mạch như thế nào. Trong nhiều phép tính của chúng ta, từ thông này do một từ trường phụ thuộc thời gian áp đặt. Điều ngược lại của hiện tượng này cũng xảy ra: Dòng điện chạy trong một mạch tạo ra từ trường của chính nó.</p><p id="fs-id1167132336033">Trong Cảm ứng điện từ, chúng ta cũng đã thấy cảm ứng là quá trình qua đó một emf được cảm ứng bởi điện thông biến thiên và sự tách của một lưỡng cực. Đến nay, chúng ta đã thảo luận một số ví dụ về cảm ứng, mặc dù một số ứng dụng này hiệu quả hơn các ứng dụng khác. Thảm sạc điện thoại thông minh trong ảnh mở đầu chương cũng hoạt động bằng cảm ứng. Có một đại lượng vật lý hữu ích liên quan đến một thiết bị cho trước “hiệu quả” đến mức nào không? Câu trả lời là có, và đại lượng vật lý đó là điện cảm. Trong chương này, chúng ta nhìn các ứng dụng của điện cảm trong thiết bị điện tử và cách cuộn cảm được dùng trong mạch.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_1fc4ba74-d518-4c78-a98b-61dfe442867b"><h2 id="page_1fc4ba74-d518-4c78-a98b-61dfe442867b_titlecreatedbycookbook">14.1 Hỗ cảm</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Liên hệ hai mạch gần nhau mang dòng điện biến thiên theo thời gian với emf cảm ứng trong mỗi mạch</li>
+<li>Mô tả các ví dụ trong đó hỗ cảm có thể mong muốn hoặc không</li>
+</ul></section></div>
+
+<p id="fs-id1167131102547">Điện cảm là tính chất của một thiết bị cho chúng ta biết nó cảm ứng một emf trong một thiết bị khác hiệu quả đến mức nào. Nói cách khác, nó là một đại lượng vật lý biểu diễn hiệu quả của một thiết bị cho trước.</p>
+
+<p id="fs-id1167134822276">Khi hai mạch mang dòng điện biến thiên theo thời gian gần nhau, từ thông qua mỗi mạch biến thiên vì dòng điện biến thiên I trong mạch kia. Do đó, một emf được cảm ứng trong mỗi mạch bởi dòng điện biến thiên trong mạch kia. Loại emf này do đó được gọi là emf cảm ứng tương hỗ, và hiện tượng xảy ra được gọi là hỗ cảm (M). Ví dụ, hãy xét hai cuộn dây quấn chặt (Hình 14.2). Cuộn 1 và 2 có N1N1 và N2N2 vòng và mang các dòng điện I1I1 và I2,I2, tương ứng. Từ thông qua một vòng đơn của cuộn 2 do từ trường của dòng điện trong cuộn 1 tạo ra là Φ21,Φ21, trong khi từ thông qua một vòng đơn của cuộn 1 do từ trường của I2I2 là Φ12.Φ12.</p>
+
+<div id="CNX_UPhysics_31_01_2wires"><figure>
+<span id="fs-id1167131142220">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/efe02d750dc9e7321d23f5fc70d012431e63d923" alt="Hình trình bày mặt cắt của hai cuộn dây. Trong mỗi cuộn, mặt cắt của dây của cuộn dây được trình bày như hai vòng tròn, một ở trên và cái kia ở dưới. Các chấm trong vòng tròn trên và dấu chéo trong vòng dưới chỉ chiều dòng điện chạy. Cuộn 1 có các đường sức ghi nhãn B1 đi từ giữa hai vòng tròn, hướng sang phải. Một số đường này đi qua cuộn 2, cuộn này nhỏ hơn cuộn 1." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.2 Một số đường sức từ do dòng điện trong cuộn 1 tạo ra đi qua cuộn 2.</figcaption></figure></div>
+
+<p id="fs-id1167131513701">Hỗ cảm M21M21 của cuộn 2 đối với cuộn 1 là tỉ số của từ thông qua N2N2 vòng của cuộn 2 do từ trường của dòng điện trong cuộn 1 tạo ra, chia cho dòng điện đó, tức là,</p>
+
+<div id="fs-id1167131173130"><math><semantics><mrow><mrow><msub><mi>M</mi><mrow><mn>21</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mn>2</mn></msub><msub><mtext>Φ</mtext><mrow><mn>21</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>M</mi><mrow><mn>21</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mn>2</mn></msub><msub><mtext>Φ</mtext><mrow><mn>21</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.1</span>
+</div>
+</div>
+
+<p id="fs-id1167131488251">Tương tự, hỗ cảm của cuộn 1 đối với cuộn 2 là</p>
+
+<div id="fs-id1167134666031"><math><semantics><mrow><mrow><msub><mi>M</mi><mrow><mn>12</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mn>1</mn></msub><msub><mtext>Φ</mtext><mrow><mn>12</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>M</mi><mrow><mn>12</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mn>1</mn></msub><msub><mtext>Φ</mtext><mrow><mn>12</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.2</span>
+</div>
+</div>
+
+<p id="fs-id1167130056939">Như điện dung, hỗ cảm là một đại lượng hình học. Nó phụ thuộc hình dạng và vị trí tương đối của hai cuộn dây, và nó độc lập với các dòng điện trong các cuộn dây. Đơn vị SI cho hỗ cảm M được gọi là henry (H) để vinh danh Joseph Henry (1799–1878), một nhà khoa học Mỹ đã phát hiện emf cảm ứng độc lập với Faraday. Như vậy, chúng ta có 1H=1V·s/A1H=1V·s/A. Từ Phương trình 14.1 và Phương trình 14.2, chúng ta có thể cho thấy M21=M12,M21=M12, nên chúng ta thường bỏ các chỉ số dưới liên quan đến hỗ cảm và viết</p>
+
+<div id="fs-id1167132499552"><header/><section>
+<div id="fs-id1167134883251"><math><semantics><mrow><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mn>2</mn></msub><msub><mtext>Φ</mtext><mrow><mn>21</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mn>1</mn></msub><msub><mtext>Φ</mtext><mrow><mn>12</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mn>2</mn></msub><msub><mtext>Φ</mtext><mrow><mn>21</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mn>1</mn></msub><msub><mtext>Φ</mtext><mrow><mn>12</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.3</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167131162662">Emf phát triển trong một trong hai cuộn dây được tìm bằng cách kết hợp định luật Faraday và định nghĩa hỗ cảm. Vì N2Φ21N2Φ21 là tổng từ thông qua cuộn 2 do I1I1, chúng ta thu được</p>
+
+<div id="fs-id1167131582770"><math><semantics><mrow><mrow><msub><mi>ε</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><msub><mi>N</mi><mn>2</mn></msub><msub><mtext>Φ</mtext><mrow><mn>21</mn></mrow></msub><mo>)</mo><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><mi>M</mi><msub><mi>I</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mtext>−</mtext><mi>M</mi><mfrac><mrow><mi>d</mi><msub><mi>I</mi><mn>1</mn></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></mrow><annotation-xml><mrow><msub><mi>ε</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><msub><mi>N</mi><mn>2</mn></msub><msub><mtext>Φ</mtext><mrow><mn>21</mn></mrow></msub><mo>)</mo><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><mi>M</mi><msub><mi>I</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mtext>−</mtext><mi>M</mi><mfrac><mrow><mi>d</mi><msub><mi>I</mi><mn>1</mn></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></annotation-xml></semantics></math><div>
+  <span>14.4</span>
+</div>
+</div>
+
+<p id="fs-id1167134586219">trong đó chúng ta đã dùng thực tế M là một hằng số không phụ thuộc thời gian vì hình học không phụ thuộc thời gian. Tương tự, chúng ta có</p>
+
+<div id="fs-id1167133441624"><header/><section>
+<div id="fs-id1167134958975"><math><semantics><mrow><mrow><msub><mi>ε</mi><mn>1</mn></msub><mo>=</mo><mtext>−</mtext><mi>M</mi><mfrac><mrow><mi>d</mi><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>ε</mi><mn>1</mn></msub><mo>=</mo><mtext>−</mtext><mi>M</mi><mfrac><mrow><mi>d</mi><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.5</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167134793676">Trong Phương trình 14.5, chúng ta có thể thấy ý nghĩa của mô tả trước đó về hỗ cảm (M) như một đại lượng hình học. Giá trị của M gói gọn gọn gàng các tính chất vật lý của các phần tử mạch và cho phép chúng ta tách bố cục vật lý của mạch khỏi các đại lượng động, chẳng hạn emf và dòng điện. Phương trình 14.5 định nghĩa hỗ cảm theo các tính chất trong mạch, trong khi định nghĩa hỗ cảm trước đó trong Phương trình 14.1 được định nghĩa theo từ thông trải nghiệm, bất kể các phần tử mạch. Bạn nên cẩn thận khi dùng Phương trình 14.4 và Phương trình 14.5 vì ε1vàε2ε1vàε2 không nhất thiết biểu diễn tổng emf trong các cuộn dây tương ứng. Mỗi cuộn dây cũng có thể có một emf cảm ứng trong nó vì tự cảm của nó (tự cảm sẽ được thảo luận chi tiết hơn trong một mục sau).</p>
+
+<p id="fs-id1167131402921">Một hỗ cảm M lớn có thể mong muốn hoặc không. Chúng ta muốn một máy biến áp có hỗ cảm lớn. Nhưng một thiết bị, chẳng hạn máy sấy quần áo điện, có thể cảm ứng một emf nguy hiểm trên vỏ kim loại của nó nếu hỗ cảm giữa các cuộn dây của nó và vỏ lớn. Một cách giảm hỗ cảm là quấn ngược các cuộn dây để triệt tiêu từ trường tạo ra (Hình 14.3).</p>
+
+<div id="CNX_UPhysics_31_01_HeatCoils"><figure>
+<span id="fs-id1167131181886">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4395c1d986d1cfe8d77afa5807d1b9ff805c73c6" alt="Hình a trình bày một cuộn đốt nóng bên trong vỏ kim loại của một máy sấy quần áo. Hình b trình bày cùng cuộn dây, phóng to. Cuộn dây được quấn trên một trụ theo cách một dây được quấn suốt tới phía kia, xoắn quanh và quấn suốt trở lại. Như vậy, hai vòng quấn kề nhau có dòng điện chạy theo chiều ngược nhau." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.3 Cuộn dây gia nhiệt của máy sấy quần áo điện có thể quấn ngược để từ trường của chúng triệt tiêu nhau, giảm đáng kể hỗ cảm với vỏ máy sấy.</figcaption></figure></div>
+
+<p id="fs-id1167131514888">Xử lý tín hiệu số là một ví dụ khác trong đó hỗ cảm được giảm bằng cách quấn ngược các cuộn dây. Emf bật/tắt nhanh biểu diễn các số 1 và 0 trong một mạch số tạo ra một từ trường phụ thuộc thời gian phức tạp. Một emf có thể được tạo ra trong các dây dẫn lân cận. Nếu dây dẫn đó cũng mang một tín hiệu số, emf cảm ứng có thể đủ lớn để chuyển đổi các số 1 và 0, với hậu quả từ bất tiện đến thảm họa.</p>
+
+<div id="fs-id1167131445111"><header><h3>Ví dụ 14.1</h3></header><section>
+<div>
+<p id="fs-id1167131392659"/><h4>Hỗ cảm</h4>
+<a href="14-1-mutual-inductance#CNX_UPhysics_31_01_MutualL">Hình 14.4</a> shows a coil of <span><math><semantics><mrow><mrow><msub><mi>N</mi><mn>2</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>N</mi><mn>2</mn></msub></mrow></annotation-xml></semantics></math></span> turns and radius <span><math><semantics><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow></annotation-xml></semantics></math></span> surrounding a long solenoid of length <span><math><semantics><mrow><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>,</mo></mrow></annotation-xml></semantics></math></span> radius <span><math><semantics><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>,</mo></mrow></annotation-xml></semantics></math></span> and <span><math><semantics><mrow><mrow><msub><mi>N</mi><mn>1</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>N</mi><mn>1</mn></msub></mrow></annotation-xml></semantics></math></span> turns. (a) What is the mutual inductance of the two coils? (b) If <span><math><semantics><mrow><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mn>500</mn><mspace/><mtext>turns</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mn>500</mn><mspace/><mtext>turns</mtext></mrow></annotation-xml></semantics></math></span>, <span><math><semantics><mrow><mrow><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn><mspace/><mtext>turns</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn><mspace/><mtext>turns</mtext></mrow></annotation-xml></semantics></math></span>, <span><math><semantics><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>3.10</mn><mspace/><mtext>cm</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>3.10</mn><mspace/><mtext>cm</mtext></mrow></annotation-xml></semantics></math></span>, <span><math><semantics><mrow><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>75.0</mn><mspace/><mtext>cm</mtext></mrow></mrow><annotation-xml><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mn>75.0</mn><mspace/><mtext>cm</mtext></mrow></annotation-xml></semantics></math></span>, and the current in the solenoid is changing at a rate of 200 A/s, what is the emf induced in the surrounding coil?
+<div id="CNX_UPhysics_31_01_MutualL"><figure>
+<span id="fs-id1167131392775">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c172a2c172a62f4d746467ce67edf9bc1c948f70" alt="Hình trình bày một ống dây, dạng một cuộn dây dài có đường kính nhỏ, được bố trí đồng tâm với một cuộn dây khác, lớn hơn. Bán kính của ống dây là R1 và của cuộn dây là R2. Chiều dài của ống dây là l1." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.4 Một ống dây được bao quanh bởi một cuộn dây.</figcaption></figure></div>
+<p id="fs-id1167131261131"/><h4>Chiến lược</h4>
+There is no magnetic field outside the solenoid, and the field inside has magnitude <span><math><semantics><mrow><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mo>(</mo><msub><mi>N</mi><mn>1</mn></msub><mtext>/</mtext><msub><mi>l</mi><mn>1</mn></msub><mo>)</mo><msub><mi>I</mi><mn>1</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mo>(</mo><msub><mi>N</mi><mn>1</mn></msub><mtext>/</mtext><msub><mi>l</mi><mn>1</mn></msub><mo>)</mo><msub><mi>I</mi><mn>1</mn></msub></mrow></annotation-xml></semantics></math></span> and is directed parallel to the solenoid’s axis. We can use this magnetic field to find the magnetic flux through the surrounding coil and then use this flux to calculate the mutual inductance for part (a), using <a href="14-1-mutual-inductance#fs-id1167134883251">Equation 14.3</a>. We solve part (b) by calculating the mutual inductance from the given quantities and using <a href="14-1-mutual-inductance#fs-id1167131582770">Equation 14.4</a> to calculate the induced emf.
+<p id="fs-id1167133570529"/><h4>Lời giải</h4>
+<ol id="fs-id1167131524949">
+<li>Từ thông Φ21Φ21 qua cuộn dây bao quanh là Φ21=B1πR12=μ0N1I1l1πR12.Φ21=B1πR12=μ0N1I1l1πR12. Nay từ Phương trình 14.3, hỗ cảm là M=N2Φ21I1=(N2I1)(μ0N1I1l1)πR12=μ0N1N2πR12l1.M=N2Φ21I1=(N2I1)(μ0N1I1l1)πR12=μ0N1N2πR12l1.</li>
+<li>Dùng biểu thức trước và các giá trị đã cho, hỗ cảm là M=(4π×10−7T·m/A)(500)(10)π(0.0310m)20.750m=2.53×10−5H.M=(4π×10−7T·m/A)(500)(10)π(0.0310m)20.750m=2.53×10−5H. Như vậy, từ Phương trình 14.4, emf cảm ứng trong cuộn dây bao quanh là ε2=−MdI1dt=−(2.53×10−5H)(200A/s)=−5.06×10−3V.ε2=−MdI1dt=−(2.53×10−5H)(200A/s)=−5.06×10−3V.</li>
+</ol>
+<p id="fs-id1167134943842"/><h4>Ý nghĩa</h4>
+Notice that <em>M</em> in part (a) is independent of the radius <span><math><semantics><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow></annotation-xml></semantics></math></span> of the surrounding coil because the solenoid’s magnetic field is confined to its interior. In principle, we can also calculate <em>M</em> by finding the magnetic flux through the solenoid produced by the current in the surrounding coil. This approach is much more difficult because <span><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mrow><mn>12</mn></mrow></msub></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mrow><mn>12</mn></mrow></msub></mrow></annotation-xml></semantics></math></span> is so complicated. However, since <span><math><semantics><mrow><mrow><msub><mi>M</mi><mrow><mn>12</mn></mrow></msub><mo>=</mo><msub><mi>M</mi><mrow><mn>21</mn></mrow></msub><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>M</mi><mrow><mn>12</mn></mrow></msub><mo>=</mo><msub><mi>M</mi><mrow><mn>21</mn></mrow></msub><mo>,</mo></mrow></annotation-xml></semantics></math></span> we do know the result of this calculation.
+</div></section></div>
+
+<div id="fs-id1167134562544"><header><h3>Kiểm tra mức hiểu 14.1</h3></header><section>
+<div>
+<div id="fs-id1167134951191"><header/><section>
+<div id="fs-id1167130208713"><div>
+<p id="fs-id1167131112772">Một dòng điện I(t)=(5.0A)sin((120πrad/s)t)I(t)=(5.0A)sin((120πrad/s)t) chạy qua ống dây của phần (b) của Ví dụ 14.1. Emf cực đại cảm ứng trong cuộn dây bao quanh là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_f483c3c8-6057-4e26-9715-c83b4f1afb0f"><h2 id="page_f483c3c8-6057-4e26-9715-c83b4f1afb0f_titlecreatedbycookbook">14.2 Tự cảm và cuộn cảm</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Liên hệ tốc độ thay đổi của dòng điện với emf cảm ứng do dòng điện đó tạo ra trong cùng mạch</li>
+<li>Suy ra tự cảm cho một ống dây trụ</li>
+<li>Suy ra tự cảm cho một hình xuyến chữ nhật</li>
+</ul></section></div>
+
+<p id="fs-id1167133465343">Hỗ cảm phát sinh khi một dòng điện trong một mạch tạo ra một từ trường biến thiên cảm ứng một emf trong một mạch khác. Nhưng từ trường có thể ảnh hưởng dòng điện trong mạch ban đầu đã tạo ra trường không? Câu trả lời là có, và đây là hiện tượng gọi là tự cảm.</p>
+
+<section id="fs-id1167132283212"><h3>Cuộn cảm</h3>
+<p id="fs-id1167132606326">Hình 14.5 trình bày một số đường sức từ do dòng điện trong một vòng dây tròn. Nếu dòng điện không đổi, từ thông qua vòng cũng không đổi. Tuy nhiên, nếu dòng điện I biến thiên theo thời gian — chẳng hạn, ngay sau khi công tắc S được đóng — thì từ thông ΦmΦm sẽ thay đổi tương ứng. Khi đó định luật Faraday cho chúng ta biết một emf εε sẽ được cảm ứng trong mạch, trong đó</p>
+<div id="fs-id1167132299241"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.6</span>
+</div>
+</div>
+<p id="fs-id1167132394304">Vì từ trường do một dây mang dòng điện tỉ lệ trực tiếp với dòng điện, từ thông do trường này cũng tỉ lệ với dòng điện; tức là,</p>
+<div id="fs-id1167133366925"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>∝</mo><mi>I</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>∝</mo><mi>I</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.7</span>
+</div>
+</div>
+<div id="CNX_UPhysics_31_02_Circuit"><figure>
+<span id="fs-id1167132576465">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5f88805d6f2650822a601044335c59714c629510" alt="Hình trình bày một pin, một điện trở, một vòng dây tròn và một công tắc S nối nối tiếp với nhau, tạo thành một mạch kín. Dòng điện I chạy qua nó. Các đường sức từ B được trình bày hướng vào trong quanh vòng dây, theo quy tắc ngón cái bàn tay phải." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.5 Một từ trường được tạo ra bởi dòng điện I trong vòng. Nếu I biến thiên theo thời gian, từ thông qua vòng cũng sẽ biến thiên và một emf sẽ được cảm ứng trong vòng.</figcaption></figure></div>
+<p id="fs-id1167133533189">Điều này cũng có thể viết là</p>
+<div id="fs-id1167133366048"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mi>L</mi><mi>I</mi></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mi>L</mi><mi>I</mi></mrow></annotation-xml></semantics></math><div>
+  <span>14.8</span>
+</div>
+</div>
+<p id="fs-id1167133409595">trong đó hằng số tỉ lệ L được gọi là tự cảm của vòng dây. Nếu vòng có N vòng, phương trình này trở thành</p>
+<div id="fs-id1167132335938"><header/><section>
+<div id="fs-id1167133805496"><math><semantics><mrow><mrow><mi>N</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mi>L</mi><mi>I</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>N</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mi>L</mi><mi>I</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.9</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1167132340403">Theo quy ước, chiều dương của pháp tuyến của vòng liên hệ với dòng điện bởi quy tắc bàn tay phải, nên trong Hình 14.5, pháp tuyến chỉ xuống. Với quy ước này, ΦmΦm dương trong Phương trình 14.9, nên L luôn có giá trị dương.</p>
+<p id="fs-id1167132612397">Đối với một vòng có N vòng, ε=−NdΦm/dt,ε=−NdΦm/dt, nên emf cảm ứng có thể viết theo tự cảm là</p>
+<div id="fs-id1167132494452"><header/><section>
+<div id="fs-id1167133822340"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mtext>−</mtext><mi>L</mi><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mtext>−</mtext><mi>L</mi><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.10</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1167133332174">Khi dùng phương trình này để xác định L, dễ nhất là bỏ qua dấu của εvàdI/dt,εvàdI/dt, và tính L là</p>
+<div id="fs-id1167133384280"><math><semantics><mrow><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mrow><mo>|</mo><mi>ε</mi><mo>|</mo></mrow></mrow><mrow><mrow><mo>|</mo><mrow><mi>d</mi><mi>I</mi><mtext>/</mtext><mi>d</mi><mi>t</mi></mrow><mo>|</mo></mrow></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mrow><mo>|</mo><mi>ε</mi><mo>|</mo></mrow></mrow><mrow><mrow><mo>|</mo><mrow><mi>d</mi><mi>I</mi><mtext>/</mtext><mi>d</mi><mi>t</mi></mrow><mo>|</mo></mrow></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1167133451962">Vì tự cảm liên quan đến từ trường do một dòng điện tạo ra, bất kỳ cấu hình dây dẫn nào cũng có tự cảm. Ví dụ, ngoài vòng dây, một dây thẳng dài có tự cảm, cũng như một cáp đồng trục. Cáp đồng trục thường được dùng nhất bởi ngành truyền hình cáp và cũng có thể thấy nối với modem cáp của bạn. Cáp đồng trục được dùng do khả năng truyền tín hiệu điện với méo tối thiểu. Cáp đồng trục có hai dây dẫn trụ dài mang dòng điện và một tự cảm có thể có tác dụng không mong muốn.</p>
+<p id="fs-id1167133605846">Một phần tử mạch dùng để cung cấp tự cảm được gọi là cuộn cảm. Nó được biểu diễn bằng ký hiệu trình bày trong Hình 14.6, ký hiệu này giống một cuộn dây, dạng cơ bản của cuộn cảm. Hình 14.7 trình bày vài loại cuộn cảm thường dùng trong mạch.</p>
+<div id="CNX_UPhysics_31_02_Inductor"><figure>
+<span id="fs-id1167132317547">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fc61db357ac8ad5b4cc4d1e4896d3e1ebf7a83ae" alt="Một đường ngang tạo bốn vòng hoàn chỉnh bên dưới trục x của nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.6 Ký hiệu dùng để biểu diễn một cuộn cảm trong một mạch.</figcaption></figure></div>
+<div id="CNX_UPhysics_31_02_Examples"><figure>
+<span id="fs-id1167132586654">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ee573fb5f534af17d9f59d6a1001ca78b39ec5e9" alt="Ảnh nhiều loại cuộn cảm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.7 Nhiều loại cuộn cảm. Dù chúng được đóng gói như ba cái trên trình bày hay quấn quanh thành một cuộn như cái dưới cùng, mỗi cái đơn giản là một cuộn dây tương đối dài. (ghi công: Windell Oskay)</figcaption></figure></div>
+<p id="fs-id1167129103256">Phù hợp định luật Lenz, dấu âm trong Phương trình 14.10 cho thấy emf cảm ứng qua một cuộn cảm luôn có cực tính chống lại sự thay đổi dòng điện. Ví dụ, nếu dòng điện chạy từ A đến B trong Hình 14.8(a) đang tăng, emf cảm ứng (biểu diễn bằng pin tưởng tượng) sẽ có cực tính trình bày để chống lại sự tăng. Nếu dòng điện từ A đến B đang giảm, thì emf cảm ứng sẽ có cực tính ngược lại, một lần nữa để chống lại sự thay đổi dòng điện (Hình 14.8(b)). Cuối cùng, nếu dòng điện qua cuộn cảm không đổi, không emf nào được cảm ứng trong cuộn dây.</p>
+<div id="CNX_UPhysics_31_02_Current"><figure>
+<span id="fs-id1167132507892">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f918b32d242e1bf483a7999416a15a347620e186" alt="Hình a trình bày một dòng điện tăng chạy từ điểm A đến điểm B qua một cuộn dây. Một pin tưởng tượng được trình bày với cực dương của nó hướng về A và cực âm hướng về B. Hình b trình bày một dòng điện giảm chạy từ điểm A đến điểm B qua một cuộn dây. Một pin tưởng tượng được trình bày với cực âm của nó hướng về A và cực dương hướng về B." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.8 Emf cảm ứng qua một cuộn cảm luôn tác động chống lại sự thay đổi dòng điện. Điều này có thể hình dung như một pin tưởng tượng khiến dòng điện chạy để chống lại sự thay đổi trong (a) và tăng cường sự thay đổi trong (b).</figcaption></figure></div>
+<p id="fs-id1167133698055">Một ứng dụng thông thường của điện cảm là cho phép tín hiệu giao thông cảm nhận khi xe đang chờ tại một giao lộ đường. Một mạch điện với một cuộn cảm được đặt trong đường bên dưới vị trí một xe đang chờ sẽ dừng. Thân xe tăng điện cảm và mạch thay đổi, gửi một tín hiệu tới đèn giao thông để đổi màu. Tương tự, máy dò kim loại dùng cho an ninh sân bay dùng cùng kỹ thuật. Một cuộn dây hoặc cuộn cảm trong khung máy dò kim loại hoạt động vừa là máy phát vừa là máy thu. Tín hiệu xung từ cuộn phát cảm ứng một tín hiệu trong máy thu. Tự cảm của mạch bị ảnh hưởng bởi bất kỳ vật kim loại nào trên đường (Hình 14.9). Máy dò kim loại có thể điều chỉnh độ nhạy và cũng có thể cảm nhận sự hiện diện của kim loại trên một người.</p>
+<div id="CNX_UPhysics_31_02_Security"><figure>
+<span id="fs-id1167133845972">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2ef646042846c355aaf5afcdc67380f40f8c9243" alt="Ảnh mọi người xếp hàng tại một cổng máy dò kim loại tại một sân bay." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.9 Cổng an ninh quen thuộc tại một sân bay không chỉ phát hiện kim loại, mà còn có thể cho biết chiều cao gần đúng của chúng trên sàn. (ghi công: “Alexbuirds”/Wikimedia Commons)</figcaption></figure></div>
+<p id="fs-id1167133675760">Điện áp cảm ứng lớn được thấy trong đèn chớp máy ảnh. Đèn chớp máy ảnh dùng một pin, hai cuộn cảm hoạt động như một máy biến áp, và một hệ thống chuyển mạch hoặc bộ dao động để cảm ứng điện áp lớn. Hãy nhớ từ Dao động về dao động rằng “dao động” được định nghĩa là sự biến thiên của một đại lượng, hoặc các biến thiên đều lặp lại của một đại lượng, giữa hai giá trị cực trị quanh một giá trị trung bình. Cũng hãy nhớ (từ Cảm ứng điện từ về cảm ứng điện từ) rằng chúng ta cần một từ trường biến thiên, do một dòng điện biến thiên gây ra, để cảm ứng một điện áp trong một cuộn dây khác. Hệ thống bộ dao động thực hiện điều này nhiều lần khi điện áp pin được tăng lên trên 1000 vôn. (Bạn có thể nghe tiếng rít cao từ máy biến áp khi tụ điện đang được nạp.) Một tụ điện lưu điện áp cao để dùng sau trong cấp điện cho đèn chớp.</p>
+<div id="fs-id1167132367239"><header><h3>Ví dụ 14.2</h3></header><section>
+<div>
+<p id="fs-id1167133613719"/><h4>Tự cảm của một cuộn dây</h4>
+An induced emf of 20 mV is measured across a coil of 50 closely wound turns while the current through it increases uniformly from 0.0 to 5.0 A in 0.10 s. (a) What is the self-inductance of the coil? (b) With the current at 5.0 A, what is the flux through each turn of the coil?
+<p id="fs-id1167132537172"/><h4>Chiến lược</h4>
+Both parts of this problem give all the information needed to solve for the self-inductance in part (a) or the flux through each turn of the coil in part (b). The equations needed are <a href="14-2-self-inductance-and-inductors#fs-id1167133822340">Equation 14.10</a> for part (a) and <a href="14-2-self-inductance-and-inductors#fs-id1167133805496">Equation 14.9</a> for part (b).
+<p id="fs-id1167133613964"/><h4>Lời giải</h4>
+<ol id="fs-id1167133863190">
+<li>Bỏ qua dấu âm và dùng độ lớn, chúng ta có, từ Phương trình 14.10, L=εdI/dt=20mV5.0A/0.10s=4.0×10−4H.L=εdI/dt=20mV5.0A/0.10s=4.0×10−4H.</li>
+<li>Từ Phương trình 14.9, từ thông cho theo dòng điện bởi Φm=LI/NΦm=LI/N, nên Φm=(4.0×10−4H)(5.0A)50vòng=4.0×10−5Wb.Φm=(4.0×10−4H)(5.0A)50vòng=4.0×10−5Wb.</li>
+</ol>
+<p id="fs-id1167133862595"/><h4>Ý nghĩa</h4>
+The self-inductance and flux calculated in parts (a) and (b) are typical values for coils found in contemporary devices. If the current is not changing over time, the flux is not changing in time, so no emf is induced.
+</div></section></div>
+<div id="fs-id1167133321320"><header><h3>Kiểm tra mức hiểu 14.2</h3></header><section>
+<div>
+<div id="fs-id1167132717173"><header/><section>
+<div id="fs-id1167132605810"><div>
+<p id="fs-id1167132575349">Dòng điện chạy qua cuộn cảm trong Hình 14.8 từ B đến A thay vì từ A đến B như trình bày. Dòng điện đang tăng hay giảm để tạo ra emf cho trong sơ đồ (a)? Trong sơ đồ (b)?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1167132467070"><header><h3>Kiểm tra mức hiểu 14.3</h3></header><section>
+<div>
+<div id="fs-id1167133775357"><header/><section>
+<div id="fs-id1167132531695"><div>
+<p id="fs-id1167132284221">Một dòng điện biến thiên cảm ứng một emf 10 V qua một cuộn cảm 0.25-H. Tốc độ dòng điện đang thay đổi là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<p id="fs-id1167132301285">Một cách tiếp cận tốt để tính tự cảm của một cuộn cảm gồm các bước sau:</p>
+<div id="fs-id1167132572695"><header><h3>Chiến lược giải bài toán</h3></header><section>
+<div><h4>Tự cảm</h4>
+<ol id="fs-id1167132301324">
+<li>Giả sử một dòng điện I đang chạy qua cuộn cảm.</li>
+<li>Xác định từ trường B→B→ do dòng điện tạo ra. Nếu có đối xứng thích hợp, bạn có thể thực hiện điều này bằng định luật Ampère.</li>
+<li>Thu được từ thông, Φm.Φm.</li>
+<li>Với từ thông đã biết, tự cảm có thể tìm từ Phương trình 14.9, L=NΦm/IL=NΦm/I.</li>
+</ol>
+</div></section></div>
+<p id="fs-id1167132372616">Để trình diễn thủ tục này, nay chúng ta tính tự cảm của hai cuộn cảm.</p>
+</section>
+
+<section id="fs-id1167132501769"><h3>Ống dây trụ</h3>
+<p id="fs-id1167133578592">Hãy xét một ống dây trụ dài có chiều dài l, diện tích mặt cắt A, và N vòng dây. Chúng ta giả sử chiều dài của ống dây lớn hơn đường kính của nó rất nhiều đến mức chúng ta có thể lấy từ trường là B=μ0nIB=μ0nI khắp bên trong ống dây, tức là, chúng ta bỏ qua hiệu ứng đầu trong ống dây. Với một dòng điện I chạy qua các cuộn dây, từ trường tạo ra bên trong ống dây là</p>
+<div id="fs-id1167133636610"><math><semantics><mrow><mrow><mi>B</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mrow><mo>(</mo><mrow><mfrac><mi>N</mi><mi>l</mi></mfrac></mrow><mo>)</mo></mrow><mi>I</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>B</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mrow><mo>(</mo><mrow><mfrac><mi>N</mi><mi>l</mi></mfrac></mrow><mo>)</mo></mrow><mi>I</mi><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.11</span>
+</div>
+</div>
+<p id="fs-id1167133687111">nên từ thông qua một vòng là</p>
+<div id="fs-id1167133796548"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mi>B</mi><mi>A</mi><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>A</mi></mrow><mi>l</mi></mfrac><mi>I</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mi>B</mi><mi>A</mi><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>A</mi></mrow><mi>l</mi></mfrac><mi>I</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.12</span>
+</div>
+</div>
+<p id="fs-id1167133805312">Dùng Phương trình 14.9, chúng ta tìm thấy cho tự cảm của ống dây,</p>
+<div id="fs-id1167132311062"><header/><section>
+<div id="fs-id1167132395345"><math><semantics><mrow><mrow><msub><mi>L</mi><mrow><mtext>solenoid</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>N</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mi>I</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>N</mi><mn>2</mn></msup><mi>A</mi></mrow><mi>l</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>L</mi><mrow><mtext>solenoid</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>N</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mi>I</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>N</mi><mn>2</mn></msup><mi>A</mi></mrow><mi>l</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.13</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1167132535946">Nếu n=N/ln=N/l là số vòng trên một đơn vị chiều dài của ống dây, chúng ta có thể viết Phương trình 14.13 là</p>
+<div id="fs-id1167132749881"><math><semantics><mrow><mrow><mi>L</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mi>N</mi><mi>l</mi></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mi>A</mi><mi>l</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>n</mi><mn>2</mn></msup><mi>A</mi><mi>l</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>n</mi><mn>2</mn></msup><mo>(</mo><mi>V</mi><mo>)</mo><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>L</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mi>N</mi><mi>l</mi></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mi>A</mi><mi>l</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>n</mi><mn>2</mn></msup><mi>A</mi><mi>l</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>n</mi><mn>2</mn></msup><mo>(</mo><mi>V</mi><mo>)</mo><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.14</span>
+</div>
+</div>
+<p id="fs-id1167132749797">trong đó V=AlV=Al là thể tích của ống dây. Lưu ý tự cảm của một ống dây dài chỉ phụ thuộc các tính chất vật lý của nó (chẳng hạn số vòng dây trên một đơn vị chiều dài và thể tích), và không phụ thuộc từ trường hay dòng điện. Điều này đúng cho cuộn cảm nói chung.</p>
+</section>
+
+<section id="fs-id1167132290367"><h3>Hình xuyến chữ nhật</h3>
+<p id="fs-id1167132706305">Một hình xuyến có mặt cắt chữ nhật được trình bày trong Hình 14.10. Bán kính trong và ngoài của hình xuyến là R1vàR2,vàhR1vàR2,vàh là chiều cao của hình xuyến. Áp dụng định luật Ampère theo cùng cách chúng ta đã làm trong Ví dụ 13.8 cho một hình xuyến có mặt cắt tròn, chúng ta tìm thấy từ trường bên trong một hình xuyến chữ nhật cũng cho bởi</p>
+<div id="fs-id1167132259531"><math><semantics><mrow><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.15</span>
+</div>
+</div>
+<p id="fs-id1167132231130">trong đó r là khoảng cách từ trục trung tâm của hình xuyến. Vì trường thay đổi bên trong hình xuyến, chúng ta phải tính từ thông bằng cách tích phân trên mặt cắt của hình xuyến. Dùng phần tử diện tích mặt cắt vi phân da=hdrda=hdr trình bày trong Hình 14.10, chúng ta thu được</p>
+<div id="fs-id1167132200528"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mstyle><mrow><mo>∫</mo><mrow><mi>B</mi><mspace/><mi>d</mi><mi>a</mi><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow></msubsup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow></mstyle></mrow></mrow></mstyle><mo>(</mo><mi>h</mi><mi>d</mi><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>h</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mspace/><mtext>ln</mtext><mspace/><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mstyle><mrow><mo>∫</mo><mrow><mi>B</mi><mspace/><mi>d</mi><mi>a</mi><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow></msubsup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow></mstyle></mrow></mrow></mstyle><mo>(</mo><mi>h</mi><mi>d</mi><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>h</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mspace/><mtext>ln</mtext><mspace/><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.16</span>
+</div>
+</div>
+<div id="CNX_UPhysics_31_02_Toroid"><figure>
+<span id="fs-id1167133698792">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/96def7706c2a366cedb0214167cab321945c5d2a" alt="Hình trình bày mặt cắt của một hình xuyến. Bán kính trong của vòng là R1 và bán kính ngoài là R2. Chiều cao của mặt cắt chữ nhật là h. Một đoạn nhỏ có độ dày dr đặt tại trung tâm của mặt cắt chữ nhật. Đoạn này ở khoảng cách r từ tâm của vòng. Diện tích bên trong mặt cắt chữ nhật có độ dày dr và chiều cao h được tô sáng và ghi nhãn da. Các đường sức và dòng điện i chạy qua hình xuyến được trình bày." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.10 Tính tự cảm của một hình xuyến chữ nhật.</figcaption></figure></div>
+<p id="fs-id1167132464580">Nay từ Phương trình 14.16, chúng ta thu được cho tự cảm của một hình xuyến chữ nhật</p>
+<div id="fs-id1167132615660"><header/><section>
+<div id="fs-id1167133510385"><math><semantics><mrow><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mi>N</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mi>I</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>N</mi><mn>2</mn></msup><mi>h</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mspace/><mtext>ln</mtext><mspace/><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mi>N</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mi>I</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>N</mi><mn>2</mn></msup><mi>h</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mspace/><mtext>ln</mtext><mspace/><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.17</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1167133824873">Như mong đợi, tự cảm là một hằng số xác định chỉ bởi các tính chất vật lý của hình xuyến.</p>
+<div id="fs-id1167132220801"><header><h3>Kiểm tra mức hiểu 14.4</h3></header><section>
+<div>
+<div id="fs-id1167132743306"><header/><section>
+<div id="fs-id1167133562015"><div>
+<p id="fs-id1167132490690">(a) Tính tự cảm của một ống dây quấn chặt bằng dây có đường kính 0.10 cm, có diện tích mặt cắt 0.90cm20.90cm2, và dài 40 cm. (b) Nếu dòng điện qua ống dây giảm đều từ 10 xuống 0 A trong 0.10 s, emf cảm ứng giữa các đầu của ống dây là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+<div id="fs-id1167133534998"><header><h3>Kiểm tra mức hiểu 14.5</h3></header><section>
+<div>
+<div id="fs-id1167132656703"><header/><section>
+<div id="fs-id1167132295149"><div>
+<p id="fs-id1167132452911">(a) Từ thông qua một vòng của một ống dây có tự cảm 8.0×10−5H8.0×10−5H là bao nhiêu khi một dòng điện 3.0 A chạy qua nó? Giả sử ống dây có 1000 vòng và được quấn từ dây có đường kính 1.0 mm. (b) Diện tích mặt cắt của ống dây là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+</section>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_80f57dc6-5f6e-4de8-85e8-1faea71dc250"><h2 id="page_80f57dc6-5f6e-4de8-85e8-1faea71dc250_titlecreatedbycookbook">14.3 Năng lượng trong từ trường</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích năng lượng có thể lưu trong một từ trường như thế nào</li>
+<li>Suy ra phương trình cho năng lượng lưu trong một cáp đồng trục cho mật độ năng lượng từ</li>
+</ul></section></div>
+
+<p id="fs-id1167134926105">Năng lượng của một tụ điện được lưu trong điện trường giữa các bản của nó. Tương tự, một cuộn cảm có khả năng lưu năng lượng, nhưng trong từ trường của nó. Năng lượng này có thể tìm bằng cách tích phân mật độ năng lượng từ,</p>
+
+<div id="fs-id1167131263823"><math><semantics><mrow><mrow><msub><mi>u</mi><mtext>m</mtext></msub><mo>=</mo><mfrac><mrow><msup><mi>B</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>μ</mi><mn>0</mn></msub></mrow></mfrac></mrow></mrow><annotation-xml><mrow><msub><mi>u</mi><mtext>m</mtext></msub><mo>=</mo><mfrac><mrow><msup><mi>B</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>μ</mi><mn>0</mn></msub></mrow></mfrac></mrow></annotation-xml></semantics></math><div>
+  <span>14.18</span>
+</div>
+</div>
+
+<p id="fs-id1167131168311">trên thể tích thích hợp. Để hiểu công thức này đến từ đâu, hãy xét ống dây trụ dài của mục trước. Một lần nữa dùng phép gần đúng ống dây vô hạn, chúng ta có thể giả sử từ trường về cơ bản không đổi và cho bởi B=μ0nIB=μ0nI mọi nơi bên trong ống dây. Như vậy, năng lượng lưu trong một ống dây hay mật độ năng lượng từ nhân thể tích tương đương</p>
+
+<div id="fs-id1167134963649"><math><semantics><mrow><mrow><mi>U</mi><mo>=</mo><msub><mi>u</mi><mtext>m</mtext></msub><mo>(</mo><mi>V</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>μ</mi><mn>0</mn></msub></mrow></mfrac><mo>(</mo><mi>A</mi><mi>l</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>(</mo><mrow><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>n</mi><mn>2</mn></msup><mi>A</mi><mi>l</mi></mrow><mo>)</mo></mrow><msup><mi>I</mi><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>U</mi><mo>=</mo><msub><mi>u</mi><mtext>m</mtext></msub><mo>(</mo><mi>V</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mrow><mrow><mo>(</mo><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>μ</mi><mn>0</mn></msub></mrow></mfrac><mo>(</mo><mi>A</mi><mi>l</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>(</mo><mrow><msub><mi>μ</mi><mn>0</mn></msub><msup><mi>n</mi><mn>2</mn></msup><mi>A</mi><mi>l</mi></mrow><mo>)</mo></mrow><msup><mi>I</mi><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.19</span>
+</div>
+</div>
+
+<p id="fs-id1167134569155">Với sự thay thế Phương trình 14.14, điều này trở thành</p>
+
+<div id="fs-id1167134676595"><header/><section>
+<div id="fs-id1167134972198"><math><semantics><mrow><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>I</mi><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>I</mi><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.20</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167131393957">Mặc dù suy ra cho một trường hợp đặc biệt, phương trình này cho năng lượng lưu trong từ trường của bất kỳ cuộn cảm nào. Chúng ta có thể thấy điều này bằng cách xét một cuộn cảm tùy ý qua đó một dòng điện biến thiên đang đi qua. Tại bất kỳ thời điểm nào, độ lớn của emf cảm ứng là ε=Ldi/dt,ε=Ldi/dt, trong đó ii là dòng điện cảm ứng tại thời điểm đó. Do đó, công suất cuộn cảm hấp thụ là</p><div id="fs-id1167134962440"><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><mi>ε</mi><mi>i</mi><mo>=</mo><mi>L</mi><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mi>i</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><mi>ε</mi><mi>i</mi><mo>=</mo><mi>L</mi><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mi>i</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.21</span>
+</div>
+</div>
+
+<p id="fs-id1167131632316">Tổng năng lượng lưu trong từ trường khi dòng điện tăng từ 0 lên I trong một khoảng thời gian từ 0 đến t có thể xác định bằng cách tích phân biểu thức này:</p>
+
+<div id="fs-id1167134890851"><math><semantics><mrow><mrow><mi>U</mi><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mi>P</mi><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup><mo>=</mo></mrow></mrow></mstyle><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mi>L</mi><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup></mrow></mfrac><mi>i</mi><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup><mo>=</mo></mrow></mrow></mstyle><mi>L</mi><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>I</mi></msubsup><mrow><mi>i</mi><mi>d</mi><mi>i</mi><mo>=</mo></mrow></mrow></mstyle><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>I</mi><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>U</mi><mo>=</mo><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mi>P</mi><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup><mo>=</mo></mrow></mrow></mstyle><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mi>L</mi><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup></mrow></mfrac><mi>i</mi><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup><mo>=</mo></mrow></mrow></mstyle><mi>L</mi><mstyle><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>I</mi></msubsup><mrow><mi>i</mi><mi>d</mi><mi>i</mi><mo>=</mo></mrow></mrow></mstyle><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>I</mi><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.22</span>
+</div>
+</div><div id="fs-id1167134942443"><header><h3>Ví dụ 14.3</h3></header><section>
+<div>
+<p id="fs-id1167134882334"/><h4>Tự cảm của một cáp đồng trục</h4>
+<a href="14-3-energy-in-a-magnetic-field#CNX_UPhysics_31_03_Cylindrical">Hình 14.11</a> shows two long, concentric cylindrical shells of radii <span><math><semantics><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></annotation-xml></semantics></math></span> and <span><math><semantics><mrow><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>.</mo></mrow></annotation-xml></semantics></math></span> As discussed in <a href="8-introduction">Capacitance</a> on capacitance, this configuration is a simplified representation of a <span id="term-00002">coaxial cable</span>. The capacitance per unit length of the cable has already been calculated. Now (a) determine the magnetic energy stored per unit length of the coaxial cable and (b) use this result to find the self-inductance per unit length of the cable.
+<div id="CNX_UPhysics_31_03_Cylindrical"><figure>
+<span id="fs-id1167129973114">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/247d2bd0117af2ce29094a7a5a92cde3f5776b88" alt="Hình a trình bày hai trụ rỗng bố trí đồng tâm. Bán kính của trụ trong là R1 và của trụ ngoài là R2. Hình 2 trình bày một vòng tròn chấm có bán kính r giữa hai trụ. Hình c trình bày một trụ có chiều dài và bán kính r giữa hai trụ. Độ dày của nó là dr." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.11 (a) Một cáp đồng trục được biểu diễn ở đây bằng hai dây dẫn trụ rỗng, đồng tâm dọc theo đó dòng điện chạy theo chiều ngược nhau. (b) Từ trường giữa các dây dẫn có thể tìm bằng cách áp dụng định luật Ampère cho đường đứt nét. (c) Vỏ trụ được dùng để tìm năng lượng từ lưu trong một chiều dài l của cáp.</figcaption></figure></div>
+<p id="fs-id1167134520405"/><h4>Chiến lược</h4>
+The magnetic field both inside and outside the coaxial cable is determined by Ampère’s law. Based on this magnetic field, we can use <a href="14-3-energy-in-a-magnetic-field#fs-id1167134890851">Equation 14.22</a> to calculate the energy density of the magnetic field. The magnetic energy is calculated by an integral of the magnetic energy density times the differential volume over the cylindrical shell. After the integration is carried out, we have a closed-form solution for part (a). The self-inductance per unit length is determined based on this result and <a href="14-3-energy-in-a-magnetic-field#fs-id1167134890851">Equation 14.22</a>.
+<p id="fs-id1167134911819"/><h4>Lời giải</h4>
+<ol id="fs-id1167131456776">
+<li>Chúng ta xác định từ trường giữa các dây dẫn bằng cách áp dụng định luật Ampère cho đường tròn đứt nét trình bày trong Hình 14.11(b). Do đối xứng trụ, B→B→ không đổi dọc đường, và ∮B→·dl→=B(2πr)=μ0I.∮B→·dl→=B(2πr)=μ0I. Điều này cho chúng ta B=μ0I2πr.B=μ0I2πr. Trong vùng bên ngoài cáp, một áp dụng tương tự của định luật Ampère cho thấy B=0B=0, vì không dòng điện tổng nào cắt diện tích được bao bởi một đường tròn nơi r&gt;R2.r&gt;R2. Lập luận này cũng đúng khi r&lt;R1;r&lt;R1; tức là, trong vùng bên trong trụ trong. Như vậy mọi năng lượng từ của cáp được lưu giữa hai dây dẫn. Vì mật độ năng lượng của từ trường là um=B22μ0um=B22μ0 năng lượng lưu trong một vỏ trụ có bán kính trong r, bán kính ngoài r+dr,r+dr, và chiều dài l (xem phần (c) của hình) là um=μ0I28π2r2.um=μ0I28π2r2. Như vậy, tổng năng lượng của từ trường trong một chiều dài l của cáp là U=∫R1R2dU=∫R1R2μ0I28π2r2(2πrl)dr=μ0I2l4πlnR2R1,U=∫R1R2dU=∫R1R2μ0I28π2r2(2πrl)dr=μ0I2l4πlnR2R1, và năng lượng trên một đơn vị chiều dài là (μ0I2/4π)ln(R2/R1)(μ0I2/4π)ln(R2/R1).</li>
+<li>Từ Phương trình 14.22, U=12LI2,U=12LI2, trong đó L là tự cảm của một chiều dài l của cáp đồng trục. Cho hai phương trình trước bằng nhau, chúng ta tìm thấy tự cảm trên một đơn vị chiều dài của cáp là Ll=μ02πlnR2R1.Ll=μ02πlnR2R1.</li>
+</ol>
+<p id="fs-id1167131472554"/><h4>Ý nghĩa</h4>
+The inductance per unit length depends only on the inner and outer radii as seen in the result. To increase the inductance, we could either increase the outer radius <span><math><semantics><mrow><mrow><mo>(</mo><msub><mi>R</mi><mn>2</mn></msub><mo>)</mo></mrow></mrow><annotation-xml><mrow><mo>(</mo><msub><mi>R</mi><mn>2</mn></msub><mo>)</mo></mrow></annotation-xml></semantics></math></span> or decrease the inner radius <span><math><semantics><mrow><mrow><mo>(</mo><msub><mi>R</mi><mn>1</mn></msub><mo>)</mo></mrow></mrow><annotation-xml><mrow><mo>(</mo><msub><mi>R</mi><mn>1</mn></msub><mo>)</mo></mrow></annotation-xml></semantics></math></span>. In the limit as the two radii become equal, the inductance goes to zero. In this limit, there is no coaxial cable. Also, the magnetic energy per unit length from part (a) is proportional to the square of the current.
+</div></section></div>
+
+<div id="fs-id1167131495742"><header><h3>Kiểm tra mức hiểu 14.6</h3></header><section>
+<div>
+<div id="fs-id1167131102226"><header/><section>
+<div id="fs-id1167131541586"><div>
+<p id="fs-id1167134686534">Bao nhiêu năng lượng được lưu trong cuộn cảm của Ví dụ 14.2 sau khi dòng điện đạt giá trị cực đại của nó?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_bec6f5b3-8d51-4da2-9b66-665910614921"><h2 id="page_bec6f5b3-8d51-4da2-9b66-665910614921_titlecreatedbycookbook">14.4 Mạch RL</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Phân tích các mạch có một cuộn cảm và điện trở nối tiếp</li>
+<li>Mô tả dòng điện và điện áp tăng hoặc giảm theo hàm mũ dựa trên các điều kiện ban đầu như thế nào</li>
+</ul></section></div>
+
+<p id="fs-id1167134531678">Một mạch có điện trở và tự cảm được gọi là mạch RL. Hình 14.12(a) trình bày một mạch RL gồm một điện trở, một cuộn cảm, một nguồn emf không đổi, và các công tắc S1S1 và S2.S2. Khi S1S1 được đóng, mạch tương đương một mạch một vòng gồm một điện trở và một cuộn cảm nối qua một nguồn emf (Hình 14.12(b)). Khi S1S1 được mở và S2S2 được đóng, mạch trở thành một mạch một vòng chỉ với một điện trở và một cuộn cảm (Hình 14.12(c)).</p>
+
+<div id="CNX_UPhysics_31_04_Indcircuit"><figure><span id="fs-id1167131402897">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a767ceff73c8a5cce6d32bb04bcfc998ed6ef6c7" alt="Hình a trình bày một điện trở R và một cuộn cảm L nối nối tiếp với hai công tắc song song với nhau. Cả hai công tắc hiện mở. Đóng công tắc S1 sẽ nối R và L nối tiếp với một pin, cực dương của pin hướng về L. Đóng công tắc S2 sẽ tạo thành một vòng kín của R và L, không có pin. Hình b trình bày một mạch kín với R, L và pin nối tiếp. Phía của L hướng về pin, ở điện thế dương. Dòng điện chạy từ đầu dương của L, qua nó, tới đầu âm. Hình c trình bày R và L nối nối tiếp. Điện thế qua L đảo ngược, nhưng dòng điện chạy cùng chiều như trong hình b." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.12 (a) Một mạch RL với các công tắc S1S1 và S2.S2. (b) Mạch tương đương với S1S1 đóng và S2S2 mở. (c) Mạch tương đương sau khi S1S1 được mở và S2S2 được đóng.</figcaption></figure></div><p id="fs-id1167131218450">Trước tiên chúng ta xét mạch RL của Hình 14.12(b). Một khi S1S1 được đóng và S2S2 mở, nguồn emf tạo ra một dòng điện trong mạch. Nếu không có tự cảm trong mạch, dòng điện sẽ tăng ngay lập tức tới một giá trị ổn định ε/R.ε/R. Tuy nhiên, từ định luật Faraday, dòng điện tăng tạo ra một emf VL=−L(dI/dt)VL=−L(dI/dt) qua cuộn cảm. Phù hợp định luật Lenz, emf cảm ứng chống lại sự tăng dòng điện và hướng như trình bày trong hình. Kết quả là, I(t) bắt đầu tại không và tăng tiệm cận tới giá trị cuối của nó.</p>
+
+<p id="fs-id1167134517392">Áp dụng quy tắc vòng Kirchhoff cho mạch này, chúng ta thu được</p>
+
+<div id="fs-id1167131589644"><math><semantics><mrow><mrow><mi>ε</mi><mo>−</mo><mi>L</mi><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>−</mo><mi>I</mi><mi>R</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>−</mo><mi>L</mi><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>−</mo><mi>I</mi><mi>R</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.23</span>
+</div>
+</div>
+
+<p id="fs-id1167134962584">đó là một phương trình vi phân cấp một cho I(t). Lưu ý sự tương tự của nó với phương trình cho một tụ điện và điện trở nối tiếp (Xem Mạch RC). Tương tự, nghiệm của Phương trình 14.23 có thể tìm bằng cách thay thế trong các phương trình liên hệ tụ điện với cuộn cảm. Điều này cho</p>
+
+<div id="fs-id1167134888951"><header/><section>
+<div id="fs-id1167131496869"><math><semantics><mrow><mrow><mi>I</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mtext>ε</mtext><mi>R</mi></mfrac><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mtext>−</mtext><mi>R</mi><mi>t</mi><mtext>/</mtext><mi>L</mi></mrow></msup></mrow><mo>)</mo></mrow><mo>=</mo><mfrac><mtext>ε</mtext><mi>R</mi></mfrac><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><msub><mi>τ</mi><mi>L</mi></msub></mrow></msup></mrow><mo>)</mo></mrow><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mtext>ε</mtext><mi>R</mi></mfrac><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mtext>−</mtext><mi>R</mi><mi>t</mi><mtext>/</mtext><mi>L</mi></mrow></msup></mrow><mo>)</mo></mrow><mo>=</mo><mfrac><mtext>ε</mtext><mi>R</mi></mfrac><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><msub><mi>τ</mi><mi>L</mi></msub></mrow></msup></mrow><mo>)</mo></mrow><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.24</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167131459890">trong đó</p>
+
+<div id="fs-id1167134437216"><header/><section>
+<div id="fs-id1167131314951"><math><semantics><mrow><mrow><msub><mi>τ</mi><mi>L</mi></msub><mo>=</mo><mrow><mi>L</mi><mtext>/</mtext><mi>R</mi></mrow></mrow></mrow><annotation-xml><mrow><msub><mi>τ</mi><mi>L</mi></msub><mo>=</mo><mrow><mi>L</mi><mtext>/</mtext><mi>R</mi></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>14.25</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167131117991">là hằng số thời gian cảm ứng của mạch.</p>
+
+<p id="fs-id1167134960245">Dòng điện I(t) được vẽ trong Hình 14.13(a). Nó bắt đầu tại không, và khi t→∞t→∞, I(t) tiến tới ε/Rε/R tiệm cận. Emf cảm ứng VL(t)VL(t) tỉ lệ trực tiếp với dI/dt, hay độ dốc của đường cong. Do đó, trong khi lớn nhất ngay sau khi các công tắc được chuyển, emf cảm ứng giảm xuống không theo thời gian khi dòng điện tiến tới giá trị cuối ε/Rε/R của nó. Mạch khi đó trở nên tương đương một điện trở nối qua một nguồn emf.</p>
+
+<div id="CNX_UPhysics_31_04_Plots"><figure>
+<span id="fs-id1167134822255">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fda7f6f97a05ef33b5c7c1b539c58ed18ce1c771" alt="Hình a trình bày đồ thị dòng điện I theo thời gian t. Dòng điện tăng theo thời gian theo một đường cong phẳng ra tại epsilon I R. Tại t bằng tau chỉ số dưới L, giá trị của I là 0.63 epsilon I R. Hình b trình bày đồ thị độ lớn của điện áp cảm ứng, mô-đun V chỉ số dưới L, theo thời gian t. Mô-đun V chỉ số dưới L bắt đầu tại giá trị epsilon và giảm theo thời gian đến khi đường cong đạt không. Tại t bằng tau chỉ số dưới L, giá trị của I là 0.37 epsilon." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.13 Biến thiên theo thời gian của (a) dòng điện và (b) độ lớn của điện áp cảm ứng qua cuộn dây trong mạch của Hình 14.12(b).</figcaption></figure></div>
+
+<p id="fs-id1167134894910">Năng lượng lưu trong từ trường của một cuộn cảm là</p>
+
+<div id="fs-id1167134659090"><math><semantics><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>I</mi><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>U</mi><mi>L</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>I</mi><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.26</span>
+</div>
+</div>
+
+<p id="fs-id1167134508832">Như vậy, khi dòng điện tiến tới dòng điện cực đại ε/Rε/R, năng lượng lưu trong cuộn cảm tăng từ không và tiến tiệm cận tới cực đại L(ε/R)2/2.L(ε/R)2/2.</p>
+
+<p id="fs-id1167134533464">Hằng số thời gian τLτL cho chúng ta biết dòng điện tăng tới giá trị cuối của nó nhanh thế nào. Tại t=τL,t=τL, dòng điện trong mạch là, từ Phương trình 14.24,</p>
+
+<div id="fs-id1167134715829"><math><semantics><mrow><mrow><mi>I</mi><mo>(</mo><msub><mi>τ</mi><mi>L</mi></msub><mo>)</mo><mo>=</mo><mfrac><mtext>ε</mtext><mi>R</mi></mfrac><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mn>−1</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>0.63</mn><mfrac><mtext>ε</mtext><mi>R</mi></mfrac><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>(</mo><msub><mi>τ</mi><mi>L</mi></msub><mo>)</mo><mo>=</mo><mfrac><mtext>ε</mtext><mi>R</mi></mfrac><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mn>−1</mn></mrow></msup><mo>)</mo><mo>=</mo><mn>0.63</mn><mfrac><mtext>ε</mtext><mi>R</mi></mfrac><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.27</span>
+</div>
+</div>
+
+<p id="fs-id1167131407672">đó là 63%63% của giá trị cuối ε/Rε/R. Hằng số thời gian cảm ứng τL=L/RτL=L/R càng nhỏ, dòng điện tiến tới ε/Rε/R càng nhanh.</p>
+
+<p id="fs-id1167134684663">Chúng ta có thể tìm sự phụ thuộc thời gian của điện áp cảm ứng qua cuộn cảm trong mạch này bằng cách dùng VL(t)=−L(dI/dt)VL(t)=−L(dI/dt) và Phương trình 14.24:</p>
+
+<div id="fs-id1167131090268"><math><semantics><mrow><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>L</mi><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mtext>ε</mtext><msup><mi>e</mi><mrow><mtext>−</mtext><mrow><mi>t</mi><mtext>/</mtext><mrow><msub><mi>τ</mi><mi>L</mi></msub></mrow></mrow></mrow></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>L</mi><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mtext>ε</mtext><msup><mi>e</mi><mrow><mtext>−</mtext><mrow><mi>t</mi><mtext>/</mtext><mrow><msub><mi>τ</mi><mi>L</mi></msub></mrow></mrow></mrow></msup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.28</span>
+</div>
+</div>
+
+<p id="fs-id1167134517028">Độ lớn của hàm này được vẽ trong Hình 14.13(b). Giá trị lớn nhất của L(dI/dt)làε;L(dI/dt)làε; nó xảy ra khi dI/dt lớn nhất, đó là ngay sau khi S1S1 được đóng và S2S2 được mở. Trong quá trình tiến tới trạng thái ổn định, dI/dt giảm xuống không. Kết quả là, điện áp qua cuộn cảm cũng biến mất khi t→∞.t→∞.</p>
+
+<p id="fs-id1167131565017">Hằng số thời gian τLτL cũng cho chúng ta biết điện áp cảm ứng giảm nhanh thế nào. Tại t=τL,t=τL, độ lớn của điện áp cảm ứng là</p>
+
+<div id="fs-id1167131588954"><math><semantics><mrow><mrow><mrow><mo>|</mo><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>(</mo><msub><mi>τ</mi><mi>L</mi></msub><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mi>ε</mi><msup><mi>e</mi><mrow><mn>−1</mn></mrow></msup><mo>=</mo><mn>0.37</mn><mi>ε</mi><mo>=</mo><mn>0.37</mn><mi>V</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><mrow><mo>|</mo><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>(</mo><msub><mi>τ</mi><mi>L</mi></msub><mo>)</mo></mrow><mo>|</mo></mrow><mo>=</mo><mi>ε</mi><msup><mi>e</mi><mrow><mn>−1</mn></mrow></msup><mo>=</mo><mn>0.37</mn><mi>ε</mi><mo>=</mo><mn>0.37</mn><mi>V</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.29</span>
+</div>
+</div>
+
+<p id="fs-id1167134891447">Do đó điện áp qua cuộn cảm giảm xuống khoảng 37%37% của giá trị ban đầu của nó sau một hằng số thời gian. Hằng số thời gian τLτL càng ngắn, điện áp giảm càng nhanh.</p>
+
+<p id="fs-id1167131179027">Sau khi đủ thời gian trôi qua để dòng điện về cơ bản đã đạt giá trị cuối của nó, vị trí của các công tắc trong Hình 14.12(a) được đảo ngược, cho chúng ta mạch trong phần (c). Tại t=0,t=0, dòng điện trong mạch là I(0)=ε/R.I(0)=ε/R. Với quy tắc vòng Kirchhoff, chúng ta thu được</p>
+
+<div id="fs-id1167134487294"><math><semantics><mrow><mrow><mi>I</mi><mi>R</mi><mo>+</mo><mi>L</mi><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mi>R</mi><mo>+</mo><mi>L</mi><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.30</span>
+</div>
+</div>
+
+<p id="fs-id1167134913840">Nghiệm của phương trình này tương tự nghiệm của phương trình cho một tụ điện phóng điện, với các thay thế tương tự. Dòng điện tại thời gian t khi đó là</p>
+
+<div id="fs-id1167134941615"><math><semantics><mrow><mrow><mi>I</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>ε</mi><mi>R</mi></mfrac><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><msub><mi>τ</mi><mi>L</mi></msub></mrow></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>ε</mi><mi>R</mi></mfrac><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><msub><mi>τ</mi><mi>L</mi></msub></mrow></msup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.31</span>
+</div>
+</div>
+
+<p id="fs-id1167131091260">Dòng điện bắt đầu tại I(0)=ε/RI(0)=ε/R và giảm theo thời gian khi năng lượng lưu trong cuộn cảm bị cạn (Hình 14.14).</p>
+
+<p id="fs-id1167131566833">Sự phụ thuộc thời gian của điện áp qua cuộn cảm có thể xác định từ VL=−L(dI/dt):VL=−L(dI/dt):</p>
+
+<div id="fs-id1167131423244"><math><semantics><mrow><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>ε</mi><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><msub><mi>τ</mi><mi>L</mi></msub></mrow></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>ε</mi><msup><mi>e</mi><mrow><mtext>−</mtext><mi>t</mi><mtext>/</mtext><msub><mi>τ</mi><mi>L</mi></msub></mrow></msup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.32</span>
+</div>
+</div>
+
+<p id="fs-id1167130227954">Điện áp này ban đầu là VL(0)=εVL(0)=ε, và nó giảm xuống không như dòng điện. Năng lượng lưu trong từ trường của cuộn cảm, LI2/2,LI2/2, cũng giảm theo hàm mũ theo thời gian, khi nó bị tiêu tán bởi đốt nóng Joule trong điện trở của mạch.</p>
+
+<div id="CNX_UPhysics_31_04_Decay"><figure>
+<span id="fs-id1167131445368">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4923845c64de31a152eb79264f58d261f7a642c8" alt="Đồ thị I theo t. Giá trị của I tại t bằng 0 là epsilon I R. I giảm theo thời gian đến khi đường cong đạt 0. Tại t bằng tau chỉ số dưới L, giá trị của I là 0.37 epsilon I R." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.14 Biến thiên theo thời gian của dòng điện trong mạch RL của Hình 14.12(c). Điện áp cảm ứng qua cuộn dây cũng giảm theo hàm mũ.</figcaption></figure></div>
+
+<div id="fs-id1167131475595"><header><h3>Ví dụ 14.4</h3></header><section>
+<div>
+<p id="fs-id1167134968122"/><h4>Một mạch RL với một nguồn emf</h4>
+In the circuit of <a href="14-4-rl-circuits#CNX_UPhysics_31_04_Indcircuit">Hình 14.12</a>(a), let <span><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mn>2.0</mn><mi>V</mi><mo>,</mo><mi>R</mi><mo>=</mo><mn>4.0</mn><mspace/><mtext>Ω</mtext><mo>,</mo><mspace/><mtext>and</mtext><mspace/><mi>L</mi><mo>=</mo><mn>4.0</mn><mspace/><mtext>H</mtext><mtext>.</mtext><mspace/></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mn>2.0</mn><mi>V</mi><mo>,</mo><mi>R</mi><mo>=</mo><mn>4.0</mn><mspace/><mtext>Ω</mtext><mo>,</mo><mspace/><mtext>and</mtext><mspace/><mi>L</mi><mo>=</mo><mn>4.0</mn><mspace/><mtext>H</mtext><mtext>.</mtext><mspace/></mrow></annotation-xml></semantics></math></span> With <span><math><semantics><mrow><mrow><msub><mtext>S</mtext><mn>1</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mtext>S</mtext><mn>1</mn></msub></mrow></annotation-xml></semantics></math></span> closed and <span><math><semantics><mrow><mrow><msub><mtext>S</mtext><mn>2</mn></msub></mrow></mrow><annotation-xml><mrow><msub><mtext>S</mtext><mn>2</mn></msub></mrow></annotation-xml></semantics></math></span> open (<a href="14-4-rl-circuits#CNX_UPhysics_31_04_Indcircuit">Hình 14.12</a>(b)), (a) what is the time constant of the circuit? (b) What are the current in the circuit and the magnitude of the induced emf across the inductor at <span><math><semantics><mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace/><mtext>at</mtext><mspace/><mi>t</mi><mo>=</mo><mn>2.0</mn><msub><mi>τ</mi><mi>L</mi></msub></mrow></mrow><annotation-xml><mrow><mi>t</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace/><mtext>at</mtext><mspace/><mi>t</mi><mo>=</mo><mn>2.0</mn><msub><mi>τ</mi><mi>L</mi></msub></mrow></annotation-xml></semantics></math></span>, and as <span><math><semantics><mrow><mrow><mi>t</mi><mo>→</mo><mi>∞</mi></mrow></mrow><annotation-xml><mrow><mi>t</mi><mo>→</mo><mi>∞</mi></mrow></annotation-xml></semantics></math></span>?
+<p id="fs-id1167131084869"/><h4>Chiến lược</h4>
+The time constant for an inductor and resistor in a series circuit is calculated using <a href="14-4-rl-circuits#fs-id1167131314951">Equation 14.25</a>. The current through and voltage across the inductor are calculated by the scenarios detailed from <a href="14-4-rl-circuits#fs-id1167131496869">Equation 14.24</a> and <a href="14-4-rl-circuits#fs-id1167131423244">Equation 14.32</a>.
+<p id="fs-id1167132418399"/><h4>Lời giải</h4>
+<ol id="fs-id1167134486483">
+<li>Hằng số thời gian cảm ứng là τL=LR=4.0H4.0Ω=1.0s.τL=LR=4.0H4.0Ω=1.0s.</li>
+<li>Dòng điện trong mạch của Hình 14.12(b) tăng theo Phương trình 14.24: I(t)=εR(1−e−t/τL).I(t)=εR(1−e−t/τL). Tại t=0,t=0, (1−e−t/τL)=(1−1)=0;nênI(0)=0.(1−e−t/τL)=(1−1)=0;nênI(0)=0. Tại t=2.0τLt=2.0τL và t→∞,t→∞, chúng ta có, tương ứng, I(2.0τL)=εR(1−e−2.0)=(0.50A)(0.86)=0.43A,I(2.0τL)=εR(1−e−2.0)=(0.50A)(0.86)=0.43A, và I(∞)=εR=0.50A.I(∞)=εR=0.50A. Từ Phương trình 14.32, độ lớn của emf cảm ứng giảm như |VL(t)|=εe−t/τL.|VL(t)|=εe−t/τL. Tạit=0,t=2.0τL,vàkhit→∞,Tạit=0,t=2.0τL,vàkhit→∞, chúng ta thu được |VL(0)|=ε=2.0V,|VL(2.0τL)|=(2.0V)e−2.0=0.27Vvà|VL(∞)|=0.|VL(0)|=ε=2.0V,|VL(2.0τL)|=(2.0V)e−2.0=0.27Vvà|VL(∞)|=0.</li>
+</ol>
+<p id="fs-id1167131434536"/><h4>Ý nghĩa</h4>
+If the time of the measurement were much larger than the time constant, we would not see the decay or growth of the voltage across the inductor or resistor. The circuit would quickly reach the asymptotic values for both of these. See <a href="14-4-rl-circuits#CNX_UPhysics_31_04_Scope">Hình 14.15</a>.
+<div id="CNX_UPhysics_31_04_Scope"><figure><span id="fs-id1167134672600">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ab59ad88c4d1db5f18ca82a205b01c0fbd4c23b2" alt="Hình trình bày các vệt máy hiện sóng của điện áp qua cuộn cảm. Một sóng vuông biến thiên từ âm 6 vôn đến dương 6 vôn với một xung 16 vôn lúc đầu mỗi đỉnh và một xung âm 16 vôn lúc đầu mỗi đáy." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.15 Hình trình bày điện áp qua một điện trở trong một mạch RL. Chúng ta lưu ý điện áp nhanh chóng đạt một điện áp không đổi do thang thời gian đo lớn hơn hằng số thời gian rất nhiều.</figcaption></figure></div></div></section></div>
+
+<div id="fs-id1167131626450"><header><h3>Ví dụ 14.5</h3></header><section>
+<div>
+<p id="fs-id1167131498824"/><h4>Một mạch RL không có nguồn emf</h4>
+After the current in the <em>RL</em> circuit of <a href="14-4-rl-circuits#fs-id1167131475595">Example 14.4</a> has reached its final value, the positions of the switches are reversed so that the circuit becomes the one shown in <a href="14-4-rl-circuits#CNX_UPhysics_31_04_Indcircuit">Hình 14.12</a>(c). (a) How long does it take the current to drop to half its initial value? (b) How long does it take before the energy stored in the inductor is reduced to <span><math><semantics><mrow><mrow><mn>1.0</mn><mtext>%</mtext></mrow></mrow><annotation-xml><mrow><mn>1.0</mn><mtext>%</mtext></mrow></annotation-xml></semantics></math></span> of its maximum value?
+<p id="fs-id1167131567322"/><h4>Chiến lược</h4>
+The current in the inductor will now decrease as the resistor dissipates this energy. Therefore, the current falls as an exponential decay. We can also use that same relationship as a substitution for the energy in an inductor formula to find how the energy decreases at different time intervals.
+<p id="fs-id1167132344677"/><h4>Lời giải</h4>
+<ol id="fs-id1167131216425">
+<li>Với các công tắc đảo ngược, dòng điện giảm theo I(t)=εRe−t/τL=I(0)e−t/τL.I(t)=εRe−t/τL=I(0)e−t/τL. Tại một thời gian t khi dòng điện bằng một nửa giá trị ban đầu của nó, chúng ta có I(t)=0.50I(0)nêne−t/τL=0.50,I(t)=0.50I(0)nêne−t/τL=0.50, và t=−[ln(0.50)]τL=0.69(1.0s)=0.69s,t=−[ln(0.50)]τL=0.69(1.0s)=0.69s, trong đó chúng ta đã dùng hằng số thời gian cảm ứng tìm trong Ví dụ 14.4.</li>
+<li>Năng lượng lưu trong cuộn cảm cho bởi UL(t)=12L[I(t)]2=12L(εRe−t/τL)2=Lε22R2e−2t/τL.UL(t)=12L[I(t)]2=12L(εRe−t/τL)2=Lε22R2e−2t/τL. Nếu năng lượng giảm xuống 1.0%1.0% của giá trị ban đầu của nó tại một thời gian t, chúng ta có UL(t)=(0.010)UL(0)hoặcLε22R2e−2t/τL=(0.010)Lε22R2.UL(t)=(0.010)UL(0)hoặcLε22R2e−2t/τL=(0.010)Lε22R2. Khi triệt tiêu các số hạng và lấy logarit tự nhiên của cả hai vế, chúng ta thu được −2tτL=ln(0.010),−2tτL=ln(0.010), nên t=−12τLln(0.010).t=−12τLln(0.010). Vì τL=1.0sτL=1.0s, thời gian cần để năng lượng lưu trong cuộn cảm giảm xuống 1.0%1.0% của giá trị ban đầu của nó là t=−12(1.0s)ln(0.010)=2.3s.t=−12(1.0s)ln(0.010)=2.3s.</li>
+</ol>
+<p id="fs-id1167130157416"/><h4>Ý nghĩa</h4>
+This calculation only works if the circuit is at maximum current in situation (b) prior to this new situation. Otherwise, we start with a lower initial current, which will decay by the same relationship.
+</div></section></div>
+
+<div id="fs-id1167134714495"><header><h3>Kiểm tra mức hiểu 14.7</h3></header><section>
+<div>
+<div id="fs-id1167131264385"><header/><section>
+<div id="fs-id1167131264387"><div>
+<p id="fs-id1167131607706">Kiểm chứng RC và L/R có thứ nguyên thời gian.</p>
+</div></div>
+</section></div>
+</div></section></div>
+
+<div id="fs-id1167131357958"><header><h3>Kiểm tra mức hiểu 14.8</h3></header><section>
+<div>
+<div id="fs-id1167131269495"><header/><section>
+<div id="fs-id1167131269497"><div>
+<p id="fs-id1167131457818">(a) Nếu dòng điện trong mạch của Hình 14.12(b) tăng tới 90%90% của giá trị cuối của nó sau 5.0 s, hằng số thời gian cảm ứng là bao nhiêu? (b) Nếu R=20ΩR=20Ω, giá trị của tự cảm là bao nhiêu? (c) Nếu điện trở 20-Ω20-Ω được thay bằng một điện trở 100-Ω100-Ω, thời gian cần để dòng điện đạt 90%90% của giá trị cuối của nó là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1167134939184"><header><h3>Kiểm tra mức hiểu 14.9</h3></header><section>
+<div>
+<div id="fs-id1167134511833"><header/><section>
+<div id="fs-id1167131598013"><div>
+<p id="fs-id1167131598015">Đối với mạch của Hình 14.12(b), hãy cho thấy khi trạng thái ổn định đạt được, hiệu của tổng năng lượng pin tạo ra và tiêu tán trong điện trở bằng năng lượng lưu trong từ trường của cuộn dây.</p>
+</div></div>
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_b489589c-ae70-46ab-803e-bddae783ef69"><h2 id="page_b489589c-ae70-46ab-803e-bddae783ef69_titlecreatedbycookbook">14.5 Dao động trong mạch LC</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích tại sao điện tích hoặc dòng điện dao động giữa một tụ điện và cuộn cảm, tương ứng, khi nối nối tiếp</li>
+<li>Mô tả quan hệ giữa điện tích và dòng điện dao động giữa một tụ điện và cuộn cảm nối nối tiếp</li>
+</ul></section></div>
+
+<p id="fs-id1167133346999">Đáng lưu ý cả tụ điện lẫn cuộn cảm đều lưu năng lượng, trong điện trường và từ trường của chúng, tương ứng. Một mạch chứa cả một cuộn cảm (L) và một tụ điện (C) có thể dao động không có nguồn emf bằng cách chuyển năng lượng lưu trong mạch giữa điện trường và từ trường. Như vậy, các khái niệm chúng ta phát triển trong mục này áp dụng trực tiếp cho sự trao đổi năng lượng giữa điện trường và từ trường trong sóng điện từ, hay ánh sáng. Chúng ta bắt đầu với một mạch lý tưởng hóa có điện trở không chứa một cuộn cảm và một tụ điện, một mạch LC.</p>
+
+<p id="fs-id1167133465099">Một mạch LC được trình bày trong Hình 14.16. Nếu tụ điện chứa một điện tích q0q0 trước khi công tắc được đóng, thì mọi năng lượng của mạch ban đầu được lưu trong điện trường của tụ điện (Hình 14.16(a)). Năng lượng này là</p>
+
+<div id="fs-id1167132742438"><math><semantics><mrow><mrow><msub><mi>U</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msubsup><mi>q</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mi>C</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>U</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msubsup><mi>q</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mi>C</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.33</span>
+</div>
+</div>
+
+<p id="fs-id1167133845972">Khi công tắc được đóng, tụ điện bắt đầu phóng điện, tạo ra một dòng điện trong mạch. Dòng điện, đến lượt nó, tạo ra một từ trường trong cuộn cảm. Hiệu ứng tổng của quá trình này là sự truyền năng lượng từ tụ điện, với điện trường đang giảm của nó, tới cuộn cảm, với từ trường đang tăng của nó.</p>
+
+<div id="CNX_UPhysics_31_05_LC"><figure>
+<span id="fs-id1167132547754">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/09ad422e97ae52b164028f140353ec15e21dab0c" alt="Các hình a đến d trình bày một cuộn cảm nối với một tụ điện. Hình a ghi nhãn t = 0, T. Bản trên của tụ điện dương. Không dòng điện chạy qua mạch. Hình b ghi nhãn t = T chia 4. Tụ điện đã phóng điện. Dòng điện I0 chạy từ bản trên. Hình c ghi nhãn t = T chia 2. Cực tính của tụ điện đảo ngược, với bản dưới được nạp dương. Không dòng điện chạy qua mạch. Hình d ghi nhãn 3T chia 4. Tụ điện đã phóng điện. Dòng điện I0 chạy từ bản dưới. Hình e trình bày hai sóng sin. Một trong số chúng, q0, có điểm cao nhất của đỉnh tại t = 0 và t = T. Nó cắt trục tại t = T chia 4 và t = 3T chia 4. Nó có điểm thấp nhất của đáy tại t = T chia 2. Sóng thứ hai, I0 có biên độ nhỏ hơn q0. Điểm cao nhất của đỉnh của nó tại t = 3T chia 4. Điểm thấp nhất của đáy của nó tại t = T chia 4. Nó cắt trục tại t = T chia 2 và t = T." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.16 (a–d) Dao động của lưu trữ điện tích với chiều dòng điện thay đổi trong một mạch LC. (e) Các đồ thị trình bày phân bố điện tích và dòng điện giữa tụ điện và cuộn cảm.</figcaption></figure></div>
+
+<p id="fs-id1167132594036">Trong Hình 14.16(b), tụ điện phóng điện hoàn toàn và mọi năng lượng được lưu trong từ trường của cuộn cảm. Tại thời điểm này, dòng điện ở giá trị cực đại I0I0 của nó và năng lượng trong cuộn cảm là</p>
+
+<div id="fs-id1167133525527"><math><semantics><mrow><mrow><msub><mi>U</mi><mi>L</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>U</mi><mi>L</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.34</span>
+</div>
+</div>
+
+<p id="fs-id1167133542500">Vì không có điện trở trong mạch, không năng lượng nào bị mất qua đốt nóng Joule; như vậy, năng lượng cực đại lưu trong tụ điện bằng năng lượng cực đại lưu tại một thời gian sau trong cuộn cảm:</p>
+
+<div id="fs-id1167132412442"><math><semantics><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msubsup><mi>q</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mi>C</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msubsup><mi>q</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mi>C</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.35</span>
+</div>
+</div>
+
+<p id="fs-id1167132245395">Tại một thời gian tùy ý khi điện tích tụ điện là q(t) và dòng điện là i(t), tổng năng lượng U trong mạch cho bởi</p>
+
+<div id="fs-id1167133316005"><math><semantics><mrow><mrow><mfrac><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mn>2</mn><mi>C</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>L</mi><msup><mi>i</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mn>2</mn></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mfrac><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mn>2</mn><mi>C</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>L</mi><msup><mi>i</mi><mn>2</mn></msup><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mn>2</mn></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1167133686174">Vì không có tiêu tán năng lượng,</p>
+
+<div id="fs-id1167132685109"><math><semantics><mrow><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msup><mi>q</mi><mn>2</mn></msup></mrow><mi>C</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msubsup><mi>q</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mi>C</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msup><mi>q</mi><mn>2</mn></msup></mrow><mi>C</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msubsup><mi>q</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mi>C</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msubsup><mi>I</mi><mn>0</mn><mn>2</mn></msubsup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.36</span>
+</div>
+</div>
+
+<p id="fs-id1167132621233">Sau khi đạt cực đại I0,I0 của nó, dòng điện i(t) tiếp tục vận chuyển điện tích giữa các bản tụ điện, qua đó nạp lại tụ điện. Vì cuộn cảm chống lại sự thay đổi dòng điện, dòng điện tiếp tục chạy, mặc dù tụ điện đã phóng điện. Dòng điện tiếp tục này khiến tụ điện nạp với cực tính ngược lại. Điện trường của tụ điện tăng trong khi từ trường của cuộn cảm giảm, và hiệu ứng tổng thể là sự truyền năng lượng từ cuộn cảm trở lại tụ điện. Từ định luật bảo toàn năng lượng, điện tích cực đại tụ điện thu lại là q0.q0. Tuy nhiên, như Hình 14.16(c) trình bày, các bản tụ điện được nạp ngược với lúc ban đầu.</p>
+
+<p id="fs-id1167133384863">Khi nạp đầy, tụ điện một lần nữa truyền năng lượng của nó tới cuộn cảm cho đến khi nó lại phóng điện hoàn toàn, như trình bày trong Hình 14.16(d). Sau đó, trong phần cuối của quá trình tuần hoàn này, năng lượng chảy trở lại tụ điện, và trạng thái ban đầu của mạch được khôi phục.</p>
+
+<p id="fs-id1167133685544">Chúng ta đã theo mạch qua một chu trình hoàn chỉnh. Các dao động điện từ của nó tương tự các dao động cơ học của một khối lượng ở đầu một lò xo. Trong trường hợp sau này, năng lượng được truyền qua lại giữa khối lượng, có động năng mv2/2mv2/2, và lò xo, có thế năng kx2/2kx2/2. Với sự vắng mặt ma sát trong hệ khối lượng-lò xo, các dao động sẽ tiếp tục vô hạn. Tương tự, các dao động của một mạch LC không có điện trở sẽ tiếp tục mãi nếu không bị nhiễu; tuy nhiên, mạch LC điện trở không lý tưởng này không thực tế, và bất kỳ mạch LC nào cũng sẽ có ít nhất một điện trở nhỏ, điện trở này sẽ bức xạ và mất năng lượng theo thời gian.</p>
+
+<p id="fs-id1167133377088">Tần số của các dao động trong một mạch LC không điện trở có thể tìm bằng tương tự với hệ khối lượng-lò xo. Đối với mạch, i(t)=dq(t)/dti(t)=dq(t)/dt, tổng năng lượng điện từ U là</p>
+
+<div id="fs-id1167132371846"><math><semantics><mrow><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>i</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msup><mi>q</mi><mn>2</mn></msup></mrow><mi>C</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>L</mi><msup><mi>i</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace/><mfrac><mrow><msup><mi>q</mi><mn>2</mn></msup></mrow><mi>C</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.37</span>
+</div>
+</div>
+
+<p id="fs-id1167133766536">Đối với hệ khối lượng-lò xo, v(t)=dx(t)/dtv(t)=dx(t)/dt, tổng năng lượng cơ học E là</p>
+
+<div id="fs-id1167132372122"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.38</span>
+</div>
+</div>
+
+<p id="fs-id1167132496930">Sự tương đương của hai hệ rõ ràng. Để đi từ hệ cơ học tới hệ điện từ, chúng ta chỉ cần thay m bằng L, v bằng i, k bằng 1/C, và x bằng q. Nay x(t) cho bởi</p>
+
+<div id="fs-id1167132536142"><math><semantics><mrow><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>A</mi><mspace/><mtext>cos</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo></mrow></mrow><annotation-xml><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>A</mi><mspace/><mtext>cos</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.39</span>
+</div>
+</div>
+
+<p id="fs-id1167133825438">trong đó ω=k/m.ω=k/m. Do đó, điện tích trên tụ điện trong một mạch LC cho bởi</p>
+
+<div id="fs-id1167132370322"><header/><section>
+<div id="fs-id1167133773273"><math><semantics><mrow><mrow><mi>q</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo></mrow></mrow><annotation-xml><mrow><mi>q</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub><mspace/><mtext>cos</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.40</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167133685929">trong đó tần số góc của các dao động trong mạch là</p>
+
+<div id="fs-id1167133805662"><header/><section>
+<div id="fs-id1167132310896"><math><semantics><mrow><mrow><mi>ω</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>L</mi><mi>C</mi></mrow></mfrac></mrow></msqrt><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ω</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>L</mi><mi>C</mi></mrow></mfrac></mrow></msqrt><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.41</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167128854514">Cuối cùng, dòng điện trong mạch LC được tìm bằng cách lấy đạo hàm theo thời gian của q(t):</p>
+
+<div id="fs-id1167132416621"><header/><section>
+<div id="fs-id1167132466244"><math><semantics><mrow><mrow><mi>i</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mtext>−</mtext><mi>ω</mi><msub><mi>q</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>i</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mtext>−</mtext><mi>ω</mi><msub><mi>q</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.42</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167132372615">Các biến thiên theo thời gian của q và I được trình bày trong Hình 14.16(e) cho ϕ=0ϕ=0.</p>
+
+<div id="fs-id1167132727094"><header><h3>Ví dụ 14.6</h3></header><section>
+<div>
+<p id="fs-id1167132287012"/><h4>Một mạch LC</h4>
+In an <em>LC</em> circuit, the self-inductance is <span><math><semantics><mrow><mrow><mn>2.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−2</mn></mrow></msup></mrow></mrow><annotation-xml><mrow><mn>2.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−2</mn></mrow></msup></mrow></annotation-xml></semantics></math></span> H and the capacitance is <span><math><semantics><mrow><mrow><mn>8.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup></mrow></mrow><annotation-xml><mrow><mn>8.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−6</mn></mrow></msup></mrow></annotation-xml></semantics></math></span> F. At <span><math><semantics><mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>t</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></annotation-xml></semantics></math></span> all of the energy is stored in the capacitor, which has charge <span><math><semantics><mrow><mrow><mn>1.2</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−5</mn></mrow></msup></mrow></mrow><annotation-xml><mrow><mn>1.2</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−5</mn></mrow></msup></mrow></annotation-xml></semantics></math></span> C. (a) What is the angular frequency of the oscillations in the circuit? (b) What is the maximum current flowing through circuit? (c) How long does it take the capacitor to become completely discharged? (d) Find an equation that represents <em>q(t)</em>.
+<p id="fs-id1167133871879"/><h4>Chiến lược</h4>
+The angular frequency of the <em>LC</em> circuit is given by <a href="14-5-oscillations-in-an-lc-circuit#fs-id1167132310896">Equation 14.41</a>. To find the maximum current, the maximum energy in the capacitor is set equal to the maximum energy in the inductor. The time for the capacitor to become discharged if it is initially charged is a quarter of the period of the cycle, so if we calculate the period of the oscillation, we can find out what a quarter of that is to find this time. Lastly, knowing the initial charge and angular frequency, we can set up a cosine equation to find <em>q</em>(<em>t</em>).
+<p id="fs-id1167133660352"/><h4>Lời giải</h4>
+<ol id="fs-id1167132466462">
+<li>Từ Phương trình 14.41, tần số góc của các dao động là ω=1LC=1(2.0×10−2H)(8.0×10−6F)=2.5×103rad/s.ω=1LC=1(2.0×10−2H)(8.0×10−6F)=2.5×103rad/s.</li>
+<li>Dòng điện ở cực đại I0I0 của nó khi mọi năng lượng được lưu trong cuộn cảm. Từ định luật bảo toàn năng lượng, 12LI02=12q02C,12LI02=12q02C, nên I0=1LCq0=(2.5×103rad/s)(1.2×10−5C)=3.0×10−2A.I0=1LCq0=(2.5×103rad/s)(1.2×10−5C)=3.0×10−2A. Kết quả này cũng có thể tìm bằng tương tự với chuyển động điều hòa đơn giản, trong đó dòng điện và điện tích là vận tốc và vị trí của một bộ dao động.</li>
+<li>Tụ điện trở nên phóng điện hoàn toàn trong một phần tư chu trình, hay trong một thời gian T/4, trong đó T là chu kỳ của các dao động. Vì T=2πω=2π2.5×103rad/s=2.5×10−3s,T=2πω=2π2.5×103rad/s=2.5×10−3s, thời gian cần để tụ điện trở nên phóng điện đầy là (2.5×10−3s)/4=6.3×10−4s.(2.5×10−3s)/4=6.3×10−4s.</li>
+<li>Tụ điện được nạp hoàn toàn tại t=0,t=0, nên q(0)=q0.q(0)=q0. Dùng Phương trình 14.20, chúng ta thu được q(0)=q0=q0cosϕ.q(0)=q0=q0cosϕ. Như vậy, ϕ=0,ϕ=0, và q(t)=(1.2×10−5C)cos(2.5×103t).q(t)=(1.2×10−5C)cos(2.5×103t).</li>
+</ol>
+<p id="fs-id1167132231468"/><h4>Ý nghĩa</h4>
+The energy relationship set up in part (b) is not the only way we can equate energies. At most times, some energy is stored in the capacitor and some energy is stored in the inductor. We can put both terms on each side of the equation. By examining the circuit only when there is no charge on the capacitor or no current in the inductor, we simplify the energy equation.
+</div></section></div>
+
+<div id="fs-id1167132270475"><header><h3>Kiểm tra mức hiểu 14.10</h3></header><section>
+<div>
+<div id="fs-id1167132486921"><header/><section>
+<div id="fs-id1167133473115"><div>
+<p id="fs-id1167132490607">Tần số góc của các dao động trong một mạch LC là 2.0×1032.0×103 rad/s. (a) Nếu L=0.10HL=0.10H, C là bao nhiêu? (b) Giả sử tại t=0,t=0, mọi năng lượng được lưu trong cuộn cảm. Giá trị của ϕϕ là bao nhiêu? (c) Một tụ điện giống hệt thứ hai được nối song song với tụ điện ban đầu. Tần số góc của mạch này là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_33937d19-5b28-4df3-84d5-4b254c62e65a"><h2 id="page_33937d19-5b28-4df3-84d5-4b254c62e65a_titlecreatedbycookbook">14.6 Mạch nối tiếp RLC</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Xác định tần số góc dao động cho một mạch nối tiếp điện trở, cuộn cảm, tụ điện (RLC)(RLC)</li>
+<li>Liên hệ mạch RLCRLC với một dao động lò xo giảm chấn</li>
+</ul></section></div>
+
+<p id="fs-id1167131427799">Khi công tắc được đóng trong mạch RLC của Hình 14.17(a), tụ điện bắt đầu phóng điện và năng lượng điện từ bị tiêu tán bởi điện trở với tốc độ i2Ri2R. Với U cho bởi Phương trình 14.37, chúng ta có</p>
+
+<div id="fs-id1167131187496"><math><semantics><mrow><mrow><mfrac><mrow><mi>d</mi><mi>U</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mi>q</mi><mi>C</mi></mfrac><mspace/><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>L</mi><mi>i</mi><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mtext>−</mtext><msup><mi>i</mi><mn>2</mn></msup><mi>R</mi></mrow></mrow><annotation-xml><mrow><mfrac><mrow><mi>d</mi><mi>U</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mi>q</mi><mi>C</mi></mfrac><mspace/><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>L</mi><mi>i</mi><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mtext>−</mtext><msup><mi>i</mi><mn>2</mn></msup><mi>R</mi></mrow></annotation-xml></semantics></math><div>
+  <span>14.43</span>
+</div>
+</div>
+
+<p id="fs-id1167134812842">trong đó i và q là các hàm phụ thuộc thời gian. Điều này rút gọn thành</p>
+
+<div id="fs-id1167131262832"><math><semantics><mrow><mrow><mi>L</mi><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>q</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>R</mi><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><mi>q</mi><mo>=</mo><mn>0</mn><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>L</mi><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>q</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>R</mi><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><mi>q</mi><mo>=</mo><mn>0</mn><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.44</span>
+</div>
+</div>
+
+<div id="CNX_UPhysics_31_06_RLC"><figure>
+<span id="fs-id1167131091260">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/99154facaa0856cdfc67853085557d84290fed4a" alt="Hình a là một mạch với một tụ điện, một cuộn cảm và một điện trở nối tiếp với nhau. Chúng cũng nối tiếp với một công tắc, công tắc này mở. Hình b trình bày đồ thị điện tích theo thời gian. Điện tích ở giá trị cực đại, q0, tại t=0. Đường cong tương tự một sóng sin giảm biên độ đến khi trở thành không." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 14.17 (a) Một mạch RLC. Dao động điện từ bắt đầu khi công tắc được đóng. Tụ điện được nạp đầy ban đầu. (b) Dao động giảm chấn của điện tích tụ điện được trình bày trong đường cong điện tích theo thời gian này, hay q theo t. Tụ điện chứa một điện tích q0q0 trước khi công tắc được đóng.</figcaption></figure></div>
+
+<p id="fs-id1167131632316">Phương trình này tương tự</p>
+
+<div id="fs-id1167131274811"><math><semantics><mrow><mrow><mi>m</mi><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>x</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>b</mi><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>k</mi><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>m</mi><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>x</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>b</mi><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>k</mi><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1167134541538">đó là phương trình chuyển động cho một hệ khối lượng-lò xo giảm chấn (bạn lần đầu gặp phương trình này trong Dao động). Như chúng ta đã thấy trong chương đó, có thể cho thấy nghiệm của phương trình vi phân này có ba dạng, tùy thuộc tần số góc của lò xo không giảm chấn lớn hơn, bằng, hay nhỏ hơn b/2m. Do đó, kết quả có thể là giảm chấn dưới (k/m&gt;b/2m)(k/m&gt;b/2m), giảm chấn tới hạn (k/m=b/2m)(k/m=b/2m), hoặc giảm chấn quá (k/m&lt;b/2m)(k/m&lt;b/2m). Bằng tương tự, nghiệm q(t) của phương trình vi phân RLC có cùng đặc điểm. Ở đây chúng ta chỉ nhìn trường hợp giảm chấn dưới. Bằng cách thay m bằng L, b bằng R, k bằng 1/C, và x bằng q trong Phương trình 14.44, và giả sử 1/LC&gt;R/2L1/LC&gt;R/2L, chúng ta thu được</p>
+
+<div id="fs-id1167131269228"><header/><section>
+<div id="fs-id1167131111252"><math><semantics><mrow><mrow><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mtext>−</mtext><mi>R</mi><mi>t</mi><mtext>/</mtext><mn>2</mn><mi>L</mi></mrow></msup><mspace/><mtext>cos</mtext><mo>(</mo><mi>ω</mi><mtext>′</mtext><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo></mrow></mrow><annotation-xml><mrow><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mtext>−</mtext><mi>R</mi><mi>t</mi><mtext>/</mtext><mn>2</mn><mi>L</mi></mrow></msup><mspace/><mtext>cos</mtext><mo>(</mo><mi>ω</mi><mtext>′</mtext><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>)</mo></mrow></annotation-xml></semantics></math><div>
+  <span>14.45</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167134869818">trong đó tần số góc của các dao động cho bởi</p>
+
+<div id="fs-id1167134940770"><header/><section>
+<div id="fs-id1167134958768"><math><semantics><mrow><mrow><msup><mi>ω</mi><mo>′</mo></msup><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>L</mi><mi>C</mi></mrow></mfrac><mo>−</mo><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mi>R</mi><mrow><mn>2</mn><mi>L</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mrow><annotation-xml><mrow><msup><mi>ω</mi><mo>′</mo></msup><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mi>L</mi><mi>C</mi></mrow></mfrac><mo>−</mo><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mi>R</mi><mrow><mn>2</mn><mi>L</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></annotation-xml></semantics></math><div>
+  <span>14.46</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1167134476902">Nghiệm giảm chấn dưới này được trình bày trong Hình 14.17(b). Lưu ý biên độ của các dao động giảm khi năng lượng bị tiêu tán trong điện trở. Phương trình 14.45 có thể được xác nhận bằng thực nghiệm bằng cách đo điện áp qua tụ điện như hàm của thời gian. Điện áp này, nhân với điện dung của tụ điện, khi đó cho q(t).</p>
+
+<div id="fs-id1167131082824"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1167131331119">Trong mô phỏng bộ xây dựng mạch tương tác, bạn có thể thêm cuộn cảm và tụ điện để làm việc với bất kỳ tổ hợp nào của mạch R, L, và C với cả nguồn một chiều và xoay chiều. Sau đó bạn có thể đo và đánh giá dòng điện và điện áp, và vẽ đồ thị chúng như hàm của thời gian.</p>
+</div></section></div>
+
+<div id="fs-id1167131183816"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1167131549948">Với mô phỏng bộ xây dựng mạch một chiều tương tác dưới đây, bạn có thể thêm cuộn cảm và tụ điện để làm việc với bất kỳ tổ hợp nào của mạch R, L, và C với cả nguồn một chiều và xoay chiều. Sau đó bạn có thể đo và đánh giá dòng điện và điện áp, và vẽ đồ thị chúng như hàm của thời gian.</p>
+<div>
+<div><a href="https://openstax.org/l/21cirphysbascur">Access multimedia content</a>
+<iframe src="https://openstax.org/l/21cirphysbascur" loading="lazy"><!-- no-selfclose --></iframe></div>
+</div>
+</div></section></div>
+
+<div id="fs-id1167131584277"><header><h3>Kiểm tra mức hiểu 14.11</h3></header><section>
+<div>
+<div id="fs-id1167134713946"><header/><section>
+<div id="fs-id1167131102121"><div>
+<p id="fs-id1167131502463">Trong một mạch RLC, L=5.0mH,C=6.0μF,vàR=200Ω.L=5.0mH,C=6.0μF,vàR=200Ω. (a) Mạch giảm chấn dưới, giảm chấn tới hạn, hay giảm chấn quá? (b) Nếu mạch bắt đầu dao động với một điện tích 3.0×10−3C3.0×10−3C trên tụ điện, bao nhiêu năng lượng đã bị tiêu tán trong điện trở vào thời gian các dao động ngừng?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<nav><p><a href="ch13.html">Chương trước</a> · <a href="index.html">Mọi chương</a></p></nav></body></html>

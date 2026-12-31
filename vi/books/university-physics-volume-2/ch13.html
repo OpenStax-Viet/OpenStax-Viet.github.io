@@ -1,0 +1,868 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Vật Lý Đại Học Tập Hai — Chương 13 Cảm ứng điện từ</title><style>body{font-family:Georgia,serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.65;color:#111}img{max-width:100%;height:auto}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #999;padding:.35em .6em}figcaption{font-size:.92em;color:#333}h1{line-height:1.25}</style></head><body><h1>Vật Lý Đại Học Tập Hai</h1><h2>Chương 13 Cảm ứng điện từ</h2><p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1BWagkfD40yBPzJO1oVe-qRTB4jg3GWB-" style="width:100%"></audio></p>
+<p>Nguồn: OpenStax, cấp phép CC BY-NC-SA 4.0. Bản đọc đầy đủ Chương 13, dịch tiếng Việt.</p>
+<div id="main-content" style="--content-text-scale:1"><div id="page_6b3e1424-bea5-49e1-adaa-2833f2284188"><div id="CNX_UPhysics_30_00_CO"><figure><span id="fs-id1170902764074">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5a9146c23ca66b759d3de0926bb0d2b038f3647d" alt="Hình là ảnh thẻ tín dụng được đưa vào một nửa khe của máy ngân hàng sao cho dải từ đen nhìn thấy được." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.1 Dải đen ở mặt sau thẻ tín dụng và bằng lái xe là một lớp vật liệu từ rất mỏng có thông tin lưu trên đó. Việc đọc và ghi thông tin trên thẻ tín dụng được thực hiện bằng chuyển động quét thẻ. Lý do vật lý khiến việc này cần thiết được gọi là cảm ứng điện từ và được thảo luận trong chương này. (ghi công: sửa đổi từ tác phẩm của Jane Whitney)</figcaption></figure></div>
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>13.1 Định luật Faraday</li>
+<li>13.2 Định luật Lenz</li>
+<li>13.3 Suất điện động do chuyển động</li>
+<li>13.4 Điện trường cảm ứng</li>
+<li>13.5 Dòng điện xoáy</li>
+<li>13.6 Máy phát điện và suất điện động ngược</li>
+<li>13.7 Ứng dụng của cảm ứng điện từ</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_6b3e1424-bea5-49e1-adaa-2833f2284188_titlecreatedbycookbook">Giới thiệu</h2>
+    <p id="fs-id1170902615725">Chúng ta đã xét các điện trường tạo bởi các phân bố điện tích cố định và các từ trường do các dòng điện không đổi tạo ra, nhưng các hiện tượng điện từ không bị giới hạn trong các tình huống tĩnh này. Thực ra, hầu hết các ứng dụng thú vị của điện từ học đều phụ thuộc vào thời gian. Để khảo sát một số ứng dụng đó, nay chúng ta bỏ giả thiết không phụ thuộc thời gian đã dùng và cho phép các trường biến thiên theo thời gian. Trong chương này và vài chương tiếp theo, bạn sẽ thấy một sự đối xứng tuyệt vời trong hành vi của điện trường và từ trường biến thiên theo thời gian. Về mặt toán học, sự đối xứng này được biểu diễn bằng một số hạng bổ sung trong định luật Ampère và bằng một phương trình then chốt khác của điện từ học gọi là định luật Faraday. Chúng ta cũng thảo luận cách di chuyển một dây dẫn qua từ trường tạo ra một emf hay điện áp. Cuối cùng, chúng ta mô tả các ứng dụng của những nguyên lý này, chẳng hạn đầu đọc thẻ trình bày ở trên.</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_053645ea-f5f8-4208-9f36-1abc34ff85ee"><h2 id="page_053645ea-f5f8-4208-9f36-1abc34ff85ee_titlecreatedbycookbook">13.1 Định luật Faraday</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Xác định từ thông qua một bề mặt khi biết độ mạnh của từ trường, diện tích bề mặt và góc giữa pháp tuyến của bề mặt với từ trường</li>
+<li>Dùng định luật Faraday để xác định độ lớn của emf cảm ứng trong một vòng kín do từ thông qua vòng biến thiên</li>
+</ul></section></div>
+
+<p id="fs-id1171241328495">Các thí nghiệm hiệu quả đầu tiên về tác dụng của từ trường biến thiên theo thời gian do Michael Faraday thực hiện năm 1831. Một trong các thí nghiệm đầu tiên của ông được biểu diễn trong Hình 13.2. Một emf được cảm ứng khi từ trường trong cuộn dây thay đổi bằng cách đẩy một nam châm thanh vào hoặc kéo ra khỏi cuộn dây. Các emf trái dấu được tạo ra bởi chuyển động theo các chiều ngược nhau, và chiều của các emf cũng đảo ngược khi đảo các cực. Kết quả tương tự thu được nếu cuộn dây được di chuyển thay vì nam châm — chuyển động tương đối mới quan trọng. Chuyển động càng nhanh, emf càng lớn, và không có emf khi nam châm đứng yên so với cuộn dây.</p>
+
+<div id="CNX_UPhysics_30_01_GalvMag"><figure>
+<span id="fs-id1171241053605">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/7706116b103ef6e738b459b4e4bd3af83ced3096" alt="Hình A trình bày nam châm với cực Bắc hướng lên được đưa vào cuộn dây. Hình B trình bày nam châm với cực Bắc hướng lên được kéo ra khỏi cuộn dây. Hình C trình bày nam châm với cực Nam hướng lên được đưa vào cuộn dây. Hình D trình bày nam châm với cực Nam hướng lên được kéo ra khỏi cuộn dây. Hình E trình bày nam châm với cực Bắc hướng lên được giữ đứng yên trong cuộn dây." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.2 Chuyển động của một nam châm so với một cuộn dây tạo ra các emf như trình bày (a–d). Các emf tương tự được tạo ra nếu cuộn dây di chuyển so với nam châm. Emf ngắn ngủi này chỉ hiện diện trong lúc chuyển động. Tốc độ càng lớn, độ lớn của emf càng lớn, và emf bằng không khi không có chuyển động, như trình bày trong (e).</figcaption></figure></div>
+
+<p id="fs-id1171241238691">Faraday cũng phát hiện một hiệu ứng tương tự có thể được tạo ra bằng hai mạch — một dòng điện biến thiên trong một mạch cảm ứng một dòng điện trong mạch thứ hai ở gần. Ví dụ, khi công tắc được đóng trong mạch 1 của Hình 13.3(a), kim ampe kế của mạch 2 lệch trong chốc lát, cho thấy một xung dòng điện ngắn ngủi đã được cảm ứng trong mạch đó. Kim ampe kế nhanh chóng trở về vị trí ban đầu và ở đó. Tuy nhiên, nếu công tắc của mạch 1 nay đột ngột mở, một xung dòng điện ngắn ngủi khác theo chiều ngược với trước được quan sát trong mạch 2.</p>
+
+<div id="CNX_UPhysics_30_01_Circuit"><figure>
+<span id="fs-id1171241145827">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/64b185a5fe91e2bcaf1a3c77ff6453aa21516622" alt="Hình A trình bày mạch trong đó công tắc đang được đóng khiến dòng điện chạy thuận chiều kim đồng hồ qua nó. Hình B trình bày mạch trong đó công tắc được giữ đóng. Không có dòng điện trong mạch. Hình C trình bày mạch trong đó công tắc đang được mở khiến dòng điện chạy ngược chiều kim đồng hồ qua nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.3 (a) Đóng công tắc của mạch 1 tạo ra một xung dòng điện ngắn ngủi trong mạch 2. (b) Nếu công tắc vẫn đóng, không quan sát thấy dòng điện trong mạch 2. (c) Mở công tắc lại tạo ra một dòng điện ngắn ngủi trong mạch 2 nhưng theo chiều ngược với trước.</figcaption></figure></div>
+
+<p id="fs-id1171241150285">Faraday nhận ra rằng trong cả hai thí nghiệm, dòng điện chỉ chạy trong mạch chứa ampe kế khi từ trường trong vùng mạch đó chiếm giữ đang thay đổi. Khi nam châm trong hình di chuyển, độ mạnh từ trường của nó tại vòng dây thay đổi; và khi dòng điện trong mạch 1 được bật hoặc tắt, độ mạnh từ trường của nó tại mạch 2 thay đổi. Cuối cùng Faraday có thể diễn giải các thí nghiệm này và mọi thí nghiệm khác liên quan đến từ trường biến thiên theo thời gian theo định luật sau:</p>
+
+<div id="fs-id1171241132764"><header><h3>Định luật Faraday</h3></header><section>
+<div>
+<p id="fs-id1171241136854">Emf εε cảm ứng là độ biến thiên âm của từ thông ΦmΦm trên một đơn vị thời gian. Bất kỳ sự thay đổi nào của từ trường hoặc sự thay đổi hướng của diện tích cuộn dây so với từ trường đều cảm ứng một điện áp (emf).</p>
+</div></section></div>
+
+<p id="fs-id1171241123715">Từ thông là một thước đo lượng đường sức từ qua một diện tích bề mặt cho trước, như thấy trong Hình 13.4. Định nghĩa này tương tự điện thông đã học trước đây. Điều này có nghĩa là nếu chúng ta có</p>
+
+<div id="fs-id1171241051586"><header/><section>
+<div id="fs-id1171240989377"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mstyle><mrow><munder><mo>∫</mo><mi>S</mi></munder><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle><mi>d</mi><mi>A</mi><mo>,</mo></mrow></mrow></mstyle></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mstyle><mrow><munder><mo>∫</mo><mi>S</mi></munder><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle><mi>d</mi><mi>A</mi><mo>,</mo></mrow></mrow></mstyle></mrow></annotation-xml></semantics></math><div>
+  <span>13.1</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1171241122178">thì emf cảm ứng hay điện áp tạo bởi một dây dẫn hoặc cuộn dây chuyển động trong từ trường là</p>
+
+<div id="fs-id1171241192361"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mstyle><mrow><munder><mo>∫</mo><mi>S</mi></munder><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mo>−</mo><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mstyle><mrow><munder><mo>∫</mo><mi>S</mi></munder><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mo>−</mo><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.2</span>
+</div>
+</div>
+
+<p id="fs-id1171241323591">Dấu âm mô tả chiều mà emf cảm ứng đẩy dòng điện quanh một mạch. Tuy nhiên, chiều đó dễ xác định nhất bằng một quy tắc gọi là định luật Lenz, sẽ được thảo luận ngay sau đây.</p>
+
+<div id="CNX_UPhysics_30_01_Magflux"><figure>
+<span id="fs-id1171241141534">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/92546a316220f6436680b20c31f8c79caf4f7e03" alt="Hình trình bày một từ trường đều B cắt qua một diện tích bề mặt A." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.4 Từ thông là lượng đường sức từ cắt qua một diện tích bề mặt A xác định bởi vectơ diện tích đơn vị n^.n^. Nếu góc giữa vectơ diện tích đơn vị n^n^ và vectơ từ trường B→B→ song song hoặc đối song song, như trình bày trong sơ đồ, từ thông có giá trị lớn nhất có thể với các giá trị diện tích và từ trường đã cho.</figcaption></figure></div>
+
+<p id="fs-id1171241151837">Phần (a) của Hình 13.5 mô tả một mạch và một bề mặt tùy ý S mà nó bao quanh. Lưu ý S là một bề mặt mở. Có thể chứng minh bất kỳ bề mặt mở nào được bao bởi mạch đang xét đều có thể dùng để tính Φm.Φm. Ví dụ, ΦmΦm như nhau đối với các bề mặt khác nhau S1,S2,…S1,S2,… của phần (b) trong hình.</p>
+
+<div id="CNX_UPhysics_30_01_Surface"><figure>
+<span id="fs-id1171241189703">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a8bf78f22bc4e867607e11b509bef8abc04b7a93" alt="Hình A trình bày mạch bao quanh một bề mặt mở tùy ý S. Diện tích phẳng được bao bởi mạch không phải là một phần của S. Hình B trình bày ba bề mặt mở tùy ý S1, S2, và S3 được bao bởi cùng một mạch." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.5 (a) Một mạch bao quanh một bề mặt mở tùy ý S. Diện tích phẳng được bao bởi mạch không phải là một phần của S. (b) Ba bề mặt mở tùy ý được bao bởi cùng một mạch. Giá trị của ΦmΦm như nhau đối với mọi bề mặt này.</figcaption></figure></div>
+
+<p id="fs-id1171241345086">Đơn vị SI của từ thông là weber (Wb),</p>
+
+<div id="fs-id1171241097128"><math><semantics><mrow><mrow><mn>1</mn><mspace/><mtext>Wb</mtext><mo>=</mo><mn>1</mn><mspace/><mtext>T</mtext><mo>·</mo><msup><mtext>m</mtext><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mn>1</mn><mspace/><mtext>Wb</mtext><mo>=</mo><mn>1</mn><mspace/><mtext>T</mtext><mo>·</mo><msup><mtext>m</mtext><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1171241203963">Thỉnh thoảng, đơn vị từ trường được biểu diễn là weber trên mét vuông (Wb/m2Wb/m2) thay vì tesla, dựa trên định nghĩa này. Trong nhiều ứng dụng thực tế, mạch quan tâm gồm N vòng quấn chặt (xem Hình 13.6). Mỗi vòng chịu cùng một từ thông. Do đó, từ thông tổng qua các mạch bằng N lần từ thông qua một vòng, và định luật Faraday được viết là</p>
+
+<div id="fs-id1171241241136"><header/><section>
+<div id="fs-id1171241164885"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><mi>N</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>)</mo><mo>=</mo><mtext>−</mtext><mi>N</mi><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><mi>N</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>)</mo><mo>=</mo><mtext>−</mtext><mi>N</mi><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.3</span>
+</div>
+</div>
+</section></div>
+
+<div id="fs-id1171241149519"><header><h3>Ví dụ 13.1</h3></header><section>
+<div>
+<p id="fs-id1171241148164"/><h4>Một cuộn dây vuông trong từ trường biến thiên</h4>
+The square coil of <a href="13-1-faradays-law#CNX_UPhysics_30_01_Wire">Hình 13.6</a> has sides <span><math><semantics><mrow><mrow><mi>l</mi><mo>=</mo><mn>0.25</mn><mspace/><mtext>m</mtext></mrow></mrow><annotation-xml><mrow><mi>l</mi><mo>=</mo><mn>0.25</mn><mspace/><mtext>m</mtext></mrow></annotation-xml></semantics></math></span> long and is tightly wound with <span><math><semantics><mrow><mrow><mi>N</mi><mo>=</mo><mn>200</mn></mrow></mrow><annotation-xml><mrow><mi>N</mi><mo>=</mo><mn>200</mn></mrow></annotation-xml></semantics></math></span> turns of wire. The resistance of the coil is <span><math><semantics><mrow><mrow><mi>R</mi><mo>=</mo><mn>5.0</mn><mspace/><mtext>Ω</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>R</mi><mo>=</mo><mn>5.0</mn><mspace/><mtext>Ω</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></span> The coil is placed in a spatially uniform magnetic field that is directed perpendicular to the face of the coil and whose magnitude is decreasing at a rate <span><math><semantics><mrow><mrow><mi>d</mi><mi>B</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>=</mo><mn>−0.040</mn><mspace/><mtext>T</mtext><mtext>/</mtext><mtext>s</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>B</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>=</mo><mn>−0.040</mn><mspace/><mtext>T</mtext><mtext>/</mtext><mtext>s</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></span> (a) What is the magnitude of the emf induced in the coil? (b) What is the magnitude of the current circulating through the coil?
+<div id="CNX_UPhysics_30_01_Wire"><figure>
+<span id="fs-id1171240990882">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/da7d500e93ebebf4c216f3eaee6614b2d80e5e7c" alt="Hình trình bày một cuộn dây vuông có chiều dài cạnh l với N vòng dây. Một từ trường đều B hướng xuống, vuông góc với cuộn dây." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.6 Một cuộn dây vuông có N vòng dây với từ trường đều B→B→ hướng xuống, vuông góc với cuộn dây.</figcaption></figure></div>
+<p id="fs-id1171241066334"/><h4>Chiến lược</h4>
+The area vector, or <span><math><semantics><mrow><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle></annotation-xml></semantics></math></span> direction, is perpendicular to area covering the loop. We will choose this to be pointing downward so that <span><math><semantics><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle></annotation-xml></semantics></math></span> is parallel to <span><math><semantics><mrow><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle></annotation-xml></semantics></math></span> and that the flux turns into multiplication of magnetic field times area. The area of the loop is not changing in time, so it can be factored out of the time derivative, leaving the magnetic field as the only quantity varying in time. Lastly, we can apply Ohm’s law once we know the induced emf to find the current in the loop.
+<p id="fs-id1171241092551"/><h4>Lời giải</h4>
+<ol id="fs-id1171240994354">
+<li>Từ thông qua một vòng là Φm=BA=Bl2,Φm=BA=Bl2, nên ta có thể tính độ lớn của emf từ định luật Faraday. Dấu của emf sẽ được thảo luận trong mục tiếp theo, về định luật Lenz: |ε|=|−NdΦmdt|=Nl2dBdt=(200)(0.25m)2(0.040T/s)=0.50V.|ε|=|−NdΦmdt|=Nl2dBdt=(200)(0.25m)2(0.040T/s)=0.50V.</li>
+<li>Độ lớn của dòng điện cảm ứng trong cuộn dây là I=εR=0.50V5.0Ω=0.10A.I=εR=0.50V5.0Ω=0.10A.</li>
+</ol>
+<p id="fs-id1171241122795"/><h4>Ý nghĩa</h4>
+If the area of the loop were changing in time, we would not be able to pull it out of the time derivative. Since the loop is a closed path, the result of this current would be a small amount of heating of the wires until the magnetic field stops changing. This may increase the area of the loop slightly as the wires are heated.
+</div></section></div>
+
+<div id="fs-id1171241241645"><header><h3>Kiểm tra mức hiểu 13.1</h3></header><section>
+<div>
+<div id="fs-id1171240969671"><header/><section>
+<div id="fs-id1171240984994"><div>
+<p id="fs-id1171241057880">Một cuộn dây quấn chặt có bán kính 4.0 cm, 50 vòng và điện trở tổng 40Ω40Ω. Từ trường vuông góc với mặt cuộn dây phải thay đổi với tốc độ nào để tạo ra sự đốt nóng trong cuộn dây với công suất 2.0 mW?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_64d72376-ecca-4e42-b51e-07c2757ed8dc"><h2 id="page_64d72376-ecca-4e42-b51e-07c2757ed8dc_titlecreatedbycookbook">13.2 Định luật Lenz</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Dùng định luật Lenz để xác định chiều của emf cảm ứng mỗi khi từ thông thay đổi</li>
+<li>Dùng định luật Faraday cùng định luật Lenz để xác định emf cảm ứng trong một cuộn dây và trong một ống dây</li>
+</ul></section></div>
+
+<p id="fs-id1171242345816">Chiều mà emf cảm ứng đẩy dòng điện quanh một vòng dây có thể tìm qua dấu âm. Tuy nhiên, thường dễ xác định chiều này hơn bằng định luật Lenz, đặt theo tên người phát hiện, Heinrich Lenz (1804–1865). (Faraday cũng phát hiện định luật này, độc lập với Lenz.) Chúng ta phát biểu định luật Lenz như sau:</p>
+
+<div id="fs-id1171242160295"><header><h3>Định luật Lenz</h3></header><section>
+<div>
+<p id="fs-id1171242185736">Chiều của emf cảm ứng đẩy dòng điện quanh một vòng dây luôn chống lại sự thay đổi từ thông gây ra emf.</p>
+</div></section></div>
+
+<p id="fs-id1171242186242">Định luật Lenz cũng có thể được xét theo bảo toàn năng lượng. Nếu đẩy một nam châm vào một cuộn dây gây ra dòng điện, năng lượng trong dòng điện đó phải đến từ đâu đó. Nếu dòng điện cảm ứng gây ra một từ trường chống lại sự tăng trường của nam châm ta đã đẩy vào, thì tình huống rõ ràng. Chúng ta đẩy một nam châm chống lại một trường và thực hiện công lên hệ, và điều đó xuất hiện dưới dạng dòng điện. Nếu trường cảm ứng không chống lại sự thay đổi từ thông, nam châm sẽ bị hút vào và tạo ra dòng điện mà không cần công nào. Năng lượng điện thế sẽ được tạo ra, vi phạm bảo toàn năng lượng.</p>
+
+<p id="fs-id1171242598108">Để xác định một emf cảm ứng εε, trước tiên bạn tính từ thông ΦmΦm rồi thu được dΦm/dt.dΦm/dt. Độ lớn của εε cho bởi ε=|dΦm/dt|.ε=|dΦm/dt|. Cuối cùng, bạn có thể áp dụng định luật Lenz để xác định chiều của εε. Điều này sẽ được phát triển qua các ví dụ minh họa chiến lược giải bài toán sau.</p>
+
+<div id="fs-id1171242270572"><header><h3>Chiến lược giải bài toán</h3></header><section>
+<div><h4>Định luật Lenz</h4>
+<p id="fs-id1171242312672">Để dùng định luật Lenz xác định chiều của từ trường cảm ứng, dòng điện và emf:</p>
+<ol id="fs-id1171242325072">
+<li>Vẽ phác thảo tình huống để dùng trong việc hình dung và ghi lại các hướng.</li>
+<li>Xác định chiều của từ trường áp đặt B→.B→.</li>
+<li>Xác định từ thông của nó đang tăng hay giảm.</li>
+<li>Nay xác định chiều của từ trường cảm ứng B→.B→. Từ trường cảm ứng cố tăng cường một từ thông đang giảm hoặc chống lại một từ thông đang tăng. Do đó, từ trường cảm ứng cộng thêm hoặc trừ bớt từ trường áp đặt, tùy thuộc sự thay đổi từ thông.</li>
+<li>Dùng quy tắc bàn tay phải 2 (RHR-2; xem Lực từ và từ trường) để xác định chiều của dòng điện cảm ứng I chịu trách nhiệm cho từ trường cảm ứng B→.B→.</li>
+<li>Chiều (hay cực tính) của emf cảm ứng nay có thể đẩy một dòng điện quy ước theo chiều này.</li>
+</ol>
+</div></section></div>
+
+<p id="fs-id1171242058417">Hãy áp dụng định luật Lenz cho hệ trong Hình 13.7(a). Chúng ta gọi “mặt trước” của vòng dẫn kín là vùng chứa nam châm thanh đang tiến lại, và “mặt sau” của vòng là vùng còn lại. Khi cực bắc của nam châm di chuyển về phía vòng, từ thông qua vòng do trường của nam châm tăng vì độ mạnh của các đường sức hướng từ mặt trước tới mặt sau của vòng đang tăng. Do đó một dòng điện được cảm ứng trong vòng. Theo định luật Lenz, chiều của dòng điện cảm ứng phải sao cho từ trường của chính nó hướng theo cách chống lại từ thông biến thiên do trường của nam châm đang tiến lại gây ra. Do đó, dòng điện cảm ứng lưu thông sao cho các đường sức từ của nó qua vòng hướng từ mặt sau tới mặt trước của vòng. Theo RHR-2, đặt ngón cái của bạn chỉ ngược các đường sức từ, tức hướng về nam châm thanh. Các ngón tay của bạn cuộn theo chiều ngược chiều kim đồng hồ khi nhìn từ nam châm thanh. Cách khác, chúng ta có thể xác định chiều của dòng điện cảm ứng bằng cách xem vòng dòng điện như một nam châm điện chống lại sự tiến lại của cực bắc của nam châm thanh. Điều này xảy ra khi dòng điện cảm ứng chạy như trình bày, vì khi đó mặt của vòng gần nam châm đang tiến lại hơn cũng là một cực bắc.</p>
+
+<div id="CNX_UPhysics_30_02_Flux"><figure>
+<span id="fs-id1171242084695">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/18e2eb8ccebfaf41fb8d30b0d690f5b59276955e" alt="Hình A trình bày một nam châm đang di chuyển về phía vòng với cực Bắc hướng về vòng. Các đường sức từ rời cực Bắc của nam châm và gây ra dòng điện ngược chiều kim đồng hồ trong vòng. Hình B trình bày một nam châm đang di chuyển về phía vòng với cực Nam hướng về vòng. Các đường sức từ đi vào cực Nam của nam châm và gây ra dòng điện thuận chiều kim đồng hồ trong vòng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.7 Sự thay đổi từ thông do nam châm đang tiến lại gây ra cảm ứng một dòng điện trong vòng. (a) Một cực bắc đang tiến lại cảm ứng một dòng điện ngược chiều kim đồng hồ so với nam châm thanh. (b) Một cực nam đang tiến lại cảm ứng một dòng điện thuận chiều kim đồng hồ so với nam châm thanh.</figcaption></figure></div>
+
+<p id="fs-id1171242141114">Phần (b) của hình trình bày cực nam của một nam châm di chuyển về phía một vòng dẫn. Trong trường hợp này, từ thông qua vòng do trường của nam châm tăng vì số đường sức hướng từ mặt sau tới mặt trước của vòng đang tăng. Để chống lại sự thay đổi này, một dòng điện được cảm ứng trong vòng mà các đường sức của nó qua vòng hướng từ mặt trước tới mặt sau. Tương đương, chúng ta có thể nói dòng điện chạy theo chiều sao cho mặt của vòng gần nam châm đang tiến lại hơn là một cực nam, cực này sau đó đẩy cực nam đang tiến lại của nam châm. Theo RHR-2, ngón cái của bạn chỉ ra xa nam châm thanh. Các ngón tay của bạn cuộn theo chiều kim đồng hồ, đó là chiều của dòng điện cảm ứng.</p>
+
+<p id="fs-id1171242187185">Một ví dụ khác minh họa việc dùng định luật Lenz được trình bày trong Hình 13.8. Khi công tắc được mở, sự giảm dòng điện qua ống dây gây ra sự giảm từ thông qua các vòng của nó, điều này cảm ứng một emf trong ống dây. Emf này phải chống lại sự thay đổi (sự chấm dứt dòng điện) gây ra nó. Do đó, emf cảm ứng có cực tính như trình bày và đẩy theo chiều của dòng điện ban đầu. Điều này có thể tạo ra một hồ quang qua các đầu cực của công tắc khi nó được mở.</p>
+
+<div id="CNX_UPhysics_30_02_Switch"><figure>
+<span id="fs-id1171242088065">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/33a544feb769cea41e2ff340fba933f8653f8ccc" alt="Hình A trình bày một mạch gồm một ống dây, tụ điện, và một công tắc đóng. Không có dòng điện chạy trong mạch. Hình B trình bày một mạch gồm một ống dây, tụ điện, và một công tắc đang mở. Có dòng điện chạy trong mạch. Hình C là ảnh một hồ quang điện tạo ra giữa hai tiếp điểm kim loại." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.8 (a) Một ống dây nối với một nguồn emf. (b) Mở công tắc S chấm dứt dòng điện, điều này đến lượt nó cảm ứng một emf trong ống dây. (c) Một hiệu điện thế giữa các đầu của các thanh nhọn được tạo ra bằng cách cảm ứng một emf trong một cuộn dây. Hiệu điện thế này đủ lớn để tạo ra một hồ quang giữa các điểm nhọn.</figcaption></figure></div>
+
+<div id="fs-id1171242104175"><header><h3>Kiểm tra mức hiểu 13.2</h3></header><section>
+<div>
+<div id="fs-id1171242537913"><header/><section>
+<div id="fs-id1171242609174"><div>
+<p id="fs-id1171242411358">Tìm chiều của dòng điện cảm ứng trong vòng dây trình bày dưới đây khi nam châm đi vào, đi qua và rời khỏi vòng.</p><span id="fs-id1171242160143">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e5680aa359f46136def70a11d62f0836abb4b5b9" alt="Hình trình bày một nam châm đang di chuyển vào và qua vòng với cực Nam hướng về vòng. Vị trí (a) tương ứng nam châm tiến lại vòng; vị trí (b) tương ứng nam châm trực tiếp vào vòng. Vị trí (c) tương ứng nam châm di chuyển ra xa vòng." loading="lazy" style="max-width:100%;height:auto"/>
+</span></div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1171242186795"><header><h3>Kiểm tra mức hiểu 13.3</h3></header><section>
+<div>
+<div id="fs-id1171242146476"><header/><section>
+<div id="fs-id1171239841445"><div>
+<p id="fs-id1171242189173">Kiểm chứng chiều của các dòng điện cảm ứng trong Hình 13.3.</p>
+</div></div>
+</section></div>
+</div></section></div>
+
+<div id="fs-id1171242446729"><header><h3>Ví dụ 13.2</h3></header><section>
+<div>
+<p id="fs-id1171242239280"/><h4>Một cuộn dây tròn trong từ trường biến thiên</h4>
+A magnetic field <span><math><semantics><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle></annotation-xml></semantics></math></span> is directed outward perpendicular to the plane of a circular coil of radius <span><math><semantics><mrow><mrow><mi>r</mi><mo>=</mo><mn>0.50</mn><mspace/><mtext>m</mtext></mrow></mrow><annotation-xml><mrow><mi>r</mi><mo>=</mo><mn>0.50</mn><mspace/><mtext>m</mtext></mrow></annotation-xml></semantics></math></span> (<a href="13-2-lenzs-law#CNX_UPhysics_30_02_Circle">Hình 13.9</a>). The field is cylindrically symmetrical with respect to the center of the coil, and its magnitude decays exponentially according to <span><math><semantics><mrow><mrow><mi>B</mi><mo>=</mo><mo>(</mo><mn>1.5</mn><mi>T</mi><mo>)</mo><msup><mrow><mi>e</mi></mrow><mrow><mtext>−</mtext><mo>(</mo><mn>5.0</mn><msup><mrow><mtext>s</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mo>)</mo><mi>t</mi></mrow></msup><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>B</mi><mo>=</mo><mo>(</mo><mn>1.5</mn><mi>T</mi><mo>)</mo><msup><mrow><mi>e</mi></mrow><mrow><mtext>−</mtext><mo>(</mo><mn>5.0</mn><msup><mrow><mtext>s</mtext></mrow><mrow><mn>−1</mn></mrow></msup><mo>)</mo><mi>t</mi></mrow></msup><mo>,</mo></mrow></annotation-xml></semantics></math></span> where <em>B</em> is in teslas and <em>t</em> is in seconds. (a) Calculate the emf induced in the coil at the times <span><math><semantics><mrow><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo></mrow></annotation-xml></semantics></math></span> <span><math><semantics><mrow><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>=</mo><mn>5.0</mn><mspace/><mo>×</mo><mspace/><mn>1</mn><msup><mn>0</mn><mrow><mtext>−</mtext><mn>2</mn></mrow></msup><mtext>s</mtext><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>=</mo><mn>5.0</mn><mspace/><mo>×</mo><mspace/><mn>1</mn><msup><mn>0</mn><mrow><mtext>−</mtext><mn>2</mn></mrow></msup><mtext>s</mtext><mo>,</mo></mrow></annotation-xml></semantics></math></span> and <span><math><semantics><mrow><mrow><msub><mi>t</mi><mn>3</mn></msub><mo>=</mo><mn>1.0</mn><mspace/><mtext>s</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>t</mi><mn>3</mn></msub><mo>=</mo><mn>1.0</mn><mspace/><mtext>s</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></span> (b) Determine the current in the coil at these three times if its resistance is <span><math><semantics><mrow><mrow><mn>10</mn><mspace/><mtext>Ω</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mn>10</mn><mspace/><mtext>Ω</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></span>
+<div id="CNX_UPhysics_30_02_Circle"><figure>
+<span id="fs-id1171242171296">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e97265ef4ecf0e5e069dac52cc3eb32b221de318" alt="Hình trình bày một cuộn dây tròn bán kính r trong một từ trường đều đang giảm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.9 Một cuộn dây tròn trong một từ trường đang giảm.</figcaption></figure></div>
+<p id="fs-id1171242160593"/><h4>Chiến lược</h4>
+Since the magnetic field is perpendicular to the plane of the coil and constant over each spot in the coil, the dot product of the magnetic field <span><math><semantics><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle></annotation-xml></semantics></math></span> and normal to the area unit vector <span><math><semantics><mrow><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle></mrow></mrow><annotation-xml><mrow><mstyle><mover><mtext>n</mtext><mo>^</mo></mover></mstyle></mrow></annotation-xml></semantics></math></span> turns into a multiplication. The magnetic field can be pulled out of the integration, leaving the flux as the product of the magnetic field times area. We need to take the time derivative of the exponential function to calculate the emf using Faraday’s law. Then we use Ohm’s law to calculate the current.
+<p id="fs-id1171242160114"/><h4>Lời giải</h4>
+<ol id="fs-id1171242156212">
+<li>Vì B→B→ vuông góc với mặt phẳng của cuộn dây, từ thông cho bởi Φm=Bπr2=(1.5e−5.0tT)π(0.50m)2=1.2e−(5.0s−1)tWb.Φm=Bπr2=(1.5e−5.0tT)π(0.50m)2=1.2e−(5.0s−1)tWb. Từ định luật Faraday, độ lớn của emf cảm ứng là ε=|dΦmdt|=|ddt(1.2e−(5.0s−1)tWb)|=6.0e−(5.0s−1)tV.ε=|dΦmdt|=|ddt(1.2e−(5.0s−1)tWb)|=6.0e−(5.0s−1)tV. Vì B→B→ hướng ra khỏi trang và đang giảm, dòng điện cảm ứng phải chạy ngược chiều kim đồng hồ khi nhìn từ trên xuống để từ trường nó tạo ra qua cuộn dây cũng chỉ ra khỏi trang. Đối với cả ba thời điểm, chiều của ε là ngược chiều kim đồng hồ; độ lớn của chúng là ε(t1)=6.0V;ε(t2)=4.7V;ε(t3)=0.040V.ε(t1)=6.0V;ε(t2)=4.7V;ε(t3)=0.040V.</li>
+<li>Từ định luật Ohm, các dòng điện tương ứng là I(t1)=ε(t1)R=6.0V10Ω=0.60A;I(t2)=4.7V10Ω=0.47A;I(t1)=ε(t1)R=6.0V10Ω=0.60A;I(t2)=4.7V10Ω=0.47A; và I(t3)=0.040V10Ω=4.0×10−3A.I(t3)=0.040V10Ω=4.0×10−3A.</li>
+</ol>
+<p id="fs-id1171242612340"/><h4>Ý nghĩa</h4>
+An emf voltage is created by a changing magnetic flux over time. If we know how the magnetic field varies with time over a constant area, we can take its time derivative to calculate the induced emf.
+</div></section></div>
+
+<div id="fs-id1171242354020"><header><h3>Ví dụ 13.3</h3></header><section>
+<div>
+<p id="fs-id1171242121407"/><h4>Từ trường biến thiên bên trong một ống dây</h4>
+The current through the windings of a solenoid with <span><math><semantics><mrow><mrow><mi>n</mi><mo>=</mo><mn>2000</mn></mrow></mrow><annotation-xml><mrow><mi>n</mi><mo>=</mo><mn>2000</mn></mrow></annotation-xml></semantics></math></span> turns per meter is changing at a rate <span><math><semantics><mrow><mrow><mi>d</mi><mi>I</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>=</mo><mn>3.0</mn><mspace/><mtext>A</mtext><mtext>/</mtext><mtext>s</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>I</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>=</mo><mn>3.0</mn><mspace/><mtext>A</mtext><mtext>/</mtext><mtext>s</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></span> (See <a href="12-introduction">Sources of Magnetic Fields</a> for a discussion of solenoids.) The solenoid is 50-cm long and has a cross-sectional diameter of 3.0 cm. A small coil consisting of <span><math><semantics><mrow><mrow><mi>N</mi><mo>=</mo><mn>20</mn></mrow></mrow><annotation-xml><mrow><mi>N</mi><mo>=</mo><mn>20</mn></mrow></annotation-xml></semantics></math></span> closely wound turns wrapped in a circle of diameter 1.0 cm is placed in the middle of the solenoid such that the plane of the coil is perpendicular to the central axis of the solenoid. Assuming that the infinite-solenoid approximation is valid at the location of the small coil, determine the magnitude of the emf induced in the coil.
+<p id="fs-id1171242428536"/><h4>Chiến lược</h4>
+The magnetic field in the middle of the solenoid is a uniform value of <span><math><semantics><mrow><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi><mo>.</mo></mrow></annotation-xml></semantics></math></span> This field is producing a maximum magnetic flux through the coil as it is directed along the length of the solenoid. Therefore, the magnetic flux through the coil is the product of the solenoid’s magnetic field times the area of the coil. Faraday’s law involves a time derivative of the magnetic flux. The only quantity varying in time is the current, the rest can be pulled out of the time derivative. Lastly, we include the number of turns in the coil to determine the induced emf in the coil.
+<p id="fs-id1171242188576"/><h4>Lời giải</h4>
+Since the field of the solenoid is given by <span><math><semantics><mrow><mrow><mi>B</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>B</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi><mo>,</mo></mrow></annotation-xml></semantics></math></span> the flux through each turn of the small coil is
+<div id="fs-id1171242547782"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mrow><mo>)</mo></mrow><mo>,</mo></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mrow><mo>)</mo></mrow><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171239839678">trong đó d là đường kính của cuộn dây. Nay từ định luật Faraday, độ lớn của emf cảm ứng trong cuộn dây là</p>
+<div id="fs-id1171242238732"><math><semantics><mrow><mtable><mtr/><mtr/><mtr><mtd><mi>ε</mi></mtd><mtd><mo>=</mo><mrow><mo>|</mo><mrow><mi>N</mi><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><mo>|</mo></mrow><mo>=</mo><mrow><mo>|</mo><mrow><mi>N</mi><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mfrac><mrow><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mspace/><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><mo>|</mo></mrow></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mn>20</mn><mrow><mo>(</mo><mrow><mn>4</mn><mi>π</mi><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−7</mn></mrow></msup><mspace/><mtext>T</mtext><mo>·</mo><mtext>m/s</mtext></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>2000</mn><msup><mrow><mspace/><mtext>m</mtext></mrow><mrow><mtext>-1</mtext></mrow></msup></mrow><mo>)</mo></mrow><mfrac><mrow><mi>π</mi><msup><mrow><mo>(</mo><mn>0.010</mn><mspace/><mtext>m</mtext><mo>)</mo></mrow><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mrow><mo>(</mo><mrow><mn>3.0</mn><mspace/><mtext>A/s</mtext></mrow><mo>)</mo></mrow></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mn>1.2</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mrow><mn>−5</mn></mrow></msup><mspace/><mtext>V</mtext><mtext>.</mtext></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr/><mtr/><mtr><mtd><mi>ε</mi></mtd><mtd><mo>=</mo><mrow><mo>|</mo><mrow><mi>N</mi><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><mo>|</mo></mrow><mo>=</mo><mrow><mo>|</mo><mrow><mi>N</mi><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mfrac><mrow><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mspace/><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><mo>|</mo></mrow></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mn>20</mn><mrow><mo>(</mo><mrow><mn>4</mn><mi>π</mi><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−7</mn></mrow></msup><mspace/><mtext>T</mtext><mo>·</mo><mtext>m/s</mtext></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mn>2000</mn><msup><mrow><mspace/><mtext>m</mtext></mrow><mrow><mtext>-1</mtext></mrow></msup></mrow><mo>)</mo></mrow><mfrac><mrow><mi>π</mi><msup><mrow><mo>(</mo><mn>0.010</mn><mspace/><mtext>m</mtext><mo>)</mo></mrow><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mrow><mo>(</mo><mrow><mn>3.0</mn><mspace/><mtext>A/s</mtext></mrow><mo>)</mo></mrow></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mn>1.2</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mrow><mn>−5</mn></mrow></msup><mspace/><mtext>V</mtext><mtext>.</mtext></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1171242501795"/><h4>Ý nghĩa</h4>
+When the current is turned on in a vertical solenoid, as shown in <a href="13-2-lenzs-law#CNX_UPhysics_30_02_JRing">Hình 13.10</a>, the ring has an induced emf from the solenoid’s changing magnetic flux that opposes the change. The result is that the ring is fired vertically into the air.
+<div id="CNX_UPhysics_30_02_JRing"><figure>
+<span id="fs-id1171242464680">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b0d847510ee92ae5fcb7de9ea4b22fe8b38a9594" alt="Hình là một ảnh một vòng kim loại mỏng lơ lửng trên ống dây thẳng đứng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.10 Vòng nhảy. Khi một dòng điện được bật trong ống dây thẳng đứng, một dòng điện được cảm ứng trong vòng kim loại. Trường rò do ống dây tạo ra khiến vòng nhảy khỏi ống dây.</figcaption></figure></div>
+</div></section></div>
+
+<div id="fs-id1171242067389"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1171242406394">Hãy thăm trang web này để xem trình diễn vòng nhảy từ MIT.</p></div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_51b2b283-23f8-40ad-9ade-e30da2a78fa7"><h2 id="page_51b2b283-23f8-40ad-9ade-e30da2a78fa7_titlecreatedbycookbook">13.3 Suất điện động do chuyển động</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Xác định độ lớn của một emf cảm ứng trong một dây dẫn chuyển động với tốc độ không đổi qua một từ trường</li>
+<li>Thảo luận các ví dụ dùng emf do chuyển động, chẳng hạn súng ray và một vệ tinh buộc dây</li>
+</ul></section></div>
+
+<p id="fs-id1171242093534">Từ thông phụ thuộc ba yếu tố: độ mạnh của từ trường, diện tích các đường sức đi qua, và hướng của trường so với diện tích bề mặt. Nếu bất kỳ đại lượng nào trong số này biến thiên, một biến thiên tương ứng của từ thông xảy ra. Đến nay, chúng ta chỉ xét các thay đổi từ thông do trường biến thiên. Nay chúng ta nhìn một khả năng khác: diện tích biến thiên mà các đường sức đi qua, bao gồm sự thay đổi hướng của diện tích.</p>
+
+<p id="fs-id1171242557538">Hai ví dụ của loại thay đổi từ thông này được biểu diễn trong Hình 13.11. Trong phần (a), từ thông qua vòng chữ nhật tăng khi nó di chuyển vào từ trường, và trong phần (b), từ thông qua cuộn dây quay biến thiên theo góc θθ.</p>
+
+<div id="CNX_UPhysics_30_03_FChanges"><figure>
+<span id="fs-id1171239846547">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/66f527d53b5a46b717281102172f04f76c5c3bb8" alt="Hình A trình bày một vòng chữ nhật di chuyển vào một từ trường vuông góc. Hình B trình bày một vòng vuông quay trong một từ trường." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.11 (a) Từ thông thay đổi khi một vòng di chuyển vào một từ trường; (b) từ thông thay đổi khi một vòng quay trong một từ trường.</figcaption></figure></div>
+
+<p id="fs-id1171242414386">Nay hãy nhìn một thanh dẫn được kéo trong một mạch, làm thay đổi từ thông. Diện tích được bao bởi mạch ‘MNOP’ của Hình 13.12 là lx và vuông góc với từ trường, nên chúng ta có thể đơn giản hóa phép tích phân của Phương trình 13.1 thành phép nhân từ trường với diện tích. Do đó từ thông qua bề mặt mở là</p>
+
+<div id="fs-id1171242380462"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mi>B</mi><mi>l</mi><mi>x</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mi>B</mi><mi>l</mi><mi>x</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.4</span>
+</div>
+</div>
+
+<p id="fs-id1171242186242">Vì B và l không đổi và vận tốc của thanh là v=dx/dt,v=dx/dt, nay chúng ta có thể phát biểu lại định luật Faraday, Phương trình 13.2, cho độ lớn của emf theo thanh dẫn chuyển động là</p>
+
+<div id="fs-id1171242270216"><header/><section>
+<div id="fs-id1171242460654"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mi>l</mi><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mi>l</mi><mi>v</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mi>l</mi><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mi>l</mi><mi>v</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.5</span>
+</div>
+</div>
+</section></div>
+
+<p id="fs-id1171242136593">Dòng điện cảm ứng trong mạch là emf chia cho điện trở hay</p>
+
+<div id="fs-id1171242098325"><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>B</mi><mi>l</mi><mi>v</mi></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mi>B</mi><mi>l</mi><mi>v</mi></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1171242381510">Hơn nữa, chiều của emf cảm ứng thỏa mãn định luật Lenz, như bạn có thể kiểm chứng bằng cách xem hình.</p>
+
+<p id="fs-id1171239847932">Việc tính emf cảm ứng do chuyển động này không bị giới hạn ở một thanh chuyển động trên các ray dẫn. Với F→=qv→×B→F→=qv→×B→ làm điểm khởi đầu, có thể chứng minh ε=−dΦm/dtε=−dΦm/dt đúng cho bất kỳ thay đổi từ thông nào do chuyển động của một dây dẫn gây ra. Chúng ta đã thấy trong Định luật Faraday rằng emf cảm ứng bởi một từ trường biến thiên theo thời gian tuân theo cùng quan hệ này, đó là định luật Faraday. Như vậy định luật Faraday đúng cho mọi thay đổi từ thông, dù chúng được tạo ra bởi từ trường biến thiên, bởi chuyển động, hay bởi tổ hợp của hai yếu tố.</p>
+
+<div id="CNX_UPhysics_30_03_Velocity"><figure>
+<span id="fs-id1171242137601">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6fba77787203e872a851a7591c4105817c4228c0" alt="Hình trình bày một thanh dẫn được đẩy sang phải qua từ trường vuông góc với vận tốc không đổi. Sự thay đổi từ thông kết quả cảm ứng một dòng điện trong mạch." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.12 Một thanh dẫn được đẩy sang phải với vận tốc không đổi. Sự thay đổi từ thông kết quả cảm ứng một dòng điện trong mạch.</figcaption></figure></div>
+
+<p id="fs-id1171242382610">Từ góc độ năng lượng, F→aF→a tạo ra công suất Fav,Fav, và điện trở tiêu tán công suất I2RI2R. Vì thanh chuyển động với vận tốc không đổi, lực áp đặt FaFa phải cân bằng lực từ Fm=IlBFm=IlB trên thanh khi nó mang dòng điện cảm ứng I. Như vậy công suất tạo ra là</p>
+
+<div id="fs-id1171242334164"><math><semantics><mrow><mrow><msub><mi>F</mi><mi>a</mi></msub><mi>v</mi><mo>=</mo><mi>I</mi><mi>l</mi><mi>B</mi><mi>v</mi><mo>=</mo><mfrac><mrow><mi>B</mi><mi>l</mi><mi>v</mi></mrow><mi>R</mi></mfrac><mo>·</mo><mi>l</mi><mi>B</mi><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mi>l</mi><mn>2</mn></msup><msup><mi>B</mi><mn>2</mn></msup><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mi>F</mi><mi>a</mi></msub><mi>v</mi><mo>=</mo><mi>I</mi><mi>l</mi><mi>B</mi><mi>v</mi><mo>=</mo><mfrac><mrow><mi>B</mi><mi>l</mi><mi>v</mi></mrow><mi>R</mi></mfrac><mo>·</mo><mi>l</mi><mi>B</mi><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mi>l</mi><mn>2</mn></msup><msup><mi>B</mi><mn>2</mn></msup><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.6</span>
+</div>
+</div>
+
+<p id="fs-id1171242347195">Công suất tiêu tán là</p>
+
+<div id="fs-id1171242415681"><math><semantics><mrow><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mi>B</mi><mi>l</mi><mi>v</mi></mrow><mi>R</mi></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mi>R</mi><mo>=</mo><mfrac><mrow><msup><mi>l</mi><mn>2</mn></msup><msup><mi>B</mi><mn>2</mn></msup><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><msup><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mi>B</mi><mi>l</mi><mi>v</mi></mrow><mi>R</mi></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mi>R</mi><mo>=</mo><mfrac><mrow><msup><mi>l</mi><mn>2</mn></msup><msup><mi>B</mi><mn>2</mn></msup><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.7</span>
+</div>
+</div>
+
+<p id="fs-id1171239839032">Trong việc thỏa mãn nguyên lý bảo toàn năng lượng, công suất tạo ra và công suất tiêu tán bằng nhau.</p>
+
+<p id="fs-id1171242149511">Nguyên lý này có thể thấy trong hoạt động của một súng ray. Súng ray là một thiết bị phóng đạn điện từ dùng một bộ máy tương tự Hình 13.12 và được trình bày dạng sơ đồ trong Hình 13.13. Thanh dẫn được thay bằng một viên đạn hoặc vũ khí sẽ bắn. Đến nay, chúng ta chỉ nghe về cách chuyển động gây ra một emf. Trong súng ray, việc tắt/giảm tối ưu một từ trường làm giảm từ thông giữa các ray, khiến một dòng điện chạy trong thanh (phần ứng) giữ viên đạn. Dòng điện này qua phần ứng chịu một lực từ và được đẩy về phía trước. Tuy nhiên, súng ray không được dùng rộng rãi trong quân đội do chi phí sản xuất cao và dòng điện cao: Cần gần một triệu ampe để tạo đủ năng lượng cho súng ray trở thành một vũ khí hiệu quả.</p>
+
+<div id="CNX_UPhysics_30_03_Railgun"><figure>
+<span id="fs-id1171242609595">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/41666157e7a4b9b813e9c0078f41dd9791e36c58" alt="Hình trình bày một bản vẽ sơ đồ của súng ray. Một phần ứng được đặt giữa hai ray điện tích ngược nhau. Từ trường được tạo ra bởi các dòng điện trong ray và tương tác với dòng điện trong phần ứng, tạo ra lực." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.13 Dòng điện qua hai ray đẩy một viên đạn dẫn điện về phía trước bằng lực từ tạo ra.</figcaption></figure></div>
+
+<p id="fs-id1171242264120">Chúng ta có thể tính một emf cảm ứng do chuyển động bằng định luật Faraday ngay cả khi không có mạch kín thực sự. Chúng ta chỉ cần tưởng tượng một diện tích bao kín mà biên của nó bao gồm dây dẫn chuyển động, tính ΦmΦm, rồi tìm emf từ định luật Faraday. Ví dụ, chúng ta có thể để thanh chuyển động của Hình 13.14 là một cạnh của diện tích chữ nhật tưởng tượng biểu diễn bằng các đường đứt nét. Diện tích của hình chữ nhật là lx, nên từ thông qua nó là Φm=Blx.Φm=Blx. Lấy đạo hàm phương trình này, chúng ta thu được</p>
+
+<div id="fs-id1171242172015"><math><semantics><mrow><mrow><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mi>l</mi><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mi>l</mi><mi>v</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mi>l</mi><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>B</mi><mi>l</mi><mi>v</mi><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.8</span>
+</div>
+</div>
+
+<p id="fs-id1171242350736">điều này đồng nhất với hiệu điện thế giữa các đầu của thanh mà chúng ta đã xác định trước đây.</p>
+
+<div id="CNX_UPhysics_30_03_Imaginary"><figure>
+<span id="fs-id1171239837284">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a5ac23c247f54a6da03724c00c8e0bbdbec8289d" alt="Hình trình bày một thanh dẫn có chiều dài l được đẩy sang phải một khoảng cách x qua từ trường vuông góc với vận tốc không đổi." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.14 Với hình chữ nhật tưởng tượng trình bày, chúng ta có thể dùng định luật Faraday để tính emf cảm ứng trong thanh chuyển động.</figcaption></figure></div>
+
+<p id="fs-id1171242163090">Các emf do chuyển động trong từ trường yếu của Trái Đất thường không rất lớn, nếu không chúng ta sẽ nhận thấy điện áp dọc các thanh kim loại, chẳng hạn một tua vít, trong các chuyển động thông thường. Ví dụ, một phép tính đơn giản về emf do chuyển động của một thanh 1.0-m chuyển động 3.0 m/s vuông góc với trường của Trái Đất cho</p>
+
+<div id="fs-id1171242179936"><math><semantics><mrow><mrow><mtext>emf</mtext><mo>=</mo><mi>B</mi><mi>ℓ</mi><mi>v</mi><mo>=</mo><mo>(</mo><mn>5.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−5</mn></mrow></msup><mspace/><mtext>T</mtext><mo>)</mo><mo>(</mo><mn>1.0</mn><mspace/><mtext>m</mtext><mo>)</mo><mo>(</mo><mn>3.0</mn><mspace/><mtext>m/s</mtext><mo>)</mo><mo>=</mo><mn>150</mn><mi>μ</mi><mtext>V</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>emf</mtext><mo>=</mo><mi>B</mi><mi>ℓ</mi><mi>v</mi><mo>=</mo><mo>(</mo><mn>5.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−5</mn></mrow></msup><mspace/><mtext>T</mtext><mo>)</mo><mo>(</mo><mn>1.0</mn><mspace/><mtext>m</mtext><mo>)</mo><mo>(</mo><mn>3.0</mn><mspace/><mtext>m/s</mtext><mo>)</mo><mo>=</mo><mn>150</mn><mi>μ</mi><mtext>V</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+
+<p id="fs-id1171242180791">Giá trị nhỏ này phù hợp với kinh nghiệm. Tuy nhiên, có một ngoại lệ ngoạn mục. Năm 1992 và 1996, các nỗ lực đã được thực hiện với tàu con thoi để tạo ra các emf do chuyển động lớn. Vệ tinh buộc dây sẽ được thả ra trên một đoạn dây dài 20-km, như trình bày trong Hình 13.15, để tạo ra một emf 5-kV bằng cách chuyển động với tốc độ quỹ đạo qua trường của Trái Đất. Emf này có thể dùng để chuyển một phần động năng và thế năng của tàu con thoi thành năng lượng điện nếu một mạch hoàn chỉnh có thể được tạo thành. Để hoàn chỉnh mạch, tầng điện ly đứng yên sẽ cấp một đường về qua đó dòng điện có thể chạy. (Tầng điện ly là khí quyển loãng và ion hóa một phần ở độ cao quỹ đạo. Nó dẫn điện vì sự ion hóa. Tầng điện ly phục vụ cùng chức năng như các ray đứng yên và điện trở nối trong Hình 13.13, thiếu chúng sẽ không có mạch hoàn chỉnh.) Lực cản trên dòng điện trong cáp do lực từ F=IℓBsinθF=IℓBsinθ thực hiện công làm giảm động năng và thế năng của tàu con thoi, và cho phép chuyển thành năng lượng điện. Cả hai thử nghiệm đều không thành công. Trong thử nghiệm đầu tiên, cáp bị mắc và chỉ có thể kéo dài vài trăm mét; trong thử nghiệm thứ hai, cáp đứt khi gần kéo dài hoàn toàn. Ví dụ 13.4 cho thấy tính khả thi về nguyên lý.</p>
+
+<div id="CNX_UPhysics_30_03_EmfShuttle"><figure>
+<span id="fs-id1171242144022">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cd17313054041d99c29aa9d14a2a9c57499fcdf6" alt="Hình là một bản vẽ sơ đồ trình bày vệ tinh buộc dây được phóng và trở về tàu con thoi khi chuyển động qua từ trường của Trái Đất." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.15 Emf do chuyển động như sự chuyển đổi công suất điện cho tàu con thoi là động lực cho thí nghiệm vệ tinh buộc dây. Một emf 5-kV được dự đoán sẽ cảm ứng trong dây buộc 20-km khi chuyển động với tốc độ quỹ đạo trong từ trường của Trái Đất. Mạch được hoàn chỉnh bằng một đường về qua tầng điện ly đứng yên.</figcaption></figure></div>
+
+<div id="fs-id1171242078220"><header><h3>Ví dụ 13.4</h3></header><section>
+<div>
+<p id="fs-id1171242140509"/><h4>Tính suất điện động do chuyển động lớn của một vật trên quỹ đạo</h4>
+Calculate the motional emf induced along a 20.0-km conductor moving at an orbital speed of 7.80 km/s perpendicular to Earth’s <span><math><semantics><mrow><mrow><mn>5.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−5</mn></mrow></msup><mspace/><mtext>T</mtext></mrow></mrow><annotation-xml><mrow><mn>5.00</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−5</mn></mrow></msup><mspace/><mtext>T</mtext></mrow></annotation-xml></semantics></math></span> magnetic field.
+<p id="fs-id1171242151352"/><h4>Chiến lược</h4>
+This is a great example of using the equation motional <span><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mi>B</mi><mi>ℓ</mi><mi>v</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mi>B</mi><mi>ℓ</mi><mi>v</mi><mo>.</mo></mrow></annotation-xml></semantics></math></span>
+<p id="fs-id1171242396317"/><h4>Lời giải</h4>
+Entering the given values into <span><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mi>B</mi><mi>ℓ</mi><mi>v</mi></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mi>B</mi><mi>ℓ</mi><mi>v</mi></mrow></annotation-xml></semantics></math></span> gives
+<div id="fs-id1171242230988"><math><semantics><mrow><mtable><mtr><mtd><mi>ε</mi></mtd><mtd><mo>=</mo><mi>B</mi><mi>ℓ</mi><mi>v</mi></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mo>(</mo><mn>5.00</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mrow><mn>−5</mn></mrow></msup><mspace/><mtext>T</mtext><mo>)</mo><mo>(</mo><mn>2.00</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>4</mn></msup><mspace/><mtext>m</mtext><mo>)</mo><mo>(</mo><mn>7.80</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>3</mn></msup><mspace/><mtext>m/s</mtext><mo>)</mo></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mn>7.80</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>3</mn></msup><mspace/><mtext>V</mtext><mtext>.</mtext></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><mi>ε</mi></mtd><mtd><mo>=</mo><mi>B</mi><mi>ℓ</mi><mi>v</mi></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mo>(</mo><mn>5.00</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mrow><mn>−5</mn></mrow></msup><mspace/><mtext>T</mtext><mo>)</mo><mo>(</mo><mn>2.00</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>4</mn></msup><mspace/><mtext>m</mtext><mo>)</mo><mo>(</mo><mn>7.80</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>3</mn></msup><mspace/><mtext>m/s</mtext><mo>)</mo></mtd></mtr><mtr><mtd/><mtd><mo>=</mo><mn>7.80</mn><mspace/><mo>×</mo><mspace/><msup><mn>10</mn><mn>3</mn></msup><mspace/><mtext>V</mtext><mtext>.</mtext></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1171242519066"/><h4>Ý nghĩa</h4>
+The value obtained is greater than the 5-kV measured voltage for the shuttle experiment, since the actual orbital motion of the tether is not perpendicular to Earth’s field. The 7.80-kV value is the maximum emf obtained when <span><math><semantics><mrow><mrow><mi>θ</mi><mo>=</mo><mn>90</mn><mtext>°</mtext></mrow></mrow><annotation-xml><mrow><mi>θ</mi><mo>=</mo><mn>90</mn><mtext>°</mtext></mrow></annotation-xml></semantics></math></span> and so <span><math><semantics><mrow><mrow><mtext>sin</mtext><mspace/><mi>θ</mi><mo>=</mo><mn>1</mn><mo>.</mo></mrow></mrow><annotation-xml><mrow><mtext>sin</mtext><mspace/><mi>θ</mi><mo>=</mo><mn>1</mn><mo>.</mo></mrow></annotation-xml></semantics></math></span>
+</div></section></div>
+
+<div id="fs-id1171242110066"><header><h3>Ví dụ 13.5</h3></header><section>
+<div>
+<p id="fs-id1171242512170"/><h4>Một thanh kim loại quay trong từ trường</h4>
+Part (a) of <a href="13-3-motional-emf#CNX_UPhysics_30_03_Metal">Hình 13.16</a> shows a metal rod <em>OS</em> that is rotating in a horizontal plane around point <em>O</em>. The rod slides along a wire that forms a circular arc <em>PST</em> of radius <em>r</em>. The system is in a constant magnetic field <span><math><semantics><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle></annotation-xml></semantics></math></span> that is directed out of the page. (a) If you rotate the rod at a constant angular velocity <span><math><semantics><mrow><mi>ω</mi></mrow><annotation-xml><mi>ω</mi></annotation-xml></semantics></math></span>, what is the current <em>I</em> in the closed loop <em>OPSO</em>? Assume that the resistor <em>R</em> furnishes all of the resistance in the closed loop. (b) Calculate the work per unit time that you do while rotating the rod and show that it is equal to the power dissipated in the resistor.
+<div id="CNX_UPhysics_30_03_Metal"><figure>
+<span id="fs-id1171242347477">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/84779a2ff3a92b71a1a932295dc0fcdf840a7327" alt="Hình A trình bày đầu của một thanh kim loại quay trượt dọc một dây tròn trong mặt phẳng ngang. Từ trường đều vuông góc với thanh. Hình B hình dung dòng điện cảm ứng bởi thanh. Hình C hình dung lực từ trên một đoạn dòng điện vi phân." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.16 (a) Đầu của một thanh kim loại quay trượt dọc một dây tròn trong mặt phẳng ngang. (b) Dòng điện cảm ứng trong thanh. (c) Lực từ trên một đoạn dòng điện vi phân.</figcaption></figure></div>
+<p id="fs-id1171239846458"/><h4>Chiến lược</h4>
+The magnetic flux is the magnetic field times the area of the quarter circle or <span><math><semantics><mrow><mrow><mi>A</mi><mo>=</mo><mrow><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>θ</mi></mrow><mtext>/</mtext><mn>2</mn></mrow><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>A</mi><mo>=</mo><mrow><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>θ</mi></mrow><mtext>/</mtext><mn>2</mn></mrow><mo>.</mo></mrow></annotation-xml></semantics></math></span> When finding the emf through Faraday’s law, all variables are constant in time but <span><math><semantics><mrow><mi>θ</mi></mrow><annotation-xml><mi>θ</mi></annotation-xml></semantics></math></span>, with<span><math><semantics><mrow><mrow><mi>ω</mi><mo>=</mo><mi>d</mi><mi>θ</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ω</mi><mo>=</mo><mi>d</mi><mi>θ</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math></span> To calculate the work per unit time, we know this is related to the torque times the angular velocity. The torque is calculated by knowing the force on a rod and integrating it over the length of the rod.
+<p id="fs-id1171242137983"/><h4>Lời giải</h4>
+<ol id="fs-id1171242352143">
+<li>Từ hình học, diện tích của vòng OPSO là A=r2θ2.A=r2θ2. Do đó, từ thông qua vòng là Φm=BA=Br2θ2.Φm=BA=Br2θ2. Lấy đạo hàm theo thời gian và dùng ω=dθ/dt,ω=dθ/dt, chúng ta có ε=|dΦmdt|=Br2ω2.ε=|dΦmdt|=Br2ω2. Khi chia cho điện trở R của vòng, điều này cho độ lớn của dòng điện cảm ứng I=εR=Br2ω2R.I=εR=Br2ω2R. Khi θθ tăng, từ thông qua vòng do B→B→ cũng tăng. Để chống lại sự tăng này, từ trường do dòng điện cảm ứng phải hướng vào trang trong vùng được bao bởi vòng. Do đó, như phần (b) của Hình 13.16 minh họa, dòng điện lưu thông thuận chiều kim đồng hồ.</li>
+<li>Bạn quay thanh bằng cách tác dụng một mô-men xoắn lên nó. Vì thanh quay với vận tốc góc không đổi, mô-men này bằng và ngược với mô-men tác dụng lên dòng điện trong thanh bởi từ trường ban đầu. Lực từ trên đoạn vi phân có chiều dài dx trình bày trong phần (c) của Hình 13.16 là dFm=IBdx,dFm=IBdx, nên mô-men từ trên đoạn này là dτm=x·dFm=IBxdx.dτm=x·dFm=IBxdx. Mô-men từ tổng trên thanh khi đó là τm=∫0rdτm=IB∫0rxdx=12IBr2.τm=∫0rdτm=IB∫0rxdx=12IBr2. Mô-men ττ bạn tác dụng lên thanh bằng và ngược với τm,τm, và công bạn thực hiện khi thanh quay qua một góc dθdθ là dW=τdθ.dW=τdθ. Do đó, công trên một đơn vị thời gian bạn thực hiện trên thanh là dWdt=τdθdt=12IBr2dθdt=12(Br2ω2R)Br2ω=B2r4ω24R,dWdt=τdθdt=12IBr2dθdt=12(Br2ω2R)Br2ω=B2r4ω24R, trong đó chúng ta đã thay I. Công suất tiêu tán trong điện trở là P=I2RP=I2R, có thể viết là P=(Br2ω2R)2R=B2r4ω24R.P=(Br2ω2R)2R=B2r4ω24R. Do đó, chúng ta thấy P=dWdt.P=dWdt. Như vậy, công suất tiêu tán trong điện trở bằng công trên một đơn vị thời gian thực hiện để quay thanh.</li>
+</ol>
+<p id="fs-id1171242182715"/><h4>Ý nghĩa</h4>
+An alternative way of looking at the induced emf from Faraday’s law is to integrate in space instead of time. The solution, however, would be the same. The motional emf is
+<div id="fs-id1171242548962"><math><semantics><mrow><mrow><mrow><mo>|</mo><mi>ε</mi><mo>|</mo></mrow><mo>=</mo><mstyle><mrow><mo>∫</mo><mrow><mi>B</mi><mi>v</mi><mi>d</mi><mi>l</mi></mrow></mrow></mstyle><mo>.</mo></mrow></mrow><annotation-xml><mrow><mrow><mo>|</mo><mi>ε</mi><mo>|</mo></mrow><mo>=</mo><mstyle><mrow><mo>∫</mo><mrow><mi>B</mi><mi>v</mi><mi>d</mi><mi>l</mi></mrow></mrow></mstyle><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171239850468">Vận tốc có thể viết là vận tốc góc nhân bán kính và chiều dài vi phân viết là dr. Do đó,</p>
+<div id="fs-id1171242207519"><math><semantics><mrow><mrow><mrow><mo>|</mo><mi>ε</mi><mo>|</mo></mrow><mo>=</mo><mi>B</mi><mstyle><mrow><mo>∫</mo><mrow><mi>v</mi><mi>d</mi><mi>r</mi><mo>=</mo><mi>B</mi><mi>ω</mi><mstyle><mrow><munderover><mo>∫</mo><mn>0</mn><mi>l</mi></munderover><mrow><mi>r</mi><mi>d</mi><mi>r</mi></mrow></mrow></mstyle></mrow></mrow></mstyle><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>B</mi><mi>ω</mi><msup><mi>l</mi><mn>2</mn></msup><mo>,</mo></mrow></mrow><annotation-xml><mrow><mrow><mo>|</mo><mi>ε</mi><mo>|</mo></mrow><mo>=</mo><mi>B</mi><mstyle><mrow><mo>∫</mo><mrow><mi>v</mi><mi>d</mi><mi>r</mi><mo>=</mo><mi>B</mi><mi>ω</mi><mstyle><mrow><munderover><mo>∫</mo><mn>0</mn><mi>l</mi></munderover><mrow><mi>r</mi><mi>d</mi><mi>r</mi></mrow></mrow></mstyle></mrow></mrow></mstyle><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>B</mi><mi>ω</mi><msup><mi>l</mi><mn>2</mn></msup><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171242192871">đó là cùng nghiệm như trước.</p>
+</div></section></div>
+
+<div id="fs-id1171242083031"><header><h3>Ví dụ 13.6</h3></header><section>
+<div>
+<p id="fs-id1171242455192"/><h4>Một cuộn dây chữ nhật quay trong từ trường</h4>
+A rectangular coil of area <em>A</em> and <em>N</em> turns is placed in a uniform magnetic field <span><math><semantics><mrow><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>=</mo><mi>B</mi><mstyle><mover><mi>j</mi><mo>^</mo></mover></mstyle><mo>,</mo></mrow></mrow><annotation-xml><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>=</mo><mi>B</mi><mstyle><mover><mi>j</mi><mo>^</mo></mover></mstyle><mo>,</mo></mrow></annotation-xml></semantics></math></span> as shown in <a href="13-3-motional-emf#CNX_UPhysics_30_03_UField">Hình 13.17</a>. The coil is rotated about the <em>z</em>-axis through its center at a constant angular velocity <span><math><semantics><mrow><mrow><mi>ω</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ω</mi><mo>.</mo></mrow></annotation-xml></semantics></math></span> Obtain an expression for the induced emf in the coil.
+<div id="CNX_UPhysics_30_03_UField"><figure>
+<span id="fs-id1171242148530">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8693f41448d480efc7b10f6cf65237e115c107f7" alt="Hình trình bày một cuộn dây chữ nhật quay trong một từ trường đều." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.17 Một cuộn dây chữ nhật quay trong một từ trường đều.</figcaption></figure></div>
+<p id="fs-id1171242506850"/><h4>Chiến lược</h4>
+According to the diagram, the angle between the perpendicular to the surface (<span><math><semantics><mrow><mrow><mover><mi>n</mi><mo>^</mo></mover></mrow></mrow><annotation-xml><mrow><mover><mi>n</mi><mo>^</mo></mover></mrow></annotation-xml></semantics></math></span>) and the magnetic field <span><math><semantics><mrow><mo>(</mo><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>)</mo></mrow><annotation-xml><mo>(</mo><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>)</mo></annotation-xml></semantics></math></span> is <span><math><semantics><mrow><mi>θ</mi></mrow><annotation-xml><mi>θ</mi></annotation-xml></semantics></math></span>. The dot product of <span><math><semantics><mrow><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle></mrow></mrow><annotation-xml><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle></mrow></annotation-xml></semantics></math></span> simplifies to only the <span><math><semantics><mrow><mrow><mtext>cos</mtext><mspace/><mi>θ</mi></mrow></mrow><annotation-xml><mrow><mtext>cos</mtext><mspace/><mi>θ</mi></mrow></annotation-xml></semantics></math></span> component of the magnetic field, namely where the magnetic field projects onto the unit area vector <span><math><semantics><mrow><mrow><mover><mi>n</mi><mo>^</mo></mover></mrow></mrow><annotation-xml><mrow><mover><mi>n</mi><mo>^</mo></mover></mrow></annotation-xml></semantics></math></span>. The magnitude of the magnetic field and the area of the loop are fixed over time, which makes the integration simplify quickly. The induced emf is written out using Faraday’s law.
+<p id="fs-id1171242513438"/><h4>Lời giải</h4>
+When the coil is in a position such that its normal vector <span><math><semantics><mrow><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle></annotation-xml></semantics></math></span> makes an angle <span><math><semantics><mrow><mi>θ</mi></mrow><annotation-xml><mi>θ</mi></annotation-xml></semantics></math></span> with the magnetic field <span><math><semantics><mrow><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>,</mo></mrow></mrow><annotation-xml><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>,</mo></mrow></annotation-xml></semantics></math></span> the magnetic flux through a single turn of the coil is
+<div id="fs-id1171242522550"><math><semantics><mrow><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mi>B</mi><mi>A</mi><mtext>cos</mtext><mspace/><mi>θ</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><msub><mtext>Φ</mtext><mtext>m</mtext></msub><mo>=</mo><mstyle><mrow><msub><mo>∫</mo><mi>S</mi></msub><mrow><mstyle><mover><mi>B</mi><mo>→</mo></mover></mstyle><mo>·</mo><mstyle><mover><mi>n</mi><mo>^</mo></mover></mstyle><mi>d</mi><mi>A</mi></mrow></mrow></mstyle><mo>=</mo><mi>B</mi><mi>A</mi><mtext>cos</mtext><mspace/><mi>θ</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171242439760">Từ định luật Faraday, emf cảm ứng trong cuộn dây là</p>
+<div id="fs-id1171242464264"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mtext>−</mtext><mi>N</mi><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mtext>sin</mtext><mspace/><mi>θ</mi><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mtext>−</mtext><mi>N</mi><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mtext>sin</mtext><mspace/><mi>θ</mi><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171242085540">Vận tốc góc không đổi là ω=dθ/dt.ω=dθ/dt. Góc θθ biểu diễn sự tiến triển theo thời gian của vận tốc góc hay ωtωt. Điều này thay đổi hàm sang không gian thời gian thay vì θθ. Do đó emf cảm ứng biến thiên hình sin theo thời gian theo</p>
+<div id="fs-id1171242408871"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><msub><mi>ε</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><msub><mi>ε</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171242178910">trong đó ε0=NBAω.ε0=NBAω.</p>
+<p id="fs-id1171242542161"/><h4>Ý nghĩa</h4>If the magnetic field strength or area of the loop were also changing over time, these variables wouldn’t be able to be pulled out of the time derivative to simplify the solution as shown. This example is the basis for an electric generator, as we will give a full discussion in  <a href="13-6-electric-generators-and-back-emf">Electric Generators and Back Emf</a>.</div></section></div>
+
+<div id="fs-id1171242566395"><header><h3>Kiểm tra mức hiểu 13.4</h3></header><section>
+<div>
+<div id="fs-id1171242186759"><header/><section>
+<div id="fs-id1171242186761"><div>
+<p id="fs-id1171242345814">Trình bày dưới đây là một thanh có chiều dài l được quay ngược chiều kim đồng hồ quanh trục qua O bởi mô-men do mg→mg→. Giả sử thanh nằm trong một từ trường đều B→B→, emf cảm ứng giữa các đầu của thanh là bao nhiêu khi vận tốc góc của nó là ωω? Đầu nào của thanh có điện thế cao hơn?</p>
+<span id="fs-id1171242122308">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/1bfeca85918ae466c7f961a9f518fb4dcf24e3c7" alt="Hình trình bày một thanh có chiều dài l đặt trong từ trường đều. Thanh được quay ngược chiều kim đồng hồ quanh trục qua O bởi mô-men do mg." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1171242440526"><header><h3>Kiểm tra mức hiểu 13.5</h3></header><section>
+<div>
+<div id="fs-id1171242440529"><header/><section>
+<div id="fs-id1171242563387"><div>
+<p id="fs-id1171242563390">Một thanh dài 10 cm chuyển động với tốc độ 10 m/s vuông góc qua một từ trường 1.5-T. Hiệu điện thế giữa các đầu của thanh là bao nhiêu?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_17e524bd-f433-4fd0-ae98-b39cce095009"><h2 id="page_17e524bd-f433-4fd0-ae98-b39cce095009_titlecreatedbycookbook">13.4 Điện trường cảm ứng</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Nối quan hệ giữa một emf cảm ứng từ định luật Faraday với một điện trường, qua đó cho thấy một từ thông biến thiên tạo ra một điện trường</li>
+<li>Giải tìm điện trường dựa trên một từ thông biến thiên theo thời gian</li>
+</ul></section></div>
+
+<p id="fs-id1171241204243">Việc các emf được cảm ứng trong các mạch hàm ý công đang được thực hiện trên các electron dẫn trong dây. Nguồn của công này có thể là gì? Chúng ta biết đó không phải pin cũng không phải từ trường, vì pin không cần hiện diện trong một mạch nơi dòng điện được cảm ứng, và từ trường không bao giờ thực hiện công trên các điện tích chuyển động. Câu trả lời là nguồn của công là một điện trường E→E→ được cảm ứng trong dây. Công do E→E→ thực hiện khi di chuyển một điện tích đơn vị trọn một vòng quanh mạch là emf cảm ứng ε; tức là,</p>
+
+<div id="fs-id1171241198392"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle><mo>,</mo></mrow></mrow></mstyle></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle><mo>,</mo></mrow></mrow></mstyle></mrow></annotation-xml></semantics></math><div>
+  <span>13.9</span>
+</div>
+</div>
+
+<p id="fs-id1171241057622">trong đó ∮∮ biểu diễn tích phân đường quanh mạch. Định luật Faraday có thể viết theo điện trường cảm ứng là</p>
+
+<div id="fs-id1171241245801"><math><semantics><mrow><mrow><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle><mo>=</mo><mo>−</mo></mrow></mrow></mstyle><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle><mo>=</mo><mo>−</mo></mrow></mrow></mstyle><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.10</span>
+</div>
+</div>
+
+<p id="fs-id1171241151786">Có một sự phân biệt quan trọng giữa điện trường cảm ứng bởi một từ trường biến thiên và điện trường tĩnh điện do một phân bố điện tích cố định tạo ra. Cụ thể, điện trường cảm ứng là không bảo toàn vì nó thực hiện công tổng khi di chuyển một điện tích trên đường kín, trong khi điện trường tĩnh điện là bảo toàn và không thực hiện công tổng trên đường kín. Do đó, điện thế có thể liên hệ với điện trường tĩnh điện, nhưng không với trường cảm ứng. Các phương trình sau biểu diễn sự phân biệt giữa hai loại điện trường:</p>
+
+<div id="fs-id1171241321731"><math><semantics><mrow><mtable><mtr><mtd><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle></mrow></mrow></mstyle></mtd><mtd><mo>≠</mo></mtd><mtd><mn>0</mn><mspace/><mo>(</mo><mtext>induced</mtext><mo>)</mo><mo>;</mo></mtd></mtr><mtr><mtd><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle></mrow></mrow></mstyle></mtd><mtd><mo>=</mo></mtd><mtd><mn>0</mn><mspace/><mo>(</mo><mtext>electrostatic</mtext><mo>)</mo><mo>.</mo></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr><mtd><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle></mrow></mrow></mstyle></mtd><mtd><mo>≠</mo></mtd><mtd><mn>0</mn><mspace/><mo>(</mo><mtext>induced</mtext><mo>)</mo><mo>;</mo></mtd></mtr><mtr><mtd><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle></mrow></mrow></mstyle></mtd><mtd><mo>=</mo></mtd><mtd><mn>0</mn><mspace/><mo>(</mo><mtext>electrostatic</mtext><mo>)</mo><mo>.</mo></mtd></mtr></mtable></annotation-xml></semantics></math><div>
+  <span>13.11</span>
+</div>
+</div>
+
+<p id="fs-id1171241141534">Kết quả của chúng ta có thể tóm tắt bằng cách kết hợp các phương trình này:</p>
+
+<div id="fs-id1171241203698"><header/><section>
+<div id="fs-id1171241323591"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle><mo>=</mo><mtext>−</mtext></mrow></mrow></mstyle><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle><mo>=</mo><mtext>−</mtext></mrow></mrow></mstyle><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.12</span>
+</div>
+</div>
+</section></div>
+
+<div id="fs-id1171241195336"><header><h3>Ví dụ 13.7</h3></header><section>
+<div>
+<p id="fs-id1171241244436"/><h4>Điện trường cảm ứng trong một cuộn dây tròn</h4>
+What is the induced electric field in the circular coil of <a href="13-2-lenzs-law">Example 13.2</a> (and <a href="13-2-lenzs-law">Hình 13.9</a>) at the three times indicated?
+<p id="fs-id1171241091640"/><h4>Chiến lược</h4>
+Using cylindrical symmetry, the electric field integral simplifies into the electric field times the circumference of a circle. Since we already know the induced emf, we can connect these two expressions by Faraday’s law to solve for the induced electric field.
+<p id="fs-id1171241203115"/><h4>Lời giải</h4>
+The induced electric field in the coil is constant in magnitude over the cylindrical surface, similar to how Ampere’s law problems with cylinders are solved. Since <span><math><semantics><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle></mrow><annotation-xml><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle></annotation-xml></semantics></math></span> is tangent to the coil,
+<div id="fs-id1171240984625"><math><semantics><mrow><mrow><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle><mo>=</mo></mrow></mrow></mstyle><mstyle><mrow><mo>∮</mo><mrow><mi>E</mi><mi>d</mi><mi>l</mi></mrow></mrow></mstyle><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>E</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mstyle><mrow><mo>∮</mo><mrow><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>·</mo><mi>d</mi><mstyle><mover><mi>l</mi><mo>→</mo></mover></mstyle><mo>=</mo></mrow></mrow></mstyle><mstyle><mrow><mo>∮</mo><mrow><mi>E</mi><mi>d</mi><mi>l</mi></mrow></mrow></mstyle><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi><mi>E</mi><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171241342749">Khi kết hợp với Phương trình 13.12, điều này cho</p>
+<div id="fs-id1171240951972"><math><semantics><mrow><mrow><mi>E</mi><mo>=</mo><mfrac><mi>ε</mi><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>E</mi><mo>=</mo><mfrac><mi>ε</mi><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171241158935">Chiều của εε là ngược chiều kim đồng hồ, và E→E→ lưu thông cùng chiều quanh cuộn dây. Các giá trị của E là</p>
+<div id="fs-id1171241075648"><math><semantics><mrow><mtable><mtr/><mtr/><mtr><mtd><mi>E</mi><mo>(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mn>6.0</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>2</mn><mi>π</mi><mspace/><mo>(</mo><mn>0.50</mn><mspace/><mtext>m</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>1.9</mn><mspace/><mtext>V/m;</mtext></mtd></mtr><mtr><mtd><mi>E</mi><mo>(</mo><msub><mi>t</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mn>4.7</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>2</mn><mi>π</mi><mspace/><mo>(</mo><mn>0.50</mn><mspace/><mtext>m</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>1.5</mn><mspace/><mtext>V/m;</mtext></mtd></mtr><mtr><mtd><mi>E</mi><mo>(</mo><msub><mi>t</mi><mn>3</mn></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mn>0.040</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>2</mn><mi>π</mi><mspace/><mo>(</mo><mn>0.50</mn><mspace/><mtext>m</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>0.013</mn><mspace/><mtext>V/m</mtext><mtext>.</mtext></mtd></mtr></mtable></mrow><annotation-xml><mtable><mtr/><mtr/><mtr><mtd><mi>E</mi><mo>(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mn>6.0</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>2</mn><mi>π</mi><mspace/><mo>(</mo><mn>0.50</mn><mspace/><mtext>m</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>1.9</mn><mspace/><mtext>V/m;</mtext></mtd></mtr><mtr><mtd><mi>E</mi><mo>(</mo><msub><mi>t</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mn>4.7</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>2</mn><mi>π</mi><mspace/><mo>(</mo><mn>0.50</mn><mspace/><mtext>m</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>1.5</mn><mspace/><mtext>V/m;</mtext></mtd></mtr><mtr><mtd><mi>E</mi><mo>(</mo><msub><mi>t</mi><mn>3</mn></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mn>0.040</mn><mspace/><mtext>V</mtext></mrow><mrow><mn>2</mn><mi>π</mi><mspace/><mo>(</mo><mn>0.50</mn><mspace/><mtext>m</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>0.013</mn><mspace/><mtext>V/m</mtext><mtext>.</mtext></mtd></mtr></mtable></annotation-xml></semantics></math></div>
+<p id="fs-id1171241066391"/><h4>Ý nghĩa</h4>
+When the magnetic flux through a circuit changes, a nonconservative electric field is induced, which drives current through the circuit. But what happens if <span><math><semantics><mrow><mrow><mi>d</mi><mi>B</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>≠</mo><mn>0</mn></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>B</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>≠</mo><mn>0</mn></mrow></annotation-xml></semantics></math></span> in free space where there isn’t a conducting path? The answer is that this case can be treated <em>as if a conducting path were present</em>; that is, nonconservative electric fields are induced wherever <span><math><semantics><mrow><mrow><mi>d</mi><mi>B</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>B</mi><mtext>/</mtext><mi>d</mi><mi>t</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow></annotation-xml></semantics></math></span> whether or not there is a conducting path present.
+<p id="fs-id1171241200342">Các điện trường không bảo toàn này luôn thỏa mãn Phương trình 13.12. Ví dụ, nếu cuộn dây tròn của Hình 13.9 được lấy đi, một điện trường trong không gian tự do tại r=0.50mr=0.50m vẫn hướng ngược chiều kim đồng hồ, và độ lớn của nó vẫn là 1.9 V/m tại t=0t=0, 1.5 V/m tại t=5.0×10−2s,t=5.0×10−2s, v.v. Sự tồn tại của điện trường cảm ứng chắc chắn không bị giới hạn ở dây trong các mạch.</p>
+</div></section></div>
+
+<div id="fs-id1171241016755"><header><h3>Ví dụ 13.8</h3></header><section>
+<div>
+<p id="fs-id1171240990101"/><h4>Điện trường cảm ứng bởi từ trường biến thiên của một ống dây</h4>
+Part (a) of <a href="13-4-induced-electric-fields#CNX_UPhysics_30_04_Solenoid">Hình 13.18</a> shows a long solenoid with radius <em>R</em> and <em>n</em> turns per unit length; its current decreases with time according to <span><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mtext>−</mtext><mi>α</mi><mi>t</mi></mrow></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mtext>−</mtext><mi>α</mi><mi>t</mi></mrow></msup><mo>.</mo></mrow></annotation-xml></semantics></math></span> What is the magnitude of the induced electric field at a point a distance <em>r</em> from the central axis of the solenoid (a) when <span><math><semantics><mrow><mrow><mi>r</mi><mo>&gt;</mo><mi>R</mi></mrow></mrow><annotation-xml><mrow><mi>r</mi><mo>&gt;</mo><mi>R</mi></mrow></annotation-xml></semantics></math></span> and (b) when <span><math><semantics><mrow><mrow><mi>r</mi><mo>&lt;</mo><mi>R</mi></mrow></mrow><annotation-xml><mrow><mi>r</mi><mo>&lt;</mo><mi>R</mi></mrow></annotation-xml></semantics></math></span> [see part (b) of <a href="13-4-induced-electric-fields#CNX_UPhysics_30_04_Solenoid">Hình 13.18</a>]. (c) What is the direction of the induced field at both locations? Assume that the infinite-solenoid approximation is valid throughout the regions of interest.
+<div id="CNX_UPhysics_30_04_Solenoid"><figure>
+<span id="fs-id1171241035326">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f971fb38559197c8bf3922fcd5eec8c5f87ef509" alt="Hình A trình bày hình nhìn bên của ống dây dài với dòng điện chạy qua nó. Hình B trình bày hình cắt ngang của ống dây nhìn từ đầu trái của nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.18 (a) Dòng điện trong một ống dây dài đang giảm theo hàm mũ. (b) Hình cắt ngang của ống dây nhìn từ đầu trái của nó. Mặt cắt trình bày gần giữa ống dây. Một điện trường được cảm ứng cả bên trong lẫn bên ngoài ống dây.</figcaption></figure></div>
+<p id="fs-id1171241094382"/><h4>Chiến lược</h4>
+Using the formula for the magnetic field inside an infinite solenoid and Faraday’s law, we calculate the induced emf. Since we have cylindrical symmetry, the electric field integral reduces to the electric field times the circumference of the integration path. Then we solve for the electric field.
+<p id="fs-id1171241082512"/><h4>Lời giải</h4>
+<ol id="fs-id1171241273247">
+<li>Từ trường bị giới hạn ở bên trong ống dây nơi B=μ0nI=μ0nI0e−αt.B=μ0nI=μ0nI0e−αt. Như vậy, từ thông qua một đường tròn có bán kính r lớn hơn R, bán kính ống dây, là Φm=BA=μ0nI0πR2e−αt.Φm=BA=μ0nI0πR2e−αt. Trường cảm ứng E→E→ tiếp tuyến với đường này, và do đối xứng trụ của hệ, độ lớn của nó không đổi trên đường. Do đó, chúng ta có |∮E→·dl→|=|dΦmdt|,E(2πr)=|ddt(μ0nI0πR2e−αt)|=αμ0nI0πR2e−αt,E=αμ0nI0R22re−αt(r&gt;R).|∮E→·dl→|=|dΦmdt|,E(2πr)=|ddt(μ0nI0πR2e−αt)|=αμ0nI0πR2e−αt,E=αμ0nI0R22re−αt(r&gt;R).</li>
+<li>Đối với một đường có bán kính r bên trong ống dây, Φm=Bπr2,Φm=Bπr2, nên E(2πr)=|ddt(μ0nI0πr2e−αt)|=αμ0nI0πr2e−αt,E(2πr)=|ddt(μ0nI0πr2e−αt)|=αμ0nI0πr2e−αt, và trường cảm ứng là E=αμ0nI0r2e−αt(r&lt;R).E=αμ0nI0r2e−αt(r&lt;R).</li>
+<li>Từ trường chỉ vào trang như trình bày trong phần (b) và đang giảm. Nếu một trong hai đường tròn được chiếm bởi các vòng dẫn, các dòng điện cảm ứng trong chúng sẽ lưu thông như trình bày, phù hợp định luật Lenz. Điện trường cảm ứng cũng phải hướng như vậy.</li>
+</ol>
+<p id="fs-id1171241244155"/><h4>Ý nghĩa</h4>
+In part (b), note that <span><math><semantics><mrow><mrow><mrow><mo>|</mo><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>|</mo></mrow></mrow></mrow><annotation-xml><mrow><mrow><mo>|</mo><mstyle><mover><mi>E</mi><mo>→</mo></mover></mstyle><mo>|</mo></mrow></mrow></annotation-xml></semantics></math></span> increases with <em>r</em> inside and decreases as 1/<em>r</em> outside the solenoid, as shown in <a href="13-4-induced-electric-fields#CNX_UPhysics_30_04_Evsr">Hình 13.19</a>.
+<div id="CNX_UPhysics_30_04_Evsr"><figure>
+<span id="fs-id1171241130904">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/bdf5bba82a04c75813419ef9cd3703d742e4789f" alt="Hình là một đồ thị điện trường E theo khoảng cách r. Điện trường bằng không lúc đầu, tăng tuyến tính đến khi r bằng R, đạt cực đại sắc tại R, và giảm tỉ lệ với 1/r." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.19 Điện trường theo khoảng cách r. Khi r&lt;R,r&lt;R, điện trường tăng tuyến tính, trong khi khi r&gt;R,r&gt;R, điện trường giảm tỉ lệ với 1/r.</figcaption></figure></div>
+</div></section></div>
+
+<div id="fs-id1171241157923"><header><h3>Kiểm tra mức hiểu 13.6</h3></header><section>
+<div>
+<div id="fs-id1171241243710"><header/><section>
+<div id="fs-id1171241248499"><div>
+<p id="fs-id1171241425740">Giả sử cuộn dây của Ví dụ 13.2 là vuông thay vì tròn. Phương trình 13.12 có thể dùng để tính (a) emf cảm ứng và (b) điện trường cảm ứng không?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1171240945988"><header><h3>Kiểm tra mức hiểu 13.7</h3></header><section>
+<div>
+<div id="fs-id1171241331054"><header/><section>
+<div id="fs-id1171241331056"><div>
+<p id="fs-id1171241088370">Độ lớn của điện trường cảm ứng trong Ví dụ 13.8 tại t=0t=0 là bao nhiêu nếu r=6.0cm,r=6.0cm, R=2.0cm,n=2000R=2.0cm,n=2000 vòng trên mét, I0=2.0A,I0=2.0A, và α=200s−1?α=200s−1?</p>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1171241192683"><header><h3>Kiểm tra mức hiểu 13.8</h3></header><section>
+<div>
+<div id="fs-id1171241129179"><header/><section>
+<div id="fs-id1171241129181"><div>
+<p id="fs-id1171241129183">Từ trường trình bày dưới đây bị giới hạn trong vùng trụ trình bày và đang thay đổi theo thời gian. Xác định các đường mà ε=∮E→·dl→≠0.ε=∮E→·dl→≠0.</p>
+<span id="fs-id1171241195887">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/44e84b82450dfb712b689fa71f508bdf04bd0688" alt="Hình trình bày từ trường bị giới hạn trong vùng trụ. Diện tích P1 nằm một phần trong từ trường. Diện tích P2 lớn hơn diện tích của từ trường và hoàn toàn bao gồm nó. Diện tích P3 nằm ngoài từ trường. Diện tích P4 nhỏ hơn diện tích của từ trường và hoàn toàn nằm trong nó." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+<div id="fs-id1171241255355"><header><h3>Kiểm tra mức hiểu 13.9</h3></header><section>
+<div>
+<div id="fs-id1171241255358"><header/><section>
+<div id="fs-id1171241131182"><div>
+<p id="fs-id1171241131184">Một ống dây dài có diện tích mặt cắt 5.0cm25.0cm2 được quấn 25 vòng dây trên centimet. Nó được đặt ở giữa một cuộn dây quấn chặt 10 vòng và bán kính 25 cm, như trình bày dưới đây. (a) Emf cảm ứng trong cuộn dây là bao nhiêu khi dòng điện qua ống dây đang giảm với tốc độ dI/dt=−0.20A/s?dI/dt=−0.20A/s? (b) Điện trường cảm ứng trong cuộn dây là bao nhiêu?</p>
+<span id="fs-id1171241165866">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6c59adcfd94c5765534d713c60457c147ad001d7" alt="Hình trình bày một ống dây dài đặt ở giữa một cuộn dây quấn chặt có bán kính 25 cm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+</div></div>
+
+</section></div>
+</div></section></div>
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_556a6f87-b8b8-4065-b8c6-8630b1a375e4"><h2 id="page_556a6f87-b8b8-4065-b8c6-8630b1a375e4_titlecreatedbycookbook">13.5 Dòng điện xoáy</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích dòng điện xoáy được tạo ra trong kim loại như thế nào</li>
+<li>Mô tả các tình huống dòng điện xoáy có lợi và nơi chúng không hữu ích</li>
+</ul></section></div>
+
+<p id="fs-id1171242253112">Như đã thảo luận hai mục trước, một emf do chuyển động được cảm ứng khi một dây dẫn chuyển động trong từ trường hoặc khi một từ trường chuyển động so với một dây dẫn. Nếu emf do chuyển động có thể gây ra một dòng điện trong dây dẫn, chúng ta gọi dòng điện đó là dòng điện xoáy.</p>
+
+<section id="fs-id1171242410348"><h3>Giảm chấn từ</h3>
+<p id="fs-id1171242520751">Dòng điện xoáy có thể tạo ra lực cản đáng kể, gọi là giảm chấn từ, trên chuyển động liên quan. Hãy xét bộ máy trình bày trong Hình 13.20, dao động một quả nặng con lắc giữa các cực của một nam châm mạnh. (Đây là một trình diễn vật lý được ưa thích khác.) Nếu quả nặng là kim loại, lực cản đáng kể tác dụng lên quả nặng khi nó đi vào và rời trường, nhanh chóng giảm chấn chuyển động. Tuy nhiên, nếu quả nặng là một tấm kim loại có rãnh, như trình bày trong phần (b) của hình, nam châm tạo ra hiệu ứng nhỏ hơn nhiều. Không có hiệu ứng nhận thấy trên một quả nặng làm bằng chất cách điện. Tại sao lực cản xảy ra theo cả hai chiều, và có ứng dụng nào cho lực cản từ không?</p>
+<div id="CNX_UPhysics_30_05_EddyCurr"><figure>
+<span id="fs-id1171242238909">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3ea53491447e83d9581ab94f8cf64de9c2851dbd" alt="Hình A trình bày một quả nặng con lắc kim loại dao động giữa các cực của một nam châm. Dòng điện xoáy được chỉ bằng các mũi tên. Hình B trình bày một quả nặng kim loại có rãnh dao động giữa các cực của một nam châm. Hình C trình bày một quả nặng con lắc không dẫn dao động giữa các cực của một nam châm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.20 Một thiết bị trình diễn vật lý phổ biến để khám phá dòng điện xoáy và giảm chấn từ. (a) Chuyển động của một quả nặng con lắc kim loại đung đưa giữa các cực của một nam châm nhanh chóng bị tắt dần bởi tác động của dòng điện xoáy. (b) Có ít tác động lên chuyển động của một quả nặng kim loại có rãnh, hàm ý dòng điện xoáy trở nên kém hiệu quả hơn. (c) Cũng không có giảm chấn từ trên một quả nặng không dẫn điện, vì dòng điện xoáy cực kỳ nhỏ.</figcaption></figure></div>
+<p id="fs-id1171242612917">Hình 13.21 trình bày điều xảy ra với tấm kim loại khi nó đi vào và rời từ trường. Trong cả hai trường hợp, nó chịu một lực chống lại chuyển động của nó. Khi nó đi vào từ bên trái, từ thông tăng, thiết lập một dòng điện xoáy (định luật Faraday) theo chiều ngược chiều kim đồng hồ (định luật Lenz), như trình bày. Chỉ phía bên phải của vòng dòng điện nằm trong trường, nên một lực không bị chống tác dụng lên nó sang trái (RHR-1). Khi tấm kim loại hoàn toàn bên trong trường, không có dòng điện xoáy nếu trường đều, vì từ thông vẫn không đổi trong vùng này. Nhưng khi tấm rời trường ở bên phải, từ thông giảm, gây ra một dòng điện xoáy theo chiều kim đồng hồ mà, một lần nữa, chịu một lực sang trái, làm chậm chuyển động thêm. Một phân tích tương tự về điều xảy ra khi tấm dao động từ phải sang trái cho thấy chuyển động của nó cũng bị giảm chấn khi đi vào và rời trường.</p>
+<div id="CNX_UPhysics_30_05_ConPlate"><figure>
+<span id="fs-id1171242173128">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9b79a3693c657333de96905f2ba5e38d04097e45" alt="Hình trình bày tấm dẫn dao động giữa các cực của một nam châm và đi qua từ trường đều. Dòng điện xoáy ngược chiều kim đồng hồ được tạo ra khi tấm đi vào trường. Dòng điện thuận chiều kim đồng hồ được tạo ra khi tấm rời trường." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.21 Một cái nhìn chi tiết hơn về tấm dẫn điện đi qua giữa các cực của một nam châm. Khi nó đi vào và rời khỏi trường, sự thay đổi từ thông tạo ra một dòng điện xoáy. Lực từ trên vòng dòng điện chống lại chuyển động. Không có dòng điện và không có lực cản từ khi tấm hoàn toàn bên trong trường đều.</figcaption></figure></div>
+<p id="fs-id1171242609445">Khi một tấm kim loại có rãnh đi vào trường (Hình 13.22), một emf được cảm ứng bởi sự thay đổi từ thông, nhưng nó kém hiệu quả hơn vì các rãnh giới hạn kích thước của các vòng dòng điện. Hơn nữa, các vòng kề nhau có dòng điện theo chiều ngược nhau, và tác dụng của chúng triệt tiêu. Khi một vật liệu cách điện được dùng, dòng điện xoáy cực kỳ nhỏ, nên giảm chấn từ trên chất cách điện là không đáng kể. Nếu muốn tránh dòng điện xoáy trong dây dẫn, chúng phải có rãnh hoặc được cấu tạo từ các lớp mỏng vật liệu dẫn ngăn cách bằng các tấm cách điện.</p>
+<div id="CNX_UPhysics_30_05_SlotPlate"><figure>
+<span id="fs-id1171242423534">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/830199c78149f74e9404902d31c6d461b876da32" alt="Hình trình bày một tấm kim loại có rãnh đi vào một từ trường. Các dòng điện xoáy nhỏ quay theo chiều ngược nhau được tạo ra khi tấm đi vào trường." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.22 Dòng điện xoáy cảm ứng trong một tấm kim loại có rãnh đi vào từ trường tạo thành các vòng nhỏ, và các lực trên chúng có xu hướng triệt tiêu, qua đó làm lực cản từ gần như bằng không.</figcaption></figure></div>
+</section>
+
+<section id="fs-id1171239845834"><h3>Ứng dụng của giảm chấn từ</h3>
+<p id="fs-id1171242380462">Một ứng dụng của giảm chấn từ được thấy trong các cân phòng thí nghiệm nhạy. Để có độ nhạy và độ chính xác tối đa, cân phải càng không ma sát càng tốt. Nhưng nếu nó không ma sát, nó sẽ dao động trong thời gian rất dài. Giảm chấn từ là một giải pháp đơn giản và lý tưởng. Với giảm chấn từ, lực cản tỉ lệ với tốc độ và trở thành không tại vận tốc không. Như vậy, các dao động nhanh chóng bị giảm chấn, sau đó lực giảm chấn biến mất, cho phép cân rất nhạy (Hình 13.23). Trong hầu hết các cân, giảm chấn từ được thực hiện bằng một đĩa dẫn quay trong một trường cố định.</p>
+<div id="CNX_UPhysics_30_05_Damping"><figure>
+<span id="fs-id1171242182787">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2a7d15ba720716bdca0000bd3a2edbcddb1deee6" alt="Hình trình bày các cân phòng thí nghiệm nhạy. Giảm chấn từ đạt được bằng một đĩa dẫn, còn gọi là cánh giảm chấn, đưa vào nam châm." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.23 Giảm chấn từ của cân nhạy này làm chậm các dao động của nó. Vì định luật cảm ứng Faraday cho tác động lớn nhất đối với sự thay đổi nhanh nhất, giảm chấn lớn nhất đối với dao động lớn và đi tới không khi chuyển động dừng lại.</figcaption></figure></div>
+<p id="fs-id1171242550716">Vì dòng điện xoáy và giảm chấn từ chỉ xảy ra trong dây dẫn, các trung tâm tái chế có thể dùng nam châm để tách kim loại khỏi các vật liệu khác. Rác được đổ theo mẻ xuống một dốc, bên dưới là một nam châm mạnh. Các dây dẫn trong rác bị chậm lại bởi giảm chấn từ trong khi các phi kim trong rác di chuyển tiếp, tách khỏi kim loại (Hình 13.24). Điều này hoạt động cho mọi kim loại, không chỉ kim loại sắt từ. Một nam châm có thể tách riêng các vật liệu sắt từ bằng cách tác dụng lên rác đứng yên.</p>
+<div id="CNX_UPhysics_30_05_MagDrag"><figure>
+<span id="fs-id1171242091114">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b60c7061ed68751d574c92df1090b2775ad27a11" alt="Hình minh họa việc dùng lực cản từ để tách kim loại khỏi rác khác. Một nam châm mạnh được lắp bên dưới đường đi của rác từ xe tải tách các vật liệu." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.24 Kim loại có thể được tách khỏi rác khác bằng lực cản từ. Dòng điện xoáy và lực cản từ được tạo ra trong kim loại gửi xuống dốc này bởi nam châm mạnh bên dưới nó. Phi kim loại tiếp tục di chuyển.</figcaption></figure></div>
+<p id="fs-id1171242429329">Các ứng dụng chính khác của dòng điện xoáy xuất hiện trong máy dò kim loại và hệ thống phanh trong tàu hỏa và tàu lượn siêu tốc. Máy dò kim loại cầm tay (Hình 13.25) gồm một cuộn sơ cấp mang dòng điện xoay chiều và một cuộn thứ cấp trong đó một dòng điện được cảm ứng. Một dòng điện xoáy được cảm ứng trong một mảnh kim loại gần máy dò, gây ra sự thay đổi dòng điện cảm ứng bên trong cuộn thứ cấp. Điều này có thể kích hoạt một loại tín hiệu nào đó, chẳng hạn một tiếng ồn chói tai.</p>
+<div id="CNX_UPhysics_30_05_Soldier"><figure>
+<span id="fs-id1171242505875">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/96bd14583f3a319bf8fc9e0bcc0664bc404ea6c0" alt="Ảnh trình bày một người lính với máy dò kim loại trong một tay." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.25 Một người lính ở Iraq dùng máy dò kim loại để tìm chất nổ và vũ khí. (ghi công: Lục quân Hoa Kỳ)</figcaption></figure></div>
+<p id="fs-id1171242061630">Phanh dùng dòng điện xoáy an toàn hơn vì các yếu tố như mưa không ảnh hưởng việc phanh và phanh êm hơn. Tuy nhiên, dòng điện xoáy không thể đưa chuyển động đến dừng hoàn toàn, vì lực phanh tạo ra giảm khi tốc độ giảm. Như vậy, tốc độ có thể giảm từ chẳng hạn 20 m/s xuống 5 m/s, nhưng một dạng phanh khác cần thiết để dừng xe hoàn toàn. Nói chung, các nam châm đất hiếm mạnh như nam châm neodymium được dùng trong tàu lượn siêu tốc. Hình 13.26 trình bày các hàng nam châm trong một ứng dụng như vậy. Xe có các cánh kim loại (thường chứa đồng) đi qua từ trường, làm chậm xe theo cách rất giống quả nặng con lắc trình bày trong Hình 13.20.</p>
+<div id="CNX_UPhysics_30_05_EarthMag"><figure>
+<span id="fs-id1171242576087">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/9c3148070858d733cef901fe70b220dc2cf28ebd" alt="Ảnh trình bày các hàng nam châm đất hiếm lắp dọc đường của tàu lượn siêu tốc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.26 Các hàng nam châm đất hiếm (nhô ra theo chiều ngang) được dùng cho phanh từ trong tàu lượn siêu tốc. (ghi công: Stefan Scheer)</figcaption></figure></div>
+<p id="fs-id1171242323866">Bếp từ có các nam châm điện dưới bề mặt của chúng. Từ trường được biến thiên nhanh, tạo ra dòng điện xoáy trong đáy nồi, khiến nồi và chất chứa trong nó tăng nhiệt độ. Bếp từ có hiệu suất cao và thời gian đáp ứng tốt khi đáy nồi là một dây dẫn, chẳng hạn sắt hoặc thép.</p>
+</section>
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_88de98b6-87e3-4a8c-bd76-02ab23defc45"><h2 id="page_88de98b6-87e3-4a8c-bd76-02ab23defc45_titlecreatedbycookbook">13.6 Máy phát điện và suất điện động ngược</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+<ul id="list-00001">
+<li>Giải thích một máy phát điện hoạt động như thế nào</li>
+<li>Xác định emf cảm ứng trong một vòng tại bất kỳ khoảng thời gian nào, quay với tốc độ không đổi trong một từ trường</li>
+<li>Cho thấy các cuộn dây quay có một emf cảm ứng; trong động cơ điều này được gọi là suất điện động ngược vì nó chống lại emf đầu vào động cơ</li>
+</ul></section></div>
+
+<p id="fs-id1171241425977">Nhiều hiện tượng và thiết bị quan trọng có thể được hiểu bằng định luật Faraday. Trong mục này, chúng ta xét hai trong số đó.</p>
+
+<section id="fs-id1171241165275"><h3>Máy phát điện</h3>
+<p id="fs-id1171241327645">Máy phát điện cảm ứng một emf bằng cách quay một cuộn dây trong một từ trường, như đã thảo luận ngắn gọn trong Suất điện động do chuyển động. Nay chúng ta khám phá máy phát điện chi tiết hơn. Hãy xét ví dụ sau.</p><div id="fs-id1171241240350"><header><h3>Ví dụ 13.9</h3></header><section>
+<div>
+<p id="fs-id1171241197036"/><h4>Tính suất điện động cảm ứng trong cuộn dây máy phát điện</h4>
+The generator coil shown in <a href="13-6-electric-generators-and-back-emf#CNX_UPhysics_30_06_GenCoil">Hình 13.27</a> is rotated through one-fourth of a revolution (from <span><math><semantics><mrow><mrow><mi>θ</mi><mo>=</mo><mn>0</mn><mtext>°</mtext></mrow></mrow><annotation-xml><mrow><mi>θ</mi><mo>=</mo><mn>0</mn><mtext>°</mtext></mrow></annotation-xml></semantics></math></span> to<span><math><semantics><mrow><mrow><mi>θ</mi><mo>=</mo><mn>90</mn><mtext>°</mtext><mo>)</mo></mrow></mrow><annotation-xml><mrow><mi>θ</mi><mo>=</mo><mn>90</mn><mtext>°</mtext><mo>)</mo></mrow></annotation-xml></semantics></math></span> in 15.0 ms. The 200-turn circular coil has a 5.00-cm radius and is in a uniform 0.80-T magnetic field. What is the emf induced?
+<div id="CNX_UPhysics_30_06_GenCoil"><figure>
+<span id="fs-id1171241130240">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/60bea38a1162d1f251355efd7380f4e9c899fbf2" alt="Hình trình bày một cuộn dây máy phát được quay bằng phương tiện cơ học qua một phần tư vòng quay." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.27 Khi cuộn dây máy phát này được quay qua một phần tư vòng quay, từ thông ΦmΦm thay đổi từ cực đại của nó xuống không, cảm ứng một emf.</figcaption></figure></div>
+<p id="fs-id1171241142290"/><h4>Chiến lược</h4>
+Faraday’s law of induction is used to find the emf induced:
+<div id="fs-id1171241235508"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mtext>−</mtext><mi>N</mi><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mtext>−</mtext><mi>N</mi><mfrac><mrow><mi>d</mi><msub><mtext>Φ</mtext><mtext>m</mtext></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171241284278">Chúng ta nhận ra tình huống này giống tình huống trong Ví dụ 13.6. Theo sơ đồ, hình chiếu của vectơ pháp tuyến bề mặt n^n^ lên từ trường ban đầu là cosθ,cosθ, và điều này được đưa vào bởi định nghĩa tích vô hướng. Độ lớn của từ trường và diện tích của vòng cố định theo thời gian, điều này làm phép tích phân đơn giản nhanh chóng. Emf cảm ứng được viết ra dùng định luật Faraday:</p>
+<div id="fs-id1171241059063"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mspace/><mtext>sin</mtext><mspace/><mi>θ</mi><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mspace/><mtext>sin</mtext><mspace/><mi>θ</mi><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171241246354"/><h4>Lời giải</h4>
+We are given that <span><math><semantics><mrow><mrow><mi>N</mi><mo>=</mo><mn>200</mn><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>N</mi><mo>=</mo><mn>200</mn><mo>,</mo></mrow></annotation-xml></semantics></math></span> <span><math><semantics><mrow><mrow><mi>B</mi><mo>=</mo><mn>0.80</mn><mspace/><mtext>T</mtext><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>B</mi><mo>=</mo><mn>0.80</mn><mspace/><mtext>T</mtext><mo>,</mo></mrow></annotation-xml></semantics></math></span> <span><math><semantics><mrow><mrow><mi>θ</mi><mo>=</mo><mn>90</mn><mtext>°</mtext></mrow></mrow><annotation-xml><mrow><mi>θ</mi><mo>=</mo><mn>90</mn><mtext>°</mtext></mrow></annotation-xml></semantics></math></span>, <span><math><semantics><mrow><mrow><mi>d</mi><mi>θ</mi><mo>=</mo><mn>90</mn><mtext>°</mtext><mo>=</mo><mrow><mi>π</mi><mtext>/</mtext><mn>2</mn></mrow></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>θ</mi><mo>=</mo><mn>90</mn><mtext>°</mtext><mo>=</mo><mrow><mi>π</mi><mtext>/</mtext><mn>2</mn></mrow></mrow></annotation-xml></semantics></math></span>, and <span><math><semantics><mrow><mrow><mi>d</mi><mi>t</mi><mo>=</mo><mn>15.0</mn><mspace/><mtext>ms</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>d</mi><mi>t</mi><mo>=</mo><mn>15.0</mn><mspace/><mtext>ms</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></span> The area of the loop is
+<div id="fs-id1171241109968"><math><semantics><mrow><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mrow><mo>(</mo><mrow><mn>3.14</mn></mrow><mo>)</mo></mrow><msup><mrow><mrow><mo>(</mo><mrow><mn>0.0500</mn><mspace/><mtext>m</mtext></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>=</mo><mn>7.85</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mtext>−</mtext><mn>3</mn></mrow></msup><mspace/><msup><mtext>m</mtext><mn>2</mn></msup><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mrow><mo>(</mo><mrow><mn>3.14</mn></mrow><mo>)</mo></mrow><msup><mrow><mrow><mo>(</mo><mrow><mn>0.0500</mn><mspace/><mtext>m</mtext></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>=</mo><mn>7.85</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mtext>−</mtext><mn>3</mn></mrow></msup><mspace/><msup><mtext>m</mtext><mn>2</mn></msup><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171241133797">Thay giá trị này cho</p>
+<div id="fs-id1171241132703"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mo>(</mo><mn>200</mn><mo>)</mo><mo>(</mo><mn>0.80</mn><mspace/><mtext>T</mtext><mo>)</mo><mo>(</mo><mn>7.85</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><msup><mrow><mspace/><mtext>m</mtext></mrow><mn>2</mn></msup><mo>)</mo><mtext>sin</mtext><mspace/><mo>(</mo><mn>90</mn><mtext>°</mtext><mo>)</mo><mspace/><mfrac><mrow><mi>π</mi><mtext>/</mtext><mn>2</mn></mrow><mrow><mn>15.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mspace/><mtext>s</mtext></mrow></mfrac><mo>=</mo><mn>131</mn><mspace/><mtext>V</mtext><mtext>.</mtext></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mo>(</mo><mn>200</mn><mo>)</mo><mo>(</mo><mn>0.80</mn><mspace/><mtext>T</mtext><mo>)</mo><mo>(</mo><mn>7.85</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><msup><mrow><mspace/><mtext>m</mtext></mrow><mn>2</mn></msup><mo>)</mo><mtext>sin</mtext><mspace/><mo>(</mo><mn>90</mn><mtext>°</mtext><mo>)</mo><mspace/><mfrac><mrow><mi>π</mi><mtext>/</mtext><mn>2</mn></mrow><mrow><mn>15.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mrow><mn>−3</mn></mrow></msup><mspace/><mtext>s</mtext></mrow></mfrac><mo>=</mo><mn>131</mn><mspace/><mtext>V</mtext><mtext>.</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171241135497"/><h4>Ý nghĩa</h4>
+This is a practical average value, similar to the 120 V used in household power.
+</div></section></div>
+<p id="fs-id1171241000803">Emf tính trong Ví dụ 13.9 là trung bình trên một phần tư vòng quay. Emf tại bất kỳ thời điểm cho trước nào là bao nhiêu? Nó biến thiên theo góc giữa từ trường và một đường vuông góc với cuộn dây. Chúng ta có thể thu được một biểu thức cho emf như hàm của thời gian bằng cách xét emf do chuyển động trên một cuộn dây chữ nhật quay có chiều rộng w và chiều cao l trong một từ trường đều, như minh họa trong Hình 13.28.</p>
+<div id="CNX_UPhysics_30_06_UniMagFi"><figure>
+<span id="fs-id1171241151747">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cef9c0539df5189ca3cadaa624ab29675ab9a9ec" alt="Hình trình bày một cuộn dây chữ nhật đơn được quay với vận tốc góc không đổi trong một từ trường đều." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.28 Một máy phát điện với một cuộn dây chữ nhật đơn quay với vận tốc góc không đổi trong một từ trường đều tạo ra một suất điện động biến thiên hình sin theo thời gian. Lưu ý máy phát điện giống một động cơ, ngoại trừ trục được quay để tạo ra dòng điện thay vì ngược lại.</figcaption></figure></div>
+<p id="fs-id1171241336058">Các điện tích trong dây của vòng chịu lực từ, vì chúng chuyển động trong một từ trường. Các điện tích trong dây thẳng đứng chịu các lực song song với dây, gây ra dòng điện. Nhưng những điện tích trong các đoạn trên và dưới cảm thấy một lực vuông góc với dây, điều này không gây ra dòng điện. Như vậy chúng ta có thể tìm emf cảm ứng bằng cách chỉ xét các dây bên. Emf do chuyển động cho là ε=Blvε=Blv, trong đó vận tốc v vuông góc với từ trường B. Ở đây vận tốc ở một góc θθ với B, sao cho thành phần của nó vuông góc với B là v sin θθ (xem Hình 13.28). Như vậy, trong trường hợp này, emf cảm ứng trên mỗi phía là ε=Blvsinθε=Blvsinθ, và chúng cùng chiều. Tổng emf quanh vòng khi đó là</p>
+<div id="fs-id1171241116926"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mn>2</mn><mi>B</mi><mi>l</mi><mi>v</mi><mspace/><mtext>sin</mtext><mspace/><mi>θ</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mn>2</mn><mi>B</mi><mi>l</mi><mi>v</mi><mspace/><mtext>sin</mtext><mspace/><mi>θ</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.13</span>
+</div>
+</div>
+<p id="fs-id1171241201790">Biểu thức này hợp lệ, nhưng nó không cho emf như hàm của thời gian. Để tìm sự phụ thuộc thời gian của emf, chúng ta giả sử cuộn dây quay với vận tốc góc không đổi ωω. Góc θθ liên hệ với vận tốc góc bởi θ=ωt,θ=ωt, sao cho</p>
+<div id="fs-id1171241189082"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mn>2</mn><mi>B</mi><mi>l</mi><mi>v</mi><mspace/><mtext>sin</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mn>2</mn><mi>B</mi><mi>l</mi><mi>v</mi><mspace/><mtext>sin</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.14</span>
+</div>
+</div>
+<p id="fs-id1171241167286">Nay, vận tốc tuyến tính v liên hệ với vận tốc góc ωω bởi v=rω.v=rω. Ở đây, r=w/2,r=w/2, sao cho v=(w/2)ω,v=(w/2)ω, và</p>
+<div id="fs-id1171241149519"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mn>2</mn><mi>B</mi><mi>l</mi><mfrac><mi>w</mi><mn>2</mn></mfrac><mi>ω</mi><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><mo>(</mo><mi>l</mi><mi>w</mi><mo>)</mo><mi>B</mi><mi>ω</mi><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mn>2</mn><mi>B</mi><mi>l</mi><mfrac><mi>w</mi><mn>2</mn></mfrac><mi>ω</mi><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>=</mo><mo>(</mo><mi>l</mi><mi>w</mi><mo>)</mo><mi>B</mi><mi>ω</mi><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.15</span>
+</div>
+</div>
+<p id="fs-id1171241066334">Lưu ý diện tích của vòng là A=lw,A=lw, và cho phép N vòng, chúng ta tìm thấy</p>
+<div id="fs-id1171241079198"><header/><section>
+<div id="fs-id1171241052401"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mi>ω</mi><mspace/><mtext>sin</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><mi>N</mi><mi>B</mi><mi>A</mi><mi>ω</mi><mspace/><mtext>sin</mtext><mo>(</mo><mi>ω</mi><mi>t</mi><mo>)</mo><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.16</span>
+</div>
+</div>
+</section></div>
+<p id="fs-id1171241098721">Đây là emf cảm ứng trong một cuộn dây máy phát N vòng và diện tích A quay với vận tốc góc không đổi ωω trong một từ trường đều B. Điều này cũng có thể biểu diễn là</p>
+<div id="fs-id1171241087755"><math><semantics><mrow><mrow><mi>ε</mi><mo>=</mo><msub><mi>ε</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>,</mo></mrow></mrow><annotation-xml><mrow><mi>ε</mi><mo>=</mo><msub><mi>ε</mi><mn>0</mn></msub><mspace/><mtext>sin</mtext><mspace/><mi>ω</mi><mi>t</mi><mo>,</mo></mrow></annotation-xml></semantics></math><div>
+  <span>13.17</span>
+</div>
+</div>
+<p id="fs-id1171241058008">trong đó</p>
+<div id="fs-id1171241165114"><math><semantics><mrow><mrow><msub><mi>ε</mi><mn>0</mn></msub><mo>=</mo><mi>N</mi><mi>A</mi><mi>B</mi><mi>ω</mi></mrow></mrow><annotation-xml><mrow><msub><mi>ε</mi><mn>0</mn></msub><mo>=</mo><mi>N</mi><mi>A</mi><mi>B</mi><mi>ω</mi></mrow></annotation-xml></semantics></math><div>
+  <span>13.18</span>
+</div>
+</div>
+<p id="fs-id1171241129702">là emf đỉnh, vì giá trị cực đại của sin(wt)=1sin(wt)=1. Lưu ý tần số của dao động là f=ω/2πf=ω/2π và chu kỳ là T=1/f=2π/ω.T=1/f=2π/ω. Hình 13.29 trình bày một đồ thị emf như hàm của thời gian, và nay có vẻ hợp lý rằng điện áp xoay chiều là hình sin.</p>
+<div id="CNX_UPhysics_30_06_EmfTime"><figure>
+<span id="fs-id1171241257445">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/dbe11ec8fa489cc57e544ca14862207cdba4ecb0" alt="Hình trình bày một cuộn dây chữ nhật đơn được quay với vận tốc góc không đổi giữa các cực ngược nhau của nam châm. Dòng điện tạo ra thắp sáng bóng đèn. Đồ thị trình bày emf vẽ như hàm của thời gian. Emf có dạng hình sin với chu kỳ T." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.29 Emf của một máy phát được gửi tới một bóng đèn bằng hệ vòng và chổi than trình bày. Đồ thị cho emf của máy phát như hàm của thời gian, trong đó ε0ε0 là emf đỉnh. Chu kỳ là T=1/f=2π/ω,T=1/f=2π/ω, trong đó f là tần số.</figcaption></figure></div>
+<p id="fs-id1171241199202">Việc emf đỉnh là ε0=NBAωε0=NBAω có ý nghĩa tốt. Số cuộn dây càng nhiều, diện tích của chúng càng lớn, và trường càng mạnh, điện áp đầu ra càng lớn. Thật thú vị là máy phát quay càng nhanh (ωω càng lớn), emf càng lớn. Điều này nhận thấy trên máy phát xe đạp — ít nhất các loại rẻ hơn.</p>
+<p id="fs-id1171241111872">Hình 13.30 cho thấy một sơ đồ mà máy phát điện có thể được chế tạo để tạo ra dòng một chiều xung. Các bố trí phức tạp hơn của nhiều cuộn dây và vòng tách có thể tạo ra dòng một chiều êm hơn, mặc dù phương tiện điện tử thay vì cơ học thường được dùng để tạo dòng một chiều không gợn.</p>
+<div id="CNX_UPhysics_30_06_SplitRing"><figure>
+<span id="fs-id1171241141584">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b5541161f0d8466711595dfd4af9915ded7f64e2" alt="Hình trình bày một cuộn dây chữ nhật đơn được quay với vận tốc góc không đổi giữa các cực ngược nhau của nam châm. Dòng điện tạo ra thắp sáng bóng đèn. Đồ thị trình bày đầu ra emf một chiều xung." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.30 Các vòng tách, gọi là cổ góp, tạo ra đầu ra suất điện động một chiều xung trong cấu hình này.</figcaption></figure></div>
+<p id="fs-id1171241332155">Trong đời thực, máy phát điện trông rất khác các hình trong mục này, nhưng các nguyên lý như nhau. Nguồn năng lượng cơ học quay cuộn dây có thể là nước rơi (thủy điện), hơi nước tạo ra bởi đốt nhiên liệu hóa thạch, hoặc động năng của gió. Hình 13.31 trình bày hình cắt của một tua-bin hơi; hơi nước di chuyển qua các cánh nối với trục, trục này quay cuộn dây bên trong máy phát. Việc tạo năng lượng điện từ năng lượng cơ học là nguyên lý cơ bản của mọi điện năng được gửi qua lưới điện của chúng ta tới nhà.</p>
+<div id="CNX_UPhysics_30_06_Turbine"><figure>
+<span id="fs-id1171241237446">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ec48ba5c4f8e235b7f4fed1bf0c706f242ec3127" alt="Ảnh trình bày một máy phát tua-bin hơi." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.31 Tua-bin hơi/máy phát. Hơi nước tạo ra bởi đốt than tác động các cánh tua-bin, quay trục, trục này nối với máy phát.</figcaption></figure></div>
+<p id="fs-id1171241098592">Máy phát minh họa trong mục này trông rất giống các động cơ minh họa trước đây. Điều này không phải ngẫu nhiên. Thực ra, một động cơ trở thành máy phát khi trục của nó quay. Một số ô tô đời đầu dùng động cơ khởi động của chúng làm máy phát. Trong mục tiếp theo, chúng ta khám phá thêm hoạt động của một động cơ như một máy phát.</p>
+</section>
+
+<section id="fs-id1171241156817"><h3>Suất điện động ngược</h3>
+<p id="fs-id1171241206056">Máy phát chuyển năng lượng cơ học thành năng lượng điện, trong khi động cơ chuyển năng lượng điện thành năng lượng cơ học. Như vậy, không ngạc nhiên rằng động cơ và máy phát có cùng cấu tạo chung. Một động cơ hoạt động bằng cách gửi một dòng điện qua một vòng dây đặt trong một từ trường. Kết quả là, từ trường tác dụng mô-men xoắn lên vòng. Điều này quay một trục, qua đó trích công cơ học ra khỏi dòng điện gửi vào ban đầu. (Hãy tham khảo Lực và mô-men xoắn trên một vòng dòng điện để thảo luận về động cơ sẽ giúp bạn hiểu thêm về chúng trước khi tiếp tục.)</p>
+<p id="fs-id1171241095131">Khi cuộn dây của một động cơ được quay, từ thông thay đổi qua cuộn dây, và một emf (phù hợp định luật Faraday) được cảm ứng. Như vậy động cơ hoạt động như một máy phát mỗi khi cuộn dây của nó quay. Điều này xảy ra dù trục được quay bởi một đầu vào bên ngoài, như truyền động đai, hay bởi chính hoạt động của động cơ. Tức là, khi một động cơ đang thực hiện công và trục của nó đang quay, một emf được tạo ra. Định luật Lenz cho chúng ta biết emf chống lại bất kỳ thay đổi nào, sao cho emf đầu vào cấp điện cho động cơ bị chống lại bởi emf tự tạo của động cơ, gọi là suất điện động ngược của động cơ (Hình 13.32).</p>
+<div id="CNX_UPhysics_30_06_BackEmf"><figure>
+<span id="fs-id1171241246610">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/6a11f015b2d1809d3d90c58740866b9a4628587a" alt="Sơ đồ trình bày cuộn dây của một động cơ một chiều. Nó gồm emf điều khiển, suất điện động ngược, điện trở, và một công tắc." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.32 Cuộn dây của một động cơ một chiều được biểu diễn như một điện trở trong sơ đồ này. Suất điện động ngược được biểu diễn như một emf biến thiên chống lại emf điều khiển động cơ. Suất điện động ngược bằng không khi động cơ không quay và tăng tỉ lệ với vận tốc góc của động cơ.</figcaption></figure></div>
+<p id="fs-id1171241162368">Đầu ra máy phát của một động cơ là hiệu giữa điện áp cấp và suất điện động ngược. Suất điện động ngược bằng không khi động cơ lần đầu được bật, nghĩa là cuộn dây nhận toàn bộ điện áp điều khiển và động cơ hút dòng điện cực đại khi nó bật nhưng không quay. Khi động cơ quay nhanh hơn, suất điện động ngược tăng, luôn chống lại emf điều khiển, và làm giảm cả điện áp qua cuộn dây lẫn lượng dòng điện nó hút. Hiệu ứng này nhận thấy trong nhiều tình huống thông thường. Khi một máy hút bụi, tủ lạnh hoặc máy giặt lần đầu được bật, đèn trong cùng mạch mờ đi trong chốc lát do sụt áp IR tạo ra trong các đường cấp bởi dòng điện lớn động cơ hút.</p>
+<p id="fs-id1171241156346">Khi một động cơ lần đầu bật, nó hút nhiều dòng điện hơn khi nó chạy ở tốc độ vận hành bình thường. Khi một tải cơ học được đặt lên động cơ, như một xe lăn điện đi lên đồi, động cơ chậm lại, suất điện động ngược giảm, nhiều dòng điện hơn chạy, và nhiều công hơn có thể thực hiện. Nếu động cơ chạy ở tốc độ quá thấp, dòng điện lớn hơn có thể làm nó quá nóng (qua công suất điện trở trong cuộn dây, P=I2R),P=I2R), có lẽ thậm chí cháy nó. Mặt khác, nếu không có tải cơ học trên động cơ, nó tăng vận tốc góc ωω của nó cho đến khi suất điện động ngược gần bằng emf điều khiển. Khi đó động cơ chỉ dùng đủ năng lượng để vượt qua ma sát.</p>
+<p id="fs-id1171241142624">Dòng điện xoáy trong lõi sắt của động cơ có thể gây ra tổn thất năng lượng gây phiền. Những tổn thất này thường được giảm thiểu bằng cách cấu tạo lõi từ các tấm sắt mỏng, cách điện. Tính chất từ của lõi hầu như không bị ảnh hưởng bởi việc xếp lớp tấm cách điện, trong khi đốt nóng điện trở giảm đáng kể. Ví dụ, hãy xét các cuộn dây động cơ biểu diễn trong Hình 13.32. Các cuộn dây có điện trở tương đương 0.400Ω0.400Ω và được điều khiển bởi một emf 48.0 V. Ngay sau khi được bật, chúng hút một dòng điện</p>
+<div id="fs-id1171241429573"><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mi>V</mi><mtext>/</mtext><mi>R</mi><mo>=</mo><mrow><mo>(</mo><mrow><mn>48.0</mn><mspace/><mtext>V</mtext></mrow><mo>)</mo></mrow><mtext>/</mtext><mrow><mo>(</mo><mrow><mn>0.400</mn><mspace/><mtext>Ω</mtext></mrow><mo>)</mo></mrow><mo>=</mo><mn>120</mn><mspace/><mtext>A</mtext></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mi>V</mi><mtext>/</mtext><mi>R</mi><mo>=</mo><mrow><mo>(</mo><mrow><mn>48.0</mn><mspace/><mtext>V</mtext></mrow><mo>)</mo></mrow><mtext>/</mtext><mrow><mo>(</mo><mrow><mn>0.400</mn><mspace/><mtext>Ω</mtext></mrow><mo>)</mo></mrow><mo>=</mo><mn>120</mn><mspace/><mtext>A</mtext></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171240994187">và như vậy tiêu tán P=I2R=5.76kWP=I2R=5.76kW năng lượng dưới dạng truyền nhiệt. Dưới điều kiện vận hành bình thường cho động cơ này, giả sử suất điện động ngược là 40.0 V. Khi đó ở tốc độ vận hành, tổng điện áp qua các cuộn dây là 8.0 V (48.0 V trừ suất điện động ngược 40.0 V), và dòng điện hút là</p>
+<div id="fs-id1171241092018"><math><semantics><mrow><mrow><mi>I</mi><mo>=</mo><mi>V</mi><mtext>/</mtext><mi>R</mi><mo>=</mo><mrow><mo>(</mo><mrow><mn>8.0</mn><mspace/><mtext>V</mtext></mrow><mo>)</mo></mrow><mtext>/</mtext><mrow><mo>(</mo><mrow><mn>0.400</mn><mspace/><mtext>Ω</mtext></mrow><mo>)</mo></mrow><mo>=</mo><mn>20</mn><mspace/><mtext>A</mtext><mspace/><mo>.</mo></mrow></mrow><annotation-xml><mrow><mi>I</mi><mo>=</mo><mi>V</mi><mtext>/</mtext><mi>R</mi><mo>=</mo><mrow><mo>(</mo><mrow><mn>8.0</mn><mspace/><mtext>V</mtext></mrow><mo>)</mo></mrow><mtext>/</mtext><mrow><mo>(</mo><mrow><mn>0.400</mn><mspace/><mtext>Ω</mtext></mrow><mo>)</mo></mrow><mo>=</mo><mn>20</mn><mspace/><mtext>A</mtext><mspace/><mo>.</mo></mrow></annotation-xml></semantics></math></div>
+<p id="fs-id1171241027949">Như vậy dưới tải bình thường, công suất tiêu tán là P=IV=(20A)(8.0V)=160W.P=IV=(20A)(8.0V)=160W. Điều này không gây vấn đề cho động cơ này, trong khi 5.76 kW trước đó sẽ làm cháy các cuộn dây nếu duy trì.</p>
+<div id="fs-id1171240980740"><header><h3>Ví dụ 13.10</h3></header><section>
+<div>
+<p id="fs-id1171241167071"/><h4>Một động cơ quấn nối tiếp đang vận hành</h4>
+The total resistance <span><math><semantics><mrow><mrow><mrow><mo>(</mo><mrow><msub><mi>R</mi><mi>f</mi></msub><mo>+</mo><msub><mi>R</mi><mi>a</mi></msub></mrow><mo>)</mo></mrow></mrow></mrow><annotation-xml><mrow><mrow><mo>(</mo><mrow><msub><mi>R</mi><mi>f</mi></msub><mo>+</mo><msub><mi>R</mi><mi>a</mi></msub></mrow><mo>)</mo></mrow></mrow></annotation-xml></semantics></math></span> of a series-wound dc motor is <span><math><semantics><mrow><mrow><mn>2.0</mn><mspace/><mtext>Ω</mtext></mrow></mrow><annotation-xml><mrow><mn>2.0</mn><mspace/><mtext>Ω</mtext></mrow></annotation-xml></semantics></math></span> (<a href="13-6-electric-generators-and-back-emf#CNX_UPhysics_30_06_SerMot">Hình 13.33</a>). When connected to a 120-V source (<span><math><semantics><mrow><mrow><msub><mi>ε</mi><mi>S</mi></msub></mrow></mrow><annotation-xml><mrow><msub><mi>ε</mi><mi>S</mi></msub></mrow></annotation-xml></semantics></math></span>), the motor draws 10 A while running at constant angular velocity. (a) What is the back emf induced in the rotating coil, <span><math><semantics><mrow><mrow><msub><mi>ε</mi><mi>i</mi></msub><mo>?</mo></mrow></mrow><annotation-xml><mrow><msub><mi>ε</mi><mi>i</mi></msub><mo>?</mo></mrow></annotation-xml></semantics></math></span> (b) What is the mechanical power output of the motor? (c) How much power is dissipated in the resistance of the coils? (d) What is the power output of the 120-V source? (e) Suppose the load on the motor increases, causing it to slow down to the point where it draws 20 A. Answer parts (a) through (d) for this situation.
+<div id="CNX_UPhysics_30_06_SerMot"><figure>
+<span id="fs-id1171240975097">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f7d5038a02522578707cf07eb77e3e485388bed1" alt="Sơ đồ trình bày mạch của một động cơ một chiều quấn nối tiếp. Nó gồm hai emf và hai điện trở." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.33 Biểu diễn mạch của một động cơ một chiều quấn nối tiếp.</figcaption></figure></div>
+<p id="fs-id1171241236563"/><h4>Chiến lược</h4>
+The back emf is calculated based on the difference between the supplied voltage and the loss from the current through the resistance. The power from each device is calculated from one of the power formulas based on the given information.
+<p id="fs-id1171241207652"/><h4>Lời giải</h4>
+<ol id="fs-id1171241169377">
+<li>Suất điện động ngược là εi=εs−I(Rf+Ra)=120V−(10A)(2.0Ω)=100V.εi=εs−I(Rf+Ra)=120V−(10A)(2.0Ω)=100V.</li>
+<li>Vì điện thế qua phần ứng là 100 V khi dòng điện qua nó là 10 A, công suất đầu ra của động cơ là Pm=εiI=(100V)(10A)=1.0×103W.Pm=εiI=(100V)(10A)=1.0×103W.</li>
+<li>Một dòng điện 10-A chạy qua các cuộn dây có điện trở kết hợp 2.0Ω2.0Ω, nên công suất tiêu tán trong các cuộn dây là PR=I2R=(10A)2(2.0Ω)=2.0×102W.PR=I2R=(10A)2(2.0Ω)=2.0×102W.</li>
+<li>Vì 10 A được hút từ nguồn 120-V, công suất đầu ra của nó là Ps=εsI=(120V)(10A)=1.2×103W.Ps=εsI=(120V)(10A)=1.2×103W.</li>
+<li>Lặp lại cùng các phép tính với I=20AI=20A, chúng ta tìm thấy εi=80V,Pm=1.6×103W,PR=8.0×102W,và Ps=2.4×103W.εi=80V,Pm=1.6×103W,PR=8.0×102W,và Ps=2.4×103W. Động cơ đang quay chậm hơn trong trường hợp này, nên công suất đầu ra của nó và công suất của nguồn lớn hơn.</li>
+</ol>
+<p id="fs-id1171241318487"/><h4>Ý nghĩa</h4>
+Notice that we have an energy balance in part (d): <span><math><semantics><mrow><mrow><mn>1.2</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mspace/><mtext>W</mtext><mo>=</mo><mn>1.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mspace/><mtext>W</mtext><mo>+</mo><mn>2.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>2</mn></msup><mspace/><mtext>W</mtext><mo>.</mo></mrow></mrow><annotation-xml><mrow><mn>1.2</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mspace/><mtext>W</mtext><mo>=</mo><mn>1.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>3</mn></msup><mspace/><mtext>W</mtext><mo>+</mo><mn>2.0</mn><mspace/><mo>×</mo><mspace/><msup><mrow><mn>10</mn></mrow><mn>2</mn></msup><mspace/><mtext>W</mtext><mo>.</mo></mrow></annotation-xml></semantics></math></span>
+</div></section></div>
+</section>
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_57511f99-0629-41b3-9f09-aecd1051b0c3"><h2 id="page_57511f99-0629-41b3-9f09-aecd1051b0c3_titlecreatedbycookbook">13.7 Ứng dụng của cảm ứng điện từ</h2><div><header><h3>Mục tiêu học tập</h3></header><section><p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p><ul id="list-00001">
+<li>Giải thích ổ cứng máy tính và bảng đồ họa vận hành dùng cảm ứng từ như thế nào</li>
+<li>Giải thích xe hybrid/điện và kích thích từ xuyên sọ dùng cảm ứng từ có lợi như thế nào</li>
+</ul></section></div>
+
+<p id="fs-id1171242255077">Xã hội hiện đại có nhiều ứng dụng của định luật cảm ứng Faraday, như chúng ta sẽ khám phá trong chương này và các chương khác. Tại điểm này, hãy đề cập vài ứng dụng liên quan đến ghi thông tin dùng từ trường.</p>
+
+<p id="fs-id1171242348301">Một số ổ cứng máy tính áp dụng nguyên lý cảm ứng từ. Dữ liệu ghi được tạo trên một đĩa quay có phủ. Trong lịch sử, việc đọc các dữ liệu này được thực hiện theo nguyên lý cảm ứng. Tuy nhiên, hầu hết thông tin đầu vào ngày nay được mang ở dạng số thay vì tương tự — một chuỗi các số 0 hoặc 1 được ghi lên ổ cứng quay. Do đó, hầu hết thiết bị đọc ổ cứng không hoạt động theo nguyên lý cảm ứng, mà dùng một kỹ thuật gọi là từ điện trở khổng lồ. Từ điện trở khổng lồ là hiệu ứng thay đổi lớn của điện trở do một từ trường áp đặt lên các màng mỏng của các lớp sắt từ và phi từ xen kẽ gây ra. Đây là một trong những thành công lớn đầu tiên của công nghệ nano.</p>
+
+<p id="fs-id1171242358182">Bảng đồ họa, hay máy tính bảng nơi một bút được thiết kế đặc biệt dùng để vẽ hình ảnh số, cũng áp dụng các nguyên lý cảm ứng. Các bảng thảo luận ở đây được ghi nhãn là bảng thụ động, vì có các thiết kế khác dùng bút chạy pin hoặc tín hiệu quang để viết. Bảng thụ động khác các bảng cảm ứng và điện thoại nhiều người trong chúng ta dùng thường xuyên, nhưng vẫn có thể thấy khi ký chữ ký của bạn tại quầy thu ngân. Bên dưới màn hình, trình bày trong Hình 13.34, là các dây nhỏ chạy dọc chiều dài và chiều rộng của màn hình. Bút có một từ trường nhỏ phát ra từ đầu bút. Khi đầu bút quét qua màn hình, một từ trường biến thiên được cảm nhận trong các dây, điều này chuyển thành một emf cảm ứng được chuyển đổi thành đường bạn vừa vẽ.</p>
+
+<div id="CNX_UPhysics_30_07_Tablet"><figure><span id="fs-id1171242072502">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/cf7a7473c7a4a091d4c16de50abf18581c5216bb" alt="Ảnh trình bày một bảng số với một bút cảm ứng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 13.34 Một bảng với một bút được thiết kế đặc biệt để viết là một ứng dụng khác của cảm ứng từ. (ghi công: Jane Whitney)</figcaption></figure></div><p id="fs-id1171242179418">Một ứng dụng khác của cảm ứng là dải từ ở mặt sau thẻ tín dụng cá nhân của bạn như dùng tại cửa hàng tạp hóa hoặc máy rút tiền. Điều này hoạt động theo cùng nguyên lý như băng âm thanh hoặc video, trong đó một đầu phát đọc thông tin cá nhân từ thẻ của bạn.</p>
+
+<div id="fs-id1171242414407"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1171242434035">Hãy xem video này để thấy đèn pin có thể dùng cảm ứng từ như thế nào. Một nam châm di chuyển bởi công cơ học của bạn qua một dây. Dòng điện cảm ứng nạp một tụ điện lưu điện tích sẽ thắp sáng bóng đèn ngay cả khi bạn không thực hiện công cơ học này.</p>
+</div></section></div>
+
+<p id="fs-id1171242302835">Xe điện và hybrid cũng tận dụng cảm ứng điện từ. Một yếu tố giới hạn cản trở sự chấp nhận rộng rãi xe điện 100% là tuổi thọ của pin không dài như thời gian bạn lái được với một bình xăng đầy. Để tăng lượng điện tích trong pin khi lái, động cơ có thể hoạt động như một máy phát mỗi khi xe phanh, tận dụng suất điện động ngược tạo ra. Emf phụ này có thể là năng lượng lưu trữ mới thu được trong pin của xe, kéo dài tuổi thọ của pin.</p>
+
+<p id="fs-id1171242514878">Một lĩnh vực nghiên cứu đương đại khác trong đó cảm ứng điện từ đang được triển khai thành công là kích thích từ xuyên sọ (TMS). Nhiều rối loạn, bao gồm trầm cảm và ảo giác, có thể truy nguyên tới hoạt động điện cục bộ bất thường trong não. Trong kích thích từ xuyên sọ, một từ trường biến thiên nhanh và rất cục bộ được đặt gần một số vị trí xác định trong não. Việc dùng TMS như một kỹ thuật chẩn đoán đã được thiết lập tốt.</p>
+
+<div id="fs-id1171242554120"><header><h3>Tương tác</h3></header><section>
+<div>
+<p id="fs-id1171242475549">Hãy xem video Youtube này để thấy các nhạc cụ rock-and-roll như guitar điện dùng cảm ứng điện từ để có những nhịp mạnh đó như thế nào.</p>
+</div></section></div>
+
+
+
+
+
+
+
+
+ 
+ 
+  </div>
+  
+</div>
+<nav><p><a href="ch12.html">Chương trước</a> · <a href="index.html">Mọi chương</a> · <a href="ch14.html">Chương sau</a></p></nav></body></html>
