@@ -1,0 +1,3417 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Vật lý đại học cho khóa AP — Chương 18. Điện tích và điện trường</title><style>body{font-family:Georgia,serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.65;color:#111}img{max-width:100%;height:auto}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #999;padding:.35em .6em}figcaption{font-size:.92em;color:#333}h1{line-height:1.25}</style></head><body><h1>Vật lý đại học cho khóa AP</h1><h2>Chương 18. Điện tích và điện trường</h2><p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1_6JQVAiqy65Pm3nKMI4Xr6JZ9nuf4HU6" style="width:100%"></audio></p>
+<p>Nguồn: OpenStax, cấp phép CC BY-NC-SA 4.0. Bản đọc đầy đủ Chương 18, dịch tiếng Việt.</p>
+<div id="main-content" style="--content-text-scale:1"><div id="page_f0e3adec-bdd0-46a4-ba7e-0033d790dc39"><div id="import-auto-id1697715"><figure><span id="import-auto-id1461910">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/0b01beb41039975be3d5e96ed92d0db8cf50923d" alt="Trẻ lao xuống cầu trượt sân chơi nhựa, tóc dựng đứng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+
+<figcaption>Hình 18.1 Tĩnh điện từ cầu trượt bằng nhựa này làm tóc của đứa trẻ dựng đứng. Chuyển động trượt đã lấy electron ra khỏi cơ thể đứa trẻ, để lại một lượng điện tích dương dư, và các điện tích này đẩy nhau dọc theo mỗi sợi tóc. (ghi công: Ken Bosma/Wikimedia Commons)</figcaption></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+  <div>
+  <div>
+  <h2>Đề cương chương</h2>
+  <ul><li>18.1 Tĩnh điện và điện tích: bảo toàn điện tích</li>
+<li>18.2 Vật dẫn và vật cách điện</li>
+<li>18.3 Vật dẫn và điện trường cân bằng tĩnh</li>
+<li>18.4 Định luật Coulomb</li>
+<li>18.5 Điện trường: khái niệm trường xét lại</li>
+<li>18.6 Đường sức điện trường: nhiều điện tích</li>
+<li>18.7 Lực điện sinh học</li>
+<li>18.8 Ứng dụng tĩnh điện học</li>
+</ul>
+</div>
+
+  <div>
+    <h2 id="page_f0e3adec-bdd0-46a4-ba7e-0033d790dc39_titlecreatedbycookbook">Kết nối cho các khóa AP®</h2>
+    <p id="fs-id2142645">Hình ảnh chính trị gia và nhà khoa học người Mỹ Benjamin Franklin (1706–1790) thả diều trong một cơn giông (thể hiện trong Hình 18.2) quen thuộc với nhiều học sinh. Trong thí nghiệm này, Franklin đã chứng minh mối liên hệ giữa sét và tĩnh điện. Tia lửa được lấy từ một chiếc chìa khóa treo trên dây diều trong một cơn bão điện. Những tia lửa này giống như những tia lửa do tĩnh điện tạo ra, chẳng hạn tia lửa nhảy từ ngón tay của bạn tới tay nắm cửa bằng kim loại sau khi bạn đi qua một tấm thảm len. Nhiều điều đã được viết về Franklin. Các thí nghiệm của ông chỉ là một phần cuộc đời của một người vừa là nhà khoa học, nhà phát minh, nhà cách mạng, chính khách và nhà văn. Các thí nghiệm của Franklin không được thực hiện một cách cô lập, và chúng cũng không phải là những thí nghiệm duy nhất tiết lộ các mối liên hệ.</p><div id="import-auto-id1492127"><figure>
+<span id="import-auto-id1104931">
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/893f58edff0e212ddd59a07d596bab8986883f32" alt="Hình vẽ cho thấy một bức tranh vẽ một người đàn ông mặc quần áo kiểu xưa đang cầm sợi dây đen của một chiếc diều đỏ. Bao quanh chiếc diều là những đám mây trắng và một tia chớp màu vàng." loading="lazy" style="max-width:100%;height:auto"/>
+</span>
+<figcaption>Hình 18.2 Benjamin Franklin, chiếc diều của ông, và điện.</figcaption></figure></div><p id="fs-id1497137">Khi Benjamin Franklin chứng minh rằng sét liên quan đến tĩnh điện, ông đã tạo ra một mối liên hệ nay là một phần của bằng chứng rằng mọi lực được trải nghiệm trực tiếp (ngoại trừ lực hấp dẫn) đều là biểu hiện của lực điện từ. Ví dụ, nhà khoa học người Ý Luigi Galvani (1737-1798) đã thực hiện một loạt thí nghiệm trong đó tĩnh điện được dùng để kích thích sự co cơ chân của ếch chết, một tác dụng đã được biết ở người chịu phóng điện tĩnh. Nhưng Galvani cũng phát hiện rằng nếu ông nối một đầu của hai dây kim loại (chẳng hạn đồng và kẽm) và chạm các đầu còn lại của dây vào cơ; ông tạo ra ở ếch cùng tác dụng như phóng điện tĩnh. Alessandro Volta (1745-1827), một phần được truyền cảm hứng từ công việc của Galvani, đã thí nghiệm với nhiều tổ hợp kim loại khác nhau và phát triển pin.</p><p id="fs-id2263544">Trong cùng thời kỳ, các nhà khoa học khác đã tiến bộ trong việc khám phá các mối liên hệ cơ bản. Bảng tuần hoàn được phát triển khi các tính chất có hệ thống của các nguyên tố được khám phá. Điều này ảnh hưởng đến sự phát triển và hoàn thiện khái niệm nguyên tử như cơ sở của vật chất. Những mô tả dưới mức vi mô như vậy về vật chất cũng giúp giải thích nhiều điều hơn nữa. Các tương tác nguyên tử và phân tử, chẳng hạn lực ma sát, lực cố kết và lực bám dính, nay được biết là biểu hiện của lực điện từ.</p><p id="fs-id2505080">Tĩnh điện chỉ là một khía cạnh của lực điện từ, lực này cũng bao gồm điện chuyển động và từ tính. Mọi lực vĩ mô mà chúng ta trải nghiệm trực tiếp, chẳng hạn cảm giác chạm và lực căng trong một sợi dây, đều do lực điện từ, một trong bốn lực cơ bản trong tự nhiên. Lực hấp dẫn, một lực cơ bản khác, thực ra được cảm nhận qua tương tác điện từ của các phân tử, chẳng hạn giữa các phân tử trong bàn chân của chúng ta và các phân tử trên mặt trên của một chiếc cân phòng tắm. (Hai lực cơ bản còn lại, lực hạt nhân mạnh và lực hạt nhân yếu, không thể cảm nhận ở quy mô con người.)</p><p id="fs-id2498548">Chương này bắt đầu nghiên cứu các hiện tượng điện từ ở mức cơ bản. Một vài chương tiếp theo sẽ xét tĩnh điện, điện chuyển động và từ tính – gọi chung là điện từ học. Trong chương này, chúng ta bắt đầu với việc nghiên cứu các hiện tượng điện do các điện tích ít nhất tạm thời đứng yên, gọi là tĩnh điện học, hay tĩnh điện.</p><p id="fs-id2664355">Chương này giới thiệu một số khái niệm rất quan trọng về điện tích, lực điện và điện trường, cũng như định nghĩa các mối quan hệ giữa những khái niệm này. Điện tích được định nghĩa là một tính chất của một hệ (Ý tưởng lớn 1) có thể ảnh hưởng đến tương tác của nó với các hệ mang điện khác (Hiểu biết bền vững 1.B). Định luật bảo toàn điện tích cũng được thảo luận (Kiến thức thiết yếu 1.B.1). Hai loại điện tích được định nghĩa là dương và âm, đưa ra lời giải thích cho việc có các vật mang điện dương, mang điện âm, hoặc trung hòa (chứa lượng điện tích dương và âm bằng nhau) (Kiến thức thiết yếu 1.B.2). Bản chất rời rạc của điện tích được giới thiệu trong chương này bằng cách định nghĩa điện tích cơ bản là đơn vị điện tích nhỏ nhất quan sát được có thể cô lập, đó là điện tích của electron (Kiến thức thiết yếu 1.B.3). Các khái niệm hệ (có cấu trúc bên trong) và vật (không có cấu trúc bên trong) được giới thiệu một cách ngầm để giải thích điện tích do electron và proton mang (Hiểu biết bền vững 1.A, Kiến thức thiết yếu 1.A.1).</p><p id="fs-id1343116">Điện trường được gây ra bởi sự hiện diện của các vật mang điện (Hiểu biết bền vững 2.C) và có thể dùng để giải thích tương tác giữa các vật mang điện (Ý tưởng lớn 2). Lực điện biểu diễn tác dụng của một điện trường lên một điện tích đặt trong trường. Độ lớn và hướng của lực điện được xác định bởi độ lớn và hướng của điện trường cùng độ lớn và dấu của điện tích (Kiến thức thiết yếu 2.C.1). Độ lớn của điện trường tỉ lệ với điện tích thực của các vật đã tạo ra trường đó (Kiến thức thiết yếu 2.C.2). Đối với trường hợp đặc biệt của một vật mang điện đối xứng cầu, điện trường bên ngoài vật là hướng tâm, và độ lớn của nó biến thiên theo nghịch đảo bình phương của khoảng cách hướng tâm từ tâm của vật đó (Kiến thức thiết yếu 2.C.3). Chương này đưa ra các ví dụ về bản đồ trường vectơ cho nhiều hệ mang điện khác nhau, bao gồm điện tích điểm, phân bố điện tích đối xứng cầu, và các bản song song mang điện đều (Kiến thức thiết yếu 2.C.1, Kiến thức thiết yếu 2.C.2). Đối với nhiều điện tích điểm, chương này giải thích cách tìm bản đồ trường vectơ bằng cách cộng các vectơ điện trường của mỗi vật riêng lẻ, bao gồm trường hợp đặc biệt của hai điện tích bằng nhau có dấu trái ngược, gọi là lưỡng cực điện (Kiến thức thiết yếu 2.C.4). Trường hợp đặc biệt của hai bản song song mang điện trái dấu với điện tích phân bố đều khi điện trường vuông góc với các bản và không đổi cả về độ lớn lẫn hướng được mô tả chi tiết, đưa ra nhiều cơ hội giải bài tập và ứng dụng (Kiến thức thiết yếu 2.C.5).</p><p id="fs-id1545621">Ý tưởng rằng tương tác có thể được mô tả bằng lực cũng được củng cố trong chương này (Ý tưởng lớn 3). Giống mọi lực khác mà bạn đã học cho đến nay, lực điện là một vectơ ảnh hưởng đến chuyển động theo các định luật của Newton (Hiểu biết bền vững 3.A). Chương này nêu rõ rằng lực điện xuất hiện do tương tác giữa hai vật mang điện (Kiến thức thiết yếu 3.A.3, Kiến thức thiết yếu 3.C.2). Ở mức vĩ mô, lực điện là một lực tầm xa (Hiểu biết bền vững 3.C); tuy nhiên, ở mức vi mô, nhiều lực tiếp xúc, chẳng hạn ma sát, có thể được giải thích bằng các lực điện liên nguyên tử (Kiến thức thiết yếu 3.C.4). Hiểu biết này về ma sát hữu ích khi xét các tính chất của vật dẫn và chất cách điện cùng sự truyền điện tích bằng dẫn điện.</p><p id="fs-id3186303">Tương tác giữa các hệ có thể dẫn đến thay đổi trong những hệ đó (Ý tưởng lớn 4). Trong trường hợp các hệ mang điện, những tương tác như vậy có thể dẫn đến thay đổi các tính chất điện (Hiểu biết bền vững 4.E), chẳng hạn phân bố điện tích (Kiến thức thiết yếu 4.E.3). Mọi thay đổi đều bị chi phối bởi các định luật bảo toàn (Ý tưởng lớn 5). Tùy thuộc hệ là kín hay hở, một số đại lượng nhất định của hệ giữ nguyên hoặc thay đổi của những đại lượng đó bằng lượng chuyển giao của đại lượng này từ hoặc tới hệ (Hiểu biết bền vững 5.A). Điện tích là một trong những đại lượng này (Kiến thức thiết yếu 5.A.2). Do đó, điện tích của một hệ được bảo toàn (Hiểu biết bền vững 5.C) và việc trao đổi điện tích giữa các vật trong một hệ không làm thay đổi tổng điện tích của hệ (Kiến thức thiết yếu 5.C.2).</p><p id="fs-id3324798">Ý tưởng lớn 1 Vật và hệ tính chất khối lượng và điện tích. Hệ cấu trúc trong.</p><p id="fs-id2374314">Hiểu biết bền vững 1.A Cấu trúc bên trong của một hệ xác định nhiều tính chất của hệ.</p><p id="fs-id2497328">Kiến thức thiết yếu 1.A.1 Một hệ là một vật hoặc một tập hợp các vật. Các vật được xử lý như không có cấu trúc bên trong.</p><p id="fs-id2060791">Hiểu biết bền vững 1.B Điện tích là một tính chất của một vật hoặc hệ ảnh hưởng đến tương tác của nó với các vật hoặc hệ khác chứa điện tích.</p><p id="fs-id1468765">Kiến thức thiết yếu 1.B.1 Điện tích được bảo toàn. Điện tích thực của một hệ bằng tổng điện tích của mọi vật trong hệ.</p><p id="fs-id2182022">Kiến thức thiết yếu 1.B.2 Chỉ có hai loại điện tích. Các vật hoặc hệ trung hòa chứa lượng điện tích dương và âm bằng nhau, ngoại trừ một số hạt cơ bản không có điện tích.</p><p id="fs-id1773386">Kiến thức thiết yếu 1.B.3 Đơn vị điện tích nhỏ nhất quan sát được có thể cô lập là điện tích của electron, còn gọi là điện tích cơ bản.</p><p id="fs-id2719014">Ý tưởng lớn 2 Trường tồn tại không gian có thể dùng giải thích tương tác.</p><p id="fs-id3196363">Hiểu biết bền vững 2.C Điện trường được gây ra bởi một vật có điện tích.</p><p id="fs-id993990">Kiến thức thiết yếu 2.C.1 Độ lớn của lực điện F tác dụng lên một vật có điện tích q bởi một điện trường (E→E→ là F→=qE→F→=qE→. Hướng của lực được xác định bởi hướng của trường và dấu của điện tích, với các vật mang điện dương gia tốc theo hướng của trường và các vật mang điện âm gia tốc theo hướng ngược với trường. Điều này nên bao gồm một bản đồ trường vectơ cho điện tích điểm dương, điện tích điểm âm, phân bố điện tích đối xứng cầu, và các bản song song mang điện đều.</p><p id="fs-id2305679">Kiến thức thiết yếu 2.C.2 Độ lớn của vectơ điện trường tỉ lệ với điện tích thực của (các) vật tạo ra trường đó. Điều này bao gồm điện tích điểm dương, điện tích điểm âm, phân bố điện tích đối xứng cầu, và các bản song song mang điện đều.</p><p id="fs-id2548414">Kiến thức thiết yếu 2.C.3 Điện trường bên ngoài một vật mang điện đối xứng cầu là hướng tâm, và độ lớn của nó biến thiên theo nghịch đảo bình phương của khoảng cách hướng tâm từ tâm của vật đó. Đường sức điện không nằm trong chương trình giảng dạy. Học sinh sẽ được kỳ vọng chỉ dựa vào cảm nhận trực giác thô sơ làm nền cho đường sức, trong đó trường được xem như tương tự một thứ gì đó phát ra đều từ một nguồn.</p><p id="fs-id2506841">Kiến thức thiết yếu 2.C.4 Điện trường quanh lưỡng cực và các hệ vật mang điện khác (có thể mô hình hóa như vật điểm) được tìm bằng phép cộng vectơ trường của mỗi vật riêng lẻ. Lưỡng cực điện được xử lý định tính trong khóa học này như một phép tương tự giảng dạy để hỗ trợ học sinh hiểu lưỡng cực từ.</p><p id="fs-id1816988">Kiến thức thiết yếu 2.C.5 Giữa hai bản song song mang điện trái dấu với điện tích phân bố đều, tại các điểm xa mép của các bản, điện trường vuông góc với các bản và không đổi cả về độ lớn lẫn hướng.</p><p id="fs-id1517067">Ý tưởng lớn 3 Tương tác vật vật khác có thể mô tả lực.</p><p id="fs-id2168152">Hiểu biết bền vững 3.A Mọi lực chia sẻ đặc tính chung định xét người quan sát hệ quy chiếu quán tính.</p><p id="fs-id1481717">Kiến thức thiết yếu 3.A.3 Lực tác dụng vật luôn tương tác vật vật khác.</p><p id="fs-id3204658">Hiểu biết bền vững 3.C Mức vĩ mô, lực phân loại lực tầm xa (tác dụng xa) hoặc lực tiếp xúc.</p><p id="fs-id2376373">Kiến thức thiết yếu 3.C.2 Lực điện là kết quả của tương tác của một vật có điện tích với một vật khác có điện tích.</p><p id="fs-id3184129">Kiến thức thiết yếu 3.C.4 Lực tiếp xúc kết quả tương tác vật chạm vật khác, và chúng nảy sinh lực điện liên nguyên tử. Lực bao gồm lực căng, ma sát, pháp tuyến, lò xo (Vật lý 1), và nổi (Vật lý 2).</p><p id="fs-id2379338">Ý tưởng lớn 4 Tương tác hệ kết quả thay đổi hệ.</p><p id="fs-id1864232">Hiểu biết bền vững 4.E Các tính chất điện và từ của một hệ có thể thay đổi để đáp ứng sự hiện diện của, hoặc thay đổi trong, các vật hoặc hệ khác.</p><p id="fs-id2389745">Kiến thức thiết yếu 4.E.3 Phân bố điện tích trong một hệ có thể bị thay đổi bởi tác dụng của các lực điện do một vật mang điện tạo ra.</p><p id="fs-id2589969">Ý tưởng lớn 5 Thay đổi kết quả tương tác ràng buộc định luật bảo toàn.</p><p id="fs-id2010942">Hiểu biết bền vững 5.A Đại lượng định bảo toàn, ý nghĩa thay đổi đại lượng hệ đã cho luôn bằng chuyển giao đại lượng hệ hệ tương tác khả thi.</p><p id="fs-id3325000">Kiến thức thiết yếu 5.A.2 Đối với mọi hệ trong mọi hoàn cảnh, năng lượng, điện tích, động lượng tuyến tính và mômen động lượng được bảo toàn.</p><p id="fs-id2009460">Hiểu biết bền vững 5.C Điện tích của một hệ được bảo toàn.</p><p id="fs-id2410164">Kiến thức thiết yếu 5.C.2 Việc trao đổi điện tích giữa một tập hợp các vật trong một hệ bảo toàn điện tích.</p><p id="para-00001">Đoạn giới thiệu khái niệm vật lý điện trường chương 18 vật lý nâng cao OpenStax</p>
+  </div>
+</div>
+</div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_bb7dc37b-5a71-4f4d-b83f-524e0f1b3c74"><h2 id="page_bb7dc37b-5a71-4f4d-b83f-524e0f1b3c74_titlecreatedbycookbook">18.1 Tĩnh điện và điện tích: bảo toàn điện tích</h2>
+
+<section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Định nghĩa điện tích, và mô tả hai loại điện tích tương tác như thế nào.</li>
+<li>Mô tả ba tình huống phổ biến tạo tĩnh điện.</li>
+<li>Nêu định luật bảo toàn điện tích.</li>
+</ul>
+
+  </section>
+      
+      <div id="import-auto-id1633795"><figure><span id="import-auto-id2093326">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b5c8180d98523a75cb862eab23ce35dfefc27ba1" alt="Miếng hổ phách màu vàng Malaysia cọ và đánh bóng hình trơn, tròn." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+          <figcaption>Hình 18.3 Hổ phách Borneo khai thác Sabah, Malaysia, mạch đá phiến-đá cát-đá bùn. Khi miếng hổ phách cọ miếng lụa, hổ phách thu thêm electron, cho nó điện tích âm ròng. Cùng lúc, lụa, mất electron, trở nên tích điện dương. (ghi công: Sebakoamber, Wikimedia Commons)</figcaption></figure></div><p id="eip-565">Điều gì làm màng nhựa bám? Tĩnh điện. Không chỉ ứng dụng tĩnh điện phổ biến ngày nay, tồn tại của nó biết từ thời cổ đại. Ghi chép đầu tiên hiệu ứng của nó ngày người Hy Lạp cổ đại ghi nhận hơn 500 năm trước Công nguyên đánh bóng hổ phách tạm thời cho phép nó hút mẩu rơm (xem Hình 18.3). Chính từ electric bắt nguồn từ Hy Lạp hổ phách (electron).</p>
+          
+          <p id="eip-477">Nhiều đặc tính tĩnh điện có thể khám phá cọ vật với nhau. Cọ tạo tia lửa bạn nhận đi qua thảm len, chẳng hạn. Bám tĩnh điện tạo máy sấy quần áo và hút rơm hổ phách đánh bóng gần đây cũng kết quả cọ. Tương tự, sét kết quả chuyển động không khí điều kiện thời tiết nhất định. Bạn cũng có thể cọ bóng tóc, và tĩnh điện tạo sau đó có thể làm bóng bám tường. Chúng ta cũng phải thận trọng tĩnh điện, đặc biệt khí hậu khô. Khi chúng ta bơm xăng, chúng ta cảnh báo xả mình (sau trượt ghế) bề mặt kim loại trước nắm vòi xăng. Nhân viên phòng phẫu thuật bệnh viện phải mang bao giày dải dẫn điện lá nhôm đế tránh tạo tia lửa có thể đốt khí gây mê dễ cháy kết hợp oxy dùng.</p><p id="import-auto-id1912806">Một số đặc tính cơ bản nhất tĩnh điện bao gồm:</p>
+      
+      <ul id="import-auto-id1479326">
+          <li>Hiệu ứng tĩnh điện giải thích đại lượng vật lý chưa giới thiệu trước, gọi điện tích.</li>
+          <li>Chỉ có hai loại điện tích, một gọi dương và một gọi âm.</li>
+          <li>Điện tích cùng loại đẩy, trong khi điện tích khác loại hút.</li>
+          <li>Lực điện tích giảm khoảng cách.</li>
+      </ul>
+      
+      <p id="import-auto-id1840146">Làm thế nào chúng ta biết có hai loại điện tích? Khi các vật liệu khác nhau được cọ với nhau theo cách kiểm soát, một số kết hợp vật liệu luôn tạo một loại điện tích trên một vật liệu và loại ngược lại trên vật liệu kia. Theo quy ước, chúng ta gọi một loại điện tích là “dương”, và loại kia là “âm.” Chẳng hạn, khi thủy tinh được cọ với lụa, thủy tinh trở nên tích điện dương và lụa tích điện âm. Vì thủy tinh và lụa có điện tích ngược nhau, chúng hút nhau như quần áo đã cọ với nhau trong máy sấy. Hai thanh thủy tinh cọ với lụa theo cách này sẽ đẩy nhau, vì mỗi thanh có điện tích dương trên nó. Tương tự, hai miếng vải lụa cọ như vậy sẽ đẩy nhau, vì cả hai miếng vải đều có điện tích âm. Hình 18.4 cho thấy các vật liệu đơn giản này có thể được dùng để khám phá bản chất lực giữa các điện tích như thế nào.</p><div id="import-auto-id1628664"><figure><span id="import-auto-id2071819">
+              <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ca5955de209d32038e1099e97c5b62755dd4a62e" alt="(a) Vải tích điện âm hút thanh thủy tinh tích điện dương treo sợi. (b) Thanh thủy tinh tích điện dương treo sợi. Khi thanh thủy tinh tích điện dương khác đưa gần thanh đầu tiên nó lệch lực đẩy. (c) Hai vải lụa tích điện âm đưa gần nhau đẩy nhau." loading="lazy" style="max-width:100%;height:auto"/>
+          </span>
+
+              <figcaption>Hình 18.4 Thanh thủy tinh trở nên tích điện dương khi cọ với lụa, trong khi lụa trở nên tích điện âm. (a) Thanh thủy tinh bị hút về phía lụa vì điện tích của chúng ngược nhau. (b) Hai thanh thủy tinh tích điện tương tự đẩy nhau. (c) Hai miếng vải lụa tích điện tương tự đẩy nhau.</figcaption></figure></div>
+
+
+
+      
+
+
+
+      <p id="import-auto-id1119746">Câu hỏi tinh vi hơn nảy sinh. Các điện tích này đến từ đâu? Bạn có thể tạo hoặc phá hủy điện tích không? Có đơn vị điện tích nhỏ nhất không? Chính xác lực phụ thuộc vào lượng điện tích và khoảng cách giữa các điện tích như thế nào? Câu hỏi như vậy rõ ràng đã đến với Benjamin Franklin và nhà nghiên cứu ban đầu khác, và chúng quan tâm chúng ta ngay cả ngày nay.</p>
+      
+      <section id="fs-id1559428"><h3>Điện tích do electron và proton mang</h3>
+      <p id="import-auto-id886042">Franklin viết trong thư và sách rằng ông có thể thấy hiệu ứng điện tích nhưng không hiểu điều gì gây hiện tượng. Ngày nay chúng ta có lợi thế biết vật chất bình thường làm từ nguyên tử, và nguyên tử chứa điện tích dương và âm, thường lượng bằng nhau.</p><p id="import-auto-id1628768">Hình 18.5 cho thấy mô hình đơn giản nguyên tử với electron âm quay quanh hạt nhân dương. Hạt nhân dương do sự hiện diện proton tích điện dương. Gần như mọi điện tích trong tự nhiên do electron và proton, là hai trong ba khối xây dựng hầu hết vật chất. (Khối thứ ba là neutron, trung hòa, không mang điện tích.) Hạt mang điện tích khác được quan sát trong tia vũ trụ và phân rã hạt nhân, và được tạo trong máy gia tốc hạt. Tất cả trừ electron và proton chỉ tồn tại thời gian ngắn và khá hiếm so sánh.</p>
+      <div id="import-auto-id2235769"><figure><span id="import-auto-id1361916">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/767b2a82b094f22106a602f4bb904d95f768c8db" alt="Ba electron cho thấy di chuyển hướng khác nhau quanh hạt nhân và chuyển động tương tự chuyển động hành tinh." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+          <figcaption>Hình 18.5 Quan điểm đơn giản hóa (và không theo tỉ lệ) nguyên tử này được gọi là mô hình hành tinh nguyên tử. Electron âm quay quanh hạt nhân dương nặng hơn nhiều, như hành tinh quay quanh mặt trời nặng hơn nhiều. Sự tương tự kết thúc ở đó, vì lực trong nguyên tử là điện từ, trong khi lực trong hệ hành tinh là hấp dẫn. Lượng vật chất vĩ mô bình thường chứa số nguyên tử và phân tử khổng lồ và, do đó, số điện tích âm và dương riêng lẻ còn lớn hơn.</figcaption></figure></div><p id="import-auto-id1487647">Điện tích electron và proton giống hệt độ lớn nhưng ngược dấu. Hơn nữa, mọi vật tích điện trong tự nhiên là bội nguyên của lượng điện tích cơ bản này, nghĩa là mọi điện tích làm từ kết hợp đơn vị điện tích cơ bản. Thường, điện tích được tạo bởi kết hợp electron và proton. Độ lớn điện tích cơ bản này là</p>
+
+
+      <div id="eip-717"><math><semantics><mrow>
+      
+        <mrow>
+
+            <mrow>
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mo>∣</mo>
+                    <msub>
+                      <mi>q</mi>
+
+                        <mrow>
+                          <mi>e</mi>
+                        </mrow>
+
+                    </msub>
+                    <mo>∣</mo>
+                  </mrow>
+                  <mo>=</mo>
+                  <mn>1</mn>
+                </mrow>
+                <mtext>.</mtext>
+                <mrow>
+                  <mtext>60</mtext>
+                  <mo>×</mo>
+                  <msup>
+                    <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>19</mtext>
+                        </mrow>
+                      </mrow>
+
+                  </msup>
+                </mrow><mspace/>
+                <mtext>C</mtext>
+              </mrow>
+            </mrow>
+<mo>.</mo>
+        </mrow>
+        
+      
+    </mrow><annotation-xml><mrow>
+
+            <mrow>
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mo>∣</mo>
+                    <msub>
+                      <mi>q</mi>
+
+                        <mrow>
+                          <mi>e</mi>
+                        </mrow>
+
+                    </msub>
+                    <mo>∣</mo>
+                  </mrow>
+                  <mo>=</mo>
+                  <mn>1</mn>
+                </mrow>
+                <mtext>.</mtext>
+                <mrow>
+                  <mtext>60</mtext>
+                  <mo>×</mo>
+                  <msup>
+                    <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>19</mtext>
+                        </mrow>
+                      </mrow>
+
+                  </msup>
+                </mrow><mspace/>
+                <mtext>C</mtext>
+              </mrow>
+            </mrow>
+<mo>.</mo>
+        </mrow></annotation-xml></semantics></math><div>
+  <span>18.1</span>
+</div>
+</div><p id="import-auto-id2045368">Ký hiệu qq thường được dùng cho điện tích và chỉ số dưới ee chỉ điện tích của một electron (hoặc proton).</p>
+      <p id="import-auto-id1779747">Đơn vị SI điện tích là coulomb (C). Số proton cần để tạo điện tích 1.00 C là</p><div id="eip-823"><math><semantics><mrow><mrow><mrow><mrow><mn>1.</mn><mtext>00 C</mtext><mrow><mrow><mo>×</mo><mfrac><mrow><mn>1</mn><mspace/><mrow><mtext>proton</mtext></mrow></mrow><mrow><mn>1</mn><mtext>.</mtext><mrow><mtext>60</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mtext>19</mtext></mrow></mrow></msup></mrow><mspace/><mtext>C</mtext></mrow></mfrac></mrow><mo>=</mo><mn>6</mn></mrow><mtext>.</mtext><mrow><mtext>25</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mtext>18</mtext></mrow></msup></mrow><mspace/><mrow><mtext>protons</mtext></mrow></mrow></mrow><mrow/><mo>.</mo></mrow></mrow><annotation-xml><mrow><mrow><mrow><mn>1.</mn><mtext>00 C</mtext><mrow><mrow><mo>×</mo><mfrac><mrow><mn>1</mn><mspace/><mrow><mtext>proton</mtext></mrow></mrow><mrow><mn>1</mn><mtext>.</mtext><mrow><mtext>60</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mtext>19</mtext></mrow></mrow></msup></mrow><mspace/><mtext>C</mtext></mrow></mfrac></mrow><mo>=</mo><mn>6</mn></mrow><mtext>.</mtext><mrow><mtext>25</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mtext>18</mtext></mrow></msup></mrow><mspace/><mrow><mtext>protons</mtext></mrow></mrow></mrow><mrow/><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>18.2</span>
+</div>
+</div><p id="import-auto-id1601306">Tương tự, 6.25×10186.25×1018 electron có điện tích kết hợp −1.00 coulomb. Cũng như có mẩu nguyên tố nhỏ nhất (nguyên tử), có mẩu điện tích nhỏ nhất. Không có điện tích quan sát trực tiếp nhỏ hơn ∣qe∣∣qe∣ (xem Vật lớn và nhỏ: nguồn gốc dưới vi mô điện tích), và mọi điện tích quan sát là bội nguyên của ∣qe∣∣qe∣.</p><div id="import-auto-id2044673"><header><h3>Vật lớn và nhỏ: nguồn gốc dưới vi mô điện tích</h3></header><section>
+<div>
+
+      <p id="import-auto-id937970">Ngoại trừ hạt kỳ lạ, tồn tại ngắn, mọi điện tích trong tự nhiên do electron và proton mang. Electron mang điện tích chúng ta đã đặt tên âm. Proton mang điện tích độ lớn bằng chúng ta gọi dương. (Xem Hình 18.6.) Điện tích electron và proton được coi là khối xây dựng cơ bản, vì mọi điện tích khác là bội nguyên của điện tích do electron và proton mang. Electron và proton cũng là hai trong ba khối xây dựng cơ bản vật chất thông thường. Neutron là khối thứ ba và có tổng điện tích không.</p></div></section></div><p id="import-auto-id1817423">Hình 18.6 cho thấy người chạm máy phát Van de Graaff và nhận thừa điện tích dương. Quan điểm mở rộng sợi tóc cho thấy sự tồn tại cả hai loại điện tích nhưng thừa dương. Lực đẩy điện tích cùng loại dương này khiến sợi tóc đẩy sợi tóc khác và dựng lên. Phóng to thêm cho thấy quan niệm nghệ sĩ về electron và proton có lẽ tìm thấy trong nguyên tử sợi tóc.</p>
+
+      <div id="import-auto-id1954395"><figure><span id="import-auto-id1125347">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fc7b01b4052fe91b43d0810f9b953b2758ac210b" alt="Cô gái chạm máy phát Van de Graaff tóc dựng lên. Quan điểm phóng to sợi tóc duy nhất cho thấy đầy electron và proton." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+          <figcaption>Hình 18.6 Khi người này chạm máy phát Van de Graaff, một số electron bị hút về máy phát, dẫn đến thừa điện tích dương, khiến tóc cô dựng đứng. Điện tích trong một sợi tóc được cho thấy. Quan niệm nghệ sĩ về electron và proton minh họa hạt mang điện tích âm và dương. Chúng ta không thực sự có thể thấy hạt này bằng ánh sáng nhìn thấy vì chúng quá nhỏ (electron dường như là điểm vô cùng nhỏ), nhưng chúng ta biết nhiều về tính chất đo được của chúng, chẳng hạn như điện tích chúng mang.</figcaption></figure></div><p id="import-auto-id1861987">Electron dường như không có cấu trúc con; ngược lại, khi cấu trúc con proton được khám phá bằng cách tán xạ electron cực kỳ năng lượng từ chúng, dường như có hạt giống điểm bên trong proton. Hạt con này, đặt tên quark, chưa bao giờ được quan sát trực tiếp, nhưng chúng được tin mang điện tích phân số như thấy trong Hình 18.7. Điện tích trên electron và proton và mọi hạt quan sát trực tiếp khác là đơn vị, nhưng cấu trúc con quark này mang điện tích hoặc −13−13 hoặc +23+23. Có nỗ lực tiếp tục quan sát điện tích phân số trực tiếp và học tính chất quark, có lẽ là cấu trúc con cuối cùng vật chất.</p>
+
+      <div id="import-auto-id1448640"><figure><span id="import-auto-id2080347">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e159e7f2a4bab8a34d9903ad9e8d1ecd75748bb8" alt="Quan điểm phóng to phần proton cho thấy nghệ thuật ba quark hình cầu tách nhau." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+          <figcaption>Hình 18.7 Quan niệm nghệ sĩ về điện tích quark phân số bên trong proton. Nhóm ba điện tích quark cộng thành điện tích dương duy nhất trên proton: −13qe+23qe+23qe=+1qe−13qe+23qe+23qe=+1qe.</figcaption></figure></div></section>
+      
+      <section id="fs-id1826723"><h3>Tách điện tích trong nguyên tử</h3>
+      <p id="import-auto-id1652137">Điện tích trong nguyên tử và phân tử có thể được tách — chẳng hạn, bằng cách cọ vật liệu với nhau. Một số nguyên tử và phân tử có ái lực electron lớn hơn nguyên tử và phân tử khác và sẽ trở nên tích điện âm bằng tiếp xúc gần khi cọ, để lại vật liệu kia tích điện dương. (Xem Hình 18.8.) Điện tích dương có thể tương tự được cảm ứng bằng cọ. Phương pháp khác ngoài cọ cũng có thể tách điện tích. Pin, chẳng hạn, dùng kết hợp chất tương tác theo cách tách điện tích. Tương tác hóa học có thể truyền điện tích âm từ chất này sang chất khác, làm một cực pin âm và để lại cực đầu tiên dương.</p><div id="import-auto-id1629106"><figure><span id="import-auto-id1855377">
+                  <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d37766b2c598b3790efc04b171382eca92ca4377" alt="Tích điện ma sát: hổ phách và vải trung hòa (a) cọ nhau (b). Electron truyền vải hổ phách, làm hổ phách tích điện âm và vải tích điện dương (c)." loading="lazy" style="max-width:100%;height:auto"/>
+              </span>
+<figcaption>Hình 18.8 Khi vật liệu được cọ với nhau, điện tích có thể được tách, đặc biệt nếu một vật liệu có ái lực electron lớn hơn vật liệu khác. (a) Cả hổ phách và vải ban đầu trung hòa, với điện tích dương và âm bằng nhau. Chỉ phần nhỏ điện tích liên quan, và chỉ một số chúng được cho thấy ở đây. (b) Khi cọ với nhau, một số điện tích âm được truyền đến hổ phách, để lại vải điện tích dương ròng. (c) Khi tách, hổ phách và vải giờ có điện tích ròng, nhưng giá trị tuyệt đối điện tích dương và âm ròng sẽ bằng nhau.</figcaption></figure></div>
+
+
+
+      <p id="import-auto-id1343013">Không điện tích nào thực sự được tạo hoặc phá hủy khi điện tích được tách như chúng ta đã thảo luận. Thay vào đó, điện tích hiện có được di chuyển quanh. Thực tế, trong mọi tình huống tổng lượng điện tích luôn không đổi. Định luật tự nhiên tuân thủ phổ quát này được gọi là định luật bảo toàn điện tích.</p>
+      <div id="fs-id1028253"><header><h3>Định luật bảo toàn điện tích</h3></header><section>
+<div>
+
+      <p id="import-auto-id1321734">Tổng điện tích không đổi trong mọi quá trình.</p>
+      </div></section></div><p id="import-auto-id1817518">Trong tình huống kỳ lạ hơn, chẳng hạn như trong máy gia tốc hạt, khối lượng, ΔmΔm, có thể được tạo từ năng lượng lượng Δm=Ec2Δm=Ec2. Đôi khi, khối lượng tạo ra tích điện, chẳng hạn như khi electron được tạo. Bất cứ khi nào hạt tích điện được tạo, hạt khác có điện tích ngược luôn được tạo cùng nó, sao cho tổng điện tích tạo ra bằng không. Thường, hai hạt là đối tác “vật chất-phản vật chất”. Chẳng hạn, phản electron thường sẽ được tạo cùng lúc electron. Phản electron có điện tích dương (nó được gọi là positron), và vì vậy tổng điện tích tạo ra bằng không. (Xem Hình 18.9.) Mọi hạt có đối tác phản vật chất dấu ngược. Khi đối tác vật chất và phản vật chất được đưa cùng nhau, chúng hủy hoàn toàn nhau. Bằng hủy, chúng ta nghĩa khối lượng hai hạt chuyển thành năng lượng E, lại tuân thủ mối quan hệ Δm=Ec2Δm=Ec2. Vì hai hạt có điện tích bằng và ngược, tổng điện tích bằng không trước và sau hủy; vì vậy, tổng điện tích được bảo toàn.</p><div id="fs-id2124087"><header><h3>Kết nối kiến thức: Các định luật bảo toàn</h3></header><section>
+<div>
+      <p id="import-auto-id1952837">Chỉ số lượng vật lý hạn chế được bảo toàn phổ quát. Điện tích là một — năng lượng, động lượng và mômen động lượng là lượng khác. Vì chúng được bảo toàn, đại lượng vật lý này được dùng giải thích hiện tượng hơn và tạo kết nối hơn đại lượng khác, kém cơ bản hơn. Chúng ta thấy đại lượng bảo toàn cho chúng ta hiểu biết lớn về quy tắc tự nhiên tuân theo và gợi ý tổ chức tự nhiên. Khám phá định luật bảo toàn đã dẫn đến khám phá thêm, chẳng hạn như lực hạt nhân yếu và cấu trúc con quark proton và hạt khác.</p>
+      </div></section></div>
+
+
+      <div id="import-auto-id1749994"><figure><span id="import-auto-id1966588">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c1be6b8dc3bf72d63c27b067385664f3e74c858a" alt="Ở đây năng lượng cho thấy vectơ. Ban đầu điện tích tĩnh điện q tổng bằng không. Giờ năng lượng chuyển vật chất và tạo cặp electron và phản electron nhưng điện tích tĩnh điện cuối bằng không vì vậy thay đổi khối lượng delta m bằng hai m e, bằng E chia c bình phương. (b) Hình này, electron và phản electron va chạm nhau. Điện tích tĩnh điện q tổng trước va chạm không và sau va chạm nó vẫn không." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+          <figcaption>Hình 18.9 (a) Khi đủ năng lượng hiện diện, nó có thể chuyển thành vật chất. Ở đây vật chất tạo ra là cặp electron–phản electron. (meme là khối lượng electron.) Tổng điện tích trước và sau sự kiện này bằng không. (b) Khi vật chất và phản vật chất va chạm, chúng hủy nhau; tổng điện tích được bảo toàn ở không trước và sau hủy.</figcaption></figure></div><p id="import-auto-id959713">Định luật bảo toàn điện tích là tuyệt đối — nó chưa bao giờ được quan sát vi phạm. Điện tích, vậy, là đại lượng vật lý đặc biệt, tham gia danh sách rất ngắn đại lượng khác trong tự nhiên luôn được bảo toàn. Đại lượng bảo toàn khác bao gồm năng lượng, động lượng và mômen động lượng.</p></section>
+      
+      <div id="eip-116"><header><h3>Khám phá PhET</h3></header><section>
+<div><h4>Bóng và tĩnh điện</h4>
+<p id="eip-idm1078899952">Vì sao bóng dính áo len của bạn? Cọ bóng trên áo len, rồi thả bóng và nó bay qua và dính áo len. Xem điện tích trong áo len, bóng và tường.</p>
+<div>
+  <div><a href="http://openstax.org/books/college-physics-ap-courses-2e/pages/18-1-static-electricity-and-charge-conservation-of-charge">Access multimedia content</a>
+<iframe src="https://openstax.org/l/28balloons" loading="lazy"><!-- no-selfclose --></iframe></div>
+  </div>
+</div></section></div>
+
+
+
+
+      
+      
+
+
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_f2f59eb2-3373-4243-85f7-03c5e71a4258"><h2 id="page_f2f59eb2-3373-4243-85f7-03c5e71a4258_titlecreatedbycookbook">18.2 Vật dẫn và vật cách điện</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Định nghĩa vật dẫn và vật cách điện, giải thích khác biệt, và cho ví dụ mỗi loại.</li>
+<li>Mô tả ba phương pháp tích điện vật.</li>
+<li>Giải thích điều gì xảy ra với lực điện khi bạn di chuyển xa hơn nguồn.</li>
+<li>Định nghĩa phân cực.</li>
+</ul>
+  </section>
+    
+    <div id="import-auto-id1814585"><figure><span id="import-auto-id2244990">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/28337e65da2e5c6a2935f9556bf03539195bbfee" alt="Bộ sạc nguồn đen này kết nối máy tính xách tay ổ điện, cho phép máy tính xách tay sạc." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+    <figcaption>Hình 18.10 Bộ chuyển đổi nguồn này dùng dây và đầu nối kim loại để dẫn điện từ ổ cắm tường đến máy tính xách tay. Dây dẫn cho phép electron di chuyển tự do qua cáp, được che chắn bằng cao su và nhựa. Vật liệu này hoạt động như vật cách điện không cho phép điện tích thoát ra ngoài. (ghi công: Evan-Amos, Wikimedia Commons)</figcaption></figure></div><p id="import-auto-id2220081">Một số chất, chẳng hạn như kim loại và nước muối, cho phép điện tích di chuyển qua chúng tương đối dễ dàng. Một số electron trong kim loại và vật dẫn tương tự không bị liên kết với nguyên tử riêng lẻ hoặc vị trí trong vật liệu. Electron tự do này có thể di chuyển qua vật liệu nhiều như không khí di chuyển qua cát lỏng. Mọi chất có electron tự do và cho phép điện tích di chuyển tương đối tự do qua nó được gọi là vật dẫn. Electron di chuyển có thể va chạm nguyên tử và phân tử cố định, mất một số năng lượng, nhưng chúng có thể di chuyển trong vật dẫn. Chất siêu dẫn cho phép di chuyển điện tích không mất năng lượng. Nước muối và vật liệu dẫn tương tự khác chứa ion tự do có thể di chuyển qua chúng. Ion là nguyên tử hoặc phân tử có tổng điện tích dương hoặc âm (khác không). Nói cách khác, tổng số electron không bằng tổng số proton.</p><p id="import-auto-id2227464">Chất khác, chẳng hạn như thủy tinh, không cho phép điện tích di chuyển qua chúng. Chúng được gọi là vật cách điện. Electron và ion trong vật cách điện bị liên kết trong cấu trúc và không thể di chuyển dễ dàng — chậm hơn tới 10231023 lần so với trong vật dẫn. Nước tinh khiết và muối ăn khô là vật cách điện, chẳng hạn, trong khi muối nóng chảy và nước muối là vật dẫn.</p>
+
+    
+
+    <div id="import-auto-id1532130"><figure><span id="import-auto-id1522484">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d69ea59385c362c2071d7fc506618e95bd4bb1ee" alt="Phần a, điện nghiệm cho thấy. Thanh thủy tinh dấu dương gần đầu điện nghiệm dấu âm và lá dấu cộng. Phần b, thanh thủy tinh dấu dương tiếp xúc đầu điện nghiệm dấu âm. Dấu âm cho thấy di chuyển thanh mũi tên chỉ thanh. Bề mặt lá giờ cả điện tích dương và âm. Phần c, thanh thủy tinh vắng. Đầu và lá điện nghiệm cả dấu dương và âm." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 18.11 Điện nghiệm là dụng cụ ưa thích trong trình diễn vật lý và phòng thí nghiệm học sinh. Nó thường được làm với lá vàng treo từ thân kim loại (dẫn điện) và được cách điện không khí phòng trong hộp tường thủy tinh. (a) Thanh thủy tinh tích điện dương được đưa gần đầu điện nghiệm, hút electron đến đỉnh và để lại điện tích dương ròng trên lá. Điện tích cùng loại trong lá vàng nhẹ linh hoạt đẩy nhau, tách chúng. (b) Khi thanh chạm bóng, electron bị hút và truyền, giảm điện tích ròng trên thanh thủy tinh nhưng để lại điện nghiệm tích điện dương. (c) Điện tích thừa phân bố đều trong thân và lá điện nghiệm khi thanh thủy tinh được lấy đi.</figcaption></figure></div><section id="fs-id2040156"><h3>Tích điện bằng tiếp xúc</h3>
+    <p id="import-auto-id2048141">Hình 18.11 cho thấy điện nghiệm được tích điện bằng cách chạm nó với thanh thủy tinh tích điện dương. Vì thanh thủy tinh là vật cách điện, nó phải thực sự chạm điện nghiệm để truyền điện tích đến hoặc từ nó. (Lưu ý điện tích dương phụ nằm trên bề mặt thanh thủy tinh kết quả cọ nó với lụa trước khi bắt đầu thí nghiệm.) Vì chỉ electron di chuyển trong kim loại, chúng ta thấy chúng bị hút đến đỉnh điện nghiệm. Ở đó, một số được truyền đến thanh dương bằng chạm, để lại điện nghiệm điện tích dương ròng.</p>
+    <p id="import-auto-id1839802">Lực đẩy tĩnh điện trong lá điện nghiệm tích điện tách chúng. Lực tĩnh điện có thành phần ngang dẫn đến lá di chuyển ra xa cũng như thành phần dọc cân bằng lực hấp dẫn. Tương tự, điện nghiệm có thể tích điện âm bằng tiếp xúc vật tích điện âm.</p>
+    </section>
+    
+    <section id="fs-id2022811"><h3>Tích điện bằng cảm ứng</h3>
+    <p id="import-auto-id1859831">Không cần truyền điện tích thừa trực tiếp đến vật để tích điện nó. Hình 18.12 cho thấy phương pháp cảm ứng trong đó điện tích được tạo trong vật gần, không tiếp xúc trực tiếp. Ở đây chúng ta thấy hai cầu kim loại trung hòa tiếp xúc nhau nhưng cách điện phần còn lại thế giới. Thanh tích điện dương được đưa gần một cầu, hút điện tích âm đến phía đó, để lại cầu kia tích điện dương.</p>
+    <p id="import-auto-id938484">Đây là ví dụ phân cực cảm ứng vật trung hòa. Phân cực là tách điện tích trong vật vẫn trung hòa. Nếu cầu giờ tách (trước thanh kéo đi), mỗi cầu sẽ có điện tích ròng. Lưu ý vật gần nhất thanh tích điện nhận điện tích ngược khi tích điện bằng cảm ứng. Lưu ý cũng không điện tích nào lấy đi thanh tích điện, sao cho quá trình này có thể lặp lại không làm cạn nguồn điện tích thừa.</p>
+    <p id="import-auto-id1444773">Phương pháp tích điện bằng cảm ứng khác được cho thấy trong Hình 18.13. Cầu kim loại trung hòa phân cực khi thanh tích điện được đưa gần nó. Cầu sau đó nối đất, nghĩa dây dẫn chạy từ cầu đến đất. Vì Trái Đất lớn và hầu hết đất là vật dẫn tốt, nó có thể cung cấp hoặc chấp nhận điện tích thừa dễ dàng. Trường hợp này, electron bị hút đến cầu qua dây gọi là dây nối đất, vì nó cung cấp đường dẫn đến đất. Kết nối đất bị ngắt trước thanh tích điện lấy đi, để lại cầu điện tích thừa ngược thanh. Lại, điện tích ngược đạt được khi tích điện bằng cảm ứng và thanh tích điện không mất điện tích thừa.</p>
+
+    <div id="import-auto-id1633568"><figure><span id="import-auto-id1560216">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b026aff1475384084618e7b661f1b35e08f01b63" alt="Phần a, cặp cầu kim loại trung hòa tiếp xúc. Phần b, thanh dấu dương gần bề mặt cầu và dấu âm cho thấy bề mặt hướng thanh và dấu dương cho thấy mặt ngoài cùng cầu khác. Phần c, thanh và cầu không tiếp xúc. Bề mặt ngoài cùng cầu dấu âm và bề mặt ngoài cùng cầu khác dấu dương. Phần d, thanh thủy tinh không cho thấy. Bề mặt trong cầu kim loại điện tích ngược. Cầu dấu âm và cầu khác dấu dương đối diện nhau." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+    <figcaption>Hình 18.12 Tích điện bằng cảm ứng. (a) Hai cầu kim loại không tích điện hoặc trung hòa tiếp xúc nhau nhưng cách điện phần còn lại thế giới. (b) Thanh thủy tinh tích điện dương được đưa gần cầu trái, hút điện tích âm và để lại cầu kia tích điện dương. (c) Cầu tách trước thanh lấy đi, vì vậy tách điện tích âm và dương. (d) Cầu giữ điện tích ròng sau thanh cảm ứng lấy đi — không bao giờ bị chạm vật tích điện.</figcaption></figure></div><div id="import-auto-id2122248"><figure><span id="import-auto-id1099304">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e344e1f307216d3184fa8f62ff39fb82b078302b" alt="Phần a, thanh dấu dương đưa gần cầu kim loại trung hòa. Bề mặt hướng thanh dấu âm và bề mặt khác dấu dương. Phần b, thanh dấu dương gần bề mặt cầu dấu âm và bề mặt khác số dấu dương thấp và dây gắn mặt kết nối đất. Phần c, thanh dấu dương gần bề mặt cầu dấu âm và bề mặt khác số dấu dương thấp. Phần d, thanh dương vắng, và cầu dấu âm." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+    <figcaption>Hình 18.13 Tích điện bằng cảm ứng, dùng kết nối đất. (a) Thanh tích điện dương được đưa gần cầu kim loại trung hòa, phân cực nó. (b) Cầu nối đất, cho phép electron hút từ nguồn dồi dào Trái Đất. (c) Kết nối đất bị ngắt. (d) Thanh dương lấy đi, để lại cầu điện tích âm cảm ứng.</figcaption></figure></div><div id="import-auto-id1973664"><figure><span id="import-auto-id2040203">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/52b1610af24184c0fa282749993e6914a36d090a" alt="Quan điểm vi mô vật cho thấy. Thanh dương dấu dương gần vật cách điện. Đầu âm mọi phân tử vật cách điện căn hướng thanh và đầu dương mọi phân tử cho thấy cầu xa thanh. Phần b, thanh âm dấu âm gần vật cách điện. Đầu dương mọi phân tử vật cách điện căn hướng thanh và đầu âm mọi phân tử cho thấy cầu xa thanh. Phần c, thanh dấu âm và vật cách điện bề mặt gần thanh hơn dấu dương. Bề mặt khác dấu âm." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 18.14 Cả vật dương và âm hút vật trung hòa bằng cách phân cực phân tử của nó. (a) Vật dương đưa gần vật cách điện trung hòa phân cực phân tử của nó. Có dịch chuyển nhẹ phân bố electron quay quanh phân tử, với điện tích khác loại đưa gần hơn và điện tích cùng loại di chuyển ra xa. Vì lực tĩnh điện giảm khoảng cách, có hút ròng. (b) Vật âm tạo phân cực ngược, nhưng lại hút vật trung hòa. (c) Cùng hiệu ứng xảy ra vật dẫn; vì điện tích khác loại gần hơn, có hút ròng.</figcaption></figure></div><p id="import-auto-id1908268">Vật trung hòa có thể bị hút mọi vật tích điện. Mẩu rơm hút hổ phách đánh bóng trung hòa, chẳng hạn. Nếu bạn chạy lược nhựa qua tóc, lược tích điện có thể nhặt mẩu giấy trung hòa. Hình 18.14 cho thấy phân cực nguyên tử và phân tử vật trung hòa dẫn đến hút chúng đến vật tích điện như thế nào.</p>
+    <p id="import-auto-id1890593">Khi thanh tích điện đưa gần chất trung hòa, vật cách điện trường hợp này, phân bố điện tích nguyên tử và phân tử dịch chuyển nhẹ. Điện tích ngược hút gần thanh tích điện ngoài hơn, trong khi điện tích cùng loại đẩy. Vì lực tĩnh điện giảm khoảng cách, lực đẩy điện tích cùng loại yếu hơn hút điện tích khác loại, và vì vậy có hút ròng. Vì vậy thanh thủy tinh tích điện dương hút mẩu giấy trung hòa, như thanh cao su tích điện âm sẽ. Một số phân tử, như nước, là phân tử phân cực. Phân tử phân cực có tách điện tích tự nhiên hoặc vốn có, dù chúng trung hòa tổng thể. Phân tử phân cực đặc biệt bị ảnh hưởng vật tích điện khác và cho thấy hiệu ứng phân cực lớn hơn phân tử phân bố điện tích tự nhiên đều.</p>
+
+    <div id="fs-id1824436"><header><h3>Kiểm tra mức hiểu</h3></header><section>
+<div id="fs-id2044642"><div>
+        <p id="eip-id1639352">Bạn có thể giải thích hút nước đến thanh tích điện hình dưới không?</p><div id="import-auto-id1559308"><figure><span id="import-auto-id1599968">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5c3aefea7437f208a9a5d1f203806c2686c2f0b8" alt="Nước chảy ống hút thủy tinh thay đổi đường thanh tích điện đưa gần nó." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+    <figcaption>Hình 18.15</figcaption></figure></div>
+    </div></div>
+    <details id="fs-id1824436-solution">
+        <summary/>
+        <section><h4>Lời giải</h4>
+<div>
+    <p id="import-auto-id1924776">Phân tử nước phân cực, cho chúng phía hơi dương và hơi âm. Điều này làm nước còn dễ bị hút thanh tích điện hơn. Ngoài ra, nước máy chứa ion hòa tan (điện tích dương và âm). Khi nước chảy xuống, do lực hấp dẫn, vật dẫn tích điện tác dụng hút ròng điện tích ngược dòng nước, kéo nó gần hơn.</p></div></section>
+      </details>
+    </section></div></section>
+    
+    <div id="eip-722"><header><h3>Khám phá PhET</h3></header><section>
+<div><h4>John Travoltage</h4>
+<p id="eip-idm363185840">Làm tia lửa bay với John Travoltage. Lắc chân Johnnie và anh ta nhặt điện tích thảm. Đưa tay anh ta gần tay nắm cửa và loại bỏ điện tích thừa.</p>
+<div>
+  <div><a href="http://openstax.org/books/college-physics-ap-courses-2e/pages/18-2-conductors-and-insulators">Access multimedia content</a>
+<iframe src="https://openstax.org/l/02john_travoltage" loading="lazy"><!-- no-selfclose --></iframe></div>
+  </div>
+</div></section></div>
+
+
+
+
+
+
+    
+    
+   
+   
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_6bcb560d-d0eb-4c91-9ac0-5ef46b68fd05"><h2 id="page_6bcb560d-d0eb-4c91-9ac0-5ef46b68fd05_titlecreatedbycookbook">18.3 Vật dẫn và điện trường cân bằng tĩnh</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Liệt kê ba tính chất vật dẫn cân bằng tĩnh điện.</li>
+<li>Giải thích hiệu ứng điện trường điện tích tự do vật dẫn.</li>
+<li>Giải thích vì sao không điện trường nào có thể tồn tại bên trong vật dẫn.</li>
+<li>Mô tả điện trường bao quanh Trái Đất.</li>
+<li>Giải thích điều gì xảy ra điện trường áp vật dẫn không đều.</li>
+<li>Mô tả cột thu lôi hoạt động như thế nào.</li>
+<li>Giải thích xe kim loại có thể bảo vệ hành khách bên trong điện trường nguy hiểm dây đổ chạm xe gây ra như thế nào.</li>
+</ul>
+  </section>
+    
+    <p id="import-auto-id3081522">Vật dẫn chứa điện tích tự do di chuyển dễ dàng. Khi điện tích thừa đặt vật dẫn hoặc vật dẫn đưa điện trường tĩnh, điện tích vật dẫn nhanh chóng đáp ứng đạt trạng thái ổn định gọi cân bằng tĩnh điện.</p>
+    
+    <p id="import-auto-id2970817">Hình 18.16 cho thấy hiệu ứng điện trường điện tích tự do vật dẫn. Điện tích tự do di chuyển cho đến khi trường vuông góc bề mặt vật dẫn. Không thể có thành phần trường song song bề mặt cân bằng tĩnh điện, vì, nếu có, nó sẽ tạo di chuyển điện tích thêm. Điện tích tự do dương cho thấy, nhưng điện tích tự do có thể dương hoặc âm và, thực tế, âm kim loại. Chuyển động điện tích dương tương đương chuyển động điện tích âm hướng ngược.</p>
+ 
+      
+ 
+      <div id="import-auto-id3230544"><figure><span id="import-auto-id2402594">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/2b541ee5930b94542ea8540feb3e762da381590e" alt="Phần a, điện trường E tồn tại góc nào đó ngang áp vật dẫn. Thành phần trường E song song dọc trục x biểu diễn mũi tên vectơ và E vuông góc khác, dọc trục y biểu diễn mũi tên vectơ. Điện tích bên trong vật dẫn di chuyển dọc trục x vì vậy lực tác dụng F song song, bằng q nhân E song song. Phần b, điện tích cho thấy bên trong vật dẫn và điện trường biểu diễn mũi tên vectơ chỉ lên bắt đầu bề mặt vật dẫn." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+        
+      <figcaption>Hình 18.16 Khi điện trường EE áp vật dẫn, điện tích tự do bên trong vật dẫn di chuyển cho đến khi trường vuông góc bề mặt. (a) Điện trường là đại lượng vectơ, cả thành phần song song và vuông góc. Thành phần song song (E∥E∥) tác dụng lực (F∥F∥) điện tích tự do qq, di chuyển điện tích cho đến khi F∥=0F∥=0. (b) Trường kết quả vuông góc bề mặt. Điện tích tự do đưa bề mặt vật dẫn, để lại lực tĩnh điện cân bằng.</figcaption></figure></div><p id="import-auto-id1420106">Vật dẫn đặt điện trường sẽ phân cực. Hình 18.17 cho thấy kết quả đặt vật dẫn trung hòa điện trường ban đầu đều. Trường trở nên mạnh hơn gần vật dẫn nhưng biến mất hoàn toàn bên trong nó.</p>
+  
+  
+    
+  
+  
+    <div id="import-auto-id2453144"><figure><span id="import-auto-id1986389">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/569a9eaf5cdf6f61dd0e02a53774d999017a6992" alt="Vật dẫn cầu đặt điện trường ngoài. Đường sức cho thấy chạy trái phải. Đường sức vào và rời vật dẫn góc vuông. Điện tích âm tích tụ bề mặt trái vật dẫn và điện tích dương tích tụ bề mặt phải vật dẫn." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+      
+    <figcaption>Hình 18.17 Minh họa này cho thấy vật dẫn cầu cân bằng tĩnh điện trường ban đầu đều. Điện tích tự do di chuyển vật dẫn, phân cực nó, cho đến khi đường sức điện trường vuông góc bề mặt. Đường sức kết thúc điện tích âm thừa một phần bề mặt và bắt đầu lại điện tích dương thừa phía ngược. Không điện trường nào tồn tại bên trong vật dẫn, vì điện tích tự do vật dẫn sẽ tiếp tục di chuyển đáp ứng mọi trường cho đến khi nó trung hòa.</figcaption></figure></div><div id="fs-id2660797"><header><h3>Cảnh báo hiểu lầm: điện trường bên trong vật dẫn</h3></header><section>
+<div>
+    
+    <p id="import-auto-id2589598">Điện tích thừa đặt vật dẫn cầu đẩy và di chuyển cho đến khi chúng phân bố đều, như cho thấy Hình 18.18. Điện tích thừa ép bề mặt cho đến khi trường bên trong vật dẫn bằng không. Bên ngoài vật dẫn, trường đúng giống vật dẫn thay điện tích điểm tâm bằng điện tích thừa.</p>
+    
+      
+    <div id="import-auto-id2594136"><figure><span id="import-auto-id2661903">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/46a5869ea585ca5a92ebf2692aadaa45511dfdcf" alt="Cầu tích điện dương cho thấy và điện tích dương phân bố khắp bề mặt. Đường sức điện trường phát cầu không gian cho thấy mũi tên vectơ chỉ ra." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+      
+    <figcaption>Hình 18.18 Lực đẩy lẫn nhau điện tích dương thừa vật dẫn cầu phân bố chúng đều bề mặt. Điện trường kết quả vuông góc bề mặt và không bên trong. Bên ngoài vật dẫn, trường giống hệt trường điện tích điểm tâm bằng điện tích thừa.</figcaption></figure></div></div></section></div><div id="fs-id3032178"><header><h3>Tính chất vật dẫn cân bằng tĩnh điện</h3></header><section>
+<div>
+<ol id="fs-id2394081"><li id="import-auto-id1577562">Điện trường bằng không bên trong vật dẫn.</li>
+    <li id="import-auto-id1575688">Ngay bên ngoài vật dẫn, đường sức điện trường vuông góc bề mặt, kết thúc hoặc bắt đầu điện tích bề mặt.</li>
+    <li id="import-auto-id1236511">Mọi điện tích thừa nằm hoàn toàn bề mặt hoặc các bề mặt vật dẫn.</li>
+</ol>
+    </div></section></div>
+  
+    
+  
+    <p id="import-auto-id1446943">Tính chất vật dẫn nhất quán tình huống đã thảo luận và có thể dùng phân tích mọi vật dẫn cân bằng tĩnh điện. Điều này có thể dẫn đến hiểu biết mới thú vị, như mô tả dưới.</p>
+    
+    <p id="import-auto-id2662934">Làm thế nào điện trường rất đều có thể tạo? Xét hệ hai tấm kim loại điện tích ngược, như cho thấy Hình 18.19. Tính chất vật dẫn cân bằng tĩnh điện chỉ điện trường giữa tấm sẽ đều cường độ và hướng. Ngoại trừ gần mép, điện tích thừa phân bố đều, tạo đường sức cách đều (do đó đều cường độ) và vuông góc bề mặt (do đó đều hướng, vì tấm phẳng). Hiệu ứng mép ít quan trọng khi tấm gần nhau.</p>
+ 
+  
+    
+ 
+  
+    <div id="import-auto-id2594161"><figure><span id="import-auto-id1842860">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a6e9099c00d9b582fb42bb7d3c52b53264ca1725" alt="Hai tấm kim loại tích điện cho thấy. Tấm dưới điện tích âm và tấm trên điện tích dương. Đường sức điện trường bắt đầu tấm dương và vào tấm âm biểu diễn mũi tên." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+      
+    <figcaption>Hình 18.19 Hai tấm kim loại điện tích thừa bằng, nhưng ngược. Trường giữa chúng đều cường độ và hướng ngoại trừ gần mép. Một ứng dụng trường như vậy tạo gia tốc đều điện tích giữa tấm, như súng electron truyền hình CRT kiểu cũ (loại ống tia catốt thay màn hình LCD).</figcaption></figure></div><section id="fs-id1993364"><h3>Điện trường Trái Đất</h3>
+    <p id="import-auto-id1562038">Điện trường gần đều khoảng 150 N/C, hướng xuống, bao quanh Trái Đất, độ lớn tăng nhẹ khi chúng ta đến gần bề mặt hơn. Điều gì gây điện trường? Khoảng 100 km trên bề mặt Trái Đất chúng ta có lớp hạt tích điện, gọi tầng điện ly. Tầng điện ly chịu trách nhiệm dải hiện tượng bao gồm điện trường bao quanh Trái Đất. Thời tiết tốt tầng điện ly dương và Trái Đất phần lớn âm, duy trì điện trường (Hình 18.20(a)).</p>
+    <p id="import-auto-id1972718">Điều kiện bão mây tạo và điện trường cục bộ có thể lớn hơn và đảo hướng (Hình 18.20(b)). Phân bố điện tích chính xác phụ thuộc điều kiện cục bộ, và biến thể Hình 18.20(b) có thể.</p>
+    <p id="import-auto-id3259486">Nếu điện trường đủ lớn, tính chất cách điện vật liệu bao quanh phá vỡ và nó trở nên dẫn điện. Không khí điều này xảy ra khoảng 3×1063×106 N/C. Không khí ion hóa ion và electron tái kết hợp, và chúng ta nhận phóng dạng tia lửa sét và phóng corona.</p>
+  
+  
+      <div id="import-auto-id3162895"><figure><span id="import-auto-id3028283">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3f2c32b9b48d402db80d99571ee30d37f3dc806c" alt="Phần a, trẻ thả diều hai người đàn ông cánh đồng mở ngày nắng sáng. Phần b, sét xuất hiện thể nước thời tiết bão." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+        
+      <figcaption>Hình 18.20 Điện trường Trái Đất. (a) Trường thời tiết tốt. Trái Đất và tầng điện ly (lớp hạt tích điện) đều vật dẫn. Chúng tạo điện trường đều khoảng 150 N/C. (ghi công: D. H. Parks) (b) Trường bão. Sự hiện diện mây bão, điện trường cục bộ có thể lớn hơn. Trường rất cao, tính chất cách điện không khí phá vỡ và sét có thể xảy ra. (ghi công: Jan-Joost Verhoef)</figcaption></figure></div></section>
+  
+  
+  
+  <section id="fs-id2669757"><h3>Điện trường bề mặt không đều</h3>
+    <p id="import-auto-id3175345">Đến nay chúng ta đã xét điện tích thừa bề mặt vật dẫn trơn, đối xứng. Điều gì xảy ra nếu vật dẫn có góc sắc hoặc nhọn? Điện tích thừa vật dẫn không đều tập trung điểm sắc nhất. Ngoài ra, điện tích thừa có thể di chuyển trên hoặc khỏi vật dẫn điểm sắc nhất.</p>
+    <p id="import-auto-id1132467">Để thấy điều này xảy ra như thế nào và vì sao, xét vật dẫn tích điện Hình 18.21. Lực đẩy tĩnh điện điện tích cùng loại hiệu quả nhất di chuyển chúng ra xa bề mặt phẳng nhất, và vì vậy chúng ít tập trung nhất ở đó. Điều này vì lực cặp điện tích giống hệt hai đầu vật dẫn giống hệt, nhưng thành phần lực song song bề mặt khác nhau. Thành phần song song bề mặt lớn nhất bề mặt phẳng nhất và, do đó, hiệu quả hơn di chuyển điện tích.</p>
+    <p id="import-auto-id2400840">Cùng hiệu ứng tạo vật dẫn điện trường áp ngoài, như thấy Hình 18.21 (c). Vì đường sức phải vuông góc bề mặt, nhiều đường tập trung phần cong nhất.</p>
+    
+    
+      <div id="import-auto-id2398984"><figure><span id="import-auto-id2617779">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/8b7c04966bad440162297537f08912158b572065" alt="Phần a, vật dẫn cho thấy hình không đối xứng. Cặp điện tích giống hệt đầu ngược vật dẫn thành phần lực tương tự biểu diễn mũi tên. Phần b, vật không đối xứng điện tích dương bề mặt. Đường sức điện trường cho thấy phát vuông góc bề mặt vật dẫn biểu diễn mũi tên vectơ. Phần c, đường sức trong và quanh vật dẫn chạy trái phải cho thấy. Bề mặt trái vật dẫn điện tích âm và bề mặt phải điện tích dương. Đường sức vào và rời vật dẫn góc vuông." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+        
+      <figcaption>Hình 18.21 Điện tích thừa vật dẫn không đều tập trung nhất vị trí cong lớn nhất. (a) Lực cặp điện tích giống hệt hai đầu vật dẫn giống hệt, nhưng thành phần lực song song bề mặt khác nhau. Chính F∥F∥ di chuyển điện tích ra xa khi chúng đến bề mặt. (b) F∥F∥ nhỏ nhất đầu nhọn hơn, điện tích để lại gần nhau hơn, tạo điện trường cho thấy. (c) Vật dẫn không tích điện điện trường ban đầu đều phân cực, điện tích tập trung nhất đầu nhọn nhất.</figcaption></figure></div></section>
+  
+      
+  
+      <section id="fs-id2058024"><h3>Ứng dụng vật dẫn</h3>
+    <p id="import-auto-id3450035">Bề mặt cong rất sắc, như cho thấy Hình 18.22, điện tích tập trung điểm đến mức điện trường kết quả có thể đủ lớn lấy chúng bề mặt. Điều này có thể hữu ích.</p>
+    <p id="import-auto-id2399976">Cột thu lôi hoạt động tốt nhất khi chúng nhọn nhất. Điện tích lớn tạo mây bão cảm ứng điện tích ngược tòa nhà có thể dẫn đến tia sét đánh tòa nhà. Điện tích cảm ứng xả liên tục cột thu lôi, ngăn sét đánh kịch tính hơn.</p>
+    <p id="import-auto-id2578321">Tất nhiên, đôi khi chúng ta muốn ngăn truyền điện tích thay vì tạo điều kiện. Trường hợp đó, vật dẫn nên rất trơn và có bán kính cong lớn nhất có thể. (Xem Hình 18.23.) Bề mặt trơn dùng đường truyền điện áp cao, chẳng hạn, tránh rò điện tích không khí.</p>
+    <p id="import-auto-id3119606">Thiết bị khác dùng một số nguyên lý này là lồng Faraday. Đây là lá chắn kim loại bao thể tích. Mọi điện tích sẽ nằm bề mặt ngoài lá chắn này, và sẽ không có điện trường bên trong. Lồng Faraday dùng cấm điện trường lạc môi trường cản phép đo nhạy, chẳng hạn như tín hiệu điện tế bào thần kinh.</p><p id="import-auto-id3079151">Bão điện nếu bạn lái xe, tốt nhất ở bên trong xe vì thân kim loại hoạt động lồng Faraday điện trường không bên trong. Nếu gần sét đánh, hiệu ứng của nó cảm thấy bên ngoài xe và bên trong không bị ảnh hưởng, miễn bạn ở hoàn toàn bên trong. Điều này cũng đúng nếu dây điện hoạt động (“nóng”) bị đứt (bão hoặc tai nạn) và rơi xe bạn.</p>
+   
+  
+    <div id="import-auto-id2677542"><figure><span id="import-auto-id3138839">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/49dc3853d86afc55e21fc9480a0f354de3902b55" alt="Vật dẫn tích điện dương hình nón cho thấy hầu hết điện tích dương tích tụ đầu. Đường sức biểu diễn mũi tên phát góc vuông bề mặt vật dẫn hướng ra. Mật độ đường sức lớn hơn đầu nón bề mặt khác." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+      
+    <figcaption>Hình 18.22 Vật dẫn rất nhọn có tập trung điện tích lớn điểm. Điện trường rất mạnh điểm và có thể tác dụng lực đủ lớn truyền điện tích trên hoặc khỏi vật dẫn. Cột thu lôi dùng ngăn tích tụ điện tích thừa lớn cấu trúc và, vì vậy, nhọn.</figcaption></figure></div><div id="import-auto-id1993313"><figure><span id="import-auto-id1398675">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ea7956aef7bd40a92f8b9d2458cd7d665a210934" alt="Phần a, cột thu lôi cho thấy mái nhà. Phần b, người chạm cầu kim loại Van De Graaff và tóc dựng lên." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+      
+    <figcaption>Hình 18.23 (a) Cột thu lôi nhọn tạo điều kiện truyền điện tích. (ghi công: Romaine, Wikimedia Commons) (b) Máy phát Van de Graaff này có bề mặt trơn bán kính cong lớn ngăn truyền điện tích và cho phép điện áp lớn tạo. Lực đẩy lẫn nhau điện tích cùng loại rõ ràng tóc người chạm cầu kim loại. (ghi công: Jon ‘ShakataGaNai’ Davis/Wikimedia Commons).</figcaption></figure></div></section>
+  
+ 
+  
+ 
+    
+    
+  
+    
+  
+    
+  
+ 
+  
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_e3e62326-ebb7-4810-a202-e4e690745b76"><h2 id="page_e3e62326-ebb7-4810-a202-e4e690745b76_titlecreatedbycookbook">18.4 Định luật Coulomb</h2>
+  
+  <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+    <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+    <ul id="list-00001">
+<li>Nêu định luật Coulomb theo cách lực tĩnh điện thay đổi khoảng cách hai vật.</li>
+<li>Tính lực tĩnh điện hai lực điểm tích điện, chẳng hạn như electron hoặc proton.</li>
+<li>So sánh lực tĩnh điện hút hấp dẫn proton và electron; người và Trái Đất.</li>
+</ul>
+    </section>
+
+        
+
+        <div id="import-auto-id1411473"><figure><span id="import-auto-id3109340">
+            <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/64fe877fa7dd2614714bd8c54b68a8b1aad12df6" alt="Hai thiên hà xoắn cho thấy hút hấp dẫn mạnh chúng cánh dường như vươn nhau." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+            <figcaption>Hình 18.24 Hình NASA Arp 87 này cho thấy kết quả hút hấp dẫn mạnh hai thiên hà. Ngược lại, mức dưới nguyên tử, hút tĩnh điện hai vật, chẳng hạn như electron và proton, lớn hơn nhiều hút lẫn nhau do hấp dẫn. (ghi công: NASA/HST)</figcaption></figure></div><p id="import-auto-id2680205">Qua công việc nhà khoa học cuối thế kỷ 18, đặc điểm chính lực tĩnh điện — tồn tại hai loại điện tích, quan sát điện tích cùng loại đẩy, điện tích khác loại hút, và giảm lực khoảng cách — cuối cùng tinh chỉnh, và biểu diễn công thức toán học. Công thức toán học lực tĩnh điện được gọi là định luật Coulomb theo nhà vật lý Pháp Charles Coulomb (1736–1806), người thực hiện thí nghiệm và đầu tiên đề xuất công thức tính nó.</p>
+        
+        <div id="fs-id3165164"><header><h3>Định luật Coulomb</h3></header><section>
+<div>
+
+            <div id="eip-575"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>F</mi><mo>=</mo><mi>k</mi></mrow><mfrac><mrow><mo>|</mo><msub><mi>q</mi><mrow><mn>1</mn></mrow></msub><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub><mo>|</mo></mrow><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mo>.</mo><mrow/></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>F</mi><mo>=</mo><mi>k</mi></mrow><mfrac><mrow><mo>|</mo><msub><mi>q</mi><mrow><mn>1</mn></mrow></msub><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub><mo>|</mo></mrow><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mo>.</mo><mrow/></mrow></annotation-xml></semantics></math><div>
+  <span>18.3</span>
+</div>
+</div><p id="import-auto-id1571093">Định luật Coulomb tính độ lớn lực FF hai điện tích điểm, q1q1 và q2q2, tách khoảng cách rr. Đơn vị SI, hằng số kk bằng</p><div id="eip-538"><math><semantics><mrow><mrow><mrow><mrow><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow><mtext>.</mtext><mrow><mtext>988</mtext>
+
+<mo>×</mo><msup><mtext>10</mtext><mrow><mn>9</mn></mrow></msup></mrow>
+
+<mrow><mfrac><mrow><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>C</mtext><mrow><mn>2</mn></mrow></msup></mfrac>
+
+<mo>≈</mo><mn>8</mn></mrow><mtext>.</mtext><mrow><mtext>99</mtext>
+<mo>×</mo><msup><mtext>10</mtext><mrow><mn>9</mn></mrow></msup></mrow>
+
+<mfrac><mrow><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>C</mtext><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mo>.</mo></mrow></mrow><annotation-xml><mrow><mrow><mrow><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow><mtext>.</mtext><mrow><mtext>988</mtext>
+
+<mo>×</mo><msup><mtext>10</mtext><mrow><mn>9</mn></mrow></msup></mrow>
+
+<mrow><mfrac><mrow><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>C</mtext><mrow><mn>2</mn></mrow></msup></mfrac>
+
+<mo>≈</mo><mn>8</mn></mrow><mtext>.</mtext><mrow><mtext>99</mtext>
+<mo>×</mo><msup><mtext>10</mtext><mrow><mn>9</mn></mrow></msup></mrow>
+
+<mfrac><mrow><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>C</mtext><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/><mo>.</mo></mrow></annotation-xml></semantics></math><div>
+  <span>18.4</span>
+</div>
+</div><p id="import-auto-id1828612">Lực tĩnh điện là đại lượng vectơ và biểu diễn đơn vị newton. Lực được hiểu dọc đường nối hai điện tích. (Xem Hình 18.25.)</p>
+        </div></section></div><p id="import-auto-id1447116">Dù công thức định luật Coulomb đơn giản, không phải nhiệm vụ nhỏ chứng minh nó. Thí nghiệm Coulomb làm, thiết bị nguyên thủy sẵn có khi đó, khó khăn. Thí nghiệm hiện đại đã kiểm chứng định luật Coulomb độ chính xác lớn. Chẳng hạn, đã cho thấy lực tỉ lệ nghịch khoảng cách hai vật bình phương F∝1/r2F∝1/r2 độ chính xác 1 phần 10161016. Không ngoại lệ nào từng tìm thấy, ngay cả khoảng cách nhỏ nguyên tử.</p>
+
+          
+
+          <div id="import-auto-id3397088"><figure><span id="import-auto-id2653996">
+            <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/fa231d052762f35a213a5bca5dd477c3c845313f" alt="Phần a, hai điện tích q một và q hai cho thấy khoảng cách r. Mũi tên vectơ lực F một hai chỉ trái và tác dụng q một. Mũi tên vectơ lực F hai một chỉ phải và tác dụng q hai. Cả hai lực tác dụng hướng ngược và biểu diễn mũi tên chiều dài bằng. Phần b, hai điện tích q một và q hai cho thấy khoảng cách r. Mũi tên vectơ lực F một hai chỉ phải và tác dụng q một. Mũi tên vectơ lực F hai một chỉ trái và tác dụng q hai. Cả hai lực tác dụng nhau và biểu diễn mũi tên chiều dài bằng." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+            <figcaption>Hình 18.25 Độ lớn lực tĩnh điện FF điện tích điểm q1q1 và q2q2 tách khoảng cách rr được cho định luật Coulomb. Lưu ý định luật thứ ba Newton (mọi lực tác dụng tạo lực bằng và ngược) áp dụng như thường — lực q1q1 bằng độ lớn và ngược hướng lực nó tác dụng q2q2. (a) Điện tích cùng loại. (b) Điện tích khác loại.</figcaption></figure></div>
+
+
+        
+
+
+        <div id="fs-id1945968"><header><h3>Ví dụ 18.1</h3></header><section>
+<div><h4>Lực Coulomb mạnh như thế nào so lực hấp dẫn?</h4><p id="import-auto-id3250393">So sánh lực tĩnh điện giữa electron và proton tách 0.530×10−10m0.530×10−10m với lực hấp dẫn giữa chúng. Khoảng cách này là khoảng cách trung bình của chúng trong nguyên tử hydro.</p><p id="import-auto-id2000888"/><h4>Chiến lược</h4>
+            <p id="import-auto-id2000878">Để so sánh hai lực, trước tiên chúng ta tính lực tĩnh điện dùng định luật Coulomb, F=k|q1q2|r2F=k|q1q2|r2. Sau đó chúng ta tính lực hấp dẫn dùng định luật hấp dẫn phổ quát Newton. Cuối cùng, chúng ta lấy tỉ số xem lực so sánh độ lớn như thế nào.</p><p id="import-auto-id1118563"/><h4>Lời giải</h4>
+            <p id="import-auto-id2000889">Thay thông tin cho và đã biết điện tích và khoảng cách electron và proton biểu thức định luật Coulomb cho</p>
+            <div id="eip-793"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>F</mi>
+                    <mo>=</mo>
+                    <mi>k</mi>
+                  </mrow>
+                  <mfrac>
+                    <mrow><mo>|</mo>
+                      <msub>
+                        <mi>q</mi>
+
+                          <mrow>
+                            <mn>1</mn>
+                          </mrow>
+
+                      </msub>
+                      <msub>
+                        <mi>q</mi>
+
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+
+                      </msub><mo>|</mo>
+                    </mrow>
+                    <msup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>F</mi>
+                    <mo>=</mo>
+                    <mi>k</mi>
+                  </mrow>
+                  <mfrac>
+                    <mrow><mo>|</mo>
+                      <msub>
+                        <mi>q</mi>
+
+                          <mrow>
+                            <mn>1</mn>
+                          </mrow>
+
+                      </msub>
+                      <msub>
+                        <mi>q</mi>
+
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+
+                      </msub><mo>|</mo>
+                    </mrow>
+                    <msup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+          </mrow></annotation-xml></semantics></math>
+<div>
+  <span>18.5</span>
+</div>
+</div><div id="eip-947"><math><semantics><mrow>
+        
+          <mrow>
+            <mrow>
+              <mtable>
+                <mtr>
+                  <mtd><mrow>
+                        <mrow>
+                          <mo>=</mo>
+                          <mrow>
+                            <mfenced>
+                              <mrow>
+                                <mn>8.99</mn>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext> 10</mtext>
+
+                                      <mrow>
+                                        <mn>9</mn>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow><mspace/>
+                                <mrow>
+                                  <mrow>
+                                    <mtext>N</mtext>
+                                    <mo>⋅</mo>
+                                    <msup>
+                                      <mtext> m</mtext>
+
+                                        <mrow>
+                                          <mn>2</mn>
+                                        </mrow>
+
+                                    </msup>
+                                  </mrow>
+                                  <mo>/</mo>
+                                  <msup>
+                                    <mtext>C</mtext>
+
+                                      <mrow>
+                                        <mn>2</mn>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow>
+                              </mrow>
+                            </mfenced>
+                            <mo>×</mo>
+                            <mfrac>
+                              <mrow>
+                                <mo>(</mo>
+                                <mtext>1.60</mtext>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext> 10</mtext>
+
+                                      <mrow>
+                                        <mtext>–19</mtext>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow><mspace/>
+                                <mtext>C</mtext>
+                                <mo>)</mo>
+                                <mo>(</mo>
+                                <mn>1.60</mn>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext> 10</mtext>
+
+                                      <mrow>
+                                        <mtext>–19 </mtext>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow><mspace/>
+                                <mtext>C</mtext>
+                                <mo>)</mo>
+                              </mrow>
+                              <mrow>
+                                <mo>(</mo>
+                                <mn>0.530</mn>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext> 10</mtext>
+
+                                      <mrow>
+                                        <mtext>–10</mtext>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow><mspace/>
+                                <mtext>m</mtext>
+                                <msup>
+                                  <mo>)</mo>
+
+                                    <mrow>
+                                      <mn>2</mn>
+                                    </mrow>
+
+                                </msup>
+                              </mrow>
+                            </mfrac>
+                          </mrow>
+                        </mrow>
+                      </mrow>
+                  </mtd></mtr>
+                <mtr>
+                </mtr>
+              </mtable>
+            </mrow>
+          </mrow>
+        
+      </mrow><annotation-xml><mrow>
+            <mrow>
+              <mtable>
+                <mtr>
+                  <mtd><mrow>
+                        <mrow>
+                          <mo>=</mo>
+                          <mrow>
+                            <mfenced>
+                              <mrow>
+                                <mn>8.99</mn>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext> 10</mtext>
+
+                                      <mrow>
+                                        <mn>9</mn>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow><mspace/>
+                                <mrow>
+                                  <mrow>
+                                    <mtext>N</mtext>
+                                    <mo>⋅</mo>
+                                    <msup>
+                                      <mtext> m</mtext>
+
+                                        <mrow>
+                                          <mn>2</mn>
+                                        </mrow>
+
+                                    </msup>
+                                  </mrow>
+                                  <mo>/</mo>
+                                  <msup>
+                                    <mtext>C</mtext>
+
+                                      <mrow>
+                                        <mn>2</mn>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow>
+                              </mrow>
+                            </mfenced>
+                            <mo>×</mo>
+                            <mfrac>
+                              <mrow>
+                                <mo>(</mo>
+                                <mtext>1.60</mtext>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext> 10</mtext>
+
+                                      <mrow>
+                                        <mtext>–19</mtext>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow><mspace/>
+                                <mtext>C</mtext>
+                                <mo>)</mo>
+                                <mo>(</mo>
+                                <mn>1.60</mn>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext> 10</mtext>
+
+                                      <mrow>
+                                        <mtext>–19 </mtext>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow><mspace/>
+                                <mtext>C</mtext>
+                                <mo>)</mo>
+                              </mrow>
+                              <mrow>
+                                <mo>(</mo>
+                                <mn>0.530</mn>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext> 10</mtext>
+
+                                      <mrow>
+                                        <mtext>–10</mtext>
+                                      </mrow>
+
+                                  </msup>
+                                </mrow><mspace/>
+                                <mtext>m</mtext>
+                                <msup>
+                                  <mo>)</mo>
+
+                                    <mrow>
+                                      <mn>2</mn>
+                                    </mrow>
+
+                                </msup>
+                              </mrow>
+                            </mfrac>
+                          </mrow>
+                        </mrow>
+                      </mrow>
+                  </mtd></mtr>
+                <mtr>
+                </mtr>
+              </mtable>
+            </mrow>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.6</span>
+</div>
+</div><p id="import-auto-id2957474">Vì vậy lực Coulomb là</p>
+            <div id="eip-589"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>F</mi>
+                    <mo>=</mo>
+                    <mtext>8.19</mtext>
+                  </mrow>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext> 10</mtext>
+
+                        <mrow>
+                          <mtext>–8</mtext>
+                        </mrow>
+
+                    </msup>
+                  </mrow><mspace/>
+                  <mtext>N</mtext>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+<mo>.</mo>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>F</mi>
+                    <mo>=</mo>
+                    <mtext>8.19</mtext>
+                  </mrow>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext> 10</mtext>
+
+                        <mrow>
+                          <mtext>–8</mtext>
+                        </mrow>
+
+                    </msup>
+                  </mrow><mspace/>
+                  <mtext>N</mtext>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+<mo>.</mo>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.7</span>
+</div>
+</div><p id="import-auto-id3026205">Điện tích ngược dấu, vì vậy đây là lực hút. Đây là lực rất lớn electron — nó sẽ gây gia tốc 8.99×1022m/s28.99×1022m/s2(kiểm chứng để lại bài toán cuối mục). Lực hấp dẫn được cho định luật hấp dẫn Newton là:</p><div id="eip-272"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <msub>
+                      <mi>F</mi>
+
+                        <mrow>
+                          <mi>G</mi>
+                        </mrow>
+
+                    </msub>
+                    <mo>=</mo>
+                    <mi> G </mi>
+                  </mrow>
+                  <mfrac>
+                    <mi>mM</mi>
+                    <msup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+<mo>,</mo>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <msub>
+                      <mi>F</mi>
+
+                        <mrow>
+                          <mi>G</mi>
+                        </mrow>
+
+                    </msub>
+                    <mo>=</mo>
+                    <mi> G </mi>
+                  </mrow>
+                  <mfrac>
+                    <mi>mM</mi>
+                    <msup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+<mo>,</mo>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.8</span>
+</div>
+</div><p id="import-auto-id1418827">trong đó G=6.67×10−11N⋅m2/ kg2G=6.67×10−11N⋅m2/ kg2. Ở đây mm và MM biểu diễn khối lượng electron và proton, có thể tìm phụ lục. Thay giá trị đại lượng đã biết cho</p><div id="eip-142"><math><semantics><mrow>
+        
+          <mrow>
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <msub>
+                      <mi>F</mi>
+                        <mrow>
+                          <mi>G</mi>
+                        </mrow>
+                    </msub>
+                    <mo>=</mo>
+                    <mo>(</mo>
+                  </mrow>
+                  <mn>6.67</mn>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext> 10</mtext>
+                        <mrow>
+<mo>–</mo>
+                          <mtext>11</mtext>
+                        </mrow>
+                    </msup>
+                  </mrow><mspace/>
+                  <mrow>
+                    <mrow>
+                      <mtext>N</mtext>
+                      <mo>⋅</mo>
+                      <msup>
+                        <mtext>m</mtext>
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+                      </msup>
+                    </mrow>
+                    <mo>/</mo>
+                      <mrow>
+                        <msup>
+                          <mtext>kg</mtext>
+
+                            <mrow>
+                              <mn>2</mn>
+                            </mrow>
+
+                        </msup>
+                      </mrow>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mrow>
+                    <mo>×</mo>
+
+              <mrow>
+                <mrow>
+                  <mfrac>
+                    <mrow>
+                      <mo>(</mo>
+                      <mn>9.11</mn>
+                      <mrow>
+                        <mo>×</mo>
+                        <msup>
+                          <mtext> 10</mtext>
+                            <mrow>
+                              <mtext>–31</mtext>
+                            </mrow>
+                        </msup>
+                      </mrow><mspace/>
+                      <mtext>kg</mtext>
+                      <mo>)</mo>
+                      <mo>(</mo>
+                      <mn>1.67</mn>
+                      <mrow>
+                        <mo>×</mo>
+                        <msup>
+                          <mtext>10</mtext>
+                            <mrow>
+                              <mtext>–27</mtext>
+                            </mrow>
+                        </msup>
+                      </mrow><mspace/>
+                      <mtext>kg</mtext>
+                      <mo>)</mo>
+                    </mrow>
+                    <mrow>
+                      <mo>(</mo>
+                      <mn>0.530</mn>
+                      <mrow>
+                        <mo>×</mo>
+                        <msup>
+                          <mtext> 10</mtext>
+                            <mrow>
+                              <mtext>–10</mtext>
+                            </mrow>
+                        </msup>
+                      </mrow><mspace/>
+                      <mtext>m</mtext>
+                      <msup>
+                        <mo>)</mo>
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+                      </msup>
+                    </mrow>
+                  </mfrac>
+                    <mo>=</mo>
+
+  <mn>3.61</mn>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext> 10</mtext>
+                        <mrow>
+                          <mtext>–47</mtext>
+                        </mrow>
+                    </msup>
+                  </mrow><mspace/>
+                      <mtext>N</mtext>
+
+
+                </mrow>
+              </mrow>
+          </mrow>
+        
+      </mrow><annotation-xml><mrow>
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <msub>
+                      <mi>F</mi>
+                        <mrow>
+                          <mi>G</mi>
+                        </mrow>
+                    </msub>
+                    <mo>=</mo>
+                    <mo>(</mo>
+                  </mrow>
+                  <mn>6.67</mn>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext> 10</mtext>
+                        <mrow>
+<mo>–</mo>
+                          <mtext>11</mtext>
+                        </mrow>
+                    </msup>
+                  </mrow><mspace/>
+                  <mrow>
+                    <mrow>
+                      <mtext>N</mtext>
+                      <mo>⋅</mo>
+                      <msup>
+                        <mtext>m</mtext>
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+                      </msup>
+                    </mrow>
+                    <mo>/</mo>
+                      <mrow>
+                        <msup>
+                          <mtext>kg</mtext>
+
+                            <mrow>
+                              <mn>2</mn>
+                            </mrow>
+
+                        </msup>
+                      </mrow>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+              </mrow>
+                    <mo>×</mo>
+
+              <mrow>
+                <mrow>
+                  <mfrac>
+                    <mrow>
+                      <mo>(</mo>
+                      <mn>9.11</mn>
+                      <mrow>
+                        <mo>×</mo>
+                        <msup>
+                          <mtext> 10</mtext>
+                            <mrow>
+                              <mtext>–31</mtext>
+                            </mrow>
+                        </msup>
+                      </mrow><mspace/>
+                      <mtext>kg</mtext>
+                      <mo>)</mo>
+                      <mo>(</mo>
+                      <mn>1.67</mn>
+                      <mrow>
+                        <mo>×</mo>
+                        <msup>
+                          <mtext>10</mtext>
+                            <mrow>
+                              <mtext>–27</mtext>
+                            </mrow>
+                        </msup>
+                      </mrow><mspace/>
+                      <mtext>kg</mtext>
+                      <mo>)</mo>
+                    </mrow>
+                    <mrow>
+                      <mo>(</mo>
+                      <mn>0.530</mn>
+                      <mrow>
+                        <mo>×</mo>
+                        <msup>
+                          <mtext> 10</mtext>
+                            <mrow>
+                              <mtext>–10</mtext>
+                            </mrow>
+                        </msup>
+                      </mrow><mspace/>
+                      <mtext>m</mtext>
+                      <msup>
+                        <mo>)</mo>
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+                      </msup>
+                    </mrow>
+                  </mfrac>
+                    <mo>=</mo>
+
+  <mn>3.61</mn>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext> 10</mtext>
+                        <mrow>
+                          <mtext>–47</mtext>
+                        </mrow>
+                    </msup>
+                  </mrow><mspace/>
+                      <mtext>N</mtext>
+
+
+                </mrow>
+              </mrow>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.9</span>
+</div>
+</div><p id="import-auto-id1487281">Đây cũng là lực hút, dù nó truyền thống cho thấy dương vì lực hấp dẫn luôn hút. Tỉ số độ lớn lực tĩnh điện lực hấp dẫn trường hợp này là, vì vậy,</p>
+            <div id="eip-601"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mfrac>
+                      <mi>F</mi>
+                      <msub>
+                        <mi>F</mi>
+
+                          <mrow>
+                            <mi>G</mi>
+                          </mrow>
+
+                      </msub>
+                    </mfrac>
+                    <mo>=</mo>
+                    <mtext> 2</mtext>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>27 </mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext> 10</mtext>
+
+                        <mrow>
+                          <mtext>39</mtext>
+                        </mrow>
+
+                    </msup>
+                  </mrow>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+<mo>.</mo>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mfrac>
+                      <mi>F</mi>
+                      <msub>
+                        <mi>F</mi>
+
+                          <mrow>
+                            <mi>G</mi>
+                          </mrow>
+
+                      </msub>
+                    </mfrac>
+                    <mo>=</mo>
+                    <mtext> 2</mtext>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>27 </mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext> 10</mtext>
+
+                        <mrow>
+                          <mtext>39</mtext>
+                        </mrow>
+
+                    </msup>
+                  </mrow>
+                </mrow>
+              </mrow>
+
+            <mrow/>
+<mo>.</mo>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.10</span>
+</div>
+</div><p id="import-auto-id1446884"/><h4>Thảo luận</h4>
+            <p id="import-auto-id2000788">Đây là tỉ số lớn đáng chú ý! Lưu ý đây sẽ là tỉ số lực tĩnh điện lực hấp dẫn electron và proton mọi khoảng cách (lấy tỉ số trước thay giá trị số cho thấy khoảng cách triệt tiêu). Tỉ số này cho một số chỉ báo lực Coulomb lớn hơn lực hấp dẫn giữa hai hạt phổ biến nhất tự nhiên như thế nào.</p>
+        </div></section></div><p id="import-auto-id1431660">Như ví dụ hàm ý, lực hấp dẫn hoàn toàn không đáng kể thang nhỏ, nơi tương tác hạt tích điện riêng lẻ quan trọng. Thang lớn, chẳng hạn như giữa Trái Đất và người, ngược lại đúng. Hầu hết vật gần như trung hòa điện, và vì vậy lực Coulomb hút và đẩy gần như triệt tiêu. Lực hấp dẫn thang lớn chi phối tương tác vật lớn vì nó luôn hút, trong khi lực Coulomb có xu hướng triệt tiêu.</p>
+
+        
+
+        
+        
+        
+        
+        
+     
+     
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_db918015-7645-42cf-8bf7-64d09ad7b838"><h2 id="page_db918015-7645-42cf-8bf7-64d09ad7b838_titlecreatedbycookbook">18.5 Điện trường: khái niệm trường xét lại</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Mô tả trường lực và tính cường độ điện trường do điện tích điểm.</li>
+<li>Tính lực tác dụng điện tích thử điện trường.</li>
+<li>Giải thích mối quan hệ lực điện (F) điện tích thử và cường độ điện trường (E).</li>
+</ul>
+  </section>
+    
+    <p id="import-auto-id2688112">Lực tiếp xúc, chẳng hạn như giữa bóng chày và gậy, được giải thích thang nhỏ tương tác điện tích nguyên tử và phân tử gần nhau. Chúng tương tác qua lực bao gồm lực Coulomb. Tác dụng xa là lực vật không đủ gần nguyên tử “chạm.” Tức là, chúng tách hơn vài đường kính nguyên tử.</p>
+    
+    <p id="import-auto-id2590313">Chẳng hạn, lược cao su tích điện hút mẩu giấy trung hòa từ xa qua lực Coulomb. Rất hữu ích nghĩ vật được bao quanh không gian trường lực. Trường lực mang lực vật khác (gọi vật thử) khoảng cách nào đó.</p>
+    
+    <section id="fs-id2662859"><h3>Khái niệm trường</h3>
+    <p id="import-auto-id1954099">Trường là cách khái niệm hóa và lập bản đồ lực bao quanh mọi vật và tác dụng vật khác từ xa không kết nối vật lý rõ ràng. Chẳng hạn, trường hấp dẫn bao quanh Trái Đất (và mọi khối lượng khác) biểu diễn lực hấp dẫn sẽ trải nghiệm nếu khối lượng khác đặt điểm cho trước trường.</p>
+    <p id="import-auto-id3408279">Cùng cách, trường lực Coulomb bao quanh mọi điện tích mở rộng khắp không gian. Dùng định luật Coulomb, F=k|q1q2|/r2F=k|q1q2|/r2, độ lớn của nó được cho phương trình F=k|qQ|/r2F=k|qQ|/r2, điện tích điểm (hạt có điện tích QQ) tác dụng điện tích thử qq khoảng cách rr (xem Hình 18.26). Cả độ lớn và hướng trường lực Coulomb phụ thuộc QQ và điện tích thử qq.</p><div id="import-auto-id2408057"><figure><span id="import-auto-id2584308">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d73db66df6e9ce4af625a9d5c38b113d15e25b24" alt="Phần a, hai điện tích Q và q một đặt khoảng cách r. Vectơ lực F một điện tích q một cho thấy mũi tên chỉ phải ra xa Q. Phần b, hai điện tích Q và q hai đặt khoảng cách r. Vectơ lực F hai điện tích q hai cho thấy mũi tên chỉ trái về phía Q." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 18.26 Trường lực Coulomb do điện tích dương QQ cho thấy tác dụng hai điện tích khác nhau. Cả hai điện tích cùng khoảng cách QQ. (a) Vì q1q1 dương, lực F1F1 tác dụng nó đẩy. (b) Điện tích q2q2 âm và lớn hơn độ lớn q1q1, và vì vậy lực F2F2 tác dụng nó hút và mạnh hơn F1F1. Trường lực Coulomb vì vậy không duy nhất mọi điểm không gian, vì nó phụ thuộc điện tích thử q1q1 và q2q2 cũng như điện tích QQ.</figcaption></figure></div><p id="import-auto-id1935840">Để đơn giản hóa, chúng ta thích có trường chỉ phụ thuộc QQ và không điện tích thử qq. Điện trường được định nghĩa cách nó chỉ biểu diễn điện tích tạo nó và duy nhất mọi điểm không gian. Cụ thể, điện trường EE được định nghĩa tỉ số lực Coulomb điện tích thử:</p><div id="eip-853"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mtext>E</mtext>
+                  <mo>=</mo>
+                  <mfrac>
+                    <mtext>F</mtext>
+                    <mrow>
+                      <mi>q</mi>
+
+                    </mrow>
+                  </mfrac>
+                </mrow>
+              </mrow>
+<mo>,</mo>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mtext>E</mtext>
+                  <mo>=</mo>
+                  <mfrac>
+                    <mtext>F</mtext>
+                    <mrow>
+                      <mi>q</mi>
+
+                    </mrow>
+                  </mfrac>
+                </mrow>
+              </mrow>
+<mo>,</mo>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.11</span>
+</div>
+</div><p id="import-auto-id1576569">trong đó FF là lực tĩnh điện (hoặc lực Coulomb) tác dụng điện tích thử dương qq. Hiểu EE cùng hướng FF. Cũng giả sử qq nhỏ đến mức nó không thay đổi phân bố điện tích tạo điện trường. Đơn vị điện trường là newton trên coulomb (N/C). Nếu điện trường biết, vậy lực tĩnh điện mọi điện tích qq đơn giản thu nhân điện tích điện trường, hoặc F = q E F = q E . Xét điện trường do điện tích điểm QQ. Theo định luật Coulomb, lực nó tác dụng điện tích thử qq là F=k|qQ|/r2F=k|qQ|/r2. Vì vậy độ lớn điện trường, EE, điện tích điểm là</p><div id="eip-588"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mrow>
+                      <mi>E</mi>
+                      <mo>=</mo><mo>|</mo>
+                      <mfrac>
+                        <mi>F</mi>
+                        <mi>q</mi>
+                      </mfrac><mo>|</mo>
+                    </mrow>
+                    <mo>=</mo>
+                    <mi>k</mi>
+                  </mrow><mo>|</mo>
+                  <mrow>
+                    <mfrac>
+                      <mstyle>
+                        <mrow>
+                          <mtext>qQ</mtext>
+                        </mrow>
+                      </mstyle>
+                        <mrow>
+                          <msup>
+                            <mi>qr</mi>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+                    </mfrac><mo>|</mo>
+                    <mo>=</mo>
+                    <mi>k</mi>
+                  </mrow>
+                  <mfrac>
+                    <mrow><mo>|</mo><mi>Q</mi><mo>|</mo></mrow>
+                    <msup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+<mo>.</mo>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mrow>
+                      <mi>E</mi>
+                      <mo>=</mo><mo>|</mo>
+                      <mfrac>
+                        <mi>F</mi>
+                        <mi>q</mi>
+                      </mfrac><mo>|</mo>
+                    </mrow>
+                    <mo>=</mo>
+                    <mi>k</mi>
+                  </mrow><mo>|</mo>
+                  <mrow>
+                    <mfrac>
+                      <mstyle>
+                        <mrow>
+                          <mtext>qQ</mtext>
+                        </mrow>
+                      </mstyle>
+                        <mrow>
+                          <msup>
+                            <mi>qr</mi>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+                    </mfrac><mo>|</mo>
+                    <mo>=</mo>
+                    <mi>k</mi>
+                  </mrow>
+                  <mfrac>
+                    <mrow><mo>|</mo><mi>Q</mi><mo>|</mo></mrow>
+                    <msup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+<mo>.</mo>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.12</span>
+</div>
+</div><p id="import-auto-id3008249">Vì điện tích thử triệt tiêu, chúng ta thấy</p>
+    <div id="eip-222"><math><semantics><mrow>
+        
+          <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>E</mi>
+                    <mo>=</mo>
+                    <mi>k</mi>
+                  </mrow>
+                  <mfrac>
+                    <mrow><mo>|</mo><mi>Q</mi><mo>|</mo></mrow>
+                    <msup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+            <mrow/>
+<mo>.</mo>
+          </mrow>
+          
+        
+      </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>E</mi>
+                    <mo>=</mo>
+                    <mi>k</mi>
+                  </mrow>
+                  <mfrac>
+                    <mrow><mo>|</mo><mi>Q</mi><mo>|</mo></mrow>
+                    <msup>
+                      <mi>r</mi>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                  </mfrac>
+                </mrow>
+              </mrow>
+            <mrow/>
+<mo>.</mo>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.13</span>
+</div>
+</div><p id="import-auto-id3085565">Điện trường vì vậy thấy chỉ phụ thuộc điện tích QQ và khoảng cách rr; nó hoàn toàn độc lập điện tích thử qq.</p>
+    <div id="fs-id2598952"><header><h3>Ví dụ 18.2</h3></header><section>
+<div><h4>Tính điện trường điện tích điểm</h4>
+    <p id="import-auto-id3028516">Tính cường độ và hướng điện trường EE do điện tích điểm 2.00 nC (nano-Coulomb) khoảng cách 5.00 mm điện tích.</p>
+    <p id="import-auto-id1427922"/><h4>Chiến lược</h4>
+    
+    <p id="import-auto-id1448833">Chúng ta có thể tìm điện trường tạo điện tích điểm dùng phương trình E=kQ/r2E=kQ/r2.</p>
+    <p id="import-auto-id408742"/><h4>Lời giải</h4>
+    
+    <p id="import-auto-id2661548">Ở đây Q=2.00×10−9Q=2.00×10−9 C và r=5.00×10−3r=5.00×10−3 m. Thay giá trị phương trình trên cho</p>
+    <div id="eip-380"><math><semantics><mrow>
+        
+          <mrow>
+            <mrow>
+              <mtable>
+                <mtr><mtd>                            <mi>E</mi></mtd>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+
+                      <mrow>
+                        <mrow>
+                          <mrow>
+
+
+                            <mi>k</mi>
+                          </mrow>
+                          <mfrac>
+                            <mi>Q</mi>
+                            <msup>
+                              <mi>r</mi>
+
+                                <mrow>
+                                  <mn>2</mn>
+                                </mrow>
+
+                            </msup>
+                          </mfrac>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+
+                    <mo>(</mo>
+                    <mrow>
+                      <mtext>8.99</mtext>
+                      <mo>×</mo>
+                      <msup>
+                        <mtext>10</mtext>
+                          <mrow>
+                            <mn>9</mn>
+                          </mrow>
+
+                      </msup>
+                    </mrow><mspace/>
+                    <mrow>
+                      <mtext>N</mtext>
+                      <mo>⋅</mo>
+                      <msup>
+                        <mtext>m</mtext>
+
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+
+                      </msup>
+                    </mrow>
+                    <msup>
+                      <mtext>/C</mtext>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                    <mrow>
+                      <mo>)</mo>
+                      <mo>×</mo>
+                      <mfrac>
+                        <mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mtext>2.00</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mrow>
+                                    <mo>−</mo>
+                                    <mn>9</mn>
+                                  </mrow>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>C</mtext>
+                          <mo>)</mo>
+                        </mrow>
+                        <mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mtext>5.00</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mrow>
+                                    <mo>−</mo>
+                                    <mn>3</mn>
+                                  </mrow>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                        <mtext>m</mtext>
+                          <msup>
+                            <mo>)</mo>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+                      </mfrac>
+                    </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <mrow>
+                      <mtext>7.19</mtext>
+                      <mo>×</mo>
+                      <msup>
+                        <mtext>10</mtext>
+
+                          <mrow>
+                            <mn>5</mn>
+                          </mrow>
+
+                      </msup>
+                    </mrow><mspace/>
+                    <mtext>N/C.</mtext>
+                  </mrow></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+          </mrow>
+        
+      </mrow><annotation-xml><mrow>
+            <mrow>
+              <mtable>
+                <mtr><mtd>                            <mi>E</mi></mtd>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+
+                      <mrow>
+                        <mrow>
+                          <mrow>
+
+
+                            <mi>k</mi>
+                          </mrow>
+                          <mfrac>
+                            <mi>Q</mi>
+                            <msup>
+                              <mi>r</mi>
+
+                                <mrow>
+                                  <mn>2</mn>
+                                </mrow>
+
+                            </msup>
+                          </mfrac>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+
+                    <mo>(</mo>
+                    <mrow>
+                      <mtext>8.99</mtext>
+                      <mo>×</mo>
+                      <msup>
+                        <mtext>10</mtext>
+                          <mrow>
+                            <mn>9</mn>
+                          </mrow>
+
+                      </msup>
+                    </mrow><mspace/>
+                    <mrow>
+                      <mtext>N</mtext>
+                      <mo>⋅</mo>
+                      <msup>
+                        <mtext>m</mtext>
+
+                          <mrow>
+                            <mn>2</mn>
+                          </mrow>
+
+                      </msup>
+                    </mrow>
+                    <msup>
+                      <mtext>/C</mtext>
+
+                        <mrow>
+                          <mn>2</mn>
+                        </mrow>
+
+                    </msup>
+                    <mrow>
+                      <mo>)</mo>
+                      <mo>×</mo>
+                      <mfrac>
+                        <mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mtext>2.00</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mrow>
+                                    <mo>−</mo>
+                                    <mn>9</mn>
+                                  </mrow>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>C</mtext>
+                          <mo>)</mo>
+                        </mrow>
+                        <mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mtext>5.00</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mrow>
+                                    <mo>−</mo>
+                                    <mn>3</mn>
+                                  </mrow>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                        <mtext>m</mtext>
+                          <msup>
+                            <mo>)</mo>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+                      </mfrac>
+                    </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <mrow>
+                      <mtext>7.19</mtext>
+                      <mo>×</mo>
+                      <msup>
+                        <mtext>10</mtext>
+
+                          <mrow>
+                            <mn>5</mn>
+                          </mrow>
+
+                      </msup>
+                    </mrow><mspace/>
+                    <mtext>N/C.</mtext>
+                  </mrow></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.14</span>
+</div>
+</div><p id="import-auto-id2452411"/><h4>Thảo luận</h4>
+    
+    <p id="import-auto-id2442802">Cường độ điện trường này giống mọi điểm 5.00 mm điện tích QQ tạo trường. Nó dương, nghĩa nó có hướng chỉ ra xa điện tích QQ.</p>
+    </div></section></div>
+    <div id="fs-id2429320"><header><h3>Ví dụ 18.3</h3></header><section>
+<div><h4>Tính lực tác dụng điện tích điểm điện trường</h4><p id="import-auto-id2598572">Điện trường tìm ví dụ trước tác dụng lực nào điện tích điểm –0.250μC–0.250μC?</p><p id="import-auto-id2672938"/><h4>Chiến lược</h4>
+    
+    <p id="import-auto-id2424249">Vì chúng ta biết cường độ điện trường và điện tích trường, lực điện tích đó có thể tính dùng định nghĩa điện trường E=F/qE=F/q sắp xếp lại F=qEF=qE.</p><p id="import-auto-id2055367"/><h4>Lời giải</h4>
+    
+    <p id="import-auto-id3356261">Độ lớn lực điện tích q=−0.250μCq=−0.250μC tác dụng trường cường độ E=7.20×105E=7.20×105 N/C là vậy,</p><div id="eip-502"><math><semantics><mrow>
+        
+          <mrow>
+            <mrow>
+              <mtable>
+                <mtr><mtd>                          <mi>F</mi></mtd>
+<mtd>                          <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+
+                      <mrow>
+                        <mrow>
+                            <mrow>
+<mo>−</mo>
+                              <mtext>qE</mtext>
+                            </mrow>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                      <mrow>
+                        <mrow>
+                          <mrow>
+
+                            <mo>(</mo>
+                          </mrow>
+                          <mtext>0.250</mtext>
+                          <mrow>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mtext>–6</mtext>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>C</mtext>
+                          <mo>)</mo>
+                          <mo>(</mo>
+                          <mn>7.20</mn>
+                          <mrow>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mn>5</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>N/C</mtext>
+                          <mo>)</mo>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                          <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <mtext>0.180 N.</mtext>
+                  </mrow></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+          </mrow>
+        
+      </mrow><annotation-xml><mrow>
+            <mrow>
+              <mtable>
+                <mtr><mtd>                          <mi>F</mi></mtd>
+<mtd>                          <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+
+                      <mrow>
+                        <mrow>
+                            <mrow>
+<mo>−</mo>
+                              <mtext>qE</mtext>
+                            </mrow>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                      <mrow>
+                        <mrow>
+                          <mrow>
+
+                            <mo>(</mo>
+                          </mrow>
+                          <mtext>0.250</mtext>
+                          <mrow>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mtext>–6</mtext>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>C</mtext>
+                          <mo>)</mo>
+                          <mo>(</mo>
+                          <mn>7.20</mn>
+                          <mrow>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mn>5</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow><mspace/>
+                          <mtext>N/C</mtext>
+                          <mo>)</mo>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                          <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <mtext>0.180 N.</mtext>
+                  </mrow></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.15</span>
+</div>
+</div><p id="eip-562">Vì qq âm, lực hướng ngược hướng trường.</p><p id="import-auto-id2979684"/><h4>Thảo luận</h4>
+    
+    <p id="import-auto-id1997901">Lực hút, như kỳ vọng điện tích khác loại. (Trường tạo điện tích dương và ở đây tác dụng điện tích âm.) Điện tích ví dụ này điển hình tĩnh điện phổ biến, và lực hút vừa phải thu tương tự lực trải nghiệm bám tĩnh điện và tình huống tương tự.</p></div></section></div></section>
+    
+    <div id="eip-41"><header><h3>Khám phá PhET</h3></header><section>
+<div><h4>Điện trường ước mơ</h4>
+<p id="eip-idm205921040">Chơi bóng! Thêm điện tích Trường ước mơ và xem chúng phản ứng điện trường như thế nào. Bật điện trường nền và điều chỉnh hướng và độ lớn.</p>
+<p id="para-00002">Nhấp để xem nội dung.</p>
+</div></section></div>
+
+
+
+
+
+
+  
+  
+    
+    
+
+ 
+
+ 
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_6f4d1b30-1c7e-440d-bcb4-26f1ffebe4d3"><h2 id="page_6f4d1b30-1c7e-440d-bcb4-26f1ffebe4d3_titlecreatedbycookbook">18.6 Đường sức điện trường: nhiều điện tích</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+  <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+  <ul id="list-00001">
+<li>Tính tổng lực (độ lớn và hướng) tác dụng điện tích thử hơn một điện tích</li>
+<li>Mô tả sơ đồ điện trường điện tích điểm dương; điện tích điểm âm gấp đôi độ lớn điện tích dương</li>
+<li>Vẽ đường sức điện trường hai điểm cùng điện tích; hai điểm điện tích ngược.</li>
+</ul>
+  </section>
+    
+    <p id="import-auto-id1350820">Vẽ dùng đường biểu diễn điện trường quanh vật tích điện rất hữu ích hình dung cường độ và hướng trường. Vì điện trường có cả độ lớn và hướng, nó là vectơ. Như mọi vectơ, điện trường có thể biểu diễn mũi tên chiều dài tỉ lệ độ lớn và chỉ hướng đúng. (Chúng ta đã dùng mũi tên rộng rãi biểu diễn vectơ lực, chẳng hạn.)</p>
+
+    
+
+    <p id="import-auto-id3073177">Hình 18.27 cho thấy hai biểu diễn hình ảnh cùng điện trường tạo điện tích điểm dương QQ. Hình 18.27 (b) cho thấy biểu diễn tiêu chuẩn dùng đường liên tục. Hình 18.27 (a) cho thấy nhiều mũi tên riêng lẻ mỗi mũi tên biểu diễn lực điện tích thử qq. Đường sức về cơ bản bản đồ vectơ lực vô cùng nhỏ.</p><div id="fs-id3121967"><figure><span id="fs-id2679004">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d88c628fe1fe6943f7860545088a69b17aefe442" alt="Phần a, đường sức điện trường phát điện tích Q cho thấy mũi tên vectơ chỉ ra mọi hướng không gian hai chiều. Phần b, đường sức điện trường phát điện tích Q cho thấy mũi tên vectơ chỉ ra mọi hướng không gian hai chiều." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 18.27 Hai biểu diễn tương đương điện trường do điện tích dương QQ. (a) Mũi tên biểu diễn độ lớn và hướng điện trường. (b) Biểu diễn tiêu chuẩn, mũi tên thay đường sức liên tục có cùng hướng mọi điểm điện trường. Độ gần đường liên quan trực tiếp cường độ điện trường. Điện tích thử đặt bất cứ đâu sẽ cảm thấy lực hướng đường sức; lực này sẽ có cường độ tỉ lệ mật độ đường (lớn hơn gần điện tích, chẳng hạn).</figcaption></figure></div><p id="import-auto-id3424254">Lưu ý điện trường được định nghĩa điện tích thử dương qq, sao cho đường sức chỉ ra xa điện tích dương và về phía điện tích âm. (Xem Hình 18.28.) Cường độ điện trường tỉ lệ chính xác số đường sức đơn vị diện tích, vì độ lớn điện trường điện tích điểm E=k|Q|/r2E=k|Q|/r2 và diện tích tỉ lệ r2r2. Biểu diễn hình ảnh này, đường sức biểu diễn hướng và độ gần của chúng (tức là, mật độ diện tích hoặc số đường qua đơn vị diện tích) biểu diễn cường độ, được dùng mọi trường: tĩnh điện, hấp dẫn, từ và trường khác.</p><div id="import-auto-id1366643"><figure><span id="import-auto-id2408202">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/29836b33fb0efa4f8253afca507747040c653518" alt="Phần a, đường sức điện trường phát điện tích dương cho thấy mũi tên vectơ mọi hướng không gian hai chiều và mật độ đường sức ít hơn. Phần b, đường sức điện trường vào điện tích âm cho thấy mũi tên vectơ đến mọi hướng không gian hai chiều và mật độ đường sức ít hơn. Phần c, đường sức điện trường vào điện tích âm cho thấy mũi tên vectơ đến mọi hướng không gian hai chiều và mật độ đường sức lớn." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 18.28 Điện trường bao quanh ba điện tích điểm khác nhau. (a) Điện tích dương. (b) Điện tích âm độ lớn bằng. (c) Điện tích âm lớn hơn.</figcaption></figure></div><p id="import-auto-id1977836">Nhiều tình huống, có nhiều điện tích. Tổng điện trường tạo nhiều điện tích là tổng vectơ trường riêng lẻ tạo mỗi điện tích. Ví dụ sau cho thấy cộng vectơ điện trường như thế nào.</p>
+
+    
+
+    <div id="fs-id3357076"><header><h3>Ví dụ 18.4</h3></header><section>
+<div><h4>Cộng điện trường</h4>
+      <p id="import-auto-id3397224">Tìm độ lớn và hướng tổng điện trường do hai điện tích điểm, q1q1 và q2q2, gốc hệ tọa độ như cho thấy Hình 18.29.</p>
+
+
+      <div id="import-auto-id2423523"><figure><span id="import-auto-id2066922">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/c73a798f9f327b8eecb49ae2f9133effab4f4937" alt="Hai điện tích đặt trục tọa độ. Q hai vị trí x bằng 4 và y bằng 0 centimet. Q một vị trí x bằng 0 và y bằng hai centimet. Điện tích q một cộng năm phẩy không nano coulomb và điện tích q hai cộng mười nano coulomb. Điện trường, E một độ lớn một phẩy một ba nhân mười lũy thừa năm Newton trên coulomb biểu diễn mũi tên vectơ dọc trục y dương bắt đầu gốc. Điện trường, E hai độ lớn không phẩy năm sáu nhân mười lũy thừa năm Newton trên coulomb biểu diễn mũi tên vectơ dọc trục x âm bắt đầu gốc. Trường kết quả góc sáu mươi ba phẩy bốn độ trên trục y âm độ lớn một phẩy hai sáu nhân mười lũy thừa năm Newton trên coulomb biểu diễn mũi tên vectơ chỉ ra xa gốc góc phần tư thứ hai." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+      <figcaption>Hình 18.29 Điện trường E1E1 và E2E2 gốc O cộng EtotEtot.</figcaption></figure></div><p id="import-auto-id3020974"/><h4>Chiến lược</h4>
+      <p id="fs-id2209819">Vì điện trường là vectơ (có độ lớn và hướng), chúng ta cộng điện trường cùng kỹ thuật vectơ dùng loại vectơ khác. Trước tiên chúng ta phải tìm điện trường do mỗi điện tích điểm quan tâm, là gốc hệ tọa độ (O) trường hợp này. Chúng ta giả vờ có điện tích thử dương, qq, điểm O, cho phép chúng ta xác định hướng trường E1E1 và E2E2. Khi trường đó tìm thấy, tổng trường có thể xác định dùng cộng vectơ.</p><p id="import-auto-id1426888"/><h4>Lời giải</h4>
+      <p id="fs-id2963020">Cường độ điện trường gốc do q1q1 ghi E1E1 và tính:</p>
+      <div id="eip-646"><math><semantics><mrow><mrow><mrow><mtable><mtr><mtd><mrow><mrow><mrow><msub><mi>E</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>k</mi></mrow><mrow><mfrac><msub><mi>q</mi><mrow><mn>1</mn></mrow></msub><msubsup><mi>r</mi><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mfrac><mo>=</mo><mfenced><mrow><mn>8</mn><mtext>.</mtext><mrow><mtext>99</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>9</mn></mrow></msup></mrow><mrow><mspace/><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>/C</mtext><mrow><mn>2</mn></mrow></msup></mrow></mfenced></mrow><mfrac><mfenced><mrow><mn>5</mn><mtext>.</mtext><mrow><mtext>00</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>9</mn></mrow></mrow></msup></mrow><mspace/><mtext>C</mtext></mrow></mfenced><msup><mfenced><mrow><mn>2</mn><mtext>.</mtext><mrow><mtext>00</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>2</mn></mrow></mrow></msup></mrow><mspace/><mtext>m</mtext></mrow></mfenced><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/></mtd></mtr><mtr><mtd><mrow><msub><mi>E</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><mtext>.</mtext><mrow><mtext>124</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext>N/C</mtext><mrow/><mo>.</mo></mtd></mtr></mtable><mrow/></mrow></mrow></mrow><annotation-xml><mrow><mrow><mtable><mtr><mtd><mrow><mrow><mrow><msub><mi>E</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>k</mi></mrow><mrow><mfrac><msub><mi>q</mi><mrow><mn>1</mn></mrow></msub><msubsup><mi>r</mi><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mfrac><mo>=</mo><mfenced><mrow><mn>8</mn><mtext>.</mtext><mrow><mtext>99</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>9</mn></mrow></msup></mrow><mrow><mspace/><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>/C</mtext><mrow><mn>2</mn></mrow></msup></mrow></mfenced></mrow><mfrac><mfenced><mrow><mn>5</mn><mtext>.</mtext><mrow><mtext>00</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>9</mn></mrow></mrow></msup></mrow><mspace/><mtext>C</mtext></mrow></mfenced><msup><mfenced><mrow><mn>2</mn><mtext>.</mtext><mrow><mtext>00</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>2</mn></mrow></mrow></msup></mrow><mspace/><mtext>m</mtext></mrow></mfenced><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/></mtd></mtr><mtr><mtd><mrow><msub><mi>E</mi><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><mtext>.</mtext><mrow><mtext>124</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext>N/C</mtext><mrow/><mo>.</mo></mtd></mtr></mtable><mrow/></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>18.16</span>
+</div>
+</div><p id="import-auto-id3254209">Tương tự, E2E2 là</p>
+      <div id="eip-269"><math><semantics><mrow><mrow><mrow><mtable><mtr><mtd><mrow><mrow><mrow><msub><mi>E</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mi>k</mi></mrow><mrow><mfrac><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub><msubsup><mi>r</mi><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mfrac><mo>=</mo><mfenced><mrow><mn>8</mn><mtext>.</mtext><mrow><mtext>99</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>9</mn></mrow></msup></mrow><mrow><mspace/><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>/C</mtext><mrow><mn>2</mn></mrow></msup></mrow></mfenced></mrow><mfrac><mfenced><mrow><mtext>10</mtext><mtext>.</mtext><mrow><mn>0</mn><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>9</mn></mrow></mrow></msup></mrow><mspace/><mtext>C</mtext></mrow></mfenced><msup><mfenced><mrow><mn>4</mn><mtext>.</mtext><mrow><mtext>00</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>2</mn></mrow></mrow></msup></mrow><mspace/><mtext>m</mtext></mrow></mfenced><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/></mtd></mtr><mtr><mtd><mrow><msub><mi>E</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><mtext>.</mtext><mrow><mtext>5619</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext>N/C</mtext><mrow/><mo>.</mo></mtd></mtr></mtable><mrow/></mrow></mrow></mrow><annotation-xml><mrow><mrow><mtable><mtr><mtd><mrow><mrow><mrow><msub><mi>E</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mi>k</mi></mrow><mrow><mfrac><msub><mi>q</mi><mrow><mn>2</mn></mrow></msub><msubsup><mi>r</mi><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mfrac><mo>=</mo><mfenced><mrow><mn>8</mn><mtext>.</mtext><mrow><mtext>99</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>9</mn></mrow></msup></mrow><mrow><mspace/><mtext>N</mtext><mo>⋅</mo><msup><mtext>m</mtext><mrow><mn>2</mn></mrow></msup></mrow><msup><mtext>/C</mtext><mrow><mn>2</mn></mrow></msup></mrow></mfenced></mrow><mfrac><mfenced><mrow><mtext>10</mtext><mtext>.</mtext><mrow><mn>0</mn><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>9</mn></mrow></mrow></msup></mrow><mspace/><mtext>C</mtext></mrow></mfenced><msup><mfenced><mrow><mn>4</mn><mtext>.</mtext><mrow><mtext>00</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mrow><mo>−</mo><mn>2</mn></mrow></mrow></msup></mrow><mspace/><mtext>m</mtext></mrow></mfenced><mrow><mn>2</mn></mrow></msup></mfrac></mrow></mrow><mrow/></mtd></mtr><mtr><mtd><mrow><msub><mi>E</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><mtext>.</mtext><mrow><mtext>5619</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext>N/C</mtext><mrow/><mo>.</mo></mtd></mtr></mtable><mrow/></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>18.17</span>
+</div>
+</div><p id="import-auto-id2423995">Bốn chữ số giữ giải pháp này minh họa E1E1 đúng gấp đôi độ lớn E2E2. Giờ mũi tên vẽ biểu diễn độ lớn và hướng E1E1 và E2E2. (Xem Hình 18.29.) Hướng điện trường là hướng lực điện tích dương vì vậy cả hai mũi tên chỉ trực tiếp ra xa điện tích dương tạo chúng. Mũi tên E1E1 đúng gấp đôi chiều dài mũi tên E2E2. Mũi tên tạo tam giác vuông trường hợp này và có thể cộng dùng định lý Pythagore. Độ lớn tổng trường EtotEtot là</p><div id="eip-458"><math><semantics><mrow>
+        
+          <mrow>
+            <mrow>
+              <mtable>
+                <mtr><mtd>
+                          <msub>
+                            <mi>E</mi>
+                                    <mtext>tot</mtext>
+                          </msub></mtd>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                      <mrow>
+                        <mrow>
+                            <mo>(</mo>
+                          <msubsup>
+                            <mi>E</mi>
+
+                              <mrow>
+                                <mn>1</mn>
+                              </mrow>
+
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msubsup>
+                          <mrow>
+                            <mo>+</mo>
+                          </mrow>
+                          <msubsup>
+                            <mi>E</mi>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msubsup>
+                          <msup>
+                            <mo>)</mo>
+                              <mtext>1/2</mtext>
+                          </msup>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                      <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <msup>
+                      <mrow>
+                        <mo>{</mo>
+                        <mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mtext>1.124</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mn>5</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow>
+                         <mspace/>
+                          <mtext>N/C</mtext>
+                          <msup>
+                            <mo>)</mo>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                          <mrow>
+                            <mo>+</mo>
+                          </mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mtext>0.5619</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mn>5</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow>
+                         <mspace/>
+                          <mtext>N/C</mtext>
+                          <msup>
+                            <mo>)</mo>
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+                        <mo>}</mo>
+                      </mrow>
+                      <mrow>
+                        <mtext>1/2</mtext>
+                      </mrow></msup>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                      <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <mrow>
+                      <mtext>1.26</mtext>
+                      <mo>×</mo>
+                      <msup>
+                        <mtext>10</mtext>
+                            <mn>5</mn>
+                      </msup>
+                    </mrow>
+                   <mspace/>
+                    <mtext>N/C.</mtext>
+                  </mrow></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+
+          </mrow>
+        
+      </mrow><annotation-xml><mrow>
+            <mrow>
+              <mtable>
+                <mtr><mtd>
+                          <msub>
+                            <mi>E</mi>
+                                    <mtext>tot</mtext>
+                          </msub></mtd>
+<mtd>                            <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                      <mrow>
+                        <mrow>
+                            <mo>(</mo>
+                          <msubsup>
+                            <mi>E</mi>
+
+                              <mrow>
+                                <mn>1</mn>
+                              </mrow>
+
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msubsup>
+                          <mrow>
+                            <mo>+</mo>
+                          </mrow>
+                          <msubsup>
+                            <mi>E</mi>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msubsup>
+                          <msup>
+                            <mo>)</mo>
+                              <mtext>1/2</mtext>
+                          </msup>
+                        </mrow>
+                      </mrow>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                      <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <msup>
+                      <mrow>
+                        <mo>{</mo>
+                        <mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mtext>1.124</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mn>5</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow>
+                         <mspace/>
+                          <mtext>N/C</mtext>
+                          <msup>
+                            <mo>)</mo>
+
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                          <mrow>
+                            <mo>+</mo>
+                          </mrow>
+                          <mo>(</mo>
+                          <mrow>
+                            <mtext>0.5619</mtext>
+                            <mo>×</mo>
+                            <msup>
+                              <mtext>10</mtext>
+
+                                <mrow>
+                                  <mn>5</mn>
+                                </mrow>
+
+                            </msup>
+                          </mrow>
+                         <mspace/>
+                          <mtext>N/C</mtext>
+                          <msup>
+                            <mo>)</mo>
+                              <mrow>
+                                <mn>2</mn>
+                              </mrow>
+
+                          </msup>
+                        </mrow>
+                        <mo>}</mo>
+                      </mrow>
+                      <mrow>
+                        <mtext>1/2</mtext>
+                      </mrow></msup>
+                  </mrow></mtd>
+                </mtr>
+                <mtr><mtd/>
+<mtd>                      <mo>=</mo></mtd>
+<mtd>
+                  <mrow>
+                    <mrow>
+                      <mtext>1.26</mtext>
+                      <mo>×</mo>
+                      <msup>
+                        <mtext>10</mtext>
+                            <mn>5</mn>
+                      </msup>
+                    </mrow>
+                   <mspace/>
+                    <mtext>N/C.</mtext>
+                  </mrow></mtd>
+                </mtr>
+              </mtable>
+            </mrow>
+
+          </mrow></annotation-xml></semantics></math>
+    <div>
+  <span>18.18</span>
+</div>
+</div><p id="import-auto-id3244853">Hướng là</p>
+      <div id="eip-842"><math><semantics><mrow><mrow><mrow><mtable><mtr><mtd><mi>θ</mi>
+</mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mrow><mrow><mrow><mrow><msup><mtext>tan</mtext><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup></mrow><mfenced><mfrac><msub><mi>E</mi><mrow><mn>1</mn></mrow></msub><msub><mi>E</mi><mrow><mn>2</mn></mrow></msub></mfrac></mfenced></mrow></mrow></mrow></mtd></mtr>
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mrow/><msup><mtext>tan</mtext><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mfenced><mfrac><mrow><mn>1</mn><mtext>.</mtext><mrow><mtext>124</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext>N/C</mtext></mrow><mrow><mn>0</mn><mtext>.</mtext><mrow><mtext>5619</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext>N/C</mtext></mrow></mfrac></mfenced><mrow/></mrow></mtd></mtr>
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mrow/><mtext>63</mtext><mtext>.</mtext><mn>4º</mn><mrow/><mo>,</mo></mrow></mtd></mtr></mtable><mrow/></mrow></mrow></mrow><annotation-xml><mrow><mrow><mtable><mtr><mtd><mi>θ</mi>
+</mtd>
+<mtd><mo>=</mo></mtd>
+<mtd>
+<mrow><mrow><mrow><mrow><msup><mtext>tan</mtext><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup></mrow><mfenced><mfrac><msub><mi>E</mi><mrow><mn>1</mn></mrow></msub><msub><mi>E</mi><mrow><mn>2</mn></mrow></msub></mfrac></mfenced></mrow></mrow></mrow></mtd></mtr>
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mrow/><msup><mtext>tan</mtext><mrow><mrow><mo>−</mo><mn>1</mn></mrow></mrow></msup><mfenced><mfrac><mrow><mn>1</mn><mtext>.</mtext><mrow><mtext>124</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext>N/C</mtext></mrow><mrow><mn>0</mn><mtext>.</mtext><mrow><mtext>5619</mtext><mo>×</mo><msup><mtext>10</mtext><mrow><mn>5</mn></mrow></msup></mrow><mspace/><mtext>N/C</mtext></mrow></mfrac></mfenced><mrow/></mrow></mtd></mtr>
+<mtr><mtd/>
+<mtd><mo>=</mo></mtd>
+<mtd><mrow><mrow/><mtext>63</mtext><mtext>.</mtext><mn>4º</mn><mrow/><mo>,</mo></mrow></mtd></mtr></mtable><mrow/></mrow></mrow></annotation-xml></semantics></math><div>
+  <span>18.19</span>
+</div>
+</div><p id="import-auto-id2034911">hoặc 63.4º63.4º trên trục x.</p><p id="import-auto-id3449861"/><h4>Thảo luận</h4>
+      <p id="fs-id3094888">Trường hợp vectơ điện trường cộng không vuông góc, thành phần vectơ hoặc kỹ thuật đồ họa có thể dùng. Tổng điện trường tìm ví dụ này là tổng điện trường chỉ một điểm không gian. Để tìm tổng điện trường do hai điện tích này toàn vùng, cùng kỹ thuật phải lặp lại mỗi điểm vùng. Nhiệm vụ dài không thể này (có số điểm vô hạn không gian) có thể tránh tính tổng trường điểm đại diện và dùng một số đặc điểm thống nhất ghi tiếp.</p>
+    </div></section></div>
+
+    
+
+    <p id="import-auto-id2681099">Hình 18.30 cho thấy điện trường hai điện tích điểm có thể vẽ tìm tổng trường điểm đại diện và vẽ đường sức điện trường nhất quán điểm đó như thế nào. Dù điện trường nhiều điện tích phức tạp hơn điện trường điện tích đơn, một số đặc điểm đơn giản dễ nhận thấy.</p>
+    
+    <p id="import-auto-id3437592">Chẳng hạn, trường yếu hơn giữa điện tích cùng loại, như cho thấy đường xa nhau hơn vùng đó. (Điều này vì trường mỗi điện tích tác dụng lực ngược mọi điện tích đặt giữa chúng.) (Xem Hình 18.30 và Hình 18.31(a).) Hơn nữa, khoảng cách lớn hai điện tích cùng loại, trường trở nên giống hệt trường điện tích đơn, lớn hơn.</p><p id="import-auto-id2402415">Hình 18.31(b) cho thấy điện trường hai điện tích khác loại. Trường mạnh hơn giữa điện tích. Vùng đó, trường mỗi điện tích cùng hướng, và vì vậy cường độ của chúng cộng. Trường hai điện tích khác loại yếu khoảng cách lớn, vì trường điện tích riêng lẻ hướng ngược và vì vậy cường độ của chúng trừ. Khoảng cách rất lớn, trường hai điện tích khác loại trông như trường điện tích đơn nhỏ hơn.</p><div id="import-auto-id3285646"><figure><span id="import-auto-id3163763">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/f13fa634362a36955637b53e404b3c0b9a1b96dd" alt="Hai điện tích q một và q hai đặt khoảng cách và đường sức cho thấy mũi tên cong di chuyển ra xa nhau. Điểm P đường sức phát q một, điện trường kết quả biểu diễn mũi tên vectơ tiếp tuyến đường cong biểu diễn đường sức này. Điểm P phẩy đường sức phát điện tích q hai và điện trường kết quả biểu diễn mũi tên vectơ tiếp tuyến đường cong biểu diễn đường sức này." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 18.30 Hai điện tích điểm dương q1q1 và q2q2 tạo điện trường kết quả cho thấy. Trường tính điểm đại diện và sau đó đường sức trơn vẽ theo quy tắc nêu văn bản.</figcaption></figure></div><div id="import-auto-id2648567"><figure><span id="import-auto-id1398483">
+        <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/3aea372503680bcf5655116da5fac3c66f0f6074" alt="Phần a, hai điện tích âm độ lớn trừ q đặt khoảng cách nào đó. Đường sức biểu diễn mũi tên cong kết thúc điện tích âm. Đường cong phân kỳ. Phần b, hai điện tích đặt khoảng cách một dương ghi cộng q và khác âm ghi trừ q. Đường sức biểu diễn mũi tên cong bắt đầu điện tích dương và kết thúc điện tích âm. Đường cong hội tụ." loading="lazy" style="max-width:100%;height:auto"/>
+      </span>
+
+    <figcaption>Hình 18.31 (a) Hai điện tích âm tạo trường cho thấy. Nó rất tương tự trường tạo hai điện tích dương, trừ hướng đảo ngược. Trường rõ ràng yếu hơn giữa điện tích. Lực riêng lẻ điện tích thử vùng đó hướng ngược. (b) Hai điện tích ngược tạo trường cho thấy, mạnh hơn vùng giữa điện tích.</figcaption></figure></div><p id="eip-474">Chúng ta dùng đường sức điện trường hình dung và phân tích điện trường (đường là công cụ hình ảnh, không thực thể vật lý chính chúng). Tính chất đường sức điện trường mọi phân bố điện tích có thể tóm tắt như sau:</p><ol id="fs-id3008498"><li id="import-auto-id3035248">Đường sức phải bắt đầu điện tích dương và kết thúc điện tích âm, hoặc vô cực trường hợp giả định điện tích cô lập.</li>
+      <li id="import-auto-id1995990">Số đường sức rời điện tích dương hoặc vào điện tích âm tỉ lệ độ lớn điện tích.</li>
+      <li id="import-auto-id3119638">Cường độ trường tỉ lệ độ gần đường sức — chính xác hơn, nó tỉ lệ số đường đơn vị diện tích vuông góc đường.</li>
+      <li id="import-auto-id3354685">Hướng điện trường tiếp tuyến đường sức mọi điểm không gian.</li>
+      <li id="import-auto-id1867890">Đường sức không bao giờ có thể cắt nhau.</li>
+    </ol>
+
+    
+
+    <p id="import-auto-id2450108">Tính chất cuối nghĩa trường duy nhất mọi điểm. Đường sức biểu diễn hướng trường; vì vậy nếu chúng cắt nhau, trường sẽ có hai hướng vị trí đó (không thể nếu trường duy nhất).</p>
+
+    
+
+    <div id="eip-338"><header><h3>Khám phá PhET</h3></header><section>
+<div><h4>Điện tích và trường</h4><p id="eip-id1492218">Di chuyển điện tích điểm quanh sân chơi và sau đó xem điện trường, điện áp, đường đẳng thế và hơn nữa mô phỏng này. Nó đầy màu sắc, nó động, nó miễn phí.</p>
+
+    </div></section></div>
+
+
+
+
+    
+    
+
+    
+
+    
+   
+   
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_27262a1a-c710-4f5e-8d84-d2d962a23f8b"><h2 id="page_27262a1a-c710-4f5e-8d84-d2d962a23f8b_titlecreatedbycookbook">18.7 Lực điện sinh học</h2>    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+    <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+    <ul id="list-00001">
+<li>Mô tả phân tử nước phân cực như thế nào.</li>
+<li>Giải thích sàng lọc tĩnh điện phân tử nước tế bào sống.</li>
+</ul>
+    </section>
+        
+        <p id="import-auto-id1602594">Tĩnh điện học cổ điển có vai trò quan trọng sinh học phân tử hiện đại. Phân tử lớn như protein, axit nucleic và vân vân — rất quan trọng sự sống — thường tích điện. DNA chính nó tích điện cao; chính lực tĩnh điện không chỉ giữ phân tử cùng nhau mà cho phân tử cấu trúc và sức mạnh. Hình 18.32 là sơ đồ xoắn kép DNA.</p>
+        
+        <div id="import-auto-id2445626"><figure><span id="import-auto-id2429302">
+                <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/d084027fb744b62987637c2a5fe5fc68113984e5" alt="Cấu trúc D N A xoắn kép cho thấy hình." loading="lazy" style="max-width:100%;height:auto"/>
+            </span>
+            
+        <figcaption>Hình 18.32 DNA là phân tử tích điện cao. Xoắn kép DNA cho thấy hai sợi cuộn mỗi sợi chứa hàng bazơ nitơ, “mã hóa” thông tin di truyền sinh vật sống cần. Sợi kết nối liên kết cặp bazơ. Dù kết hợp ghép bazơ nhất định cố định (C-G và A-T), trình tự nucleotide sợi thay đổi. (ghi công: Jerome Walker)</figcaption></figure></div><p id="import-auto-id1972538">Bốn bazơ nucleotide được cho ký hiệu A (adenine), C (cytosine), G (guanine) và T (thymine). Thứ tự bốn bazơ thay đổi mỗi sợi, nhưng ghép bazơ luôn giống nhau. C và G luôn ghép và A và T luôn ghép, giúp bảo tồn thứ tự bazơ phân chia tế bào (nguyên phân) truyền thông tin di truyền đúng. Vì lực Coulomb giảm khoảng cách (F∝1/r2F∝1/r2), khoảng cách cặp bazơ phải đủ nhỏ lực tĩnh điện đủ giữ chúng cùng nhau.</p><p id="import-auto-id3102578">DNA là phân tử tích điện cao, khoảng 2qe2qe (điện tích cơ bản) mỗi 0.3×10−90.3×10−9 m. Khoảng cách tách hai sợi tạo cấu trúc DNA khoảng 1 nm, trong khi khoảng cách tách nguyên tử riêng lẻ mỗi bazơ khoảng 0.3 nm.</p><p id="import-auto-id2669309">Người ta có thể tự hỏi vì sao lực tĩnh điện không đóng vai trò lớn hơn sinh học chúng làm nếu chúng ta có nhiều phân tử tích điện như vậy. Lý do là lực tĩnh điện “pha loãng” do sàng lọc phân tử. Điều này do sự hiện diện điện tích khác tế bào.</p>
+
+        
+
+        <section id="fs-id2648248"><h3>Tính phân cực phân tử nước</h3><p id="import-auto-id2000340">Ví dụ tốt nhất sàng lọc điện tích này là phân tử nước, biểu diễn H2OH2O. Nước là phân tử phân cực mạnh. 10 electron của nó (8 nguyên tử oxy và 2 hai nguyên tử hydro) có xu hướng ở gần hạt nhân oxy hơn hạt nhân hydro. Điều này tạo hai tâm điện tích bằng và ngược — gọi lưỡng cực, như minh họa Hình 18.33. Độ lớn lưỡng cực được gọi mômen lưỡng cực.</p><p id="import-auto-id1817766">Hai tâm điện tích này sẽ kết thúc một số đường sức điện trường đến điện tích tự do, như phân tử DNA. Điều này dẫn đến giảm cường độ tương tác Coulomb. Người ta có thể nói sàng lọc làm lực Coulomb lực tầm ngắn thay vì tầm dài.</p>
+<section id="sect-12345"><h4>Màng tế bào</h4>
+        <p id="import-auto-id3401058">Ion quan trọng khác sinh học có thể giảm hoặc sàng lọc tương tác Coulomb là Na+,Na+, và K+,K+, và Cl–Cl–. Ion này nằm cả trong và ngoài tế bào sống. Di chuyển ion này qua màng tế bào quan trọng chuyển động xung thần kinh qua sợi trục thần kinh.</p><p id="import-auto-id2928688">Nghiên cứu gần đây tĩnh điện học sinh học dường như cho thấy điện trường tế bào có thể mở rộng khoảng cách lớn hơn, bất chấp sàng lọc, bởi “vi ống” tế bào. Vi ống này là ống rỗng gồm protein hướng dẫn di chuyển nhiễm sắc thể khi tế bào phân chia, chuyển động sinh vật khác tế bào, và cung cấp cơ chế chuyển động một số tế bào (động cơ).</p>
+ 
+        
+
+                
+        
+        <div id="import-auto-id1418508"><figure><span id="import-auto-id901080">
+                <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/be533b3816a00f7526b27e92033436e0996391db" alt="Cấu trúc phân tử hai phân tử nước cho thấy. Nguyên tử oxy phân tử nước trừ delta và nguyên tử hydro phân tử nước khác điện tích delta dương. Lực hút hai nguyên tử cho thấy đường chấm." loading="lazy" style="max-width:100%;height:auto"/>
+            </span>
+            
+        <figcaption>Hình 18.33 Sơ đồ này cho thấy nước (H2OH2O) phân tử phân cực. Chia sẻ electron không bằng nguyên tử oxy (O) và hydro (H) dẫn đến tách ròng điện tích dương và âm — tạo lưỡng cực. Ký hiệu δ−δ− và δ+δ+ chỉ phía oxy phân tử H2OH2O có xu hướng âm hơn, trong khi đầu hydro có xu hướng dương hơn. Điều này dẫn đến hút điện tích ngược phân tử.</figcaption></figure></div><p id="para-45678">Bạn có lẽ quen thuộc vai trò tín hiệu điện dẫn truyền thần kinh và tầm quan trọng điện tích hoạt động tim và liên quan. Thay đổi tính chất điện cũng thiết yếu quá trình sinh học cốt lõi. Ernest Everett Just, chuyên môn hiểu và xử lý tế bào trứng dẫn đến số khám phá thí nghiệm quan trọng, nghiên cứu vai trò màng tế bào thụ tinh sinh sản. Một thí nghiệm chính, Just xác lập màng trứng trải qua khử phân cực “sóng âm tính” khoảnh khắc nó hợp nhất tế bào tinh trùng. Thay đổi điện tích này giờ biết “khối nhanh” đảm bảo chỉ một tế bào tinh trùng hợp nhất tế bào trứng và quan trọng phát triển phôi.</p>
+</section>
+<section id="sect-02345"><h4>Điện sinh học và chữa lành vết thương</h4>
+<p id="para-45680">Cũng như lực điện thúc đẩy hoạt động tế bào và hệ khỏe mạnh, chúng cũng quan trọng tế bào và hệ tổn thương. Nhà khoa học từ lâu biết thương tích hoặc nhiễm trùng cơ thể quản lý đáp ứng khác nhau, bao gồm tăng nồng độ tế bào bạch cầu, sưng và sửa chữa mô. Chẳng hạn, tế bào người tổn thương vết thương lành qua quá trình phức tạp. Nhưng điều gì kích hoạt nó?</p>
+<p id="para-45681">Nhà vật lý và nhà sinh học làm việc cùng nhau Đại học Vanderbilt dùng laser siêu chính xác khám phá quá trình sinh vật dùng sửa chữa tổn thương. Nhà nghiên cứu chính Andrea Page-McCaw và Shane Hutson và tác giả nghiên cứu Erica Shannon khám phá ngay khi tổn thương, tế bào giải phóng ion canxi và cuối cùng phân tử khác, thúc đẩy đáp ứng điện hóa khởi đầu quá trình lành. Shannon ghi nhận loại tổn thương khác nhau dẫn đến giải phóng hóa học khác nhau, chứng minh sinh vật có thể khởi đầu đáp ứng cụ thể giải quyết tốt nhất thương tích như thế nào.</p>
+<p id="para-45682">Dù nghiên cứu nhiều hơn cần hiểu phương pháp kích hoạt và đáp ứng, nghiên cứu khác chỉ điện sinh học liên quan cao chữa lành vết thương. Một số nghiên cứu đã chỉ kích thích điện chính xác và mức thấp vết thương (như vết thương phẫu thuật) dẫn đến lành nhanh hơn. Dù cơ chế chưa hiểu đầy đủ, kích thích điện là lĩnh vực nghiên cứu và thực hành y học đang phát triển.</p>
+</section></section>
+
+
+     
+     
+  </div>
+  
+</div>
+<div id="main-content" style="--content-text-scale:1"><div id="page_56ae5355-400b-4330-8552-980b0744e2ca"><h2 id="page_56ae5355-400b-4330-8552-980b0744e2ca_titlecreatedbycookbook">18.8 Ứng dụng tĩnh điện học</h2>
+    
+    <section id="sect-00001"><h3>Mục tiêu học tập</h3>
+      <p id="para-00001">Kết thúc mục này, bạn sẽ có thể:</p>
+      <ul id="list-00001">
+        <li>Kể tên một số ứng dụng thực tế nghiên cứu tĩnh điện học.</li>
+      </ul>
+    </section>
+    
+    <p id="import-auto-id3110040">Nghiên cứu tĩnh điện học đã chứng tỏ hữu ích nhiều lĩnh vực. Môđun này bao chỉ một số nhiều ứng dụng tĩnh điện học.</p>
+
+    
+
+    <section id="fs-id1579239"><h3>Máy phát Van de Graaff</h3>
+      <p id="import-auto-id1596430">Máy phát Van de Graaff (hoặc Van de Graaff) không chỉ thiết bị ngoạn mục dùng trình diễn điện áp cao do tĩnh điện — chúng cũng dùng nghiên cứu nghiêm túc. Máy đầu tiên Robert Van de Graaff xây dựng 1931 (dựa gợi ý gốc Lord Kelvin) dùng nghiên cứu vật lý hạt nhân. Hình 18.34 cho thấy sơ đồ phiên bản nghiên cứu lớn. Van de Graaff dùng cả bề mặt trơn và nhọn, và vật dẫn và vật cách điện tạo điện tích tĩnh lớn và, do đó, điện áp lớn.</p>
+      <p id="import-auto-id2444819">Điện tích thừa rất lớn có thể lắng cầu, vì nó di chuyển nhanh bề mặt ngoài. Giới hạn thực tế nảy sinh vì điện trường lớn phân cực và cuối cùng ion hóa vật liệu bao quanh, tạo điện tích tự do trung hòa điện tích thừa hoặc cho phép nó thoát. Tuy nhiên, điện áp 15 triệu volt hoàn toàn giới hạn thực tế.</p>
+
+
+      <div id="import-auto-id1570982"><figure>
+        <span id="import-auto-id1911228">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/712c69d51cc9ba64d5356f02657e4bde803dad6a" alt="Sơ đồ máy phát Van de Graaff cho thấy. Bộ phận máy phát cho thấy bao gồm vật dẫn, vật cách điện, đai không dẫn, nguồn ion và vùng thí nghiệm." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+        
+      <figcaption>Hình 18.34 Sơ đồ máy phát Van de Graaff. Pin (A) cung cấp điện tích dương thừa vật dẫn nhọn, điểm của nó phun điện tích đai cách điện chuyển động gần đáy. Vật dẫn nhọn (B) trên cầu lớn nhặt điện tích. (Điện trường cảm ứng điểm lớn đến mức nó lấy điện tích đai.) Điều này có thể làm vì điện tích không ở bên trong cầu dẫn mà di chuyển bề mặt ngoài. Nguồn ion bên trong cầu tạo ion dương, gia tốc ra xa cầu dương vận tốc cao.</figcaption></figure></div>
+      <div id="fs-id2406446"><header><h3>Thí nghiệm tại nhà: tĩnh điện học và độ ẩm</h3></header><section>
+<div>
+
+    <p id="import-auto-id1413148">Cọ lược tóc và dùng nó nâng mẩu giấy. Có thể giúp xé mẩu giấy thay vì cắt gọn. Lặp lại bài tập phòng tắm sau bạn tắm lâu và không khí phòng tắm ẩm. Dễ nhận hiệu ứng tĩnh điện không khí khô hoặc ẩm hơn? Vì sao giấy xé hấp dẫn lược hơn giấy cắt? Giải thích quan sát của bạn.</p></div></section></div>
+    </section>
+
+    
+
+    <section id="fs-id3028107"><h3>Sao chép khô</h3>
+      <p id="import-auto-id3354654">Hầu hết máy sao chép dùng quá trình tĩnh điện gọi sao chép khô — từ đặt từ Hy Lạp xeros khô và graphos viết. Trái tim quá trình cho thấy dạng đơn giản Hình 18.35.</p>
+      <p id="import-auto-id2660872">Trống nhôm phủ selen phun điện tích dương điểm thiết bị gọi corotron. Selen là chất tính chất thú vị — nó là chất quang dẫn. Tức là, selen là vật cách điện tối và vật dẫn tiếp xúc ánh sáng.</p>
+      <p id="import-auto-id3085573">Giai đoạn đầu quá trình sao chép khô, trống nhôm dẫn nối đất sao cho điện tích âm cảm ứng dưới lớp mỏng selen tích điện dương đều. Giai đoạn thứ hai, bề mặt trống tiếp xúc hình bất cứ thứ gì sao chép. Nơi hình sáng, selen trở nên dẫn, và điện tích dương trung hòa. Vùng tối, điện tích dương ở lại, và vì vậy hình truyền trống.</p>
+      <p id="import-auto-id2589708">Giai đoạn thứ ba lấy bột đen khô, gọi mực, và phun nó điện tích âm sao cho nó hút vùng dương trống. Tiếp, tờ giấy trống cho điện tích dương lớn hơn trống sao cho nó kéo mực trống. Cuối cùng, giấy và mực giữ tĩnh điện qua con lăn áp suất nóng, tan chảy và bám vĩnh viễn mực sợi giấy.</p>
+
+
+      <div id="import-auto-id2971225"><figure>
+        <span id="import-auto-id2392471">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/a2cec793e95c1b52ea07479c1e361532cb60532f" alt="Bốn giai đoạn sao chép khô cho thấy. Trống nhôm tích điện dương cho thấy nối đất. Giai đoạn thứ hai hình truyền nó, tạo hình dương. Giai đoạn thứ ba, mực tích điện âm gắn trống và giai đoạn thứ tư, mực kéo giấy tích điện cao." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+        
+      <figcaption>Hình 18.35 Sao chép khô là quá trình sao chép khô dựa tĩnh điện học. Bước chính quá trình là tích điện trống quang dẫn, truyền hình tạo bản sao điện tích dương, hút mực phần tích điện trống, và truyền mực giấy. Không cho thấy xử lý nhiệt giấy và làm sạch trống bản sao tiếp theo.</figcaption></figure></div>
+    </section>
+
+    
+
+    <section id="fs-id3173200"><h3>Máy in laser</h3>
+      <p id="import-auto-id1023224">Máy in laser dùng quá trình sao chép khô tạo hình chất lượng cao giấy, dùng laser tạo hình trống quang dẫn như cho thấy Hình 18.36. Ứng dụng phổ biến nhất, máy in laser nhận đầu ra máy tính, và nó có thể đạt đầu ra chất lượng cao vì độ chính xác ánh sáng laser có thể kiểm soát. Nhiều máy in laser xử lý thông tin đáng kể, chẳng hạn như tạo chữ hoặc phông tinh vi, và có thể chứa máy tính mạnh hơn máy cho chúng dữ liệu thô in.</p>
+
+
+      <div id="import-auto-id1449778"><figure>
+        <span id="import-auto-id2672092">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/44c49534be47acce4c169ffbe76522673120c7a9" alt="Cơ chế máy in laser cho thấy. Chùm laser tạo máy tính, laser hoặc quang học tới trống chứa hình nào đó." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+        
+      <figcaption>Hình 18.36 Máy in laser, chùm laser quét qua trống quang dẫn, để lại hình điện tích dương. Bước khác tích điện trống và truyền hình giấy giống sao chép khô. Ánh sáng laser có thể kiểm soát rất chính xác, cho phép máy in laser tạo hình chất lượng cao.</figcaption></figure></div>
+    </section>
+
+    
+
+    <section id="fs-id3090754"><h3>Máy in phun mực và sơn tĩnh điện</h3>
+      <p id="import-auto-id3184811">Máy in phun mực, thường dùng in văn bản và đồ họa máy tính tạo, cũng dùng tĩnh điện học. Vòi tạo phun mịn giọt mực nhỏ, sau đó cho điện tích tĩnh điện. (Xem Hình 18.37.)</p>
+      <p id="import-auto-id3026125">Khi tích điện, giọt có thể hướng, dùng cặp tấm tích điện, độ chính xác lớn tạo chữ và hình giấy. Máy in phun mực có thể tạo hình màu dùng tia đen và ba tia khác màu cơ bản, thường lục lam, đỏ tươi và vàng, nhiều như truyền hình màu tạo màu. (Điều này khó hơn sao chép khô, cần nhiều trống và mực.)</p>
+
+
+      <div id="import-auto-id2680305"><figure>
+        <span id="import-auto-id1922676">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/e900f975363186d8817b9f5fa6de6b8fb047cc51" alt="Cơ chế máy in phun mực cho thấy. Mực chiếu vòi mực và qua điện cực sạc di chuyển qua tấm lệch và cuối cùng in giấy." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+        
+      <figcaption>Hình 18.37 Vòi máy in phun mực tạo giọt mực nhỏ, phun điện tích tĩnh điện. Thiết bị máy tính điều khiển khác nhau sau đó dùng hướng giọt vị trí đúng trang.</figcaption></figure></div>
+      <p id="import-auto-id2969220">Sơn tĩnh điện dùng điện tích tĩnh điện phun sơn bề mặt hình dạng kỳ lạ. Lực đẩy lẫn nhau điện tích cùng loại khiến sơn bay ra xa nguồn. Sức căng bề mặt tạo giọt, sau đó hút điện tích khác loại bề mặt sơn. Sơn tĩnh điện có thể đến nơi khó đến, áp lớp đều cách kiểm soát. Nếu vật là vật dẫn, điện trường vuông góc bề mặt, có xu hướng đưa giọt vuông góc. Góc và điểm vật dẫn sẽ nhận sơn phụ. Nỉ có thể tương tự áp.</p>
+    </section>
+
+    
+
+    <section id="fs-id2660797"><h3>Máy kết tủa khói và làm sạch không khí tĩnh điện</h3>
+      <p id="import-auto-id2674210">Ứng dụng quan trọng khác tĩnh điện học tìm thấy máy làm sạch không khí, cả lớn và nhỏ. Phần tĩnh điện quá trình đặt điện tích thừa (thường dương) khói, bụi, phấn hoa và hạt khác không khí và sau đó qua không khí lưới tích điện ngược hút và giữ hạt tích điện. (Xem Hình 18.38.)</p>
+      <p id="import-auto-id1586636">Máy kết tủa tĩnh điện lớn dùng công nghiệp loại bỏ hơn 99% hạt phát thải khí ống khói liên quan đốt than và dầu. Máy kết tủa nhà, thường kết hợp hệ sưởi và điều hòa không khí nhà, rất hiệu quả loại bỏ hạt ô nhiễm, chất kích ứng và chất gây dị ứng.</p>
+
+
+      <div id="import-auto-id1427148"><figure>
+        <span id="import-auto-id3292795">
+          <img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/ce311381e0a4d192464fe714b60d37be1ec0461a" alt="(a) Sơ đồ máy kết tủa tĩnh điện. Không khí qua lưới điện tích ngược. Lưới đầu tiên tích điện hạt không khí, trong khi lưới thứ hai hút và thu chúng. (b) Hiệu ứng kịch tính máy kết tủa tĩnh điện thấy vắng khói nhà máy điện này.[alt]Sơ đồ máy kết tủa tĩnh điện cho thấy. Bốn bộ lọc cho thấy nối tiếp. Không khí qua bộ lọc ban đầu, sau đó qua lưới tích điện dương, sau đó qua lưới thứ ba tích điện âm và cuối cùng qua lưới cuối. Số hạt cho thấy giảm không khí qua bộ lọc khác nhau." loading="lazy" style="max-width:100%;height:auto"/>
+        </span>
+
+        
+      <figcaption>Hình 18.38 (a) Sơ đồ máy kết tủa tĩnh điện. Không khí qua lưới điện tích ngược. Lưới đầu tiên tích điện hạt không khí, trong khi lưới thứ hai hút và thu chúng. (b) Hiệu ứng kịch tính máy kết tủa tĩnh điện thấy vắng khói nhà máy điện này. (ghi công: Cmdalgleish, Wikimedia Commons)</figcaption></figure></div>
+      <div id="fs-id3145959"><header><h3>Chiến lược giải quyết vấn đề tĩnh điện học</h3></header><section>
+<div>
+   <ol id="fs-id2930684">
+          <li id="import-auto-id2691410">Xem xét tình huống xác định tĩnh điện có liên quan không. Điều này có thể liên quan điện tích đứng yên tách, lực chúng, và điện trường chúng tạo.</li>
+          <li id="import-auto-id1081572">Xác định hệ quan tâm. Điều này bao gồm ghi số, vị trí và loại điện tích liên quan.</li>
+          <li id="import-auto-id2668126">Xác định chính xác điều cần xác định bài toán (xác định ẩn). Danh sách viết hữu ích. Xác định lực Coulomb có xét trực tiếp không — nếu vậy, có thể hữu ích vẽ sơ đồ vật tự do, dùng đường sức điện trường.</li>
+          <li id="import-auto-id2683958">Lập danh sách điều cho hoặc có thể suy bài toán nêu (xác định đại lượng đã biết). Quan trọng phân biệt lực Coulomb F F điện trường E E , chẳng hạn.</li>
+          <li id="import-auto-id2442755">Giải phương trình thích hợp đại lượng xác định (ẩn) hoặc vẽ đường sức yêu cầu.</li>
+          <li id="import-auto-id2062911">Xem xét đáp án xem nó hợp lý không: nó có ý nghĩa không? Đơn vị đúng và số liên quan hợp lý không?</li>
+        </ol></div></section></div>
+    </section>
+    
+    <section id="fs-id1170279944073"><h3>Khái niệm tích hợp</h3>
+      <p id="fs-id1170279820140">Bài tập Khái niệm tích hợp môđun này liên quan khái niệm như điện tích, điện trường và một số chủ đề khác. Vật lý thú vị nhất áp tình huống chung liên quan hơn tập nguyên lý vật lý hẹp. Điện trường tác dụng lực điện tích, chẳng hạn, và do đó liên quan Động lực học: lực và định luật chuyển động Newton. Chủ đề sau liên quan một số hoặc mọi bài toán ghi “Khái niệm tích hợp”:</p><ul id="fs-id1170279910304">
+          <li>Động học</li>
+          <li>Động học hai chiều</li>
+          <li>Động lực học: lực và định luật chuyển động Newton</li>
+          <li>Chuyển động tròn đều và hấp dẫn</li>
+          <li>Tĩnh học và mômen lực</li>
+          <li>Tĩnh học chất lưu</li>
+        </ul>
+      <p id="eip-554">Ví dụ làm sau minh họa chiến lược này áp bài toán Khái niệm tích hợp như thế nào:</p>
+      <div id="eip-107"><header><h3>Ví dụ 18.5</h3></header><section>
+<div><h4>Gia tốc giọt xăng tích điện</h4>
+        <p id="eip-86">Nếu bước không thực hiện nối đất bơm xăng, tĩnh điện có thể đặt xăng đổ bình xe. Giả sử giọt xăng nhỏ khối lượng 4.00 × 10 –15 kg 4.00 × 10 –15 kg và cho điện tích dương 3.20 × 10 –19 C 3.20 × 10 –19 C . (a) Tìm trọng lượng giọt. (b) Tính lực điện giọt nếu có điện trường hướng lên cường độ 3.00 × 10 5 N/C 3.00 × 10 5 N/C do tĩnh điện khác lân cận. (c) Tính gia tốc giọt.</p>
+        <p id="eip-id1170280037989"/><h4>Chiến lược</h4>
+        <p id="eip-id1170279676430">Để giải bài toán khái niệm tích hợp, trước tiên chúng ta phải xác định nguyên lý vật lý liên quan và xác định chương chúng tìm thấy. Phần (a) ví dụ này hỏi trọng lượng. Đây là chủ đề động lực học và định nghĩa Động lực học: lực và định luật chuyển động Newton. Phần (b) xử lý lực điện điện tích, chủ đề Điện tích và điện trường. Phần (c) hỏi gia tốc, biết lực và khối lượng. Chúng phần định luật Newton, cũng tìm thấy Động lực học: lực và định luật chuyển động Newton.</p>
+        <p id="eip-809">Giải pháp sau mỗi phần ví dụ minh họa chiến lược giải quyết vấn đề cụ thể áp như thế nào. Chúng liên quan xác định đại lượng đã biết và ẩn, kiểm tra xem đáp án hợp lý, và vân vân.</p>
+        <p id="eip-682"/><h4>Lời giải cho (a)</h4>
+        <p id="eip-663">Trọng lượng là khối lượng nhân gia tốc do hấp dẫn, như đầu tiên biểu diễn</p>
+        <div id="eip-254"><math><semantics><mrow>
+
+            <mrow>
+
+              <mrow>
+                <mrow>
+                  <mi>w</mi>
+                  <mo>=</mo>
+                  <mstyle>
+                    <mrow>
+                      <mtext>mg</mtext>
+                    </mrow>
+                  </mstyle>
+                </mrow>
+              </mrow>
+
+              <mrow/>
+              <mo>.</mo>
+            </mrow>
+
+
+          </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mi>w</mi>
+                  <mo>=</mo>
+                  <mstyle>
+                    <mrow>
+                      <mtext>mg</mtext>
+                    </mrow>
+                  </mstyle>
+                </mrow>
+              </mrow>
+
+              <mrow/>
+              <mo>.</mo>
+            </mrow></annotation-xml></semantics></math>
+        <div>
+  <span>18.20</span>
+</div>
+</div>
+        <p id="eip-389">Thay khối lượng cho và gia tốc trung bình do hấp dẫn cho</p>
+        <div id="eip-312"><math><semantics><mrow>
+
+            <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>w</mi>
+                    <mo>=</mo>
+                    <mo>(</mo>
+                  </mrow>
+                  <mtext>4.00</mtext>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>15</mtext>
+                        </mrow>
+                      </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mspace/>
+                  <mtext>kg</mtext>
+                  <mo>)</mo>
+                  <mo>(</mo>
+                  <mn>9</mn>
+                  <mtext>.</mtext>
+                  <mtext>80</mtext>
+                  <mspace/>
+                  <msup>
+                    <mtext>m/s</mtext>
+
+                    <mrow>
+                      <mn>2</mn>
+                    </mrow>
+
+                  </msup>
+                  <mrow>
+                    <mo>)</mo>
+                    <mo>=</mo>
+                    <mn>3</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>92</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>14</mtext>
+                        </mrow>
+                      </mrow>
+
+                    </msup>
+                    <mspace/>
+                  </mrow>
+                  <mtext>N</mtext>
+                </mrow>
+              </mrow>
+
+              <mrow/>
+              <mo>.</mo>
+            </mrow>
+
+
+          </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>w</mi>
+                    <mo>=</mo>
+                    <mo>(</mo>
+                  </mrow>
+                  <mtext>4.00</mtext>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>15</mtext>
+                        </mrow>
+                      </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mspace/>
+                  <mtext>kg</mtext>
+                  <mo>)</mo>
+                  <mo>(</mo>
+                  <mn>9</mn>
+                  <mtext>.</mtext>
+                  <mtext>80</mtext>
+                  <mspace/>
+                  <msup>
+                    <mtext>m/s</mtext>
+
+                    <mrow>
+                      <mn>2</mn>
+                    </mrow>
+
+                  </msup>
+                  <mrow>
+                    <mo>)</mo>
+                    <mo>=</mo>
+                    <mn>3</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>92</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>14</mtext>
+                        </mrow>
+                      </mrow>
+
+                    </msup>
+                    <mspace/>
+                  </mrow>
+                  <mtext>N</mtext>
+                </mrow>
+              </mrow>
+
+              <mrow/>
+              <mo>.</mo>
+            </mrow></annotation-xml></semantics></math>
+        <div>
+  <span>18.21</span>
+</div>
+</div>
+        <p id="eip-462"/><h4>Thảo luận cho (a)</h4>
+        <p id="eip-505">Đây là trọng lượng nhỏ, nhất quán khối lượng nhỏ giọt.</p>
+        <p id="eip-394"/><h4>Lời giải cho (b)</h4>
+        <p id="eip-845">Lực điện trường tác dụng điện tích được cho sắp xếp lại phương trình sau:</p>
+        <div id="eip-620"><math><semantics><mrow>
+
+            <mrow>
+
+              <mrow>
+                <mrow>
+                  <mi>F</mi>
+                  <mo>=</mo>
+                  <mstyle>
+                    <mrow>
+                      <mtext>qE</mtext>
+                    </mrow>
+                  </mstyle>
+                </mrow>
+              </mrow>
+
+              <mrow/>
+              <mo>.</mo>
+            </mrow>
+
+
+          </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mi>F</mi>
+                  <mo>=</mo>
+                  <mstyle>
+                    <mrow>
+                      <mtext>qE</mtext>
+                    </mrow>
+                  </mstyle>
+                </mrow>
+              </mrow>
+
+              <mrow/>
+              <mo>.</mo>
+            </mrow></annotation-xml></semantics></math>
+        <div>
+  <span>18.22</span>
+</div>
+</div>
+        <p id="eip-959">Ở đây chúng ta được cho điện tích ( 3.20 × 10 –19 C 3.20 × 10 –19 C gấp đôi đơn vị điện tích cơ bản) và cường độ điện trường, và vì vậy lực điện tìm thấy là</p>
+        <div id="eip-167"><math><semantics><mrow>
+
+            <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>F</mi>
+                    <mo>=</mo>
+                    <mo>(</mo>
+                  </mrow>
+                  <mn>3.20</mn>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>19</mtext>
+                        </mrow>
+                      </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mspace/>
+                  <mtext>C</mtext>
+                  <mo>)</mo>
+                  <mo>(</mo>
+                  <mn>3</mn>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>00</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mn>5</mn>
+                      </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mspace/>
+                  <mtext>N/C</mtext>
+                  <mrow>
+                    <mo>)</mo>
+                    <mo>=</mo>
+                    <mn>9</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>60</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>14</mtext>
+                        </mrow>
+                      </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mspace/>
+                  <mtext>N</mtext>
+                </mrow>
+              </mrow>
+
+              <mrow/>
+              <mo>.</mo>
+            </mrow>
+
+
+          </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>F</mi>
+                    <mo>=</mo>
+                    <mo>(</mo>
+                  </mrow>
+                  <mn>3.20</mn>
+                  <mrow>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>19</mtext>
+                        </mrow>
+                      </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mspace/>
+                  <mtext>C</mtext>
+                  <mo>)</mo>
+                  <mo>(</mo>
+                  <mn>3</mn>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>00</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mn>5</mn>
+                      </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mspace/>
+                  <mtext>N/C</mtext>
+                  <mrow>
+                    <mo>)</mo>
+                    <mo>=</mo>
+                    <mn>9</mn>
+                  </mrow>
+                  <mtext>.</mtext>
+                  <mrow>
+                    <mtext>60</mtext>
+                    <mo>×</mo>
+                    <msup>
+                      <mtext>10</mtext>
+
+                      <mrow>
+                        <mrow>
+                          <mo>−</mo>
+                          <mtext>14</mtext>
+                        </mrow>
+                      </mrow>
+
+                    </msup>
+                  </mrow>
+                  <mspace/>
+                  <mtext>N</mtext>
+                </mrow>
+              </mrow>
+
+              <mrow/>
+              <mo>.</mo>
+            </mrow></annotation-xml></semantics></math>
+        <div>
+  <span>18.23</span>
+</div>
+</div>
+        <p id="eip-117"/><h4>Thảo luận cho (b)</h4>
+        <p id="eip-130">Dù đây là lực nhỏ, nó lớn hơn trọng lượng giọt.</p>
+        <p id="eip-384"/><h4>Lời giải cho (c)</h4>
+        <p id="eip-969">Gia tốc có thể tìm dùng định luật thứ hai Newton, miễn chúng ta có thể xác định mọi lực ngoài tác dụng giọt. Chúng ta giả sử chỉ trọng lượng giọt và lực điện đáng kể. Vì giọt có điện tích dương và điện trường cho hướng lên, lực điện hướng lên. Vì vậy chúng ta có bài toán một chiều (hướng dọc), và chúng ta có thể nêu định luật thứ hai Newton là</p>
+        <div id="eip-706"><math><semantics><mrow>
+
+            <mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>a</mi>
+                    <mo>=</mo>
+                    <mfrac>
+                      <mrow>
+                        <msub>
+                          <mi>F</mi>
+                          <mtext>net</mtext>
+                        </msub>
+                      </mrow>
+                      <mi>m</mi>
+                    </mfrac>
+                  </mrow>
+                </mrow>
+              </mrow>
+              <mo>.</mo>
+            </mrow>
+
+
+          </mrow><annotation-xml><mrow>
+
+              <mrow>
+                <mrow>
+                  <mrow>
+                    <mi>a</mi>
+                    <mo>=</mo>
+                    <mfrac>
+                      <mrow>
+                        <msub>
+                          <mi>F</mi>
+                          <mtext>net</mtext>
+                        </msub>
+                      </mrow>
+                      <mi>m</mi>
+                    </mfrac>
+                  </mrow>
+                </mrow>
+              </mrow>
+              <mo>.</mo>
+            </mrow></annotation-xml></semantics></math>
+        <div>
+  <span>18.24</span>
+</div>
+</div>
+        <p id="eip-861">trong đó F net = F − w F net = F − w . Thay điều này và giá trị đã biết biểu thức định luật thứ hai Newton cho</p>
+        <div id="eip-965"><math><semantics><mrow>
+
+            <mrow>
+              <mrow>
+                <mtable>
+                  <mtr>
+                    <mtd>
+                      <mi>a</mi>
+                    </mtd>
+                    <mtd>
+                      <mo>=</mo>
+                    </mtd>
+                    <mtd>
+                      <mrow>
+                        <mrow>
+                          <mrow>
+                            <mfrac>
+                              <mrow>
+                                <mi>F</mi>
+                                <mo>−</mo>
+                                <mi>w</mi>
+                              </mrow>
+                              <mi>m</mi>
+                            </mfrac>
+                          </mrow>
+                        </mrow>
+                      </mrow>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd/>
+                    <mtd>
+                      <mo>=</mo>
+                    </mtd>
+                    <mtd>
+                      <mrow>
+
+                        <mrow>
+                          <mrow>
+                            <mfrac>
+                              <mrow>
+                                <mrow>
+                                  <mtext>9.60</mtext>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext>10</mtext>
+
+                                    <mrow>
+                                      <mrow>
+                                        <mo>−</mo>
+                                        <mtext>14</mtext>
+                                      </mrow>
+                                    </mrow>
+
+                                  </msup>
+                                </mrow>
+                                <mspace/>
+                                <mrow>
+                                  <mtext>N</mtext>
+                                  <mo>−</mo>
+                                </mrow>
+                                <mtext>3.92</mtext>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext>10</mtext>
+
+                                    <mrow>
+                                      <mrow>
+                                        <mo>−</mo>
+                                        <mtext>14</mtext>
+                                      </mrow>
+                                    </mrow>
+
+                                  </msup>
+                                </mrow>
+                                <mspace/>
+                                <mtext>N</mtext>
+                              </mrow>
+                              <mrow>
+                                <mrow>
+                                  <mtext>4.00</mtext>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext>10</mtext>
+
+                                    <mrow>
+                                      <mrow>
+                                        <mo>−</mo>
+                                        <mtext>15</mtext>
+                                      </mrow>
+                                    </mrow>
+                                  </msup>
+                                </mrow>
+                                <mspace/>
+
+                                <mrow>
+                                  <mtext>kg</mtext>
+                                </mrow>
+
+                              </mrow>
+                            </mfrac>
+                          </mrow>
+                        </mrow>
+                      </mrow>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd/>
+                    <mtd>
+                      <mo>=</mo>
+                    </mtd>
+                    <mtd>
+                      <mrow>
+
+                        <mtext>14</mtext>
+                        <mtext>.</mtext>
+                        <mrow>
+                          <mn>2</mn>
+                          <mspace/>
+
+                          <msup>
+                            <mtext>m/s</mtext>
+
+                            <mrow>
+                              <mn>2</mn>
+                            </mrow>
+
+                          </msup>
+                        </mrow>
+                        <mo>.</mo>
+                      </mrow>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </mrow>
+            </mrow>
+
+          </mrow><annotation-xml><mrow>
+              <mrow>
+                <mtable>
+                  <mtr>
+                    <mtd>
+                      <mi>a</mi>
+                    </mtd>
+                    <mtd>
+                      <mo>=</mo>
+                    </mtd>
+                    <mtd>
+                      <mrow>
+                        <mrow>
+                          <mrow>
+                            <mfrac>
+                              <mrow>
+                                <mi>F</mi>
+                                <mo>−</mo>
+                                <mi>w</mi>
+                              </mrow>
+                              <mi>m</mi>
+                            </mfrac>
+                          </mrow>
+                        </mrow>
+                      </mrow>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd/>
+                    <mtd>
+                      <mo>=</mo>
+                    </mtd>
+                    <mtd>
+                      <mrow>
+
+                        <mrow>
+                          <mrow>
+                            <mfrac>
+                              <mrow>
+                                <mrow>
+                                  <mtext>9.60</mtext>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext>10</mtext>
+
+                                    <mrow>
+                                      <mrow>
+                                        <mo>−</mo>
+                                        <mtext>14</mtext>
+                                      </mrow>
+                                    </mrow>
+
+                                  </msup>
+                                </mrow>
+                                <mspace/>
+                                <mrow>
+                                  <mtext>N</mtext>
+                                  <mo>−</mo>
+                                </mrow>
+                                <mtext>3.92</mtext>
+                                <mrow>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext>10</mtext>
+
+                                    <mrow>
+                                      <mrow>
+                                        <mo>−</mo>
+                                        <mtext>14</mtext>
+                                      </mrow>
+                                    </mrow>
+
+                                  </msup>
+                                </mrow>
+                                <mspace/>
+                                <mtext>N</mtext>
+                              </mrow>
+                              <mrow>
+                                <mrow>
+                                  <mtext>4.00</mtext>
+                                  <mo>×</mo>
+                                  <msup>
+                                    <mtext>10</mtext>
+
+                                    <mrow>
+                                      <mrow>
+                                        <mo>−</mo>
+                                        <mtext>15</mtext>
+                                      </mrow>
+                                    </mrow>
+                                  </msup>
+                                </mrow>
+                                <mspace/>
+
+                                <mrow>
+                                  <mtext>kg</mtext>
+                                </mrow>
+
+                              </mrow>
+                            </mfrac>
+                          </mrow>
+                        </mrow>
+                      </mrow>
+                    </mtd>
+                  </mtr>
+                  <mtr>
+                    <mtd/>
+                    <mtd>
+                      <mo>=</mo>
+                    </mtd>
+                    <mtd>
+                      <mrow>
+
+                        <mtext>14</mtext>
+                        <mtext>.</mtext>
+                        <mrow>
+                          <mn>2</mn>
+                          <mspace/>
+
+                          <msup>
+                            <mtext>m/s</mtext>
+
+                            <mrow>
+                              <mn>2</mn>
+                            </mrow>
+
+                          </msup>
+                        </mrow>
+                        <mo>.</mo>
+                      </mrow>
+                    </mtd>
+                  </mtr>
+                </mtable>
+              </mrow>
+            </mrow></annotation-xml></semantics></math>
+        <div>
+  <span>18.25</span>
+</div>
+</div>
+        <p id="eip-507"/><h4>Thảo luận cho (c)</h4>
+        <p id="eip-302">Đây là gia tốc hướng lên đủ lớn mang giọt nơi bạn có thể không muốn có xăng.</p>
+        <p id="eip-973">Ví dụ làm này minh họa áp chiến lược giải quyết vấn đề tình huống bao gồm chủ đề chương khác nhau như thế nào. Bước đầu tiên xác định nguyên lý vật lý liên quan bài toán. Bước thứ hai giải ẩn dùng chiến lược giải quyết vấn đề quen thuộc. Chúng tìm thấy khắp sách, và nhiều ví dụ làm cho thấy dùng chúng chủ đề đơn như thế nào. Ví dụ khái niệm tích hợp này, bạn có thể thấy áp chúng qua một số chủ đề như thế nào. Bạn sẽ thấy kỹ thuật này hữu ích ứng dụng vật lý ngoài khóa vật lý, chẳng hạn như nghề nghiệp, ngành khoa học khác và đời sống hằng ngày. Bài toán sau sẽ xây dựng kỹ năng ứng dụng rộng nguyên lý vật lý.</p>
+      </div></section></div>
+      <div id="eip-46"><header><h3>Kết quả không hợp lý</h3></header><section>
+<div>
+<p id="eip-id1513594">Bài tập Kết quả vô lý môđun này có kết quả vô lý vì một số tiền đề vô lý hoặc vì một số tiền đề không nhất quán nhau. Nguyên lý vật lý áp đúng sau đó tạo kết quả vô lý. Mục đích bài toán này cho thực hành đánh giá tự nhiên có mô tả chính xác không, và nếu không truy nguồn khó khăn.</p>
+      </div></section></div>
+      <div id="fs-id1190511"><header><h3>Chiến lược giải bài toán</h3></header><section>
+<div>
+<p id="eip-id1849039">Để xác định đáp án hợp lý, và xác định nguyên nhân nếu không, làm sau.</p><ol id="eip-id1295012">
+          <li>Giải bài toán dùng chiến lược nêu trên. Dùng định dạng theo ví dụ làm sách giải bài toán như thường.</li>
+          <li>Kiểm tra xem đáp án hợp lý. Nó quá lớn hoặc quá nhỏ, hoặc nó có dấu sai, đơn vị không đúng, và vân vân không?</li>
+          <li>Nếu đáp án vô lý, tìm điều cụ thể có thể gây khó khăn xác định. Thường, cách đáp án vô lý là chỉ báo khó khăn. Chẳng hạn, lực Coulomb cực lớn có thể do giả định điện tích tách quá lớn.</li>
+        </ol>
+      </div></section></div>
+    </section>
+    
+    
+    
+    
+  
+  
+  </div>
+  
+</div>
+<nav><p><a href="ch17.html">Chương trước</a> · <a href="index.html">Mọi chương</a></p></nav></body></html>
