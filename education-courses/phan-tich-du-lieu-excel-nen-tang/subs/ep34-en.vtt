@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:07.110
+Many times when you perform a test and analyze it using Bayesian analysis you will be able to repeat your analysis
+
+00:00:07.110 --> 00:00:09.110
+based on the results of a different test.
+
+00:00:09.110 --> 00:00:15.110
+In this movie I will show you how to update your analysis to reflect those circumstances.
+
+00:00:15.110 --> 00:00:18.110
+So let's review what we have done so far.
+
+00:00:18.110 --> 00:00:26.110
+The economans cabs problem asks for the probability that a witness identified a blue cab correctly as blue
+
+00:00:26.110 --> 00:00:28.110
+given a couple of constraints.
+
+00:00:28.110 --> 00:00:35.110
+And those constraints are that there is an 85% base rate for green cabs within the city
+
+00:00:35.110 --> 00:00:39.110
+and that the witness is accurate 80% of the time.
+
+00:00:39.110 --> 00:00:48.110
+We have seen through previous analysis that the blue cab is identified correctly as blue 41.38% of the time.
+
+00:00:48.110 --> 00:00:54.110
+And the question we're posing here is what happens if you can test again using another method.
+
+00:00:54.110 --> 00:00:56.110
+So here's the new test.
+
+00:00:56.110 --> 00:01:00.110
+It turns out that a security camera filmed the cab in the accident.
+
+00:01:00.110 --> 00:01:07.110
+The camera was about a block and a half from the accident, which means that it couldn't pick up the license number
+
+00:01:07.110 --> 00:01:10.110
+or even the identification number on the side of the cab.
+
+00:01:10.110 --> 00:01:18.110
+But it turns out that under the light conditions at the time the accident occurred, the camera does have a 90% accuracy
+
+00:01:18.110 --> 00:01:20.110
+at distinguishing green and blue.
+
+00:01:21.110 --> 00:01:28.110
+So the question we have here is whether the 85% green base rate that we had before still apply.
+
+00:01:28.110 --> 00:01:35.110
+So we know that 85% of the cabs in the city are green, but we have witnessed testimony as well,
+
+00:01:35.110 --> 00:01:38.110
+stating that they believe the cab was blue.
+
+00:01:38.110 --> 00:01:40.110
+So which value should we use?
+
+00:01:40.110 --> 00:01:48.110
+Because we have previous testimony as to the color of the cab, we use the accuracy of that testimony
+
+00:01:48.110 --> 00:01:51.110
+as our new base rate for blue.
+
+00:01:51.110 --> 00:02:00.110
+So the witness said the cab was blue and based on the parameters we described earlier will be correct 41.38% of the time.
+
+00:02:00.110 --> 00:02:09.110
+So because our analysis in Excel is based on the base rate of green cabs, we need to subtract the probability of the cab was blue
+
+00:02:09.110 --> 00:02:12.110
+from one to get our new green base rate.
+
+00:02:13.110 --> 00:02:21.110
+So that means one minus 41.38% or 58.62% as our new base rate for green cabs.
+
+00:02:21.110 --> 00:02:26.110
+So let's go ahead and switch over and see how that change affects our analysis in Excel.
+
+00:02:26.110 --> 00:02:34.110
+So here in Excel, in the updating workbook, which you can find in the chapter six folder of your exercise files collection,
+
+00:02:34.110 --> 00:02:42.110
+I have the analysis that we performed to find the result of a cab being blue when reported blue of being 41.38%.
+
+00:02:42.110 --> 00:02:44.110
+So that's the accuracy.
+
+00:02:44.110 --> 00:02:55.490
+However, now that I have a new test that is accurate 90% of the time, I need to update my values in cells B3 and B4.
+
+00:02:55.490 --> 00:02:59.490
+So the first thing I will change is the base rate for green cabs.
+
+00:02:59.490 --> 00:03:10.490
+So I know the probability of blue is 41.38 and if I subtract that from one, I get 58.62% and press enter.
+
+00:03:10.490 --> 00:03:15.490
+And I know that the new tests accuracy as given before is 90%.
+
+00:03:15.490 --> 00:03:21.490
+So I'll type in 90 in cell B4 and press enter.
+
+00:03:21.490 --> 00:03:29.490
+And you can see with this new data, with my new base rate for green cabs and the accuracy for the video camera,
+
+00:03:29.490 --> 00:03:36.490
+we can see that the probability the cab is blue when reported blue is 86.4%.
+
+00:03:36.490 --> 00:03:44.490
+So based on these changes, we've had a substantial increase in a probability that the cab was blue when it was reported blue.
+
+00:03:44.490 --> 00:03:55.490
+The changes that we made were the base rate going from 85% to about 59% and also increasing the accuracy from 80% to 90%.
+
+00:03:55.490 --> 00:04:02.490
+Given these changes, it's not surprising that the probability of the cab was actually blue went up substantially.

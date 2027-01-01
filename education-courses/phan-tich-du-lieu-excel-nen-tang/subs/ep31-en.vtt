@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:03.250
+If you haven't worked with Bayesian analysis before,
+
+00:00:03.250 --> 00:00:06.330
+dealing with prior probabilities and base rates,
+
+00:00:06.330 --> 00:00:10.210
+then the concept can be a little bit unclear.
+
+00:00:10.210 --> 00:00:12.810
+I'd like to work through a classic example,
+
+00:00:12.810 --> 00:00:16.370
+the Tversky and Kahneman taxi cab problem,
+
+00:00:16.370 --> 00:00:19.450
+to demonstrate how it works and give you a better intuition.
+
+00:00:20.650 --> 00:00:23.690
+So we'll start with the following facts.
+
+00:00:23.690 --> 00:00:27.450
+A cab was involved in a hit-and-run accident at night,
+
+00:00:27.450 --> 00:00:31.290
+and two cab companies, green and blue, operate in the city.
+
+00:00:32.450 --> 00:00:34.950
+Here are the facts as given in the court case.
+
+00:00:36.410 --> 00:00:38.730
+A witness identified the cab as blue.
+
+00:00:39.650 --> 00:00:42.330
+85% of the cabs in the city are green,
+
+00:00:42.330 --> 00:00:44.490
+and 15% are blue.
+
+00:00:44.490 --> 00:00:49.210
+So that means that we have a base rate for blue of 15%,
+
+00:00:49.210 --> 00:00:52.170
+and a base rate for green of 85%.
+
+00:00:53.210 --> 00:00:55.010
+The court examined the witness
+
+00:00:55.010 --> 00:00:57.930
+and found that under the circumstances,
+
+00:00:57.930 --> 00:01:00.090
+that existed at the night of the accident,
+
+00:01:01.050 --> 00:01:05.390
+they identify green versus blue correctly 80% of the time.
+
+00:01:05.390 --> 00:01:07.350
+So that means 80% of the time.
+
+00:01:07.350 --> 00:01:09.730
+If the cab is green, they will say green.
+
+00:01:09.730 --> 00:01:11.690
+If it is blue, they will say blue.
+
+00:01:11.690 --> 00:01:15.570
+And the other 20% of the time, they will be wrong.
+
+00:01:15.570 --> 00:01:18.970
+So the question for you is, given those facts,
+
+00:01:18.970 --> 00:01:21.290
+what is the probability that the cab involved
+
+00:01:21.290 --> 00:01:23.710
+in the accident was blue rather than green?
+
+00:01:24.590 --> 00:01:26.990
+I would encourage you to pause the movie,
+
+00:01:26.990 --> 00:01:28.750
+and take a moment to think about
+
+00:01:28.750 --> 00:01:32.470
+what your intuition tells you is the probability
+
+00:01:32.470 --> 00:01:35.510
+the cab is actually blue rather than green.
+
+00:01:35.510 --> 00:01:37.470
+And then press play after you've had a chance
+
+00:01:37.470 --> 00:01:38.310
+to think about it.
+
+00:01:39.550 --> 00:01:43.630
+It turns out the actual probability is 41%.
+
+00:01:43.630 --> 00:01:46.350
+And you can go online and find a very nice
+
+00:01:46.350 --> 00:01:49.030
+intuitive explanation of why that's the case
+
+00:01:49.030 --> 00:01:52.190
+at the URL that I've displayed here on the slide.
+
+00:01:53.150 --> 00:01:55.350
+I'd like to work through Seger's explanation
+
+00:01:55.350 --> 00:01:57.510
+to give you an idea of how it works here.
+
+00:01:58.510 --> 00:02:00.510
+So let's visualize the answer.
+
+00:02:00.510 --> 00:02:04.550
+We have our base rates, 85% of the cabs in the city
+
+00:02:04.550 --> 00:02:07.750
+are green and 15% are blue.
+
+00:02:08.670 --> 00:02:11.130
+Now we need to include our accuracy rate.
+
+00:02:12.090 --> 00:02:16.710
+If the cab is green, the witness will say it is 80% of the time,
+
+00:02:16.710 --> 00:02:20.150
+but they will say blue, that is be wrong, 20% of the time.
+
+00:02:21.150 --> 00:02:23.950
+And a similar case is for a blue cab.
+
+00:02:23.950 --> 00:02:27.630
+If it is actually blue, they will be right 80% of the time,
+
+00:02:27.630 --> 00:02:30.390
+but the other 20% of the time they will be wrong,
+
+00:02:30.390 --> 00:02:33.330
+and indicate that a blue cab is actually green.
+
+00:02:34.510 --> 00:02:37.230
+Now we need to look at the individual probabilities
+
+00:02:37.230 --> 00:02:39.230
+for each outcome.
+
+00:02:39.230 --> 00:02:42.830
+So 69% of the time, a cab that is green
+
+00:02:42.830 --> 00:02:45.350
+will be correctly identified as green,
+
+00:02:45.350 --> 00:02:47.370
+and that calculation is performed
+
+00:02:47.370 --> 00:02:50.110
+by taking the 85% base rate
+
+00:02:50.110 --> 00:02:53.990
+and multiplying it by the 80% accuracy rate
+
+00:02:53.990 --> 00:02:55.710
+to get the 69%.
+
+00:02:56.870 --> 00:02:59.550
+The other 20% of the time, a green cab
+
+00:02:59.550 --> 00:03:01.790
+will be identified as blue,
+
+00:03:01.790 --> 00:03:06.790
+and that outcome happens 85% times 20% or 17% overall.
+
+00:03:08.590 --> 00:03:11.550
+And you can see the similar calculations for blue cabs
+
+00:03:11.550 --> 00:03:15.350
+coming in at blue identified as blue 12% of the time,
+
+00:03:15.350 --> 00:03:18.750
+and blue identified incorrectly as green 3% of the time.
+
+00:03:20.310 --> 00:03:23.750
+Now, if you look at the values, none of them add up to 41,
+
+00:03:23.750 --> 00:03:26.590
+none of them appear to multiply to 41%.
+
+00:03:26.590 --> 00:03:28.310
+So how do we reach that number?
+
+00:03:29.550 --> 00:03:33.350
+What we do is we take the two middle numbers
+
+00:03:33.350 --> 00:03:35.750
+where the cab is identified as being blue,
+
+00:03:35.750 --> 00:03:38.270
+because remember, that's what the witness did.
+
+00:03:38.270 --> 00:03:40.670
+The witness said that the cab was blue.
+
+00:03:41.590 --> 00:03:43.790
+So how many times does that occur?
+
+00:03:43.790 --> 00:03:45.910
+Well, if the cab is green,
+
+00:03:45.910 --> 00:03:48.910
+it will be identified as blue 17% of the time.
+
+00:03:49.910 --> 00:03:52.830
+12% of the time, it will be identified as blue
+
+00:03:52.830 --> 00:03:54.150
+when it really is blue.
+
+00:03:55.190 --> 00:03:58.110
+So what we need to do now is to divide
+
+00:03:58.950 --> 00:04:02.070
+the chance that a blue cab is identified by blue
+
+00:04:02.070 --> 00:04:04.630
+by the total number of observations.
+
+00:04:04.630 --> 00:04:09.630
+So we multiply the 12% of a cab being blue identified as blue
+
+00:04:10.830 --> 00:04:13.390
+versus the total number of observations.
+
+00:04:13.390 --> 00:04:17.150
+And again, that's 12% plus 17%.
+
+00:04:17.150 --> 00:04:22.150
+And 12 divided by 12 plus 17 equals 41%.
+
+00:04:23.270 --> 00:04:25.590
+And that is how you arrive at your answer.

@@ -1,0 +1,203 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:08.110
+Một trong những thông tin quan trọng nhất bạn có thể khám phá về doanh nghiệp là tần suất sự kiện nhất định có xu hướng xảy ra.
+
+00:00:08.110 --> 00:00:13.110
+Ví dụ, nếu bạn bán sản phẩm qua trang web công ty,
+
+00:00:13.110 --> 00:00:20.110
+biết thời gian trung bình giữa các đơn hàng giúp bạn lập kế hoạch số nhân viên cần trực tại bất kỳ thời điểm nào.
+
+00:00:20.110 --> 00:00:26.110
+Loại xuất hiện này được mô tả bằng phân phối xác suất mũ.
+
+00:00:26.110 --> 00:00:33.110
+Bạn cần biết ba thông tin để tính xác suất bằng phân phối mũ.
+
+00:00:33.110 --> 00:00:43.110
+Thời gian trung bình, thời gian bạn muốn kiểm tra, và liệu bạn muốn có xác suất thời gian cụ thể đó hay bất kỳ thời gian nào đến thời gian đó.
+
+00:00:43.110 --> 00:00:51.110
+Vậy, ví dụ, bạn có thể tìm xác suất thời gian giữa các đơn hàng là 10 phút hoặc bất cứ điều gì đến 10 phút.
+
+00:00:51.110 --> 00:00:58.110
+Tôi đã thiết lập trang tính với bảng ở đây bên trái với phút từ 1 đến 25.
+
+00:00:58.110 --> 00:01:01.110
+Nếu tôi cuộn xuống bằng bánh xe cuộn, bạn có thể thấy điều đó.
+
+00:01:01.110 --> 00:01:07.110
+Một cột để đặt xác suất, và rồi cũng trung bình 10 phút của tôi.
+
+00:01:07.110 --> 00:01:11.110
+Tôi sẽ nhấp vào ô B2 để tạo công thức đầu tiên.
+
+00:01:11.110 --> 00:01:19.110
+Và điều tôi đang làm là tạo công thức tính xác suất một phút xuất hiện giữa các đơn hàng,
+
+00:01:19.110 --> 00:01:23.110
+rồi tôi sẽ sao chép xuống các ô còn lại trong cột này.
+
+00:01:23.110 --> 00:01:31.110
+Vậy, với B2 được chọn, tôi sẽ gõ dấu bằng, và tôi sẽ gõ EXPONDIST.
+
+00:01:31.110 --> 00:01:34.110
+Vậy, tôi sẽ dùng hàm dưới ở đây.
+
+00:01:34.110 --> 00:01:42.110
+Bạn có thể thấy từ chú thích công cụ, EXPONDIST là hàm có sẵn trong 2007 và trước đó,
+
+00:01:42.110 --> 00:01:47.110
+và nó ở trong phiên bản 2010 và sau để tương thích.
+
+00:01:47.110 --> 00:01:51.110
+EXPONDIST và EXPON.DIST là cùng hàm.
+
+00:01:51.110 --> 00:01:57.110
+Chỉ là trong Excel 2010, đội lập trình Excel cập nhật tên một số hàm,
+
+00:01:57.110 --> 00:02:02.110
+và đó là tên mới phù hợp sơ đồ đặt tên mới họ đã tạo.
+
+00:02:02.110 --> 00:02:04.110
+Nhưng chúng là cùng hàm.
+
+00:02:04.110 --> 00:02:06.110
+Vậy, tôi sẽ nhấn Tab.
+
+00:02:06.110 --> 00:02:14.110
+Giờ tôi cần nhập ba đối số. Đối số đầu tiên là X, và đó là một phút, ở trong ô A2,
+
+00:02:14.110 --> 00:02:18.110
+rồi dấu phẩy, và giờ lambda.
+
+00:02:18.110 --> 00:02:25.110
+Lambda là một trên trung bình, nên tôi sẽ gõ một, rồi dấu gạch chéo cho phép chia,
+
+00:02:25.110 --> 00:02:31.110
+và rồi tham chiếu đến ô E1, nơi trung bình của tôi ở.
+
+00:02:31.110 --> 00:02:39.110
+Tôi không muốn tham chiếu ô đó thay đổi khi sao chép công thức, nên tôi sẽ nhấn F4 để biến thành tham chiếu tuyệt đối,
+
+00:02:39.110 --> 00:02:41.110
+và tôi sẽ gõ dấu phẩy.
+
+00:02:41.110 --> 00:02:47.110
+Và giờ tôi cần chỉ liệu tôi muốn xác suất bất kỳ thời gian nào đến một phút,
+
+00:02:47.110 --> 00:02:53.110
+hoặc hai phút hoặc ba phút khi sao chép xuống, hay xác suất thời gian cụ thể đó xuất hiện.
+
+00:02:53.110 --> 00:02:58.110
+Trong trường hợp này, tôi muốn thời gian cụ thể, là hàm mật độ xác suất,
+
+00:02:58.110 --> 00:03:04.110
+nên tôi sẽ tô sáng sai, nhấn Tab, kiểm tra công thức, mọi thứ tốt,
+
+00:03:04.110 --> 00:03:07.110
+gõ dấu ngoặc phải, và nhấn Enter.
+
+00:03:07.110 --> 00:03:12.110
+Vậy ở đó tôi thấy xác suất khoảng chín phần trăm cho một phút.
+
+00:03:12.110 --> 00:03:14.110
+Giờ tôi sẽ nhấp ô B2,
+
+00:03:14.110 --> 00:03:19.110
+di chuột con trỏ trên tay cầm điền ở góc dưới bên phải ô,
+
+00:03:19.110 --> 00:03:27.110
+và kéo xuống cho đến khi bao phủ ô B26 cạnh 25 phút thả,
+
+00:03:27.110 --> 00:03:30.110
+và ở đó tôi nhận giá trị.
+
+00:03:30.110 --> 00:03:34.110
+Và bạn có thể thấy từ biểu đồ phân phối sẽ hoạt động như thế nào.
+
+00:03:34.110 --> 00:03:37.110
+Bạn sẽ thấy nhiều thời gian chờ quanh một hoặc hai phút,
+
+00:03:37.110 --> 00:03:42.110
+và xác suất trở nên ngày càng ít khi chúng ta đi ra 25 phút.
+
+00:03:42.110 --> 00:03:50.110
+Nếu bạn muốn hiển thị hoặc tính hàm tích lũy, tức xác suất thời gian cụ thể
+
+00:03:50.110 --> 00:03:58.110
+sẽ bằng hoặc nhỏ hơn thời gian ở đây trong ô A2 đến A26,
+
+00:03:58.110 --> 00:04:02.110
+bạn có thể thay đổi sang phân phối xác suất tích lũy.
+
+00:04:02.110 --> 00:04:12.110
+Vậy nếu tôi nhấp ô B2 để chỉnh sửa công thức, và thay đổi đối số cuối từ sai thành đúng,
+
+00:04:12.110 --> 00:04:18.110
+và nhấn Enter, tôi nhận cùng giá trị như trước vì bằng hoặc nhỏ hơn một
+
+00:04:18.110 --> 00:04:20.110
+không thay đổi gì trong dữ liệu này.
+
+00:04:20.110 --> 00:04:25.110
+Nhưng giờ, khi tôi kéo xuống để bao phủ ô B26,
+
+00:04:25.110 --> 00:04:29.110
+bạn có thể thấy đường cong đã thay đổi,
+
+00:04:29.110 --> 00:04:35.110
+và tôi có khả năng thấp bất kỳ giá trị nào, giả sử bằng hoặc nhỏ hơn năm,
+
+00:04:35.110 --> 00:04:40.110
+là một nửa trung bình, và rồi đường cong từ từ xu hướng lên.
+
+00:04:40.110 --> 00:04:43.110
+Vậy thay vì xác suất trở nên ngày càng ít khi bạn đi,
+
+00:04:43.110 --> 00:04:48.110
+nó thực sự tăng cho đến khi bạn rất gần một.
+
+00:04:48.110 --> 00:04:51.110
+Và nếu tôi mở rộng đường cong ra, thêm số giá trị,
+
+00:04:51.110 --> 00:04:56.110
+đường cong đó sẽ càng gần một, nhưng tất nhiên, không bao giờ thực sự chạm nó.
+
+00:04:56.110 --> 00:05:01.110
+Nếu bạn muốn tính xác suất thời gian chờ sẽ giữa hai thời gian,
+
+00:05:01.110 --> 00:05:07.110
+giả sử giữa tám và 12 phút, thì tất cả bạn cần làm là trừ xác suất
+
+00:05:07.110 --> 00:05:13.110
+thời gian thấp hơn khỏi xác suất thời gian cao hơn,
+
+00:05:13.110 --> 00:05:17.110
+và tái sử dụng xác suất tích lũy cho tính toán này.
+
+00:05:17.110 --> 00:05:22.110
+Vậy nếu tôi muốn tính xác suất thời gian chờ giữa các đơn hàng sẽ giữa
+
+00:05:22.110 --> 00:05:28.110
+tám và 12 phút, tất cả tôi cần làm là trừ giá trị trong ô B9
+
+00:05:28.110 --> 00:05:32.110
+khỏi giá trị trong ô B13.
+
+00:05:32.110 --> 00:05:39.110
+Vậy tôi sẽ nhấp ô E3, gõ dấu bằng, và tôi có B13, là thời gian chờ cho 12 phút,
+
+00:05:39.110 --> 00:05:43.110
+trừ B9, là thời gian chờ cho tám phút, nhấn Enter,
+
+00:05:43.110 --> 00:05:47.110
+và tôi nhận kết quả 14,81%.
+
+00:05:47.110 --> 00:05:53.460
+Tính thời gian giữa các sự kiện giúp bạn dự báo nhu cầu công ty.
+
+00:05:53.460 --> 00:05:58.460
+Sử dụng hàm EXPONDIST của Excel giúp bạn tính các xác suất đó nhanh chóng.
+

@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.610
+Khi bạn phân tích dữ liệu kinh doanh, có khả năng bạn sẽ có nhiều hơn một tập dữ liệu.
+
+00:00:05.610 --> 00:00:10.110
+Vậy trong bài này, tôi muốn chỉ bạn cách tạo bảng hiệp phương sai
+
+00:00:10.110 --> 00:00:15.110
+để bạn có thể dễ dàng tính hiệp phương sai giữa nhiều tập dữ liệu.
+
+00:00:15.110 --> 00:00:18.110
+Vậy ở đây tôi có bốn cột dữ liệu.
+
+00:00:18.110 --> 00:00:21.110
+Chúng đều có cùng số lượng mục.
+
+00:00:21.110 --> 00:00:24.110
+Điều tôi muốn làm là tạo bảng ở đây bên phải
+
+00:00:24.110 --> 00:00:29.110
+để tôi có thể dễ dàng tra cứu hiệp phương sai cho bất kỳ cặp cột nào.
+
+00:00:29.110 --> 00:00:36.110
+Tôi sẽ bắt đầu bằng cách tạo công thức để tôi có thể tính hiệp phương sai cho cột một với chính nó.
+
+00:00:36.110 --> 00:00:40.110
+Và không, điều đó không hợp lý nhiều từ quan điểm phân tích,
+
+00:00:40.110 --> 00:00:44.110
+nhưng khi sao chép công thức khắp lưới bốn nhân bốn này,
+
+00:00:44.110 --> 00:00:47.110
+bạn sẽ thấy cách nó hoạt động có lợi cho bạn sau một lát.
+
+00:00:47.110 --> 00:00:52.110
+Vậy tôi sẽ bắt đầu trong ô G2, gõ dấu bằng,
+
+00:00:52.110 --> 00:00:58.110
+và tôi sẽ dùng hàm COVAR và nhấn phím Tab.
+
+00:00:58.110 --> 00:01:04.110
+Giờ tôi cần xác định mảng đầu tiên, và chúng ở trong ô A2 đến A11.
+
+00:01:04.110 --> 00:01:11.110
+Vậy A2, và một lần nữa tôi sẽ nhấn F4 để biến thành tham chiếu tuyệt đối, rồi dấu phẩy.
+
+00:01:11.110 --> 00:01:17.110
+Và giờ tôi sẽ gõ A2 đến A11 lần nữa, A2 hai chấm A11.
+
+00:01:17.110 --> 00:01:23.110
+Nhưng tôi sẽ để các tham chiếu ô này là tham chiếu tương đối để chúng thay đổi khi sao chép.
+
+00:01:23.110 --> 00:01:29.110
+Giờ hãy đóng công thức bằng cách gõ dấu ngoặc phải và nhấn phím Tab.
+
+00:01:29.110 --> 00:01:34.110
+Vậy ở đó tôi có tính toán cho cột một so với cột một.
+
+00:01:34.110 --> 00:01:45.110
+Nhưng giờ nếu tôi nhấp ô G2 và kéo tay cầm điền, là hình vuông xanh nhỏ ở góc dưới bên phải lựa chọn, sang phải,
+
+00:01:46.110 --> 00:01:51.110
+tôi nhận hiệp phương sai cho cột một với cột hai.
+
+00:01:51.110 --> 00:01:57.110
+Bạn có thể thấy tham chiếu đến B2 đến B11 ở đây, cột ba, và cột bốn.
+
+00:01:57.110 --> 00:02:00.110
+Giờ tôi cần làm điều tương tự cho các cặp cột khác.
+
+00:02:00.110 --> 00:02:04.110
+Và đây là nơi tham chiếu tuyệt đối phát huy.
+
+00:02:04.110 --> 00:02:11.110
+Vậy tôi sẽ nhấp đúp ô G2 và sao chép công thức.
+
+00:02:11.110 --> 00:02:16.110
+Vậy tôi sẽ tô sáng công thức trong ô và nhấn Ctrl+C để sao chép.
+
+00:02:16.110 --> 00:02:19.110
+Và giờ nhấn phím Escape.
+
+00:02:19.110 --> 00:02:33.110
+Tôi sẽ nhấp đúp ô G3, nhấn Ctrl+V để dán, và giờ tôi sẽ chỉnh sửa công thức để tham chiếu ô đầu tiên đến ô B2.
+
+00:02:33.110 --> 00:02:38.110
+Và tham chiếu thứ hai đến ô B11.
+
+00:02:38.110 --> 00:02:43.110
+Vậy điều tôi đã làm là thay đổi mảng một thành B2 đến B11.
+
+00:02:43.110 --> 00:02:46.110
+Vậy tôi giờ đang so sánh cột hai với cột một.
+
+00:02:46.110 --> 00:02:48.110
+Và tôi sẽ nhấn Enter.
+
+00:02:48.110 --> 00:02:59.110
+Và tôi có thể kiểm tra tôi đã làm đúng vì nếu tôi nhìn cột một và đi qua cột hai, tôi thấy tôi có âm 0,48 là hiệp phương sai cho cặp đó.
+
+00:02:59.110 --> 00:03:01.110
+Và tôi nên thấy điều tương tự ở đây.
+
+00:03:01.110 --> 00:03:06.110
+Nếu tôi nhìn cặp cột một cột hai vì chúng chính xác giống nhau.
+
+00:03:06.110 --> 00:03:13.110
+Giờ tôi có thể sao chép các công thức đó sang phải và lặp lại cùng thủ tục cho hai hàng khác.
+
+00:03:13.110 --> 00:03:22.490
+Vậy tôi sẽ nhấp đúp ô G3, sao chép công thức, nhấp đúp trong G4, nhấn Ctrl+V.
+
+00:03:22.490 --> 00:03:32.600
+Giờ tôi đang chỉnh sửa để đối số mảng một có C2 đến C11 và Enter và sao chép qua.
+
+00:03:32.600 --> 00:03:41.600
+Và cuối cùng làm điều tương tự trong ô G5, sao chép, Escape, nhấp đúp trong ô G5, nhấn Ctrl+V.
+
+00:03:41.600 --> 00:03:51.600
+Và thay đổi tham chiếu ô cho mảng một, D2 đến D11, nhấn Enter hoặc Tab để tạo công thức.
+
+00:03:51.600 --> 00:03:55.600
+Và kéo qua để điền phần còn lại lưới.
+
+00:03:55.600 --> 00:04:04.600
+Vậy giờ tôi có cách nhanh và tương đối dễ tạo lưới để tôi có thể tìm hiệp phương sai cho bất kỳ cặp cột nào.
+

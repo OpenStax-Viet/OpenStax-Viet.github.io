@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:11.110
+Much of your data analysis will use the normal distribution, which has the familiar bell shaped curve that is defined by the average or mean and standard deviation of your data.
+
+00:00:11.110 --> 00:00:20.110
+Another data distribution, the binomial distribution, deals with trials where there are only two possible outcomes, true or false.
+
+00:00:20.110 --> 00:00:25.110
+In business terms, a customer either will or will not sign up for your mailing list, for example.
+
+00:00:25.110 --> 00:00:29.110
+To calculate a binomial probability, you need to know four things.
+
+00:00:29.110 --> 00:00:36.110
+The probability of success, which I have defined here in cell B1 as 35%.
+
+00:00:36.110 --> 00:00:44.110
+So in other words, you estimate that individual customers are 35% likely to sign up for your mailing list.
+
+00:00:44.110 --> 00:00:47.110
+Next is the number of trials.
+
+00:00:47.110 --> 00:00:49.110
+You can see that here in cell B2.
+
+00:00:49.110 --> 00:00:54.110
+In this case, we're going to approach 20 customers per hour on average.
+
+00:00:54.110 --> 00:00:58.110
+Next, you need to know the number of successes.
+
+00:00:58.110 --> 00:01:08.110
+So we have a list of 21 values here from 0 to 20 in cells A5 to A25.
+
+00:01:08.110 --> 00:01:20.110
+And then finally, in cells B5 to B25, we have a formula, or what will contain a formula, that calculates the percentage of outcomes for each of these numbers successes.
+
+00:01:20.110 --> 00:01:29.110
+So if you were to approach 20 people per hour, this column will tell you the percentage of times you will get no sign ups, one sign up, and so on.
+
+00:01:29.110 --> 00:01:36.110
+So to create this formula, I will click in cell B5 and type equal.
+
+00:01:36.110 --> 00:01:45.110
+Then the function we're going to use is binomdist, b-i-n-o-m, d-i-s-t.
+
+00:01:45.110 --> 00:01:47.110
+That's all the way here at the bottom.
+
+00:01:47.110 --> 00:01:57.110
+And I'm using binomdist instead of binomdist, which was introduced in Excel 2010, for backwards compatibility with Excel 2007.
+
+00:01:57.110 --> 00:02:06.110
+So if you're using Excel 2010 or 2013, binomdist is the same function as binomdist.
+
+00:02:06.110 --> 00:02:10.110
+But in this case, I'll go with the older version, like I said, for compatibility.
+
+00:02:10.110 --> 00:02:18.110
+The first is the number of successes, so this is my first argument, and that is in cell A5.
+
+00:02:18.110 --> 00:02:27.110
+And I will leave that reference as a relative reference, so that cell reference can change when it's copied down to the other rows of the table, then a comma.
+
+00:02:27.110 --> 00:02:32.110
+Now the number of trials, and that number is in cell B2.
+
+00:02:33.110 --> 00:02:40.110
+And I don't want that reference changing, so after I type B2, I'll press the F4 key to make it an absolute reference.
+
+00:02:40.110 --> 00:02:46.110
+Next is the probability of success, and that is in cell B1, so I'll type B1.
+
+00:02:46.110 --> 00:02:50.110
+And again, I don't want that changing, so I'll press F4.
+
+00:02:50.110 --> 00:03:00.110
+Then a comma, and finally, I need to indicate whether I want to have a probability for a specific point, which would be the probability mass function.
+
+00:03:00.110 --> 00:03:04.110
+Or if I want the cumulative probability distribution.
+
+00:03:04.110 --> 00:03:12.110
+If I enter false, I get the probability mass function, which gives me the percentage of a particular value occurring.
+
+00:03:12.110 --> 00:03:22.110
+If I were to leave it at true, then I would get the cumulative distribution, in other words, the probability of getting a certain number of successes or less.
+
+00:03:22.110 --> 00:03:33.110
+I'll do it both ways, but I'll start by making it false, and type a right parentheses to create the formula and press Enter.
+
+00:03:33.110 --> 00:03:44.110
+And I'll just copy down the formula to the other rows, and you can see that I have a graph on the side that shows me the signup percentage.
+
+00:03:44.110 --> 00:03:56.110
+So my most likely value is to get 7 signups per hour, which given 20 trials and 35%, if you multiply 20 by 0.35, you get 7, so that value is not surprising.
+
+00:03:56.110 --> 00:04:02.110
+6 and 7 signups are very close, and then you can see how the distribution tails off.
+
+00:04:02.110 --> 00:04:09.110
+Now I'm going to change my function so that it uses true, or the cumulative probability distribution.
+
+00:04:09.110 --> 00:04:26.110
+So I'll click in cell B5, and I will edit the formula so that the final argument says true, press Enter, and you can see that Excel copied the new formula all the way throughout the table.
+
+00:04:26.110 --> 00:04:42.110
+So you can see here that my signup percentage on a cumulative basis starts at a very little likelihood of no signups, about two tenths of a percent of one signup and so on, and the chart on the right visually illustrates that phenomenon.
+
+00:04:42.110 --> 00:04:51.110
+Analyzing data using the binomial distribution lets you determine the likelihood of achieving certain results when faced with a series of yes or no trials.
+
+00:04:51.110 --> 00:05:01.110
+If you're not hitting your targets for mailing list signups or sales opportunities, you should consider whether your approach needs to be changed, or if your expected success rate is too high.

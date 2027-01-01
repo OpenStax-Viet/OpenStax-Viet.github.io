@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:04.110
+When you have two sets of values that you think might be related,
+
+00:00:04.110 --> 00:00:09.110
+one good way to test the strength of that relationship is by measuring covariance.
+
+00:00:09.110 --> 00:00:14.110
+In this movie, I will show you how to measure covariance first the long way by hand,
+
+00:00:14.110 --> 00:00:18.110
+and then by using a formula or function in Excel.
+
+00:00:18.110 --> 00:00:22.110
+I have a small set of data, column 1 and column 2,
+
+00:00:22.110 --> 00:00:28.110
+and what I want to check is the covariance between those two sets of values.
+
+00:00:28.110 --> 00:00:34.110
+Covariance measures the deviation of each value in a column from the average value of the column.
+
+00:00:34.110 --> 00:00:38.110
+So, for example, if the average value in this column were 4,
+
+00:00:38.110 --> 00:00:45.110
+then the deviation for the value in A2, which is 1, would be 3 or negative 3,
+
+00:00:45.110 --> 00:00:48.110
+depending upon how you calculated it.
+
+00:00:48.110 --> 00:00:54.110
+I would do the same calculation for the value in B2 in column 2
+
+00:00:54.110 --> 00:00:57.110
+and multiply those values to get the covariance.
+
+00:00:57.110 --> 00:01:04.110
+So, let's go ahead and do that by finding the covariance for each pair of values in column 1 and column 2.
+
+00:01:04.110 --> 00:01:12.360
+So, I'll click and sell C2, type in equal sign, then a left parentheses.
+
+00:01:12.360 --> 00:01:18.360
+The first thing I need to do is to find the deviation of the first value from the average for its column.
+
+00:01:18.360 --> 00:01:25.360
+The first value in column 1 is in cell A2, and I'll type a minus sign,
+
+00:01:25.360 --> 00:01:30.360
+and I want to find the average of all the values in A2 through A11.
+
+00:01:30.360 --> 00:01:38.360
+So, I'll just type average A2, and then I'll press F4 to make it an absolute reference, so it doesn't change.
+
+00:01:38.360 --> 00:01:47.360
+Then a colon, A11, and I see that I've highlighted the cells properly, so I'll press F4 again,
+
+00:01:47.360 --> 00:01:50.360
+and type a right parentheses.
+
+00:01:51.360 --> 00:01:57.360
+Now, I'll add a second right parentheses to close off that part of the calculation.
+
+00:01:57.360 --> 00:02:05.360
+I need to multiply that by the same calculation for the value in B2, so I'll type an asterisk for multiplication,
+
+00:02:05.360 --> 00:02:17.360
+then a left parentheses, B2 minus, and then average, and this time it's B2 through B11, again pressing F4,
+
+00:02:17.360 --> 00:02:20.360
+when I type in the cell references to make them absolute.
+
+00:02:20.360 --> 00:02:25.360
+And I can go ahead and type two right parentheses to close off the formula,
+
+00:02:25.360 --> 00:02:29.360
+press Enter, and there's my value.
+
+00:02:29.360 --> 00:02:36.610
+So, for the first pair of values 1 and 3, they have a covariance of 4.68.
+
+00:02:36.610 --> 00:02:42.610
+Now, I want to copy that formula down for each pair of values, so I'll click cell C2,
+
+00:02:42.610 --> 00:02:47.610
+position the mouse pointer over the fill handle at the bottom right corner,
+
+00:02:47.610 --> 00:02:53.610
+and when my mouse pointer changes to a black crosshair, I'll just drag down,
+
+00:02:53.610 --> 00:02:58.610
+and there I have the covariance for each pair of values.
+
+00:02:58.610 --> 00:03:03.610
+Now, all I need to do to calculate the covariance for the two data sets as a whole
+
+00:03:03.610 --> 00:03:08.610
+is to find the average of the covariance for each of the individual parts.
+
+00:03:08.610 --> 00:03:22.210
+So, in cell C12, I'll type Equal, Average, C2, colon, C11, right parentheses, and press Tab.
+
+00:03:22.210 --> 00:03:28.210
+And when I do, I get a value of minus 0.48.
+
+00:03:28.210 --> 00:03:34.210
+That is a very small value, so it's likely that the two sets of data don't really relate to each other,
+
+00:03:34.210 --> 00:03:38.210
+or at least the small sample doesn't indicate that they do.
+
+00:03:38.210 --> 00:03:43.210
+You're probably wondering if you have to go through this calculation by hand for every data set,
+
+00:03:43.210 --> 00:03:44.210
+and the fact is you don't.
+
+00:03:44.210 --> 00:03:50.210
+In Excel, there are formulas that you can use to calculate covariance.
+
+00:03:50.210 --> 00:03:59.210
+So, I'll type in Equal sign in cell E3, and I will use the Covare function.
+
+00:03:59.210 --> 00:04:04.210
+Covariance returns the average of the products of the deviations for each data point,
+
+00:04:04.210 --> 00:04:06.210
+as I did by hand before.
+
+00:04:06.210 --> 00:04:13.210
+And you'll also notice that there are two other formulas, covariance.p and covariance.s.
+
+00:04:13.210 --> 00:04:17.210
+These functions were introduced in Excel 2010.
+
+00:04:17.210 --> 00:04:24.210
+Covariance.p is the same as Covar in that it operates on every value in the data sets,
+
+00:04:24.210 --> 00:04:28.210
+whereas covariance.s uses a sample of values.
+
+00:04:28.210 --> 00:04:33.210
+Modern computers are fast enough that you probably don't need to worry about sample size
+
+00:04:33.210 --> 00:04:35.210
+versus the entire population.
+
+00:04:35.210 --> 00:04:39.210
+So, I would just go ahead and use either Covar, or covariance.p.
+
+00:04:39.210 --> 00:04:46.210
+So, I'll just stay with Covar, and array one is A2 through A11,
+
+00:04:46.210 --> 00:04:55.210
+and array two is B2 colon B11, type of parenthesis, and enter, and I get my same value.
+
+00:04:55.210 --> 00:05:01.210
+I went the long way around for the covariance calculation so that you could get an intuition for how it worked.
+
+00:05:01.210 --> 00:05:07.210
+Now that you've seen the calculations that go on behind the formula, you can better interpret its results.

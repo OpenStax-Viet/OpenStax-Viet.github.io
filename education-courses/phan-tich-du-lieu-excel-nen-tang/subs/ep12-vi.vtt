@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:06.110
+Hầu hết dữ liệu kinh doanh mô tả số tiền đô la ở hàng trăm, hàng nghìn, hoặc hàng trăm nghìn.
+
+00:00:06.110 --> 00:00:11.110
+Nhiều dữ liệu khoa học, đặc biệt trong lĩnh vực sinh học và hóa học,
+
+00:00:11.110 --> 00:00:13.110
+mô tả số lượng lớn hơn nhiều.
+
+00:00:13.110 --> 00:00:18.110
+Hiển thị tất cả dữ liệu đó trên biểu đồ có thể khó bằng cài đặt trục tiêu chuẩn.
+
+00:00:18.110 --> 00:00:25.110
+Vậy trong bài này, tôi sẽ chỉ bạn cách dùng giá trị logarit để đưa dữ liệu vào biểu đồ dễ đọc.
+
+00:00:25.110 --> 00:00:31.110
+Trang tính này chứa bảng nhỏ ở đây, tôi dùng để tạo biểu đồ.
+
+00:00:31.110 --> 00:00:37.110
+Tôi có sáu mẫu, và tôi đếm số nguyên tử trong mỗi mẫu.
+
+00:00:37.110 --> 00:00:41.110
+Vậy bạn có thể thấy ở đây tôi có 1,43 nhân 10 mũ bốn.
+
+00:00:41.110 --> 00:00:49.110
+Giá trị trong B6 là 14.300, hay 1,43 nhân 10 lũy thừa bốn.
+
+00:00:49.110 --> 00:00:54.110
+Và rồi tôi có giá trị tương tự trong B7 đến B11.
+
+00:00:54.110 --> 00:00:59.110
+Giờ, nếu bạn nhìn biểu đồ, có vẻ dữ liệu được nhóm khá tốt,
+
+00:00:59.110 --> 00:01:02.110
+và có một giá trị ngoại lệ ở đây.
+
+00:01:02.110 --> 00:01:09.110
+Vấn đề, tất nhiên, là trục dọc bắt đầu tại 0, và rồi ngay lập tức ở đường tiếp theo
+
+00:01:09.110 --> 00:01:13.110
+nhảy lên 1 nhân 10 mũ 13, là số rất lớn.
+
+00:01:13.110 --> 00:01:18.110
+Và rồi nó lên 2 nhân 10 mũ 13, 3 lần, và lên đến 6 lần.
+
+00:01:18.110 --> 00:01:22.110
+Vậy biểu đồ này, tôi nghĩ công bằng mà nói, không theo tỷ lệ.
+
+00:01:22.110 --> 00:01:28.110
+Trong cộng đồng khoa học, một cách phổ biến để vẽ loại dữ liệu này là thay đổi sang logarit
+
+00:01:28.110 --> 00:01:33.110
+hoặc thước đo lũy thừa của 10 trên trục.
+
+00:01:33.110 --> 00:01:39.110
+Nếu bạn chưa làm việc với logarit trước đây, hoặc đã lâu, hãy để tôi ôn nhanh.
+
+00:01:39.110 --> 00:01:43.110
+Logarit là cách khác viết số mũ.
+
+00:01:43.110 --> 00:01:48.110
+Như ví dụ nhanh, giả sử tôi muốn nâng 2 lên lũy thừa ba.
+
+00:01:48.110 --> 00:01:56.110
+Để làm điều đó trong Excel, trong ô A2, tôi gõ dấu bằng 2, rồi dấu mũ, rồi 3.
+
+00:01:56.110 --> 00:02:02.110
+Vậy tôi có 2 lũy thừa 3, nhấn Enter, và tôi nhận kết quả 8.
+
+00:02:02.110 --> 00:02:10.110
+Logarit hỏi, lũy thừa nào tôi cần nâng số cơ số để có kết quả cụ thể?
+
+00:02:10.110 --> 00:02:16.110
+Vậy ví dụ, lũy thừa nào tôi cần nâng số 2 để có kết quả 8?
+
+00:02:16.110 --> 00:02:20.110
+Trong Excel, bạn có thể tìm đáp án bằng hàm LOG.
+
+00:02:20.110 --> 00:02:26.110
+Vậy trong ô A3, tôi gõ dấu bằng LOG, rồi dấu ngoặc trái.
+
+00:02:26.110 --> 00:02:30.110
+Giờ tôi cần gõ số và cơ số.
+
+00:02:30.110 --> 00:02:33.110
+Vậy tôi sẽ đảo ngược ví dụ tôi có trong A2.
+
+00:02:33.110 --> 00:02:40.110
+Tôi muốn tìm logarit của 8, với cơ số 2.
+
+00:02:40.110 --> 00:02:50.110
+Vậy 2 lũy thừa ba bằng 8, và log cơ số 2 của số 8 nên bằng 3, và đúng vậy.
+
+00:02:50.110 --> 00:02:58.110
+Và một lần nữa, đó là vì đó là lũy thừa tôi cần nâng số 2 để có kết quả 8.
+
+00:02:58.110 --> 00:03:04.110
+Bạn có thể dùng logarit làm cơ sở cho giá trị trục trên biểu đồ.
+
+00:03:04.110 --> 00:03:12.110
+Vậy thay vì đi từ 0 ngay lập tức lên 1 nhân 10 mũ 13, bạn có thể làm mức tăng dần dần hơn.
+
+00:03:12.110 --> 00:03:23.110
+Để thay đổi sang thang logarit, nhấp chuột phải giá trị trục bạn muốn thay đổi, trong trường hợp này trục dọc, và nhấp Format Axis.
+
+00:03:23.110 --> 00:03:33.110
+Ở đây, đảm bảo trang tùy chọn trục của ngăn tác vụ Format Axis được chọn, và rồi dưới tùy chọn trục,
+
+00:03:33.110 --> 00:03:39.110
+cuộn xuống, và chọn nút thang logarit.
+
+00:03:39.110 --> 00:03:43.110
+Khi bạn làm, bạn có thể thấy biểu đồ đã thay đổi.
+
+00:03:43.110 --> 00:03:53.110
+Vậy giờ tôi đi từ 1 nhân 10 mũ 0, chỉ 1, lên 10 mũ 2, 10 mũ 4, 10 mũ 6, v.v.
+
+00:03:53.110 --> 00:04:01.110
+Và dữ liệu xuất hiện phân tán đều hơn nhiều và phù hợp hơn với phân phối dữ liệu thực tế.
+
+00:04:01.110 --> 00:04:04.110
+Vậy tôi sẽ đóng ngăn tác vụ.
+
+00:04:04.110 --> 00:04:13.110
+Khi bạn tạo biểu đồ dùng giá trị cực kỳ lớn hoặc cực kỳ nhỏ, hữu ích khi chuyển sang thang logarit trên một hoặc cả hai trục.
+
+00:04:13.110 --> 00:04:22.110
+Nếu bạn làm điều đó, thông lệ và hữu ích khi thêm nhãn chỉ một hoặc cả hai trục ở thang logarit.
+
+00:04:22.110 --> 00:04:26.110
+Như vậy sẽ không có nhầm lẫn khi đồng nghiệp xem dữ liệu của bạn.
+

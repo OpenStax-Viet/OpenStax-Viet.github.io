@@ -1,0 +1,116 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:11.110
+Nhiều phân tích dữ liệu của bạn sẽ dùng phân phối chuẩn, có đường cong hình chuông quen thuộc được định nghĩa bằng trung bình và độ lệch chuẩn dữ liệu.
+
+00:00:11.110 --> 00:00:20.110
+Một phân phối dữ liệu khác, phân phối nhị thức, xử lý thử nghiệm nơi chỉ có hai kết quả có thể, đúng hoặc sai.
+
+00:00:20.110 --> 00:00:25.110
+Theo thuật ngữ kinh doanh, khách hàng sẽ hoặc sẽ không đăng ký danh sách gửi thư, ví dụ.
+
+00:00:25.110 --> 00:00:29.110
+Để tính xác suất nhị thức, bạn cần biết bốn điều.
+
+00:00:29.110 --> 00:00:36.110
+Xác suất thành công, tôi đã định nghĩa ở đây trong ô B1 là 35%.
+
+00:00:36.110 --> 00:00:44.110
+Vậy nói cách khác, bạn ước tính khách hàng cá nhân có 35% khả năng đăng ký danh sách gửi thư.
+
+00:00:44.110 --> 00:00:47.110
+Tiếp theo là số lượng thử nghiệm.
+
+00:00:47.110 --> 00:00:49.110
+Bạn có thể thấy điều đó ở đây trong ô B2.
+
+00:00:49.110 --> 00:00:54.110
+Trong trường hợp này, chúng ta sẽ tiếp cận 20 khách hàng mỗi giờ trung bình.
+
+00:00:54.110 --> 00:00:58.110
+Tiếp theo, bạn cần biết số lượng thành công.
+
+00:00:58.110 --> 00:01:08.110
+Vậy chúng ta có danh sách 21 giá trị ở đây từ 0 đến 20 trong ô A5 đến A25.
+
+00:01:08.110 --> 00:01:20.110
+Và rồi cuối cùng, trong ô B5 đến B25, chúng ta có công thức, hoặc cái sẽ chứa công thức, tính phần trăm kết quả cho mỗi số thành công này.
+
+00:01:20.110 --> 00:01:29.110
+Vậy nếu bạn tiếp cận 20 người mỗi giờ, cột này sẽ cho bạn biết phần trăm lần bạn sẽ nhận không đăng ký, một đăng ký, v.v.
+
+00:01:29.110 --> 00:01:36.110
+Vậy để tạo công thức này, tôi sẽ nhấp vào ô B5 và gõ dấu bằng.
+
+00:01:36.110 --> 00:01:45.110
+Sau đó hàm chúng ta sẽ dùng là BINOMDIST, B-I-N-O-M-D-I-S-T.
+
+00:01:45.110 --> 00:01:47.110
+Đó là ở dưới cùng ở đây.
+
+00:01:47.110 --> 00:01:57.110
+Và tôi đang dùng BINOMDIST thay vì BINOM.DIST, được giới thiệu trong Excel 2010, để tương thích ngược với Excel 2007.
+
+00:01:57.110 --> 00:02:06.110
+Vậy nếu bạn đang dùng Excel 2010 hoặc 2013, BINOMDIST là cùng hàm như BINOM.DIST.
+
+00:02:06.110 --> 00:02:10.110
+Nhưng trong trường hợp này, tôi sẽ đi với phiên bản cũ hơn, như tôi đã nói, để tương thích.
+
+00:02:10.110 --> 00:02:18.110
+Điều đầu tiên là số lượng thành công, vậy đây là đối số đầu tiên, và đó ở trong ô A5.
+
+00:02:18.110 --> 00:02:27.110
+Và tôi sẽ để tham chiếu đó là tham chiếu tương đối, để tham chiếu ô có thể thay đổi khi sao chép xuống các hàng khác của bảng, rồi dấu phẩy.
+
+00:02:27.110 --> 00:02:32.110
+Giờ số lượng thử nghiệm, và số đó ở trong ô B2.
+
+00:02:33.110 --> 00:02:40.110
+Và tôi không muốn tham chiếu đó thay đổi, nên sau khi gõ B2, tôi sẽ nhấn phím F4 để biến thành tham chiếu tuyệt đối.
+
+00:02:40.110 --> 00:02:46.110
+Tiếp theo là xác suất thành công, và đó ở trong ô B1, nên tôi sẽ gõ B1.
+
+00:02:46.110 --> 00:02:50.110
+Và một lần nữa, tôi không muốn điều đó thay đổi, nên tôi sẽ nhấn F4.
+
+00:02:50.110 --> 00:03:00.110
+Sau đó dấu phẩy, và cuối cùng, tôi cần chỉ liệu tôi muốn có xác suất cho điểm cụ thể, sẽ là hàm khối xác suất.
+
+00:03:00.110 --> 00:03:04.110
+Hoặc nếu tôi muốn phân phối xác suất tích lũy.
+
+00:03:04.110 --> 00:03:12.110
+Nếu tôi nhập sai, tôi nhận hàm khối xác suất, cho tôi phần trăm giá trị cụ thể xuất hiện.
+
+00:03:12.110 --> 00:03:22.110
+Nếu tôi để nó đúng, thì tôi sẽ nhận phân phối tích lũy, nói cách khác, xác suất nhận số thành công nhất định hoặc ít hơn.
+
+00:03:22.110 --> 00:03:33.110
+Tôi sẽ làm cả hai cách, nhưng tôi sẽ bắt đầu bằng cách làm nó sai, và gõ dấu ngoặc phải để tạo công thức và nhấn Enter.
+
+00:03:33.110 --> 00:03:44.110
+Và tôi sẽ sao chép công thức xuống các hàng khác, và bạn có thể thấy tôi có đồ thị bên cạnh cho tôi thấy phần trăm đăng ký.
+
+00:03:44.110 --> 00:03:56.110
+Vậy giá trị có khả năng nhất của tôi là nhận 7 đăng ký mỗi giờ, cho 20 thử nghiệm và 35%, nếu bạn nhân 20 với 0,35, bạn nhận 7, nên giá trị đó không ngạc nhiên.
+
+00:03:56.110 --> 00:04:02.110
+6 và 7 đăng ký rất gần, và rồi bạn có thể thấy phân phối giảm dần như thế nào.
+
+00:04:02.110 --> 00:04:09.110
+Giờ tôi sẽ thay đổi hàm để nó dùng đúng, hay phân phối xác suất tích lũy.
+
+00:04:09.110 --> 00:04:26.110
+Vậy tôi sẽ nhấp vào ô B5, và tôi sẽ chỉnh sửa công thức để đối số cuối nói đúng, nhấn Enter, và bạn có thể thấy Excel sao chép công thức mới khắp bảng.
+
+00:04:26.110 --> 00:04:42.110
+Vậy bạn có thể thấy ở đây phần trăm đăng ký trên cơ sở tích lũy bắt đầu tại khả năng rất nhỏ không đăng ký, khoảng hai phần mười phần trăm một đăng ký v.v., và biểu đồ bên phải minh họa trực quan hiện tượng đó.
+
+00:04:42.110 --> 00:04:51.110
+Phân tích dữ liệu bằng phân phối nhị thức cho phép bạn xác định khả năng đạt kết quả nhất định khi đối mặt loạt thử nghiệm có hoặc không.
+
+00:04:51.110 --> 00:05:01.110
+Nếu bạn không đạt mục tiêu đăng ký danh sách gửi thư hoặc cơ hội bán hàng, bạn nên xem xét liệu cách tiếp cận cần thay đổi, hoặc tỷ lệ thành công kỳ vọng quá cao.
+

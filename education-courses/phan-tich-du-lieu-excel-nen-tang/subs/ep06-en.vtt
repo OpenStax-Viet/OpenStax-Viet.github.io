@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:07.110
+When you analyze the data collection, one of the most important facts to discover about that data is the average or mean value.
+
+00:00:07.110 --> 00:00:18.360
+For example, for the values in cells A4 through A13, I have calculated the mean or average as being 574.2.
+
+00:00:18.360 --> 00:00:30.360
+And when I click cell C1, you can see that I use the formula average and then I indicated that the formula should consider the cells A4 to A13.
+
+00:00:30.360 --> 00:00:38.360
+In addition, though, it's useful to know how much the data varies from that average.
+
+00:00:38.360 --> 00:00:44.360
+In other words, is there an extremely large range of values or do the values tend to be grouped more tightly?
+
+00:00:44.360 --> 00:00:54.360
+And in this movie, I will show you how to analyze your data to discover two important measures, the variance and the standard deviation.
+
+00:00:55.360 --> 00:01:01.360
+Variance is a measure of the error. That is the distance of a value from the mean.
+
+00:01:01.360 --> 00:01:04.360
+There's a specific way that you calculate it.
+
+00:01:04.360 --> 00:01:10.360
+The first thing you need to do is to discover the error for each term.
+
+00:01:10.360 --> 00:01:22.360
+So for my values 500, 175, and so on, I want to create formulas that find the difference between that value and the mean of 574.2.
+
+00:01:22.360 --> 00:01:36.270
+I can do that by creating a series of formulas. So in cell B4, I'll type equal, and then A4 minus C1.
+
+00:01:36.270 --> 00:01:45.840
+I don't want my reference to cell C1 to change, so I'll press F4 to make that reference an absolute reference.
+
+00:01:45.840 --> 00:01:49.840
+In other words, it won't change regardless of where I move or copy the formula.
+
+00:01:50.840 --> 00:01:52.840
+I'll press Enter.
+
+00:01:52.840 --> 00:02:04.840
+And you can see that the difference is 74.2, and that makes sense because 500 minus 574.2 is negative 74.2.
+
+00:02:04.840 --> 00:02:15.840
+Now I will select cell B4 and drag the fill handle down to copy the formula down to cell B13.
+
+00:02:15.840 --> 00:02:20.840
+And I have a similar calculation for each of the other values in my list.
+
+00:02:20.840 --> 00:02:26.840
+Variance is actually the average of the sum of the squared errors.
+
+00:02:26.840 --> 00:02:33.840
+So the next step is to square the errors. Those are in cells B4 through B13.
+
+00:02:33.840 --> 00:02:44.840
+So I'll click and sell C4, type equal, and then B4, then a caret, and then the number two.
+
+00:02:44.840 --> 00:02:51.840
+So I have B4 raised to the second power. Press Enter, and there's the squared error.
+
+00:02:51.840 --> 00:03:01.840
+So I'll click that, and drag down, and you can see that I have squared error for each of my terms.
+
+00:03:01.840 --> 00:03:07.840
+Now to find the variance, as I said, I need to calculate the average of those values.
+
+00:03:07.840 --> 00:03:23.310
+So I'll click and sell C15, type equal, and then average, and I'll select cells C4 through C13, type of parenthesis, and press Enter.
+
+00:03:23.310 --> 00:03:34.310
+So that calculation tells me that I have a variance of about 53,500, and again that is the average of the squared errors.
+
+00:03:34.310 --> 00:03:45.310
+I wanted to show you what this calculation looked like in long form so that you would have a better understanding of the meaning of the formula I'm about to type in.
+
+00:03:45.310 --> 00:03:53.310
+Rather than going through all these steps, you can just use the VARP function, which is available in Excel.
+
+00:03:53.310 --> 00:04:08.310
+So I'll click sell F15, type equal, then VARP, left parenthesis, and I'll select cells A4 through A13, right parenthesis, and Enter.
+
+00:04:08.310 --> 00:04:12.310
+And you see, I get approximately the same value.
+
+00:04:12.310 --> 00:04:17.310
+Now you might wonder why I used a function called VARP.
+
+00:04:17.310 --> 00:04:26.310
+And if I go back to the formula and backspace over everything back to the letter P, you can see that I have a number of options.
+
+00:04:26.310 --> 00:04:41.310
+If I were to just type in var or use the new function in Excel 2010 called var.s, then Excel would calculate the variance based on a sample, as opposed to the entire population.
+
+00:04:41.310 --> 00:04:49.310
+I personally never use var or var.s and allow Excel to calculate based on a sample.
+
+00:04:49.310 --> 00:04:57.310
+Modern computers are easily fast enough to deal with any data set that you want to throw at them within reason.
+
+00:04:57.310 --> 00:05:04.310
+So even if you're calculating a variance based on tens of thousands of values, modern computers can handle it just fine.
+
+00:05:04.310 --> 00:05:10.310
+So always use var P or var.p and not var or var.s.
+
+00:05:10.310 --> 00:05:17.310
+So I'll press escape to get out of the tool tip and escape again to exit editing mode.
+
+00:05:17.310 --> 00:05:20.310
+The next calculation is for standard deviation.
+
+00:05:20.310 --> 00:05:23.310
+The standard deviation is extremely useful.
+
+00:05:23.310 --> 00:05:28.310
+First I'll show you how to calculate it, and then I'll tell you how to use it.
+
+00:05:28.310 --> 00:05:36.310
+So I'll click and sell C17, and standard deviation is simply the square root of the variance.
+
+00:05:36.310 --> 00:05:48.310
+So in C17 I'll type in equal, then square root, the SQRT function, and the value that I want to find the square root of is in cell C15.
+
+00:05:48.310 --> 00:05:56.310
+So I'll put that in parentheses, press tab, and I get a standard deviation of about 231.3.
+
+00:05:57.310 --> 00:06:07.310
+So what that value tells me is that I have a mean of 574.2 and a standard deviation of 231.
+
+00:06:07.310 --> 00:06:19.310
+What that means, and I go into much more detail on this elsewhere in the course, is that about 68% of my values will be within 231 of the mean in either direction.
+
+00:06:19.310 --> 00:06:26.310
+So going down to about 343 and up to 805.
+
+00:06:26.310 --> 00:06:33.310
+So most of my values, more than half of them, will be within 231 of my average.
+
+00:06:33.310 --> 00:06:39.560
+And as we get farther from the mean, there will be fewer and fewer values occurring.
+
+00:06:39.560 --> 00:06:45.560
+So that is what the standard deviation means, and as you probably guessed, there is a function to calculate it.
+
+00:06:46.560 --> 00:06:54.560
+So I'll click in cell F17, type equal, and then ST dev P.
+
+00:06:54.560 --> 00:06:59.560
+And again, this is the standard deviation for the entire population.
+
+00:06:59.560 --> 00:07:13.560
+Left parentheses, select cells A4 through A13, right parentheses to close, press tab, and I get the same value, 231.299.
+
+00:07:13.560 --> 00:07:19.560
+I've gone through a lot of steps to show you how to calculate variance and standard deviation.
+
+00:07:19.560 --> 00:07:26.560
+A lot of courses only show you how to use the formulas, and they don't really explain what's going on behind them.
+
+00:07:26.560 --> 00:07:33.560
+So I hope from seeing this long form explanation that you have a better handle on what variance and standard deviation actually measure.

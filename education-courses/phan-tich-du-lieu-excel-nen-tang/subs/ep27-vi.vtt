@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:07.140
+Ở nơi khác trong khóa học này, tôi đã lưu ý bạn có thể phân tích mối quan hệ giữa hai tập dữ liệu bằng hiệp phương sai.
+
+00:00:07.140 --> 00:00:16.140
+Và như một phần thảo luận đó, tôi đã đề cập tương quan là cách có cái nhìn xác định hơn về mối quan hệ giữa hai tập dữ liệu.
+
+00:00:16.140 --> 00:00:25.140
+Vậy trong bài này, tôi muốn cho bạn tổng quan về tương quan hy vọng cho phép bạn trực quan hóa các mức tương quan khác nhau trông như thế nào.
+
+00:00:25.140 --> 00:00:29.140
+Đầu tiên, hãy nhớ công thức hiệp phương sai.
+
+00:00:29.140 --> 00:00:34.140
+Tức là, với mỗi điểm dữ liệu trong mỗi cột, bạn tìm độ lệch khỏi trung bình này.
+
+00:00:34.140 --> 00:00:39.140
+Sau đó bạn nhân độ lệch cho mỗi cặp điểm dữ liệu.
+
+00:00:39.140 --> 00:00:51.140
+Vậy, ví dụ, nếu bạn có cá nhân lái hai dặm đến cửa hàng và chi 50 đô la, thì bạn đã trừ khoảng cách trung bình đã lái khỏi hai dặm của cá nhân đó.
+
+00:00:51.140 --> 00:01:09.140
+Và rồi trừ số tiền trung bình đã chi, trừ nó khỏi 50 đô la của cá nhân, và nhân hai hiệu đó với nhau, cộng cùng tính toán cho mỗi hàng trong bảng dữ liệu, rồi chia cho số lượng cặp dữ liệu.
+
+00:01:09.140 --> 00:01:14.140
+Khi bạn tính tương quan, bạn làm điều khác.
+
+00:01:14.140 --> 00:01:31.140
+Điều bạn đang làm là tìm sai số bình phương cho mỗi hạng tử và tìm tổng mọi hiệu bình phương cho mỗi hạng tử x và tổng mọi hiệu bình phương cho hạng tử y, rồi lấy căn bậc hai tích đó.
+
+00:01:31.140 --> 00:01:42.140
+Vậy nó phức tạp hơn một chút, và tôi sẽ không đi qua từng bước, nhưng tôi muốn bạn có ý tưởng công thức tương quan bao gồm gì và cách nó liên quan đến hiệp phương sai.
+
+00:01:42.140 --> 00:01:48.140
+Và một lần nữa, thay vì chia cho số lượng cặp dữ liệu, bạn chia cho hạng tử hiển thị trong phương trình.
+
+00:01:48.140 --> 00:01:51.140
+Vậy bạn diễn giải giá trị tương quan như thế nào?
+
+00:01:51.140 --> 00:01:57.140
+Công thức hệ số tương quan trả về giá trị từ âm một đến một.
+
+00:01:57.140 --> 00:02:02.140
+Dữ liệu hoàn toàn không tương quan được cho giá trị không.
+
+00:02:02.140 --> 00:02:11.140
+Nếu dữ liệu tương quan dương, điều đó có nghĩa nó di chuyển cùng hướng cùng thời gian, thì bạn sẽ nhận hệ số tương quan giữa không và giá trị dương.
+
+00:02:11.140 --> 00:02:23.140
+Nếu dữ liệu có xu hướng di chuyển hướng đối ngược, tức một tăng trong khi cái kia giảm, thì bạn sẽ nhận hệ số tương quan giữa âm một và không.
+
+00:02:23.140 --> 00:02:30.140
+Vậy hãy xem ví dụ trực quan các tương quan cực đoan khác nhau này trông như thế nào.
+
+00:02:30.140 --> 00:02:36.140
+Nếu tương quan bằng không, hoàn toàn không có mối quan hệ giữa một giá trị và giá trị kia.
+
+00:02:36.140 --> 00:02:43.140
+Ở đây chúng ta có giá trị một, và có hai mẫu nơi điều đó xảy ra, và chúng ta nhận giá trị ba và giá trị âm ba.
+
+00:02:43.140 --> 00:02:47.140
+Và điều tương tự cho giá trị x một đến năm.
+
+00:02:47.140 --> 00:02:51.140
+Chúng ta có giá trị tương ứng ba và âm ba cho mỗi cái.
+
+00:02:51.140 --> 00:03:00.140
+Vậy trong trường hợp cực đoan này, bạn có thể thấy giá trị trong x hoàn toàn không ảnh hưởng giá trị bạn nhận cho y.
+
+00:03:01.140 --> 00:03:13.140
+Dữ liệu với tương quan dương hoàn hảo, tức tương quan bằng một, có mẫu riêng biệt và mẫu đều đặn nơi tăng trong x có nghĩa tăng trong y.
+
+00:03:13.140 --> 00:03:23.140
+Ở đây bạn thấy đường chéo đi lên, nơi chúng ta có cặp một, một, hai, hai, ba, ba, bốn, v.v., lên đến mười mười.
+
+00:03:23.140 --> 00:03:36.140
+Giờ trong trường hợp cụ thể này, tôi có dữ liệu tăng một mỗi lần, nhưng bạn có thể có x bằng một và y bằng hai, x bằng hai và y bằng bốn, v.v.
+
+00:03:36.140 --> 00:03:40.140
+Miễn là có mẫu riêng biệt, tương quan sẽ bằng một.
+
+00:03:40.140 --> 00:03:50.140
+Và cuối cùng, có dữ liệu với tương quan âm hoàn hảo, và đó là tương quan âm một, và bạn thấy ngược lại điều hiển thị trước đó cho tương quan dương một.
+
+00:03:51.140 --> 00:03:54.140
+Khi giá trị x tăng, giá trị y giảm.
+
+00:03:54.140 --> 00:04:00.140
+Câu hỏi tiếp theo là liệu hệ số tương quan cụ thể có ý nghĩa.
+
+00:04:00.140 --> 00:04:05.140
+Nói cách khác, dữ liệu của tôi tương quan với hệ số 0,63.
+
+00:04:05.140 --> 00:04:10.140
+Điều đó có đủ để có ý nghĩa thống kê ở, giả sử, mức độ tin cậy 95%?
+
+00:04:10.140 --> 00:04:13.140
+Chà, điều đó phụ thuộc vào một vài yếu tố.
+
+00:04:13.140 --> 00:04:15.140
+Yếu tố đầu tiên là số lượng đo lường.
+
+00:04:15.140 --> 00:04:28.140
+Nói chung, bạn càng thực hiện nhiều đo lường, bạn càng có khả năng vượt qua bất kỳ ngẫu nhiên nào trong hệ thống, và nó sẽ phản ánh xu hướng dữ liệu cơ bản thực tế trong tổng thể.
+
+00:04:28.140 --> 00:04:31.140
+Vậy bạn càng có thể đo nhiều mục, càng tốt.
+
+00:04:31.140 --> 00:04:38.140
+Cân nhắc tiếp theo là liệu giá trị có thể dương hoặc âm hoặc cả hai.
+
+00:04:38.140 --> 00:04:45.140
+Nếu giá trị có thể dương hoặc âm, nhưng không cả hai, thì bạn đang thực hiện cái gọi là kiểm định một phía.
+
+00:04:45.140 --> 00:04:53.140
+Nếu giá trị có thể dương hoặc âm, thì bạn đang thực hiện cái gọi là kiểm định hai phía.
+
+00:04:53.140 --> 00:05:03.140
+Khi bạn đã thực hiện tính toán tương quan, bạn rồi có thể tra cứu giá trị trong bảng, và tôi có một bảng hiển thị ở đây trên slide tiếp theo.
+
+00:05:03.140 --> 00:05:06.140
+Bảng này xem kiểm định hai phía.
+
+00:05:06.140 --> 00:05:09.140
+Vậy nói cách khác, bạn có thể có giá trị dương hoặc âm.
+
+00:05:09.140 --> 00:05:17.140
+Cột bên trái dưới N chỉ số lượng quan sát bạn có.
+
+00:05:17.140 --> 00:05:21.140
+Và ở đây tôi có N cho 5 đến 10, 15, 20 và 30.
+
+00:05:21.140 --> 00:05:28.140
+Và trong thân bảng, bạn có hệ số tương quan yêu cầu cho các mức ý nghĩa khác nhau.
+
+00:05:28.140 --> 00:05:41.140
+Vậy nếu bạn muốn có ý nghĩa đến mức 10% hoặc chắc chắn 90%, thì bạn sẽ nhìn cột đầu tiên, 5% hoặc chắc chắn 95% cột thứ hai, 98%, v.v.
+
+00:05:41.140 --> 00:05:48.140
+Và bạn có thể thấy hệ số tương quan yêu cầu giảm đáng kể bạn càng có nhiều quan sát.
+
+00:05:48.140 --> 00:05:52.140
+Bạn có thể tìm các bảng tra cứu này trong bất kỳ sổ tay thống kê nào.
+
+00:05:52.140 --> 00:05:59.140
+Bạn cũng có thể tìm chúng trực tuyến, nên đừng lo dùng bảng này và thực tế nó có số lượng giá trị hạn chế như vậy.
+
+00:05:59.140 --> 00:06:08.140
+Miễn là bạn có thể lên trực tuyến hoặc tìm sách giáo khoa và tìm bảng tra cứu giá trị tương quan, bạn có thể đánh giá kết quả phân tích.
+

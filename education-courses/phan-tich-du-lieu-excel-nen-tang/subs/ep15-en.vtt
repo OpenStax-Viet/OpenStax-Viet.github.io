@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.110
+Collecting data over time allows you to perform many different kinds of analysis.
+
+00:00:05.110 --> 00:00:09.110
+One useful way to analyze your data is to find the average.
+
+00:00:09.110 --> 00:00:15.110
+For example, you might have a count of the number of customers who have come to your store or website
+
+00:00:15.110 --> 00:00:17.110
+over the course of a year.
+
+00:00:17.110 --> 00:00:24.110
+And by calculating an average, you can find the number of customers who typically come to your store or site during a month.
+
+00:00:24.110 --> 00:00:29.110
+What I'll do in this movie is to show you how to calculate running averages
+
+00:00:29.110 --> 00:00:34.110
+that only look at data from a certain number of months inside your collection.
+
+00:00:34.110 --> 00:00:42.110
+My sample file is the running average workbook, and you can find it in the Chapter 2 folder of your exercise files collection.
+
+00:00:42.110 --> 00:00:49.110
+This workbook contains monthly customer data for January through December in a year.
+
+00:00:49.110 --> 00:00:53.110
+And what I'd like to do is to calculate a running average.
+
+00:00:53.110 --> 00:01:00.110
+And by that, I mean I want to calculate the average for January, which would just be the January Valley because there's only one month.
+
+00:01:00.110 --> 00:01:07.110
+But then in the second row of the running average column, I'd like to have the average for January and February,
+
+00:01:07.110 --> 00:01:13.110
+then in the third row for January through March, and so on down.
+
+00:01:13.110 --> 00:01:20.110
+And there's a quick way to create this kind of formula using a mixture of absolute and relative references.
+
+00:01:20.110 --> 00:01:27.110
+So in cell C2, I'll type in an equal sign, and then average.
+
+00:01:27.110 --> 00:01:31.110
+So I'm using the average function, then a left parentheses.
+
+00:01:31.110 --> 00:01:38.110
+And the data that I'm going to work with is in cells B2 to B13.
+
+00:01:38.110 --> 00:01:42.110
+But I only care about the value in cell B2 for this first formula.
+
+00:01:42.110 --> 00:01:56.110
+So what I'll do is I'll type in B2 as my first cell reference, but then I will press F4 to indicate that the B2 reference is an absolute reference.
+
+00:01:56.110 --> 00:02:02.110
+And an absolute reference means that it won't change when it's copied to another cell.
+
+00:02:02.110 --> 00:02:05.110
+Now I need to define the other end of the range.
+
+00:02:05.110 --> 00:02:09.110
+So type a colon, and then B2 again.
+
+00:02:09.110 --> 00:02:18.110
+But this time I'm leaving it as a relative reference, which means that the second B2 reference, one without the dollar sign, will change when the formula is copied.
+
+00:02:18.110 --> 00:02:25.110
+So I'll type a right parentheses, press Enter, and I get the value from cell B2.
+
+00:02:25.110 --> 00:02:36.110
+But now if I click cell C2 and then position the mouse pointer over the fill handle at the bottom right corner of cell C2, which is currently selected,
+
+00:02:36.110 --> 00:02:40.110
+you can see it as a small green square.
+
+00:02:40.110 --> 00:02:42.110
+I'll move it down.
+
+00:02:42.110 --> 00:02:49.110
+And when my mouse pointer changes to a black crosshairs, I'll just drag down to cover cell C13.
+
+00:02:49.110 --> 00:02:54.110
+And you can see that I have a running average as it goes along.
+
+00:02:54.110 --> 00:03:05.110
+So it starts out by looking at cells B2 to B2, then B2 to B3, B2 to B4, and so on all the way down to B2 to B3.
+
+00:03:05.110 --> 00:03:11.110
+I could do something similar to find the running average for the last three months.
+
+00:03:11.110 --> 00:03:19.110
+In this case, I need three months of data, so I'm going to leave cells D2 and D3 blank, because I don't have three months of data at that point.
+
+00:03:19.110 --> 00:03:33.110
+But then if I click and sell D4, I can type equal, average, then a left parentheses, and then B2 colon B4.
+
+00:03:34.110 --> 00:03:38.110
+So what I'm considering are the last three months of data.
+
+00:03:38.110 --> 00:03:46.110
+And in this case, I'm going to leave both of my cell references as relative references, so they'll change when I copy the formula down.
+
+00:03:46.110 --> 00:03:53.110
+So in other words, when I copy it down one row, B2 becomes B3, and B4 becomes B5.
+
+00:03:53.110 --> 00:03:57.110
+And in both cases, they will contain three months of data.
+
+00:03:57.110 --> 00:04:03.110
+So I'll go ahead and type right parentheses, press enter, and there's my running average.
+
+00:04:03.110 --> 00:04:11.110
+And just as a position check, you can see that it's the same as the running average for the first three months in the running average column.
+
+00:04:11.110 --> 00:04:16.110
+And I'll do the same trick, dragging the fill handle down.
+
+00:04:16.110 --> 00:04:21.110
+And there I have my running average for just the last three months.
+
+00:04:21.110 --> 00:04:29.110
+If you take a look at the results of the formulas in the running average and three month running average columns, you can notice the difference.
+
+00:04:29.110 --> 00:04:33.110
+In the running average column, you can see that the value doesn't change very much.
+
+00:04:33.110 --> 00:04:41.110
+In other words, it goes from 33.49 to 33.95 to 35.11 to 35.14.
+
+00:04:41.110 --> 00:04:48.110
+That's because as you get more values in the collection that are being considered by the formula, averages won't change much.
+
+00:04:48.110 --> 00:04:56.110
+So that means even though we're in December, we're still waiting data from January the same as we are data from November.
+
+00:04:56.110 --> 00:05:02.110
+What the three month running average does is add more weight to recent data.
+
+00:05:02.110 --> 00:05:12.110
+Both the running average, which considers all previous data, and the three month running average, which only looks at recent data, have their uses in business analysis.
+
+00:05:13.110 --> 00:05:15.110
+It all depends on what you'll want to learn.
+
+00:05:15.110 --> 00:05:20.110
+But in any case, you should do both so you can take two different looks at your data.

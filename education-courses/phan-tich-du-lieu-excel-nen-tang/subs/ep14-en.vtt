@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:05.080
+When you own or operate a business, you're always wondering what happens next.
+
+00:00:05.080 --> 00:00:11.080
+In this movie, I will show you a couple of techniques that you can use to answer those questions,
+
+00:00:11.080 --> 00:00:13.080
+at least as far as current trends allow.
+
+00:00:13.080 --> 00:00:21.080
+On the trend worksheet, I have a set of sales data and it's in chronological order by quarter.
+
+00:00:21.080 --> 00:00:29.080
+So I start with quarter one, 2014, quarter two of the same year, and going on to the end of 2015.
+
+00:00:29.080 --> 00:00:35.080
+And the question I'm asking is, what will sales look like in the future if the current trend continues?
+
+00:00:35.080 --> 00:00:40.080
+So I have sales going up in some quarters, down in others, but the overall trend appears to be up.
+
+00:00:40.080 --> 00:00:49.080
+There is a very quick way that you can find what future values will be if the current trends hold in Excel.
+
+00:00:49.080 --> 00:00:52.080
+And to do that, you select the cells that contain your data.
+
+00:00:52.080 --> 00:00:56.080
+In this case, that's B2 through B9.
+
+00:00:56.080 --> 00:01:00.080
+And then you can drag the fill handle, which is at the bottom right corner.
+
+00:01:00.080 --> 00:01:02.080
+It looks like a green square.
+
+00:01:02.080 --> 00:01:07.080
+And you know your mouse pointer is in the right place when it turns into a black crosshair.
+
+00:01:07.080 --> 00:01:12.080
+And then you can drag down to extend the series.
+
+00:01:12.080 --> 00:01:25.080
+And as I drag down to cover cell B13 in release, you can see that the cells now contain values that were extended from the series of original data.
+
+00:01:25.080 --> 00:01:35.080
+So again, what I did was I selected my existing data in cells B2 through B9, and then drag the fill handle to extend the series.
+
+00:01:35.080 --> 00:01:41.080
+And Excel, internally, to extend the series, finds the best fit for the data.
+
+00:01:41.080 --> 00:01:47.080
+In other words, what the trend of the data looks like and fill in the values as you went along.
+
+00:01:47.080 --> 00:01:53.080
+So it looks like sales are going up by between $10,000 and $11,000 per year.
+
+00:01:54.080 --> 00:01:56.080
+Hopefully you could do a little bit better than that.
+
+00:01:56.080 --> 00:01:59.080
+But if the current trends hold, that's what you're looking at.
+
+00:01:59.080 --> 00:02:06.080
+Now I will switch over to the forecast worksheet to do a different kind of analysis.
+
+00:02:06.080 --> 00:02:09.080
+On this worksheet, I have a table.
+
+00:02:09.080 --> 00:02:15.080
+And what I'm assuming is that I have a business where customers drive to get to the store.
+
+00:02:15.080 --> 00:02:20.080
+And my theory is that the farther they drive, the more they spend.
+
+00:02:20.080 --> 00:02:23.080
+So I have a set of data points that I collected here.
+
+00:02:23.080 --> 00:02:29.080
+Individuals who drove one mile spent $35, another spent $13, and so on.
+
+00:02:29.080 --> 00:02:41.080
+All the way down to cell B27 or row 27, where I have an individual who drove 152 miles and spent $195 on that visit.
+
+00:02:41.080 --> 00:02:49.080
+So what I want to do is to predict, based on these values, the amount that an individual will spend as a function
+
+00:02:49.080 --> 00:02:52.080
+of how far they have driven to get to the store.
+
+00:02:52.080 --> 00:02:55.080
+To do that, I use the forecast function.
+
+00:02:55.080 --> 00:02:57.080
+So I'll click and sell E2.
+
+00:02:57.080 --> 00:03:04.080
+Now I can type in equal sign and create the forecast formula.
+
+00:03:04.080 --> 00:03:08.080
+The function is forecast, so I'll enter that in.
+
+00:03:08.080 --> 00:03:11.080
+And now I need to enter in three different values.
+
+00:03:11.080 --> 00:03:18.080
+The X, which is in cell D2, and then my known Y's and my known X's.
+
+00:03:18.080 --> 00:03:24.080
+The X's in cell D2, so I'll type in that reference, and a comma, and now the known Y's.
+
+00:03:24.080 --> 00:03:30.080
+The Y's are the amount spent, and that is the dependent variable.
+
+00:03:30.080 --> 00:03:39.080
+My theory is that the distance driven affects the amount spent, so that makes the distance driven the independent variable,
+
+00:03:39.080 --> 00:03:45.080
+and the amount spent the dependent variable, because it is dependent on the distance driven.
+
+00:03:46.080 --> 00:03:50.080
+So my known Y's, the amount spent are in cells B2 through B27.
+
+00:03:50.080 --> 00:03:53.080
+I'll go ahead and select that cell range.
+
+00:03:53.080 --> 00:03:59.700
+It looks good, and I'll scroll back up.
+
+00:03:59.700 --> 00:04:04.700
+Then a comma, and now my known X's, those are A2 to A27.
+
+00:04:04.700 --> 00:04:13.300
+I'll just type that in, A2 colon, A27, and a right parentheses and enter.
+
+00:04:14.300 --> 00:04:24.300
+And my model predicts that an individual who doesn't drive any distance, because D2 is currently empty, will spend $22.43.
+
+00:04:24.300 --> 00:04:28.300
+Now let's see what happens if I enter values into cell D2.
+
+00:04:28.300 --> 00:04:31.300
+So let's say that someone drives 25 miles.
+
+00:04:31.300 --> 00:04:34.300
+And I'll type 25 and D2 and press enter.
+
+00:04:34.300 --> 00:04:39.300
+My model predicts that individual would spend $50.64.
+
+00:04:39.300 --> 00:04:49.300
+And if I look down, I see in row 11 that an individual who drove 22 miles spent $40. So that's not unreasonable.
+
+00:04:49.300 --> 00:04:55.300
+Oh, it's someone who drove 20 spent $50. So that seems like a pretty good guess.
+
+00:04:55.300 --> 00:05:06.300
+Now notice that in rows 13, 14, and 15, I have three customers who drove 50 miles, and they spent $75, $125, $67 respectively.
+
+00:05:07.300 --> 00:05:13.300
+So let me type in 50 and sell D2 and press enter, and see what my model tells me.
+
+00:05:13.300 --> 00:05:24.300
+The forecast formula indicates that someone who drives 50 miles is predicted to spend about $78, and based on the values that I've seen, that makes a lot of sense.

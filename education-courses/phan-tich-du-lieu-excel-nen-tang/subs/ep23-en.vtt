@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:06.110
+If you analyze business data, and especially if you perform any kind of simulation,
+
+00:00:06.110 --> 00:00:10.110
+it's useful to know about the Poisson distribution.
+
+00:00:10.110 --> 00:00:14.110
+In this movie, I will describe the characteristics of that distribution,
+
+00:00:14.110 --> 00:00:17.110
+and also show you how to use it in Excel.
+
+00:00:17.110 --> 00:00:23.110
+The Poisson distribution lets you estimate the number of customers who will come into a store
+
+00:00:23.110 --> 00:00:25.110
+during a given time period such as an hour,
+
+00:00:25.110 --> 00:00:30.110
+or perhaps the number of seconds between times that cars arrive at a toll booth.
+
+00:00:30.110 --> 00:00:37.110
+And even better, you only need to know one value, and that is the average or the mean.
+
+00:00:37.110 --> 00:00:43.110
+So let's say that I have a store, and at a particular hour, say between two and three,
+
+00:00:43.110 --> 00:00:47.110
+it's not very busy, and I see an average of four customers.
+
+00:00:47.110 --> 00:00:52.110
+What I can use the Poisson distribution to do is to determine the likelihood
+
+00:00:52.110 --> 00:00:58.110
+that a specific number of customers will come into the store during that hour.
+
+00:00:58.110 --> 00:01:04.110
+So here I have my mean of four, and I have zero customers, one customer,
+
+00:01:04.110 --> 00:01:06.110
+all the way down to 17.
+
+00:01:06.110 --> 00:01:15.110
+In Excel, I can invoke the Poisson distribution by creating a formula using the Poisson function.
+
+00:01:15.110 --> 00:01:23.110
+So type equal, and then type in Poi SSON, and you'll see Poisson.dist and Poisson.
+
+00:01:23.110 --> 00:01:26.110
+They are in fact the same function.
+
+00:01:26.110 --> 00:01:33.110
+Poisson.dist, the top function, was introduced in Excel 2010 as a way of cleaning up the naming
+
+00:01:33.110 --> 00:01:35.110
+of functions within the program.
+
+00:01:35.110 --> 00:01:40.110
+But functionally Poisson.dist and Poisson are exactly the same.
+
+00:01:40.110 --> 00:01:49.110
+I'll go ahead and work with Poisson, because it's available in 2007 and previous versions as well.
+
+00:01:49.110 --> 00:01:54.110
+So I'll type a left parentheses, and now I need to give three values,
+
+00:01:54.110 --> 00:02:01.110
+X, which is the value that I want to find a probability for, and that's in cell A2.
+
+00:02:01.110 --> 00:02:07.110
+So in cell B2, I'm finding the probability that zero customers will come into the store.
+
+00:02:08.110 --> 00:02:15.110
+Type a comma, now I need to identify the cell that contains the mean, not a cell B1.
+
+00:02:15.110 --> 00:02:23.110
+I don't want that reference changing, so I'll press F4 to make it an absolute reference, then a comma.
+
+00:02:23.110 --> 00:02:31.110
+And now I need to indicate whether I want it to be a cumulative distribution function or a probability mass function.
+
+00:02:31.110 --> 00:02:39.110
+The cumulative function returns the probability that a particular number or less will occur,
+
+00:02:39.110 --> 00:02:46.110
+whereas the probability mass function finds the probability that that specific number will occur.
+
+00:02:46.110 --> 00:02:52.110
+So for example, for zero, if I click false and then press tab,
+
+00:02:52.110 --> 00:03:00.110
+the formula I'm creating will calculate the exact probability given by mean of four that zero customers will come into the store during that hour.
+
+00:03:01.110 --> 00:03:05.110
+I'll close the formula by typing a right parentheses and press enter.
+
+00:03:05.110 --> 00:03:14.110
+So I have a probability of about 1.8% that zero customers will come in during that hour.
+
+00:03:14.110 --> 00:03:17.110
+I can now copy the formula down to cell B19.
+
+00:03:17.110 --> 00:03:25.110
+To do that, I'll click cell B2 and then drag the fill handle, which is the green square at the bottom right corner.
+
+00:03:26.110 --> 00:03:30.110
+I know my mouse pointer is in position when it changes to a black crosshair.
+
+00:03:30.110 --> 00:03:34.110
+So I'll go ahead and copy the formula down.
+
+00:03:34.110 --> 00:03:40.110
+And I see that the probabilities are in favor of seeing either three or four customers.
+
+00:03:40.110 --> 00:03:49.110
+Each of those will occur about one-fifth of the time, and seeing as many as 13 or more customers is extremely unlikely.
+
+00:03:50.110 --> 00:03:58.110
+Now let's create the other type of formula, which is to calculate the cumulative probability.
+
+00:03:58.110 --> 00:04:08.110
+So I will go ahead and click and sell C2, type in equal sign, then Poisson, left parentheses, and this will look very familiar.
+
+00:04:09.110 --> 00:04:21.110
+My X is cell A2, then a comma, and cell B1, which is the mean, and F4, because I don't want that reference changing, comma.
+
+00:04:21.110 --> 00:04:32.110
+And this time I will make the last argument true, so I get the cumulative probability, right parentheses and enter.
+
+00:04:32.110 --> 00:04:40.110
+Then I'll click cell C2 and drag the fill handle down until it covers cell C19.
+
+00:04:40.110 --> 00:04:49.110
+And you can see that about a quarter of the time, I will get two or fewer customers.
+
+00:04:49.110 --> 00:04:59.110
+About 43% of the time, I'll get three or fewer, 63% of the time, four or less, and so on down to the bottom of the chart.
+
+00:04:59.110 --> 00:05:10.110
+Using the Poisson distribution is a quick way to estimate the number of customers that you might have during a given hour or day, and all you need to know is the average.

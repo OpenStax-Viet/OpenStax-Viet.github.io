@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:06.110
+The data distribution that you are most likely to use during your analysis is the normal distribution.
+
+00:00:06.110 --> 00:00:11.110
+To describe the different ways that you can work with a normal curve in Excel.
+
+00:00:11.110 --> 00:00:17.110
+The normal curve or bell curve has the shape shown in this chart.
+
+00:00:17.110 --> 00:00:27.110
+This chart indicates probabilities for a curve with an average or mean of 100 and a standard deviation of 20.
+
+00:00:27.110 --> 00:00:37.110
+The mean is usually indicated by the Greek letter mu, which is here, and the standard deviation by the Greek letter sigma, which is here.
+
+00:00:37.110 --> 00:00:46.110
+If you look at the body of the chart, you can see that the most common value is 100, and that makes sense considering the average is 100.
+
+00:00:46.110 --> 00:00:52.110
+And the probability that the value of 100 occurs is about 2%.
+
+00:00:52.110 --> 00:00:56.110
+So about 2% of the time, you will see the value 100.
+
+00:00:56.110 --> 00:01:09.110
+But notice that the probability that you will see a value between 80 and 120 is very high, and it's uncommon to see values greater than 140 or less than 60.
+
+00:01:09.110 --> 00:01:14.110
+So how did I create this curve? Well, I did it with the following information.
+
+00:01:14.110 --> 00:01:22.110
+In cell B1, I have the mean of 100 and in cell B2, the standard deviation of 20.
+
+00:01:22.110 --> 00:01:28.110
+Then I created a series of formulas to calculate the probabilities for a series of values.
+
+00:01:28.110 --> 00:01:39.110
+So I started out with a value of 36 and calculated the probability of that value occurring, which is extremely low, less than 1 100th ever percent.
+
+00:01:40.110 --> 00:01:45.110
+And if I click cell B4, you can see the formula that I used to calculate that probability.
+
+00:01:45.110 --> 00:01:51.110
+And I'll double click so that you can see the tooltip, which displays what the different arguments mean.
+
+00:01:51.110 --> 00:01:56.110
+And I will use the right arrow key to move over.
+
+00:01:56.110 --> 00:02:05.110
+A4 represents the X or the value for which I want to find the probability, and that is the value of 36, highlighted in blue.
+
+00:02:06.110 --> 00:02:11.110
+Next highlighted in red is the mean or average, and that's a cell B1.
+
+00:02:11.110 --> 00:02:17.110
+Then in purple, there is cell B2, that's the standard deviation.
+
+00:02:17.110 --> 00:02:23.110
+And finally, there is an argument that can be set to either true or false.
+
+00:02:23.110 --> 00:02:26.110
+This is the cumulative argument.
+
+00:02:26.110 --> 00:02:34.110
+The cumulative argument asks whether you want to find the probability of a particular value or less occurring,
+
+00:02:34.110 --> 00:02:41.110
+in that case you set it to true, or you can set it to false to find the probability of a specific value occurring.
+
+00:02:41.110 --> 00:02:44.110
+And that's what I did to create the chart.
+
+00:02:44.110 --> 00:02:47.110
+We'll press escape to get out of editing mode.
+
+00:02:47.110 --> 00:02:55.110
+And I'll show you how to create this formula with the false argument and also a true argument to see how they function.
+
+00:02:56.110 --> 00:03:04.110
+So I'll click and sell E1 and create a formula that calculates the probability of getting exactly 62.
+
+00:03:04.110 --> 00:03:15.650
+So that is equal, normdist, then the X is 92, comma, then the mean is in cell B1 that's 100.
+
+00:03:15.650 --> 00:03:19.650
+Standard deviation is in cell B2, that's 20, then a comma.
+
+00:03:19.650 --> 00:03:26.650
+And I want to find the probability of getting exactly 92, so that is false.
+
+00:03:26.650 --> 00:03:29.650
+And I'll type a right parentheses and enter.
+
+00:03:29.650 --> 00:03:33.650
+And I get a value of about 1.8%.
+
+00:03:33.650 --> 00:03:38.650
+Now let's calculate the probability of getting 92 or less.
+
+00:03:38.650 --> 00:03:46.650
+So I'll type equal, and then the same function, normdist, my X is 92.
+
+00:03:46.650 --> 00:03:50.650
+The mean is in cell B1, standard deviation in B2.
+
+00:03:50.650 --> 00:03:53.650
+But this time, I want the cumulative function.
+
+00:03:53.650 --> 00:03:59.650
+I'm looking for 92 or less, so I will set that last argument to true.
+
+00:03:59.650 --> 00:04:02.650
+Type right parentheses, press enter.
+
+00:04:02.650 --> 00:04:06.650
+And I get a value of about 34.45%.
+
+00:04:06.650 --> 00:04:12.650
+So in other words, about a third of the time, a little bit more, I will get a value of 92 or less.
+
+00:04:13.650 --> 00:04:24.650
+But now let's say that I want to know a value with a particular property, such as a value that will be greater than 68% of the measurements in the data distribution.
+
+00:04:24.650 --> 00:04:37.650
+So in other words, if I want to identify my top customers based on the amount that they order, and I want to get to those 32%, then I need to know what the cutoff value is.
+
+00:04:37.650 --> 00:04:39.650
+And this is how you calculate it.
+
+00:04:39.650 --> 00:04:42.650
+I'll do it twice to show you how it works.
+
+00:04:42.650 --> 00:04:44.650
+First, I'll click and sell H1.
+
+00:04:44.650 --> 00:04:50.650
+And I want to find the value for which 68% of the values are below it in the distribution.
+
+00:04:50.650 --> 00:04:52.650
+So I'll type equal.
+
+00:04:52.650 --> 00:04:57.650
+And now instead of normdist, I will use the inverse of the normal distribution function.
+
+00:04:57.650 --> 00:05:00.650
+And that is norm INV.
+
+00:05:00.650 --> 00:05:02.650
+Then I'll left parentheses.
+
+00:05:02.650 --> 00:05:05.650
+And I only need three bits of information here.
+
+00:05:05.650 --> 00:05:17.930
+The first is the probability, so that is 0.68, a comma, then the mean, which is in cell B1, comma, and the standard deviation in cell B2.
+
+00:05:17.930 --> 00:05:20.930
+Type A right parentheses and enter.
+
+00:05:20.930 --> 00:05:28.930
+And I see that 68% of the values in this data set will be below 109.354.
+
+00:05:28.930 --> 00:05:31.930
+So 109 would make a good cutoff.
+
+00:05:31.930 --> 00:05:35.930
+Now let's do the same thing for 83%.
+
+00:05:35.930 --> 00:05:36.930
+And I'll type in equal.
+
+00:05:36.930 --> 00:05:40.930
+And again, the same function, norm INV.
+
+00:05:40.930 --> 00:05:41.930
+Left parentheses.
+
+00:05:41.930 --> 00:05:50.930
+Then the probability is 0.83, comma, the mean is in B1, standard deviation in B2.
+
+00:05:50.930 --> 00:05:52.930
+Type a right parentheses.
+
+00:05:52.930 --> 00:05:53.930
+Check to make sure the formula is good.
+
+00:05:53.930 --> 00:05:54.930
+It appears to be.
+
+00:05:54.930 --> 00:05:55.930
+Press enter.
+
+00:05:55.930 --> 00:06:01.930
+And you can see that 83% of the values will be below 119.
+
+00:06:01.930 --> 00:06:13.930
+Hopefully what I've shown you in this movie allows you to visualize a little bit better what's going on when you talk about data that follows the normal distribution and is displayed in a bell curve.
+
+00:06:13.930 --> 00:06:19.930
+Again, this distribution and type of analysis comes up over and over when you look at business data.
+
+00:06:19.930 --> 00:06:22.930
+So I encourage you to become very familiar with it.

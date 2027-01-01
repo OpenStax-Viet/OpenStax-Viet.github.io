@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:06.110
+Nếu bạn phân tích dữ liệu kinh doanh, và đặc biệt nếu bạn thực hiện bất kỳ loại mô phỏng nào,
+
+00:00:06.110 --> 00:00:10.110
+hữu ích khi biết về phân phối Poisson.
+
+00:00:10.110 --> 00:00:14.110
+Trong bài này, tôi sẽ mô tả đặc điểm của phân phối đó,
+
+00:00:14.110 --> 00:00:17.110
+và cũng chỉ bạn cách dùng nó trong Excel.
+
+00:00:17.110 --> 00:00:23.110
+Phân phối Poisson cho phép bạn ước tính số lượng khách hàng sẽ đến cửa hàng
+
+00:00:23.110 --> 00:00:25.110
+trong khoảng thời gian nhất định như một giờ,
+
+00:00:25.110 --> 00:00:30.110
+hoặc có lẽ số giây giữa thời gian xe đến trạm thu phí.
+
+00:00:30.110 --> 00:00:37.110
+Và thậm chí tốt hơn, bạn chỉ cần biết một giá trị, và đó là trung bình.
+
+00:00:37.110 --> 00:00:43.110
+Vậy giả sử tôi có cửa hàng, và tại giờ cụ thể, giả sử giữa hai và ba giờ,
+
+00:00:43.110 --> 00:00:47.110
+không rất bận, và tôi thấy trung bình bốn khách hàng.
+
+00:00:47.110 --> 00:00:52.110
+Điều tôi có thể dùng phân phối Poisson để làm là xác định khả năng
+
+00:00:52.110 --> 00:00:58.110
+số lượng khách hàng cụ thể sẽ đến cửa hàng trong giờ đó.
+
+00:00:58.110 --> 00:01:04.110
+Vậy ở đây tôi có trung bình bốn, và tôi có không khách hàng, một khách hàng,
+
+00:01:04.110 --> 00:01:06.110
+xuống đến 17.
+
+00:01:06.110 --> 00:01:15.110
+Trong Excel, tôi có thể gọi phân phối Poisson bằng cách tạo công thức dùng hàm POISSON.
+
+00:01:15.110 --> 00:01:23.110
+Vậy gõ dấu bằng, rồi gõ POISSON, và bạn sẽ thấy POISSON.DIST và POISSON.
+
+00:01:23.110 --> 00:01:26.110
+Chúng thực tế là cùng hàm.
+
+00:01:26.110 --> 00:01:33.110
+POISSON.DIST, hàm trên, được giới thiệu trong Excel 2010 như cách làm sạch đặt tên
+
+00:01:33.110 --> 00:01:35.110
+hàm trong chương trình.
+
+00:01:35.110 --> 00:01:40.110
+Nhưng về chức năng POISSON.DIST và POISSON chính xác giống nhau.
+
+00:01:40.110 --> 00:01:49.110
+Tôi sẽ làm việc với POISSON, vì nó có sẵn trong 2007 và phiên bản trước cũng vậy.
+
+00:01:49.110 --> 00:01:54.110
+Vậy tôi sẽ gõ dấu ngoặc trái, và giờ tôi cần cho ba giá trị,
+
+00:01:54.110 --> 00:02:01.110
+X, là giá trị tôi muốn tìm xác suất, và đó ở trong ô A2.
+
+00:02:01.110 --> 00:02:07.110
+Vậy trong ô B2, tôi đang tìm xác suất không khách hàng sẽ đến cửa hàng.
+
+00:02:08.110 --> 00:02:15.110
+Gõ dấu phẩy, giờ tôi cần xác định ô chứa trung bình, đó là ô B1.
+
+00:02:15.110 --> 00:02:23.110
+Tôi không muốn tham chiếu đó thay đổi, nên tôi sẽ nhấn F4 để biến thành tham chiếu tuyệt đối, rồi dấu phẩy.
+
+00:02:23.110 --> 00:02:31.110
+Và giờ tôi cần chỉ liệu tôi muốn nó là hàm phân phối tích lũy hay hàm khối xác suất.
+
+00:02:31.110 --> 00:02:39.110
+Hàm tích lũy trả về xác suất số cụ thể hoặc ít hơn sẽ xuất hiện,
+
+00:02:39.110 --> 00:02:46.110
+trong khi hàm khối xác suất tìm xác suất số cụ thể đó sẽ xuất hiện.
+
+00:02:46.110 --> 00:02:52.110
+Vậy ví dụ, cho không, nếu tôi nhấp sai rồi nhấn Tab,
+
+00:02:52.110 --> 00:03:00.110
+công thức tôi đang tạo sẽ tính xác suất chính xác cho trung bình bốn rằng không khách hàng sẽ đến cửa hàng trong giờ đó.
+
+00:03:01.110 --> 00:03:05.110
+Tôi sẽ đóng công thức bằng cách gõ dấu ngoặc phải và nhấn Enter.
+
+00:03:05.110 --> 00:03:14.110
+Vậy tôi có xác suất khoảng 1,8% rằng không khách hàng sẽ đến trong giờ đó.
+
+00:03:14.110 --> 00:03:17.110
+Tôi giờ có thể sao chép công thức xuống ô B19.
+
+00:03:17.110 --> 00:03:25.110
+Để làm điều đó, tôi sẽ nhấp ô B2 rồi kéo tay cầm điền, là hình vuông xanh ở góc dưới bên phải.
+
+00:03:26.110 --> 00:03:30.110
+Tôi biết con trỏ chuột ở vị trí khi nó thay đổi thành dấu thập đen.
+
+00:03:30.110 --> 00:03:34.110
+Vậy tôi sẽ sao chép công thức xuống.
+
+00:03:34.110 --> 00:03:40.110
+Và tôi thấy xác suất ủng hộ thấy ba hoặc bốn khách hàng.
+
+00:03:40.110 --> 00:03:49.110
+Mỗi cái sẽ xuất hiện khoảng một phần năm thời gian, và thấy nhiều như 13 hoặc hơn khách hàng cực kỳ khó xảy ra.
+
+00:03:50.110 --> 00:03:58.110
+Giờ hãy tạo loại công thức khác, là tính xác suất tích lũy.
+
+00:03:58.110 --> 00:04:08.110
+Vậy tôi sẽ nhấp vào ô C2, gõ dấu bằng, rồi POISSON, dấu ngoặc trái, và điều này sẽ trông rất quen thuộc.
+
+00:04:09.110 --> 00:04:21.110
+X của tôi là ô A2, rồi dấu phẩy, và ô B1, là trung bình, và F4, vì tôi không muốn tham chiếu đó thay đổi, dấu phẩy.
+
+00:04:21.110 --> 00:04:32.110
+Và lần này tôi sẽ làm đối số cuối đúng, nên tôi nhận xác suất tích lũy, dấu ngoặc phải và Enter.
+
+00:04:32.110 --> 00:04:40.110
+Sau đó tôi sẽ nhấp ô C2 và kéo tay cầm điền xuống cho đến khi bao phủ ô C19.
+
+00:04:40.110 --> 00:04:49.110
+Và bạn có thể thấy khoảng một phần tư thời gian, tôi sẽ nhận hai hoặc ít hơn khách hàng.
+
+00:04:49.110 --> 00:04:59.110
+Khoảng 43% thời gian, tôi sẽ nhận ba hoặc ít hơn, 63% thời gian, bốn hoặc ít hơn, v.v. xuống dưới cùng biểu đồ.
+
+00:04:59.110 --> 00:05:10.110
+Sử dụng phân phối Poisson là cách nhanh để ước tính số lượng khách hàng bạn có thể có trong giờ hoặc ngày nhất định, và tất cả bạn cần biết là trung bình.
+

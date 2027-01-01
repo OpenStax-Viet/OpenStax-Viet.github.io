@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:07.110
+Trong bài trước, tôi đã chỉ bạn cách tạo công thức tính tương quan giữa hai tập dữ liệu.
+
+00:00:07.110 --> 00:00:15.110
+Trong bài này, tôi muốn chỉ bạn cách nhanh thiết lập lưới để bạn có thể phân tích tương quan giữa nhiều cột dữ liệu.
+
+00:00:15.110 --> 00:00:27.110
+Sổ làm việc này chứa tập bốn cột dữ liệu, mỗi cột mười giá trị, và điều tôi muốn làm là tìm tương quan giữa mỗi cặp cột.
+
+00:00:27.110 --> 00:00:35.110
+Vậy giữa cột một, cột hai, cột ba và cột bốn, v.v. cho mọi cặp có thể khác.
+
+00:00:35.110 --> 00:00:40.110
+Và tôi sẽ làm điều đó trong lưới bốn nhân bốn ở đây.
+
+00:00:40.110 --> 00:00:49.110
+Tôi cần làm việc theo bước, nên tôi sẽ bắt đầu bằng cách tạo công thức tương quan cho cột một với chính nó, và bạn sẽ thấy vì sao tôi cần làm điều đó sau một lát.
+
+00:00:50.110 --> 00:01:00.110
+Vậy tôi sẽ gõ dấu bằng trong ô G6, rồi CORREL, viết tắt cho tương quan và là hàm tương quan.
+
+00:01:00.110 --> 00:01:09.110
+Và giờ tôi cần xác định mảng dữ liệu đầu tiên, và đó ở trong ô A3 đến A12.
+
+00:01:09.110 --> 00:01:17.110
+Vậy tôi sẽ gõ A3, rồi tôi sẽ nhấn F4 để biến thành tham chiếu tuyệt đối để nó không thay đổi khi sao chép.
+
+00:01:17.110 --> 00:01:24.110
+Sau đó dấu hai chấm và A12, và một lần nữa F4 để biến thành tham chiếu tuyệt đối.
+
+00:01:24.110 --> 00:01:32.110
+Giờ tôi sẽ gõ dấu phẩy, và giờ tôi sẽ nhập mảng thứ hai, và đó thực sự giống mảng đầu tiên.
+
+00:01:32.110 --> 00:01:39.110
+Vậy tôi sẽ tương quan cột một với chính nó lúc này, nhưng mọi thứ hoạt động khi tôi điền lưới.
+
+00:01:39.110 --> 00:01:50.110
+Vậy tôi sẽ gõ A3, hai chấm A12, gõ dấu ngoặc phải, và Enter, và tôi nhận tương quan một.
+
+00:01:50.110 --> 00:01:55.110
+Và điều đó không ngạc nhiên vì tôi đang so sánh cột một với chính nó.
+
+00:01:55.110 --> 00:02:03.110
+Giờ tôi cần nhập cùng công thức hoặc biến thể cho cột hai, cột ba và cột bốn.
+
+00:02:03.110 --> 00:02:12.110
+Vậy tôi sẽ nhấp đúp ô G6, và tôi sẽ đi đến thanh công thức và sao chép văn bản công thức.
+
+00:02:12.110 --> 00:02:24.110
+Vậy tôi đã tô sáng nó, và giờ tôi sẽ nhấn Ctrl+C để sao chép, và giờ tôi sẽ nhấn phím Escape để giải phóng lựa chọn ô G6.
+
+00:02:24.110 --> 00:02:32.110
+Giờ tôi sẽ nhấp đúp trong ô G7, nhấn Ctrl+V để dán công thức.
+
+00:02:32.110 --> 00:02:40.110
+Nhưng giờ tôi cần thay đổi tham chiếu cho mảng một, và đó là cặp tham chiếu tuyệt đối ở đây.
+
+00:02:40.110 --> 00:02:45.110
+Vậy tôi sẽ thay đổi để nó nhìn cột hai, ở trong cột B trên trang tính.
+
+00:02:45.110 --> 00:02:50.110
+Vậy tôi sẽ thay thế cả hai chữ A bằng chữ B.
+
+00:02:50.110 --> 00:02:59.110
+Vậy giờ tôi đang so sánh cột B, là cột hai, với A3 đến A12, là cột một.
+
+00:02:59.110 --> 00:03:04.110
+Giờ tôi sẽ nhấn Enter, và tôi nhận tương quan đó.
+
+00:03:04.110 --> 00:03:18.110
+Giờ tôi sẽ nhấp đúp trong ô G8, nhấn Ctrl+V, và tôi sẽ thay đổi để nó chỉ trong mảng một đến cột C trên sổ làm việc, và nhấn Enter.
+
+00:03:18.110 --> 00:03:28.110
+Sau đó nhấp đúp trong ô G9, nhấn Ctrl+V, và giờ tôi sẽ nhìn D3 đến D12 cho mảng một,
+
+00:03:28.110 --> 00:03:34.110
+và để A3 đến A12 là mảng hai, và nhấn Enter.
+
+00:03:34.110 --> 00:03:38.110
+Vậy giờ tôi có tập bốn tương quan.
+
+00:03:38.110 --> 00:03:44.110
+Tôi có cột một so với chính nó, cột hai, cột ba và cột bốn.
+
+00:03:44.110 --> 00:03:48.110
+Giờ tôi muốn sao chép các công thức này qua để điền phần còn lại lưới.
+
+00:03:48.110 --> 00:03:57.110
+Vậy tôi sẽ chọn ô G6 đến G9, rồi nắm tay cầm điền ở góc dưới bên phải lựa chọn.
+
+00:03:57.110 --> 00:04:00.110
+Nó trông như hình vuông xanh.
+
+00:04:00.110 --> 00:04:05.110
+Bạn có thể biết con trỏ chuột ở vị trí khi nó thay đổi thành dấu thập đen.
+
+00:04:05.110 --> 00:04:17.110
+Và giờ tôi sẽ kéo qua cho đến khi bao phủ cột J, vậy từ J6 đến J9, thả, và lưới điền, và tôi có mọi giá trị.
+
+00:04:17.110 --> 00:04:22.110
+Bạn có thể biết bạn đã làm đúng, rằng bạn có mọi tương quan thiết lập đúng,
+
+00:04:22.110 --> 00:04:30.110
+khi đường chéo chính này từ trên trái xuống dưới phải hoàn toàn gồm số một.
+
+00:04:30.110 --> 00:04:37.110
+Giờ nếu bạn muốn biết tương quan giữa bất kỳ hai cột nào, như giả sử cột hai và cột ba,
+
+00:04:37.110 --> 00:04:44.110
+bạn có thể nhấp ô nơi hai nhãn đó giao nhau, nhìn giá trị, và xem liệu nó có ý nghĩa hay không.
+

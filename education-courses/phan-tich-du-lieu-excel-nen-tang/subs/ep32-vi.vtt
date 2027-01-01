@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:10.080
+Trong bài trước, tôi đã chỉ bạn cách vẽ đồ thị trực quan hóa cách xác suất kết hợp để thực hiện phân tích Bayes.
+
+00:00:10.080 --> 00:00:19.080
+Trong bài này, tôi sẽ chỉ bạn cách tạo ma trận phân loại sẽ đưa chúng ta một bước gần hơn thực hiện phân tích này trong Excel.
+
+00:00:19.080 --> 00:00:24.080
+Vậy hãy xem lại điều chúng ta biết về tỷ lệ cơ sở và độ chính xác.
+
+00:00:24.080 --> 00:00:39.080
+Chúng ta đang dựa phân tích vào số lượng taxi xanh lá, và chúng là 85% dân số, và nhân chứng chính xác 80% thời gian khi phân biệt taxi xanh lá và taxi xanh dương.
+
+00:00:39.080 --> 00:00:44.080
+Taxi có thể xanh lá hoặc xanh dương, và nhân chứng có thể chính xác hoặc không.
+
+00:00:44.080 --> 00:00:53.080
+Vậy điều đó có nghĩa chúng ta cần tạo bảng đánh giá xác suất mỗi trường hợp, và đây sẽ là ma trận hai nhân hai.
+
+00:00:53.080 --> 00:00:59.080
+Lựa chọn xanh lá xanh dương và lựa chọn chính xác không chính xác.
+
+00:00:59.080 --> 00:01:02.080
+Vậy hãy tạo ma trận đó.
+
+00:01:02.080 --> 00:01:12.080
+Chỉ nhắc lại thống kê cơ sở của chúng ta là gì, và khi chúng ta kết hợp mọi thứ lại, đây là ma trận chúng ta tạo.
+
+00:01:12.080 --> 00:01:21.080
+Hàng trên chứa trường hợp taxi thực sự xanh lá, và hàng dưới nơi taxi thực sự xanh dương,
+
+00:01:21.080 --> 00:01:29.080
+và rồi tiêu đề cột cho khi nhân chứng báo cáo taxi là xanh lá, và khi họ báo cáo nó là xanh dương.
+
+00:01:29.080 --> 00:01:35.080
+Ô trên trái là trường hợp thực sự xanh lá và báo cáo xanh lá.
+
+00:01:35.080 --> 00:01:40.080
+Vậy điều đó có nghĩa taxi là xanh lá, và nhân chứng nói nó là xanh lá.
+
+00:01:40.080 --> 00:01:50.080
+Taxi xanh lá xuất hiện 85% thời gian, và nhân chứng đúng 80% thời gian, và khi chúng ta nhân hai giá trị đó lại, chúng ta nhận 0,68.
+
+00:01:51.080 --> 00:01:57.080
+Nhân chứng cũng đúng khi taxi thực sự xanh dương, và họ báo cáo nó là xanh dương.
+
+00:01:57.080 --> 00:02:02.080
+15% taxi là xanh dương, và họ đúng 80% thời gian.
+
+00:02:02.080 --> 00:02:11.080
+Và nếu bạn nhân hai giá trị đó lại, bạn nhận xác suất cho trường hợp đó 12% hay 0,12.
+
+00:02:11.080 --> 00:02:19.080
+Ô góc trên trái và dưới phải là trường hợp nhân chứng chính xác trong báo cáo.
+
+00:02:19.080 --> 00:02:25.080
+Chúng ta biết tổng đó nên là 80% dựa trên điều chúng ta được cho ở đầu bài toán.
+
+00:02:25.080 --> 00:02:31.080
+Vậy nếu chúng ta cộng 0,68 với 0,12, chúng ta nhận 0,8, và mọi thứ đúng.
+
+00:02:31.080 --> 00:02:38.080
+Chúng ta có thể làm điều tương tự tìm 20% cho dưới trái đến trên phải, 0,03 và 0,17 cộng thành 0,2.
+
+00:02:38.080 --> 00:02:47.080
+Vậy điều đó đúng, và mọi giá trị cộng thành 100%, nên phân tích có vẻ đúng.
+
+00:02:47.080 --> 00:02:52.080
+Giờ chúng ta cần tính xác suất đúng.
+
+00:02:52.080 --> 00:02:55.080
+Vậy một lần nữa, đây là ma trận của chúng ta.
+
+00:02:55.080 --> 00:03:01.080
+Xác suất taxi là xanh dương khi nó được báo cáo là xanh dương được tính cách sau.
+
+00:03:01.080 --> 00:03:08.080
+Và một lần nữa, đây là lặp lại phân tích bạn đã thấy đồ họa trong bài trước.
+
+00:03:08.080 --> 00:03:14.080
+Xác suất taxi thực sự xanh dương khi nó được báo cáo xanh dương là 0,12,
+
+00:03:14.080 --> 00:03:23.080
+nhưng chúng ta cần tìm phần trăm các trường hợp đó từ mọi lần taxi được báo cáo xanh dương, bao gồm sai số.
+
+00:03:23.080 --> 00:03:27.080
+Và chúng ở trong cột bên phải, cột báo cáo xanh dương.
+
+00:03:27.080 --> 00:03:37.080
+Vậy chúng ta cộng 0,17 với 0,12 và chia như hiển thị ở đây, và chúng ta thấy chúng ta nhận tổng khoảng 41%.
+
+00:03:37.080 --> 00:03:48.080
+Điều đó có nghĩa nếu chúng ta làm phân tích cách khác, xác suất taxi là xanh lá khi nó được báo cáo là xanh dương là phía kia phương trình đó.
+
+00:03:48.080 --> 00:03:58.080
+Vậy thay vì 0,12, chúng ta chia 0,17 cho 0,12 cộng 0,17, và chúng ta nhận 59%.
+
+00:03:58.080 --> 00:04:03.080
+Và chúng ta có thể đi cách khác cũng vậy, mặc dù nó không được nêu trong bài toán.
+
+00:04:03.080 --> 00:04:15.080
+Chúng ta có thể xác định xác suất taxi là xanh lá khi nó được báo cáo là xanh lá bằng cách chia 0,68 cho 0,68 cộng 0,03, cho ra khoảng 96%.
+
+00:04:15.080 --> 00:04:28.080
+Và xác suất taxi là xanh dương khi nó được báo cáo là xanh lá là phía kia phương trình đó, 0,03 chia cho 0,68 cộng 0,03, khoảng 4%.
+
+00:04:29.080 --> 00:04:36.080
+Vậy như bạn có thể thấy, tỷ lệ cơ sở tạo khác biệt lớn khi bạn tính xác suất bằng quy tắc Bayes.
+
+00:04:36.080 --> 00:04:40.080
+Bạn cũng có thể, tất nhiên, thực hiện loại phân tích này trong Excel.
+

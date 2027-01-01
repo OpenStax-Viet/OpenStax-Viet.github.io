@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:10.080
+In the previous movie, I showed you a way to draw a graph that visualizes the way probabilities combine to perform Bayesian analysis.
+
+00:00:10.080 --> 00:00:19.080
+In this movie, I will show you how to create a classification matrix which will take us one step closer to implementing this analysis in Excel.
+
+00:00:19.080 --> 00:00:24.080
+So let's review what we know about our base rates and accuracy.
+
+00:00:24.080 --> 00:00:39.080
+We are basing our analysis on the number of green cabs, and they are 85% of the population, and witnesses are accurate 80% of the time when distinguishing between a green cab and a blue cab.
+
+00:00:39.080 --> 00:00:44.080
+The cabs can be green or blue, and the witness can be accurate or not.
+
+00:00:44.080 --> 00:00:53.080
+So that means we need to create a table evaluating the probability of each case, and this will be a two by two matrix.
+
+00:00:53.080 --> 00:00:59.080
+The green blue choice and the accurate inaccurate choice.
+
+00:00:59.080 --> 00:01:02.080
+So let's go ahead and create that matrix.
+
+00:01:02.080 --> 00:01:12.080
+Just reiterating what our baseline statistics are, and when we combine them all together, this is the matrix we generate.
+
+00:01:12.080 --> 00:01:21.080
+The top row contains the cases where the cabs are actually green, and the bottom row where the cabs are actually blue,
+
+00:01:21.080 --> 00:01:29.080
+and then the column headers are for when the witness reported the cab was green, and when they reported it was blue.
+
+00:01:29.080 --> 00:01:35.080
+The top left cell is the actually green and reported green case.
+
+00:01:35.080 --> 00:01:40.080
+So that means the cab was green, and the witness said it was green.
+
+00:01:40.080 --> 00:01:50.080
+Green cabs occur 85% of the time, and witnesses are correct 80% of the time, and when we multiply those two values together, we get .68.
+
+00:01:51.080 --> 00:01:57.080
+Witnesses are also correct when the cab is actually blue, and they reported it as blue.
+
+00:01:57.080 --> 00:02:02.080
+15% of the cabs are blue, and they are correct 80% of the time.
+
+00:02:02.080 --> 00:02:11.080
+And if you multiply those two values together, you get a probability for that case of 12% or .12.
+
+00:02:11.080 --> 00:02:19.080
+The top left and bottom right corner cells are the cases where the witness was accurate in their reporting.
+
+00:02:19.080 --> 00:02:25.080
+We know that that total should be 80% based on what we were given in the problem start.
+
+00:02:25.080 --> 00:02:31.080
+So if we add .68, 2.12, we get .8, and everything is correct.
+
+00:02:31.080 --> 00:02:38.080
+We can do the same looking for 20% for the bottom left to top right, .03 and .17 add up to .2.
+
+00:02:38.080 --> 00:02:47.080
+So that's right, and all the values add up to 100%, so the analysis appears to be correct.
+
+00:02:47.080 --> 00:02:52.080
+Now we need to calculate probabilities for being correct.
+
+00:02:52.080 --> 00:02:55.080
+So again, here is our matrix.
+
+00:02:55.080 --> 00:03:01.080
+The probability of a cab being blue when it was reported as blue is calculated the following way.
+
+00:03:01.080 --> 00:03:08.080
+And again, this is a repeat of the analysis that you saw graphically in the previous movie.
+
+00:03:08.080 --> 00:03:14.080
+The probability that the cab is actually blue when it was reported blue is .12,
+
+00:03:14.080 --> 00:03:23.080
+but we need to find the percentage of those cases from all times when the cab was reported blue, including errors.
+
+00:03:23.080 --> 00:03:27.080
+And those are in the right-hand column, the reported blue column.
+
+00:03:27.080 --> 00:03:37.080
+So we add .17 to .12 and divide that as shown here, and we see we get a total of about 41%.
+
+00:03:37.080 --> 00:03:48.080
+That means if we do the analysis the other way, that the probability of a cab being green when it was reported as blue is the other side of that equation.
+
+00:03:48.080 --> 00:03:58.080
+So instead of .12, we divide .17 by .12 plus .17, and we get 59%.
+
+00:03:58.080 --> 00:04:03.080
+And we can go the other way as well, although it wasn't stated in the problem.
+
+00:04:03.080 --> 00:04:15.080
+We can determine the probability that a cab was green when it was reported as green by dividing .68 by .68 plus .03, which comes out to about 96%.
+
+00:04:15.080 --> 00:04:28.080
+And the probability that a cab was blue when it was reported as green is the other side of that equation, .03 divided by .68 plus .03, which is about 4%.
+
+00:04:29.080 --> 00:04:36.080
+So as you can see, the base rate makes a huge difference when you are calculating probabilities using Bayes rule.
+
+00:04:36.080 --> 00:04:40.080
+You can also, of course, implement this type of analysis in Excel.

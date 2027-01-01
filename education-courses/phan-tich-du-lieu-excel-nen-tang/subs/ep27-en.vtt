@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:07.140
+Elsewhere in this course, I noted that you can analyze the relationship between two sets of data by using covariance.
+
+00:00:07.140 --> 00:00:16.140
+And as part of that discussion, I mentioned that correlation is a way to get a more definitive look at the relationship between two sets of data.
+
+00:00:16.140 --> 00:00:25.140
+So in this movie, I'd like to give you an overview of correlation that will hopefully allow you to visualize what different levels of correlation look like.
+
+00:00:25.140 --> 00:00:29.140
+First, let's remember the covariance formula.
+
+00:00:29.140 --> 00:00:34.140
+That is, for each data point in each column, you find this deviation from the mean.
+
+00:00:34.140 --> 00:00:39.140
+Then you multiply the deviations for each pair of data points.
+
+00:00:39.140 --> 00:00:51.140
+So, for example, if you had an individual who drove two miles to your store and spent $50, then you have subtracted the average distance driven from that individual's two miles.
+
+00:00:51.140 --> 00:01:09.140
+And then subtract the average amount spent, subtract that from the individual's $50, and multiply those two differences together, sum up that same calculation for every row in your data table, and then divide by the number of data pairs.
+
+00:01:09.140 --> 00:01:14.140
+When you calculate correlation, you do something different.
+
+00:01:14.140 --> 00:01:31.140
+What you're doing is finding the squared error for each of the terms and finding the sum of all the differences squared for each of the x terms and the sum of all the differences squared for the y terms, and then taking the square root of that product.
+
+00:01:31.140 --> 00:01:42.140
+So it's a bit more complicated, and I won't go through it step by step, but I wanted you to have an idea of what the correlation formula includes and how it relates to covariance.
+
+00:01:42.140 --> 00:01:48.140
+And again, instead of dividing by the number of data pairs, you divided by the term shown in the equation.
+
+00:01:48.140 --> 00:01:51.140
+So how do you interpret correlation values?
+
+00:01:51.140 --> 00:01:57.140
+The correlation coefficient formula returns a value from negative one to one.
+
+00:01:57.140 --> 00:02:02.140
+Data that is completely uncorrelated is given a value of zero.
+
+00:02:02.140 --> 00:02:11.140
+If the data is positively correlated, that means it moves in the same direction at the same time, then you will get a correlation coefficient between zero and positive values.
+
+00:02:11.140 --> 00:02:23.140
+If the data tends to move in opposite directions, that is one goes up while the other goes down, then you will get a correlation coefficient between negative one and zero.
+
+00:02:23.140 --> 00:02:30.140
+So let's take a look at visual examples of what these different extreme correlations look like.
+
+00:02:30.140 --> 00:02:36.140
+If correlation is zero, there is absolutely no relation between one value and the other.
+
+00:02:36.140 --> 00:02:43.140
+Here we have a value of one, and there are two samples where that occurs, and we get a value of three and a value of negative three.
+
+00:02:43.140 --> 00:02:47.140
+And the same for the x values one through five.
+
+00:02:47.140 --> 00:02:51.140
+We have corresponding values of three and negative three for each of them.
+
+00:02:51.140 --> 00:03:00.140
+So in this extreme case, you can see that the value in x has absolutely no bearing on the value that you get for y.
+
+00:03:01.140 --> 00:03:13.140
+Data with a perfect positive correlation, that is where the correlation equals one, has a distinct pattern and a regular pattern where an increase in the x means an increase in the y.
+
+00:03:13.140 --> 00:03:23.140
+Here you see an upward diagonal line, where we have pairs one, one, two, two, three, three, four, and so on, all the way up to ten ten.
+
+00:03:23.140 --> 00:03:36.140
+Now in this particular case, I had the data going up one at each time, but you might have x equals one and y equals two, x equals two and y equals four, and so on.
+
+00:03:36.140 --> 00:03:40.140
+As long as there is a distinct pattern, the correlation will be one.
+
+00:03:40.140 --> 00:03:50.140
+And finally, there's data with a perfect negative correlation, and that's a correlation of negative one, and you see the opposite of what was shown earlier for a correlation of positive one.
+
+00:03:51.140 --> 00:03:54.140
+When the value of x goes up, the value of y goes down.
+
+00:03:54.140 --> 00:04:00.140
+The next question is whether a particular correlation coefficient is significant.
+
+00:04:00.140 --> 00:04:05.140
+In other words, my data is correlated with a coefficient of .63.
+
+00:04:05.140 --> 00:04:10.140
+Is that enough to be statistically significant at, say, the 95% confidence level?
+
+00:04:10.140 --> 00:04:13.140
+Well, that depends on a couple of factors.
+
+00:04:13.140 --> 00:04:15.140
+The first is the number of measurements.
+
+00:04:15.140 --> 00:04:28.140
+In general, the more measurements you take, the more likely it is that you will overcome any sort of randomness in the system, and it will reflect the actual underlying data trends in your population.
+
+00:04:28.140 --> 00:04:31.140
+So the more items that you can measure, the better.
+
+00:04:31.140 --> 00:04:38.140
+The next consideration is whether the value can be positive or negative or both.
+
+00:04:38.140 --> 00:04:45.140
+If the value can either be positive or negative, but not both, then you're performing what's called a one-tailed test.
+
+00:04:45.140 --> 00:04:53.140
+If the value can be either positive or negative, then you're performing what's called a two-tailed test.
+
+00:04:53.140 --> 00:05:03.140
+Once you've performed your correlation calculation, you can then look up your value in a table, and I have one shown here on my next slide.
+
+00:05:03.140 --> 00:05:06.140
+This table looks at two-tailed tests.
+
+00:05:06.140 --> 00:05:09.140
+So in other words, you can have either a positive or a negative value.
+
+00:05:09.140 --> 00:05:17.140
+The column on the left under N indicates the number of observations that you have.
+
+00:05:17.140 --> 00:05:21.140
+And here I have N for 5 through 10, 15, 20, and 30.
+
+00:05:21.140 --> 00:05:28.140
+And in the body of the table, you have the required correlation coefficient for different levels of significance.
+
+00:05:28.140 --> 00:05:41.140
+So if you want to have significance to the 10% level or 90% certainty, then you would look in the first column, 5% or 95% certainty the second, 98%, and so on.
+
+00:05:41.140 --> 00:05:48.140
+And you can see that the required correlation coefficient goes down significantly the more observations you have.
+
+00:05:48.140 --> 00:05:52.140
+You can find these lookup tables in any statistics handbook.
+
+00:05:52.140 --> 00:05:59.140
+You can also find them online, so don't worry about using this one and the fact that it has such a limited number of values.
+
+00:05:59.140 --> 00:06:08.140
+As long as you can go online or find a textbook and look for a correlation value lookup table, you can evaluate the results of your analysis.

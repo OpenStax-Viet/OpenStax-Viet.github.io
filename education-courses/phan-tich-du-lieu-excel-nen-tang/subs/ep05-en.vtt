@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.110
+In the previous movie, I showed you how to measure the centrality of your data,
+
+00:00:05.110 --> 00:00:08.110
+that is what your data looks like toward the middle.
+
+00:00:08.110 --> 00:00:12.110
+I showed you how to find the average of your values,
+
+00:00:12.110 --> 00:00:17.110
+the most common value, and also the value that would appear in the middle of the list
+
+00:00:17.110 --> 00:00:22.110
+if all of your data values were sorted into either ascending or descending order.
+
+00:00:22.110 --> 00:00:27.110
+In this movie, I will show you how to complement that analysis
+
+00:00:27.110 --> 00:00:30.110
+by determining the spread of your data.
+
+00:00:30.110 --> 00:00:33.110
+In other words, what the minimum and the maximum values are,
+
+00:00:33.110 --> 00:00:36.110
+and what the spread looks like between them.
+
+00:00:36.110 --> 00:00:40.110
+So I'm looking for the minimum value, the maximum value,
+
+00:00:40.110 --> 00:00:43.110
+and what I will refer to as quartiles.
+
+00:00:43.110 --> 00:00:46.110
+I'll explain that as I move further on.
+
+00:00:46.110 --> 00:00:49.110
+The minimum value is self-explanatory.
+
+00:00:49.110 --> 00:00:53.110
+It is the smallest value in your data collection.
+
+00:00:53.110 --> 00:01:00.110
+I have data here in column A running from A2 down to A40,
+
+00:01:00.110 --> 00:01:02.110
+as I move down with my scroll wheel.
+
+00:01:02.110 --> 00:01:06.110
+So I'll move back up and sell D2.
+
+00:01:06.110 --> 00:01:11.110
+I will type in the formula that returns the minimum value of that collection.
+
+00:01:11.110 --> 00:01:16.110
+So I'll type equal, and the function I want is appropriately enough,
+
+00:01:16.110 --> 00:01:19.110
+called min, m-i-n.
+
+00:01:19.110 --> 00:01:26.110
+Then I'll type a left parentheses, and then A2 colon A40.
+
+00:01:26.110 --> 00:01:30.110
+I'll close the parentheses and press enter,
+
+00:01:30.110 --> 00:01:33.110
+and you can see that the lowest value in the list is 18,
+
+00:01:33.110 --> 00:01:37.110
+and it happens to be here and sell A7.
+
+00:01:37.110 --> 00:01:42.110
+Finding the largest or maximum value is very similar.
+
+00:01:42.110 --> 00:01:52.110
+In cell D4 I'll type equal, max, left parentheses A2 colon A40.
+
+00:01:52.110 --> 00:01:55.110
+So it's the same range I was looking at before.
+
+00:01:55.110 --> 00:02:00.110
+And then after I type a right parenthesis to close the formula,
+
+00:02:00.110 --> 00:02:04.110
+press enter, and we can see the largest value is 975,
+
+00:02:04.110 --> 00:02:08.110
+and an example of that appears here in cell A10.
+
+00:02:08.110 --> 00:02:13.900
+So those are the largest and the smallest values.
+
+00:02:13.900 --> 00:02:19.900
+Let's say that I want to examine what the data looks like within the series.
+
+00:02:19.900 --> 00:02:25.900
+For example, I might want to find the value that is the 25% cutoff.
+
+00:02:25.900 --> 00:02:31.900
+In other words, 25% of the values in the data collection are below the value
+
+00:02:31.900 --> 00:02:36.900
+that's displayed in the cell, and the same thing for 50% of the values
+
+00:02:36.900 --> 00:02:39.900
+and 75% of the values.
+
+00:02:39.900 --> 00:02:42.900
+These measures are called quartiles,
+
+00:02:42.900 --> 00:02:45.900
+and as opposed to strict averages,
+
+00:02:45.900 --> 00:02:51.900
+what they do is determine the number of values in the list that appear below a certain level.
+
+00:02:51.900 --> 00:02:54.900
+So I'll go ahead and click and sell D6.
+
+00:02:54.900 --> 00:02:58.900
+Let's say that I want to find the first quartile value,
+
+00:02:58.900 --> 00:03:05.900
+meaning that 25% of the values in the list will be below the value returned by this formula.
+
+00:03:05.900 --> 00:03:08.900
+So in cell D6, I'll type equal,
+
+00:03:08.900 --> 00:03:11.900
+and then the function is quartile,
+
+00:03:11.900 --> 00:03:13.900
+and in ref parentheses,
+
+00:03:13.900 --> 00:03:17.900
+my data, as before,
+
+00:03:17.900 --> 00:03:21.900
+is in cells A2, colon A40,
+
+00:03:21.900 --> 00:03:25.900
+not 140, just 40,
+
+00:03:25.900 --> 00:03:27.900
+then a comma,
+
+00:03:27.900 --> 00:03:31.900
+and now I can type in the number of the quartile that I want.
+
+00:03:32.900 --> 00:03:34.900
+It could be zero, which is the minimum,
+
+00:03:34.900 --> 00:03:36.900
+one for the first quartile,
+
+00:03:36.900 --> 00:03:40.180
+two for the median value,
+
+00:03:40.180 --> 00:03:43.180
+third for the 75th percentile,
+
+00:03:43.180 --> 00:03:45.180
+and fourth for the maximum value.
+
+00:03:45.180 --> 00:03:48.180
+Because I already have the minimum and the maximum,
+
+00:03:48.180 --> 00:03:52.180
+I only need to find values for quartiles one, two, and three.
+
+00:03:52.180 --> 00:03:56.180
+So I'll go ahead and type in one for the first quartile,
+
+00:03:56.180 --> 00:03:59.180
+write parentheses, and enter,
+
+00:03:59.180 --> 00:04:02.180
+and I see that value is 291,
+
+00:04:02.180 --> 00:04:06.180
+then in cell D8, I'll do the same thing for quartile two,
+
+00:04:06.180 --> 00:04:10.180
+quartile A2 colon A40,
+
+00:04:10.180 --> 00:04:14.180
+comma two, and this is the median value,
+
+00:04:14.180 --> 00:04:17.180
+and enter,
+
+00:04:17.180 --> 00:04:19.180
+and then in cell D10,
+
+00:04:19.180 --> 00:04:25.180
+equal quartile A2 colon A40,
+
+00:04:25.180 --> 00:04:27.180
+comma three,
+
+00:04:27.180 --> 00:04:30.180
+for the third quartile and press enter.
+
+00:04:30.180 --> 00:04:35.560
+So you can see that I have a minimum value of 18,
+
+00:04:35.560 --> 00:04:38.560
+and a max of 975,
+
+00:04:38.560 --> 00:04:43.560
+25% of the values will be at or below 291,
+
+00:04:43.560 --> 00:04:47.560
+50% of the values will be at or below 467,
+
+00:04:47.560 --> 00:04:52.560
+and 75% of the values will be at or below 716,
+
+00:04:52.560 --> 00:04:55.560
+and those last three measurements
+
+00:04:55.560 --> 00:04:57.560
+correspond to quartile one,
+
+00:04:57.560 --> 00:05:00.560
+quartile two, and quartile three.

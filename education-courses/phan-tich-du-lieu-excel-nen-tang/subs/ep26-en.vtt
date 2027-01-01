@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.610
+When you analyze business data, it's likely that you'll have more than one set of data.
+
+00:00:05.610 --> 00:00:10.110
+So in this movie, I'd like to show you how to create a covariance table
+
+00:00:10.110 --> 00:00:15.110
+so that you can easily calculate covariance between multiple sets of data.
+
+00:00:15.110 --> 00:00:18.110
+So here I have four columns of data.
+
+00:00:18.110 --> 00:00:21.110
+They all have the same number of entries.
+
+00:00:21.110 --> 00:00:24.110
+What I'd like to do is create a table here on the right
+
+00:00:24.110 --> 00:00:29.110
+so that I can easily look up covariances for any pair of columns.
+
+00:00:29.110 --> 00:00:36.110
+I'll start by creating a formula so that I can calculate the covariance for column one with itself.
+
+00:00:36.110 --> 00:00:40.110
+And no, that doesn't make a lot of sense from an analytical standpoint,
+
+00:00:40.110 --> 00:00:44.110
+but when it comes to copying the formulas throughout this four by four grid,
+
+00:00:44.110 --> 00:00:47.110
+you'll see how it works in your favor in a moment.
+
+00:00:47.110 --> 00:00:52.110
+So I'll start in cell G2, type in equal sign,
+
+00:00:52.110 --> 00:00:58.110
+and I will use the covar function and press the tab key.
+
+00:00:58.110 --> 00:01:04.110
+Now I need to identify my first array, and those are in cells A2 through A11.
+
+00:01:04.110 --> 00:01:11.110
+So A2, and again I'll press F4 to make it an absolute reference, then a comma.
+
+00:01:11.110 --> 00:01:17.110
+And now I'll type A2 to A11 again, A2 colon A11.
+
+00:01:17.110 --> 00:01:23.110
+But I will leave these cell references as relative references so they change when they're copied.
+
+00:01:23.110 --> 00:01:29.110
+Now go ahead and close the formula by typing a right parentheses and press the tab key.
+
+00:01:29.110 --> 00:01:34.110
+So there I have my calculation for column one as compared to column one.
+
+00:01:34.110 --> 00:01:45.110
+But now if I click cell G2 and drag the fill handle, which is the small green square at the bottom right corner of the selection, to the right,
+
+00:01:46.110 --> 00:01:51.110
+I get the covariances for a column one with column two.
+
+00:01:51.110 --> 00:01:57.110
+You can see the references to B2 to B11 here, column three, and column four.
+
+00:01:57.110 --> 00:02:00.110
+Now I need to do the same thing for the other pairs of columns.
+
+00:02:00.110 --> 00:02:04.110
+And this is where the absolute references come in handy.
+
+00:02:04.110 --> 00:02:11.110
+So I will double click cell G2 and copy the formula.
+
+00:02:11.110 --> 00:02:16.110
+So I'll highlight the formula within the cell and press control C to copy it.
+
+00:02:16.110 --> 00:02:19.110
+And now press the escape key.
+
+00:02:19.110 --> 00:02:33.110
+I will double click cell G3, press control V to paste, and now I will edit the formula so that the first cell reference is to cell B2.
+
+00:02:33.110 --> 00:02:38.110
+And the second is to cell B11.
+
+00:02:38.110 --> 00:02:43.110
+So what I've done is change array one to B2 to B11.
+
+00:02:43.110 --> 00:02:46.110
+So I'm now comparing column two with column one.
+
+00:02:46.110 --> 00:02:48.110
+And I'll press enter.
+
+00:02:48.110 --> 00:02:59.110
+And I can check that I did that correctly because if I look in column one and go over to column two, I see that I have minus 0.48 as the covariance for that pair.
+
+00:02:59.110 --> 00:03:01.110
+And I should see the same thing here.
+
+00:03:01.110 --> 00:03:06.110
+If I look at the column one column two pair because they're exactly the same.
+
+00:03:06.110 --> 00:03:13.110
+Now I can copy those formulas over to the right and repeat the same procedure for the other two rows.
+
+00:03:13.110 --> 00:03:22.490
+So I'll double click cell G3, copy the formula, double click in G4, press control V.
+
+00:03:22.490 --> 00:03:32.600
+Now I'm editing so that the array one argument has C2 to C11 and enter and copy over.
+
+00:03:32.600 --> 00:03:41.600
+And finally do the same thing in cell G5, copy, escape, double click in cell G5, press control V.
+
+00:03:41.600 --> 00:03:51.600
+And change the cell references for array one, D2 to D11, press enter or tab to create the formula.
+
+00:03:51.600 --> 00:03:55.600
+And drag over to fill out the rest of the grid.
+
+00:03:55.600 --> 00:04:04.600
+So now I have a quick and relatively easy way of creating a grid so that I can find the covariance for any of my pairs of columns.

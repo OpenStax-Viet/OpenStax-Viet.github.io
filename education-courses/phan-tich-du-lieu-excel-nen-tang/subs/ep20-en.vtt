@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:08.110
+One of the most important pieces of information you can discover about your business is how often a given event tends to occur.
+
+00:00:08.110 --> 00:00:13.110
+For example, if you sell products via your company's website,
+
+00:00:13.110 --> 00:00:20.110
+knowing the average time between orders helps you plan the number of employees you'll need to have on duty at any time.
+
+00:00:20.110 --> 00:00:26.110
+This type of occurrence is described by the exponential probability distribution.
+
+00:00:26.110 --> 00:00:33.110
+You need to know three pieces of information to calculate a probability using the exponential distribution.
+
+00:00:33.110 --> 00:00:43.110
+The average time, the time you want to check, and whether you want to have a probability of that specific time or any time up to that time.
+
+00:00:43.110 --> 00:00:51.110
+So, for example, you could find the probability for the time between orders being 10 minutes or anything up to 10 minutes.
+
+00:00:51.110 --> 00:00:58.110
+I've set up my worksheet with a table here on the left with minutes from 1 to 25.
+
+00:00:58.110 --> 00:01:01.110
+If I just scroll down using a scroll wheel, you can see that.
+
+00:01:01.110 --> 00:01:07.110
+A column to put the probability in, and then also my average of 10 minutes.
+
+00:01:07.110 --> 00:01:11.110
+I'll click and sell B2 to create my first formula.
+
+00:01:11.110 --> 00:01:19.110
+And what I'm doing is creating a formula that will calculate the probability of one minute occurring between orders,
+
+00:01:19.110 --> 00:01:23.110
+and then I'll copy that down to the rest of the cells in this column.
+
+00:01:23.110 --> 00:01:31.110
+So, with B2 select, I'll type an equal sign, and I'll type expon, expon, dist.
+
+00:01:31.110 --> 00:01:34.110
+So, I will use the bottom function here.
+
+00:01:34.110 --> 00:01:42.110
+You can see from the tool tip, expon dist is a function that was available in 2007 and earlier,
+
+00:01:42.110 --> 00:01:47.110
+and it's in 2010 and later editions for compatibility.
+
+00:01:47.110 --> 00:01:51.110
+Expon, dist, and expon.dist are the same function.
+
+00:01:51.110 --> 00:01:57.110
+It's just that in Excel 2010, the Excel programming team updated the name of a number of the functions,
+
+00:01:57.110 --> 00:02:02.110
+and that's the new name to fit the new naming scheme that they created.
+
+00:02:02.110 --> 00:02:04.110
+But they're the same function.
+
+00:02:04.110 --> 00:02:06.110
+So, I will press tab.
+
+00:02:06.110 --> 00:02:14.110
+Now I need to enter in my three arguments. The first is the X, and that is one minute, which is in cell A2,
+
+00:02:14.110 --> 00:02:18.110
+then a comma, and now the lambda.
+
+00:02:18.110 --> 00:02:25.110
+Lambda is one over your average, so I'll type in one, then a forward slash for division,
+
+00:02:25.110 --> 00:02:31.110
+and then a reference to cell E1, which is where my average is located.
+
+00:02:31.110 --> 00:02:39.110
+I don't want that cell reference changing when I copy the formula, so I'll press F4 to make it an absolute reference,
+
+00:02:39.110 --> 00:02:41.110
+and I'll type A comma.
+
+00:02:41.110 --> 00:02:47.110
+And now I need to indicate whether I want the probability of any time up to one minute,
+
+00:02:47.110 --> 00:02:53.110
+or two minutes or three minutes as I copy it down, or the probability of that specific time occurring.
+
+00:02:53.110 --> 00:02:58.110
+In this case, I want the specific time, which is the probability density function,
+
+00:02:58.110 --> 00:03:04.110
+so I will highlight false, press tab, check my formula, everything is good,
+
+00:03:04.110 --> 00:03:07.110
+type of right parentheses, and press enter.
+
+00:03:07.110 --> 00:03:12.110
+So there I see a probability of about nine percent for one minute.
+
+00:03:12.110 --> 00:03:14.110
+Now I'll click cell B2,
+
+00:03:14.110 --> 00:03:19.110
+hover the mouse pointer over the fill handle at the bottom right corner of the cell,
+
+00:03:19.110 --> 00:03:27.110
+and drag down until I cover the cell B26 next to 25 minutes release,
+
+00:03:27.110 --> 00:03:30.110
+and there I get my values.
+
+00:03:30.110 --> 00:03:34.110
+And you can see from the chart how the distribution will work.
+
+00:03:34.110 --> 00:03:37.110
+You'll see a lot of weights around one or two minutes,
+
+00:03:37.110 --> 00:03:42.110
+and the probability becomes less and less as we go out toward 25 minutes.
+
+00:03:42.110 --> 00:03:50.110
+If you want to display or calculate the cumulative function, that is the probability that a particular time
+
+00:03:50.110 --> 00:03:58.110
+will be equal to or less than the time here in cells A2 through A26,
+
+00:03:58.110 --> 00:04:02.110
+you can change to the cumulative probability distribution.
+
+00:04:02.110 --> 00:04:12.110
+So if I click cell B2 to edit the formula, and change the last argument from false to true,
+
+00:04:12.110 --> 00:04:18.110
+and press enter, I get the same value as I had before because equal to or less than one
+
+00:04:18.110 --> 00:04:20.110
+doesn't change anything in this data.
+
+00:04:20.110 --> 00:04:25.110
+But now, when I drag down to cover cell B26,
+
+00:04:25.110 --> 00:04:29.110
+you can see that the curve has changed,
+
+00:04:29.110 --> 00:04:35.110
+and I have a low likelihood of any value, say equal to or less than five,
+
+00:04:35.110 --> 00:04:40.110
+which is one half of the average, and then the curve slowly trends upward.
+
+00:04:40.110 --> 00:04:43.110
+So instead of the probability getting less and less as you go along,
+
+00:04:43.110 --> 00:04:48.110
+it actually increases until you get very close to one.
+
+00:04:48.110 --> 00:04:51.110
+And if I were to extend the curve out, another number of values,
+
+00:04:51.110 --> 00:04:56.110
+that curve would get even closer to one, but of course, never actually touch it.
+
+00:04:56.110 --> 00:05:01.110
+If you want to calculate the probability that a weight will be between two times,
+
+00:05:01.110 --> 00:05:07.110
+say between eight and 12 minutes, then all you need to do is subtract the probability
+
+00:05:07.110 --> 00:05:13.110
+of the lower time from the probability of the higher time,
+
+00:05:13.110 --> 00:05:17.110
+and reusing the cumulative probability for this calculation.
+
+00:05:17.110 --> 00:05:22.110
+So if I want to calculate the probability that the weight between orders will be between
+
+00:05:22.110 --> 00:05:28.110
+eight and 12 minutes, all I need to do is subtract the value in the cell B9
+
+00:05:28.110 --> 00:05:32.110
+from the value in cell B13.
+
+00:05:32.110 --> 00:05:39.110
+So I'll click cell E3, type equal, and I have B13, which is the weight for 12 minutes,
+
+00:05:39.110 --> 00:05:43.110
+minus B9, which is the weight for eight minutes, press enter,
+
+00:05:43.110 --> 00:05:47.110
+and I get a result of 14.81%.
+
+00:05:47.110 --> 00:05:53.460
+Calculating the times between events helps you forecast your company's needs.
+
+00:05:53.460 --> 00:05:58.460
+Using Excel's Expone Disks function helps you calculate those probabilities quickly.

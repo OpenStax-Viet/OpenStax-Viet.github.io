@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:07.110
+In the previous movie, I showed you how to create a formula to calculate correlation between two sets of data.
+
+00:00:07.110 --> 00:00:15.110
+In this movie, I'd like to show you a quick way to set up a grid so that you can analyze the correlation between multiple columns of data.
+
+00:00:15.110 --> 00:00:27.110
+This workbook contains a set of four data columns, each with ten values, and what I'd like to do is find the correlation between each pair of columns.
+
+00:00:27.110 --> 00:00:35.110
+So between column one, column two, column three, and column four, and so on for all the other possible pairs.
+
+00:00:35.110 --> 00:00:40.110
+And I'll do that in this four by four grid here.
+
+00:00:40.110 --> 00:00:49.110
+I do need to work in steps, so I will start by creating a correlation formula for column one with itself, and you'll see why I need to do that in a minute.
+
+00:00:50.110 --> 00:01:00.110
+So I'll type equal in cell G6, and then Corel, which is short for correlation and is the correlation function.
+
+00:01:00.110 --> 00:01:09.110
+And now I need to identify the first data array, and that is in cells A3 through A12.
+
+00:01:09.110 --> 00:01:17.110
+So I'll type A3, and then I'll press F4 to make it an absolute reference so it won't change when it's copied.
+
+00:01:17.110 --> 00:01:24.110
+Then a colon and A12, and again F4 to make it an absolute reference.
+
+00:01:24.110 --> 00:01:32.110
+Now I'll type A comma, and now I will enter the second array, and that's actually the same as the first one.
+
+00:01:32.110 --> 00:01:39.110
+So I'm going to be correlating column one with itself for the moment, but it all works when I fill out the grid.
+
+00:01:39.110 --> 00:01:50.110
+So I'll type A3, colon A12, type A right parentheses, and enter, and I get a correlation of one.
+
+00:01:50.110 --> 00:01:55.110
+And that's not surprising since I was comparing column one with itself.
+
+00:01:55.110 --> 00:02:03.110
+Now I need to enter that same formula or variation of it for column two, column three, and column four.
+
+00:02:03.110 --> 00:02:12.110
+So I will double click cell G6, and I'll go to the formula bar and copy the text of the formula.
+
+00:02:12.110 --> 00:02:24.110
+So I have highlighted it, and now I'll press Ctrl C to copy, and now I'll press the escape key to release the selection of cell G6.
+
+00:02:24.110 --> 00:02:32.110
+Now I'll double click and cell G7, press Ctrl V to paste in the formula.
+
+00:02:32.110 --> 00:02:40.110
+But now I need to change the reference for array one, and that is my pair of absolute references here.
+
+00:02:40.110 --> 00:02:45.110
+So I'm going to change it so it looks at column two, which is in column B on the worksheet.
+
+00:02:45.110 --> 00:02:50.110
+So I'll replace both of the A's with B's.
+
+00:02:50.110 --> 00:02:59.110
+So now I'm comparing column B, which is column two, to A3 through A12, which is column one.
+
+00:02:59.110 --> 00:03:04.110
+Now I'll press Enter, and I get that correlation.
+
+00:03:04.110 --> 00:03:18.110
+Now I'll double click and cell G8, press Ctrl V, and I'll change it so it's pointing in array one to column C on the workbook, and press Enter.
+
+00:03:18.110 --> 00:03:28.110
+Then double click and cell G9, press Ctrl V, and now I'll look at D3 through D12 for array one,
+
+00:03:28.110 --> 00:03:34.110
+and leave A3 through A12 as array two, and press Enter.
+
+00:03:34.110 --> 00:03:38.110
+So now I have a set of four correlations.
+
+00:03:38.110 --> 00:03:44.110
+I have column one versus itself, column two, column three, and column four.
+
+00:03:44.110 --> 00:03:48.110
+Now I want to copy these formulas over to fill out the rest of the grid.
+
+00:03:48.110 --> 00:03:57.110
+So I'll select cells G6 through G9, and then grab the fill handle at the bottom right corner of the selection.
+
+00:03:57.110 --> 00:04:00.110
+It looks like a green square.
+
+00:04:00.110 --> 00:04:05.110
+You can tell your mouse pointer is in place when it changes to a black crosshairs.
+
+00:04:05.110 --> 00:04:17.110
+And now I'll drag over until I've covered column J, so from J6 to J9, release, and my grid fills out, and I have all of my values.
+
+00:04:17.110 --> 00:04:22.110
+You can tell you've done it right, that you have all of your correlations set up properly,
+
+00:04:22.110 --> 00:04:30.110
+when this main diagonal from top left to bottom right consists entirely of ones.
+
+00:04:30.110 --> 00:04:37.110
+Now if you want to know the correlation between any two columns, such as say column two and column three,
+
+00:04:37.110 --> 00:04:44.110
+you can click the cell where those two labels intersect, take a look at the value, and see if it's significant or not.

@@ -1,0 +1,167 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:07.110
+Khi bạn phân tích tập dữ liệu, một trong những sự thật quan trọng nhất cần khám phá về dữ liệu đó là giá trị trung bình.
+
+00:00:07.110 --> 00:00:18.360
+Ví dụ, với các giá trị trong ô A4 đến A13, tôi đã tính trung bình là 574,2.
+
+00:00:18.360 --> 00:00:30.360
+Và khi tôi nhấp vào ô C1, bạn có thể thấy tôi dùng công thức AVERAGE rồi chỉ định công thức nên xem xét các ô A4 đến A13.
+
+00:00:30.360 --> 00:00:38.360
+Ngoài ra, thật hữu ích khi biết dữ liệu biến thiên bao nhiêu so với trung bình đó.
+
+00:00:38.360 --> 00:00:44.360
+Nói cách khác, có phạm vi giá trị cực kỳ lớn hay các giá trị có xu hướng nhóm chặt hơn?
+
+00:00:44.360 --> 00:00:54.360
+Và trong bài này, tôi sẽ chỉ bạn cách phân tích dữ liệu để khám phá hai thước đo quan trọng, phương sai và độ lệch chuẩn.
+
+00:00:55.360 --> 00:01:01.360
+Phương sai là thước đo sai số. Tức là khoảng cách của một giá trị so với trung bình.
+
+00:01:01.360 --> 00:01:04.360
+Có một cách cụ thể để tính nó.
+
+00:01:04.360 --> 00:01:10.360
+Điều đầu tiên bạn cần làm là khám phá sai số cho mỗi hạng tử.
+
+00:01:10.360 --> 00:01:22.360
+Vậy với các giá trị 500, 175, v.v., tôi muốn tạo công thức tìm hiệu giữa giá trị đó và trung bình 574,2.
+
+00:01:22.360 --> 00:01:36.270
+Tôi có thể làm bằng cách tạo một loạt công thức. Vậy trong ô B4, tôi sẽ gõ dấu bằng, rồi A4 trừ C1.
+
+00:01:36.270 --> 00:01:45.840
+Tôi không muốn tham chiếu đến ô C1 thay đổi, nên tôi sẽ nhấn F4 để biến tham chiếu đó thành tham chiếu tuyệt đối.
+
+00:01:45.840 --> 00:01:49.840
+Nói cách khác, nó sẽ không thay đổi bất kể tôi di chuyển hay sao chép công thức đến đâu.
+
+00:01:50.840 --> 00:01:52.840
+Tôi sẽ nhấn Enter.
+
+00:01:52.840 --> 00:02:04.840
+Và bạn có thể thấy hiệu là 74,2, và điều đó hợp lý vì 500 trừ 574,2 là âm 74,2.
+
+00:02:04.840 --> 00:02:15.840
+Giờ tôi sẽ chọn ô B4 và kéo tay cầm điền xuống để sao chép công thức xuống ô B13.
+
+00:02:15.840 --> 00:02:20.840
+Và tôi có tính toán tương tự cho mỗi giá trị khác trong danh sách.
+
+00:02:20.840 --> 00:02:26.840
+Phương sai thực ra là trung bình của tổng các sai số bình phương.
+
+00:02:26.840 --> 00:02:33.840
+Vậy bước tiếp theo là bình phương các sai số. Chúng ở trong ô B4 đến B13.
+
+00:02:33.840 --> 00:02:44.840
+Vậy tôi sẽ nhấp vào ô C4, gõ dấu bằng, rồi B4, rồi dấu mũ, rồi số 2.
+
+00:02:44.840 --> 00:02:51.840
+Vậy tôi có B4 lũy thừa hai. Nhấn Enter, và đó là sai số bình phương.
+
+00:02:51.840 --> 00:03:01.840
+Vậy tôi sẽ nhấp vào đó, và kéo xuống, và bạn có thể thấy tôi có sai số bình phương cho mỗi hạng tử.
+
+00:03:01.840 --> 00:03:07.840
+Giờ để tìm phương sai, như tôi đã nói, tôi cần tính trung bình các giá trị đó.
+
+00:03:07.840 --> 00:03:23.310
+Vậy tôi sẽ nhấp vào ô C15, gõ dấu bằng, rồi AVERAGE, và tôi sẽ chọn ô C4 đến C13, gõ dấu ngoặc, và nhấn Enter.
+
+00:03:23.310 --> 00:03:34.310
+Vậy tính toán đó cho tôi biết tôi có phương sai khoảng 53.500, và một lần nữa đó là trung bình các sai số bình phương.
+
+00:03:34.310 --> 00:03:45.310
+Tôi muốn chỉ bạn tính toán này trông như thế nào ở dạng dài để bạn hiểu rõ hơn ý nghĩa công thức tôi sắp gõ.
+
+00:03:45.310 --> 00:03:53.310
+Thay vì đi qua tất cả các bước này, bạn chỉ cần dùng hàm VARP, có sẵn trong Excel.
+
+00:03:53.310 --> 00:04:08.310
+Vậy tôi sẽ nhấp vào ô F15, gõ dấu bằng, rồi VARP, dấu ngoặc trái, và tôi sẽ chọn ô A4 đến A13, dấu ngoặc phải, và Enter.
+
+00:04:08.310 --> 00:04:12.310
+Và bạn thấy, tôi nhận giá trị xấp xỉ tương tự.
+
+00:04:12.310 --> 00:04:17.310
+Giờ bạn có thể thắc mắc vì sao tôi dùng hàm tên VARP.
+
+00:04:17.310 --> 00:04:26.310
+Và nếu tôi quay lại công thức và xóa ngược mọi thứ đến chữ P, bạn có thể thấy tôi có một số tùy chọn.
+
+00:04:26.310 --> 00:04:41.310
+Nếu tôi chỉ gõ VAR hoặc dùng hàm mới trong Excel 2010 tên VAR.S, thì Excel sẽ tính phương sai dựa trên mẫu, trái ngược với toàn bộ tổng thể.
+
+00:04:41.310 --> 00:04:49.310
+Cá nhân tôi không bao giờ dùng VAR hoặc VAR.S và để Excel tính dựa trên mẫu.
+
+00:04:49.310 --> 00:04:57.310
+Máy tính hiện đại đủ nhanh để xử lý bất kỳ tập dữ liệu nào bạn muốn đưa cho chúng trong giới hạn hợp lý.
+
+00:04:57.310 --> 00:05:04.310
+Vậy ngay cả khi bạn tính phương sai dựa trên hàng chục nghìn giá trị, máy tính hiện đại có thể xử lý tốt.
+
+00:05:04.310 --> 00:05:10.310
+Vậy luôn dùng VARP hoặc VAR.P và không dùng VAR hoặc VAR.S.
+
+00:05:10.310 --> 00:05:17.310
+Vậy tôi sẽ nhấn Escape để thoát khỏi chú thích công cụ và Escape lần nữa để thoát chế độ chỉnh sửa.
+
+00:05:17.310 --> 00:05:20.310
+Tính toán tiếp theo là độ lệch chuẩn.
+
+00:05:20.310 --> 00:05:23.310
+Độ lệch chuẩn cực kỳ hữu ích.
+
+00:05:23.310 --> 00:05:28.310
+Đầu tiên tôi sẽ chỉ bạn cách tính nó, rồi tôi sẽ cho bạn biết cách dùng nó.
+
+00:05:28.310 --> 00:05:36.310
+Vậy tôi sẽ nhấp vào ô C17, và độ lệch chuẩn đơn giản là căn bậc hai của phương sai.
+
+00:05:36.310 --> 00:05:48.310
+Vậy trong C17 tôi sẽ gõ dấu bằng, rồi căn bậc hai, hàm SQRT, và giá trị tôi muốn tìm căn bậc hai ở trong ô C15.
+
+00:05:48.310 --> 00:05:56.310
+Vậy tôi sẽ đặt nó trong ngoặc, nhấn Tab, và tôi nhận độ lệch chuẩn khoảng 231,3.
+
+00:05:57.310 --> 00:06:07.310
+Vậy giá trị đó cho tôi biết tôi có trung bình 574,2 và độ lệch chuẩn 231.
+
+00:06:07.310 --> 00:06:19.310
+Điều đó có nghĩa, và tôi đi sâu hơn nhiều ở nơi khác trong khóa học, là khoảng 68% giá trị của tôi sẽ trong vòng 231 của trung bình theo cả hai hướng.
+
+00:06:19.310 --> 00:06:26.310
+Vậy xuống khoảng 343 và lên đến 805.
+
+00:06:26.310 --> 00:06:33.310
+Vậy hầu hết giá trị của tôi, hơn một nửa, sẽ trong vòng 231 của trung bình.
+
+00:06:33.310 --> 00:06:39.560
+Và khi chúng ta càng xa trung bình, sẽ càng ít giá trị xuất hiện.
+
+00:06:39.560 --> 00:06:45.560
+Vậy đó là ý nghĩa độ lệch chuẩn, và như bạn có thể đoán, có một hàm để tính nó.
+
+00:06:46.560 --> 00:06:54.560
+Vậy tôi sẽ nhấp vào ô F17, gõ dấu bằng, rồi STDEV.P.
+
+00:06:54.560 --> 00:06:59.560
+Và một lần nữa, đây là độ lệch chuẩn cho toàn bộ tổng thể.
+
+00:06:59.560 --> 00:07:13.560
+Dấu ngoặc trái, chọn ô A4 đến A13, dấu ngoặc phải để đóng, nhấn Tab, và tôi nhận cùng giá trị, 231,299.
+
+00:07:13.560 --> 00:07:19.560
+Tôi đã đi qua nhiều bước để chỉ bạn cách tính phương sai và độ lệch chuẩn.
+
+00:07:19.560 --> 00:07:26.560
+Nhiều khóa học chỉ chỉ bạn cách dùng công thức, và chúng không thực sự giải thích điều gì diễn ra đằng sau chúng.
+
+00:07:26.560 --> 00:07:33.560
+Vậy tôi hy vọng từ việc xem giải thích dạng dài này bạn hiểu rõ hơn phương sai và độ lệch chuẩn thực sự đo gì.
+

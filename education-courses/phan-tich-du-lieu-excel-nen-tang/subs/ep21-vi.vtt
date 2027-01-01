@@ -1,0 +1,158 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.110
+Nhiều trường hợp kinh doanh phân tích sự kiện không có khả năng bằng nhau.
+
+00:00:05.110 --> 00:00:13.110
+Một số sản phẩm phổ biến hơn sản phẩm khác, và trang web của bạn nhận nhiều khách truy cập hơn trong một số phần nhất định của ngày, và ít hơn phần khác.
+
+00:00:13.110 --> 00:00:21.110
+Trong bài này, tôi sẽ chỉ bạn cách tạo giá trị ngẫu nhiên khi mọi sự kiện có khả năng bằng nhau, như trong rút thăm ngẫu nhiên.
+
+00:00:21.110 --> 00:00:27.110
+Như tên tệp ngụ ý, đây là phân phối xác suất đều,
+
+00:00:27.110 --> 00:00:31.110
+hoặc tôi nên nói một phân phối xác suất đều.
+
+00:00:31.110 --> 00:00:37.110
+Đặc điểm chính của phân phối này là mọi giá trị có khả năng xuất hiện bằng nhau.
+
+00:00:37.110 --> 00:00:47.110
+Trong Excel, nếu bạn muốn tạo giá trị ngẫu nhiên có khả năng bằng nhau, bạn có thể dùng hàm RANDBETWEEN hoặc hàm RAND,
+
+00:00:47.110 --> 00:00:50.110
+và tôi sẽ chỉ bạn cách dùng cả hai.
+
+00:00:50.110 --> 00:00:57.110
+Hàm RANDBETWEEN cho bạn số nguyên, như 1 hoặc 10, nhưng không có số thập phân.
+
+00:00:57.110 --> 00:01:02.110
+Để tạo các số đó, bạn cần biết giá trị nhỏ nhất và lớn nhất.
+
+00:01:02.110 --> 00:01:10.110
+Vậy, tôi sẽ nhấp vào ô B3 và nhập giá trị nhỏ nhất, và tôi sẽ làm nó 1, và nhấn Enter.
+
+00:01:10.110 --> 00:01:17.110
+Và rồi trong ô B4, tôi sẽ gõ giá trị lớn nhất, và chúng ta sẽ làm nó 25, và nhấn Enter.
+
+00:01:17.110 --> 00:01:24.110
+Và hữu ích nếu bạn tính xác suất dựa trên các số ngẫu nhiên này để biết số lượng giá trị.
+
+00:01:24.110 --> 00:01:34.110
+Để làm điều đó, tôi sẽ gõ dấu bằng, và tôi sẽ đầu tiên gõ giá trị lớn nhất, ở trong ô B4.
+
+00:01:34.110 --> 00:01:42.110
+Sau đó tôi sẽ trừ giá trị nhỏ nhất, ở trong ô B3, và rồi tôi sẽ cộng 1.
+
+00:01:42.110 --> 00:01:51.110
+Vậy chỉ để hướng dẫn bạn qua điều đó, nếu tôi trừ 1 khỏi 25, tôi sẽ nhận 24, nhưng thực tế, có 25 giá trị có thể,
+
+00:01:51.110 --> 00:01:56.110
+vì phạm vi bao gồm 1. Điều đó có nghĩa tôi cần cộng 1 lại.
+
+00:01:56.110 --> 00:02:03.110
+Vậy với điều đó tại chỗ, tôi sẽ nhấn Enter, và tôi nhận số lượng giá trị 25.
+
+00:02:03.110 --> 00:02:10.110
+Giờ tôi sẽ chỉ bạn cách tạo số ngẫu nhiên, vậy tôi sẽ nhấp vào ô B7
+
+00:02:10.110 --> 00:02:13.110
+và tạo công thức RANDBETWEEN.
+
+00:02:13.110 --> 00:02:23.110
+Vậy tôi sẽ gõ dấu bằng, RANDBETWEEN, và rồi tôi có giá trị dưới và trên, là giá trị nhỏ nhất và lớn nhất.
+
+00:02:23.110 --> 00:02:30.110
+Vậy giá trị nhỏ nhất ở trong B3, và tôi sẽ nhấn F4 để biến thành tham chiếu tuyệt đối để tôi có thể sao chép.
+
+00:02:30.110 --> 00:02:36.110
+Sau đó dấu phẩy, và giá trị lớn nhất ở trong B4, và F4 để biến thành tuyệt đối.
+
+00:02:36.110 --> 00:02:41.110
+Tôi sẽ nhấn dấu ngoặc phải để đóng và Enter, và tôi nhận giá trị 20.
+
+00:02:41.110 --> 00:02:46.110
+Và giờ tôi sẽ sao chép công thức bằng cách nhấn Ctrl+C.
+
+00:02:46.110 --> 00:02:57.110
+Sau khi tôi chọn B7, nhấp ô B8, nhấn Ctrl+V, và ở đó tôi nhận giá trị, và nhấn Escape để thoát chế độ cắt sao chép.
+
+00:02:57.110 --> 00:03:03.110
+Giờ bạn có thể thấy khi tôi nhập công thức thứ hai, giá trị trong ô B7 thay đổi.
+
+00:03:03.110 --> 00:03:09.110
+Đó là vì RANDBETWEEN và cũng RAND là cái gọi là hàm biến động.
+
+00:03:09.110 --> 00:03:19.110
+Nếu bạn muốn kết quả hàm biến động giữ nguyên, thì bạn cần sao chép công thức hoặc nội dung ô rồi dán giá trị.
+
+00:03:19.110 --> 00:03:28.110
+Để làm điều đó, chọn ô, rồi trên thẻ Home, nhấp nút Copy, bạn cũng có thể nhấn Ctrl+C.
+
+00:03:28.110 --> 00:03:36.110
+Sau đó nhấp mũi tên xuống nút Paste, và nhấp mục đầu tiên trong nhóm Paste Values.
+
+00:03:36.110 --> 00:03:41.110
+Bạn nên thấy chú thích công cụ Values khi bạn ở đúng vị trí.
+
+00:03:41.110 --> 00:03:50.110
+Vậy tôi sẽ nhấp nó, và giờ thay vì công thức, tôi có giá trị được tạo lần cuối công thức được tính.
+
+00:03:50.110 --> 00:03:53.110
+Vậy đó là cách bạn làm số nguyên bằng RANDBETWEEN.
+
+00:03:53.110 --> 00:04:01.110
+Nếu bạn muốn dùng giá trị thực, là số thập phân giữa 0 và 1 trong trường hợp này, bạn có thể dùng hàm RAND.
+
+00:04:01.110 --> 00:04:12.110
+Vậy gõ dấu bằng, rồi RAND, và bạn không cần gõ đối số nào cho điều này, chỉ dấu ngoặc mở và đóng, và Enter, và đó là giá trị.
+
+00:04:12.110 --> 00:04:20.110
+Nếu bạn muốn tính xác suất giá trị cụ thể xuất hiện, thì bạn chỉ cần làm một tính toán.
+
+00:04:20.110 --> 00:04:25.110
+Đó là phân phối đều, nên mọi tính toán và xác suất chính xác giống nhau.
+
+00:04:25.110 --> 00:04:32.110
+Và tất cả bạn cần làm là chia một cho số lượng giá trị có thể.
+
+00:04:32.110 --> 00:04:44.110
+Vậy tôi sẽ nhấp vào ô E3, gõ dấu bằng, một chia cho số lượng giá trị, ở trong B5, và Enter, và tôi nhận xác suất 0,04.
+
+00:04:44.110 --> 00:04:52.110
+Nếu tôi muốn kiểm tra xác suất nhận giá trị một hoặc giá trị hai, thì tôi cộng các xác suất đó.
+
+00:04:52.110 --> 00:04:56.110
+Và vì chúng giống nhau, tôi chỉ có thể tham chiếu cùng ô hai lần.
+
+00:04:56.110 --> 00:05:12.110
+Vậy xác suất nhận một giá trị hoặc giá trị khác, vậy tôi có hai giá trị có thể phù hợp tiêu chí này, sẽ là E3 cộng E3, và Enter, và tôi nhận giá trị 0,08,
+
+00:05:12.110 --> 00:05:15.110
+là hai lần giá trị trong E3.
+
+00:05:15.110 --> 00:05:26.110
+Giờ nếu tôi muốn tính xác suất giá trị một và giá trị hai, trong hai thử nghiệm độc lập liên tiếp, thì tôi cần nhân xác suất với chính nó.
+
+00:05:26.110 --> 00:05:31.110
+Đó là cùng loại điều sẽ xảy ra nếu bạn tung xúc xắc.
+
+00:05:31.110 --> 00:05:38.110
+Nếu bạn muốn biết xác suất tung sáu, nó là một trên sáu vì chỉ có một trên xúc xắc tiêu chuẩn.
+
+00:05:38.110 --> 00:05:49.110
+Nếu bạn muốn biết xác suất tung sáu trên cả hai xúc xắc, nếu bạn tung hai, thì đó là một trên sáu nhân một trên sáu, hay một trên 36.
+
+00:05:49.110 --> 00:05:51.110
+Và bạn làm điều tương tự ở đây.
+
+00:05:51.110 --> 00:06:03.110
+Vậy trong ô E7, tôi sẽ gõ dấu bằng, rồi xác suất trong E3 nhân lại với xác suất trong E3, vì đó là phân phối đều và nhấn Enter.
+
+00:06:03.110 --> 00:06:11.110
+Và bạn thấy tôi nhận xác suất khoảng 0,16 phần trăm, vậy rất khó xảy ra.
+
+00:06:11.110 --> 00:06:20.110
+Bạn sẽ không dùng phân phối xác suất đều thường xuyên như phân phối chuẩn, nhưng hữu ích khi biết, và tôi hy vọng bạn đã thêm công cụ đó vào hộp công cụ.
+

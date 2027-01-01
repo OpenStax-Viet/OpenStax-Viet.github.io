@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.110
+Many business cases analyze events that are not equally likely.
+
+00:00:05.110 --> 00:00:13.110
+Some products are more popular than others, and your website gets more visitors in certain parts of the day, and less than others.
+
+00:00:13.110 --> 00:00:21.110
+In this movie, I will show you how to generate random values when all of the events are equally likely, such as in a random drawing.
+
+00:00:21.110 --> 00:00:27.110
+As the name of the file implies, this is the Uniform Probability Distribution,
+
+00:00:27.110 --> 00:00:31.110
+or I should say A Uniform Probability Distribution.
+
+00:00:31.110 --> 00:00:37.110
+The main characteristic of this distribution is that all of the values are equally likely to occur.
+
+00:00:37.110 --> 00:00:47.110
+In Excel, if you want to generate random values that are equally likely, you can use either the Rand-Between function or the Rand function,
+
+00:00:47.110 --> 00:00:50.110
+and I'll show you how to use both of those.
+
+00:00:50.110 --> 00:00:57.110
+The Rand-Between function gives you whole numbers, such as 1 or 10, but no decimals.
+
+00:00:57.110 --> 00:01:02.110
+To generate those numbers, you need to know the minimum and the maximum.
+
+00:01:02.110 --> 00:01:10.110
+So, I'll click in cell B3 and enter my minimum, and I'll make it 1, and press Enter.
+
+00:01:10.110 --> 00:01:17.110
+And then in cell B4, I'll type my maximum, and we'll make that 25, and press Enter.
+
+00:01:17.110 --> 00:01:24.110
+And it's helpful if you're calculating probabilities based on these random numbers to know the number of values.
+
+00:01:24.110 --> 00:01:34.110
+To do that, I'll type an equal sign, and I will first type in the maximum, which is in cell B4.
+
+00:01:34.110 --> 00:01:42.110
+Then I will subtract the minimum value, which is in cell B3, and then I will add 1.
+
+00:01:42.110 --> 00:01:51.110
+So just to walk you through that, if I were to subtract 1 from 25, I would get 24, but in fact, there are 25 possible values,
+
+00:01:51.110 --> 00:01:56.110
+because the range includes 1. That means I need to add 1 back.
+
+00:01:56.110 --> 00:02:03.110
+So with that in place, I'll go ahead and press Enter, and I get my number of values of 25.
+
+00:02:03.110 --> 00:02:10.110
+Now I'll show you how to generate random numbers, so I will click in cell B7
+
+00:02:10.110 --> 00:02:13.110
+and create a rand between formula.
+
+00:02:13.110 --> 00:02:23.110
+So I'll type equal, rand between, and then I have my bottom and my top values, which are the minimum and the maximum.
+
+00:02:23.110 --> 00:02:30.110
+So the minimum is in B3, and I'll press F4 to make that an absolute reference so I can copy it.
+
+00:02:30.110 --> 00:02:36.110
+Then a comma, and the maximum is in B4, and F4 to make it absolute.
+
+00:02:36.110 --> 00:02:41.110
+I'll press use to close and enter, and I get the value of 20.
+
+00:02:41.110 --> 00:02:46.110
+And now I'll copy that formula by pressing Ctrl C.
+
+00:02:46.110 --> 00:02:57.110
+After I selected B7, click cell B8, press Ctrl V, and there I get my value, and press Escape to edit cut copy mode.
+
+00:02:57.110 --> 00:03:03.110
+Now you can see that when I entered in the second formula, the value in cell B7 changed.
+
+00:03:03.110 --> 00:03:09.110
+That's because rand between and also rand are what are called volatile functions.
+
+00:03:09.110 --> 00:03:19.110
+If you want the result of a volatile function to stay the same, then you need to copy the formula or the cell's contents and then paste the values.
+
+00:03:19.110 --> 00:03:28.110
+To do that, select the cells, and then on the Home tab, click the Copy button, you can also press Ctrl C.
+
+00:03:28.110 --> 00:03:36.110
+Then click the Paste buttons down arrow, and click the first item on the Paste Values group.
+
+00:03:36.110 --> 00:03:41.110
+You should see the Values tool tip when you are in the right place.
+
+00:03:41.110 --> 00:03:50.110
+So I'll click it, and now instead of my formulas, I have the values that were generated the last time the formulas were calculated.
+
+00:03:50.110 --> 00:03:53.110
+So that's how you do whole numbers using rand between.
+
+00:03:53.110 --> 00:04:01.110
+If you want to use a real value, which is a decimal between 0 and 1 in this case, you can use the rand function.
+
+00:04:01.110 --> 00:04:12.110
+So type equal, then rand, and you don't need to type in any arguments for this, just an open and close parentheses, and enter, and there's the value.
+
+00:04:12.110 --> 00:04:20.110
+If you want to calculate the probability of a specific value occurring, then you only need to do one calculation.
+
+00:04:20.110 --> 00:04:25.110
+It's a uniform distribution, so all the calculations and probabilities are exactly the same.
+
+00:04:25.110 --> 00:04:32.110
+And all you need to do is divide one by the number of possible values.
+
+00:04:32.110 --> 00:04:44.110
+So I'll click and sell E3, type equal, one divided by the number values, which is in B5, and enter, and I get a probability of 0.04.
+
+00:04:44.110 --> 00:04:52.110
+If I want to check the probability of getting value one or value two, then I add those probabilities.
+
+00:04:52.110 --> 00:04:56.110
+And because they're the same, I can just reference the same cell twice.
+
+00:04:56.110 --> 00:05:12.110
+So the probability of getting one value or another, so I have two possible values that fit this criteria, would be E3 plus E3, and enter, and I get the value of 0.08,
+
+00:05:12.110 --> 00:05:15.110
+which is two times the value in E3.
+
+00:05:15.110 --> 00:05:26.110
+Now if I want to calculate the probability of value one and value two, and two successive independent trials, then I need to multiply the probability by itself.
+
+00:05:26.110 --> 00:05:31.110
+It's the same sort of thing that would occur if you were rolling dice.
+
+00:05:31.110 --> 00:05:38.110
+If you want to know the probability of rolling a six, it's one out of six because there's only one on a standard die.
+
+00:05:38.110 --> 00:05:49.110
+If you want to know the probability of rolling six on both dice, if you throw two, then that is one out of six times one out of six, or one out of 36.
+
+00:05:49.110 --> 00:05:51.110
+And you do the same thing here.
+
+00:05:51.110 --> 00:06:03.110
+So I'll sell E7, I'll type equal, and then the probability in E3 multiplied again by the probability in E3, because it is a uniform distribution and press enter.
+
+00:06:03.110 --> 00:06:11.110
+And you see that I get the probability of about sixteen one hundredths of a percent, so very unlikely.
+
+00:06:11.110 --> 00:06:20.110
+You won't use uniform probability distributions as often as say the normal distribution, but it's useful to know, and I hope you've added that tool to your toolkit.

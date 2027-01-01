@@ -1,0 +1,248 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:03.250
+Nếu bạn chưa làm việc với phân tích Bayes trước đây,
+
+00:00:03.250 --> 00:00:06.330
+xử lý xác suất tiên nghiệm và tỷ lệ cơ sở,
+
+00:00:06.330 --> 00:00:10.210
+thì khái niệm có thể hơi không rõ ràng.
+
+00:00:10.210 --> 00:00:12.810
+Tôi muốn làm qua ví dụ cổ điển,
+
+00:00:12.810 --> 00:00:16.370
+bài toán taxi của Tversky và Kahneman,
+
+00:00:16.370 --> 00:00:19.450
+để minh họa cách nó hoạt động và cho bạn trực giác tốt hơn.
+
+00:00:20.650 --> 00:00:23.690
+Vậy chúng ta sẽ bắt đầu với các sự thật sau.
+
+00:00:23.690 --> 00:00:27.450
+Một chiếc taxi liên quan tai nạn đâm rồi bỏ chạy ban đêm,
+
+00:00:27.450 --> 00:00:31.290
+và hai công ty taxi, xanh lá và xanh dương, hoạt động trong thành phố.
+
+00:00:32.450 --> 00:00:34.950
+Đây là sự thật như cho trong vụ án tòa.
+
+00:00:36.410 --> 00:00:38.730
+Nhân chứng xác định taxi là xanh dương.
+
+00:00:39.650 --> 00:00:42.330
+85% taxi trong thành phố là xanh lá,
+
+00:00:42.330 --> 00:00:44.490
+và 15% là xanh dương.
+
+00:00:44.490 --> 00:00:49.210
+Vậy điều đó có nghĩa chúng ta có tỷ lệ cơ sở cho xanh dương 15%,
+
+00:00:49.210 --> 00:00:52.170
+và tỷ lệ cơ sở cho xanh lá 85%.
+
+00:00:53.210 --> 00:00:55.010
+Tòa kiểm tra nhân chứng
+
+00:00:55.010 --> 00:00:57.930
+và thấy dưới hoàn cảnh,
+
+00:00:57.930 --> 00:01:00.090
+tồn tại đêm tai nạn,
+
+00:01:01.050 --> 00:01:05.390
+họ xác định xanh lá so với xanh dương đúng 80% thời gian.
+
+00:01:05.390 --> 00:01:07.350
+Vậy điều đó có nghĩa 80% thời gian.
+
+00:01:07.350 --> 00:01:09.730
+Nếu taxi xanh lá, họ sẽ nói xanh lá.
+
+00:01:09.730 --> 00:01:11.690
+Nếu nó xanh dương, họ sẽ nói xanh dương.
+
+00:01:11.690 --> 00:01:15.570
+Và 20% thời gian còn lại, họ sẽ sai.
+
+00:01:15.570 --> 00:01:18.970
+Vậy câu hỏi cho bạn là, cho các sự thật đó,
+
+00:01:18.970 --> 00:01:21.290
+xác suất taxi liên quan
+
+00:01:21.290 --> 00:01:23.710
+trong tai nạn là xanh dương thay vì xanh lá là bao nhiêu?
+
+00:01:24.590 --> 00:01:26.990
+Tôi khuyến khích bạn tạm dừng bài,
+
+00:01:26.990 --> 00:01:28.750
+và dành một lát nghĩ về
+
+00:01:28.750 --> 00:01:32.470
+điều trực giác cho bạn biết là xác suất
+
+00:01:32.470 --> 00:01:35.510
+taxi thực sự xanh dương thay vì xanh lá.
+
+00:01:35.510 --> 00:01:37.470
+Và rồi nhấn phát sau khi bạn có cơ hội
+
+00:01:37.470 --> 00:01:38.310
+nghĩ về nó.
+
+00:01:39.550 --> 00:01:43.630
+Hóa ra xác suất thực tế là 41%.
+
+00:01:43.630 --> 00:01:46.350
+Và bạn có thể lên trực tuyến và tìm giải thích trực quan rất hay
+
+00:01:46.350 --> 00:01:49.030
+vì sao đó là trường hợp
+
+00:01:49.030 --> 00:01:52.190
+tại URL tôi đã hiển thị ở đây trên slide.
+
+00:01:53.150 --> 00:01:55.350
+Tôi muốn làm qua giải thích của Seger
+
+00:01:55.350 --> 00:01:57.510
+để cho bạn ý tưởng cách nó hoạt động ở đây.
+
+00:01:58.510 --> 00:02:00.510
+Vậy hãy trực quan hóa đáp án.
+
+00:02:00.510 --> 00:02:04.550
+Chúng ta có tỷ lệ cơ sở, 85% taxi trong thành phố
+
+00:02:04.550 --> 00:02:07.750
+là xanh lá và 15% là xanh dương.
+
+00:02:08.670 --> 00:02:11.130
+Giờ chúng ta cần bao gồm tỷ lệ chính xác.
+
+00:02:12.090 --> 00:02:16.710
+Nếu taxi xanh lá, nhân chứng sẽ nói nó xanh lá 80% thời gian,
+
+00:02:16.710 --> 00:02:20.150
+nhưng họ sẽ nói xanh dương, tức sai, 20% thời gian.
+
+00:02:21.150 --> 00:02:23.950
+Và trường hợp tương tự cho taxi xanh dương.
+
+00:02:23.950 --> 00:02:27.630
+Nếu nó thực sự xanh dương, họ sẽ đúng 80% thời gian,
+
+00:02:27.630 --> 00:02:30.390
+nhưng 20% thời gian còn lại họ sẽ sai,
+
+00:02:30.390 --> 00:02:33.330
+và chỉ taxi xanh dương thực sự xanh lá.
+
+00:02:34.510 --> 00:02:37.230
+Giờ chúng ta cần xem xác suất cá nhân
+
+00:02:37.230 --> 00:02:39.230
+cho mỗi kết quả.
+
+00:02:39.230 --> 00:02:42.830
+Vậy 69% thời gian, taxi xanh lá
+
+00:02:42.830 --> 00:02:45.350
+sẽ được xác định đúng là xanh lá,
+
+00:02:45.350 --> 00:02:47.370
+và tính toán đó được thực hiện
+
+00:02:47.370 --> 00:02:50.110
+bằng cách lấy tỷ lệ cơ sở 85%
+
+00:02:50.110 --> 00:02:53.990
+và nhân nó với tỷ lệ chính xác 80%
+
+00:02:53.990 --> 00:02:55.710
+để nhận 69%.
+
+00:02:56.870 --> 00:02:59.550
+20% thời gian còn lại, taxi xanh lá
+
+00:02:59.550 --> 00:03:01.790
+sẽ được xác định là xanh dương,
+
+00:03:01.790 --> 00:03:06.790
+và kết quả đó xảy ra 85% nhân 20% hay 17% tổng thể.
+
+00:03:08.590 --> 00:03:11.550
+Và bạn có thể thấy tính toán tương tự cho taxi xanh dương
+
+00:03:11.550 --> 00:03:15.350
+đến xanh dương được xác định là xanh dương 12% thời gian,
+
+00:03:15.350 --> 00:03:18.750
+và xanh dương được xác định sai là xanh lá 3% thời gian.
+
+00:03:20.310 --> 00:03:23.750
+Giờ, nếu bạn nhìn giá trị, không cái nào cộng thành 41,
+
+00:03:23.750 --> 00:03:26.590
+không cái nào có vẻ nhân thành 41%.
+
+00:03:26.590 --> 00:03:28.310
+Vậy chúng ta đạt số đó như thế nào?
+
+00:03:29.550 --> 00:03:33.350
+Điều chúng ta làm là lấy hai số giữa
+
+00:03:33.350 --> 00:03:35.750
+nơi taxi được xác định là xanh dương,
+
+00:03:35.750 --> 00:03:38.270
+vì hãy nhớ, đó là điều nhân chứng đã làm.
+
+00:03:38.270 --> 00:03:40.670
+Nhân chứng nói taxi là xanh dương.
+
+00:03:41.590 --> 00:03:43.790
+Vậy điều đó xảy ra bao nhiêu lần?
+
+00:03:43.790 --> 00:03:45.910
+Chà, nếu taxi xanh lá,
+
+00:03:45.910 --> 00:03:48.910
+nó sẽ được xác định là xanh dương 17% thời gian.
+
+00:03:49.910 --> 00:03:52.830
+12% thời gian, nó sẽ được xác định là xanh dương
+
+00:03:52.830 --> 00:03:54.150
+khi nó thực sự xanh dương.
+
+00:03:55.190 --> 00:03:58.110
+Vậy điều chúng ta cần làm giờ là chia
+
+00:03:58.950 --> 00:04:02.070
+khả năng taxi xanh dương được xác định là xanh dương
+
+00:04:02.070 --> 00:04:04.630
+cho tổng số quan sát.
+
+00:04:04.630 --> 00:04:09.630
+Vậy chúng ta nhân 12% taxi xanh dương được xác định là xanh dương
+
+00:04:10.830 --> 00:04:13.390
+so với tổng số quan sát.
+
+00:04:13.390 --> 00:04:17.150
+Và một lần nữa, đó là 12% cộng 17%.
+
+00:04:17.150 --> 00:04:22.150
+Và 12 chia cho 12 cộng 17 bằng 41%.
+
+00:04:23.270 --> 00:04:25.590
+Và đó là cách bạn đến đáp án.
+

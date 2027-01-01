@@ -1,0 +1,122 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:07.110
+Nhiều lần khi bạn thực hiện xét nghiệm và phân tích nó bằng phân tích Bayes bạn sẽ có thể lặp lại phân tích
+
+00:00:07.110 --> 00:00:09.110
+dựa trên kết quả xét nghiệm khác.
+
+00:00:09.110 --> 00:00:15.110
+Trong bài này tôi sẽ chỉ bạn cách cập nhật phân tích để phản ánh hoàn cảnh đó.
+
+00:00:15.110 --> 00:00:18.110
+Vậy hãy xem lại điều chúng ta đã làm đến nay.
+
+00:00:18.110 --> 00:00:26.110
+Bài toán Taxi của Kahneman hỏi xác suất nhân chứng xác định taxi xanh dương đúng là xanh dương
+
+00:00:26.110 --> 00:00:28.110
+cho một vài ràng buộc.
+
+00:00:28.110 --> 00:00:35.110
+Và các ràng buộc đó là có tỷ lệ cơ sở 85% cho taxi xanh lá trong thành phố
+
+00:00:35.110 --> 00:00:39.110
+và nhân chứng chính xác 80% thời gian.
+
+00:00:39.110 --> 00:00:48.110
+Chúng ta đã thấy qua phân tích trước taxi xanh dương được xác định đúng là xanh dương 41,38% thời gian.
+
+00:00:48.110 --> 00:00:54.110
+Và câu hỏi chúng ta đặt ra ở đây là điều gì xảy ra nếu bạn có thể xét nghiệm lại bằng phương pháp khác.
+
+00:00:54.110 --> 00:00:56.110
+Vậy đây là xét nghiệm mới.
+
+00:00:56.110 --> 00:01:00.110
+Hóa ra camera an ninh đã quay taxi trong tai nạn.
+
+00:01:00.110 --> 00:01:07.110
+Camera khoảng một khối rưỡi từ tai nạn, nghĩa là nó không thể chụp biển số
+
+00:01:07.110 --> 00:01:10.110
+hoặc thậm chí số nhận dạng bên cạnh taxi.
+
+00:01:10.110 --> 00:01:18.110
+Nhưng hóa ra dưới điều kiện ánh sáng tại thời gian tai nạn xảy ra, camera có độ chính xác 90%
+
+00:01:18.110 --> 00:01:20.110
+phân biệt xanh lá và xanh dương.
+
+00:01:21.110 --> 00:01:28.110
+Vậy câu hỏi chúng ta có ở đây là liệu tỷ lệ cơ sở xanh lá 85% chúng ta có trước vẫn áp dụng.
+
+00:01:28.110 --> 00:01:35.110
+Vậy chúng ta biết 85% taxi trong thành phố là xanh lá, nhưng chúng ta cũng có lời khai nhân chứng,
+
+00:01:35.110 --> 00:01:38.110
+nói họ tin taxi là xanh dương.
+
+00:01:38.110 --> 00:01:40.110
+Vậy giá trị nào chúng ta nên dùng?
+
+00:01:40.110 --> 00:01:48.110
+Vì chúng ta có lời khai trước về màu taxi, chúng ta dùng độ chính xác lời khai đó
+
+00:01:48.110 --> 00:01:51.110
+làm tỷ lệ cơ sở mới cho xanh dương.
+
+00:01:51.110 --> 00:02:00.110
+Vậy nhân chứng nói taxi là xanh dương và dựa trên tham số chúng ta mô tả trước sẽ đúng 41,38% thời gian.
+
+00:02:00.110 --> 00:02:09.110
+Vậy vì phân tích trong Excel dựa trên tỷ lệ cơ sở taxi xanh lá, chúng ta cần trừ xác suất taxi là xanh dương
+
+00:02:09.110 --> 00:02:12.110
+khỏi một để nhận tỷ lệ cơ sở xanh lá mới.
+
+00:02:13.110 --> 00:02:21.110
+Vậy điều đó có nghĩa một trừ 41,38% hay 58,62% làm tỷ lệ cơ sở mới cho taxi xanh lá.
+
+00:02:21.110 --> 00:02:26.110
+Vậy hãy chuyển qua và xem thay đổi đó ảnh hưởng phân tích trong Excel như thế nào.
+
+00:02:26.110 --> 00:02:34.110
+Vậy ở đây trong Excel, trong sổ làm việc cập nhật, bạn có thể tìm trong thư mục Chapter 6 bộ tệp bài tập,
+
+00:02:34.110 --> 00:02:42.110
+tôi có phân tích chúng ta đã thực hiện để tìm kết quả taxi là xanh dương khi báo cáo xanh dương là 41,38%.
+
+00:02:42.110 --> 00:02:44.110
+Vậy đó là độ chính xác.
+
+00:02:44.110 --> 00:02:55.490
+Tuy nhiên, giờ tôi có xét nghiệm mới chính xác 90% thời gian, tôi cần cập nhật giá trị trong ô B3 và B4.
+
+00:02:55.490 --> 00:02:59.490
+Vậy điều đầu tiên tôi sẽ thay đổi là tỷ lệ cơ sở cho taxi xanh lá.
+
+00:02:59.490 --> 00:03:10.490
+Vậy tôi biết xác suất xanh dương là 41,38 và nếu tôi trừ nó khỏi một, tôi nhận 58,62% và nhấn Enter.
+
+00:03:10.490 --> 00:03:15.490
+Và tôi biết độ chính xác xét nghiệm mới như cho trước là 90%.
+
+00:03:15.490 --> 00:03:21.490
+Vậy tôi sẽ gõ 90 trong ô B4 và nhấn Enter.
+
+00:03:21.490 --> 00:03:29.490
+Và bạn có thể thấy với dữ liệu mới này, với tỷ lệ cơ sở mới cho taxi xanh lá và độ chính xác camera video,
+
+00:03:29.490 --> 00:03:36.490
+chúng ta có thể thấy xác suất taxi là xanh dương khi báo cáo xanh dương là 86,4%.
+
+00:03:36.490 --> 00:03:44.490
+Vậy dựa trên các thay đổi này, chúng ta đã có tăng đáng kể xác suất taxi là xanh dương khi nó được báo cáo xanh dương.
+
+00:03:44.490 --> 00:03:55.490
+Thay đổi chúng ta đã làm là tỷ lệ cơ sở đi từ 85% đến khoảng 59% và cũng tăng độ chính xác từ 80% đến 90%.
+
+00:03:55.490 --> 00:04:02.490
+Cho các thay đổi này, không ngạc nhiên xác suất taxi thực sự xanh dương tăng đáng kể.
+

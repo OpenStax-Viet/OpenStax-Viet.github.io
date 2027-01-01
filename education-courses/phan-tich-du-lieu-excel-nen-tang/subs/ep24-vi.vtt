@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:07.080
+Khi bạn phân tích dữ liệu, thường quan trọng thấy hai tập dữ liệu biến thiên liên quan với nhau như thế nào.
+
+00:00:07.080 --> 00:00:13.080
+Ví dụ, nếu bạn có cửa hàng và bạn biết cá nhân lái xe đến cửa hàng,
+
+00:00:13.080 --> 00:00:22.080
+bạn có thể quan tâm thấy liệu khoảng cách họ đã lái có liên quan theo bất kỳ cách nào đến số tiền họ chi mỗi chuyến.
+
+00:00:22.080 --> 00:00:32.080
+Trong bài này, tôi sẽ cho bạn tổng quan cách tính một thước đo hoặc so sánh như vậy gọi là hiệp phương sai.
+
+00:00:32.080 --> 00:00:38.080
+Để tính hiệp phương sai, bạn dùng công thức này, và nếu bạn không quen ký hiệu toán học,
+
+00:00:38.080 --> 00:00:42.080
+tôi sẽ hướng dẫn ngắn điều này nói gì.
+
+00:00:42.080 --> 00:00:48.080
+Với mỗi điểm dữ liệu, bạn tìm độ lệch khỏi trung bình của tập dữ liệu.
+
+00:00:48.080 --> 00:01:00.080
+Ví dụ, nếu bạn có cột dữ liệu đo số dặm đã lái, thì bạn có thể trừ biến thiên khỏi trung bình cho mỗi mục cá nhân trong danh sách đó.
+
+00:01:00.080 --> 00:01:04.080
+Và đó là điều dấu ngoặc x trừ x gạch ngang đại diện.
+
+00:01:04.080 --> 00:01:14.080
+Bạn tìm trung bình, trong trường hợp này sẽ là y gạch ngang, và trừ nó khỏi giá trị thực tế trong mỗi hàng bảng.
+
+00:01:14.080 --> 00:01:21.080
+Sau đó, bạn nhân độ lệch cho mỗi cặp điểm dữ liệu, và tìm tổng mọi giá trị đó.
+
+00:01:21.080 --> 00:01:25.080
+Và đó là điều chữ Hy Lạp sigma lớn có nghĩa bên cạnh.
+
+00:01:25.080 --> 00:01:36.080
+Bạn đang nhân x trừ x gạch ngang nhân y trừ y gạch ngang cho mỗi cặp điểm dữ liệu trong danh sách, rồi tìm tổng mọi tích đó.
+
+00:01:36.080 --> 00:01:45.080
+Và cuối cùng, bạn chia cho số lượng cặp dữ liệu, và đó là điều chữ n có nghĩa dưới đường trong phân số.
+
+00:01:45.080 --> 00:01:51.080
+Và kết quả theo dữ liệu gốc, trong trường hợp này có thể là đô la mỗi dặm đã lái.
+
+00:01:51.080 --> 00:01:54.080
+Vậy bạn diễn giải giá trị hiệp phương sai như thế nào?
+
+00:01:54.080 --> 00:01:57.080
+Chà, hãy xem đầu tiên trường hợp cực đoan.
+
+00:01:57.080 --> 00:02:03.080
+Trường hợp đầu tiên là nếu hiệp phương sai bằng không, và điều đó có nghĩa tập dữ liệu không biến thiên cùng nhau chút nào.
+
+00:02:03.080 --> 00:02:10.080
+Nếu bạn có hiệp phương sai dương, điều đó có nghĩa tập dữ liệu có xu hướng di chuyển cùng hướng.
+
+00:02:10.080 --> 00:02:21.080
+Vậy nếu số tiền đã chi mỗi chuyến đến cửa hàng tăng dựa trên số dặm đã lái, trung bình, thì bạn sẽ thấy hiệp phương sai dương.
+
+00:02:21.080 --> 00:02:23.080
+Hiệp phương sai âm là ngược lại.
+
+00:02:23.080 --> 00:02:29.080
+Nó có nghĩa tập dữ liệu có xu hướng di chuyển hướng đối ngược, bạn càng lái xa bạn càng chi ít.
+
+00:02:29.080 --> 00:02:37.080
+Câu hỏi lớn khi bạn thực hiện phân tích hiệp phương sai là xác định liệu giá trị hiệp phương sai cụ thể có ý nghĩa.
+
+00:02:37.080 --> 00:02:49.080
+Thật không may, đó là câu hỏi khó trả lời, vì bạn phải xem hiệp phương sai liên quan đến giá trị, liên quan đến hiệu giữa giá trị và trung bình, v.v.
+
+00:02:49.080 --> 00:02:54.080
+Nói chung, giá trị gần không chỉ có ít mối quan hệ.
+
+00:02:54.080 --> 00:03:05.080
+Vậy nếu bạn có hiệp phương sai nhỏ hơn đáng kể giá trị bạn thấy, thì bạn có thể nghĩ hai tập dữ liệu có thể không liên quan mạnh theo bất kỳ hướng nào.
+
+00:03:05.080 --> 00:03:09.080
+Giá trị dương hoặc âm lớn có thể có ý nghĩa, tuy nhiên.
+
+00:03:09.080 --> 00:03:18.080
+Nếu bạn thấy hiệp phương sai trông rất giống một số giá trị trong tập dữ liệu, thì bạn nghĩ có thể có ý nghĩa ở đó.
+
+00:03:18.080 --> 00:03:23.080
+Hữu ích khi xem hiệp phương sai liên quan đến trung bình của mỗi tập dữ liệu.
+
+00:03:23.080 --> 00:03:28.080
+Trung bình tập dữ liệu cho bạn giá trị điển hình hoặc giá trị trung tâm cho tập đó.
+
+00:03:28.080 --> 00:03:37.080
+Và nếu bạn thấy hiệp phương sai tiến gần trung bình tập cụ thể, thì bạn nghĩ có mối quan hệ có ý nghĩa.
+
+00:03:37.080 --> 00:03:45.080
+Nhưng cách tốt nhất để xác định liệu hiệp phương sai có ý nghĩa là đi bước tiếp theo và chuyển hiệp phương sai thành tương quan.
+
+00:03:45.080 --> 00:03:48.080
+Tôi sẽ chỉ bạn cách làm điều đó ở nơi khác trong khóa học này.
+

@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.110
+Thu thập dữ liệu theo thời gian cho phép bạn thực hiện nhiều loại phân tích khác nhau.
+
+00:00:05.110 --> 00:00:09.110
+Một cách hữu ích để phân tích dữ liệu là tìm trung bình.
+
+00:00:09.110 --> 00:00:15.110
+Ví dụ, bạn có thể có số lượng khách hàng đã đến cửa hàng hoặc trang web
+
+00:00:15.110 --> 00:00:17.110
+trong một năm.
+
+00:00:17.110 --> 00:00:24.110
+Và bằng cách tính trung bình, bạn có thể tìm số lượng khách hàng thường đến cửa hàng hoặc trang trong một tháng.
+
+00:00:24.110 --> 00:00:29.110
+Điều tôi sẽ làm trong bài này là chỉ bạn cách tính trung bình trượt
+
+00:00:29.110 --> 00:00:34.110
+chỉ xem dữ liệu từ số tháng nhất định trong tập của bạn.
+
+00:00:34.110 --> 00:00:42.110
+Tệp mẫu của tôi là sổ làm việc trung bình trượt, và bạn có thể tìm nó trong thư mục Chapter 2 của bộ tệp bài tập.
+
+00:00:42.110 --> 00:00:49.110
+Sổ làm việc này chứa dữ liệu khách hàng hàng tháng cho tháng Một đến tháng Mười hai trong một năm.
+
+00:00:49.110 --> 00:00:53.110
+Và điều tôi muốn làm là tính trung bình trượt.
+
+00:00:53.110 --> 00:01:00.110
+Và bằng điều đó, ý tôi là tôi muốn tính trung bình cho tháng Một, sẽ chỉ là giá trị tháng Một vì chỉ có một tháng.
+
+00:01:00.110 --> 00:01:07.110
+Nhưng rồi ở hàng thứ hai của cột trung bình trượt, tôi muốn có trung bình cho tháng Một và tháng Hai,
+
+00:01:07.110 --> 00:01:13.110
+rồi ở hàng thứ ba cho tháng Một đến tháng Ba, v.v. xuống.
+
+00:01:13.110 --> 00:01:20.110
+Và có cách nhanh để tạo loại công thức này bằng hỗn hợp tham chiếu tuyệt đối và tương đối.
+
+00:01:20.110 --> 00:01:27.110
+Vậy trong ô C2, tôi sẽ gõ dấu bằng, rồi AVERAGE.
+
+00:01:27.110 --> 00:01:31.110
+Vậy tôi đang dùng hàm AVERAGE, rồi dấu ngoặc trái.
+
+00:01:31.110 --> 00:01:38.110
+Và dữ liệu tôi sẽ làm việc ở trong ô B2 đến B13.
+
+00:01:38.110 --> 00:01:42.110
+Nhưng tôi chỉ quan tâm giá trị trong ô B2 cho công thức đầu tiên này.
+
+00:01:42.110 --> 00:01:56.110
+Vậy điều tôi sẽ làm là gõ B2 làm tham chiếu ô đầu tiên, nhưng rồi tôi sẽ nhấn F4 để chỉ tham chiếu B2 là tham chiếu tuyệt đối.
+
+00:01:56.110 --> 00:02:02.110
+Và tham chiếu tuyệt đối có nghĩa nó sẽ không thay đổi khi sao chép sang ô khác.
+
+00:02:02.110 --> 00:02:05.110
+Giờ tôi cần định nghĩa đầu kia của phạm vi.
+
+00:02:05.110 --> 00:02:09.110
+Vậy gõ dấu hai chấm, rồi B2 lần nữa.
+
+00:02:09.110 --> 00:02:18.110
+Nhưng lần này tôi để nó là tham chiếu tương đối, nghĩa là tham chiếu B2 thứ hai, cái không có dấu đô la, sẽ thay đổi khi công thức được sao chép.
+
+00:02:18.110 --> 00:02:25.110
+Vậy tôi sẽ gõ dấu ngoặc phải, nhấn Enter, và tôi nhận giá trị từ ô B2.
+
+00:02:25.110 --> 00:02:36.110
+Nhưng giờ nếu tôi nhấp ô C2 rồi định vị con trỏ chuột trên tay cầm điền ở góc dưới bên phải ô C2, hiện được chọn,
+
+00:02:36.110 --> 00:02:40.110
+bạn có thể thấy nó là hình vuông xanh nhỏ.
+
+00:02:40.110 --> 00:02:42.110
+Tôi sẽ di chuyển nó xuống.
+
+00:02:42.110 --> 00:02:49.110
+Và khi con trỏ chuột thay đổi thành dấu thập đen, tôi sẽ kéo xuống để bao phủ ô C13.
+
+00:02:49.110 --> 00:02:54.110
+Và bạn có thể thấy tôi có trung bình trượt khi nó đi.
+
+00:02:54.110 --> 00:03:05.110
+Vậy nó bắt đầu bằng cách xem ô B2 đến B2, rồi B2 đến B3, B2 đến B4, v.v. xuống đến B2 đến B13.
+
+00:03:05.110 --> 00:03:11.110
+Tôi có thể làm điều tương tự để tìm trung bình trượt cho ba tháng cuối.
+
+00:03:11.110 --> 00:03:19.110
+Trong trường hợp này, tôi cần ba tháng dữ liệu, nên tôi sẽ để ô D2 và D3 trống, vì tôi không có ba tháng dữ liệu tại điểm đó.
+
+00:03:19.110 --> 00:03:33.110
+Nhưng rồi nếu tôi nhấp vào ô D4, tôi có thể gõ dấu bằng, AVERAGE, rồi dấu ngoặc trái, rồi B2 hai chấm B4.
+
+00:03:34.110 --> 00:03:38.110
+Vậy điều tôi đang xem xét là ba tháng dữ liệu cuối.
+
+00:03:38.110 --> 00:03:46.110
+Và trong trường hợp này, tôi sẽ để cả hai tham chiếu ô là tham chiếu tương đối, nên chúng sẽ thay đổi khi tôi sao chép công thức xuống.
+
+00:03:46.110 --> 00:03:53.110
+Vậy nói cách khác, khi tôi sao chép xuống một hàng, B2 trở thành B3, và B4 trở thành B5.
+
+00:03:53.110 --> 00:03:57.110
+Và trong cả hai trường hợp, chúng sẽ chứa ba tháng dữ liệu.
+
+00:03:57.110 --> 00:04:03.110
+Vậy tôi sẽ gõ dấu ngoặc phải, nhấn Enter, và đó là trung bình trượt của tôi.
+
+00:04:03.110 --> 00:04:11.110
+Và chỉ như kiểm tra vị trí, bạn có thể thấy nó giống trung bình trượt cho ba tháng đầu trong cột trung bình trượt.
+
+00:04:11.110 --> 00:04:16.110
+Và tôi sẽ làm cùng thủ thuật, kéo tay cầm điền xuống.
+
+00:04:16.110 --> 00:04:21.110
+Và ở đó tôi có trung bình trượt chỉ cho ba tháng cuối.
+
+00:04:21.110 --> 00:04:29.110
+Nếu bạn nhìn kết quả công thức trong cột trung bình trượt và trung bình trượt ba tháng, bạn có thể nhận thấy sự khác biệt.
+
+00:04:29.110 --> 00:04:33.110
+Trong cột trung bình trượt, bạn có thể thấy giá trị không thay đổi nhiều.
+
+00:04:33.110 --> 00:04:41.110
+Nói cách khác, nó đi từ 33,49 đến 33,95 đến 35,11 đến 35,14.
+
+00:04:41.110 --> 00:04:48.110
+Đó là vì khi bạn có thêm giá trị trong tập được công thức xem xét, trung bình sẽ không thay đổi nhiều.
+
+00:04:48.110 --> 00:04:56.110
+Vậy điều đó có nghĩa ngay cả khi chúng ta ở tháng Mười hai, chúng ta vẫn cân dữ liệu từ tháng Một giống như dữ liệu từ tháng Mười một.
+
+00:04:56.110 --> 00:05:02.110
+Điều trung bình trượt ba tháng làm là thêm trọng số cho dữ liệu gần đây.
+
+00:05:02.110 --> 00:05:12.110
+Cả trung bình trượt, xem xét mọi dữ liệu trước, và trung bình trượt ba tháng, chỉ xem dữ liệu gần đây, đều có công dụng trong phân tích kinh doanh.
+
+00:05:13.110 --> 00:05:15.110
+Tất cả phụ thuộc vào điều bạn muốn học.
+
+00:05:15.110 --> 00:05:20.110
+Nhưng trong mọi trường hợp, bạn nên làm cả hai để bạn có thể có hai cách nhìn khác nhau về dữ liệu.
+

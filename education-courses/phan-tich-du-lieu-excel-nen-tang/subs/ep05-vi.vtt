@@ -1,0 +1,230 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.110
+Trong bài trước, tôi đã chỉ bạn cách đo tính trung tâm của dữ liệu,
+
+00:00:05.110 --> 00:00:08.110
+tức là dữ liệu của bạn trông như thế nào về phía giữa.
+
+00:00:08.110 --> 00:00:12.110
+Tôi đã chỉ bạn cách tìm trung bình các giá trị,
+
+00:00:12.110 --> 00:00:17.110
+giá trị phổ biến nhất, và cũng giá trị sẽ xuất hiện ở giữa danh sách
+
+00:00:17.110 --> 00:00:22.110
+nếu tất cả giá trị dữ liệu được sắp xếp theo thứ tự tăng dần hoặc giảm dần.
+
+00:00:22.110 --> 00:00:27.110
+Trong bài này, tôi sẽ chỉ bạn cách bổ sung phân tích đó
+
+00:00:27.110 --> 00:00:30.110
+bằng cách xác định độ phân tán của dữ liệu.
+
+00:00:30.110 --> 00:00:33.110
+Nói cách khác, giá trị nhỏ nhất và lớn nhất là gì,
+
+00:00:33.110 --> 00:00:36.110
+và độ phân tán giữa chúng trông như thế nào.
+
+00:00:36.110 --> 00:00:40.110
+Vậy tôi đang tìm giá trị nhỏ nhất, giá trị lớn nhất,
+
+00:00:40.110 --> 00:00:43.110
+và cái tôi sẽ gọi là tứ phân vị.
+
+00:00:43.110 --> 00:00:46.110
+Tôi sẽ giải thích khi đi tiếp.
+
+00:00:46.110 --> 00:00:49.110
+Giá trị nhỏ nhất tự giải thích.
+
+00:00:49.110 --> 00:00:53.110
+Nó là giá trị nhỏ nhất trong tập dữ liệu của bạn.
+
+00:00:53.110 --> 00:01:00.110
+Tôi có dữ liệu ở đây trong cột A chạy từ A2 xuống A40,
+
+00:01:00.110 --> 00:01:02.110
+khi tôi di chuyển xuống bằng bánh xe cuộn.
+
+00:01:02.110 --> 00:01:06.110
+Vậy tôi sẽ di chuyển lên và ô D2.
+
+00:01:06.110 --> 00:01:11.110
+Tôi sẽ gõ công thức trả về giá trị nhỏ nhất của tập đó.
+
+00:01:11.110 --> 00:01:16.110
+Vậy tôi sẽ gõ dấu bằng, và hàm tôi muốn, đủ thích hợp,
+
+00:01:16.110 --> 00:01:19.110
+tên MIN, M-I-N.
+
+00:01:19.110 --> 00:01:26.110
+Sau đó tôi sẽ gõ dấu ngoặc trái, và rồi A2 hai chấm A40.
+
+00:01:26.110 --> 00:01:30.110
+Tôi sẽ đóng ngoặc và nhấn Enter,
+
+00:01:30.110 --> 00:01:33.110
+và bạn có thể thấy giá trị thấp nhất trong danh sách là 18,
+
+00:01:33.110 --> 00:01:37.110
+và nó ở đây trong ô A7.
+
+00:01:37.110 --> 00:01:42.110
+Tìm giá trị lớn nhất rất tương tự.
+
+00:01:42.110 --> 00:01:52.110
+Trong ô D4 tôi sẽ gõ dấu bằng, MAX, dấu ngoặc trái A2 hai chấm A40.
+
+00:01:52.110 --> 00:01:55.110
+Vậy đó là cùng phạm vi tôi đã xem trước đó.
+
+00:01:55.110 --> 00:02:00.110
+Và rồi sau khi tôi gõ dấu ngoặc phải để đóng công thức,
+
+00:02:00.110 --> 00:02:04.110
+nhấn Enter, và chúng ta có thể thấy giá trị lớn nhất là 975,
+
+00:02:04.110 --> 00:02:08.110
+và một ví dụ của nó xuất hiện ở đây trong ô A10.
+
+00:02:08.110 --> 00:02:13.900
+Vậy đó là giá trị lớn nhất và nhỏ nhất.
+
+00:02:13.900 --> 00:02:19.900
+Giả sử tôi muốn xem xét dữ liệu trông như thế nào trong chuỗi.
+
+00:02:19.900 --> 00:02:25.900
+Ví dụ, tôi có thể muốn tìm giá trị là ngưỡng 25%.
+
+00:02:25.900 --> 00:02:31.900
+Nói cách khác, 25% giá trị trong tập dữ liệu ở dưới giá trị
+
+00:02:31.900 --> 00:02:36.900
+được hiển thị trong ô, và điều tương tự cho 50% giá trị
+
+00:02:36.900 --> 00:02:39.900
+và 75% giá trị.
+
+00:02:39.900 --> 00:02:42.900
+Các thước đo này được gọi là tứ phân vị,
+
+00:02:42.900 --> 00:02:45.900
+và trái ngược với trung bình nghiêm ngặt,
+
+00:02:45.900 --> 00:02:51.900
+điều chúng làm là xác định số lượng giá trị trong danh sách xuất hiện dưới một mức nhất định.
+
+00:02:51.900 --> 00:02:54.900
+Vậy tôi sẽ nhấp vào ô D6.
+
+00:02:54.900 --> 00:02:58.900
+Giả sử tôi muốn tìm giá trị tứ phân vị thứ nhất,
+
+00:02:58.900 --> 00:03:05.900
+nghĩa là 25% giá trị trong danh sách sẽ ở dưới giá trị được công thức này trả về.
+
+00:03:05.900 --> 00:03:08.900
+Vậy trong ô D6, tôi sẽ gõ dấu bằng,
+
+00:03:08.900 --> 00:03:11.900
+và rồi hàm là QUARTILE,
+
+00:03:11.900 --> 00:03:13.900
+và trong ngoặc,
+
+00:03:13.900 --> 00:03:17.900
+dữ liệu của tôi, như trước,
+
+00:03:17.900 --> 00:03:21.900
+ở trong ô A2, hai chấm A40,
+
+00:03:21.900 --> 00:03:25.900
+không phải 140, chỉ 40,
+
+00:03:25.900 --> 00:03:27.900
+rồi dấu phẩy,
+
+00:03:27.900 --> 00:03:31.900
+và giờ tôi có thể gõ số tứ phân vị tôi muốn.
+
+00:03:32.900 --> 00:03:34.900
+Nó có thể là 0, là giá trị nhỏ nhất,
+
+00:03:34.900 --> 00:03:36.900
+1 cho tứ phân vị thứ nhất,
+
+00:03:36.900 --> 00:03:40.180
+2 cho giá trị trung vị,
+
+00:03:40.180 --> 00:03:43.180
+3 cho phân vị thứ 75,
+
+00:03:43.180 --> 00:03:45.180
+và 4 cho giá trị lớn nhất.
+
+00:03:45.180 --> 00:03:48.180
+Vì tôi đã có giá trị nhỏ nhất và lớn nhất,
+
+00:03:48.180 --> 00:03:52.180
+tôi chỉ cần tìm giá trị cho tứ phân vị 1, 2 và 3.
+
+00:03:52.180 --> 00:03:56.180
+Vậy tôi sẽ gõ 1 cho tứ phân vị thứ nhất,
+
+00:03:56.180 --> 00:03:59.180
+dấu ngoặc phải, và Enter,
+
+00:03:59.180 --> 00:04:02.180
+và tôi thấy giá trị đó là 291,
+
+00:04:02.180 --> 00:04:06.180
+rồi trong ô D8, tôi sẽ làm điều tương tự cho tứ phân vị 2,
+
+00:04:06.180 --> 00:04:10.180
+QUARTILE A2 hai chấm A40,
+
+00:04:10.180 --> 00:04:14.180
+dấu phẩy 2, và đây là giá trị trung vị,
+
+00:04:14.180 --> 00:04:17.180
+và Enter,
+
+00:04:17.180 --> 00:04:19.180
+và rồi trong ô D10,
+
+00:04:19.180 --> 00:04:25.180
+dấu bằng QUARTILE A2 hai chấm A40,
+
+00:04:25.180 --> 00:04:27.180
+dấu phẩy 3,
+
+00:04:27.180 --> 00:04:30.180
+cho tứ phân vị thứ ba và nhấn Enter.
+
+00:04:30.180 --> 00:04:35.560
+Vậy bạn có thể thấy tôi có giá trị nhỏ nhất là 18,
+
+00:04:35.560 --> 00:04:38.560
+và giá trị lớn nhất là 975,
+
+00:04:38.560 --> 00:04:43.560
+25% giá trị sẽ ở mức hoặc dưới 291,
+
+00:04:43.560 --> 00:04:47.560
+50% giá trị sẽ ở mức hoặc dưới 467,
+
+00:04:47.560 --> 00:04:52.560
+và 75% giá trị sẽ ở mức hoặc dưới 716,
+
+00:04:52.560 --> 00:04:55.560
+và ba thước đo cuối đó
+
+00:04:55.560 --> 00:04:57.560
+tương ứng với tứ phân vị 1,
+
+00:04:57.560 --> 00:05:00.560
+tứ phân vị 2, và tứ phân vị 3.
+

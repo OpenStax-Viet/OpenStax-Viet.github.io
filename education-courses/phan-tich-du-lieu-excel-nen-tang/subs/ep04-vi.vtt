@@ -1,0 +1,233 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:03.110
+Bất cứ khi nào bạn bắt đầu xem xét một tập dữ liệu mới,
+
+00:00:03.110 --> 00:00:09.110
+điều đầu tiên bạn nên làm là khám phá một số sự thật cơ bản về dữ liệu đó.
+
+00:00:09.110 --> 00:00:14.110
+Một số sự thật đó có thể bao gồm giá trị trung bình,
+
+00:00:14.110 --> 00:00:18.110
+trung vị, là giá trị sẽ xuất hiện ở giữa danh sách
+
+00:00:18.110 --> 00:00:20.110
+nếu nó được sắp xếp lại theo thứ tự,
+
+00:00:20.110 --> 00:00:24.110
+và cuối cùng là mốt, là giá trị phổ biến nhất.
+
+00:00:24.110 --> 00:00:29.110
+Trong bài này, tôi sẽ chỉ bạn cách làm cả ba điều đó trong Excel.
+
+00:00:29.110 --> 00:00:33.110
+Danh sách dữ liệu của tôi ở đây trong các ô A2 đến A12,
+
+00:00:33.110 --> 00:00:38.110
+và nó là danh sách số ngày các lô hàng ở trong quá trình vận chuyển.
+
+00:00:38.110 --> 00:00:43.110
+Chúng có thể đến từ một nhà máy nước ngoài, ví dụ.
+
+00:00:43.110 --> 00:00:50.110
+Để tìm giá trị trung bình của các số ngày vận chuyển từ A2 đến A12,
+
+00:00:50.110 --> 00:00:53.110
+tôi cần dùng hàm AVERAGE.
+
+00:00:53.110 --> 00:00:59.110
+Vậy trong ô D2, tôi sẽ gõ dấu bằng rồi average,
+
+00:00:59.110 --> 00:01:05.110
+và rồi sau dấu ngoặc trái, tôi sẽ chọn A2 đến A12,
+
+00:01:05.110 --> 00:01:10.110
+và các ô của tôi xuất hiện trong công thức, gõ dấu ngoặc phải để đóng,
+
+00:01:10.110 --> 00:01:13.110
+và nhấn Enter.
+
+00:01:13.110 --> 00:01:20.110
+Làm vậy cho thấy trung bình các giá trị trong ô A2 đến A12 là khoảng 30,2.
+
+00:01:20.110 --> 00:01:26.110
+Vậy làm tròn xuống một chút, các lô hàng ở khoảng 30 ngày trong quá trình vận chuyển.
+
+00:01:26.110 --> 00:01:29.110
+Giờ giả sử tôi muốn tìm giá trị trung vị,
+
+00:01:29.110 --> 00:01:34.110
+và một lần nữa, đó là giá trị sẽ xuất hiện ở giữa danh sách này
+
+00:01:34.110 --> 00:01:37.110
+nếu tôi sắp xếp nó theo thứ tự.
+
+00:01:37.110 --> 00:01:42.110
+Vậy tôi sẽ vào ô D4 và gõ dấu bằng,
+
+00:01:42.110 --> 00:01:47.110
+và rồi tôi sẽ dùng hàm MEDIAN, vậy MEDIAN,
+
+00:01:47.110 --> 00:01:52.110
+và một lần nữa chúng ta đang xử lý các giá trị trong ô A2 đến A12,
+
+00:01:53.490 --> 00:01:58.490
+gõ dấu ngoặc phải để đóng công thức, và nhấn Enter.
+
+00:01:58.490 --> 00:02:03.490
+Và bạn có thể thấy giá trị trung vị là 29.
+
+00:02:03.490 --> 00:02:07.490
+Vậy nếu tôi sắp xếp các giá trị này theo thứ tự tăng dần hoặc giảm dần,
+
+00:02:07.490 --> 00:02:12.490
+số 29 sẽ xuất hiện ở giữa danh sách.
+
+00:02:12.490 --> 00:02:16.490
+Giờ tôi biết danh sách này chứa số lượng giá trị lẻ,
+
+00:02:16.490 --> 00:02:21.490
+vậy điều đó có nghĩa sẽ chỉ có một giá trị duy nhất ở giữa.
+
+00:02:21.490 --> 00:02:26.490
+Nếu bạn có số lượng giá trị chẵn, thì một số sẽ ở trên trung tâm
+
+00:02:26.490 --> 00:02:29.490
+và một số khác sẽ ở dưới.
+
+00:02:29.490 --> 00:02:34.490
+Nếu các số đó giống nhau, thì hàm MEDIAN trả về giá trị đó.
+
+00:02:34.490 --> 00:02:37.490
+Nếu chúng khác nhau, giả sử 29 và 30,
+
+00:02:37.490 --> 00:02:41.490
+thì hàm MEDIAN trả về trung bình của các giá trị đó.
+
+00:02:41.490 --> 00:02:46.490
+Vậy với 29 và 30, trung bình sẽ là 29,5.
+
+00:02:46.490 --> 00:02:53.490
+Thước đo cuối cùng về tính trung tâm dữ liệu tôi sẽ mô tả trong bài này là mốt.
+
+00:02:53.490 --> 00:02:57.490
+Mốt đề cập đến giá trị phổ biến nhất xuất hiện trong một tập dữ liệu.
+
+00:02:57.490 --> 00:03:04.490
+Đến Excel 2007, bạn có thể dùng hàm MODE để khám phá giá trị đó.
+
+00:03:04.490 --> 00:03:08.490
+Vậy để minh họa, tôi sẽ nhấp vào ô D6, gõ dấu bằng,
+
+00:03:08.490 --> 00:03:15.490
+rồi mode và dấu ngoặc trái, chọn ô A2 đến A12,
+
+00:03:15.490 --> 00:03:18.490
+gõ dấu ngoặc phải và nhấn Enter.
+
+00:03:18.490 --> 00:03:24.490
+Và bạn có thể thấy mốt hay giá trị phổ biến nhất là 28, theo công thức.
+
+00:03:24.490 --> 00:03:29.490
+Nhưng hãy xem dữ liệu và xem liệu điều đó thực sự đúng.
+
+00:03:29.490 --> 00:03:34.490
+Vậy tôi đếm giá trị 28, 1, 2, 3 lần,
+
+00:03:34.490 --> 00:03:39.490
+nhưng tôi cũng nhận thấy khi quét dữ liệu, điều bạn luôn nên làm,
+
+00:03:39.490 --> 00:03:44.490
+rằng giá trị 29 cũng xuất hiện ba lần.
+
+00:03:44.490 --> 00:03:49.490
+Và lý do hàm MODE trả về 28 là vì nó là giá trị đầu tiên
+
+00:03:49.490 --> 00:03:51.490
+mà nó gặp trong danh sách.
+
+00:03:51.490 --> 00:04:00.930
+Vậy nếu vị trí hai giá trị này được hoán đổi, thì tôi sẽ sửa ngay, 29 và 28,
+
+00:04:00.930 --> 00:04:04.930
+bạn có thể thấy mốt giờ là 29.
+
+00:04:04.930 --> 00:04:11.930
+Và tôi sẽ nhấn Ctrl+Z hai lần để hoàn tác sửa đổi và mốt trở lại 28.
+
+00:04:11.930 --> 00:04:15.930
+Vậy giả sử tôi nghi ngờ có nhiều giá trị phổ biến nhất,
+
+00:04:15.930 --> 00:04:20.930
+nói cách khác, các giá trị hòa nhau về số lần xuất hiện nhiều nhất trong danh sách dữ liệu.
+
+00:04:20.930 --> 00:04:26.930
+Tôi có thể khám phá các giá trị đó bằng hàm mới được giới thiệu trong Excel 2010,
+
+00:04:26.930 --> 00:04:29.930
+tên MODE.MULT.
+
+00:04:29.930 --> 00:04:32.930
+Tôi sẽ chọn ô D7 đến D8.
+
+00:04:32.930 --> 00:04:40.720
+Điều đó sẽ cho phép tôi tìm hai giá trị phổ biến nhất trong danh sách dữ liệu.
+
+00:04:40.720 --> 00:04:46.720
+Với các ô đó được chọn, tôi sẽ gõ dấu bằng MODE.MULT
+
+00:04:46.720 --> 00:04:54.720
+và chọn ô A2 đến A12, và gõ dấu ngoặc phải.
+
+00:04:54.720 --> 00:04:58.720
+MODE.MULT là cái gọi là hàm mảng.
+
+00:04:58.720 --> 00:05:05.720
+Nó được gọi là hàm mảng vì bạn nhập nó vào một mảng hoặc tập nhiều ô.
+
+00:05:05.720 --> 00:05:12.720
+Trong trường hợp này, tôi đang nhập công thức vào ô D7 và D8, mà tôi đã chọn trước đó.
+
+00:05:12.720 --> 00:05:19.720
+Để nhập công thức mảng, tôi giữ phím Ctrl và Shift và nhấn phím Enter.
+
+00:05:19.720 --> 00:05:21.720
+Tôi sẽ làm điều đó.
+
+00:05:21.720 --> 00:05:29.720
+Và bạn có thể thấy công thức đã trả về giá trị 28 và 29 là hai giá trị phổ biến nhất.
+
+00:05:29.720 --> 00:05:36.720
+Nếu tôi đã chọn ba ô, và tôi sẽ xóa công thức trong D7 và D8,
+
+00:05:36.720 --> 00:05:40.720
+và chọn D7 đến D9, và giờ nhập cùng công thức.
+
+00:05:40.720 --> 00:05:49.720
+Vậy dấu bằng MODE.MULT, A2 đến A12, dấu ngoặc phải.
+
+00:05:49.720 --> 00:05:53.720
+Và một lần nữa, Ctrl+Shift+Enter.
+
+00:05:53.720 --> 00:05:59.720
+Bạn sẽ thấy tôi có 28, 29, và không có sẵn.
+
+00:05:59.720 --> 00:06:04.720
+Và đó là vì 28 và 29 hòa nhau là phổ biến nhất.
+
+00:06:04.720 --> 00:06:09.720
+Và không có giá trị nào khác xuất hiện cùng số lần như hai giá trị kia,
+
+00:06:09.720 --> 00:06:13.720
+nên chúng ta nhận thông báo lỗi #N/A.
+
+00:06:13.720 --> 00:06:19.720
+Đó là ba thước đo trung tâm cơ bản bạn có thể dùng để phân tích dữ liệu trong Microsoft Excel.
+
+00:06:19.720 --> 00:06:22.720
+Nhưng các hàm này không độc quyền cho Excel.
+
+00:06:22.720 --> 00:06:27.720
+Bạn có thể tìm thấy chúng trong hầu như mọi gói phân tích dữ liệu khác có sẵn.
+

@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:07.080
+When you analyze data, it's often important to see how two sets of data vary in relation to one another.
+
+00:00:07.080 --> 00:00:13.080
+For example, if you have a store and you know that individuals drive to get to your store,
+
+00:00:13.080 --> 00:00:22.080
+you might be interested to see if the distance they've driven is in any way related to the amount of money that they spend on each trip.
+
+00:00:22.080 --> 00:00:32.080
+In this movie, I will give you an overview of how to calculate one such measure or one comparison called covariance.
+
+00:00:32.080 --> 00:00:38.080
+To calculate covariance, you use this formula, and if you're not that familiar with mathematical notation,
+
+00:00:38.080 --> 00:00:42.080
+I'll give you a brief walkthrough of what this says.
+
+00:00:42.080 --> 00:00:48.080
+For each data point, you find its deviation from the mean or average of its data set.
+
+00:00:48.080 --> 00:01:00.080
+For example, if you have a column of data that measures miles driven, then you can subtract the variation from the average for each individual entry in that list.
+
+00:01:00.080 --> 00:01:04.080
+And that's what the parentheses x minus x bar stands for.
+
+00:01:04.080 --> 00:01:14.080
+You find the mean, in this case it would be y bar, and subtract that from the actual value in each row of the table.
+
+00:01:14.080 --> 00:01:21.080
+Then, you multiply the deviations for each pair of data points, and find the sum of all of those values.
+
+00:01:21.080 --> 00:01:25.080
+And that's what the large Greek letter sigma means on the side.
+
+00:01:25.080 --> 00:01:36.080
+You are multiplying x minus x bar times y minus y bar for each pair of data points in your list, and then finding the sum of all of those products.
+
+00:01:36.080 --> 00:01:45.080
+And finally, you divide by the number of data pairs, and that is what the letter n means underneath the line in the fraction.
+
+00:01:45.080 --> 00:01:51.080
+And the result is in terms of the original data, in this case it might be dollars per mile driven.
+
+00:01:51.080 --> 00:01:54.080
+So how do you interpret covariance values?
+
+00:01:54.080 --> 00:01:57.080
+Well, let's take a look first at the extreme case.
+
+00:01:57.080 --> 00:02:03.080
+The first is if the covariance is zero, and that means the data sets don't vary together at all.
+
+00:02:03.080 --> 00:02:10.080
+If you have a positive covariance, that means that the data sets tend to move in the same direction.
+
+00:02:10.080 --> 00:02:21.080
+So if the amount of money spent per each trip to the store goes up based on the number of miles driven, on average, then you would see a positive covariance.
+
+00:02:21.080 --> 00:02:23.080
+Negative covariance is the opposite.
+
+00:02:23.080 --> 00:02:29.080
+It means that the data sets tend to move in opposite directions, the farther you drive the less you spend.
+
+00:02:29.080 --> 00:02:37.080
+The big question when you're performing a covariance analysis is determining whether a particular covariance value is significant.
+
+00:02:37.080 --> 00:02:49.080
+Unfortunately, that is a difficult question to answer, because you have to look at your covariance in relation to the values, in relation to the differences between the values and the mean, and so on.
+
+00:02:49.080 --> 00:02:54.080
+In general, values close to zero indicate that there's a little relationship.
+
+00:02:54.080 --> 00:03:05.080
+So if you have a covariance that is significantly smaller than the values that you see, then you can figure that the two data sets probably aren't strongly related in either direction.
+
+00:03:05.080 --> 00:03:09.080
+Large positive or negative values can be significant, though.
+
+00:03:09.080 --> 00:03:18.080
+If you see a covariance that looks a lot like some of the values in the data sets, then you figure that there might be some significance there.
+
+00:03:18.080 --> 00:03:23.080
+It helps to look at covariance in relation to the means or averages of each data set.
+
+00:03:23.080 --> 00:03:28.080
+The mean of a data set gives you the typical value or the central value for that data.
+
+00:03:28.080 --> 00:03:37.080
+And if you see a covariance that approaches the mean or average of a particular set, then you figure that there is a significant relationship.
+
+00:03:37.080 --> 00:03:45.080
+But the best way to determine if covariance is significant is to go the next step and convert covariance to correlations.
+
+00:03:45.080 --> 00:03:48.080
+I'll show you how to do that elsewhere in this course.
