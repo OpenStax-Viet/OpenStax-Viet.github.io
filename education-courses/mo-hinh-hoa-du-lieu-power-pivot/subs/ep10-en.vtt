@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.420
+Okay, now we're going to look at adding a KPI to your data model.
+
+00:00:04.420 --> 00:00:10.440
+A KPI in the data model can only be added if you've already created a calculated field.
+
+00:00:10.440 --> 00:00:15.200
+In this course, we cover calculated fields a little bit later when we go over into DAX,
+
+00:00:15.200 --> 00:00:16.860
+because that's really where they fit.
+
+00:00:16.860 --> 00:00:22.420
+But to show you how to create a KPI, I went through and created a very simple calculated
+
+00:00:22.420 --> 00:00:23.420
+field.
+
+00:00:23.420 --> 00:00:24.920
+Here it is, and here's the code.
+
+00:00:24.920 --> 00:00:30.600
+The name of the calculated field is average discount, and the code says average discount
+
+00:00:30.600 --> 00:00:35.320
+colon equals average, which is a function, the average of what?
+
+00:00:35.320 --> 00:00:38.680
+The orders details table the discount column.
+
+00:00:38.680 --> 00:00:43.800
+So we're just averaging these, and now we ended up with this average discount, which
+
+00:00:43.800 --> 00:00:44.800
+is 0.5%.
+
+00:00:44.800 --> 00:00:52.800
+So now to create a KPI, if I go to the right tab, to create a KPI, if I just select the
+
+00:00:52.880 --> 00:00:57.040
+calculated field, and right click, and then I go create KPI.
+
+00:00:57.040 --> 00:01:03.680
+Now this pops up, and here's my calculated fields, and if I used one calculated field
+
+00:01:03.680 --> 00:01:07.600
+against another calculated field, then that's what I would select, and I would just pull
+
+00:01:07.600 --> 00:01:12.960
+this down and select another calculated field, or I could select an absolute value, which
+
+00:01:12.960 --> 00:01:14.560
+we'll do right here.
+
+00:01:14.560 --> 00:01:17.520
+And we'll say this absolute value is 0.28.
+
+00:01:17.520 --> 00:01:21.920
+It doesn't matter, you see my calculated average discount is going to be 0.5.
+
+00:01:21.920 --> 00:01:23.520
+So I'm in trouble already.
+
+00:01:23.520 --> 00:01:27.720
+So down here is where the colors would change, 40% or 80%.
+
+00:01:27.720 --> 00:01:34.280
+You could change all that by simply sliding this information up and down, et cetera, right?
+
+00:01:34.280 --> 00:01:38.280
+And you can also change the little indicators, which instead of using, you know, the standard
+
+00:01:38.280 --> 00:01:43.240
+stoplights, you can do whatever you want to, and we'll say, okay, and now if you can
+
+00:01:43.240 --> 00:01:48.480
+make out this little symbol down here, it tells me that I have a KPI.
+
+00:01:48.480 --> 00:01:54.720
+As a matter of fact, if I switch over to my workbook, and now I'm in Power Pivot here,
+
+00:01:54.720 --> 00:02:01.040
+and if I get down in KPIs and I say manage KPIs, there is average discount, and if I call
+
+00:02:01.040 --> 00:02:03.920
+edit, I can change the values right here.
+
+00:02:03.920 --> 00:02:10.560
+So I can also change the value of this KPI over in the workbook for Power Pivot tab,
+
+00:02:10.560 --> 00:02:11.960
+or in the data model.
+
+00:02:11.960 --> 00:02:17.520
+The KPIs do have more value if we have a calculated field or an absolute value.
+
+00:02:17.520 --> 00:02:23.880
+KPIs are an excellent place to use linked tables, which we will cover later on, so that
+
+00:02:23.880 --> 00:02:29.760
+I can bring in values from a linked table because, say, so far that sales hasn't told
+
+00:02:29.760 --> 00:02:33.640
+me what their goals are for next year, so we'll just make some up and bring it through
+
+00:02:33.640 --> 00:02:38.680
+so we can have KPIs temporarily until we actually have the data available.
+
+00:02:38.680 --> 00:02:39.680
+Here's your KPI.

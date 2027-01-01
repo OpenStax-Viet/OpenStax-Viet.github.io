@@ -1,0 +1,358 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:05.970
+Okay, now we're going to relate data in the power pivot data model, and I have a new worksheet
+
+00:00:05.970 --> 00:00:11.050
+that I created, and I went ahead and I imported the sales shippers table, which was that flat
+
+00:00:11.050 --> 00:00:12.930
+file that we used earlier.
+
+00:00:12.930 --> 00:00:16.330
+Otherwise, I don't have the information, and I'm going to bring it in.
+
+00:00:16.330 --> 00:00:19.610
+So again, we're going to go from database, and I'm going to move fairly quickly because
+
+00:00:19.610 --> 00:00:21.730
+it's just what we did before.
+
+00:00:21.730 --> 00:00:26.930
+So enter the dot for local host, pull down my selection arrow, go with Blue Buffalo Press
+
+00:00:26.930 --> 00:00:31.410
+sample 01, next, and I'm going to select from a list of tables.
+
+00:00:31.410 --> 00:00:38.210
+And what I want to bring in is order details and orders, and we'll call finish and close.
+
+00:00:38.210 --> 00:00:43.490
+And now you see, let me reposition this so you can see, that I brought in these two tables
+
+00:00:43.490 --> 00:00:45.210
+and they are related together.
+
+00:00:45.210 --> 00:00:47.290
+That's what this link means.
+
+00:00:47.290 --> 00:00:52.090
+The order ID and order details is related to order ID in orders.
+
+00:00:52.570 --> 00:00:58.010
+Now if I click off of this so we can go, you see the little ball and an arrow.
+
+00:00:58.010 --> 00:01:04.530
+And what that means is there are many details, the little ball down here, in the order details
+
+00:01:04.530 --> 00:01:08.370
+table for every order in the orders table.
+
+00:01:08.370 --> 00:01:14.570
+Let me switch over very quickly to SQL Server Management Studio so that you understand
+
+00:01:14.570 --> 00:01:15.970
+this relationship.
+
+00:01:15.970 --> 00:01:19.010
+What I have right now is order details and orders.
+
+00:01:19.010 --> 00:01:21.210
+I don't have customer sales brought in.
+
+00:01:21.210 --> 00:01:24.530
+You see here in order details, that's an infinity sign.
+
+00:01:24.530 --> 00:01:30.850
+It means there's many of these that are related to the key to each one of these orders in sales.
+
+00:01:30.850 --> 00:01:35.530
+Actually what we do is we take the order ID which is primary key here and put it over here
+
+00:01:35.530 --> 00:01:39.090
+in orders detail so then we can tie them back together.
+
+00:01:39.090 --> 00:01:44.290
+Again in lynda.com's online library, there's other courses that will explain this primary
+
+00:01:44.290 --> 00:01:46.570
+key foreign key relationship to you.
+
+00:01:46.570 --> 00:01:52.890
+Now let's switch back over into our data model and bring in another table from database,
+
+00:01:52.890 --> 00:01:59.690
+from SQL and again we're going to bring this in from the local host, from our sample, next
+
+00:01:59.690 --> 00:02:03.450
+and we're going to bring in the customer table which we could have brought all of that in
+
+00:02:03.450 --> 00:02:06.770
+at once but I'm doing this so I can show you how to do a relationship.
+
+00:02:06.770 --> 00:02:10.210
+And now I have order details and orders and here's customers.
+
+00:02:10.210 --> 00:02:14.170
+So let's bring that over and we're going to create a relationship very quickly.
+
+00:02:14.170 --> 00:02:18.570
+Let me rearrange this so that it is easier to see.
+
+00:02:18.570 --> 00:02:20.650
+We're going to create a relationship.
+
+00:02:20.650 --> 00:02:25.250
+As you see I've got in the customers table, as I drop down I've got customer ID and I have
+
+00:02:25.250 --> 00:02:27.690
+the same thing in the orders table.
+
+00:02:27.690 --> 00:02:30.850
+So I'm going to select in the customer table, I'm going to right click and I'm going to
+
+00:02:30.850 --> 00:02:32.690
+say create relationship.
+
+00:02:32.690 --> 00:02:37.570
+Because I was selected already on the customer ID that's the column that was chosen.
+
+00:02:37.570 --> 00:02:43.050
+I pull down my selection arrow and I want to go into orders if I click on the right thing.
+
+00:02:43.050 --> 00:02:48.210
+Our pivot is smart enough to understand that this column and this column are a match but
+
+00:02:48.210 --> 00:02:50.630
+you see this information down here.
+
+00:02:50.630 --> 00:02:55.370
+What that says if you can read the hover over is that I cannot create the relationship in
+
+00:02:55.370 --> 00:02:56.810
+that direction.
+
+00:02:56.810 --> 00:03:02.450
+What I'm doing is trying to choose the one to go over to the many and it wants the relationship
+
+00:03:02.450 --> 00:03:03.970
+in the other direction.
+
+00:03:03.970 --> 00:03:09.850
+But I'm going to say create and the relationship was created for me in the correct direction.
+
+00:03:09.850 --> 00:03:12.930
+It won't create it for me in the incorrect direction.
+
+00:03:12.930 --> 00:03:14.730
+So that's very handy.
+
+00:03:14.730 --> 00:03:20.690
+So now I have customers related to orders and related also into order details.
+
+00:03:20.690 --> 00:03:22.410
+Let's create another relationship.
+
+00:03:22.410 --> 00:03:26.490
+Here's this shippers table which if you remember came off of the flat file.
+
+00:03:26.490 --> 00:03:30.410
+Here's shipper ID and over here is shipper ID.
+
+00:03:30.410 --> 00:03:35.290
+So I'm going to right click here create relationship and I'm going to create that relationship
+
+00:03:35.290 --> 00:03:38.450
+between sales shippers and the orders table.
+
+00:03:38.450 --> 00:03:41.530
+Again it picked it up but again I'm in the wrong direction.
+
+00:03:41.530 --> 00:03:44.010
+Let me show you what happens if I do it in the right direction.
+
+00:03:44.010 --> 00:03:48.690
+Create relationship orders shipper into sales shipper.
+
+00:03:48.690 --> 00:03:51.890
+Pick it up and notice no little you've made a mistake here.
+
+00:03:51.890 --> 00:03:57.330
+We'll call create and now we've got that relationship created from this table over into the other
+
+00:03:57.330 --> 00:03:58.330
+table.
+
+00:03:58.330 --> 00:04:03.170
+So that's going to allow us when we create pivot tables or pivot charts etc to come through
+
+00:04:03.170 --> 00:04:07.570
+and look at something so that we can look at an order and then get down and look at the
+
+00:04:07.570 --> 00:04:12.050
+details of that order by using these existing relationships.
+
+00:04:12.050 --> 00:04:15.890
+When you're creating a power pivot data model you must exercise caution.
+
+00:04:15.890 --> 00:04:21.610
+For example in the shippers table we have the company name of the companies that do shipping.
+
+00:04:21.610 --> 00:04:25.450
+In the customers table we have the company name of customers.
+
+00:04:25.450 --> 00:04:26.450
+We can relate them.
+
+00:04:26.450 --> 00:04:32.370
+I'm going to right click create a relationship from the customers table over to sales shipper
+
+00:04:32.370 --> 00:04:35.770
+and say create and we have the relationship created.
+
+00:04:35.770 --> 00:04:40.330
+That's dotted line which I'll explain in just a second though I've created the relationship
+
+00:04:40.330 --> 00:04:45.530
+that's a mistake because these are really different companies than these are over in
+
+00:04:45.530 --> 00:04:46.530
+here.
+
+00:04:46.530 --> 00:04:51.170
+So you need to exercise caution when you're creating these relationships.
+
+00:04:51.170 --> 00:04:57.050
+Notice also the dotted line that's because in the land of power pivot you can only have
+
+00:04:57.050 --> 00:05:02.170
+one active relationship between tables at any one time.
+
+00:05:02.170 --> 00:05:07.850
+You can create multiple relationships but only one will be marked as active.
+
+00:05:07.850 --> 00:05:13.330
+Later on when you're actually writing expressions in DAX which is the data expression language
+
+00:05:13.330 --> 00:05:16.930
+you can tell DAX I don't want to use the active relationship.
+
+00:05:16.930 --> 00:05:21.290
+I want to use one of the inactive relationships which is kind of an advanced thing to do but
+
+00:05:21.290 --> 00:05:22.570
+you can't make it happen.
+
+00:05:22.570 --> 00:05:24.410
+So we've made a goof here let's get rid of it.
+
+00:05:24.410 --> 00:05:26.170
+I'm going to right click that.
+
+00:05:26.170 --> 00:05:29.170
+I'll select it and right click it and I'm going to hit delete.
+
+00:05:29.170 --> 00:05:30.970
+You want to print it and delete it from the model.
+
+00:05:30.970 --> 00:05:32.130
+Yes I do.
+
+00:05:32.130 --> 00:05:33.330
+It's gone.
+
+00:05:33.330 --> 00:05:36.730
+And now we have a data model with the tables that are related.
+
+00:05:36.730 --> 00:05:40.530
+Three of them from databases and one from a flat file.
+
+00:05:40.530 --> 00:05:44.490
+There are some things you need to be aware of in relationships in the power pivot data
+
+00:05:44.490 --> 00:05:45.490
+model.
+
+00:05:45.490 --> 00:05:50.850
+We do not support many to many relationships which are supported in things like analysis
+
+00:05:50.850 --> 00:05:51.930
+services.
+
+00:05:51.930 --> 00:05:56.170
+That's where I would have many customers such as many doctors that have many patients
+
+00:05:56.170 --> 00:05:58.130
+and I can support them.
+
+00:05:58.130 --> 00:06:02.010
+That is I'd create one table that was called an interstitial table and I join them together
+
+00:06:02.010 --> 00:06:03.010
+like that.
+
+00:06:03.010 --> 00:06:04.010
+We don't do that.
+
+00:06:04.010 --> 00:06:07.970
+There are some workarounds for that and if you need it you can investigate those work
+
+00:06:07.970 --> 00:06:09.050
+arounds.
+
+00:06:09.050 --> 00:06:12.850
+We don't support a parent-child relationship that is it requires a flattening.
+
+00:06:12.850 --> 00:06:18.530
+A parent-child relationship is a table that has like managers and reports underneath
+
+00:06:18.530 --> 00:06:19.530
+of it.
+
+00:06:19.530 --> 00:06:23.770
+So it would go down through a hierarchy because this manager is an employee of that manager
+
+00:06:23.770 --> 00:06:24.770
+etc.
+
+00:06:24.770 --> 00:06:25.770
+Drop down.
+
+00:06:25.770 --> 00:06:28.250
+You have to flatten the hierarchy in order to make that work.
+
+00:06:28.250 --> 00:06:29.650
+Role playing is not supported.
+
+00:06:29.650 --> 00:06:37.330
+A role playing table is a table that is joined to another table many times so that say it
+
+00:06:37.330 --> 00:06:41.970
+can have a certain column that's in one relationship in the table and then we switch over and it
+
+00:06:41.970 --> 00:06:45.450
+does something else which is why we call them role playing.
+
+00:06:45.450 --> 00:06:50.250
+Quite often these are tables that are like have a certain date in them etc.
+
+00:06:50.250 --> 00:06:52.770
+And this is very important to get.
+
+00:06:52.770 --> 00:06:56.490
+We do not support multi-column primary keys.
+
+00:06:56.490 --> 00:07:02.610
+So if you bring in a table that does not have a primary key and you want to add a primary
+
+00:07:02.610 --> 00:07:06.570
+key to it you just right click and say add primary keys.
+
+00:07:06.570 --> 00:07:13.810
+But in SQL and in all relational database systems we support primary keys that have multiple
+
+00:07:13.810 --> 00:07:19.490
+columns within them but not so in this iteration of power pivot.
+
+00:07:19.490 --> 00:07:23.730
+So just be aware of those relationships and the limitations that we have.

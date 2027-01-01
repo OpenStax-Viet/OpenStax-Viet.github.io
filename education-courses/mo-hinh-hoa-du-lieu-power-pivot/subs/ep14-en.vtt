@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:04.030
+Okay, now we're going to look at the calculate function.
+
+00:00:04.030 --> 00:00:07.010
+Earlier, we went through and we looked at contexts.
+
+00:00:07.010 --> 00:00:12.410
+We looked at row context and query context and filler context and what all of those did
+
+00:00:12.410 --> 00:00:19.050
+was taken an underlying table and in some way apply a filter so that depending on where
+
+00:00:19.050 --> 00:00:23.990
+they were shown in the pivot table, the values in the cells changed.
+
+00:00:23.990 --> 00:00:30.950
+Often, you will need to take a pivot table or the underlying power pivot data model table
+
+00:00:30.950 --> 00:00:36.790
+and remove the filters or change the filters in some way so that you can have a different
+
+00:00:36.790 --> 00:00:38.430
+value shown.
+
+00:00:38.430 --> 00:00:44.810
+On the left, I have two columns, calculate, no filter, calculate with all.
+
+00:00:44.810 --> 00:00:51.510
+Let's look at the code, manage and no filter, edit, this is very simple.
+
+00:00:51.510 --> 00:00:57.230
+We used the calculate function equals calculate and then we're passing in some sales table
+
+00:00:57.230 --> 00:01:03.310
+price and you'll notice we have no filters that we're applying in here.
+
+00:01:03.310 --> 00:01:10.450
+So when I cancel, you're going to see the output is the same right there as it was over
+
+00:01:10.450 --> 00:01:13.390
+when we were going some of price.
+
+00:01:13.390 --> 00:01:20.750
+So the filters in the row are applied also to calculate because we didn't add any filters
+
+00:01:20.750 --> 00:01:23.910
+or remove any filters in calculate.
+
+00:01:23.910 --> 00:01:27.350
+So then I took the code and I got this output.
+
+00:01:27.350 --> 00:01:31.950
+You'll notice it's the same all the way down 137.
+
+00:01:31.950 --> 00:01:36.670
+137 doesn't make any sense at all if you look at the rest of the table.
+
+00:01:36.670 --> 00:01:44.630
+But if you examine the data model here and we come on across, 137 happens to be the total
+
+00:01:44.630 --> 00:01:53.550
+of everything even the total of the partners which are not part of this pivot table.
+
+00:01:53.550 --> 00:01:55.430
+We didn't use partners over in here.
+
+00:01:55.430 --> 00:01:58.190
+The only thing we used was stores.
+
+00:01:58.190 --> 00:01:59.390
+So let's look at the code.
+
+00:01:59.390 --> 00:02:07.830
+You'll see the magic of calculate, manage, calculate fields, calculate with all edit.
+
+00:02:07.830 --> 00:02:12.270
+Now, what this code says in the beginning is the exact same thing.
+
+00:02:12.270 --> 00:02:18.110
+I want you to calculate the sum of the sales table price but then we apply this filter.
+
+00:02:18.110 --> 00:02:27.190
+We apply the all filter and what all says is go to the underlying table and remove all
+
+00:02:27.190 --> 00:02:34.590
+of the filters that we have applied to the table and output that into the pivot table.
+
+00:02:34.590 --> 00:02:38.270
+So any existing filters are now gone.
+
+00:02:38.270 --> 00:02:44.030
+We could also go in and say we wanted to look at something by and we could are filtering
+
+00:02:44.030 --> 00:02:49.830
+it by data or by continent or by product type etc. and add and remove different filters.
+
+00:02:49.830 --> 00:02:52.270
+So calculate works like this.
+
+00:02:52.270 --> 00:02:59.710
+If we don't specify any filter at all in the calculate then it uses the filters that are
+
+00:02:59.710 --> 00:03:06.790
+already applied to the pivot table which is why in the no filter it had the same output
+
+00:03:06.790 --> 00:03:09.150
+as we had over here in sum of price.
+
+00:03:09.150 --> 00:03:18.150
+But if we apply a filter to calculate then that filter overrides any filter or could
+
+00:03:18.150 --> 00:03:25.230
+add to or remove any filter that was already applied to the underlying table.
+
+00:03:25.230 --> 00:03:29.470
+Calculate is normally used to remove or to apply filters.
+
+00:03:29.470 --> 00:03:31.950
+So think of it like a summarization.
+
+00:03:31.950 --> 00:03:36.110
+You create the pivot table and you have specific data you want to look at.
+
+00:03:36.110 --> 00:03:39.030
+You want to look at it by continent by product etc.
+
+00:03:39.030 --> 00:03:41.870
+So you have many filters that you have applied.
+
+00:03:41.870 --> 00:03:46.110
+But you also want to go through and remove out some of those filters so that you can have
+
+00:03:46.110 --> 00:03:53.350
+a summarization and say grand total sales were so forth and so on without applying any filters
+
+00:03:53.350 --> 00:03:58.390
+or with applying some other filters such as we're going to bring in a filter we don't
+
+00:03:58.390 --> 00:04:03.870
+use in the existing pivot table say we're going to come in and we're going to look at sales
+
+00:04:03.870 --> 00:04:09.070
+by continent and that's not applied to the direct pivot table but we want it applied in
+
+00:04:09.070 --> 00:04:12.590
+this one cell so that the end user can evaluate that.

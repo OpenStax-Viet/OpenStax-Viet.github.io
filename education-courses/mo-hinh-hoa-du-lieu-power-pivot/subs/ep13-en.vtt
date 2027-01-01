@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:05.240
+Okay, we're now going to examine evaluation context.
+
+00:00:05.240 --> 00:00:08.180
+And the first thing we're going to look at is row context.
+
+00:00:08.180 --> 00:00:12.700
+If you look on the left, I just highlighted a row and as you come across in the different
+
+00:00:12.700 --> 00:00:15.340
+columns you have different values.
+
+00:00:15.340 --> 00:00:20.700
+And what we're trying to explain here is how those values are arrived at in the pivot
+
+00:00:20.700 --> 00:00:25.860
+table as driven by the underlying data model which I show you over on the right.
+
+00:00:25.860 --> 00:00:30.660
+So real quick, let's look at the right the data model and you see city Dallas and if you
+
+00:00:30.660 --> 00:00:33.060
+come across you see quantity one and one.
+
+00:00:33.060 --> 00:00:39.100
+And if you add them up and then pop back over to the pivot table, it says sum of quantity
+
+00:00:39.100 --> 00:00:40.580
+equals two.
+
+00:00:40.580 --> 00:00:48.260
+Then if you drop down the row context changes, now the rows context is Dallas and it's child
+
+00:00:48.260 --> 00:00:49.260
+blue.
+
+00:00:49.260 --> 00:00:55.140
+If you switch back over to the data model, you'll see that blue has quantity one.
+
+00:00:55.140 --> 00:00:58.460
+And that is the idea of the row context.
+
+00:00:58.460 --> 00:01:04.660
+So the underlying table passes up the values to the pivot table and where these different
+
+00:01:04.660 --> 00:01:10.440
+columns are and the rows that are applied to them and here we have city and color give
+
+00:01:10.440 --> 00:01:15.420
+us the concept of row context which applies a filter to the cells.
+
+00:01:15.420 --> 00:01:20.820
+So if we come across and we look at dynamic, here we have dynamic and let's look at this
+
+00:01:20.820 --> 00:01:24.980
+value of 15 and I'm going to go in and look at the code.
+
+00:01:24.980 --> 00:01:29.180
+So I go calculated fields, manage calculated fields, dynamic, edit.
+
+00:01:29.180 --> 00:01:34.620
+What this says is sum x which is a built-in function that expects to have a table passed
+
+00:01:34.620 --> 00:01:35.620
+into it.
+
+00:01:35.620 --> 00:01:41.340
+Right there the sales table which is in our data model and that sales table now is going
+
+00:01:41.340 --> 00:01:46.420
+to take and apply the quantity column, multiply it by the price column.
+
+00:01:46.420 --> 00:01:47.940
+That will give us an output.
+
+00:01:47.940 --> 00:01:54.940
+Now it's considered dynamic because as we move down through a row context, you see the
+
+00:01:54.940 --> 00:02:00.220
+dynamic changes depending on the value of the row context.
+
+00:02:00.220 --> 00:02:05.980
+So that recalculation that quantity times price is recalculated depending on the values
+
+00:02:05.980 --> 00:02:07.420
+of the rows.
+
+00:02:07.420 --> 00:02:12.400
+We also have another way of looking at this and here we're going to apply a filter.
+
+00:02:12.400 --> 00:02:13.700
+Here's low price.
+
+00:02:13.700 --> 00:02:14.700
+Let's look at that.
+
+00:02:14.700 --> 00:02:20.620
+Now look, low price is dynamic also because it's going to change as it goes up and it goes
+
+00:02:20.620 --> 00:02:23.880
+down but the difference is that.
+
+00:02:23.880 --> 00:02:26.880
+We have a filter that we're going to apply here.
+
+00:02:26.880 --> 00:02:33.340
+So if you would think of it this way, that dynamic expression we just brought in is now
+
+00:02:33.340 --> 00:02:38.400
+filtered and we want to see those that have a price of less than eight.
+
+00:02:38.400 --> 00:02:43.840
+So we filter the dynamic expression and that gives us this low price of six and the high
+
+00:02:43.840 --> 00:02:44.840
+price of 15.
+
+00:02:44.840 --> 00:02:49.960
+As a matter of fact, that code in high price of 15 is the exact code we just looked at
+
+00:02:49.960 --> 00:02:54.360
+but I flipped the operator from less than to greater than.
+
+00:02:54.360 --> 00:02:56.880
+So that's the row context.
+
+00:02:56.880 --> 00:02:59.320
+Dynamic does not have a filter applied into it.
+
+00:02:59.320 --> 00:03:05.200
+Low price and high price is also dynamic but it has a filter in the code.
+
+00:03:05.200 --> 00:03:09.840
+Now the very easy to understand query context is right here.
+
+00:03:09.840 --> 00:03:14.040
+So that is the sum of the quantity.
+
+00:03:14.040 --> 00:03:19.800
+So again, we take the quantity column from over in the table and we extract that
+
+00:03:19.800 --> 00:03:22.640
+out and the sum of that quantity is nine.
+
+00:03:22.640 --> 00:03:28.880
+So we have the rows Dallas and Houston summed on up and that's known as query context.
+
+00:03:28.880 --> 00:03:31.400
+Query context is the easiest to understand.
+
+00:03:31.400 --> 00:03:35.200
+Remember the row context passes in filters.
+
+00:03:35.200 --> 00:03:39.640
+In this case, we passed in the filter to the dynamic that did not have a filter built
+
+00:03:39.640 --> 00:03:40.640
+in the code.
+
+00:03:40.640 --> 00:03:46.600
+We also passed in the same row context to low price and high price that had a filter built
+
+00:03:46.600 --> 00:03:47.600
+into the code.
+
+00:03:47.600 --> 00:03:48.920
+So that changed.
+
+00:03:48.920 --> 00:03:54.000
+That applied if you will a second filter along with the row context filter.
+
+00:03:54.000 --> 00:03:55.600
+So why is this important?
+
+00:03:55.600 --> 00:04:01.040
+As you advance in your DAX evaluations and your data models, you're going to be building
+
+00:04:01.040 --> 00:04:04.840
+not on just one table as we are here but on multiple tables.
+
+00:04:04.840 --> 00:04:12.080
+And when you understand the evaluation context and you start to expand out your DAX, you will
+
+00:04:12.080 --> 00:04:17.760
+not get confused as to why a certain value is returned.
+
+00:04:17.760 --> 00:04:22.160
+Remember once again how I've preached that I really want you to go in.
+
+00:04:22.160 --> 00:04:26.240
+So keep in mind, you want to always do building blocks.
+
+00:04:26.240 --> 00:04:32.240
+So create a simple pivot table and look at the evaluation context of that table and make
+
+00:04:32.240 --> 00:04:38.680
+sure you understand why that's returned and then advance and build beyond that one step
+
+00:04:38.680 --> 00:04:41.200
+of the time being confident in what you have.

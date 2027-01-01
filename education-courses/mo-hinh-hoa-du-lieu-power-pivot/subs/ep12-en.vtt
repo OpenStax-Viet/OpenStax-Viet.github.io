@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:06.210
+The DAX coding interfaces. When you're creating a calculated column, you're going to need to do it
+
+00:00:06.210 --> 00:00:11.210
+when you're in the data model in the view that we're in right now, just like we did in the last demonstration.
+
+00:00:11.210 --> 00:00:19.210
+But when you're creating the calculated fields, which should be the focus of your DAX formulas,
+
+00:00:19.210 --> 00:00:24.210
+then you're going to create them either here or over in the actually Excel.
+
+00:00:24.210 --> 00:00:27.210
+There's advantages and disadvantages to both.
+
+00:00:27.210 --> 00:00:34.210
+Here in actually the data model, if you see, when we click on a DAX formulas, we have this calculated field,
+
+00:00:34.210 --> 00:00:40.210
+we have the value shown down in here. So after we re-end the calculation, we have the value and that will help us
+
+00:00:40.210 --> 00:00:45.210
+and it will show it to us. We don't have that if we go over to Excel, which I'll show you just in a minute.
+
+00:00:45.210 --> 00:00:52.210
+Now, what we do have here and over in Excel is in Teletense. So if I click down here and I create a new calculated field,
+
+00:00:52.210 --> 00:00:57.210
+so I'll go to the formula bar and I'm just going to type in new name.
+
+00:00:57.210 --> 00:01:02.210
+Now the colon, which tells the DAX engine that now I'm getting ready to do something, and then my equals,
+
+00:01:02.210 --> 00:01:09.210
+and now I can enter something like a C, and I get in Teletense. So this opens all of the functions that I have,
+
+00:01:09.210 --> 00:01:13.210
+and I can just double click them and add them in, and you see in Teletense actually worked here.
+
+00:01:13.210 --> 00:01:18.210
+Now it wants me to enter an expression, and then I can go through and enter filters.
+
+00:01:18.210 --> 00:01:22.210
+If I would have done something like SUM, and you see I have the different things.
+
+00:01:22.210 --> 00:01:26.210
+So there's SUM for a SUMX, a SUM and an entire table, et cetera.
+
+00:01:26.210 --> 00:01:31.210
+So in Teletense works just fine over here. Let's dump that out because I really don't want to create that there.
+
+00:01:31.210 --> 00:01:39.210
+If I select a calculated field and I right click on it, then I can go into format, and here I can change what I want it to be as.
+
+00:01:39.210 --> 00:01:44.210
+So right now it's currency, which is correct, but I can change it to a general number or general, et cetera.
+
+00:01:44.210 --> 00:01:50.210
+We'll leave it at currency. And if it was a bullion, then I would come in there a true false, or a date, et cetera.
+
+00:01:50.210 --> 00:01:55.210
+And the number of decimals you want to show, and the symbol, the standard formatting stuff.
+
+00:01:55.210 --> 00:02:01.210
+And we'll cancel on out of that. And then the same thing down here for all of these, so I can change the formatting,
+
+00:02:01.210 --> 00:02:06.210
+and I can use my different functions that I have within DAX.
+
+00:02:06.210 --> 00:02:12.210
+All right, let's switch over to the workbook. And in the workbook up here, you see these calculated fields.
+
+00:02:12.210 --> 00:02:21.210
+Note again, there's nothing there for calculated columns. But if I click on that and I go manage calculated fields, here are my calculated fields.
+
+00:02:21.210 --> 00:02:30.210
+So if we look at one, goals by category, and I click the edit button, then up pops my little dialog box.
+
+00:02:30.210 --> 00:02:36.210
+And here it's asking for the table where I want this calculated field to appear.
+
+00:02:36.210 --> 00:02:47.210
+So we're saying this is under the linked table. And what you do there is these calculations, you want to put them under the table that they're going to be used in so that it's easier for the actual user.
+
+00:02:47.210 --> 00:02:54.210
+You really want to write in a description, and your calculated field's name should be something that's explanatory.
+
+00:02:54.210 --> 00:03:04.210
+Here's the actual code equals some link table goal. And if I call check formula, and I know this is difficult to see, this says no errors in formula.
+
+00:03:04.210 --> 00:03:08.210
+By the way, here's my formatting down in here, and we'll cancel out of that.
+
+00:03:08.210 --> 00:03:19.210
+If I look at a different one, previous year, edit, here's my calculated field named previous year, previous year lives, or that is it's positioned on the fact online sales table.
+
+00:03:19.210 --> 00:03:27.210
+And here's its actual code. And again, if I check formula, there's no errors in the formula, and it's as a currency, so this works.
+
+00:03:27.210 --> 00:03:43.210
+This is really excellent. Frankly, the way you want to do this, because these are very difficult to debug, the way you want to do this is build little bitty formulas and then add them together so that I could use previous year calculated field into another calculated field.
+
+00:03:43.210 --> 00:03:50.210
+When you're creating DAX formulas, you want to try to reuse your code wherever you can. Now, let me give you an example of that.
+
+00:03:50.210 --> 00:03:58.210
+Here's sales year to date, and if I click edit, there's my code. Now, I'm going to copy it just by selecting everything. I didn't select the equal sign. That's okay.
+
+00:03:58.210 --> 00:04:06.210
+Control C, and I'm going to exit out of it. Now, I'm going to call new, and this is set up for me, fact sales online, and that's fine.
+
+00:04:06.210 --> 00:04:16.210
+And I'm just going to call this demo copy. And we'll enter it down here. Note the equal sign is already there for me. If I happen to have copied the equal sign, then we can just go through and dump it.
+
+00:04:16.210 --> 00:04:25.210
+Control V, but I don't want another year to date. I want. See, I entered the back key, and now it's telling me the other things I have. Let's go quarter to date.
+
+00:04:25.210 --> 00:04:33.210
+All I have to do is select the queue. Now, I'll call check formula. No errors in formula. So now, I immediately picked up the quarter to date.
+
+00:04:33.210 --> 00:04:45.210
+That's because the parameters for this formula are the same as the parameters for year to date and month to date. But now I can have this in here, and we'll just rename this thing sales QTD.
+
+00:04:45.210 --> 00:04:55.210
+And, of course, put your descriptions in down here. And we want it as a currency. Two is fine. That looks good. And we call it okay.
+
+00:04:55.210 --> 00:05:04.210
+All right, this error is not an error in the actual code down there. This error that popped up is a little power pivot error, so I'll just say okay.
+
+00:05:04.210 --> 00:05:14.210
+It's a common error off of power pivot, so we can pretty much ignore that. But then, if you ever throw that error, just close the interface and go back over to calculated fields.
+
+00:05:14.210 --> 00:05:24.210
+Manage calculated fields. And there it is. If it's not there, then just repeat that. Sometimes you might have to shut down Excel and restart it.
+
+00:05:24.210 --> 00:05:33.210
+It's just one of the oddities of calm. So here we go. We've got that formula down there. So this is really easy and an excellent way to build out on your formulas.
+
+00:05:34.210 --> 00:05:46.210
+Microsoft has an excellent reference library that's available for DAX online. So if you just do a search, as you see here, DAX Reference Power Pivot, it will take you over into this on the Microsoft Developer Network.
+
+00:05:46.210 --> 00:05:58.210
+And they have examples and an explanation of all of the DAX references. Notice they're grouped. So if we come down there and look at like filter functions, which are very popular.
+
+00:05:58.210 --> 00:06:07.210
+And then we look at the calculate function. We can call that out. And it gives us the syntax and the parameters, the return values, and then examples.
+
+00:06:07.210 --> 00:06:15.210
+So this is really quite excellent. And you can come through and work with your different DAX functions by examining this.
+
+00:06:15.210 --> 00:06:23.210
+Alright, I have a diagram up to review and to show you the DAX functions and the way you write the code.
+
+00:06:23.210 --> 00:06:32.210
+The commission is the name of the calculated field. And then we have a colon after that. Now, of course, you know this is a calculated field because you were paying attention.
+
+00:06:32.210 --> 00:06:41.210
+And you know that if I was doing a calculated column, I would not have the name nor would I have the colon. But after the equals, everything is about the same.
+
+00:06:41.210 --> 00:06:47.210
+So now I have the equal, and then in green, that is I have a function. And the function we're using here is sum.
+
+00:06:47.210 --> 00:06:51.210
+Then I go into the open parentheses and I have the name of the table.
+
+00:06:51.210 --> 00:06:58.210
+Order details, bracket, unit price. You need to use the bracket by the way, whether or not you have any white space.
+
+00:06:58.210 --> 00:07:04.210
+If any of you are wondering whether you need to use it. And remember IntelliSense is going to help you.
+
+00:07:04.210 --> 00:07:12.210
+Then you come through and I've got the closed parentheses. And then I have an operator which is a multiplier times a value which is 0.3.
+
+00:07:12.210 --> 00:07:19.210
+So what's that going to do? You've got it. We're going to sum from the order's detail price, order details table, the unit price.
+
+00:07:19.210 --> 00:07:22.210
+And then we're going to multiply it times 0.3.
+
+00:07:22.210 --> 00:07:31.210
+Couple of things that you might consider. When you're developing calculated fields or calculated columns, try to create dependent calculated fields.
+
+00:07:31.210 --> 00:07:41.210
+That is, develop your code in steps using previous steps in the next step rather than long, sophisticated and difficult to debug formulas.
+
+00:07:41.210 --> 00:07:54.210
+When using a calculated column, you can set recalculation to manual. However, if the data changes, the results will be incorrect until you update which is another reason to use calculated fields.
+
+00:07:54.210 --> 00:08:06.210
+Power Pivot will not prevent you from the leading relationships that are necessary between tables for a formula to work, nor will it warn you that you are breaking a certain DAX calculation.
+
+00:08:06.210 --> 00:08:17.210
+At least in this iteration, it won't. You need to carefully document your DAX to prevent this. Hopefully, future iterations of the product will provide you with warnings to assist your development.
+
+00:08:17.210 --> 00:08:29.210
+Power Pivot will help you, however, with a circular dependency in a formula and throw an error. And when it throws an error, it will show up in either if we were using the interface in Excel.
+
+00:08:29.210 --> 00:08:37.210
+It will say just there's a mistake in the interface, or I'm sorry, in the code, or if we're doing it over in the data model, it gets this little error with a pop-up.
+
+00:08:38.210 --> 00:08:48.210
+Okay, let me show you what I mean by the error checking. If we take our friend quarter to date that we created, and I'm just going to move in here and I'm going to delete out the comma.
+
+00:08:48.210 --> 00:08:57.210
+Now I'm going to call check formula, and if we read the error message, the function used in this expression is not a valid function nor the name of a measure.
+
+00:08:57.210 --> 00:09:07.210
+Okay, maybe not the most helpful error message you ever had. There certainly is no pointer in to give you a hint, like perhaps you're used to in some other interfaces within Microsoft.
+
+00:09:07.210 --> 00:09:17.210
+But it will tell you there's an error. Again, this should give you a hint that you need to go through and create small little calculations and then build on them.
+
+00:09:17.210 --> 00:09:23.210
+You just would build on them by using the name of the calculated field into another calculated field.
+
+00:09:23.210 --> 00:09:30.210
+This same error message would show up if we were changing the error or changing the code down in PowerPivot.
+
+00:09:30.210 --> 00:09:39.210
+Okay, I switched on over to the data model, and I have highlighted our code, SalesQDD, and see the very helpful 210 million, whatever it is.
+
+00:09:39.210 --> 00:09:45.210
+So this is one of the advantages of doing your code here, though. I personally prefer to do it in the other interface.
+
+00:09:45.210 --> 00:09:51.210
+So if I come in here and move that on out and come off of the row, there we go.
+
+00:09:51.210 --> 00:09:56.210
+Now I have that error, and if I look at this, you see I have the same error pop-up.
+
+00:09:56.210 --> 00:10:03.210
+So it's telling me I've got my error in here, and again, if I come back over to it and fix it, I click in the right place.
+
+00:10:03.210 --> 00:10:10.210
+And when I fix the error by reinserting the comma up here and then recalculating, then it goes away.
+
+00:10:10.210 --> 00:10:20.210
+So you see you can detect the errors in either this interface or again, when we are over in Excel, we can do the same thing in this interface.
+
+00:10:20.210 --> 00:10:27.210
+It just seems to me to be easier in this interface because when I call check formula, I get the pop-up. That's personal preference.

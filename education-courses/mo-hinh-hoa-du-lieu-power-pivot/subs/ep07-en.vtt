@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:03.950
+All right, now we're going to take a look at the concept of date tables, and we'll bring
+
+00:00:03.950 --> 00:00:06.630
+a date table into the Power Pivot data model.
+
+00:00:06.630 --> 00:00:12.430
+The reason you want a date table is later on when you're creating DAX expressions and
+
+00:00:12.430 --> 00:00:17.710
+you want to use time intelligence functions, such as same period last year, same period
+
+00:00:17.710 --> 00:00:21.990
+last month, et cetera, et cetera, there's over, there's actually dozens of those different
+
+00:00:21.990 --> 00:00:22.990
+functions.
+
+00:00:22.990 --> 00:00:29.030
+You need to use a date table so that Power Pivot has the ability to extract out the time
+
+00:00:29.030 --> 00:00:33.990
+of whatever it is you're working with, current year, switch over to the date table, jump
+
+00:00:33.990 --> 00:00:39.470
+back a year, and then come back over and know now what it's supposed to be looking for in
+
+00:00:39.470 --> 00:00:42.830
+your fact table, or that is in the table that you're analyzing.
+
+00:00:42.830 --> 00:00:47.590
+So we're going to go ahead and bring in a table that has some information, let me show
+
+00:00:47.590 --> 00:00:51.390
+it to you in SQL Server Management Studio.
+
+00:00:51.390 --> 00:00:55.470
+And what we have here is the sales schema, the orders table, and as you see it's got
+
+00:00:55.470 --> 00:01:00.710
+three date tables, or three date columns within it, order date, required date, and ship
+
+00:01:00.710 --> 00:01:01.710
+date.
+
+00:01:01.710 --> 00:01:06.230
+So we'll go ahead and bring that information into our model, exactly like we did before,
+
+00:01:06.230 --> 00:01:11.750
+from SQL, and because it's exactly, I'm going to move very quickly, from Blue Buffalo Press
+
+00:01:11.750 --> 00:01:17.310
+sample underscore 01, call next, call next, we're going to bring in the orders table,
+
+00:01:17.310 --> 00:01:22.230
+and we'll call finish, call close, let's look at that in data view, and here we are,
+
+00:01:22.230 --> 00:01:25.470
+we have the different dates, order date, required date, et cetera.
+
+00:01:25.470 --> 00:01:28.870
+By the way, we could select this up in here and do a sort.
+
+00:01:28.870 --> 00:01:33.390
+So you see now we have data all the way back to 53, and who cares?
+
+00:01:33.390 --> 00:01:38.110
+Or newest to oldest, and this data is current up to 2007.
+
+00:01:38.110 --> 00:01:42.710
+So you see it is kind of a data, but it still will suffice for our purposes.
+
+00:01:42.710 --> 00:01:47.670
+I'll go back over to diary and view, and now I'm going to bring in a date table.
+
+00:01:47.670 --> 00:01:54.190
+I have over in management studio a different database, let me shrink this up so you can
+
+00:01:54.190 --> 00:01:58.390
+see it, Blue Buffalo Press sample underscore 02.
+
+00:01:58.390 --> 00:02:03.190
+And within the tables there, I have these tables, DBO is the schema, DIMM, they're all
+
+00:02:03.190 --> 00:02:07.390
+named DIMM except for this fact down here, I've got a date table named DIMM date.
+
+00:02:07.390 --> 00:02:14.270
+By the way, DIMM stands for dimension, fax stands for just that fax of like a sale.
+
+00:02:14.270 --> 00:02:18.710
+And so we would take this fax and we decorate them with dimensions, meaning, so we have a
+
+00:02:18.710 --> 00:02:23.910
+sale and we can see by a product, by a product category, by the geography, et cetera.
+
+00:02:23.910 --> 00:02:27.830
+And if we look at this date table, you'll see that we have a date key and we have a lot
+
+00:02:27.830 --> 00:02:31.590
+of descriptive information, we're really interested in this date key.
+
+00:02:31.590 --> 00:02:37.990
+So let's bring that table, the DIMM date table from this database into our data model.
+
+00:02:37.990 --> 00:02:43.270
+Once again, you're also seeing here that you can bring in information from other sources
+
+00:02:43.270 --> 00:02:45.070
+than just one.
+
+00:02:45.070 --> 00:02:49.910
+So we'll bring in this time our date table, this is off of Blue Buffalo Press sample underscore
+
+00:02:49.910 --> 00:02:57.190
+02 and we'll go next, next and I'll say DIMM date, friendly name, probably should change
+
+00:02:57.190 --> 00:02:58.190
+that just a date.
+
+00:02:58.190 --> 00:03:02.150
+It's friendly to me because I know what I'm doing, but the date table will make more sense
+
+00:03:02.150 --> 00:03:06.310
+with the people that are actually using this in a pivot table.
+
+00:03:06.310 --> 00:03:09.110
+So we'll call finish and now we'll call close.
+
+00:03:09.110 --> 00:03:14.270
+Then we have these tables being compressed, we have this table now brought in and again
+
+00:03:14.270 --> 00:03:19.770
+if we switch over to data view, see the different, here's my date table and here's the information.
+
+00:03:19.770 --> 00:03:23.070
+So let's go back over into diagram view.
+
+00:03:23.070 --> 00:03:29.910
+Now if I select date key, notice up here formatting, date key is of type date, which is what we
+
+00:03:29.910 --> 00:03:30.910
+want.
+
+00:03:30.910 --> 00:03:36.590
+You need, when you're relating a date table over into another table, you need the relationship
+
+00:03:36.590 --> 00:03:39.830
+to be of the proper data type.
+
+00:03:39.830 --> 00:03:44.350
+So date key is a date and order date is also a date.
+
+00:03:44.350 --> 00:03:47.030
+If it was a text or something like that, it just wouldn't work.
+
+00:03:47.030 --> 00:03:51.750
+So now I'm going to spread these apart a little just so I can dazzle you with something else.
+
+00:03:51.750 --> 00:03:57.030
+I'll take date key, drag it on over and drop it on order date and the relationship was
+
+00:03:57.030 --> 00:03:58.030
+creative for me.
+
+00:03:58.030 --> 00:04:02.550
+So you see you can use drag and drop to create these relationships also.
+
+00:04:02.550 --> 00:04:09.030
+Okay, if you don't have a source of a date table and you can create one in Excel and
+
+00:04:09.030 --> 00:04:10.030
+we'll show you how to do that.
+
+00:04:10.030 --> 00:04:13.510
+Let's switch back over to the workbook and I'm going to add a sheet down here.
+
+00:04:13.510 --> 00:04:15.150
+I don't need to add the sheet.
+
+00:04:15.150 --> 00:04:18.350
+I just like to clean this as clean as possible.
+
+00:04:18.350 --> 00:04:21.270
+So I'll rename this date, which is fine.
+
+00:04:21.270 --> 00:04:27.670
+Now up here in A1, I'm going to go through and I'm going to put a value in A1 and I'm
+
+00:04:27.670 --> 00:04:30.070
+going to call this date key.
+
+00:04:30.070 --> 00:04:31.670
+That's going to end up as a header.
+
+00:04:31.670 --> 00:04:36.470
+Now I'm going to switch on down here to A2 and I'm going to enter a date in A2.
+
+00:04:36.470 --> 00:04:41.670
+Now the trick that you want is in your data model, whatever it is you're trying to analyze,
+
+00:04:41.670 --> 00:04:47.390
+if you look at those dates such as ship date or the order date or whatever and see the range,
+
+00:04:47.390 --> 00:04:53.070
+you want to create a table in Excel that matches the range of the dates that you have.
+
+00:04:53.070 --> 00:04:59.630
+So if you have some data in there from 2011 through 2014, then you're going to start at
+
+00:04:59.630 --> 00:05:03.310
+2011 and expand on over into 2014.
+
+00:05:03.310 --> 00:05:09.270
+But let's just go in one slash one slash two thousand twelve.
+
+00:05:09.270 --> 00:05:14.910
+Now if I grab the handle here, which is not the easiest thing you ever did and expand this
+
+00:05:14.910 --> 00:05:21.510
+on down, it's going to auto fill if you can see the little tool tip pop up and that's plenty
+
+00:05:21.510 --> 00:05:27.870
+of information and I'll expand this on out and that's all the data I have or I need.
+
+00:05:27.870 --> 00:05:32.190
+You again would come through and make sure that you pick a day for all the information
+
+00:05:32.190 --> 00:05:38.990
+that you needed over into to match up with in PowerPivot the dates that you're trying
+
+00:05:38.990 --> 00:05:39.990
+to relate.
+
+00:05:39.990 --> 00:05:41.750
+So again, let's go over into data view.
+
+00:05:41.750 --> 00:05:47.150
+So these different dates that we had off of the orders table and that you want to analyze,
+
+00:05:47.150 --> 00:05:51.830
+you're going to want to make sure that range matches when you're in Excel.
+
+00:05:51.830 --> 00:05:56.670
+So again, I'm going to select this and now I'm going to go in and I'm going to change
+
+00:05:56.670 --> 00:05:58.270
+it into a table.
+
+00:05:58.270 --> 00:06:04.190
+So I'll select the whole table and I'm going to go to the insert tab table and it's going
+
+00:06:04.190 --> 00:06:09.270
+to pick up the information I have in my table as headers and I'll say okay and you see it
+
+00:06:09.270 --> 00:06:16.430
+is converted this into a table and I'm going to change the name my date table.
+
+00:06:16.430 --> 00:06:19.630
+I really didn't need to do that but I just like it.
+
+00:06:19.630 --> 00:06:24.630
+So now we've got that and we're going to take this information and now we're going to move
+
+00:06:24.630 --> 00:06:26.270
+it over into PowerPivot.
+
+00:06:26.270 --> 00:06:30.070
+So if I select the table, I'm going to right click it and I'm going to copy it, I go over
+
+00:06:30.070 --> 00:06:36.630
+to PowerPivot, manage and let's go over into diagram view and I'll come in here and I'm
+
+00:06:36.630 --> 00:06:42.310
+going to go paste and it didn't pick up the table name which is not rare, it should but
+
+00:06:42.310 --> 00:06:46.070
+my date table and we'll say okay.
+
+00:06:46.070 --> 00:06:50.830
+Down here you'll see it's bringing this information in which takes time to copy into the data
+
+00:06:50.830 --> 00:06:51.830
+model.
+
+00:06:51.830 --> 00:06:59.710
+Anyway I am copying information into the data model so that if I go back over and make changes
+
+00:06:59.710 --> 00:07:04.990
+in Excel those changes would not be reflected into the data model.
+
+00:07:04.990 --> 00:07:08.310
+To do that I'd need a link table which we cover a little bit later on.
+
+00:07:08.310 --> 00:07:13.270
+So here's the table date key and if we want to relate that again I'll just take and drag
+
+00:07:13.270 --> 00:07:18.870
+that and drop it on down here into order date and now I've created this relationship from
+
+00:07:18.870 --> 00:07:20.470
+the date key over in here.
+
+00:07:20.470 --> 00:07:23.950
+So if you don't have a table you can bring it in that way.
+
+00:07:23.950 --> 00:07:28.390
+You have a number of potential data sources for your date tables.
+
+00:07:28.390 --> 00:07:32.390
+You can bring it in from your SQL database or from your data warehouse.
+
+00:07:32.390 --> 00:07:38.110
+I brought in the database in the demonstration or as the date table from the data warehouse.
+
+00:07:38.110 --> 00:07:40.390
+If you remember it was Dim Date.
+
+00:07:40.390 --> 00:07:45.950
+You can also build it in Excel again which we showed you to do in the demonstration there.
+
+00:07:45.950 --> 00:07:50.470
+One of the problems you may have in building in Excel is the table can take quite a while
+
+00:07:50.470 --> 00:07:54.190
+to copy and paste in or you can import from another source.
+
+00:07:54.190 --> 00:07:59.310
+The other source I have in mind is a Windows Azure marketplace.
+
+00:07:59.310 --> 00:08:03.670
+There's a data source that has a data table in that you can bring it down.
+
+00:08:03.670 --> 00:08:06.910
+It's currently free but that could change at any time.
+
+00:08:06.910 --> 00:08:09.470
+So those are your potential sources for your date tables.
+
+00:08:09.470 --> 00:08:11.670
+A couple of words of guidance.
+
+00:08:11.670 --> 00:08:18.630
+You shouldn't use the date column from an existing table because you may have gaps in the dates.
+
+00:08:18.630 --> 00:08:24.630
+So when I'm saying an existing table I don't mean the date tables that we import from analysis
+
+00:08:24.630 --> 00:08:28.990
+services or from the data warehouse or SQL etc.
+
+00:08:28.990 --> 00:08:34.790
+You want to make sure you relate the date table to the analyzed fact table and relationships
+
+00:08:34.790 --> 00:08:37.430
+need to be on date time columns.
+
+00:08:37.430 --> 00:08:43.070
+You also need to make sure you go in and select the date table and mark it as a date table
+
+00:08:43.070 --> 00:08:46.470
+as we did earlier in one of the demonstrations.

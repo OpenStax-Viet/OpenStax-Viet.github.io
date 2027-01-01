@@ -1,0 +1,365 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:03.950
+Được rồi, giờ chúng ta xem khái niệm bảng ngày, chúng ta đưa
+
+00:00:03.950 --> 00:00:06.630
+bảng ngày mô hình dữ liệu Power Pivot.
+
+00:00:06.630 --> 00:00:12.430
+Lý do muốn bảng ngày sau này khi tạo biểu thức DAX
+
+00:00:12.430 --> 00:00:17.710
+muốn dùng hàm trí tuệ thời gian, như cùng kỳ năm ngoái, cùng kỳ
+
+00:00:17.710 --> 00:00:21.990
+tháng trước, v.v., v.v., có hơn, thực ra hàng chục khác nhau đó
+
+00:00:21.990 --> 00:00:22.990
+hàm.
+
+00:00:22.990 --> 00:00:29.030
+Bạn cần dùng bảng ngày Power Pivot khả năng trích xuất thời gian
+
+00:00:29.030 --> 00:00:33.990
+bất cứ điều làm việc, năm hiện tại, chuyển bảng ngày, nhảy
+
+00:00:33.990 --> 00:00:39.470
+lại năm, rồi quay lại biết giờ điều nên tìm
+
+00:00:39.470 --> 00:00:42.830
+bảng sự kiện, tức bảng phân tích.
+
+00:00:42.830 --> 00:00:47.590
+Chúng ta đưa bảng thông tin, để tôi chỉ
+
+00:00:47.590 --> 00:00:51.390
+nó SQL Server Management Studio.
+
+00:00:51.390 --> 00:00:55.470
+Điều chúng ta ở đây lược đồ doanh số, bảng đơn hàng, như thấy nó
+
+00:00:55.470 --> 00:01:00.710
+ba bảng ngày, hoặc ba cột ngày nó, ngày đơn hàng, ngày yêu cầu, và ngày vận chuyển
+
+00:01:00.710 --> 00:01:01.710
+ngày.
+
+00:01:01.710 --> 00:01:06.230
+Chúng ta đưa thông tin đó mô hình, đúng như làm trước,
+
+00:01:06.230 --> 00:01:11.750
+SQL, vì đúng, tôi di chuyển rất nhanh, Blue Buffalo Press
+
+00:01:11.750 --> 00:01:17.310
+mẫu gạch dưới 01, gọi tiếp theo, gọi tiếp theo, chúng ta đưa bảng đơn hàng,
+
+00:01:17.310 --> 00:01:22.230
+chúng ta gọi hoàn thành, gọi đóng, hãy xem điều đó chế độ xem dữ liệu, đây chúng ta,
+
+00:01:22.230 --> 00:01:25.470
+chúng ta ngày khác nhau, ngày đơn hàng, ngày yêu cầu, v.v.
+
+00:01:25.470 --> 00:01:28.870
+Nhân tiện, chúng ta chọn cái này lên ở đây sắp xếp.
+
+00:01:28.870 --> 00:01:33.390
+Bạn thấy giờ chúng ta dữ liệu toàn bộ lại 53, ai quan tâm?
+
+00:01:33.390 --> 00:01:38.110
+Hoặc mới nhất cũ nhất, dữ liệu này hiện tại đến 2007.
+
+00:01:38.110 --> 00:01:42.710
+Bạn thấy nó loại dữ liệu, nhưng vẫn đủ mục đích chúng ta.
+
+00:01:42.710 --> 00:01:47.670
+Tôi quay lại chế độ xem sơ đồ, giờ tôi đưa bảng ngày.
+
+00:01:47.670 --> 00:01:54.190
+Tôi quản lý studio cơ sở dữ liệu khác, để tôi co cái này
+
+00:01:54.190 --> 00:01:58.390
+thấy nó, Blue Buffalo Press mẫu gạch dưới 02.
+
+00:01:58.390 --> 00:02:03.190
+Trong bảng ở đó, tôi bảng này, DBO lược đồ, DIM, chúng mọi
+
+00:02:03.190 --> 00:02:07.390
+tên DIM ngoại trừ sự kiện này dưới đây, tôi bảng ngày tên DIM date.
+
+00:02:07.390 --> 00:02:14.270
+Nhân tiện, DIM viết tắt chiều, sự kiện viết tắt chỉ sự kiện đó như bán hàng.
+
+00:02:14.270 --> 00:02:18.710
+Chúng ta lấy sự kiện này trang trí chúng chiều, nghĩa, chúng ta
+
+00:02:18.710 --> 00:02:23.910
+bán hàng thấy sản phẩm, danh mục sản phẩm, địa lý, v.v.
+
+00:02:23.910 --> 00:02:27.830
+Nếu xem bảng ngày này, bạn thấy chúng ta khóa ngày chúng ta nhiều
+
+00:02:27.830 --> 00:02:31.590
+thông tin mô tả, chúng ta thực ra quan tâm khóa ngày này.
+
+00:02:31.590 --> 00:02:37.990
+Hãy đưa bảng đó, bảng DIM date cơ sở dữ liệu này mô hình dữ liệu.
+
+00:02:37.990 --> 00:02:43.270
+Lại nữa, bạn cũng thấy ở đây đưa thông tin nguồn khác
+
+00:02:43.270 --> 00:02:45.070
+chỉ một.
+
+00:02:45.070 --> 00:02:49.910
+Chúng ta đưa lần này bảng ngày, cái này Blue Buffalo Press mẫu gạch dưới
+
+00:02:49.910 --> 00:02:57.190
+02 chúng ta tiếp theo, tiếp theo tôi nói DIM date, tên thân thiện, có lẽ nên thay đổi
+
+00:02:57.190 --> 00:02:58.190
+điều đó chỉ ngày.
+
+00:02:58.190 --> 00:03:02.150
+Nó thân thiện tôi vì biết điều làm, nhưng bảng ngày ý nghĩa hơn
+
+00:03:02.150 --> 00:03:06.310
+người thực ra dùng cái này bảng tổng hợp.
+
+00:03:06.310 --> 00:03:09.110
+Chúng ta gọi hoàn thành giờ gọi đóng.
+
+00:03:09.110 --> 00:03:14.270
+Rồi chúng ta bảng này nén, chúng ta bảng này giờ đưa lại nữa
+
+00:03:14.270 --> 00:03:19.770
+nếu chuyển chế độ xem dữ liệu, thấy khác nhau, đây bảng ngày đây thông tin.
+
+00:03:19.770 --> 00:03:23.070
+Hãy quay lại chế độ xem sơ đồ.
+
+00:03:23.070 --> 00:03:29.910
+Giờ nếu chọn khóa ngày, lưu ý trên đây định dạng, khóa ngày loại ngày, điều chúng ta
+
+00:03:29.910 --> 00:03:30.910
+muốn.
+
+00:03:30.910 --> 00:03:36.590
+Bạn cần, khi liên quan bảng ngày bảng khác, cần mối quan hệ
+
+00:03:36.590 --> 00:03:39.830
+loại dữ liệu đúng.
+
+00:03:39.830 --> 00:03:44.350
+Khóa ngày ngày ngày đơn hàng cũng ngày.
+
+00:03:44.350 --> 00:03:47.030
+Nếu văn bản thứ như vậy, nó chỉ không hoạt động.
+
+00:03:47.030 --> 00:03:51.750
+Giờ tôi lan chúng ra một chút chỉ làm bạn choáng thứ khác.
+
+00:03:51.750 --> 00:03:57.030
+Tôi lấy khóa ngày, kéo nó qua thả ngày đơn hàng mối quan hệ
+
+00:03:57.030 --> 00:03:58.030
+tạo cho tôi.
+
+00:03:58.030 --> 00:04:02.550
+Bạn thấy dùng kéo thả tạo mối quan hệ này nữa.
+
+00:04:02.550 --> 00:04:09.030
+Được rồi, nếu không nguồn bảng ngày bạn tạo một Excel
+
+00:04:09.030 --> 00:04:10.030
+chúng ta chỉ cách làm điều đó.
+
+00:04:10.030 --> 00:04:13.510
+Hãy chuyển lại sổ làm việc tôi thêm trang dưới đây.
+
+00:04:13.510 --> 00:04:15.150
+Tôi không cần thêm trang.
+
+00:04:15.150 --> 00:04:18.350
+Tôi chỉ thích dọn cái này sạch nhất có thể.
+
+00:04:18.350 --> 00:04:21.270
+Tôi đổi tên cái này ngày, ổn.
+
+00:04:21.270 --> 00:04:27.670
+Giờ trên đây A1, tôi qua đặt giá trị A1 tôi
+
+00:04:27.670 --> 00:04:30.070
+gọi cái này khóa ngày.
+
+00:04:30.070 --> 00:04:31.670
+Điều đó kết thúc tiêu đề.
+
+00:04:31.670 --> 00:04:36.470
+Giờ tôi chuyển xuống A2 tôi nhập ngày A2.
+
+00:04:36.470 --> 00:04:41.670
+Mẹo muốn mô hình dữ liệu, bất cứ điều cố phân tích,
+
+00:04:41.670 --> 00:04:47.390
+nếu xem ngày đó như ngày vận chuyển hoặc ngày đơn hàng hoặc bất cứ thứ gì thấy khoảng,
+
+00:04:47.390 --> 00:04:53.070
+bạn muốn tạo bảng Excel khớp khoảng ngày có.
+
+00:04:53.070 --> 00:04:59.630
+Nếu dữ liệu ở đó 2011 đến 2014, bạn bắt đầu
+
+00:04:59.630 --> 00:05:03.310
+2011 mở rộng qua 2014.
+
+00:05:03.310 --> 00:05:09.270
+Nhưng hãy vào một gạch chéo một gạch chéo hai nghìn mười hai.
+
+00:05:09.270 --> 00:05:14.910
+Giờ nếu nắm tay cầm ở đây, không dễ nhất bạn làm mở rộng cái này
+
+00:05:14.910 --> 00:05:21.510
+xuống, nó tự điền nếu thấy chú thích công cụ nhỏ hiện đủ
+
+00:05:21.510 --> 00:05:27.870
+thông tin tôi mở rộng cái này ra đó mọi dữ liệu có hoặc cần.
+
+00:05:27.870 --> 00:05:32.190
+Bạn lại qua đảm bảo chọn ngày mọi thông tin
+
+00:05:32.190 --> 00:05:38.990
+cần qua khớp PowerPivot ngày cố
+
+00:05:38.990 --> 00:05:39.990
+liên quan.
+
+00:05:39.990 --> 00:05:41.750
+Lại nữa, hãy vào chế độ xem dữ liệu.
+
+00:05:41.750 --> 00:05:47.150
+Ngày khác nhau chúng ta bảng đơn hàng muốn phân tích,
+
+00:05:47.150 --> 00:05:51.830
+bạn muốn đảm bảo khoảng khớp khi Excel.
+
+00:05:51.830 --> 00:05:56.670
+Lại nữa, tôi chọn cái này giờ vào thay đổi
+
+00:05:56.670 --> 00:05:58.270
+nó bảng.
+
+00:05:58.270 --> 00:06:04.190
+Tôi chọn toàn bộ bảng vào thẻ Chèn bảng nó
+
+00:06:04.190 --> 00:06:09.270
+nhận thông tin tôi bảng tiêu đề tôi nói được rồi bạn thấy nó
+
+00:06:09.270 --> 00:06:16.430
+chuyển cái này bảng tôi thay đổi tên bảng ngày tôi.
+
+00:06:16.430 --> 00:06:19.630
+Tôi thực ra không cần làm điều đó nhưng chỉ thích.
+
+00:06:19.630 --> 00:06:24.630
+Giờ chúng ta điều đó chúng ta lấy thông tin này giờ di chuyển
+
+00:06:24.630 --> 00:06:26.270
+nó qua PowerPivot.
+
+00:06:26.270 --> 00:06:30.070
+Nếu chọn bảng, tôi nhấp chuột phải sao chép, tôi qua
+
+00:06:30.070 --> 00:06:36.630
+PowerPivot, quản lý hãy vào chế độ xem sơ đồ tôi vào ở đây tôi
+
+00:06:36.630 --> 00:06:42.310
+dán nó không nhận tên bảng không hiếm, nó nên nhưng
+
+00:06:42.310 --> 00:06:46.070
+bảng ngày tôi chúng ta nói được rồi.
+
+00:06:46.070 --> 00:06:50.830
+Dưới đây bạn thấy nó đưa thông tin này vào mất thời gian sao chép mô hình dữ liệu
+
+00:06:50.830 --> 00:06:51.830
+mô hình.
+
+00:06:51.830 --> 00:06:59.710
+Dù sao tôi sao chép thông tin mô hình dữ liệu nếu quay lại thay đổi
+
+00:06:59.710 --> 00:07:04.990
+Excel thay đổi đó không phản chiếu mô hình dữ liệu.
+
+00:07:04.990 --> 00:07:08.310
+Làm điều đó tôi cần bảng liên kết chúng ta bao phủ muộn hơn một chút.
+
+00:07:08.310 --> 00:07:13.270
+Đây bảng khóa ngày nếu muốn liên quan điều đó lại tôi chỉ lấy kéo
+
+00:07:13.270 --> 00:07:18.870
+điều đó thả xuống ở đây ngày đơn hàng giờ tôi tạo mối quan hệ này
+
+00:07:18.870 --> 00:07:20.470
+khóa ngày qua ở đây.
+
+00:07:20.470 --> 00:07:23.950
+Nếu không bảng bạn đưa nó cách đó.
+
+00:07:23.950 --> 00:07:28.390
+Bạn một số nguồn dữ liệu tiềm năng bảng ngày.
+
+00:07:28.390 --> 00:07:32.390
+Bạn đưa nó cơ sở dữ liệu SQL hoặc kho dữ liệu.
+
+00:07:32.390 --> 00:07:38.110
+Tôi đưa cơ sở dữ liệu demo hoặc bảng ngày kho dữ liệu.
+
+00:07:38.110 --> 00:07:40.390
+Nếu nhớ nó Dim Date.
+
+00:07:40.390 --> 00:07:45.950
+Bạn cũng xây dựng nó Excel lại chúng ta chỉ làm demo ở đó.
+
+00:07:45.950 --> 00:07:50.470
+Một vấn đề có xây dựng Excel bảng mất khá lâu
+
+00:07:50.470 --> 00:07:54.190
+sao chép dán vào hoặc nhập nguồn khác.
+
+00:07:54.190 --> 00:07:59.310
+Nguồn khác tôi nghĩ chợ dữ liệu đám mây Windows.
+
+00:07:59.310 --> 00:08:03.670
+Có nguồn dữ liệu bảng dữ liệu bạn đưa xuống.
+
+00:08:03.670 --> 00:08:06.910
+Nó hiện miễn phí nhưng thay đổi bất kỳ lúc nào.
+
+00:08:06.910 --> 00:08:09.470
+Đó nguồn tiềm năng bảng ngày.
+
+00:08:09.470 --> 00:08:11.670
+Vài lời hướng dẫn.
+
+00:08:11.670 --> 00:08:18.630
+Bạn không nên dùng cột ngày bảng hiện có vì khoảng ngày.
+
+00:08:18.630 --> 00:08:24.630
+Khi nói bảng hiện có tôi không nghĩa bảng ngày nhập dịch vụ phân tích
+
+00:08:24.630 --> 00:08:28.990
+dịch vụ hoặc kho dữ liệu hoặc SQL v.v.
+
+00:08:28.990 --> 00:08:34.790
+Bạn muốn đảm bảo liên quan bảng ngày bảng sự kiện phân tích mối quan hệ
+
+00:08:34.790 --> 00:08:37.430
+cần cột ngày giờ.
+
+00:08:37.430 --> 00:08:43.070
+Bạn cũng cần đảm bảo vào chọn bảng ngày đánh dấu bảng ngày
+
+00:08:43.070 --> 00:08:46.470
+như làm trước một demo.
+

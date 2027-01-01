@@ -1,0 +1,319 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:02.910
+Basic DAX syntax.
+
+00:00:02.910 --> 00:00:07.110
+So far, we have identified the tables that we need in our data model and imported those
+
+00:00:07.110 --> 00:00:10.510
+tables into PowerPivot, then we related them together.
+
+00:00:10.510 --> 00:00:15.830
+However, the real power of the data model is in the creation of calculated fields and
+
+00:00:15.830 --> 00:00:19.310
+calculated columns through the use of the DAX language.
+
+00:00:19.310 --> 00:00:24.950
+The DAX language is specific to PowerPivot and to tabular mode in Analysis Services.
+
+00:00:24.950 --> 00:00:31.750
+DAX is similar to MDX in SQL Server Analysis Services Multidimensional Mode.
+
+00:00:31.750 --> 00:00:34.950
+It is similar in functionality, though it is more limited, but
+
+00:00:34.950 --> 00:00:39.750
+in the actual writing of DAX it is more like creating formulas in Excel.
+
+00:00:39.750 --> 00:00:45.310
+This is by design because it is anticipated that the users of DAX will more likely be
+
+00:00:45.310 --> 00:00:50.790
+business analysts or managers than SQL or business intelligence professionals.
+
+00:00:50.790 --> 00:00:56.230
+Calculated columns and calculated fields are similar in that they both use DAX and
+
+00:00:56.230 --> 00:00:58.110
+are based on formulas.
+
+00:00:58.110 --> 00:01:01.830
+A calculated column is much like a formula that you use in Excel.
+
+00:01:01.830 --> 00:01:07.350
+However, unlike Excel, you cannot create different formulas for different rows in a table.
+
+00:01:07.350 --> 00:01:12.790
+If we look at the table, give customer, and I slide the bar on a cross,
+
+00:01:12.790 --> 00:01:15.550
+here I have a calculated column.
+
+00:01:15.550 --> 00:01:19.990
+And as you see, all the values that are shown are low, which is the calculation.
+
+00:01:19.990 --> 00:01:23.630
+If I scroll on down, you will see it changes medium, high, etc.
+
+00:01:23.630 --> 00:01:28.150
+Now if I select in this calculated column that I have named income bracket,
+
+00:01:28.150 --> 00:01:34.230
+you see the code across the top here in the formula bar, which says basically equals and
+
+00:01:34.230 --> 00:01:35.390
+then an if statement.
+
+00:01:35.390 --> 00:01:41.070
+So this says if the yearly income is less than 31,000, then put in the string low.
+
+00:01:41.070 --> 00:01:46.030
+If the yearly income is less than 71,000, then medium else high.
+
+00:01:46.030 --> 00:01:50.910
+Now what we're going to do with that is take a look at our income brackets.
+
+00:01:50.910 --> 00:01:55.150
+We extracted this out of customer surveys who are nice enough to tell us what their income
+
+00:01:55.150 --> 00:01:56.150
+bracket was.
+
+00:01:56.150 --> 00:02:00.990
+And then we put this in down here in low, medium, and high so that when the analysts are doing
+
+00:02:00.990 --> 00:02:05.830
+a market analysis, they can see who bought what and what their income bracket was.
+
+00:02:05.830 --> 00:02:09.070
+A little bit contrived, but you can see the code works here.
+
+00:02:09.070 --> 00:02:15.350
+If I come over to the fact table, import facts at online sales is what I named this table.
+
+00:02:15.350 --> 00:02:18.670
+In the bottom here, I have calculated measures.
+
+00:02:18.670 --> 00:02:23.430
+And if I click in one of them, again, in the formula bar, you will see the formula.
+
+00:02:23.430 --> 00:02:30.070
+Sales YQD is the name of the calculated measure or a calculated field in previous iterations
+
+00:02:30.070 --> 00:02:31.070
+of PowerFivot.
+
+00:02:31.070 --> 00:02:35.550
+We called these calculated measures, which I happen to prefer, but I'm trying to learn
+
+00:02:35.550 --> 00:02:37.070
+to say calculated field.
+
+00:02:37.070 --> 00:02:43.110
+So this says total year to date, which is an internal DAX function called the sum of the
+
+00:02:43.110 --> 00:02:46.550
+sales amount in the fact online sales table.
+
+00:02:46.550 --> 00:02:51.430
+And what we want to do is relate that to the date key for fact online sales.
+
+00:02:51.430 --> 00:02:56.270
+So now we can go through and we'll look at and we'll sum things up until the last key
+
+00:02:56.270 --> 00:03:01.550
+we have or the last date in this import of fact online sales.
+
+00:03:01.550 --> 00:03:02.550
+Month to date.
+
+00:03:02.550 --> 00:03:03.550
+Month to date.
+
+00:03:03.550 --> 00:03:04.550
+Same as year to date.
+
+00:03:04.550 --> 00:03:05.550
+It's just month.
+
+00:03:05.550 --> 00:03:06.550
+Same month last year.
+
+00:03:06.550 --> 00:03:11.550
+You see here again, same month last year, colon equals calculate the calculate functions
+
+00:03:11.630 --> 00:03:12.630
+that's really important.
+
+00:03:12.630 --> 00:03:14.110
+We cover that a little bit later.
+
+00:03:14.110 --> 00:03:18.110
+Total month to date, sum of sales, same period last year, date key.
+
+00:03:18.110 --> 00:03:22.310
+So this will take where we're at now and then jump back.
+
+00:03:22.310 --> 00:03:24.190
+And these just continue on.
+
+00:03:24.190 --> 00:03:27.030
+These are my calculated fields.
+
+00:03:27.030 --> 00:03:30.310
+And again, this is my calculated columns.
+
+00:03:30.310 --> 00:03:32.070
+Now a couple of things.
+
+00:03:32.070 --> 00:03:38.910
+We cannot, unlike Excel, go in and enter one formula in this cell for a calculated column
+
+00:03:38.910 --> 00:03:40.670
+and another one in a different.
+
+00:03:40.670 --> 00:03:43.350
+They have to be all the same.
+
+00:03:43.350 --> 00:03:47.750
+And when you create a calculated column, you simply just click in it and then click over
+
+00:03:47.750 --> 00:03:53.950
+in here and enter your formula and the formula will calculate down right through here one time.
+
+00:03:53.950 --> 00:03:57.110
+And then you go through and you rename the calculated column.
+
+00:03:57.110 --> 00:03:58.110
+All right.
+
+00:03:58.110 --> 00:04:00.990
+Let's create a calculated column so you can see it working.
+
+00:04:00.990 --> 00:04:05.430
+So if I come over here and select within my calculated column, by the way, there's another
+
+00:04:05.430 --> 00:04:09.510
+calculated column gross profit equals sales amount minus total cost.
+
+00:04:09.510 --> 00:04:13.950
+If I come over here and click here, I'm now going to go into the formula bar and if I
+
+00:04:13.950 --> 00:04:17.510
+enter the equals, and now I'm just going to open a bracket.
+
+00:04:17.510 --> 00:04:20.910
+Now as soon as I open bracket, Intellisense is helping me here.
+
+00:04:20.910 --> 00:04:24.050
+It's looking what I have in this current table.
+
+00:04:24.050 --> 00:04:26.310
+And what I want to come up with is unit price.
+
+00:04:26.310 --> 00:04:29.390
+So if I just type U, see it will help me down there.
+
+00:04:29.390 --> 00:04:33.270
+And then I'll just click on unit price and it will automatically fill this out for me.
+
+00:04:33.270 --> 00:04:38.830
+So now if I go minus and again, if I enter a bracket, let Intellisense help me and take
+
+00:04:38.830 --> 00:04:41.310
+discount amount equals unit price.
+
+00:04:41.310 --> 00:04:46.230
+And now if I click off of that, it's going to recalculate for every field, every row that
+
+00:04:46.230 --> 00:04:47.230
+is within this table.
+
+00:04:47.230 --> 00:04:49.430
+So if the table's large, it can take some time.
+
+00:04:49.430 --> 00:04:50.430
+Okay.
+
+00:04:50.430 --> 00:04:51.430
+It's finished.
+
+00:04:51.430 --> 00:04:54.510
+And as you see, calculated column one, there was no discount.
+
+00:04:54.510 --> 00:04:56.150
+So and the unit price is the same.
+
+00:04:56.150 --> 00:04:59.470
+And if we scroll down, let's see if we can hear some things that have discount amounts.
+
+00:04:59.470 --> 00:05:01.350
+So you can see that they're in there.
+
+00:05:01.350 --> 00:05:03.790
+Notice it's named column one, which I don't like.
+
+00:05:03.790 --> 00:05:08.710
+So I'll rename it and I'll say price after discount.
+
+00:05:08.710 --> 00:05:11.630
+Actually, you can put spaces in there I just tend not to.
+
+00:05:11.630 --> 00:05:13.790
+Let's go back through and make it cleaner.
+
+00:05:13.790 --> 00:05:16.990
+And if I move off, it will recalculate again.
+
+00:05:16.990 --> 00:05:19.030
+And now I have my price after discount.
+
+00:05:19.030 --> 00:05:21.310
+So I have my calculated column.
+
+00:05:21.310 --> 00:05:23.030
+See this area down in here?
+
+00:05:23.030 --> 00:05:27.550
+If I click off a calculation area, then the calculation area is no longer shown.
+
+00:05:27.550 --> 00:05:31.470
+Again, if I come back into the calculation area, then it shows down in here.
+
+00:05:31.470 --> 00:05:36.550
+And in the calculation area is where we see the calculated measures, which are located
+
+00:05:36.550 --> 00:05:37.550
+over in here.
+
+00:05:37.550 --> 00:05:44.830
+By the way, the position in the calculated area of a calculated field does not matter at all.
+
+00:05:44.830 --> 00:05:49.590
+We tend to group them together when they're grouped together in the same report.
+
+00:05:49.590 --> 00:05:54.710
+So we'll tend to do that, but it really doesn't affect DAX or the pivot model.
+
+00:05:54.710 --> 00:05:59.710
+Both calculated fields and calculated columns have very similar syntax.
+
+00:05:59.710 --> 00:06:03.710
+But what I'm showing here is the calculated column that we just created.
+
+00:06:03.710 --> 00:06:08.590
+And if you look, it sees the equal sign and then my column minus another column.
+
+00:06:08.590 --> 00:06:15.830
+But if I switch down into my calculated field, the difference is here's the name, sales YTD,
+
+00:06:15.830 --> 00:06:17.070
+and then a colon.
+
+00:06:17.070 --> 00:06:22.750
+Otherwise the code after the equal sign or actually after the colon is the same.
+
+00:06:22.750 --> 00:06:25.710
+So there is that difference when you're coding these out.
