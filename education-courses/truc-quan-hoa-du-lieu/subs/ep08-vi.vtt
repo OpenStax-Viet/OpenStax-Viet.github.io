@@ -1,0 +1,614 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.440
+Nhà phân tích dữ liệu, hơn ai hết, có lẽ biết các quy tắc cơ bản
+
+00:00:04.440 --> 00:00:07.480
+về cách nghĩ về tỷ lệ trong trực quan hóa dữ liệu.
+
+00:00:07.480 --> 00:00:09.400
+Nhưng tôi sẽ lặp lại chúng ở đây
+
+00:00:09.400 --> 00:00:11.240
+vì tôi đã có một số tranh luận,
+
+00:00:11.240 --> 00:00:13.360
+ngay cả với những người làm dữ liệu rất giàu kinh nghiệm,
+
+00:00:13.360 --> 00:00:15.800
+về quy tắc cơ bản nhất trong tất cả.
+
+00:00:15.800 --> 00:00:17.400
+Và lý do quy tắc này quan trọng
+
+00:00:17.400 --> 00:00:19.480
+là vì những nguyên tắc Gestalt
+
+00:00:19.480 --> 00:00:21.200
+mà chúng ta đã nói trước đó.
+
+00:00:21.200 --> 00:00:23.960
+Để bắt đầu, tôi sẽ chia sẻ một vài biểu đồ.
+
+00:00:23.960 --> 00:00:24.960
+Được rồi, đây là một biểu đồ.
+
+00:00:24.960 --> 00:00:29.720
+Đây là số liệu bán hàng của một công ty cho sáu khu vực của nó,
+
+00:00:29.720 --> 00:00:30.560
+giả sử vậy.
+
+00:00:30.560 --> 00:00:33.160
+Được rồi, A rõ ràng đang làm tốt nhất,
+
+00:00:33.160 --> 00:00:34.600
+B đang làm khá tốt,
+
+00:00:34.600 --> 00:00:37.400
+và sau đó C, D, E và F đang làm ổn,
+
+00:00:37.400 --> 00:00:40.360
+nhưng chắc chắn chúng không làm tốt như những cái khác.
+
+00:00:40.360 --> 00:00:41.720
+Đây là một công ty khác,
+
+00:00:41.720 --> 00:00:43.320
+và cũng có sáu khu vực,
+
+00:00:43.320 --> 00:00:46.400
+và trời ơi, cả sáu khu vực đều đang làm khá tệ.
+
+00:00:46.400 --> 00:00:49.720
+Và vâng, tôi đoán A đang làm tốt nhất, nhưng không quá tốt.
+
+00:00:49.720 --> 00:00:52.680
+Và cuối cùng, chúng ta có công ty cuối cùng này,
+
+00:00:52.680 --> 00:00:55.280
+và A đang làm cực tốt, B sát phía sau,
+
+00:00:55.280 --> 00:00:56.520
+và phần còn lại đang làm tệ,
+
+00:00:56.520 --> 00:00:59.280
+đặc biệt F hầu như chưa bán được gì.
+
+00:01:00.000 --> 00:01:03.200
+Các bạn đều là nhà phân tích dữ liệu đang xem khóa học này,
+
+00:01:03.200 --> 00:01:05.840
+và tất nhiên tất cả các bạn có lẽ đã thấy rất nhanh,
+
+00:01:05.840 --> 00:01:07.640
+đây đều là cùng một biểu đồ,
+
+00:01:07.640 --> 00:01:09.360
+cùng một công ty chỉ với các tỷ lệ khác nhau,
+
+00:01:09.360 --> 00:01:11.480
+và tất nhiên, tiêu đề của bài thuyết trình này
+
+00:01:11.480 --> 00:01:13.960
+có lẽ đã tiết lộ điều đó, nhưng trong mọi trường hợp,
+
+00:01:13.960 --> 00:01:15.360
+vấn đề ở đây là gì?
+
+00:01:15.360 --> 00:01:17.960
+Vấn đề chính là quy tắc đó,
+
+00:01:17.960 --> 00:01:19.480
+quy tắc quan trọng nhất trong tất cả,
+
+00:01:19.480 --> 00:01:23.600
+đó là bạn không bao giờ, không bao giờ, không bao giờ, không bao giờ, không bao giờ, không bao giờ,
+
+00:01:23.600 --> 00:01:26.280
+và tôi thực sự có ý đó, bắt đầu một biểu đồ cột,
+
+00:01:26.280 --> 00:01:29.000
+một biểu đồ cột ở bất kỳ giá trị nào khác không.
+
+00:01:29.000 --> 00:01:32.000
+Nếu bạn đã nghe điều này, và nếu bạn hoàn toàn đồng ý với nó,
+
+00:01:32.000 --> 00:01:34.880
+và bạn biết tại sao, xin hãy bỏ qua phía trước.
+
+00:01:34.880 --> 00:01:37.560
+Nhưng nếu bạn có bất kỳ băn khoăn nào, hãy nghe tôi nói.
+
+00:01:37.560 --> 00:01:38.920
+Lý do chính là thế này.
+
+00:01:38.920 --> 00:01:43.080
+Con người thực sự giỏi đọc kích thước của hình chữ nhật,
+
+00:01:43.080 --> 00:01:45.640
+và bản chất của biểu đồ cột là chiều cao
+
+00:01:45.640 --> 00:01:47.200
+của hình chữ nhật đang nói với bạn điều gì đó.
+
+00:01:47.200 --> 00:01:49.160
+Nó trực tiếp đại diện cho giá trị,
+
+00:01:49.160 --> 00:01:50.720
+nhưng không chỉ là chiều cao.
+
+00:01:50.720 --> 00:01:52.800
+Thực tế là với tư cách con người,
+
+00:01:52.800 --> 00:01:56.320
+chúng ta sẽ ngay lập tức diễn giải diện tích của hình chữ nhật.
+
+00:01:56.320 --> 00:01:58.000
+Chúng ta có thể không biết mình đang làm điều đó,
+
+00:01:58.000 --> 00:02:00.160
+nhưng đó là điều chúng ta thực sự đang nghĩ đến.
+
+00:02:00.160 --> 00:02:02.600
+Vì vậy chiều cao nhân chiều rộng là diện tích,
+
+00:02:02.600 --> 00:02:03.920
+vì vậy nó là về chiều cao,
+
+00:02:03.920 --> 00:02:06.200
+nhưng thực tế là biểu đồ đó,
+
+00:02:06.200 --> 00:02:10.240
+ở phía bên phải, F trông như chưa bán được gì.
+
+00:02:10.240 --> 00:02:13.360
+Và ngay cả khi tôi thấy số 100, ngay cả khi tôi tinh vi
+
+00:02:13.360 --> 00:02:16.360
+và tôi hiểu rằng tỷ lệ bị cắt,
+
+00:02:16.360 --> 00:02:18.000
+rằng F chưa bán được gì,
+
+00:02:18.000 --> 00:02:20.840
+và tôi không thể thay đổi cách tôi phân tích điều đó bằng thị giác,
+
+00:02:20.840 --> 00:02:22.720
+dù tôi cố gắng đến đâu.
+
+00:02:22.720 --> 00:02:25.680
+Chỉ cần biến cái này thành biểu đồ chấm thay vì biểu đồ cột
+
+00:02:25.680 --> 00:02:27.640
+sẽ phần nào khắc phục vấn đề đó,
+
+00:02:27.640 --> 00:02:29.320
+nhưng thực sự quan trọng để hiểu
+
+00:02:29.320 --> 00:02:31.360
+rằng bạn không thể bắt đầu biểu đồ cột
+
+00:02:31.360 --> 00:02:33.160
+ở bất cứ điều gì khác không.
+
+00:02:33.160 --> 00:02:35.080
+Đó không phải là quy tắc có thể thương lượng.
+
+00:02:35.080 --> 00:02:38.440
+Tôi đã có khách hàng tranh luận với tôi về điều này,
+
+00:02:38.440 --> 00:02:39.920
+ví dụ cụ thể này.
+
+00:02:39.920 --> 00:02:42.240
+Họ nói, ừm, bạn không thể thấy sự khác biệt.
+
+00:02:42.240 --> 00:02:44.560
+Tôi cần hiển thị sự khác biệt giữa A và F,
+
+00:02:44.560 --> 00:02:46.600
+và vì vậy đây là một cách để làm, phải không?
+
+00:02:46.600 --> 00:02:48.040
+Vậy câu trả lời là gì?
+
+00:02:48.040 --> 00:02:50.200
+Có thể rõ ràng với một số bạn
+
+00:02:50.200 --> 00:02:51.720
+chỉ cần vẽ biểu đồ sự khác biệt
+
+00:02:51.720 --> 00:02:53.600
+thay vì chính các con số.
+
+00:02:53.600 --> 00:02:55.640
+Nếu đó là câu chuyện, hãy hiển thị điều đó,
+
+00:02:55.680 --> 00:02:58.040
+và có nhiều cách để làm điều đó.
+
+00:02:58.040 --> 00:03:00.600
+Được rồi, nhưng bạn khăng khăng bạn phải hiển thị
+
+00:03:00.600 --> 00:03:02.360
+các con số thực tế, không phải sự thay đổi.
+
+00:03:02.360 --> 00:03:04.720
+Đây là điều tôi đã nói trước đó, biểu đồ chấm, đúng không?
+
+00:03:04.720 --> 00:03:07.320
+Bạn chỉ có thể có những đường nhỏ hoặc chấm nhỏ.
+
+00:03:07.320 --> 00:03:09.400
+Tôi sẽ không giữ điều này chống lại bạn nếu bạn làm theo cách này.
+
+00:03:09.400 --> 00:03:12.040
+Chỉ đừng dùng cột.
+
+00:03:12.040 --> 00:03:15.200
+Nhân tiện, quy tắc này thực sự chỉ về biểu đồ cột.
+
+00:03:15.200 --> 00:03:18.120
+Nhiều dạng biểu đồ khác ổn để dùng
+
+00:03:18.120 --> 00:03:20.080
+với các trục Y khác nhau, đúng không?
+
+00:03:20.080 --> 00:03:21.000
+Tỷ lệ Y khác nhau.
+
+00:03:21.000 --> 00:03:21.840
+Bạn thấy biểu đồ đường này không?
+
+00:03:21.840 --> 00:03:23.920
+Ổn khi phần dưới bắt đầu
+
+00:03:23.960 --> 00:03:26.080
+ở một số nào đó khác không.
+
+00:03:26.080 --> 00:03:28.400
+Tôi đang nhìn xu hướng của đường theo thời gian,
+
+00:03:28.400 --> 00:03:29.760
+không phải diện tích, đúng không?
+
+00:03:29.760 --> 00:03:32.160
+Diện tích của một đường không quan trọng.
+
+00:03:32.160 --> 00:03:35.160
+Vì vậy điểm bắt đầu khác không là ổn cho điều này.
+
+00:03:35.160 --> 00:03:38.080
+Giờ, biểu đồ vùng hoạt động giống biểu đồ cột hơn.
+
+00:03:38.080 --> 00:03:39.960
+Diện tích, như tên gọi ngụ ý,
+
+00:03:39.960 --> 00:03:42.360
+có nghĩa là diện tích mới quan trọng.
+
+00:03:42.360 --> 00:03:44.480
+Vì vậy bạn phải bắt đầu biểu đồ như thế này ở không.
+
+00:03:44.480 --> 00:03:46.400
+Bắt đầu biểu đồ vùng với biểu đồ khác không
+
+00:03:46.400 --> 00:03:49.260
+có cùng cơ hội trình bày sai.
+
+00:03:50.400 --> 00:03:52.400
+Còn vấn đề khác với biểu đồ cột thì sao?
+
+00:03:52.440 --> 00:03:54.760
+Còn việc đẩy đầu trên của tỷ lệ lên thì sao?
+
+00:03:54.760 --> 00:03:56.720
+Điều này đặt ra một vấn đề khác.
+
+00:03:56.720 --> 00:03:58.000
+Ngay bây giờ chúng ta đang nhấn mạnh
+
+00:03:58.000 --> 00:04:00.360
+mỗi bộ phận đã bán ít như thế nào.
+
+00:04:00.360 --> 00:04:02.400
+Giờ, nếu chúng ta định làm điều này, đúng không?
+
+00:04:02.400 --> 00:04:04.160
+Nếu tỷ lệ của chúng ta có chủ ý vì chúng ta có
+
+00:04:04.160 --> 00:04:07.040
+mục tiêu cao hơn nhiều mà họ phải đạt,
+
+00:04:07.040 --> 00:04:07.880
+thì điều đó ổn.
+
+00:04:07.880 --> 00:04:10.800
+Công ty này, tất cả họ nên bán 1600
+
+00:04:10.800 --> 00:04:11.640
+và họ không làm.
+
+00:04:11.640 --> 00:04:13.000
+Được rồi, vậy tất cả họ đều thất bại.
+
+00:04:13.000 --> 00:04:14.960
+Ổn để dùng tỷ lệ này.
+
+00:04:14.960 --> 00:04:16.520
+Nhưng nếu chúng ta dùng tỷ lệ này,
+
+00:04:16.520 --> 00:04:18.480
+chỉ vì chúng ta đang cố thao túng khán giả
+
+00:04:18.480 --> 00:04:20.800
+để cảm thấy các con số quá thấp,
+
+00:04:20.800 --> 00:04:22.120
+thì đó là vấn đề.
+
+00:04:22.120 --> 00:04:23.640
+Và điều này dẫn đến một trong những vấn đề lớn nhất
+
+00:04:23.640 --> 00:04:25.920
+với việc thiết lập tỷ lệ cho một trực quan hóa.
+
+00:04:25.920 --> 00:04:28.120
+Có nhiều chỗ cho sự không chân thành
+
+00:04:28.120 --> 00:04:30.400
+và sự không trung thực trắng trợn với tỷ lệ.
+
+00:04:30.400 --> 00:04:32.280
+Hãy công bằng, hãy chính xác với tỷ lệ của chúng.
+
+00:04:32.280 --> 00:04:35.740
+Đừng thao túng chúng và đừng phá vỡ quy tắc cốt yếu đó.
+
+00:04:36.640 --> 00:04:38.560
+Một quy tắc khác tôi tuân theo khá nghiêm ngặt,
+
+00:04:38.560 --> 00:04:40.960
+mặc dù tôi có thể bị thuyết phục về ngoại lệ,
+
+00:04:40.960 --> 00:04:42.600
+là dùng số tròn.
+
+00:04:42.600 --> 00:04:45.200
+Nhiều phần mềm chúng ta dùng sẽ xuất ra một biểu đồ
+
+00:04:45.200 --> 00:04:46.840
+và thiết lập tỷ lệ cho chúng ta.
+
+00:04:46.840 --> 00:04:48.560
+Đôi khi nó sẽ chọn những con số tốt nhất
+
+00:04:48.560 --> 00:04:51.760
+từ quan điểm chính xác, nhưng chúng không phải con người.
+
+00:04:51.760 --> 00:04:53.120
+Chúng không dễ tiếp cận.
+
+00:04:53.120 --> 00:04:54.680
+Khán giả của bạn sẽ luôn đánh giá cao
+
+00:04:54.680 --> 00:04:57.880
+những con số tròn, dễ nhớ, dễ tiếp cận hơn.
+
+00:04:57.880 --> 00:05:00.640
+Vì vậy biểu đồ này, thay vì bắt đầu ở 4472
+
+00:05:00.640 --> 00:05:05.640
+và đi lên đến 10472, nó nên là 4500 và 10500.
+
+00:05:06.320 --> 00:05:07.240
+Hãy giữ những con số đó.
+
+00:05:08.120 --> 00:05:10.000
+Một quy tắc khác mọi người đôi khi quên
+
+00:05:10.000 --> 00:05:11.960
+là khi làm việc ngoài phần mềm
+
+00:05:11.960 --> 00:05:15.360
+tự động tạo trực quan hóa cho bạn,
+
+00:05:15.360 --> 00:05:17.200
+có thể bạn đang tạo một đồ họa
+
+00:05:17.200 --> 00:05:19.760
+trong Photoshop hoặc Illustrator hoặc bạn đang lập trình,
+
+00:05:19.800 --> 00:05:22.000
+thứ gì đó trong Python hoặc D3,
+
+00:05:22.000 --> 00:05:24.440
+là thư viện JavaScript cho DataViz,
+
+00:05:24.440 --> 00:05:26.480
+bạn cần quyết định cách tạo hình dạng của mình
+
+00:05:26.480 --> 00:05:28.680
+và thiết lập các tham số thủ công.
+
+00:05:28.680 --> 00:05:30.240
+Điều này trở nên thực sự quan trọng
+
+00:05:30.240 --> 00:05:32.560
+khi nghĩ về một loạt hình dạng không phải hình chữ nhật,
+
+00:05:32.560 --> 00:05:33.400
+đặc biệt.
+
+00:05:33.400 --> 00:05:35.360
+Ví dụ, các vòng tròn,
+
+00:05:35.360 --> 00:05:37.440
+trực quan hóa này tôi đã hiển thị trước đó.
+
+00:05:37.440 --> 00:05:39.280
+Tôi có những vòng tròn này đại diện cho
+
+00:05:39.280 --> 00:05:40.280
+điều gì đó về dữ liệu.
+
+00:05:40.280 --> 00:05:42.480
+Trong trường hợp này, đây là dân số các quốc gia.
+
+00:05:42.480 --> 00:05:44.960
+Vòng tròn đỏ lớn này ở đây là Ấn Độ
+
+00:05:44.960 --> 00:05:46.760
+và vòng tròn xanh lớn này là Trung Quốc.
+
+00:05:46.760 --> 00:05:48.680
+Đây là Hoa Kỳ ở đây.
+
+00:05:48.680 --> 00:05:50.400
+Và thực sự quan trọng để nhớ.
+
+00:05:50.400 --> 00:05:53.440
+Diện tích, như tôi đã nhắc trước đó,
+
+00:05:53.440 --> 00:05:55.280
+là điều con người phân tích
+
+00:05:55.280 --> 00:05:58.000
+khi họ nghĩ về thể tích và kích thước.
+
+00:05:58.000 --> 00:06:00.560
+Vì vậy bạn không muốn gấp đôi đường kính
+
+00:06:00.560 --> 00:06:02.840
+hoặc gấp đôi bán kính của một vòng tròn.
+
+00:06:02.840 --> 00:06:05.280
+Điều bạn muốn làm là gấp đôi diện tích của một vòng tròn.
+
+00:06:05.280 --> 00:06:07.240
+Vì vậy nếu thứ gì đó gấp đôi kích thước của thứ khác,
+
+00:06:07.240 --> 00:06:08.800
+nó là gấp đôi diện tích.
+
+00:06:08.800 --> 00:06:12.080
+Và phương trình cho một vòng tròn là R bình phương, đúng không?
+
+00:06:12.080 --> 00:06:13.400
+Pi R bình phương.
+
+00:06:13.400 --> 00:06:16.280
+Vì vậy thực sự quan trọng để hiểu cách làm điều đó,
+
+00:06:16.280 --> 00:06:18.320
+để ghi nhớ khi bạn làm những điều này.
+
+00:06:18.320 --> 00:06:19.800
+Ví dụ, D3,
+
+00:06:19.800 --> 00:06:21.000
+là thư viện JavaScript đó
+
+00:06:21.000 --> 00:06:23.240
+tôi dùng để tạo trực quan hóa này,
+
+00:06:23.240 --> 00:06:24.560
+nó thực sự có tích hợp
+
+00:06:24.560 --> 00:06:27.040
+những hàm này, những hàm tỷ lệ này.
+
+00:06:27.040 --> 00:06:30.320
+Và tôi có thể dùng tỷ lệ lũy thừa, d3.scale.sqrt
+
+00:06:30.320 --> 00:06:32.080
+để tự động làm điều này cho tôi.
+
+00:06:32.080 --> 00:06:33.680
+Nhưng bạn biết đấy, bạn phải nhớ làm điều đó.
+
+00:06:33.680 --> 00:06:36.880
+Bạn không thể dùng chế độ tiêu chuẩn của mình để làm mọi thứ.
+
+00:06:37.920 --> 00:06:40.320
+Cuối cùng, tỷ lệ logarit.
+
+00:06:40.320 --> 00:06:43.160
+Đôi khi bạn có các giá trị rất lớn trong dữ liệu
+
+00:06:43.160 --> 00:06:45.240
+và biểu đồ của bạn sẽ khó đọc
+
+00:06:45.240 --> 00:06:47.840
+vì một vài thứ ở một đầu của phổ
+
+00:06:47.840 --> 00:06:49.880
+và có thể phần còn lại ở đầu kia, đúng không?
+
+00:06:49.880 --> 00:06:52.120
+Hoặc có thể vì đôi khi tỷ lệ logarit
+
+00:06:52.120 --> 00:06:55.040
+là cách tốt nhất để hiển thị tốc độ thay đổi theo thời gian, đúng không?
+
+00:06:55.040 --> 00:06:58.320
+Điều này có thể gây nhầm lẫn trực quan mà không có tỷ lệ logarit.
+
+00:06:58.320 --> 00:07:01.120
+Vì vậy đây là kỹ thuật trực quan hóa hợp lệ
+
+00:07:01.120 --> 00:07:02.400
+và không phải điều bạn nên tránh.
+
+00:07:02.400 --> 00:07:05.000
+Tuy nhiên, bạn cần rất cẩn thận
+
+00:07:05.000 --> 00:07:06.920
+và ghi chú biểu đồ của mình rõ ràng
+
+00:07:06.920 --> 00:07:08.520
+khi dùng tỷ lệ logarit,
+
+00:07:08.520 --> 00:07:10.320
+đặc biệt nếu khán giả của bạn gồm
+
+00:07:10.320 --> 00:07:13.000
+những người đọc biểu đồ không tinh vi.
+
+00:07:13.000 --> 00:07:15.240
+Có cơ hội lớn để làm khán giả nhầm lẫn
+
+00:07:15.240 --> 00:07:16.080
+trong trường hợp này.
+
+00:07:16.080 --> 00:07:18.760
+Hãy cố gắng hết sức giải thích tỷ lệ logarit
+
+00:07:18.760 --> 00:07:21.880
+trong ghi chú của bạn và giải thích tại sao bạn dùng nó.
+
+00:07:21.880 --> 00:07:24.000
+Ngay cả một chuyên gia thực sự trong phân tích dữ liệu
+
+00:07:24.000 --> 00:07:26.560
+cũng có thể mắc lỗi đơn giản trong thiết lập tỷ lệ.
+
+00:07:26.560 --> 00:07:28.680
+Bài học này có thể rất rõ ràng với một số bạn,
+
+00:07:28.680 --> 00:07:30.920
+nhưng tôi hy vọng nó là lời nhắc tốt nếu đúng vậy.
+
+00:07:30.920 --> 00:07:32.680
+Và với phần còn lại của các bạn, hãy ghi nhớ điều tôi đã nói.
+
+00:07:32.680 --> 00:07:35.440
+Những quy tắc đơn giản này sẽ giúp bạn tạo trực quan hóa
+
+00:07:35.440 --> 00:07:38.600
+chính xác hơn, trung thực hơn, dễ tiếp cận hơn,
+
+00:07:38.600 --> 00:07:39.760
+và hiệu quả hơn.
+

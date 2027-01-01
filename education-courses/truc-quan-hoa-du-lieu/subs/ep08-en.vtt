@@ -1,0 +1,613 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.440
+Data analysts of all people probably know the basic rules
+
+00:00:04.440 --> 00:00:07.480
+about how to think about scale and data visualization.
+
+00:00:07.480 --> 00:00:09.400
+But I'm gonna repeat them here
+
+00:00:09.400 --> 00:00:11.240
+because I've had some debates,
+
+00:00:11.240 --> 00:00:13.360
+even with very experienced data people,
+
+00:00:13.360 --> 00:00:15.800
+about the most basic rule of them all.
+
+00:00:15.800 --> 00:00:17.400
+And the reason the rule is so important
+
+00:00:17.400 --> 00:00:19.480
+is because of those Gestalt principles
+
+00:00:19.480 --> 00:00:21.200
+that we talked about earlier.
+
+00:00:21.200 --> 00:00:23.960
+So to start, I'm gonna share a few charts.
+
+00:00:23.960 --> 00:00:24.960
+Okay, so here's a chart.
+
+00:00:24.960 --> 00:00:29.720
+This is a company's sales figures for its six regions,
+
+00:00:29.720 --> 00:00:30.560
+let's say.
+
+00:00:30.560 --> 00:00:33.160
+Okay, so A is doing definitely the best,
+
+00:00:33.160 --> 00:00:34.600
+B is doing pretty well,
+
+00:00:34.600 --> 00:00:37.400
+and then C, D, E, and F are doing okay,
+
+00:00:37.400 --> 00:00:40.360
+but they're certainly not doing as well as the others.
+
+00:00:40.360 --> 00:00:41.720
+Here's another company,
+
+00:00:41.720 --> 00:00:43.320
+and also has six regions,
+
+00:00:43.320 --> 00:00:46.400
+and boy, all six regions are doing pretty poorly.
+
+00:00:46.400 --> 00:00:49.720
+And yeah, I guess A is doing the best, but not so hot.
+
+00:00:49.720 --> 00:00:52.680
+And finally, we have this last company,
+
+00:00:52.680 --> 00:00:55.280
+and A is killing it, B is close behind,
+
+00:00:55.280 --> 00:00:56.520
+and the rest are doing poorly,
+
+00:00:56.520 --> 00:00:59.280
+especially F who has barely sold anything.
+
+00:01:00.000 --> 00:01:03.200
+So you all are data analysts who are watching this course,
+
+00:01:03.200 --> 00:01:05.840
+and of course you all probably very quickly saw,
+
+00:01:05.840 --> 00:01:07.640
+these are all the same chart,
+
+00:01:07.640 --> 00:01:09.360
+the same company's just with different scales,
+
+00:01:09.360 --> 00:01:11.480
+and of course, the title of this presentation
+
+00:01:11.480 --> 00:01:13.960
+probably gave that away, but in any case,
+
+00:01:13.960 --> 00:01:15.360
+what's the problem here?
+
+00:01:15.360 --> 00:01:17.960
+The main problem is that rule,
+
+00:01:17.960 --> 00:01:19.480
+the most important rule of all,
+
+00:01:19.480 --> 00:01:23.600
+which is you must never, ever, ever, ever, ever, ever,
+
+00:01:23.600 --> 00:01:26.280
+and I really mean that, start a bar chart,
+
+00:01:26.280 --> 00:01:29.000
+a comm chart at any value other than zero.
+
+00:01:29.000 --> 00:01:32.000
+If you've heard this, and if you agree with it completely,
+
+00:01:32.000 --> 00:01:34.880
+and you know why it is, please skip ahead.
+
+00:01:34.880 --> 00:01:37.560
+But if you have any qualms, hear me out.
+
+00:01:37.560 --> 00:01:38.920
+The main reason is this.
+
+00:01:38.920 --> 00:01:43.080
+Humans are really good at reading the sizes of rectangles,
+
+00:01:43.080 --> 00:01:45.640
+and the nature of a bar chart is that the height
+
+00:01:45.640 --> 00:01:47.200
+of the rectangle is telling you something.
+
+00:01:47.200 --> 00:01:49.160
+It directly represents the value,
+
+00:01:49.160 --> 00:01:50.720
+but it's not just the height.
+
+00:01:50.720 --> 00:01:52.800
+It's actually the fact that as humans,
+
+00:01:52.800 --> 00:01:56.320
+we will immediately interpret the area of the rectangle.
+
+00:01:56.320 --> 00:01:58.000
+We may not know we're doing that,
+
+00:01:58.000 --> 00:02:00.160
+but that's what we're actually thinking of.
+
+00:02:00.160 --> 00:02:02.600
+So the height times the width is the area,
+
+00:02:02.600 --> 00:02:03.920
+so it's about the height,
+
+00:02:03.920 --> 00:02:06.200
+but the fact of the matter is that chart,
+
+00:02:06.200 --> 00:02:10.240
+on the right-hand side, F looks like it has sold nothing.
+
+00:02:10.240 --> 00:02:13.360
+And even if I see the 100, even if I'm sophisticated
+
+00:02:13.360 --> 00:02:16.360
+and I understand that the scale is cut off,
+
+00:02:16.360 --> 00:02:18.000
+that F has sold nothing,
+
+00:02:18.000 --> 00:02:20.840
+and I can't change the way I parse that visually,
+
+00:02:20.840 --> 00:02:22.720
+no matter how hard I try.
+
+00:02:22.720 --> 00:02:25.680
+Simply making this a dot plot rather than a bar chart
+
+00:02:25.680 --> 00:02:27.640
+would sort of fix that problem,
+
+00:02:27.640 --> 00:02:29.320
+but it's really important to understand
+
+00:02:29.320 --> 00:02:31.360
+that you cannot start bar charts
+
+00:02:31.360 --> 00:02:33.160
+at anything other than zero.
+
+00:02:33.160 --> 00:02:35.080
+It's not a negotiable rule.
+
+00:02:35.080 --> 00:02:38.440
+So I've had clients argue with me on this one,
+
+00:02:38.440 --> 00:02:39.920
+this particular example.
+
+00:02:39.920 --> 00:02:42.240
+So they say, well, you can't see the difference.
+
+00:02:42.240 --> 00:02:44.560
+I need to show the difference between A and F,
+
+00:02:44.560 --> 00:02:46.600
+and so this is one way to do it, isn't it?
+
+00:02:46.600 --> 00:02:48.040
+So what's the answer?
+
+00:02:48.040 --> 00:02:50.200
+Well, maybe it's obvious to some of you
+
+00:02:50.200 --> 00:02:51.720
+just chart the difference
+
+00:02:51.720 --> 00:02:53.600
+instead of the numbers themselves.
+
+00:02:53.600 --> 00:02:55.640
+If that's the story, show that,
+
+00:02:55.680 --> 00:02:58.040
+and there are plenty of ways to do that.
+
+00:02:58.040 --> 00:03:00.600
+Okay, but you insist you have to show
+
+00:03:00.600 --> 00:03:02.360
+the actual numbers, not the change.
+
+00:03:02.360 --> 00:03:04.720
+This is what I was saying before, a dot plot, right?
+
+00:03:04.720 --> 00:03:07.320
+You can just have little lines or little dots.
+
+00:03:07.320 --> 00:03:09.400
+I won't hold this against you if you do it this way.
+
+00:03:09.400 --> 00:03:12.040
+Just don't use bars.
+
+00:03:12.040 --> 00:03:15.200
+By the way, this rule really is only about bar charts.
+
+00:03:15.200 --> 00:03:18.120
+Many other chart forms are okay to use
+
+00:03:18.120 --> 00:03:20.080
+with different Y axes, right?
+
+00:03:20.080 --> 00:03:21.000
+Different Y scale.
+
+00:03:21.000 --> 00:03:21.840
+See this line chart?
+
+00:03:21.840 --> 00:03:23.920
+It's okay that the bottom starts
+
+00:03:23.960 --> 00:03:26.080
+at some number other than zero.
+
+00:03:26.080 --> 00:03:28.400
+I'm looking at the trend of the line over time,
+
+00:03:28.400 --> 00:03:29.760
+not the area, right?
+
+00:03:29.760 --> 00:03:32.160
+It's not the area of a line that matters.
+
+00:03:32.160 --> 00:03:35.160
+So a non-zero starting point is fine for this.
+
+00:03:35.160 --> 00:03:38.080
+Now, an area chart works more like a bar chart.
+
+00:03:38.080 --> 00:03:39.960
+The area, as the name implies,
+
+00:03:39.960 --> 00:03:42.360
+means that it's the area that matters.
+
+00:03:42.360 --> 00:03:44.480
+So you have to start a chart like this at zero.
+
+00:03:44.480 --> 00:03:46.400
+Starting an area chart with a non-zero chart
+
+00:03:46.400 --> 00:03:49.260
+has the same misrepresentation opportunity.
+
+00:03:50.400 --> 00:03:52.400
+How about the other issue with bar charts?
+
+00:03:52.440 --> 00:03:54.760
+What about pushing the top end of the scale up?
+
+00:03:54.760 --> 00:03:56.720
+This poses a different problem.
+
+00:03:56.720 --> 00:03:58.000
+So right now we're emphasizing
+
+00:03:58.000 --> 00:04:00.360
+how little each division has sold.
+
+00:04:00.360 --> 00:04:02.400
+Now, if we intend to do this, right?
+
+00:04:02.400 --> 00:04:04.160
+If our scale is intentional because we have
+
+00:04:04.160 --> 00:04:07.040
+a much higher target that they're supposed to be hitting,
+
+00:04:07.040 --> 00:04:07.880
+then that's fine.
+
+00:04:07.880 --> 00:04:10.800
+So this company, they should all be selling 1600
+
+00:04:10.800 --> 00:04:11.640
+and they're not.
+
+00:04:11.640 --> 00:04:13.000
+Okay, then they are all failing.
+
+00:04:13.000 --> 00:04:14.960
+That's okay to use this scale.
+
+00:04:14.960 --> 00:04:16.520
+But if we're using this scale,
+
+00:04:16.520 --> 00:04:18.480
+just because we're trying to manipulate our audience
+
+00:04:18.480 --> 00:04:20.800
+to feel that the numbers are too low,
+
+00:04:20.800 --> 00:04:22.120
+then that's a problem.
+
+00:04:22.120 --> 00:04:23.640
+And this gets to one of the biggest issues
+
+00:04:23.640 --> 00:04:25.920
+with setting the scale for a visualization.
+
+00:04:25.920 --> 00:04:28.120
+There's a lot of room for disingenuousness
+
+00:04:28.120 --> 00:04:30.400
+and downright dishonesty with scales.
+
+00:04:30.400 --> 00:04:32.280
+Be fair, be accurate with their scales.
+
+00:04:32.280 --> 00:04:35.740
+Don't manipulate them and don't break that cardinal rule.
+
+00:04:36.640 --> 00:04:38.560
+Another rule I follow pretty religiously,
+
+00:04:38.560 --> 00:04:40.960
+though I can be convinced of exceptions,
+
+00:04:40.960 --> 00:04:42.600
+is to use round numbers.
+
+00:04:42.600 --> 00:04:45.200
+A lot of software we use will kick out a chart
+
+00:04:45.200 --> 00:04:46.840
+and set the scales for us.
+
+00:04:46.840 --> 00:04:48.560
+So sometimes it'll pick the best numbers
+
+00:04:48.560 --> 00:04:51.760
+from an accuracy standpoint, but they're not human.
+
+00:04:51.760 --> 00:04:53.120
+They're not accessible.
+
+00:04:53.120 --> 00:04:54.680
+Your audience will always appreciate
+
+00:04:54.680 --> 00:04:57.880
+more accessible round, memorable numbers.
+
+00:04:57.880 --> 00:05:00.640
+So this chart, instead of starting at 4472
+
+00:05:00.640 --> 00:05:05.640
+and going up to 10472, it should be 4500 and 10500.
+
+00:05:06.320 --> 00:05:07.240
+Stick with those.
+
+00:05:08.120 --> 00:05:10.000
+Another rule people sometimes forget
+
+00:05:10.000 --> 00:05:11.960
+is that when working outside of software
+
+00:05:11.960 --> 00:05:15.360
+that automatically creates visualizations for you,
+
+00:05:15.360 --> 00:05:17.200
+so maybe you're creating a graphic
+
+00:05:17.200 --> 00:05:19.760
+in Photoshop or Illustrator or you're programming,
+
+00:05:19.800 --> 00:05:22.000
+something in Python or D3,
+
+00:05:22.000 --> 00:05:24.440
+which is a JavaScript library for DataViz,
+
+00:05:24.440 --> 00:05:26.480
+you need to decide how to create your shapes
+
+00:05:26.480 --> 00:05:28.680
+and set the parameters manually.
+
+00:05:28.680 --> 00:05:30.240
+So this becomes really important
+
+00:05:30.240 --> 00:05:32.560
+when thinking about a bunch of non-rectangular shapes,
+
+00:05:32.560 --> 00:05:33.400
+especially.
+
+00:05:33.400 --> 00:05:35.360
+So for instance, circles,
+
+00:05:35.360 --> 00:05:37.440
+this visualization that I showed earlier.
+
+00:05:37.440 --> 00:05:39.280
+I have these circles that represent
+
+00:05:39.280 --> 00:05:40.280
+something about the data.
+
+00:05:40.280 --> 00:05:42.480
+In this case, this is the population of countries.
+
+00:05:42.480 --> 00:05:44.960
+So this big red one here is India
+
+00:05:44.960 --> 00:05:46.760
+and this big blue one is China.
+
+00:05:46.760 --> 00:05:48.680
+This is the United States over here.
+
+00:05:48.680 --> 00:05:50.400
+And it's really important to remember.
+
+00:05:50.400 --> 00:05:53.440
+So the area, as I mentioned earlier,
+
+00:05:53.440 --> 00:05:55.280
+is what humans sort of parse
+
+00:05:55.280 --> 00:05:58.000
+when they're thinking about volume and size.
+
+00:05:58.000 --> 00:06:00.560
+So you don't want to double the diameter
+
+00:06:00.560 --> 00:06:02.840
+or double the radius of a circle.
+
+00:06:02.840 --> 00:06:05.280
+What you want to do is double the area of a circle.
+
+00:06:05.280 --> 00:06:07.240
+So if something is double the size of another,
+
+00:06:07.240 --> 00:06:08.800
+it's doubling the area.
+
+00:06:08.800 --> 00:06:12.080
+And the equation for a circle is R squared, right?
+
+00:06:12.080 --> 00:06:13.400
+Pi R squared.
+
+00:06:13.400 --> 00:06:16.280
+So it's really important to understand how to do that,
+
+00:06:16.280 --> 00:06:18.320
+to keep that in mind when you're doing these things.
+
+00:06:18.320 --> 00:06:19.800
+And so for instance, D three,
+
+00:06:19.800 --> 00:06:21.000
+which is that JavaScript library
+
+00:06:21.000 --> 00:06:23.240
+that I use to create this visualization,
+
+00:06:23.240 --> 00:06:24.560
+it actually has built into it
+
+00:06:24.560 --> 00:06:27.040
+these functions, these scaling functions.
+
+00:06:27.040 --> 00:06:30.320
+And I can use power scales, D three dot scale dot square root
+
+00:06:30.320 --> 00:06:32.080
+to automatically do this for me.
+
+00:06:32.080 --> 00:06:33.680
+But you know, you have to remember to do that.
+
+00:06:33.680 --> 00:06:36.880
+You can't sort of use your standard mode of doing things.
+
+00:06:37.920 --> 00:06:40.320
+Finally, logarithmic scales.
+
+00:06:40.320 --> 00:06:43.160
+Sometimes you have very large values in your data
+
+00:06:43.160 --> 00:06:45.240
+and your chart will get difficult to read
+
+00:06:45.240 --> 00:06:47.840
+because a few things are at one end of the spectrum
+
+00:06:47.840 --> 00:06:49.880
+and maybe the rest of it at the other end, right?
+
+00:06:49.880 --> 00:06:52.120
+Or maybe because sometimes a logarithmic scale
+
+00:06:52.120 --> 00:06:55.040
+is the best way to show rate of change over time, right?
+
+00:06:55.040 --> 00:06:58.320
+This can be visually confusing without a logarithmic scale.
+
+00:06:58.320 --> 00:07:01.120
+So this is a valid visualization technique
+
+00:07:01.120 --> 00:07:02.400
+and not something you should avoid.
+
+00:07:02.400 --> 00:07:05.000
+However, you need to be very careful
+
+00:07:05.000 --> 00:07:06.920
+and notating your charts clearly
+
+00:07:06.920 --> 00:07:08.520
+when using a logarithmic scale,
+
+00:07:08.520 --> 00:07:10.320
+especially if your audience is made up
+
+00:07:10.320 --> 00:07:13.000
+of unsophisticated chart readers.
+
+00:07:13.000 --> 00:07:15.240
+There's a huge opportunity to confuse your audience
+
+00:07:15.240 --> 00:07:16.080
+in this case.
+
+00:07:16.080 --> 00:07:18.760
+These do your best to explain the logarithmic scale
+
+00:07:18.760 --> 00:07:21.880
+in your notes and explain why you're using it.
+
+00:07:21.880 --> 00:07:24.000
+Even a real pro in data analysis
+
+00:07:24.000 --> 00:07:26.560
+can make simple mistakes in setting scales.
+
+00:07:26.560 --> 00:07:28.680
+This lesson may be very obvious to some of you,
+
+00:07:28.680 --> 00:07:30.920
+but I hope it was a good reminder if it was.
+
+00:07:30.920 --> 00:07:32.680
+And for the rest of you, take what I've said to heart.
+
+00:07:32.680 --> 00:07:35.440
+These simple rules will help you create visualizations
+
+00:07:35.440 --> 00:07:38.600
+that are more accurate, more honest, more accessible,
+
+00:07:38.600 --> 00:07:39.760
+and more effective.
