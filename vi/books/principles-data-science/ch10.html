@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên Lý Khoa Học Dữ Liệu — Chương 10 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nguyên Lý Khoa Học Dữ Liệu — Chương 10</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/principles-data-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 10</h2><p>pds-ch10-10-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1uddPEsTgvoSWo7vvAH7BV6GX_4bDz8UC"></audio><p>pds-ch10-10-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Xgg4Ja91T_1vbtuReBkB0GbZAlq3Pvus"></audio><p>pds-ch10-10-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1YWhFo8U-uXsDTMy0uplu8qooTj9tPniv"></audio></section><article class="card"><div>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên Lý Khoa Học Dữ Liệu — Chương 10 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"><style>*{box-sizing:border-box}body{overflow-x:hidden}article.card{overflow-wrap:break-word}math{max-width:100%}math[display="block"],.card div:has(>math){overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}mtable{max-width:100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}img,video{max-width:100%;height:auto}@media(max-width:640px){body{padding:.5rem;font-size:17px}.card{padding:.9rem}math{font-size:.92em}td,th{padding:.3rem .4rem}}</style></head><body><header class="site"><h1>Nguyên Lý Khoa Học Dữ Liệu — Chương 10</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/principles-data-science/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 10</h2><p>pds-ch10-10-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1uddPEsTgvoSWo7vvAH7BV6GX_4bDz8UC"></audio><p>pds-ch10-10-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Xgg4Ja91T_1vbtuReBkB0GbZAlq3Pvus"></audio><p>pds-ch10-10-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1YWhFo8U-uXsDTMy0uplu8qooTj9tPniv"></audio></section><article class="card"><div>
 <figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/b792625cfe379027a264660899de847d259ed2a8" alt="Five people with laptops at a conference table." loading="lazy" style="max-width:100%;height:auto"/><figcaption>Hình 10.1 Báo cáo là then chốt: Khi được thực hiện tốt, các báo cáo khoa học dữ liệu cung cấp các hiểu biết dựa trên bằng chứng thúc đẩy tính minh bạch bằng cách ghi chép các phương pháp và giả định được sử dụng, giúp xác định các rủi ro và cơ hội, và hỗ trợ ra quyết định. (ghi công: &quot;CC-BY-Mapbox-Uncharted-ERG_Mapbox-b041” của Mapbox/Flickr, CC BY 2.0)</figcaption></figure>
 <h2>Đề cương chương</h2>
 <ul><li>10.1 Viết một báo cáo giàu thông tin</li><li>10.2 Kiểm chứng mô hình của bạn</li><li>10.3 Tóm tắt điều hành hiệu quả</li></ul>
@@ -119,14 +119,14 @@
 <p>Một đội khoa học dữ liệu đang kiểm tra tập dữ liệu tiểu đường diabetes_data.csv sử dụng một cây quyết định phân loại (xem Ra quyết định bằng các kiến thức cơ bản về học máy) để hiểu tốt hơn cách các yếu tố như mức cholesterol, giới tính, chiều cao, cân nặng, BMI và những yếu tố khác tương quan với sự hiện diện của bệnh tiểu đường ở bệnh nhân. Sử dụng các thực hành tốt nhất mô hình hóa để đánh giá mô hình và thảo luận cách khớp quá mức sẽ được tránh.</p>
 <h4>Lời giải</h4>
 <h3>Mã Python</h3>
-<pre>  #load libraries for decision trees and visualization
+<pre>  #nạp các thư viện cho cây quyết định và trực quan hóa
   
   import pandas as pd
   from sklearn.tree import DecisionTreeClassifier, plot_tree
   from sklearn.model_selection import train_test_split
   import matplotlib.pyplot as plt
   
-  #load data. The code for your dataset will be dependent upon the file path you #set up
+  #nạp dữ liệu. Mã cho tập dữ liệu của bạn sẽ phụ thuộc vào đường dẫn tệp bạn #thiết lập
   df = pd.read_csv(&#x27;diabetes_data.csv&#x27;, index_col=&#x27;Patient number&#x27;)
   </pre>
 <p>Khi chuẩn bị dữ liệu để chạy nhiều phân tích hoặc mô hình khác nhau, khuyến nghị kiểm tra các đặc điểm dữ liệu để đảm bảo dữ liệu được định dạng đúng và có các loại dữ liệu thích hợp cho kỹ thuật phân tích hoặc mô hình hóa. Hàm df.info() cung cấp danh sách các đặc trưng của tập dữ liệu (tên cột) và loại của chúng (Dtype).</p>
@@ -142,7 +142,7 @@
   </pre>
 <p>Để chuẩn bị dữ liệu cho mô hình hóa, bạn sẽ thiết lập các đặc trưng và mục tiêu. Ngoài ra, bạn sẽ muốn thiết lập một tập dữ liệu huấn luyện và kiểm tra.</p>
 <h3>Mã Python</h3>
-<pre>  #set up data features and targets and set up training and testing datasets
+<pre>  #thiết lập các đặc trưng và mục tiêu dữ liệu và thiết lập các tập dữ liệu huấn luyện và kiểm thử
   features = df.drop(&#x27;Diabetes&#x27;, axis=1)
   targets = df[&#x27;Diabetes&#x27;]
   
@@ -161,14 +161,14 @@
 <pre>1.00.826530612244898</pre>
 <p>Độ chính xác quan sát trên tập huấn luyện sạch, ghi nhận ở 100%, trong khi độ chính xác trên tập kiểm tra thấp hơn đáng kể, ghi nhận ở 87,7%. Sự khác biệt này là một tín hiệu của khớp quá mức. Thực hiện phân tích thêm bằng cách kiểm tra độ sâu của cây và trực quan hóa nó sẽ có lợi.</p>
 <h3>Mã Python</h3>
-<pre>  #measure the depth of the tree
+<pre>  #đo độ sâu của cây
   dt.get_depth()
   </pre>
 <p>Đầu ra kết quả sẽ trông như thế này:</p>
 <pre>7</pre>
 <p>Thấy cây sâu như thế nào và số mẫu trong các nút lá minh họa mô hình có khả năng khớp quá mức trên dữ liệu. Chúng ta có thể hạn chế số cấp (độ sâu) với max_depth. Bạn có thể thử một vài giá trị dưới đây và thấy cách nó thay đổi. Ở đây, chúng ta quyết định hai vì điều đó dẫn đến các điểm huấn luyện/kiểm tra gần bằng nhau và trông như nó giảm khớp quá mức. Cắt tỉa cũng có thể được áp dụng cho các cây quyết định; như được định nghĩa trong Cây quyết định, cắt tỉa liên quan đến việc loại bỏ các phần của cây cung cấp ít sức mạnh dự đoán để cải thiện độ chính xác của mô hình và ngăn chặn khớp quá mức.</p>
 <h3>Mã Python</h3>
-<pre>  #adjust the depth of the decision tree to 2
+<pre>  #điều chỉnh độ sâu của cây quyết định thành 2
   dt = DecisionTreeClassifier(max_depth=2)
   dt.fit(x_train, y_train)
   
@@ -178,7 +178,7 @@
 <p>Đầu ra kết quả sẽ trông như:</p>
 <pre>0.93150684931506840.9081632653061225</pre>
 <h3>Mã Python</h3>
-<pre>  #create a decision tree with a max depth of 2
+<pre>  #tạo một cây quyết định với độ sâu tối đa là 2
   f = plt.figure(figsize=(8, 8))
   _ = plot_tree(dt, fontsize=10, feature_names=features.columns.tolist(), filled=True)
   </pre>
@@ -206,42 +206,42 @@
 <p>Có hai đo lường liên quan thường được sử dụng trong kiểm chứng, Tiêu chí Thông tin Akaike (AIC) và Tiêu chí Thông tin Bayes (BIC). Hầu hết các gói phần mềm thống kê sẽ tính AIC và BIC, nhưng hữu ích để thấy các công thức. Cho nn là số điểm dữ liệu, kk số tham số (hoặc bậc tự do), và LL khả năng tối đa của mô hình (xem Phân loại bằng học máy).</p>
 <p>Cả AIC và BIC là các tiêu chí được sử dụng cho lựa chọn và kiểm chứng mô hình trong ngữ cảnh các mô hình thống kê. Chúng giúp chọn mô hình tốt nhất trong một tập hợp các mô hình ứng cử viên bằng cách cân bằng độ tốt của độ phù hợp và tính phức tạp của mô hình. BIC áp đặt một hình phạt khắc nghiệt hơn đối với số tham số so với AIC và vì vậy sẽ chọn các mô hình đơn giản hơn nói chung. Trong quá trình lựa chọn mô hình, nhiều mô hình ứng cử viên khác nhau được khớp với dữ liệu. Các giá trị AIC và BIC được tính cho mỗi mô hình, và mô hình với giá trị tiêu chí thấp nhất được chọn:</p>
 <h3>Mã Python</h3>
-<pre>   # cross validation with Bayesian Information Criterion
+<pre>   # kiểm chứng chéo với Tiêu Chí Thông Tin Bayesian
   
   from sklearn.model_selection import cross_val_score, GridSearchCV
-  import numpy as np # Import numpy
+  import numpy as np # Nhập numpy
   
-  # Define the decision tree classifier
+  # Định nghĩa bộ phân loại cây quyết định
   dt = DecisionTreeClassifier()
   
-  # Perform cross-validation with 5 folds
+  # Thực hiện kiểm chứng chéo với 5 phần
   scores = cross_val_score(dt, features, targets, cv=5)
   
-  # Print the average accuracy
-  print(f&quot;Average accuracy over 5 folds: {scores.mean():.2f}&quot;)
+  # In độ chính xác trung bình
+  print(f&quot;Độ chính xác trung bình qua 5 phần: {scores.mean():.2f}&quot;)
   
-  # Define the parameter grid for grid search
+  # Định nghĩa lưới tham số cho tìm kiếm lưới
   param_grid = {
     &#x27;max_depth&#x27;: range(1, 10),
     &#x27;min_samples_leaf&#x27;: range(1, 10),
     &#x27;min_samples_split&#x27;: range(2, 10)
   }
   
-  # Perform grid search with cross-validation
+  # Thực hiện tìm kiếm lưới với kiểm chứng chéo
   grid_search = GridSearchCV(dt, param_grid, cv=5)
   grid_search.fit(features, targets)
   
-  # Print the best parameters and score
-  print(f&quot;Best parameters: {grid_search.best_params_}&quot;)
-  print(f&quot;Best score: {grid_search.best_score_:.2f}&quot;)
+  # In các tham số tốt nhất và điểm số
+  print(f&quot;Tham số tốt nhất: {grid_search.best_params_}&quot;)
+  print(f&quot;Điểm tốt nhất: {grid_search.best_score_:.2f}&quot;)
   
-  # Print the BIC score for the best model
+  # In điểm BIC cho mô hình tốt nhất
   best_model = grid_search.best_estimator_
-  bic = len(features) * np.log(len(targets)) - 2 * best_model.score(features, targets) # Now np is defined
-  print(f&quot;BIC score: {bic:.2f}&quot;)
+  bic = len(features) * np.log(len(targets)) - 2 * best_model.score(features, targets) # Giờ np đã được định nghĩa
+  print(f&quot;Điểm BIC: {bic:.2f}&quot;)
   </pre>
 <p>Đầu ra kết quả sẽ trông như thế này:</p>
-<pre>Average accuracy over 5 folds: 0.41Best parameters: {&#x27;max_depth&#x27;: 1, &#x27;min_samples_leaf&#x27;: 1, &#x27;min_samples_split&#x27;: 2}Best score: 0.72BIC score: 2165.56</pre>
+<pre>Độ chính xác trung bình qua 5 phần: 0.41Tham số tốt nhất: {&#x27;max_depth&#x27;: 1, &#x27;min_samples_leaf&#x27;: 1, &#x27;min_samples_split&#x27;: 2}Điểm tốt nhất: 0.72Điểm BIC: 2165.56</pre>
 <p>Mục tiêu của BIC là cân bằng độ phù hợp của mô hình với tính phức tạp của nó, giúp tránh khớp quá mức. Một điểm BIC thấp hơn chỉ ra một mô hình tốt hơn, vì nó gợi ý mô hình có một độ phù hợp tốt với dữ liệu đồng thời tương đối đơn giản. Ví dụ, điểm BIC 2,165.56 sẽ được coi là tốt nếu nó thấp hơn các điểm BIC của các mô hình cạnh tranh, chỉ ra nó cung cấp một cân bằng tốt hơn giữa độ tốt của độ phù hợp và tính phức tạp.</p>
 <h3>Phân tích độ nhạy</h3>
 <p>Phân tích độ nhạy là một kỹ thuật phân tích được sử dụng để xác định cách các nguồn không chắc chắn khác nhau trong các đầu vào của một mô hình hoặc hệ thống ảnh hưởng đến đầu ra của nó. Nói chung, phân tích độ nhạy được thực hiện bằng cách thay đổi các đầu vào hoặc tham số một chút — lên đến 5%, ví dụ — và sau đó kiểm tra cách đầu ra thay đổi. Nếu đầu ra thay đổi quá nhiều dưới các thay đổi nhỏ của đầu vào, thì mô hình có thể không ổn định, yêu cầu các kỹ thuật mô hình hóa khác nhau để cải thiện tính ổn định.</p>
@@ -258,40 +258,40 @@
 <h3>Mã Python</h3>
 <pre>    import random
 
-    # Define the number of simulations
+    # Định nghĩa số lần mô phỏng
     num_simulations = 1000
     
-    # Initialize a list to store the results
+    # Khởi tạo một danh sách để lưu kết quả
     results = []
     
-    # Loop through the number of simulations
+    # Lặp qua số lần mô phỏng
     for i in range(num_simulations):
-      # Randomly split the data into training and testing sets
+      # Chia ngẫu nhiên dữ liệu thành các tập huấn luyện và kiểm thử
       x_train, x_test, y_train, y_test = train_test_split(features, targets, stratify=targets, random_state=random.randint(0, 1000))
     
-      # Create a decision tree classifier
+      # Tạo một bộ phân loại cây quyết định
       model = DecisionTreeClassifier(random_state=random.randint(0, 1000))
     
-      # Train the model on the training set
+      # Huấn luyện mô hình trên tập huấn luyện
       model.fit(x_train, y_train)
     
-      # Predict on the testing set
+      # Dự đoán trên tập kiểm thử
       y_pred = model.predict(x_test)
     
-      # Calculate the accuracy
+      # Tính độ chính xác
       accuracy = (y_pred == y_test).mean()
     
-      # Store the accuracy in the results list
+      # Lưu độ chính xác vào danh sách kết quả
       results.append(accuracy)
     
-    # Calculate the average accuracy across all simulations
+    # Tính độ chính xác trung bình qua mọi lần mô phỏng
     average_accuracy = sum(results) / len(results)
     
-    # Print the average accuracy
-    print(f&quot;Average accuracy over {num_simulations} simulations: {average_accuracy:.2f}&quot;)
+    # In độ chính xác trung bình
+    print(f&quot;Độ chính xác trung bình qua {num_simulations} lần mô phỏng: {average_accuracy:.2f}&quot;)
   </pre>
 <p>Đầu ra kết quả sẽ trông như:</p>
-<pre>Average accuracy over 1000 simulations: 0.75</pre>
+<pre>Độ chính xác trung bình qua 1000 lần mô phỏng: 0.75</pre>
 <p>Độ chính xác trung bình trên các mô phỏng cho thấy một độ chính xác 75%. Các mô phỏng Monte Carlo tăng cường thêm sự hiểu biết bằng cách trình bày một cái nhìn toàn diện về đáp ứng của mô hình đối với các phân phối đầu vào đa dạng, nêu bật sự không chắc chắn tổng thể của mô hình và các giá trị ngoại lệ tiềm ẩn. Thông qua các phân tích như vậy, các hiểu biết quý giá xuất hiện về mô hình dự đoán giá nhà. Những điều này có thể bao gồm ảnh hưởng chủ yếu của vị trí đối với giá, độ nhạy đối với các giá trị ngoại lệ dữ liệu, hoặc lợi nhuận giảm dần từ các phòng ngủ bổ sung vượt quá một ngưỡng nhất định. Thông tin này trở nên quan trọng trong việc tinh chỉnh mô hình, hướng dẫn các chiến lược thu thập dữ liệu và thông báo các quyết định định giá bất động sản chính xác hơn.</p>
 <p>Phân tích độ nhạy hỗ trợ các quá trình ra quyết định trên nhiều lĩnh vực khác nhau để xây dựng một sự hiểu biết về cách các đầu vào khác nhau ảnh hưởng đến các kết quả của các mô hình hoặc dự án của chúng. Bằng cách thay đổi cẩn thận các yếu tố quan trọng và xem cách các kết quả dịch chuyển, phân tích độ nhạy làm cho việc thấy cách các đầu vào khác nhau liên kết với các đầu ra dễ dàng hơn. Quá trình này đưa ra một sự hiểu biết tốt hơn về yếu tố nào quan trọng nhất cho các kết quả cuối cùng. Phân tích độ nhạy là một thành phần quan trọng của mục phân tích dữ liệu của báo cáo kỹ thuật của bạn, thể hiện các mô hình vững chắc như thế nào, qua đó củng cố lòng tin các nhà tài trợ dự án có vào phương pháp mô hình hóa đã chọn của bạn.</p>
 <h3>Ghi chép điểm mạnh và điểm yếu</h3>
@@ -333,45 +333,45 @@
 <pre>    !pip install fpdf
     from fpdf import FPDF
     
-    # Define a custom PDF class that inherits from FPDF
+    # Định nghĩa một lớp PDF tùy chỉnh kế thừa từ FPDF
     class PDF(FPDF):
       def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.set_margins(25.4, 25.4, 25.4) # Set 1-inch margins (25.4 mm)
+        self.set_margins(25.4, 25.4, 25.4) # Đặt lề 1 inch (25,4 mm)
         
-    # Define the header method
+    # Định nghĩa phương thức tiêu đề
       def header(self):
-        self.set_font(&#x27;Arial&#x27;, &#x27;B&#x27;, 12) # Set the font for the header
-        self.cell(0, 10, &#x27;Executive Summary&#x27;, 0, 1, &#x27;C&#x27;) # Add the header text
+        self.set_font(&#x27;Arial&#x27;, &#x27;B&#x27;, 12) # Đặt phông chữ cho tiêu đề
+        self.cell(0, 10, &#x27;Executive Summary&#x27;, 0, 1, &#x27;C&#x27;) # Thêm văn bản tiêu đề
     
-    # Define a method to add chapter titles
+    # Định nghĩa một phương thức để thêm tiêu đề chương
       def chapter_title(self, title):
-        self.set_font(&#x27;Arial&#x27;, &#x27;B&#x27;, 10) # Set the font for chapter titles
-        self.cell(0, 10, title, 0, 1, &#x27;L&#x27;) # Add the chapter title
-        self.ln(2) # Adjust the line break for single spacing
+        self.set_font(&#x27;Arial&#x27;, &#x27;B&#x27;, 10) # Đặt phông chữ cho tiêu đề chương
+        self.cell(0, 10, title, 0, 1, &#x27;L&#x27;) # Thêm tiêu đề chương
+        self.ln(2) # Điều chỉnh ngắt dòng cho giãn dòng đơn
     
-    # Define a method to add chapter body text
+    # Định nghĩa một phương thức để thêm văn bản thân chương
       def chapter_body(self, body):
-        self.set_font(&#x27;Arial&#x27;, &#x27;&#x27;, 10) # Set the font for the body text
-        self.multi_cell(0, 5, body) # Add the body text with decreased line spacing
-        self.ln(2) # Adjust the line break for single spacing
+        self.set_font(&#x27;Arial&#x27;, &#x27;&#x27;, 10) # Đặt phông chữ cho văn bản thân
+        self.multi_cell(0, 5, body) # Thêm văn bản thân với giãn dòng giảm
+        self.ln(2) # Điều chỉnh ngắt dòng cho giãn dòng đơn
     
-    # Define a function to create the executive summary
+    # Định nghĩa một hàm để tạo bản tóm tắt điều hành
     def create_executive_summary(title, sections):
-      pdf = PDF() # Create a PDF object
-      pdf.add_page() # Add a page
-      pdf.chapter_title(title) # Add the main title
-      for section_title, section_body in sections.items(): # Loop through sections
-        pdf.chapter_title(section_title) # Add section title
-        pdf.chapter_body(section_body) # Add section body text
-      pdf.output(&#x27;executive_summary.pdf&#x27;) # Generate and save the PDF to current directory 
+      pdf = PDF() # Tạo một đối tượng PDF
+      pdf.add_page() # Thêm một trang
+      pdf.chapter_title(title) # Thêm tiêu đề chính
+      for section_title, section_body in sections.items(): # Lặp qua các mục
+        pdf.chapter_title(section_title) # Thêm tiêu đề mục
+        pdf.chapter_body(section_body) # Thêm văn bản thân mục
+      pdf.output(&#x27;executive_summary.pdf&#x27;) # Tạo và lưu PDF vào thư mục hiện tại 
     
-    # Content of the executive summary
-    title = &#x27;Applying Data Science Techniques to Detect Diabetes&#x27;
+    # Nội dung của bản tóm tắt điều hành
+    title = &#x27;Ứng Dụng Các Kỹ Thuật Khoa Học Dữ Liệu để Phát Hiện Bệnh Tiểu Đường&#x27;
     sections = {
-      &#x27;Purpose of the Study&#x27;: &#x27;This research study aimed to analyze patient health data and physical characteristics to detect diabetes using a classification decision tree model. The primary goal is to identify key predictors of diabetes and develop an accurate model for early detection and diagnosis. The study utilized a dataset comprising health metrics (i.e., cholesterol, glucose, HDL cholesterol, systolic BP, diastolic BP) and physical characteristics (i.e., sex, age, height, weight, BMI, waist, hip) of patients. A classification decision tree model was employed to analyze the data, leveraging its ability to handle both numerical and categorical data, interpretability, and effectiveness in identifying significant predictors of diabetes.&#x27;,
-      &#x27;Findings&#x27;: &#x27;The study found that glucose levels, BMI, and waist circumference are the most significant predictors of diabetes using a classification decision tree model. This model achieved high accuracy (91%) in detecting diabetes, indicating its effectiveness in correctly identifying both diabetic and nondiabetic patients. While sex and age were included, they had less impact compared to the health metrics. The research highlights the potential of this model to improve early diabetes detection and suggests further refinement and integration into clinical practice, alongside public health initiatives, to manage obesity and glucose levels for diabetes prevention.&#x27;,
-      &#x27;Recommendation&#x27;: &#x27;Based on the findings of the study, we recommend integrating the classification decision tree model into clinical practice to enhance early detection and diagnosis of diabetes. By utilizing this model, health care providers can identify at-risk individuals more effectively, enabling timely intervention and management. Additionally, further research is encouraged to refine the model and explore the inclusion of other relevant health metrics and demographic factors to improve its predictive accuracy. The findings should also inform public health initiatives aimed at reducing obesity and managing glucose levels, thereby contributing to diabetes prevention and overall population health improvement.&#x27;
+      &#x27;Mục Đích của Nghiên Cứu&#x27;: &#x27;Nghiên cứu này nhằm phân tích dữ liệu sức khỏe và đặc điểm thể chất của bệnh nhân để phát hiện bệnh tiểu đường bằng mô hình cây quyết định phân loại. Mục tiêu chính là xác định các yếu tố dự báo chính của bệnh tiểu đường và phát triển một mô hình chính xác để phát hiện và chẩn đoán sớm. Nghiên cứu sử dụng một tập dữ liệu gồm các chỉ số sức khỏe (tức cholesterol, glucose, cholesterol HDL, huyết áp tâm thu, huyết áp tâm trương) và đặc điểm thể chất (tức giới tính, tuổi, chiều cao, cân nặng, BMI, vòng eo, vòng hông) của bệnh nhân. Một mô hình cây quyết định phân loại được dùng để phân tích dữ liệu, tận dụng khả năng xử lý cả dữ liệu số và dữ liệu phân loại, khả năng diễn giải và hiệu quả trong việc xác định các yếu tố dự báo quan trọng của bệnh tiểu đường.&#x27;,
+      &#x27;Phát Hiện&#x27;: &#x27;Nghiên cứu phát hiện mức glucose, BMI và chu vi vòng eo là các yếu tố dự báo quan trọng nhất của bệnh tiểu đường khi dùng mô hình cây quyết định phân loại. Mô hình này đạt độ chính xác cao (91%) trong việc phát hiện bệnh tiểu đường, cho thấy hiệu quả trong việc xác định đúng cả bệnh nhân tiểu đường và không tiểu đường. Mặc dù giới tính và tuổi được đưa vào, chúng có tác động ít hơn so với các chỉ số sức khỏe. Nghiên cứu nhấn mạnh tiềm năng của mô hình này trong việc cải thiện phát hiện sớm bệnh tiểu đường và đề xuất tiếp tục tinh chỉnh và tích hợp vào thực hành lâm sàng, cùng với các sáng kiến y tế công cộng, để quản lý béo phì và mức glucose nhằm phòng ngừa bệnh tiểu đường.&#x27;,
+      &#x27;Khuyến Nghị&#x27;: &#x27;Dựa trên các phát hiện của nghiên cứu, chúng tôi khuyến nghị tích hợp mô hình cây quyết định phân loại vào thực hành lâm sàng để tăng cường phát hiện và chẩn đoán sớm bệnh tiểu đường. Bằng cách sử dụng mô hình này, các nhà cung cấp dịch vụ chăm sóc sức khỏe có thể xác định những cá nhân có nguy cơ hiệu quả hơn, cho phép can thiệp và quản lý kịp thời. Ngoài ra, cần khuyến khích nghiên cứu thêm để tinh chỉnh mô hình và khám phá việc đưa vào các chỉ số sức khỏe và yếu tố nhân khẩu học liên quan khác nhằm cải thiện độ chính xác dự báo của nó. Các phát hiện cũng nên định hướng các sáng kiến y tế công cộng nhằm giảm béo phì và quản lý mức glucose, qua đó góp phần phòng ngừa bệnh tiểu đường và cải thiện sức khỏe dân số nói chung.&#x27;
     }
     
     create_executive_summary(title, sections)
@@ -381,11 +381,11 @@
 <h3>Khám phá thêm</h3>
 <h4>Tài nguyên bổ sung</h4>
 <p>Nhiều bài viết và sách hữu ích đã được viết về viết kỹ thuật và truyền đạt các phát hiện khoa học dữ liệu. Một danh sách ngắn gọn được bao gồm tại đây, và chúng tôi khuyến khích người đọc tiếp tục học tập của họ về giai đoạn quan trọng này của quá trình khoa học dữ liệu:</p>
-<p>Bettes, S. (2019). Audience. In M. Beilfus, S. Bettes, &amp; K. Peterson (Eds.), Technical and professional writing genres: A study in theory and practice. OKState. https://open.library.okstate.edu/technicalandprofessionalwriting/chapter/chapter-2/</p>
-<p>Brownlee, J. (2021, February 1). Sensitivity analysis of dataset size vs. model performance. Machine Learning Mastery. https://machinelearningmastery.com/sensitivity-analysis-of-dataset-size-vs-model-performance/</p>
+<p>Bettes, S. (2019). Audience. In M. Beilfus, S. Bettes, &amp; K. Peterson (Eds.), Các thể loại viết kỹ thuật và chuyên nghiệp: Một nghiên cứu về lý thuyết và thực hành. OKState. https://open.library.okstate.edu/technicalandprofessionalwriting/chapter/chapter-2/</p>
+<p>Brownlee, J. (2021, February 1). Phân tích độ nhạy của kích thước tập dữ liệu so với hiệu năng mô hình. Machine Learning Mastery. https://machinelearningmastery.com/sensitivity-analysis-of-dataset-size-vs-model-performance/</p>
 <p>Hotz, N. (2024, April 5). 15 data science documentation best practices. Data Science and AI Project Management Blog. https://www.datascience-pm.com/documentation-best-practices</p>
-<p>Intelligent Editing. (2021, June 9). How to understand your audience in technical writing. PerfectIt. https://intelligentediting.com/blog/how-to-understand-your-audience-in-technical-writing</p>
-<p>Kazakoff, M. (2023, May). Delivering the facts. The Actuary. https://www.theactuary.com/2023/05/04/delivering-facts</p>
+<p>Intelligent Editing. (2021, June 9). Cách hiểu khán giả của bạn trong viết kỹ thuật. PerfectIt. https://intelligentediting.com/blog/how-to-understand-your-audience-in-technical-writing</p>
+<p>Kazakoff, M. (2023, May). Truyền đạt các sự kiện. The Actuary. https://www.theactuary.com/2023/05/04/delivering-facts</p>
 <p>Marino, V., &amp; Dragan, D. (2018, July). Science communication with diverse audiences. Adult Development &amp; Aging News. https://www.apadivisions.org/division-20/publications/newsletters/adult-development/2018/07/sharing-research-effectively</p>
 <p>Tập dữ liệu</p>
 <p>Lưu ý: Các tập dữ liệu chính được tham chiếu trong mã chương cũng có thể được tải xuống tại đây.</p>

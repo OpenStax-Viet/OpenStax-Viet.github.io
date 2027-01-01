@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 11 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 11</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 11</h2><p>py-ch11-11-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ajX_OAUFclRZhwzHNQ-hx5GhJ02KZMM_"></audio><p>py-ch11-11-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ZKqxGTpaSRJl6CxKMQR9_Nmiv_VJpSqx"></audio><p>py-ch11-11-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1oyUzxH-sHLCI5fwV3kNT9PYKddHSTDw2"></audio><p>py-ch11-11-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=194l86VSb1SyCavPpfDPRBf8ksS1zLRFu"></audio><p>py-ch11-11-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Atopj4KeRGcor-sQbtNWHpX6fBR2NmoT"></audio></section><article class="card"><div>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 11 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"><style>*{box-sizing:border-box}body{overflow-x:hidden}article.card{overflow-wrap:break-word}math{max-width:100%}math[display="block"],.card div:has(>math){overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}mtable{max-width:100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}img,video{max-width:100%;height:auto}@media(max-width:640px){body{padding:.5rem;font-size:17px}.card{padding:.9rem}math{font-size:.92em}td,th{padding:.3rem .4rem}}</style></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 11</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 11</h2><p>py-ch11-11-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ajX_OAUFclRZhwzHNQ-hx5GhJ02KZMM_"></audio><p>py-ch11-11-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1ZKqxGTpaSRJl6CxKMQR9_Nmiv_VJpSqx"></audio><p>py-ch11-11-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1oyUzxH-sHLCI5fwV3kNT9PYKddHSTDw2"></audio><p>py-ch11-11-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=194l86VSb1SyCavPpfDPRBf8ksS1zLRFu"></audio><p>py-ch11-11-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1Atopj4KeRGcor-sQbtNWHpX6fBR2NmoT"></audio></section><article class="card"><div>
 <figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/123ae8e53f6fcb71b2aabecfc38a14758ac1f6ad" alt="a photograph of apples in different colors, separated into different baskets" loading="lazy" style="max-width:100%;height:auto"/>
     <figcaption>Hình 11.1 ghi công: sửa đổi từ tác phẩm &quot;Fresh, bright apples newly picked&quot; của Colorado State University Extension/Flickr, Phạm vi công cộng</figcaption></figure>
 <h2>Dàn ý chương</h2>
@@ -54,10 +54,10 @@
 <pre>    class Cat:
       def __init__(self):
         self.name = &#x27;Kitty&#x27;
-        self.breed = &#x27;domestic short hair&#x27;
+        self.breed = &#x27;mèo nhà lông ngắn&#x27;
         self.age = 1
       def print_info(self):
-        print(self.name, &#x27;is a &#x27;, self.age, &#x27;yr old&#x27;, self.breed)
+        print(self.name, &#x27;là một &#x27;, self.age, &#x27;tuổi&#x27;, self.breed)
     
     pet_1 = Cat()
     pet_2 = Cat()</pre>
@@ -98,7 +98,7 @@
     12B
     Jules Laurent</pre>
 <p>Đầu ra là:</p>
-<pre>    Passenger Jules Laurent departs on flight # 2121 at 11:45 from KEF D22B in seat 12B</pre>
+<pre>    Hành khách Jules Laurent khởi hành trên chuyến bay # 2121 lúc 11:45 từ KEF D22B ở ghế 12B</pre>
 <h3>Thử đi</h3>
 <h4>Tạo lớp cho sách giả tưởng</h4>
 <p>Viết lớp, Book, như mô tả dưới đây. Sau đó tạo hai thể hiện và gán mỗi thuộc tính thể hiện với giá trị đọc từ đầu vào.</p>
@@ -109,19 +109,19 @@
 <p>Phương thức:</p>
 <ul><li>__init__(): khởi tạo thuộc tính thể hiện</li><li>print_info(): in thông tin sách (cung cấp trong mẫu)</li></ul>
 <p>Đầu vào cho trước:</p>
-<pre>    Lord of the Bracelets
+<pre>    Chúa Tể của Những Chiếc Vòng Tay
     Blake R. R. Brown
     1999
     423
-    A Match of Thrones
+    Trận Đấu Ngai Vàng
     Terry R. R. Thomas
     2020
     761</pre>
 <p>Đầu ra là:</p>
-<pre>    Lord of the Bracelets by Blake R. R. Brown published by Fantasy Tomes
-    in 1999 with 423 pages
-    A Match of Thrones by Terry R. R. Thomas published by Fantasy Tomes
-    in 2020 with 761 pages</pre>
+<pre>    Chúa Tể của Những Chiếc Vòng Tay của Blake R. R. Brown do Fantasy Tomes xuất bản
+    năm 1999 với 423 trang
+    Trận Đấu Ngai Vàng của Terry R. R. Thomas do Fantasy Tomes xuất bản
+    năm 2020 với 761 trang</pre>
 <h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Tên lớp là gì?</li><li>Điều nào sau đây là thể hiện lớp Cat?</li><li>Điều nào sau đây là thuộc tính?</li><li>Tên thích hợp nào theo khuyến nghị PEP 8?</li><li>__init__() gọi bao nhiêu lần?</li><li>self biểu diễn gì trên dòng 5?</li><li>Dòng nào khởi tạo thuộc tính thể hiện length?</li><li>Thuộc tính room_1 khởi tạo thành gì?</li><li>Thuộc tính thể hiện nào?</li><li>Đầu ra mới là gì?</li><li>Đầu ra mới là gì?</li><li>Đầu ra mới là gì?</li></ul></div>
 <div>
 <h2>11.3 Phương thức thể hiện</h2>

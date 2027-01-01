@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 8 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 8</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 8</h2><p>py-ch08-8-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1vEV6_jHdNC5PmuF7X__fp3dHXQ7Mpl4h"></audio><p>py-ch08-8-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1YJt4yclW8Cdd8eAMqZ5YUjdAX9BwFmyt"></audio><p>py-ch08-8-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18GydVUNRNfkpjmB8n2Aw2c7W4QGWf8Si"></audio><p>py-ch08-8-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1kstAp5OR6fIridrAHyn0E9lSDLXQdWEM"></audio><p>py-ch08-8-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1N36jM18a_jmpEq5Ud-p194syw5oFXFRG"></audio></section><article class="card"><div>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 8 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"><style>*{box-sizing:border-box}body{overflow-x:hidden}article.card{overflow-wrap:break-word}math{max-width:100%}math[display="block"],.card div:has(>math){overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}mtable{max-width:100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}img,video{max-width:100%;height:auto}@media(max-width:640px){body{padding:.5rem;font-size:17px}.card{padding:.9rem}math{font-size:.92em}td,th{padding:.3rem .4rem}}</style></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 8</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 8</h2><p>py-ch08-8-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1vEV6_jHdNC5PmuF7X__fp3dHXQ7Mpl4h"></audio><p>py-ch08-8-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1YJt4yclW8Cdd8eAMqZ5YUjdAX9BwFmyt"></audio><p>py-ch08-8-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18GydVUNRNfkpjmB8n2Aw2c7W4QGWf8Si"></audio><p>py-ch08-8-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1kstAp5OR6fIridrAHyn0E9lSDLXQdWEM"></audio><p>py-ch08-8-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1N36jM18a_jmpEq5Ud-p194syw5oFXFRG"></audio></section><article class="card"><div>
 <figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/5d912b63cc00e3da9a6f6423e948f86f26132c33" alt="An image tiles held together with string, with characters written on tiles, reading &quot;Illuminate&quot;" loading="lazy" style="max-width:100%;height:auto"/>
-    <figcaption>Hình 8.1 ghi công: sửa đổi từ tác phẩm &quot;Project 366 #65: 050316 A Night On The Tiles&quot;, của Pete/Flickr, CC BY 2.0</figcaption></figure>
+    <figcaption>Hình 8.1 ghi công: sửa đổi từ tác phẩm &quot;Project 366 #65: 050316 Một Đêm Trên Những Viên Gạch&quot;, của Pete/Flickr, CC BY 2.0</figcaption></figure>
 <h2>Dàn ý chương</h2>
 <ul><li>8.1 Phép toán chuỗi</li><li>8.2 Cắt chuỗi</li><li>8.3 Tìm kiếm/kiểm tra chuỗi</li><li>8.4 Định dạng chuỗi</li><li>8.5 Tách/nối chuỗi</li><li>8.6 Tóm tắt chương</li></ul>
 <h2>Giới thiệu</h2>
@@ -24,10 +24,10 @@
 <p>Trong ví dụ dưới đây, phương thức chuỗi lower() và upper() được gọi trên biến chuỗi x để chuyển đổi mọi ký tự thành chữ thường và chữ hoa, tương ứng.</p>
 <pre>    x = &quot;Apples&quot;
 
-    # The lower() method converts a string to all lowercase characters
+    # Phương thức lower() chuyển một chuỗi thành toàn chữ thường
     print(x.lower())
 
-    # The upper() method converts a string to all uppercase characters
+    # Phương thức upper() chuyển một chuỗi thành toàn chữ hoa
     print(x.upper())</pre>
 <p>Đầu ra mã trên là:</p>
 <pre>    apples
@@ -174,7 +174,7 @@ for i in word:
 <h3>Ví dụ 8.4</h3>
 <h4>Lấy phần phút của thời gian</h4>
 <p>Xét giá trị thời gian cho như phần của chuỗi dùng định dạng &quot;hh:mm&quot; với &quot;hh&quot; biểu diễn giờ và &quot;mm&quot; biểu diễn phút. Để truy xuất chỉ phần phút của chuỗi, mã sau có thể dùng:</p>
-<pre>    time_string = &quot;The time is 12:50&quot;
+<pre>    time_string = &quot;Thời gian là 12:50&quot;
     index = time_string.index(&quot;:&quot;)
     print(time_string[index+1:index+3])</pre>
 <p>Đầu ra mã trên là:</p>
@@ -182,17 +182,17 @@ for i in word:
 <h3>Khái niệm trong thực hành</h3>
 <h4>Dùng index() định vị chuỗi con</h4>
 <ul><li>3</li><li>4</li><li>-3</li><li>3</li><li>4</li><li>ValueError</li></ul>
-<pre>sentence = &quot;This is a sentence&quot;
+<pre>sentence = &quot;Đây là một câu&quot;
 index = sentence.index(&quot; &quot;)
 print(sentence[:index])</pre>
 <ul><li>&quot;This&quot;</li><li>&quot;This &quot;</li><li>&quot;sentence&quot;</li></ul>
 <h3>Thử đi</h3>
 <h4>Tìm mọi khoảng trắng</h4>
 <p>Viết chương trình, cho chuỗi, đếm số ký tự khoảng trắng trong chuỗi. Ngoài ra, in chuỗi cho trước với mọi khoảng trắng loại bỏ.</p>
-<pre>    Input: &quot;This is great&quot;</pre>
+<pre>    Input: &quot;Điều này thật tuyệt&quot;</pre>
 <pre>    Prints:
     2
-    Thisisgreat</pre>
+    Điềunàythậttuyệt</pre>
 <h3>Câu hỏi và chú thích bảng bổ sung</h3><ul><li>Đầu ra của (&quot;a&quot; in &quot;an umbrella&quot;) là gì?</li><li>Đầu ra của (&quot;ab&quot; in &quot;arbitrary&quot;) là gì?</li><li>Đầu ra của (&quot;&quot; in &quot;string&quot;) là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra mã sau là gì?</li><li>Đầu ra của (&quot;aaa&quot;.count(&quot;a&quot;)) là gì?</li><li>Đầu ra của (&quot;weather&quot;.count(&quot;b&quot;)) là gì?</li><li>Đầu ra của (&quot;aaa&quot;.count(&quot;aa&quot;)) là gì?</li><li>Đầu ra của &quot;banana&quot;.find(&quot;a&quot;) là gì?</li><li>Đầu ra của &quot;banana&quot;.find(&quot;c&quot;) là gì?</li><li>Đầu ra của &quot;b&quot;.find(&quot;banana&quot;) là gì?</li><li>Đầu ra của &quot;school&quot;.index(&quot;o&quot;) là gì?</li><li>Đầu ra của &quot;school&quot;.index(&quot;ooo&quot;) là gì?</li><li>Đầu ra mã sau là gì?</li></ul></div>
 <div>
 <h2>8.4 Định dạng chuỗi</h2>
@@ -205,22 +205,22 @@ print(sentence[:index])</pre>
 <p>Trường thay thế dùng định nghĩa mẫu tạo nhiều giá trị chuỗi tuân thủ định dạng cho trước. Ví dụ dưới đây trình bày hai giá trị chuỗi dùng cùng mẫu đưa yêu cầu đến cá nhân khác nhau học khóa học khác nhau.</p>
 <h3>Ví dụ 8.5</h3>
 <h4>Giá trị chuỗi từ cùng mẫu</h4>
-<pre>    Dear John, I&#x27;d like to take a programming course with Prof. Potter.
+<pre>    John thân mến, tôi muốn học một khóa lập trình với Giáo sư Potter.
 
-    Dear Kishwar, I&#x27;d like to take a math course with Prof. Robinson.</pre>
+    Kishwar thân mến, tôi muốn học một khóa toán với Giáo sư Robinson.</pre>
 <p>Trong ví dụ trên, trường thay thế là 1) tên cá nhân yêu cầu được đưa đến, 2) tiêu đề khóa học, và 3) tên giảng viên. Để tạo mẫu, trường thay thế có thể thêm với {} trình bày chỗ giữ cho đầu vào người dùng. Phương thức format() dùng truyền đầu vào cho trường thay thế trong mẫu chuỗi.</p>
 <h3>Ví dụ 8.6</h3>
 <h4>Định dạng mẫu chuỗi cho yêu cầu đăng ký khóa học</h4>
 <p>Mẫu chuỗi với trường thay thế định nghĩa dưới đây tạo giá trị chuỗi với đối số đầu vào khác nhau. Phương thức format() dùng truyền đầu vào đến mẫu theo cùng thứ tự.</p>
-<pre>    s = &quot;Dear {}, I&#x27;d like to take a {} course with Prof. {}.&quot;
+<pre>    s = &quot;Dear {}, I muốn học một khóa {} với Giáo sư {}.&quot;
 
     print(s)
     print(s.format(&quot;John&quot;, &quot;programming&quot;, &quot;Potter&quot;))
     print(s.format(&quot;Kishwar&quot;, &quot;math&quot;, &quot;Robinson&quot;))</pre>
 <p>Đầu ra mã trên là:</p>
-<pre>    Dear {}, I&#x27;d like to take a {} course with Prof. {}.
-    Dear John, I&#x27;d like to take a programming course with Prof. Potter.
-    Dear Kishwar, I&#x27;d like to take a math course with Prof. Robinson.</pre>
+<pre>    Dear {}, I muốn học một khóa {} với Giáo sư {}.
+    John thân mến, tôi muốn học một khóa lập trình với Giáo sư Potter.
+    Kishwar thân mến, tôi muốn học một khóa toán với Giáo sư Robinson.</pre>
 <h3>Khái niệm trong thực hành</h3>
 <h4>Mẫu chuỗi và định dạng</h4>
 <ul><li>Ana</li><li>Hello Ana</li><li>Hello Ana!</li><li>One1</li><li>One:1</li><li>1:One</li><li>one</li><li>two</li><li>onetwothree</li></ul>
@@ -229,26 +229,26 @@ print(sentence[:index])</pre>
 <h3>Ví dụ 8.7</h3>
 <h4>Mẫu thời tiết mùa dùng trường thay thế có tên</h4>
 <p>Đối số thay thế có tên là cách thuận tiện gán thẻ tên cho trường thay thế và truyền giá trị liên quan trường thay thế dùng tên tương ứng (thay vì truyền giá trị theo thứ tự).</p>
-<pre>    s = &quot;Weather in {season} is {temperature}.&quot;
+<pre>    s = &quot;Thời tiết vào {season} thì {temperature}.&quot;
 
     print(s)
     print(s.format(season = &quot;summer&quot;, temperature = &quot;hot&quot;))
     print(s.format(season = &quot;winter&quot;, temperature = &quot;cold&quot;))</pre>
 <p>Đầu ra mã trên là:</p>
-<pre>    Weather in {season} is {temperature}.
-    Weather in summer is hot.
-    Weather in winter is cold.</pre>
+<pre>    Thời tiết vào {season} thì {temperature}.
+    Thời tiết mùa hè nóng.
+    Thời tiết mùa đông lạnh.</pre>
 <h3>Dùng nhiều lần đối số có tên</h3>
 <p>Vì trường thay thế có tên tham chiếu dùng khóa tên, trường thay thế có tên có thể xuất hiện và dùng hơn một lần trong mẫu. Ngoài ra, thứ tự vị trí không cần thiết khi trường thay thế có tên dùng.</p>
-<pre>    s = &quot;Weather in {season} is {temperature}; very very {temperature}.&quot;
+<pre>    s = &quot;Thời tiết vào {season} thì {temperature}; rất rất {temperature}.&quot;
 
     print(s)
     print(s.format(season = &quot;summer&quot;, temperature = &quot;hot&quot;))
     print(s.format(temperature = &quot;cold&quot;, season = &quot;winter&quot;))</pre>
 <p>Đầu ra mã trên là:</p>
-<pre>    Weather in {season} is {temperature}; very very {temperature}.
-    Weather in summer is hot; very very hot.
-    Weather in winter is cold; very very cold.</pre>
+<pre>    Thời tiết vào {season} thì {temperature}; rất rất {temperature}.
+    Thời tiết mùa hè nóng; rất rất nóng.
+    Thời tiết mùa đông lạnh; rất rất lạnh.</pre>
 <h3>Khái niệm trong thực hành</h3>
 <h4>Ví dụ trường thay thế có tên</h4>
 <ul><li>Hey name!</li><li>Hey Bengio</li><li>Hey Bengio!</li><li>Hey name!</li><li>KeyError</li><li>Hey Bengio!</li></ul>
@@ -261,25 +261,25 @@ print(&quot;{greeting} {name}&quot;.format(greeting = greeting, name = name))</p
 <p>Trường thay thế đánh số có thể dùng giá trị đối số cho nhiều trường thay thế bằng cách dùng cùng chỉ mục đối số. Ví dụ dưới đây minh họa cách đối số dùng cho hơn một trường thay thế đánh số.</p>
 <h3>Ví dụ 8.8</h3>
 <h4>Trường thay thế đánh số xây dựng cụm từ</h4>
-<p>Trường thay thế đánh số dùng trong ví dụ này xây dựng cụm từ như &quot;very very cold&quot; hoặc &quot;very hot&quot;.</p>
+<p>Trường thay thế đánh số dùng trong ví dụ này xây dựng cụm từ như &quot;rất rất lạnh&quot; hoặc &quot;rất nóng&quot;.</p>
 <pre>    template1 = &quot;{0} {0} {1}&quot;
     template2 = &quot;{0} {1}&quot;
 
     print(template1.format(&quot;very&quot;, &quot;cold&quot;))
     print(template2.format(&quot;very&quot;, &quot;hot&quot;))</pre>
 <p>Đầu ra mã trên là:</p>
-<pre>    very very cold
-    very hot</pre>
+<pre>    rất rất lạnh
+    rất nóng</pre>
 <h3>Định dạng độ dài và căn chỉnh chuỗi</h3>
 <p>Định dạng độ dài chuỗi có thể cần chuẩn hóa kiểu đầu ra khi nhiều giá trị chuỗi cùng ngữ cảnh đang tạo và in. Ví dụ dưới đây trình bày trường hợp dùng định dạng chuỗi in bảng với cột độ dài tối thiểu và căn chỉnh cụ thể.</p>
 <h3>Ví dụ 8.9</h3>
 <h4>Bảng định dạng danh sách lớp</h4>
 <p>Bảng định dạng danh sách lớp</p>
-<pre>    Student Name              Major          Grade
+<pre>    Tên Sinh Viên              Chuyên Ngành          Điểm
     ----------------------------------------------
-    Manoj Sara          Computer Science        A-
-    Gabriel Wang     Electrical Engineering      A
-    Alex Narayanan       Social Sciences        A+</pre>
+    Manoj Sara          Khoa Học Máy Tính        A-
+    Gabriel Wang     Kỹ Thuật Điện      A
+    Alex Narayanan       Khoa Học Xã Hội        A+</pre>
 <p>Trong ví dụ trên, bảng định dạng thành ba cột. Cột đầu tiên chiếm 15 ký tự và căn trái. Cột thứ hai dùng 25 ký tự và căn giữa, và cột cuối dùng hai ký tự và căn phải. Điều khiển đặc tả định dạng căn chỉnh và độ dài dùng tạo bảng định dạng.</p>
 <p>Độ rộng trường trong đặc tả định dạng chuỗi dùng chỉ định độ dài tối thiểu chuỗi cho trước. Nếu chuỗi ngắn hơn độ dài tối thiểu cho trước, chuỗi sẽ đệm ký tự khoảng trắng. Độ rộng trường bao gồm trong trường đặc tả định dạng dùng số nguyên sau dấu hai chấm. Ví dụ: {name:15} chỉ định độ dài tối thiểu giá trị chuỗi truyền đến trường name là 15.</p>
 <p>Vì độ rộng trường có thể dùng chỉ định độ dài tối thiểu chuỗi, chuỗi có thể đệm ký tự khoảng trắng từ phải, trái hoặc cả hai để căn trái, căn phải và căn giữa, tương ứng. Loại căn chỉnh chuỗi chỉ định dùng ký tự &lt;, &gt; hoặc ^ sau dấu hai chấm khi độ dài trường chỉ định. Ví dụ: {name:^20} chỉ định trường thay thế có tên với độ dài tối thiểu 20 ký tự căn giữa.</p>
@@ -326,15 +326,15 @@ print(template.format(&quot;123456789&quot;))</pre>
 <h3>Khái niệm trong thực hành</h3>
 <h4>Ví dụ dấu phân cách chuỗi và phương thức split()</h4>
 <ul><li>[&quot;1&quot;, &quot;*&quot;, &quot;2&quot;, &quot;*&quot;, &quot;3&quot;, &quot;*&quot;]</li><li>[&quot;1&quot;, &quot;2&#x27;, &quot;3&quot;]</li><li>[1, 2, 3]</li><li>[&quot;a year includes 12 months&quot;]</li><li>[&quot;a&quot;, &quot;year&quot;, &quot;includes&quot;, 12, &quot;months&quot;]</li><li>[&quot;a&quot;, &quot;year&quot;, &quot;includes&quot;, &quot;12&quot;, &quot;months&quot;]</li></ul>
-<pre>s = &quot;&quot;&quot;This
-is a
-test&quot;&quot;&quot;
+<pre>s = &quot;&quot;&quot;Đây
+là một
+bài kiểm tra&quot;&quot;&quot;
 
 out = s.split()
 print(out)</pre>
 <ul><li>Lỗi</li><li>[&#x27;This&#x27;, &#x27;is&#x27;, &#x27;a&#x27;, &#x27;test&#x27;]</li><li>&gt;[&#x27;This&#x27;, &#x27;is a&#x27;, &#x27;test&#x27;]</li></ul>
 <h3>join()</h3>
-<p>Phương thức join() là nghịch đảo phương thức split(): danh sách giá trị chuỗi nối cùng nhau tạo một chuỗi đầu ra. Khi nối phần tử chuỗi trong danh sách, dấu phân cách thêm giữa phần tử. Ví dụ: &#x27;,&#x27;.join([&quot;this&quot;, &quot;is&quot;, &quot;great&quot;]) trả về &quot;this,is,great&quot;.</p>
+<p>Phương thức join() là nghịch đảo phương thức split(): danh sách giá trị chuỗi nối cùng nhau tạo một chuỗi đầu ra. Khi nối phần tử chuỗi trong danh sách, dấu phân cách thêm giữa phần tử. Ví dụ: &#x27;,&#x27;.join([&quot;this&quot;, &quot;is&quot;, &quot;great&quot;]) trả về &quot;điều,này,tuyệt&quot;.</p>
 <h3>Điểm kiểm tra</h3>
 <h4>join() kết hợp thẻ thành một chuỗi</h4>
 <p>join() kết hợp thẻ thành một chuỗi; chương 8, video 8</p>
@@ -343,7 +343,7 @@ print(out)</pre>
 <pre>elements = [&#x27;A&#x27;, &#x27;beautiful&#x27;, &#x27;day&#x27;, &#x27;for&#x27;, &#x27;learning&#x27;]
 
 print(&quot;,&quot;.join(elements))</pre>
-<ul><li>&#x27;A beautiful day for learning&#x27;</li><li>[&#x27;A, beautiful, day, for, learning&#x27;]</li><li>&#x27;A,beautiful,day,for,learning&#x27;</li><li>2</li><li>5</li><li>8</li></ul>
+<ul><li>&#x27;Một ngày đẹp để học tập&#x27;</li><li>[&#x27;Một, ngày, đẹp, để, học tập&#x27;]</li><li>&#x27;Một,ngày,đẹp,để,học tập&#x27;</li><li>2</li><li>5</li><li>8</li></ul>
 <pre>s = [&quot;1&quot;, &quot;2&quot;]
 out = &quot;&quot;.join(s)</pre>
 <ul><li>12</li><li>&quot;12&quot;</li><li>&quot;1 2&quot;</li></ul>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 9 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 9</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 9</h2><p>py-ch09-9-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1QVVnlbJxUrjmiiz1de4cySNQs032xKDR"></audio><p>py-ch09-9-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1UZ7366BBqkMlr2a63i7xTN8o0trCZsVB"></audio><p>py-ch09-9-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18UCeQabGHIGOLZDhmJf8k5-_RjfzCLgI"></audio><p>py-ch09-9-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1PQC9oQIhwzxaDHuCfwwDpviVmfxSXIZ3"></audio><p>py-ch09-9-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1KN1rAjwHoZTpd7UeQ5oyxoN_SJY3Xsj2"></audio></section><article class="card"><div>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhập Môn Lập Trình Python — Chương 9 — OpenStax Việt</title><link rel="stylesheet" href="../../../assets/style.css"><style>*{box-sizing:border-box}body{overflow-x:hidden}article.card{overflow-wrap:break-word}math{max-width:100%}math[display="block"],.card div:has(>math){overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}mtable{max-width:100%}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}img,video{max-width:100%;height:auto}@media(max-width:640px){body{padding:.5rem;font-size:17px}.card{padding:.9rem}math{font-size:.92em}td,th{padding:.3rem .4rem}}</style></head><body><header class="site"><h1>Nhập Môn Lập Trình Python — Chương 9</h1><p><a href="../../../" style="color:#f3efe4">← OpenStax Việt</a> · <a href="../../../books/introduction-python-programming/" style="color:#f3efe4">English</a></p></header><main><section class="card"><h2>Sách nói chương 9</h2><p>py-ch09-9-1-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1QVVnlbJxUrjmiiz1de4cySNQs032xKDR"></audio><p>py-ch09-9-2-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1UZ7366BBqkMlr2a63i7xTN8o0trCZsVB"></audio><p>py-ch09-9-3-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=18UCeQabGHIGOLZDhmJf8k5-_RjfzCLgI"></audio><p>py-ch09-9-4-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1PQC9oQIhwzxaDHuCfwwDpviVmfxSXIZ3"></audio><p>py-ch09-9-5-vi</p><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=1KN1rAjwHoZTpd7UeQ5oyxoN_SJY3Xsj2"></audio></section><article class="card"><div>
 <figure><img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20260604.144757/resources/4ff46b3dcfb4af3404eca414a49ceee99539e641" alt="A photo of a notepad and a pen. The notepad says &quot;Budget&quot; across the top, with a numbered list below&#xE2;&#x80;&#xA6;" loading="lazy" style="max-width:100%;height:auto"/>
     <figcaption>Hình 9.1 ghi công: sửa đổi từ tác phẩm &quot;Budget and Bills&quot; của Alabama Extension/Flickr, Phạm vi công cộng</figcaption></figure>
 <h2>Dàn ý chương</h2>
@@ -18,7 +18,7 @@
 <h4>Phép toán đơn giản sửa đổi danh sách</h4>
 <p>Mã dưới đây trình bày phép toán đơn giản sửa đổi danh sách.</p>
 <p>Dòng 8 trình bày phép toán append(), dòng 12 trình bày phép toán remove(), và dòng 17 trình bày phép toán pop(). Vì phép toán pop() loại bỏ phần tử cuối cùng, không tham số nào cần thiết.</p>
-<table><tr><td>1</td><td>&quot;&quot;&quot;Operations for adding and removing elements from a list.&quot;&quot;&quot;</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td># Create a list of students working on a project</td></tr><tr><td>4</td><td>student_list = [&quot;Jamie&quot;, &quot;Vicky&quot;, &quot;DeShawn&quot;, &quot;Tae&quot;]</td></tr><tr><td>5</td><td>print(student_list)</td></tr><tr><td>6</td><td></td></tr><tr><td>7</td><td># Another student joins the project. The student must be added to the list.</td></tr><tr><td>8</td><td>student_list.append(&quot;Ming&quot;)</td></tr><tr><td>9</td><td>print(student_list)</td></tr><tr><td>10</td><td></td></tr><tr><td>11</td><td># &quot;Jamie&quot; withdraws from the project. Jamie must be removed from the list.</td></tr><tr><td>12</td><td>student_list.remove(&quot;Jamie&quot;)</td></tr><tr><td>13</td><td>print(student_list)</td></tr><tr><td>14</td><td></td></tr><tr><td>15</td><td># Suppose &quot;Ming&quot; had to be removed from the list.</td></tr><tr><td>16</td><td># A pop() operation can be used since Ming is last in the list.</td></tr><tr><td>17</td><td>student_list.pop()</td></tr><tr><td>18</td><td>print(student_list)</td></tr></table>
+<table><tr><td>1</td><td>&quot;&quot;&quot;Các thao tác thêm và xóa phần tử khỏi một danh sách.&quot;&quot;&quot;</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td># Tạo danh sách học sinh đang làm một dự án</td></tr><tr><td>4</td><td>student_list = [&quot;Jamie&quot;, &quot;Vicky&quot;, &quot;DeShawn&quot;, &quot;Tae&quot;]</td></tr><tr><td>5</td><td>print(student_list)</td></tr><tr><td>6</td><td></td></tr><tr><td>7</td><td># Một học sinh khác tham gia dự án. Học sinh đó phải được thêm vào danh sách.</td></tr><tr><td>8</td><td>student_list.append(&quot;Ming&quot;)</td></tr><tr><td>9</td><td>print(student_list)</td></tr><tr><td>10</td><td></td></tr><tr><td>11</td><td># &quot;Jamie&quot; rút khỏi dự án. Jamie phải bị xóa khỏi danh sách.</td></tr><tr><td>12</td><td>student_list.remove(&quot;Jamie&quot;)</td></tr><tr><td>13</td><td>print(student_list)</td></tr><tr><td>14</td><td></td></tr><tr><td>15</td><td># Suppose &quot;Ming&quot; phải bị xóa khỏi danh sách.</td></tr><tr><td>16</td><td># Có thể dùng thao tác pop() vì Ming ở cuối danh sách.</td></tr><tr><td>17</td><td>student_list.pop()</td></tr><tr><td>18</td><td>print(student_list)</td></tr></table>
 <p>Đầu ra mã trên là:</p>
 <pre>    [&#x27;Jamie&#x27;, &#x27;Vicky&#x27;, &#x27;DeShawn&#x27;, &#x27;Tae&#x27;]
     [&#x27;Jamie&#x27;, &#x27;Vicky&#x27;, &#x27;DeShawn&#x27;, &#x27;Tae&#x27;, &#x27;Ming&#x27;]
@@ -69,22 +69,22 @@
 <ul><li>Phương thức sort() sắp xếp phần tử danh sách theo thứ tự tăng dần. Cho chuỗi, giá trị ASCII dùng và ký tự hoa đến trước ký tự thường, dẫn đến kết quả không mong đợi. Ví dụ: &quot;A&quot; sắp xếp trước &quot;a&quot; theo thứ tự tăng dần nhưng &quot;G&quot; cũng vậy; do đó, &quot;Gail&quot; đến trước &quot;apple&quot;.</li><li>Phương thức reverse() đảo ngược phần tử trong danh sách.</li></ul>
 <h3>Ví dụ 9.2</h3>
 <h4>Sắp xếp và đảo ngược danh sách</h4>
-<pre>    # Setup a list of numbers
+<pre>    # Thiết lập một danh sách các số
     num_list = [38, 92, 23, 16]
     print(num_list)
 
-    # Sort the list
+    # Sắp xếp danh sách
     num_list.sort()
     print(num_list)
 
-    # Setup a list of words
+    # Thiết lập một danh sách các từ
     dance_list = [&quot;Stepping&quot;, &quot;Ballet&quot;, &quot;Salsa&quot;, &quot;Kathak&quot;, &quot;Hopak&quot;, &quot;Flamenco&quot;, &quot;Dabke&quot;]
 
-    # Reverse the list
+    # Đảo ngược danh sách
     dance_list.reverse()
     print(dance_list)
 
-    # Sort the list
+    # Sắp xếp danh sách
     dance_list.sort()
     print(dance_list)</pre>
 <p>Đầu ra mã trên là:</p>
@@ -113,25 +113,25 @@
 <h4>Phép toán danh sách phổ biến</h4>
 <pre>    &quot;&quot;&quot;Common list operations.&quot;&quot;&quot;
 
-    # Set up a list of number
+    # Thiết lập một danh sách các số
     snum_list = [28, 92, 17, 3, -5, 999, 1]
 
-    # Set up a list of words
+    # Thiết lập một danh sách các từ
     city_list = [&quot;New York&quot;, &quot;Missoula&quot;, &quot;Chicago&quot;, &quot;Bozeman&quot;, 
     &quot;Birmingham&quot;, &quot;Austin&quot;, &quot;Sacramento&quot;]
 
-    # Usage of the max() funtion
+    # Cách dùng hàm max()
     print(max(num_list))
 
-    # max() function works for strings as well
+    # Hàm max() cũng hoạt động với chuỗi
     print(max(city_list))
     
-    # Usage of the min() funtion which also works for strings
+    # Cách dùng hàm min() cũng hoạt động với chuỗi
     print(min(num_list))
 
     print(min(city_list))
 
-    # sum() only works for a list of numbers
+    # sum() chỉ hoạt động với danh sách các số
     print(sum(num_list))</pre>
 <p>Đầu ra mã trên là:</p>
 <pre>    999
@@ -192,7 +192,7 @@ print(sum(my_list))</pre>
 <h4>Lặp danh sách của danh sách</h4>
 <p>Mã dưới đây trình bày cách lặp danh sách của danh sách.</p>
 <p>Vòng lặp ngoài trên dòng 9 đi từng phần tử cho danh sách lớn hơn. Mỗi phần tử trong danh sách lớn hơn là danh sách. Vòng lặp trong trên dòng 10 lặp qua mỗi phần tử trong mỗi danh sách lồng nhau.</p>
-<table><tr><td>1</td><td>&quot;&quot;&quot;Iterating a list-of-lists.&quot;&quot;&quot;</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td># Create a list of numbers</td></tr><tr><td>4</td><td>list1 = [[1, 2, 3],</td></tr><tr><td>5</td><td>[1, 4, 9],</td></tr><tr><td>6</td><td>[1, 8, 27]]</td></tr><tr><td>7</td><td></td></tr><tr><td>8</td><td># Iterating the list-of-lists</td></tr><tr><td>9</td><td>for row in list1:</td></tr><tr><td>10</td><td>for num in row:</td></tr><tr><td>11</td><td>print(num, end=&quot; &quot;)</td></tr><tr><td>12</td><td>print()</td></tr></table>
+<table><tr><td>1</td><td>&quot;&quot;&quot;Lặp qua một danh sách của các danh sách.&quot;&quot;&quot;</td></tr><tr><td>2</td><td></td></tr><tr><td>3</td><td># Tạo một danh sách các số</td></tr><tr><td>4</td><td>list1 = [[1, 2, 3],</td></tr><tr><td>5</td><td>[1, 4, 9],</td></tr><tr><td>6</td><td>[1, 8, 27]]</td></tr><tr><td>7</td><td></td></tr><tr><td>8</td><td># Lặp qua danh sách của các danh sách</td></tr><tr><td>9</td><td>for row in list1:</td></tr><tr><td>10</td><td>for num in row:</td></tr><tr><td>11</td><td>print(num, end=&quot; &quot;)</td></tr><tr><td>12</td><td>print()</td></tr></table>
 <p>Đầu ra mã trên là:</p>
 <pre>    1 2 3
     1 4 9
@@ -225,10 +225,10 @@ print(sum(my_list))</pre>
 <h4>Tạo danh sách mới với hiểu danh sách</h4>
 <p>Hiểu danh sách trình bày dưới đây trong mã thứ hai có cùng hiệu quả vòng lặp for thường trình bày trong mã đầu tiên. Danh sách kết quả là [0, 1, 4, 9, 16, 25, 36, 49, 64, 81] trong cả hai trường hợp.</p>
 <p>Tạo danh sách bình phương dùng vòng lặp for.</p>
-<pre>    # Create an empty List.
+<pre>    # Tạo một danh sách rỗng.
     squares_list = []
 
-    # Add items to a list, as squares of numbers starting at 0 and ending at 9.
+    # Thêm các mục vào danh sách, là bình phương của các số bắt đầu từ 0 và kết thúc ở 9.
     for i in range(10):
       squares_list.append(i*i)</pre>
 <p>Tạo danh sách bình phương dùng hiểu danh sách.</p>
@@ -237,7 +237,7 @@ print(sum(my_list))</pre>
 <h3>Ví dụ 9.6</h3>
 <h4>Bài thơ Dr. Seuss</h4>
 <p>Hiểu danh sách có thể dùng tạo danh sách dựa trên danh sách khác. Trong dòng 6, vòng lặp for viết trên danh sách poem_lines.</p>
-<table><tr><td>1</td><td># Create a list of words</td></tr><tr><td>2</td><td>words_list = [&quot;one&quot;, &quot;two&quot;, &quot;red&quot;, &quot;blue&quot;]</td></tr><tr><td>3</td><td></td></tr><tr><td>4</td><td># Use a list comprehension to create a new list called poem_lines</td></tr><tr><td>5</td><td># Inserting the word &quot;fish&quot; attached to each word in words_list</td></tr><tr><td>6</td><td>poem_lines = [w + &quot; fish&quot; for w in words_list]</td></tr><tr><td>7</td><td>for line in poem_lines:</td></tr><tr><td>8</td><td>print(line)</td></tr></table>
+<table><tr><td>1</td><td># Tạo một danh sách các từ</td></tr><tr><td>2</td><td>words_list = [&quot;one&quot;, &quot;two&quot;, &quot;red&quot;, &quot;blue&quot;]</td></tr><tr><td>3</td><td></td></tr><tr><td>4</td><td># Dùng biểu thức tạo danh sách để tạo một danh sách mới tên poem_lines</td></tr><tr><td>5</td><td># Inserting the word &quot;fish&quot; gắn với mỗi từ trong words_list</td></tr><tr><td>6</td><td>poem_lines = [w + &quot; fish&quot; for w in words_list]</td></tr><tr><td>7</td><td>for line in poem_lines:</td></tr><tr><td>8</td><td>print(line)</td></tr></table>
 <p>Đầu ra mã trên là:</p>
 <pre>    one fish
     two fish
@@ -265,7 +265,7 @@ b_list = [i+2 for i in a_list]</pre>
 
 new_list = [m for m in my_list if m &lt; 0]</pre>
 <ul><li>[21, 50, 300, 2]</li><li>[21, -1, 50, -9, 300, -50, 2]</li><li>[-1, -9, -50]</li></ul>
-<pre>my_string = &quot;This is a home.&quot;
+<pre>my_string = &quot;Đây là một ngôi nhà.&quot;
 
 new_list = [i for i in my_string if i in &#x27;aeiou&#x27;]</pre>
 <ul><li>[i, i, a, o, e]</li><li>[&#x27;i&#x27;, &#x27;i&#x27;&#x27;, &#x27;a&#x27;, &#x27;o&#x27;, &#x27;e&#x27;]</li><li>Lỗi</li></ul>
