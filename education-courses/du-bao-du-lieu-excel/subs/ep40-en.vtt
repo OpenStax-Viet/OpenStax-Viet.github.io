@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.860
+In this video, we'll put everything together and create forecast for year six.
+
+00:00:04.860 --> 00:00:09.860
+Recall we have five years of data, so we're trying to forecast the next year of sales
+
+00:00:09.860 --> 00:00:14.460
+quarterly, and we had 10 years of data we would forecast year 11.
+
+00:00:14.460 --> 00:00:16.260
+So here's the process.
+
+00:00:16.260 --> 00:00:20.580
+We use the trend line slope and intercept to predict the level of the series during each
+
+00:00:20.580 --> 00:00:22.540
+quarter of the next year.
+
+00:00:22.540 --> 00:00:29.180
+So take that intercept and slope, we'll put in x equals 21, x equals 22, x equals 23, and
+
+00:00:29.180 --> 00:00:31.980
+x equals 24 in the slope.
+
+00:00:31.980 --> 00:00:34.900
+That gives us a prediction for the level of the series.
+
+00:00:34.900 --> 00:00:39.620
+And then we'll look up the seasonal index and adjust the level by the seasonal index.
+
+00:00:39.620 --> 00:00:43.780
+For instance, if the seasonal index was two, you would double the level to get your final
+
+00:00:43.780 --> 00:00:44.780
+forecast.
+
+00:00:44.780 --> 00:00:51.460
+If the seasonal index was 0.5, you would multiply the level by 0.5 to get your final forecast.
+
+00:00:51.460 --> 00:00:52.980
+So let's show you how to do this.
+
+00:00:52.980 --> 00:00:56.500
+And we used a little trick here that you may not know called range names.
+
+00:00:56.500 --> 00:01:01.340
+In other words, I named the intercept with the word intercept and the slope with the
+
+00:01:01.340 --> 00:01:02.340
+name slope.
+
+00:01:02.340 --> 00:01:07.500
+So if you click on slope in the name box, it takes you to that cell which has been named
+
+00:01:07.500 --> 00:01:10.460
+slope, and we'll show you how to name that in a second.
+
+00:01:10.460 --> 00:01:14.320
+You click on intercept, it goes to this cell which we named intercept.
+
+00:01:14.320 --> 00:01:15.860
+So how are those names created?
+
+00:01:15.860 --> 00:01:20.180
+Well, there are several ways, but the easiest way is just select the names and what you want
+
+00:01:20.180 --> 00:01:27.260
+to name right here, and you go formulas, create from selection, names in left column.
+
+00:01:27.260 --> 00:01:33.020
+So what that does, it takes the left column of the range you selected and associates those
+
+00:01:33.020 --> 00:01:35.820
+names with the cells in the right column.
+
+00:01:35.820 --> 00:01:40.500
+So the word slope now means F1 and the word intercept now means F2.
+
+00:01:40.500 --> 00:01:44.860
+And so when I point to those cells, you'll see the word slope and you'll see the word intercept.
+
+00:01:44.860 --> 00:01:45.860
+That's a nice trick.
+
+00:01:45.860 --> 00:01:47.900
+Okay, so let's compute the level.
+
+00:01:47.900 --> 00:01:54.100
+We take that intercept, we point to it, plus we'll take the slope, notice our formulas are
+
+00:01:54.100 --> 00:02:00.860
+showing up in plain English which is really sweet, and then we multiply by the quarter number,
+
+00:02:00.860 --> 00:02:04.340
+which is 21 here and we copy it down, it'll be 22.
+
+00:02:04.340 --> 00:02:07.100
+Oh, when you name something, it's like it's dollar signs.
+
+00:02:07.100 --> 00:02:11.580
+You don't have to worry when you copy this that you had to dollar sign the intercept cell
+
+00:02:11.580 --> 00:02:13.540
+or the slope cell.
+
+00:02:13.540 --> 00:02:18.060
+So we copy this down and we see the level is going up about 7 per quarter.
+
+00:02:18.060 --> 00:02:20.380
+And that's because our trend was 6.94.
+
+00:02:20.380 --> 00:02:23.220
+Okay, well that's not the final forecast.
+
+00:02:23.220 --> 00:02:26.860
+If you think that's the final forecast, you should report, you really haven't learned much
+
+00:02:26.860 --> 00:02:29.180
+from the previous videos.
+
+00:02:29.180 --> 00:02:31.580
+We need to layer on seasonality.
+
+00:02:31.580 --> 00:02:33.980
+So quarter 21 is the first quarter.
+
+00:02:33.980 --> 00:02:39.500
+You need to look up the first quarter seasonality and those will come from column L here.
+
+00:02:39.500 --> 00:02:44.580
+In quarter 22 is the second quarter, you look up the second quarter of seasonality.
+
+00:02:44.580 --> 00:02:50.260
+So what we want to do is adjust the trend line level by the seasonal index for each quarter.
+
+00:02:50.260 --> 00:02:54.380
+So we need to look up the seasonal index in this yellow column and we're going to use
+
+00:02:54.380 --> 00:02:55.820
+a vertical lookup function.
+
+00:02:55.820 --> 00:02:59.700
+And what we're going to do is name the lookup range so we don't have to dollar sign it.
+
+00:02:59.700 --> 00:03:04.580
+So we can select these three columns and if we go to the name box, we could type the name
+
+00:03:04.580 --> 00:03:05.660
+season and hit enter.
+
+00:03:05.660 --> 00:03:10.100
+It was already in there but if you hit season and hit enter, that would have created the
+
+00:03:10.100 --> 00:03:11.100
+name.
+
+00:03:11.100 --> 00:03:15.260
+So if you select a range and you type the name of the range in the name box and hit enter,
+
+00:03:15.260 --> 00:03:16.860
+you've created that range.
+
+00:03:16.860 --> 00:03:21.660
+So when you click on season, you'll see those three columns which will be used in the vertical
+
+00:03:21.660 --> 00:03:22.660
+lookup.
+
+00:03:22.660 --> 00:03:28.340
+Okay, so what we want to do is adjust the trend line level by the seasonal index.
+
+00:03:28.340 --> 00:03:32.220
+In other words, if the seasonal index was 2, we would double the forecast from the trend
+
+00:03:32.220 --> 00:03:33.580
+line, et cetera.
+
+00:03:33.580 --> 00:03:39.140
+So we take that trend line level, then we multiply by a vertical lookup which means you
+
+00:03:39.140 --> 00:03:45.900
+want to look up the quarter of the year which comes from column D and then you want to go
+
+00:03:45.900 --> 00:03:50.500
+to the range for the lookup which we've named season so you don't have to dollar sign it
+
+00:03:50.500 --> 00:03:54.580
+because it'll be automatically dollar sign by the act of naming it.
+
+00:03:54.580 --> 00:03:59.460
+And then from the third column is where you want to find your answer for the seasonality.
+
+00:03:59.460 --> 00:04:04.500
+And then if you copy that down, that will create your forecast for each quarter.
+
+00:04:04.500 --> 00:04:09.220
+So to recap what we did here because it's fairly complex, we used the trend line to create the
+
+00:04:09.220 --> 00:04:15.300
+level for each quarter just sort of increasing the level by the slope each quarter.
+
+00:04:15.300 --> 00:04:19.580
+And then we looked up the seasonal index and multiplied that by the trend level to get
+
+00:04:19.580 --> 00:04:23.940
+our forecast for quarters 21 through 24.
+
+00:04:23.940 --> 00:04:27.820
+And that really completes the exposition of the ratio to moving average method that you'll
+
+00:04:27.820 --> 00:04:32.660
+find in most textbooks but I want to add a little wrinkle to this because the problem
+
+00:04:32.660 --> 00:04:36.620
+with the real world is the trend doesn't know it's supposed to stay constant.
+
+00:04:36.620 --> 00:04:38.200
+The trend changes over time.
+
+00:04:38.200 --> 00:04:42.260
+If you don't believe that, look at housing starts in Southern California.
+
+00:04:42.260 --> 00:04:46.580
+From 2000 through 2007 housing starts were going gangbusters.
+
+00:04:46.580 --> 00:04:52.500
+There was a really strong positive trend in housing starts starting in 2007 or 2008.
+
+00:04:52.500 --> 00:04:56.740
+I'm not sure exactly when there was a negative trend in housing starts.
+
+00:04:56.740 --> 00:05:00.940
+So basically you have to be flexible and come up with a method that lets you use a trend
+
+00:05:00.940 --> 00:05:05.220
+based on more recent data and we'll explain how that works in the next video.

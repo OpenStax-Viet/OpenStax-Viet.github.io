@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:03.220 --> 00:00:07.220
+In this video, we'll show you my solution to the chapter 4 challenge.
+
+00:00:07.220 --> 00:00:15.220
+So recall the data has for 12 different years, 2001 through 2012,
+
+00:00:15.220 --> 00:00:18.220
+our revenues for a fictitious company.
+
+00:00:18.220 --> 00:00:23.220
+And we want to fit exponential growth trend curve to this data, use it to predict
+
+00:00:23.220 --> 00:00:27.220
+2015 revenues and figure out the kegger or compound annual growth rate.
+
+00:00:27.220 --> 00:00:32.220
+So remember, don't use the 2001 through 2012 on the x-axis, use 1 through 12.
+
+00:00:32.220 --> 00:00:37.220
+So we grab the data, we do insert, line without markers.
+
+00:00:37.220 --> 00:00:42.220
+It looks pretty much like a straight line in this case, but we'll fit the exponential
+
+00:00:42.220 --> 00:00:46.220
+growth anyway. So we do add trend line, we'll do exponential
+
+00:00:46.220 --> 00:00:51.220
+equation and the R squared won't hurt us. It's pretty high, 97%.
+
+00:00:51.220 --> 00:00:55.220
+And we moved it so we can see it better and we'll make it bigger.
+
+00:00:55.220 --> 00:01:01.220
+Let's try 19 font because those subscripts are not that big.
+
+00:01:01.220 --> 00:01:07.220
+So this equation means we can predict the revenues in each year as
+
+00:01:07.220 --> 00:01:14.220
+3705.3 times each of the 0.079 times the year number where the first year is 1.
+
+00:01:14.220 --> 00:01:19.220
+And remember that means the year number for 2015 that we'll use in this equation
+
+00:01:19.220 --> 00:01:24.220
+will be a 15 and not a 2015. So let's create the prediction for each year
+
+00:01:24.220 --> 00:01:28.220
+and then we can get the keggers by taking the ratio of the predictions.
+
+00:01:28.220 --> 00:01:39.220
+So the prediction for 2001 is 3705.3 times e to the 0.079 times x where x
+
+00:01:39.220 --> 00:01:45.220
+starts at 1. And then we copy that down through 2012, which is the last year of
+
+00:01:45.220 --> 00:01:50.220
+data we have. Now let's figure out the kegger. So we take the growth rate in
+
+00:01:50.220 --> 00:01:56.220
+year 2 divided by year 1 and notice these ratios will be the same every year.
+
+00:01:56.220 --> 00:01:59.220
+And that is your kegger when you subtract 1.
+
+00:01:59.220 --> 00:02:10.220
+Every year our forecast grew by 1.08. So if we subtract 1, 1.082 minus 1 is 0.082.
+
+00:02:10.220 --> 00:02:16.680
+So then our kegger is 8.2% per year.
+
+00:02:16.680 --> 00:02:20.680
+This company is growing at a measly 8.2% per year while Cisco was growing
+
+00:02:20.680 --> 00:02:25.680
+at a hefty 77% per year. Now let's make a forecast for 2015.
+
+00:02:25.680 --> 00:02:29.680
+I would feel fairly comfortable about this forecast, more comfortable than in
+
+00:02:29.680 --> 00:02:35.680
+the Cisco situation because there's no situation that I can see where the actual
+
+00:02:35.680 --> 00:02:40.680
+sales or revenue is falling significantly below the exponential trend curve.
+
+00:02:40.680 --> 00:02:45.680
+Recall in Cisco in the last point the actual revenue fell short by a great
+
+00:02:45.680 --> 00:02:49.680
+deal of the prediction from the exponential trend curve and that's usually a warning
+
+00:02:49.680 --> 00:02:53.680
+that you can extrapolate forward. So for year 15 then basically the prediction I
+
+00:02:53.680 --> 00:03:02.680
+just copied this down and the prediction for 2015 is roughly 12.119
+
+00:03:02.680 --> 00:03:08.680
+billion if this is a million dollars and that concludes our solution to the chapter 4 challenge.

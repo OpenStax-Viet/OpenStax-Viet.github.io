@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:02.740
+In this video, we'll show you how to estimate those
+
+00:00:02.740 --> 00:00:04.740
+important seasonal indices.
+
+00:00:04.740 --> 00:00:07.380
+So I've written an outline for you of how this procedure works
+
+00:00:07.380 --> 00:00:09.220
+because it's fairly complicated.
+
+00:00:09.220 --> 00:00:12.100
+So recall the centered moving average column, which is column
+
+00:00:12.100 --> 00:00:15.020
+G, estimates the level of the time series.
+
+00:00:15.020 --> 00:00:17.700
+So if you would take the actual sales during a quarter
+
+00:00:17.700 --> 00:00:20.220
+divided by the centered moving average,
+
+00:00:20.220 --> 00:00:22.660
+basically that's sort of an estimate of the seasonal index
+
+00:00:22.660 --> 00:00:23.980
+for that quarter.
+
+00:00:23.980 --> 00:00:27.500
+As an example, let's look at the third quarter of data.
+
+00:00:27.500 --> 00:00:29.580
+The centered moving average was 55.
+
+00:00:29.580 --> 00:00:32.540
+So our best guess at the level for that quarter
+
+00:00:32.540 --> 00:00:34.820
+is the series that's at 55.
+
+00:00:34.820 --> 00:00:37.580
+Now what we actually sold was 61, which is a little bit
+
+00:00:37.580 --> 00:00:39.540
+higher than our estimate of level.
+
+00:00:39.540 --> 00:00:42.140
+So we'd estimate the seasonality to be greater than 1.
+
+00:00:42.140 --> 00:00:45.300
+We take the actual sales divided by the level.
+
+00:00:45.300 --> 00:00:46.700
+And we get 1.11.
+
+00:00:46.700 --> 00:00:49.540
+You take column E divided by column G,
+
+00:00:49.540 --> 00:00:52.260
+and that basically estimates the seasonal index
+
+00:00:52.260 --> 00:00:53.700
+for that particular quarter.
+
+00:00:53.700 --> 00:00:55.740
+So we do that for every quarter for which we have a
+
+00:00:55.740 --> 00:00:58.900
+centered moving average by copying this formula down
+
+00:00:58.900 --> 00:01:01.740
+from row 7 to row 22.
+
+00:01:01.740 --> 00:01:04.500
+So what would be a good estimate of the first quarter
+
+00:01:04.500 --> 00:01:06.300
+seasonal index?
+
+00:01:06.300 --> 00:01:11.380
+You'd want to average column H every time the quarter number,
+
+00:01:11.380 --> 00:01:14.300
+basically, in column D was 1.
+
+00:01:14.300 --> 00:01:18.620
+So here's a 1, here's a 1, here's a 1, here's a 1.
+
+00:01:18.620 --> 00:01:20.780
+And that would be pretty tedious.
+
+00:01:20.780 --> 00:01:23.740
+But luckily, there's an Excel function to save the day here
+
+00:01:23.740 --> 00:01:24.940
+called average if.
+
+00:01:24.940 --> 00:01:26.940
+It does conditional averages.
+
+00:01:26.940 --> 00:01:30.100
+And it should definitely be in your toolkit of widely used
+
+00:01:30.100 --> 00:01:31.500
+Excel functions.
+
+00:01:31.500 --> 00:01:36.580
+So what we want to do is like average column H, if column D
+
+00:01:36.580 --> 00:01:39.180
+is equal to 1, 2, 3, or 4.
+
+00:01:39.180 --> 00:01:42.580
+Column K did this conditional averaging and found estimates
+
+00:01:42.580 --> 00:01:43.940
+of the seasonal indices.
+
+00:01:43.940 --> 00:01:46.020
+But these formulas are so important, and it's probably
+
+00:01:46.020 --> 00:01:49.300
+unfamiliar to many of you how to use the average if function.
+
+00:01:49.300 --> 00:01:51.100
+So we want to go through it in detail.
+
+00:01:51.100 --> 00:01:54.780
+So again, the idea is if we average column H every time
+
+00:01:54.780 --> 00:01:57.500
+there's a 2 in column D, we get an estimate
+
+00:01:57.500 --> 00:02:00.060
+of the quarter 2 seasonal index, et cetera.
+
+00:02:00.060 --> 00:02:02.140
+So let's show you how to do this.
+
+00:02:02.140 --> 00:02:04.420
+So we could go to the function wizard,
+
+00:02:04.420 --> 00:02:07.020
+and we could go to all functions.
+
+00:02:07.020 --> 00:02:09.500
+And I can type average if really fast maybe.
+
+00:02:09.500 --> 00:02:11.340
+I didn't type that fast.
+
+00:02:11.340 --> 00:02:14.380
+But I go to average if, and now the syntax
+
+00:02:14.380 --> 00:02:16.100
+is not at all obvious.
+
+00:02:16.100 --> 00:02:18.740
+So average range is the range I want to average.
+
+00:02:18.740 --> 00:02:20.340
+Let's put that in first.
+
+00:02:20.340 --> 00:02:23.660
+So I want to average the column H. And I
+
+00:02:23.660 --> 00:02:26.740
+need to dollar sign that because no matter what happens
+
+00:02:26.740 --> 00:02:30.180
+when I copy this down, I want to average that set of data.
+
+00:02:30.180 --> 00:02:32.380
+Now range and criteria, the range
+
+00:02:32.380 --> 00:02:34.860
+is what does the conditional averaging
+
+00:02:34.860 --> 00:02:36.220
+and tells me which rows to average.
+
+00:02:36.220 --> 00:02:39.220
+That's column D. And we start in row 7
+
+00:02:39.220 --> 00:02:42.980
+because our centered moving average is starting row 7.
+
+00:02:42.980 --> 00:02:44.580
+And we're going to need to dollar sign that.
+
+00:02:44.580 --> 00:02:47.140
+Remember the F4 trick is column dollar signing.
+
+00:02:47.140 --> 00:02:48.940
+We did that in an earlier video.
+
+00:02:48.940 --> 00:02:51.540
+And the criteria would be 1 through 4.
+
+00:02:51.540 --> 00:02:53.900
+So the criteria could be 1 there.
+
+00:02:53.900 --> 00:02:58.340
+So that says average column H of column D has a 1.
+
+00:02:58.340 --> 00:03:01.740
+And when you copy it down, it'll say average column H
+
+00:03:01.740 --> 00:03:04.060
+of column D has a 2, et cetera.
+
+00:03:04.060 --> 00:03:07.340
+And that'll give you a good estimate of the seasonal indices.
+
+00:03:07.340 --> 00:03:11.180
+So I drag that down, and you can see that matches column K.
+
+00:03:11.180 --> 00:03:14.100
+So why don't I use those for seasonal indices
+
+00:03:14.100 --> 00:03:16.260
+when we go ahead and do our forecasting?
+
+00:03:16.260 --> 00:03:19.140
+The reason is they don't quite average to 1.
+
+00:03:19.140 --> 00:03:21.860
+So if I average column K or column M,
+
+00:03:21.860 --> 00:03:23.820
+they don't average to 1.
+
+00:03:23.820 --> 00:03:27.460
+A little bit off to get 1.0059.
+
+00:03:27.460 --> 00:03:30.820
+So what we do is we normalize those seasonal indices
+
+00:03:30.820 --> 00:03:31.820
+so they add to 1.
+
+00:03:31.820 --> 00:03:33.900
+And that's very simple in column L.
+
+00:03:33.900 --> 00:03:37.540
+You take the seasonal index from the average F function
+
+00:03:37.540 --> 00:03:39.780
+and you divide by the average of these.
+
+00:03:39.780 --> 00:03:42.500
+And that'll make sure that these add to 1.
+
+00:03:42.500 --> 00:03:46.900
+So now if I check in column L, so that's the column K average,
+
+00:03:47.900 --> 00:03:48.980
+it's not quite 1.
+
+00:03:48.980 --> 00:03:53.820
+But the column L average will equal 1.
+
+00:03:53.820 --> 00:03:56.620
+And those seasonal indices will be used in our forecasting
+
+00:03:56.620 --> 00:03:58.260
+in a couple of videos.
+
+00:03:58.260 --> 00:03:59.900
+What we'll do is we'll try and figure out
+
+00:03:59.900 --> 00:04:03.700
+where the level of the series is in the next year, year 6,
+
+00:04:03.700 --> 00:04:06.420
+and then layer the seasonality on top of that
+
+00:04:06.420 --> 00:04:10.180
+to get our final forecast for year 6.
+
+00:04:10.180 --> 00:04:12.540
+So in the next video, we need to learn
+
+00:04:12.540 --> 00:04:15.220
+how to estimate the trend of the time series
+
+00:04:15.220 --> 00:04:17.860
+using the moving average common column G
+
+00:04:17.860 --> 00:04:20.380
+in the concepts we've learned about trend lines
+
+00:04:20.380 --> 00:04:21.340
+from earlier videos.

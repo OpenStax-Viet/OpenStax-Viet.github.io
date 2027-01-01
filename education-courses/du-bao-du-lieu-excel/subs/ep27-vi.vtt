@@ -1,0 +1,278 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:07.110
+Khi bạn khớp đường xu hướng tuyến tính dữ liệu chuỗi thời gian, vấn đề gọi tự tương quan thường có thể xảy ra.
+
+00:00:07.110 --> 00:00:15.110
+Trong video này, chúng ta sẽ định nghĩa tự tương quan, nói bạn cách phát hiện nó, và nói bạn hậu quả tự tương quan.
+
+00:00:15.110 --> 00:00:24.110
+Nếu bạn muốn theo dõi cùng tôi, bạn nên mở tệp Autocorrelation Start thư mục Chương 3 Video 5.
+
+00:00:24.110 --> 00:00:30.110
+Khi bạn mở tệp đó, bạn sẽ thấy dữ liệu home run chúng ta đã thảo luận vài video chương này.
+
+00:00:30.110 --> 00:00:38.110
+Và bạn sẽ nhận thấy mẫu bất thường nếu bạn nhìn chấm là quan sát thực tế, và sau đó đường xu hướng là đường chấm.
+
+00:00:38.110 --> 00:00:44.110
+Bạn sẽ kỳ vọng khoảng nửa thời gian bạn thấy điểm trên đường, điểm tiếp theo sẽ dưới đường.
+
+00:00:44.110 --> 00:00:48.110
+Và nửa thời gian bạn thấy điểm dưới đường, điểm tiếp theo sẽ trên đường.
+
+00:00:48.110 --> 00:00:52.110
+Và nếu bạn nhìn đồ thị đường xu hướng này, bạn sẽ thấy điều đó không xảy ra.
+
+00:00:52.110 --> 00:01:00.110
+Nếu bạn nhìn cuối những năm 1990 và đầu 2000, bạn sẽ thấy 9 hoặc 10 điểm liên tiếp trên đường xu hướng.
+
+00:01:00.110 --> 00:01:02.110
+Điều này thực sự không nên xảy ra ngẫu nhiên.
+
+00:01:02.110 --> 00:01:11.110
+Và nếu bạn thấy nhiều điểm liên tiếp trên đường xu hướng hoặc nhiều điểm liên tiếp dưới đường xu hướng, bạn nên nghi ngờ hiện diện tự tương quan.
+
+00:01:11.110 --> 00:01:14.110
+Hãy định nghĩa chính thức tự tương quan.
+
+00:01:14.110 --> 00:01:19.110
+Điều bạn muốn nhìn là dấu sai số liên tiếp hoặc phần dư.
+
+00:01:19.110 --> 00:01:22.110
+Và chúng ta có những sai số đó video trước.
+
+00:01:22.110 --> 00:01:27.110
+Dãy dấu sai số có thể khi bạn nhìn hai sai số liên tiếp là gì?
+
+00:01:27.110 --> 00:01:29.110
+Bạn có thể thấy hai sai số dương.
+
+00:01:29.110 --> 00:01:33.110
+Bạn có thể thấy hai sai số âm, P dương và N âm.
+
+00:01:33.110 --> 00:01:38.110
+Bạn có thể thấy sai số âm theo dương hoặc dương theo âm.
+
+00:01:38.110 --> 00:01:44.110
+Giờ, hai kết hợp này gọi thay đổi dấu vì chúng ta đi dương âm hoặc âm dương.
+
+00:01:44.110 --> 00:01:50.110
+Và về cơ bản, nếu bạn có tự tương quan, số thay đổi dấu sẽ không thường xuyên.
+
+00:01:50.110 --> 00:01:52.110
+Tôi có ý gì không thường xuyên?
+
+00:01:52.110 --> 00:01:56.110
+Nhìn bốn dãy thay đổi dấu có thể này.
+
+00:01:56.110 --> 00:02:01.110
+Chúng nên khả năng bằng nhau vì nó 50-50, điểm trên đường hoặc dưới đường.
+
+00:02:01.110 --> 00:02:07.110
+Điểm trên đường cho bạn sai số dương, điểm dưới đường cho bạn sai số âm.
+
+00:02:07.110 --> 00:02:15.110
+Và nếu nó 50, 50, điểm trên hoặc dưới đường, mỗi bốn kết hợp này nên xảy ra khoảng một phần tư thời gian,
+
+00:02:15.110 --> 00:02:19.110
+có nghĩa hai màu vàng nên xảy ra khoảng nửa thời gian.
+
+00:02:19.110 --> 00:02:27.110
+Nếu bạn có tự tương quan, dãy âm dương sai số, dương âm sai số sẽ xảy ra ít hơn nửa thời gian nhiều.
+
+00:02:27.110 --> 00:02:28.110
+Tôi có ý gì ít hơn nhiều?
+
+00:02:28.110 --> 00:02:36.110
+Nếu n là số quan sát của bạn, điểm cắt tự tương quan là số quan sát trừ 1 chia 2
+
+00:02:36.110 --> 00:02:40.110
+trừ căn bậc hai số quan sát trừ 1.
+
+00:02:40.110 --> 00:02:47.110
+Và chúng ta thường thích kiểm tra liệu phần thay đổi dấu ít hơn nửa xem nó ít hơn nửa bao nhiêu.
+
+00:02:47.110 --> 00:02:51.110
+Được rồi, chúng ta phải tìm thay đổi dấu về cơ bản dãy sai số.
+
+00:02:51.110 --> 00:02:52.110
+Thay đổi dấu là gì?
+
+00:02:52.110 --> 00:02:53.110
+Đây là một.
+
+00:02:53.110 --> 00:02:55.110
+Đó là sai số dương 1967.
+
+00:02:55.110 --> 00:02:57.110
+Sai số âm 1968.
+
+00:02:57.110 --> 00:03:00.110
+Được rồi, đó là thay đổi dấu dương âm.
+
+00:03:00.110 --> 00:03:06.110
+Từ 1969 đến 1970, không có thay đổi dấu sai số vì về cơ bản cả hai sai số đó dương.
+
+00:03:06.110 --> 00:03:10.110
+Chìa khóa đếm thay đổi dấu là dùng câu lệnh IF.
+
+00:03:10.110 --> 00:03:14.110
+Và chúng ta sẽ có thay đổi dấu tình huống nào.
+
+00:03:14.110 --> 00:03:20.110
+Nếu tích hai sai số liên tiếp âm, vì điều đó có nghĩa cộng trừ hoặc trừ cộng.
+
+00:03:20.110 --> 00:03:29.110
+Nếu hai sai số liên tiếp của bạn cộng cộng hoặc âm âm, thì bạn sẽ không có thay đổi dấu vì tích hai dương hoặc hai âm dương.
+
+00:03:29.110 --> 00:03:40.110
+Chúng ta bắt đầu E5 câu lệnh IF, chúng ta sẽ nói nếu tích sai số trước và sai số năm hiện tại ít hơn không, chúng ta có thay đổi dấu.
+
+00:03:40.110 --> 00:03:46.110
+Nếu câu lệnh đó đúng, câu lệnh IF sẽ đặt 1 ô đó, nếu không 0.
+
+00:03:46.110 --> 00:03:48.110
+Và sau đó chúng ta có thể kéo cái này xuống dưới cùng.
+
+00:03:48.110 --> 00:03:51.110
+Bất cứ khi nào có 1, có thay đổi dấu.
+
+00:03:51.110 --> 00:03:56.110
+Ví dụ, bạn thấy 1968, sai số đi cộng trừ.
+
+00:03:56.110 --> 00:03:57.110
+Đó là thay đổi dấu.
+
+00:03:57.110 --> 00:04:01.110
+Năm 1970, chúng ta có hai sai số dương liên tiếp, không thay đổi dấu.
+
+00:04:01.110 --> 00:04:04.110
+Chúng ta có thể đếm tổng số thay đổi dấu.
+
+00:04:04.110 --> 00:04:09.520
+Và nếu chúng ta cộng những cái đó, chúng ta nhận 15 thay đổi dấu.
+
+00:04:09.520 --> 00:04:13.520
+Giờ, bao nhiêu thay đổi dấu có thể?
+
+00:04:13.520 --> 00:04:19.520
+Đó là số số cột E. Làm sao chúng ta có thể tìm điều đó?
+
+00:04:19.520 --> 00:04:21.520
+Chúng ta sẽ làm phông chữ lớn hơn một chút điều đó.
+
+00:04:21.520 --> 00:04:28.620
+Làm sao chúng ta có thể tìm bao nhiêu thay đổi dấu có thể có?
+
+00:04:28.620 --> 00:04:31.620
+Chúng ta phải đếm bao nhiêu số cột E.
+
+00:04:31.620 --> 00:04:34.620
+Có hàm Excel hữu ích điều này gọi hàm COUNT.
+
+00:04:34.620 --> 00:04:37.620
+Nếu bạn nhớ Bá tước Sesame Street, Bá tước đếm số,
+
+00:04:37.620 --> 00:04:40.620
+và hàm COUNT đếm bao nhiêu số phạm vi.
+
+00:04:40.620 --> 00:04:48.500
+Nếu tôi làm COUNT và tôi chọn cột này, có 49 thay đổi dấu có thể.
+
+00:04:48.500 --> 00:04:56.500
+Phần thay đổi dấu có thể là 15 49, hoặc khoảng 30,6% hoặc 31%.
+
+00:04:56.500 --> 00:05:00.500
+Hãy tạo điểm cắt tự tương quan.
+
+00:05:00.500 --> 00:05:02.500
+Và công thức hàng 11.
+
+00:05:02.500 --> 00:05:06.500
+Số quan sát hơn một số thay đổi dấu,
+
+00:05:06.500 --> 00:05:10.500
+vì nếu có 49 số cột E, có tổng 50 số.
+
+00:05:10.500 --> 00:05:19.500
+Và số thay đổi dấu điểm cắt sẽ là 50 trừ 1 chia 2
+
+00:05:19.500 --> 00:05:23.500
+trừ căn bậc hai 50 trừ 1.
+
+00:05:23.500 --> 00:05:25.500
+Và đó khoảng 17 rưỡi.
+
+00:05:25.500 --> 00:05:31.500
+Thay đổi dấu thực tế ít hơn hoặc bằng điểm cắt,
+
+00:05:31.500 --> 00:05:33.500
+vì vậy chúng ta có tự tương quan.
+
+00:05:33.500 --> 00:05:39.500
+Và một lần nữa, nhìn hình, điều này khá rõ tại sao chúng ta có tự tương quan.
+
+00:05:39.500 --> 00:05:42.500
+Một lần nữa, bạn thấy 9 hoặc 10 điểm liên tiếp trên đường,
+
+00:05:42.500 --> 00:05:45.500
+và ở đây bạn thấy loạt điểm liên tiếp dưới đường,
+
+00:05:45.500 --> 00:05:48.500
+và điều đó chỉ không nên xảy ra ngẫu nhiên.
+
+00:05:48.500 --> 00:05:51.500
+Hậu quả tự tương quan là gì?
+
+00:05:51.500 --> 00:05:54.500
+Về cơ bản, nếu tự tương quan hiện diện,
+
+00:05:54.500 --> 00:05:58.500
+hầu hết điều chúng ta chạm chương này không hợp lệ, thật không may.
+
+00:05:58.500 --> 00:06:04.500
+Diễn giải chúng ta đã cho bạn R bình phương sai số chuẩn
+
+00:06:04.500 --> 00:06:10.500
+và hệ số đường xu hướng không còn hợp lệ.
+
+00:06:10.500 --> 00:06:13.500
+Bạn làm gì nếu bạn phát hiện tự tương quan?
+
+00:06:13.500 --> 00:06:15.500
+Điều bạn cần là tài liệu tham khảo nâng cao hơn,
+
+00:06:15.500 --> 00:06:20.500
+vì sửa chữa tự tương quan ngoài phạm vi khóa học này.
+
+00:06:20.500 --> 00:06:24.500
+Nếu bạn muốn học thêm chuỗi thời gian, đường xu hướng,
+
+00:06:24.500 --> 00:06:27.500
+và hồi quy, sắp đến video chương 6 của chúng ta,
+
+00:06:27.500 --> 00:06:31.500
+tôi mạnh mẽ khuyến nghị sách Regression Analysis by Example,
+
+00:06:31.500 --> 00:06:35.500
+của Chatterjee và Hadi, đã là Kinh thánh của tôi
+
+00:06:35.500 --> 00:06:38.500
+học hồi quy cách thực tế.
+
+00:06:38.500 --> 00:06:41.500
+Tôi nghĩ nhiều bạn sẽ thấy điều này, sẽ thỏa mãn nhu cầu của bạn
+
+00:06:41.500 --> 00:06:46.500
+tài liệu dự báo hơn chúng ta đến khóa học này.
+
+00:06:46.500 --> 00:06:49.500
+Điều đó kết luận thảo luận tự tương quan của chúng ta.
+
+00:06:49.500 --> 00:06:51.500
+Trong video tiếp theo, chúng ta sẽ cho bạn thử thách
+
+00:06:51.500 --> 00:06:55.500
+để bạn có thể xác định bạn thành thạo tài liệu chương 3 tốt như thế nào.
+

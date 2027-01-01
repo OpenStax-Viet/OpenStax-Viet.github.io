@@ -1,0 +1,463 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:05.740
+If we want to use a regression to forecast future quantities like auto sales, we should
+
+00:00:05.740 --> 00:00:07.980
+test it on data it hasn't seen.
+
+00:00:07.980 --> 00:00:11.160
+This helps us avoid overfitting an equation to data.
+
+00:00:11.160 --> 00:00:14.860
+You might have an equation that perfectly fits 20 data points, and when it's used to
+
+00:00:14.860 --> 00:00:18.520
+forecast 5 data points it hasn't seen, it performs poorly.
+
+00:00:18.520 --> 00:00:22.180
+So this concept of validation is called this really quite important.
+
+00:00:22.180 --> 00:00:27.700
+So what you do usually is you divide your data into two parts, and most of your data is going
+
+00:00:27.700 --> 00:00:31.100
+to be used to fit the equation.
+
+00:00:31.100 --> 00:00:38.580
+And so let's say we use around 80% of our data as the usual standard is used to fit the regression
+
+00:00:38.580 --> 00:00:40.580
+in this case.
+
+00:00:40.580 --> 00:00:47.260
+And let's call that the training set because you're sort of training the equation.
+
+00:00:47.260 --> 00:00:54.340
+And so we're going to use our training set to be basically rows 12 through 35.
+
+00:00:54.340 --> 00:01:02.860
+And that'll leave us around 20% of our data for validation, which is the last 7 data points.
+
+00:01:02.860 --> 00:01:11.020
+So 20% of the data is used for validation or testing.
+
+00:01:11.020 --> 00:01:14.940
+Some people call it validation data set, others testing data set.
+
+00:01:14.940 --> 00:01:17.740
+Okay, so how do you think this process would work?
+
+00:01:17.740 --> 00:01:22.260
+There's a really cool function, the Excel trend function, which can easily be used to
+
+00:01:22.260 --> 00:01:24.360
+do this validation process.
+
+00:01:24.360 --> 00:01:29.540
+What you'd want to do is fit the regression to the yellow rows, and then use it to predict
+
+00:01:29.540 --> 00:01:32.020
+the orange rows and the yellow rows.
+
+00:01:32.020 --> 00:01:36.740
+And hopefully your accuracy in predicting the orange rows, which were not used to fit the
+
+00:01:36.740 --> 00:01:40.820
+equation, would be comparable to your accuracy with the yellow rows.
+
+00:01:40.820 --> 00:01:45.900
+And the way we can measure our accuracy is we can look at the standard deviation of
+
+00:01:45.900 --> 00:01:48.500
+the errors, but a blank column in here.
+
+00:01:48.500 --> 00:01:55.380
+Okay, so the trend function is what's known as an array function or array formula.
+
+00:01:55.380 --> 00:02:00.380
+And you may have encountered these Dennis Taylor and one of his greatlinda.com videos
+
+00:02:00.380 --> 00:02:03.740
+has a couple of minutes on array functions or formulas.
+
+00:02:03.740 --> 00:02:09.420
+If you've ever seen a formula in Excel and looked at it and saw a curly bracket at the beginning,
+
+00:02:09.420 --> 00:02:11.420
+it's an array function or formula.
+
+00:02:11.420 --> 00:02:15.780
+This is one of the more advanced mysteries of Excel using array functions or formulas.
+
+00:02:15.780 --> 00:02:17.380
+Now how do they work?
+
+00:02:17.380 --> 00:02:21.140
+You know, in normal function you just type the function in and you hit enter and you
+
+00:02:21.140 --> 00:02:23.060
+live happily ever after.
+
+00:02:23.060 --> 00:02:26.700
+But with an array function there are three steps that have to be followed.
+
+00:02:26.700 --> 00:02:30.260
+So to use an array function, here's the three step process.
+
+00:02:30.260 --> 00:02:34.060
+First, select the range where the answer goes.
+
+00:02:34.060 --> 00:02:37.540
+And it could be more than one cell, which many of you are probably not used to.
+
+00:02:37.540 --> 00:02:41.460
+The second step you're familiar with, just type the formula.
+
+00:02:41.460 --> 00:02:44.620
+And then usually you would hit enter, right, to finish the formula.
+
+00:02:44.620 --> 00:02:47.420
+And here you don't do that.
+
+00:02:47.420 --> 00:02:51.980
+The third step is you hold down the control key, then you hold down the shift key, and then
+
+00:02:51.980 --> 00:02:53.740
+you hold down the enter key.
+
+00:02:53.740 --> 00:02:57.660
+This requires some manual dexterity because they're not on the same side of the keyboard.
+
+00:02:57.660 --> 00:03:01.340
+But you have to hold down control, then hold down shift and hold down enter.
+
+00:03:01.340 --> 00:03:03.900
+If you don't do that, it's not going to work.
+
+00:03:03.900 --> 00:03:08.300
+So again, you've got to first select a multiple range of cells and some examples, then type to
+
+00:03:08.300 --> 00:03:10.580
+formula and then hit control shift enter.
+
+00:03:10.580 --> 00:03:12.780
+So let me show you a simple example.
+
+00:03:12.780 --> 00:03:17.700
+Let's list some people's names in a row, and then basically you want to transpose them.
+
+00:03:17.700 --> 00:03:21.420
+And most of you would do right click, paste special transpose, and I'll show you a weakness
+
+00:03:21.420 --> 00:03:22.420
+of that.
+
+00:03:22.420 --> 00:03:28.700
+So let's take some people's names, Minka, Serena, Paris, and Lindsay.
+
+00:03:28.700 --> 00:03:30.780
+And we'll throw in one more here, Cameron.
+
+00:03:30.780 --> 00:03:31.780
+Okay.
+
+00:03:31.780 --> 00:03:36.820
+Now suppose you want to transpose those names so that they would be in a column.
+
+00:03:36.820 --> 00:03:39.180
+You would select them with copy.
+
+00:03:39.180 --> 00:03:42.140
+We just used this idea in the last video, actually.
+
+00:03:42.140 --> 00:03:46.300
+And then you would do right click, there's a button for paste special transpose.
+
+00:03:46.300 --> 00:03:48.980
+There's nothing wrong with that at all, but what's the problem?
+
+00:03:48.980 --> 00:03:55.020
+If I would change one of the names here in row two, like if I change Minka to Brittany
+
+00:03:55.020 --> 00:04:00.500
+for Brittany Spears, let's say, then we are not going to basically see Minka's name change
+
+00:04:00.500 --> 00:04:01.700
+right here.
+
+00:04:01.700 --> 00:04:05.100
+But if I use the transpose function, I won't have that problem.
+
+00:04:05.100 --> 00:04:06.100
+Okay.
+
+00:04:06.100 --> 00:04:10.060
+So now let's suppose I want to transpose these names and have it be dynamic.
+
+00:04:10.060 --> 00:04:15.100
+So that if I change any of the source names, the transpose names will change.
+
+00:04:15.100 --> 00:04:18.380
+There's an array function for that called the transpose function.
+
+00:04:18.380 --> 00:04:19.460
+So how would I use it?
+
+00:04:19.460 --> 00:04:21.660
+I'd select the range where the answer goes.
+
+00:04:21.660 --> 00:04:24.660
+It's got to be five cells in one column, right?
+
+00:04:24.660 --> 00:04:26.300
+Because I have five names.
+
+00:04:26.300 --> 00:04:32.220
+Then I would type transpose and I would select these five names.
+
+00:04:32.220 --> 00:04:36.980
+And now the third step, you can't see me do this, but I'm holding down the control key,
+
+00:04:36.980 --> 00:04:39.380
+the shift key, and the enter key.
+
+00:04:39.380 --> 00:04:44.300
+And if you look in the formula bar, basically you'll see that little curly bracket and that
+
+00:04:44.300 --> 00:04:47.980
+indicates that you have used an array function or formula.
+
+00:04:47.980 --> 00:04:49.940
+Now let's show you how cool this is.
+
+00:04:49.940 --> 00:04:53.260
+Now let's change the name Minka to Brittany and you hit enter.
+
+00:04:53.260 --> 00:04:58.020
+If you keep an eye on column M, you'll see Minka changes to Brittany.
+
+00:04:58.020 --> 00:05:01.380
+But in column L, you'll see Minka did not change.
+
+00:05:01.380 --> 00:05:05.380
+That shows you the difference between the transpose function, which is dynamic and just
+
+00:05:05.380 --> 00:05:08.820
+right click, copy, paste special transpose.
+
+00:05:08.820 --> 00:05:13.100
+So that's pretty cool and there are a lot of other array functions that you can learn
+
+00:05:13.100 --> 00:05:17.660
+about in Dennis Tower's video or any really good Excel book.
+
+00:05:17.660 --> 00:05:20.780
+Okay, so how are we going to use this for validation?
+
+00:05:20.780 --> 00:05:25.540
+Well, the trend function can be used to fit a multiple regression to any desired set of
+
+00:05:25.540 --> 00:05:30.500
+data and then make predictions for a set of data that it hasn't seen.
+
+00:05:30.500 --> 00:05:35.740
+And so you'll see how it works when we go to the next column here M and we make our predictions
+
+00:05:35.740 --> 00:05:37.220
+or forecasts.
+
+00:05:37.220 --> 00:05:40.980
+So what we have to do is select the whole range because we want a prediction for the
+
+00:05:40.980 --> 00:05:42.180
+whole range here.
+
+00:05:42.180 --> 00:05:46.700
+Okay, now we'll type trend and we'll see the syntax pops right up.
+
+00:05:46.700 --> 00:05:49.300
+We type trend and remember it's an array formula.
+
+00:05:49.300 --> 00:05:51.740
+I had to select the range where the answer goes first.
+
+00:05:51.740 --> 00:05:53.700
+Okay, now see there's three arguments.
+
+00:05:53.700 --> 00:05:55.260
+Don't worry about the constant.
+
+00:05:55.260 --> 00:05:59.700
+The constant argument lets you fit a multiple regression equation if you wish with the constant
+
+00:05:59.700 --> 00:06:02.580
+being equal to zero, but we're not interested in that.
+
+00:06:02.580 --> 00:06:04.940
+So what are the three arguments of the trend function?
+
+00:06:04.940 --> 00:06:06.820
+First comes the known wise.
+
+00:06:06.820 --> 00:06:09.940
+That'll be our auto sales for the yellow rose.
+
+00:06:09.940 --> 00:06:11.220
+Then come the known X's.
+
+00:06:11.220 --> 00:06:14.420
+That'll be the independent variables for the yellow rose.
+
+00:06:14.420 --> 00:06:20.380
+And then the new X's will be all our data because we want to forecast what auto sales
+
+00:06:20.380 --> 00:06:22.740
+would be for every data point we have.
+
+00:06:22.740 --> 00:06:28.140
+But the trick is to use a regression that only is fit based on the yellow rose.
+
+00:06:28.140 --> 00:06:30.020
+So we can go ahead and do this.
+
+00:06:30.020 --> 00:06:36.980
+So the known wise, we're going to go down the match to yellow and that's right here.
+
+00:06:36.980 --> 00:06:43.780
+Then we'll put a comma and you see now Excel wants the known X's where our X's are independent
+
+00:06:43.780 --> 00:06:44.780
+variables.
+
+00:06:44.780 --> 00:06:49.100
+They're in these six adjacent columns right there.
+
+00:06:49.100 --> 00:06:50.740
+And then what are the new X's?
+
+00:06:50.740 --> 00:06:55.820
+The new X's are all the values of the independent variables for all the data points.
+
+00:06:55.820 --> 00:07:00.620
+So again, what this will do when I hit Control Shift Enter is basically make forecast for
+
+00:07:00.620 --> 00:07:06.540
+every data point I have, including the ones that weren't used to train the regression equation.
+
+00:07:06.540 --> 00:07:11.860
+And then I can compare the accuracy for the unseen data to the accuracy for the data that
+
+00:07:11.860 --> 00:07:13.700
+was used to train the equation.
+
+00:07:13.700 --> 00:07:16.300
+So there I use all the X's.
+
+00:07:16.300 --> 00:07:19.100
+Control Shift Enter, holding it down.
+
+00:07:19.100 --> 00:07:21.060
+Now I've got my forecast.
+
+00:07:21.060 --> 00:07:22.260
+Notice it's an array formula.
+
+00:07:22.260 --> 00:07:24.740
+You see that funny curly bracket.
+
+00:07:24.740 --> 00:07:29.740
+Now I can compute the errors because if I want to do my validation, I should say let's
+
+00:07:29.740 --> 00:07:31.220
+get the errors first.
+
+00:07:31.220 --> 00:07:34.940
+If I want to do my validation, I should get the errors.
+
+00:07:34.940 --> 00:07:38.500
+Okay, we'll take the actual auto sales to compute the errors.
+
+00:07:38.500 --> 00:07:44.500
+We'll take the actual auto sales minus the prediction and we can copy that down.
+
+00:07:44.500 --> 00:07:45.500
+Okay.
+
+00:07:45.500 --> 00:07:53.980
+So now what we want to do is compute the standard deviation of the errors for the training
+
+00:07:54.020 --> 00:07:57.100
+set and the validation set.
+
+00:07:57.100 --> 00:08:01.380
+So I can compute the standard deviation of the errors for the training set, which we used
+
+00:08:01.380 --> 00:08:03.380
+to fit the regression.
+
+00:08:03.380 --> 00:08:08.740
+And then I'll find the standard deviation of the errors for the testing set.
+
+00:08:08.740 --> 00:08:09.740
+And that's simple.
+
+00:08:09.740 --> 00:08:12.380
+There's a standard deviation function in Excel.
+
+00:08:12.380 --> 00:08:18.980
+So in the training set, I get the standard deviation of the errors for the yellow rows,
+
+00:08:18.980 --> 00:08:24.140
+at about 150, what will be the standard deviation of the errors for the validation
+
+00:08:24.140 --> 00:08:25.140
+set?
+
+00:08:25.140 --> 00:08:26.900
+Hopefully it'll be around the same.
+
+00:08:26.900 --> 00:08:31.300
+Then I can feel confident going forward that my forecast going forward would be roughly
+
+00:08:31.300 --> 00:08:33.500
+as accurate as my equation indicates.
+
+00:08:33.500 --> 00:08:36.460
+Unfortunately, I don't think that's the case.
+
+00:08:36.460 --> 00:08:40.860
+The standard deviation of the errors in the testing set was 267.
+
+00:08:40.860 --> 00:08:44.300
+Almost double the standard deviation of the errors in the training set.
+
+00:08:44.300 --> 00:08:49.860
+So that indicates going forward, I probably can't expect as much accuracy as the regression
+
+00:08:49.860 --> 00:08:53.380
+equation I fit to the current data indicates.
+
+00:08:53.380 --> 00:08:59.060
+And it would be wonderful that standard deviation of the testing errors was around 150 or even
+
+00:08:59.060 --> 00:09:00.620
+less than 150.
+
+00:09:00.620 --> 00:09:04.980
+Then I could feel confident going forward with this equation would be just as accurate as
+
+00:09:04.980 --> 00:09:06.460
+our regression output indicates.
+
+00:09:06.460 --> 00:09:11.220
+But I should go ahead cautiously, understanding that I probably will get less accuracy when
+
+00:09:11.220 --> 00:09:15.540
+I predict future autosales than the regression equation indicates.
+
+00:09:15.540 --> 00:09:21.380
+In our next video, we'll look at our regression equation again and try and interpret the coefficients
+
+00:09:21.380 --> 00:09:23.260
+try and understand what they mean.

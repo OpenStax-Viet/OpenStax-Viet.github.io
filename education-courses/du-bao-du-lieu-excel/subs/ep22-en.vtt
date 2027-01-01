@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:03.250 --> 00:00:08.250
+In this video, you'll see my solution to the Chapter 2 challenge problem.
+
+00:00:08.250 --> 00:00:14.250
+So column A has the total line, which is the predicted number of points to be scored in an NFL game.
+
+00:00:14.250 --> 00:00:17.250
+Column B has the total points scored.
+
+00:00:17.250 --> 00:00:23.250
+So we're going to get the mean absolute deviation, the mean absolute percentage error, and the sum of squared error, and then we'll worry about the bias.
+
+00:00:23.250 --> 00:00:29.250
+The first thing we want to do is compute the error, which is the actual score in column B minus the predicted in column A.
+
+00:00:29.250 --> 00:00:32.250
+Double-clicking, copy that down.
+
+00:00:32.250 --> 00:00:36.250
+A negative error means less points were scored in the game than predicted.
+
+00:00:36.250 --> 00:00:39.250
+A positive error, more points were scored.
+
+00:00:39.250 --> 00:00:41.250
+Then we need the absolute error.
+
+00:00:41.250 --> 00:00:46.250
+So we take the absolute value of those errors, double-click and copy that down.
+
+00:00:46.250 --> 00:00:50.250
+Now we can get the mad, which is the average of those absolute errors.
+
+00:00:50.250 --> 00:00:54.250
+Control-shift down arrow will highlight this range.
+
+00:00:54.250 --> 00:01:01.250
+So the Las Vegas line makers were off by an average of about 11 points a game and they're predicting of the total points scored in the game.
+
+00:01:01.250 --> 00:01:04.250
+Now let's get the squared errors.
+
+00:01:04.250 --> 00:01:09.250
+We simply take the error and square it, and then the sum of squared errors will be the sum of that.
+
+00:01:09.250 --> 00:01:12.250
+Double-click the left mouse, copy that down.
+
+00:01:12.250 --> 00:01:17.250
+The sum of squared errors sum, I will just select the first cell in the range.
+
+00:01:17.250 --> 00:01:23.250
+Do Control-shift down arrow and select the whole range, and the sum of squared errors is 45,000.
+
+00:01:23.250 --> 00:01:27.250
+Now we'll turn our focus to the mean absolute percentage error.
+
+00:01:27.250 --> 00:01:40.250
+So I need the percentage error, which you'll recall is for each observation, the actual minus the predicted divided by the actual, which is in column B.
+
+00:01:40.250 --> 00:01:50.250
+I now have to get the absolute percentage error, the absolute value of the percentage errors, copy that down the column.
+
+00:01:50.250 --> 00:01:55.250
+Now average that column get the mean absolute percentage error.
+
+00:01:55.250 --> 00:02:03.250
+And total points, the bookmakers were off by an average of 26% and predicting the total points that would be scored in a game.
+
+00:02:03.250 --> 00:02:07.250
+Now we're going to talk about the bias, and is it significant?
+
+00:02:07.250 --> 00:02:14.250
+And you would really expect there wouldn't be a significant bias because of the bookmakers were forecasting points too high.
+
+00:02:14.250 --> 00:02:20.250
+You could make money by betting that the total points will go under their forecast.
+
+00:02:20.250 --> 00:02:28.250
+And if the bookmakers were forecasting too low, you can make money betting that the score will go over their forecast.
+
+00:02:28.250 --> 00:02:34.250
+So the bias is a very important statistic for those of you who are interested in pro or college football.
+
+00:02:34.250 --> 00:02:46.250
+So we'll take the actual points divided by the forecasted minus one, and we'll average those to get the mean bias.
+
+00:02:46.250 --> 00:02:51.250
+So we'll take an average of that column.
+
+00:02:51.250 --> 00:03:02.250
+So the mean bias was 4%, which would say on average teams would score, the actual score would be 4% higher than the predicted score.
+
+00:03:02.250 --> 00:03:06.250
+Okay, which is a slight bias, but is it statistically significant?
+
+00:03:06.250 --> 00:03:14.250
+So we'll take the lower limit of the confidence interval for the mean bias in the upper limit and recall how we get the lower limit.
+
+00:03:14.250 --> 00:03:16.250
+We take the mean bias.
+
+00:03:16.250 --> 00:03:27.250
+Well, we'll need the standard deviation of those biases, standard deviation of those biases, 31%.
+
+00:03:27.250 --> 00:03:40.250
+And now how many observations are there? We told you there were 224, but if you didn't believe me, you could use Excel's count function to count how many observations count the number of numbers in a range, 224.
+
+00:03:40.250 --> 00:03:52.250
+So the lower limit on our 95% confidence interval is the mean bias minus two times the standard deviation divided by the square root of 224.
+
+00:03:52.250 --> 00:04:06.250
+And that's 0.006, and the upper limit is going to be the mean bias plus two times the standard deviation divided by the square root of 224, which is 8.8%.
+
+00:04:06.250 --> 00:04:18.250
+This does not include zero, so it appears there is a significant bias in Bookmakers 2013 forecast of total points.
+
+00:04:18.250 --> 00:04:33.250
+It looks like the total points scored on average were 4% higher than the Bookmakers forecast, so they were forecasting point totals that were too low in 2013, which is fairly surprising.
+
+00:04:33.250 --> 00:04:39.250
+I wonder if that bias persisted in other years, but I don't know. That's the end of our challenge problem.

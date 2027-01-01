@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:06.180
+In this video, we'll discuss a common measure of forecast accuracy, the MAD or the mean absolute deviation.
+
+00:00:06.180 --> 00:00:13.180
+And so, if you want to follow along with me, you should open up the file MADSTART in the Chapter 2, Video 2 folder.
+
+00:00:13.180 --> 00:00:17.180
+So, what you see here is basically six months of data.
+
+00:00:17.180 --> 00:00:20.180
+You're given actual sales and you're given a forecast.
+
+00:00:20.180 --> 00:00:25.180
+And the definition of MAD or mean absolute deviation is highlighted in yellow in Row 1.
+
+00:00:25.180 --> 00:00:31.180
+Simply, you compute the error for each observation and you average the absolute value of the errors.
+
+00:00:31.180 --> 00:00:34.180
+So, if you recall from high-school algebra, what does absolute value mean?
+
+00:00:34.180 --> 00:00:38.180
+The absolute value of the number is simply the distance of the number from zero.
+
+00:00:38.180 --> 00:00:41.180
+So, the absolute value of five is five.
+
+00:00:41.180 --> 00:00:44.180
+The absolute value of minus five is also five.
+
+00:00:44.180 --> 00:00:47.180
+And you'll see why it's important to take absolute value in a minute.
+
+00:00:47.180 --> 00:00:51.180
+So, our plan of attack is to compute the error for each forecast.
+
+00:00:51.180 --> 00:00:54.180
+Recall error is actual minus forecast.
+
+00:00:54.180 --> 00:00:59.180
+And then we'll take the absolute value of the errors and then simply average them to get the MAD.
+
+00:00:59.180 --> 00:01:06.180
+We'll look back at why you don't just average the actual errors because you'll see for any set of forecast and sales,
+
+00:01:06.180 --> 00:01:12.180
+the average of the actual errors will be zero because positive and negative errors cancel out.
+
+00:01:12.180 --> 00:01:19.180
+So, let's compute the error for each observation, the absolute error, and then get the MAD, the mean absolute deviation,
+
+00:01:19.180 --> 00:01:26.180
+which is essentially on the average how far off are my forecast in terms of absolute numbers.
+
+00:01:26.180 --> 00:01:33.180
+Okay, so to get the error, remember from the last video, you simply take the actual sales minus the forecast.
+
+00:01:33.180 --> 00:01:37.180
+Now, we want to copy down the error from month one to month two through six.
+
+00:01:37.180 --> 00:01:41.180
+We could drag the formula down. Let's just do that and show you how that works.
+
+00:01:41.180 --> 00:01:42.180
+That's fine.
+
+00:01:42.180 --> 00:01:46.180
+But let's delete that and show you in cooler way to drag down a formula.
+
+00:01:46.180 --> 00:01:51.180
+What you do when you want to drag down a formula is get the crosshair in the lower right hand corner,
+
+00:01:51.180 --> 00:01:57.180
+and if you double click the left mouse, then your formula will copy down as many rows as the columns to the left.
+
+00:01:57.180 --> 00:02:05.180
+So, if I double click the left mouse here, then our formula will copy down five rows to match the column E to the left.
+
+00:02:05.180 --> 00:02:09.180
+So, now I'm double clicking the left mouse here, which you can't see me do.
+
+00:02:09.180 --> 00:02:14.180
+And you see, we've copied down the error formula to the bottom, which is actual minus predicted.
+
+00:02:14.180 --> 00:02:19.180
+Now, we need the absolute error to get the mad or the mean absolute deviation.
+
+00:02:19.180 --> 00:02:25.180
+And to get the absolute value of a number in Excel, there's a function for that, ABS.
+
+00:02:25.180 --> 00:02:32.180
+So, you take equals ABS, whole Excel formula, we'll start with equals, you know, absolute value of F3.
+
+00:02:32.180 --> 00:02:36.180
+And I can either drag that formula down, or I could double click the left mouse.
+
+00:02:36.180 --> 00:02:43.180
+Now, to get the mad, I simply average those absolute errors in column G, and I do that with the average function.
+
+00:02:43.180 --> 00:02:49.180
+So, we're off by an average of 10 and a third units per month in our forecast.
+
+00:02:49.180 --> 00:02:52.180
+Is that good or bad? Well, you have to decide.
+
+00:02:52.180 --> 00:02:59.180
+We're forecasting numbers that are around 30, if we're off by 10, that doesn't seem very good, and we'll make that more precise in the next video.
+
+00:02:59.180 --> 00:03:05.180
+But let's suppose you didn't think of taking the absolute errors, and you just average the actual errors.
+
+00:03:05.180 --> 00:03:12.180
+So, that's column F. When you average the actual errors, now when I type AVE, I don't have to finish the formula.
+
+00:03:12.180 --> 00:03:16.180
+I can double click here, Excel has auto-complete on formulas, and I get average.
+
+00:03:16.180 --> 00:03:19.180
+If you want to type the whole formula, that's fine.
+
+00:03:19.180 --> 00:03:25.180
+But if I average the error column, no matter what the forecast and the actual numbers, you'll get zero.
+
+00:03:25.180 --> 00:03:30.180
+The positive errors and the negative errors always cancel out if you don't take absolute values.
+
+00:03:30.180 --> 00:03:32.180
+And that's why we had to take absolute values.
+
+00:03:32.180 --> 00:03:37.180
+Because otherwise, every set of forecasts would look like it was equally good, because the average error was zero.
+
+00:03:37.180 --> 00:03:41.180
+If all your errors are zero, your mad will be zero, and that's your benchmark.
+
+00:03:41.180 --> 00:03:46.180
+Perfect accuracy, but that's really difficult, if not impossible, to obtain.
+
+00:03:46.180 --> 00:03:53.180
+In our next video, we'll learn about another measure of forecast accuracy called the mape, or the mean absolute percentage error.

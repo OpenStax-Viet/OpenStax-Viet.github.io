@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:06.680
+In this video, we'll explain how you can prepare data in preparation for running a multiple linear regression.
+
+00:00:06.680 --> 00:00:13.380
+If you want to follow along, you should open the file preparing start from the Chapter 6 Exercise 2 folder.
+
+00:00:13.380 --> 00:00:22.880
+So what data do we have here? If you focus on columns A through F, this is our original data and we'll show you what's going on in columns G through L in a couple of minutes.
+
+00:00:22.880 --> 00:00:38.280
+But what you have is 1979 through 1986 quarterly auto sales. Quarter 1 is January through March, quarter 2 is April through June, quarter 3 is July through September, quarter 4 is October through December.
+
+00:00:38.280 --> 00:00:51.680
+And these sales are in thousands of cars and the GNP or gross national product is in billions of dollars. The unemployment rate is just the unemployment rate and the interest rate is just the interest rate on auto loans.
+
+00:00:52.280 --> 00:01:01.880
+So you would think if you know the gross national product, the unemployment rate and the interest rate, that should have some predictive power for predicting auto sales and you will see indeed that it does.
+
+00:01:01.880 --> 00:01:10.680
+But there's also seasonality to deal with. In other words, how does the quarter of the year impact auto sales? And that's a qualitative variable.
+
+00:01:10.680 --> 00:01:19.180
+So there are four quarters of the year and that's a qualitative variable. And the treatment of qualitative variables is really a little bit tricky as we'll see in a minute.
+
+00:01:19.580 --> 00:01:29.580
+So if I want to predict, let's say, 1979 quarter 2 auto sales from macroeconomic data and also from the quarter of the year, how can I prepare data for that prediction?
+
+00:01:29.580 --> 00:01:38.580
+Well, you'd say, well, I'll just use 1979 quarter 2 gross national product to predict auto sales, but you can't do that because you don't know it yet.
+
+00:01:38.580 --> 00:01:47.180
+Quarter 2 GNP is not announced till sometime in quarter 3, so you have to use last quarters GNP if you want to use GNP.
+
+00:01:47.380 --> 00:02:02.980
+That's called lagging, a very common thing in forecasting. So what we're going to do in the lag GNP column in a few minutes is for quarter 2 1979, we actually enter 1979 quarter 1 GNP, et cetera, for unemployment rate and interest rate.
+
+00:02:03.180 --> 00:02:17.380
+You see, I've labeled these lag GNP, lag done employment rate and lag interest rate. What that means, unfortunately, is I can't predict quarter 1 1979 because when I lag, I have no values of GNP unemployment rate and interest rate.
+
+00:02:17.980 --> 00:02:29.480
+And an important point when you're running a multiple regression, you need headings in the first row of the columns where you have your independent variables. Also, your independent variables must be in adjacent columns.
+
+00:02:29.480 --> 00:02:46.380
+Okay, so independent variables must be in adjacent columns. And basically, the first row of your data range should contain labels for your independent variables.
+
+00:02:46.380 --> 00:02:59.480
+Okay, now how do we handle the categorical variable the quarter of the year? Now, this is really tricky. So there are four quarters of the year, and if you look at what I have here, I only have three columns for the categorical variable quarter of the year.
+
+00:02:59.680 --> 00:03:12.980
+So you probably think I made a mistake, but here's the trick. If a categorical variable, independent variable, can assume n values, you need to sort of drop one of those values.
+
+00:03:13.880 --> 00:03:25.080
+And then what you do is you basically, in the Q1 column, put a one anytime it's a Q1, otherwise a zero. The Q2 column, put a one anytime it's Q2, otherwise a zero.
+
+00:03:25.680 --> 00:03:33.580
+Q3 column, put a one anytime it's Q3, otherwise a zero. And we drop Q4, and you'll see in a minute why it's okay to drop Q4.
+
+00:03:33.980 --> 00:03:38.180
+And if you don't drop Q4, you'll get an error message when you run the regression.
+
+00:03:38.180 --> 00:03:46.180
+So if you use categorical independent variables, don't forget this. You can drop any one of the n values for the categorical independent variable.
+
+00:03:46.180 --> 00:03:52.680
+It doesn't matter which one, and basically code as we say, the values of the other independent variables.
+
+00:03:52.680 --> 00:04:01.180
+So we're ready to code this data and get it prepared to run a regression, and then we need to install the data analysis add-in, which is used to run regression.
+
+00:04:01.680 --> 00:04:11.680
+Unfortunately, the data analysis add-in, I don't believe was available on Macintosh 2011, so you can't really run a regression on Macintosh 2011.
+
+00:04:11.680 --> 00:04:20.680
+Okay, so we need to create the categorical independent variables in columns G through I, and the lag macroeconomic variables in columns J through L.
+
+00:04:20.680 --> 00:04:26.680
+So we can use an if statement to really easily create the categorical variables. So here's what we do.
+
+00:04:26.680 --> 00:04:35.680
+We say if the quarter number, which again goes one through four, equals one, then we'll put a one here, otherwise a zero.
+
+00:04:35.680 --> 00:04:40.680
+Whenever there's a one in the Q1 column, it's a first quarter and vice versa.
+
+00:04:40.680 --> 00:04:44.680
+So you see, whenever it's a first quarter, there's a one in the Q1 column.
+
+00:04:44.680 --> 00:04:50.680
+Whenever the quarter is not a first quarter, there's a zero in the Q1 column. Now we can do the same thing for Q2.
+
+00:04:50.680 --> 00:04:58.680
+We can say if the quarter number equals two, put a one in this column, otherwise a zero, and copy that down.
+
+00:04:58.680 --> 00:05:05.680
+You should see a one whenever it's Q2 and a zero otherwise. So this row 12 is a Q2, you see a one.
+
+00:05:05.680 --> 00:05:17.680
+Row 13 is a Q3, not a Q2, you see a zero. Now we do the same thing for Q3. We say if the quarter number is three, put a one, otherwise a zero.
+
+00:05:17.680 --> 00:05:24.680
+Double click and copy that down. I love that double click trick. And so whenever it's a third quarter, you see a one.
+
+00:05:24.680 --> 00:05:30.680
+Whenever it's not a third quarter, you see a zero. So now I hope you see why we don't need Q4.
+
+00:05:30.680 --> 00:05:36.680
+For example, look at row 14. That is a fourth quarter, October through December.
+
+00:05:36.680 --> 00:05:41.680
+How does Excel know it's a fourth quarter? Because Q1, Q2, and Q3 are all zero.
+
+00:05:41.680 --> 00:05:50.680
+If you added a Q4 column in essence, you over determine the data. In other words, every row would add to one, and that would really mess up Excel in running the regression.
+
+00:05:50.680 --> 00:05:59.680
+So it's really important. I'll reemphasize that if you have categorical independent variables, you arbitrarily drop one and code the other ones using if statements.
+
+00:05:59.680 --> 00:06:10.680
+Now I can create the lag gross national product. That's simple. Lag GNP is last quarter's GNP. So I say equals D11 going up one row.
+
+00:06:10.680 --> 00:06:14.680
+Copy that across. I get lagged unemployment rate and interest rate.
+
+00:06:14.680 --> 00:06:20.680
+Okay, now to copy that down, I can use the double click trick on multiple columns. We haven't had to do that yet.
+
+00:06:20.680 --> 00:06:31.680
+But if I select these three columns and get the cross here, and I double click the left mouse, wow, I've copied down those three columns to the bottom of the spreadsheet.
+
+00:06:31.680 --> 00:06:41.680
+And you can check every quarter, the GNP lagged is whatever it was last quarter. The unemployment rate is what it was last quarter.
+
+00:06:41.680 --> 00:06:47.680
+The interest rate is what it was last quarter. So now the data is actually prepared to run a regression.
+
+00:06:47.680 --> 00:06:55.680
+So you'll see in the next video, we will select the Y range, which is what we're trying to predict, and that would be sales.
+
+00:06:55.680 --> 00:07:07.680
+Let's put that in orange here. And then the independent variables, including their headings, that's why we have the labels there so we know what independent variables we're dealing with, would be right there.
+
+00:07:07.680 --> 00:07:18.680
+And again, I'll emphasize the independent variables need to be in adjacent columns. So the idea behind multiple regression, as you'll see in the later videos, is I'd like to predict the orange from the blue.
+
+00:07:18.680 --> 00:07:24.680
+In other words, if I know the blue, I should be able to figure out the orange. And we'll see how to do that in the next video.
+
+00:07:24.680 --> 00:07:32.680
+But the final step we have to undertake to prepare for running a multiple regression is to install the data analysis add in.
+
+00:07:32.680 --> 00:07:39.680
+And you might have it. If you go data, you would see on the right data analysis. I don't see that, so I have to install it.
+
+00:07:39.680 --> 00:07:52.680
+So I go file, options, add-ins, go. Analysis toolpack add-in should be checked. Do not check analysis toolpack VBA. That is really not relevant.
+
+00:07:52.680 --> 00:08:00.680
+But when I click OK here, I go to data. I now see data analysis, which we'll be using in the rest of the videos in this chapter.
+
+00:08:01.680 --> 00:08:09.680
+Now one little caution, the data analysis add-in, and you won't find this in any book, the data analysis add-in often disappears.
+
+00:08:09.680 --> 00:08:15.680
+So in other words, I installed it. I did everything right. But I might go back a week later and find out it's not there.
+
+00:08:15.680 --> 00:08:23.680
+And so you would look under file options add-ins and you would see it's there and you get really confused. So if it disappears, what do you do?
+
+00:08:24.680 --> 00:08:32.680
+Uncheck it because it'll probably be checked because you didn't do anything to get rid of it. Uncheck the add-in and reinstall it.
+
+00:08:32.680 --> 00:08:42.680
+This always works and don't ask me why because I have no clue. But it's never failed me. But often on my machine, the data analysis add-in will disappear.
+
+00:08:42.680 --> 00:08:49.680
+I'll bet when I go back to the hotel tonight, I'll find it disappeared and I'll have to reinstall it again. I really don't know why.
+
+00:08:49.680 --> 00:09:00.680
+But in the next video, we'll undertake the exciting task of running a multiple regression, creating the output, and then we'll learn how to interpret the important aspects of the multiple regression output.
+
+00:09:00.680 --> 00:09:06.680
+And you should have a really good understanding of how to use this powerful tool in forecasting.

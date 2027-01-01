@@ -1,0 +1,251 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:07.140
+Trong video này chúng ta sẽ thảo luận phương trình hồi quy bội Excel tìm và bạn thấy điều đó video cuối.
+
+00:00:07.140 --> 00:00:11.140
+Chúng ta đang nhìn đầu ra thực sự chúng ta tạo video cuối.
+
+00:00:11.140 --> 00:00:18.140
+Chúng ta cũng sẽ thảo luận phương trình này khớp dữ liệu tốt như thế nào vì bạn có thể chạy hồi quy bội bất kỳ tập dữ liệu nào.
+
+00:00:18.140 --> 00:00:23.140
+Và nếu biến độc lập của bạn không liên quan điều bạn đang cố dự đoán, nó khá vô ích.
+
+00:00:23.140 --> 00:00:26.140
+Và chúng ta sẽ học cách phát hiện hồi quy vô ích.
+
+00:00:26.140 --> 00:00:30.140
+Được rồi, chúng ta tìm phương trình hồi quy Excel tìm ở đâu?
+
+00:00:30.140 --> 00:00:33.140
+Nó cột hệ số ngay ở đây.
+
+00:00:33.140 --> 00:00:45.140
+Nhớ dạng phương trình hồi quy là bạn đang cố dự đoán Y là chặn hoặc hằng cộng bội mỗi biến độc lập.
+
+00:00:45.140 --> 00:00:47.140
+Và nó chỉ tiếp tục như vậy.
+
+00:00:47.140 --> 00:00:56.140
+Về cơ bản điều bạn đang thấy cột B hàng 17 qua 23 là chặn và hệ số biến.
+
+00:00:56.140 --> 00:01:00.140
+Bán ô tô dự đoán, và chúng ta phải cẩn thận đơn vị ở đây.
+
+00:01:00.140 --> 00:01:08.140
+Bán ô tô dự đoán nghìn xe, vì đó là đơn vị dữ liệu, sẽ bằng hằng hoặc chặn.
+
+00:01:08.140 --> 00:01:16.140
+Và chúng ta sẽ chỉ làm tròn ở đây, 3155 cộng 157 chúng ta sẽ làm tròn nữa, lần Q1.
+
+00:01:16.140 --> 00:01:22.140
+Nhớ Q1 là một nếu nó quý đầu tiên hoặc không nếu không, cộng 380 làm tròn Q2.
+
+00:01:22.140 --> 00:01:30.140
+Nhớ Q2 là một nếu nó quý thứ hai năm, không nếu không, cộng 203 Q3.
+
+00:01:30.140 --> 00:01:32.140
+Đó là ngay xuống đây.
+
+00:01:32.140 --> 00:01:36.140
+Cộng 0,174 lần tổng sản phẩm quốc dân trễ.
+
+00:01:36.140 --> 00:01:39.140
+Và nhớ, GNP tỷ.
+
+00:01:39.140 --> 00:01:42.140
+Điều đó sẽ quan trọng chúng ta sau.
+
+00:01:42.140 --> 00:01:50.140
+Và sau đó tôi sẽ đặt phần còn lại dòng khác ở đây, trừ 94 lần tỷ lệ thất nghiệp trễ.
+
+00:01:50.140 --> 00:01:55.140
+Và sau đó trừ 74 ô B23 lãi suất trễ.
+
+00:01:55.140 --> 00:02:01.140
+Về cơ bản nếu bạn tin những cái này là biến độc lập đúng dự đoán bán ô tô, bạn chỉ có thể cắm giá trị của chúng và làm dự đoán.
+
+00:02:01.140 --> 00:02:06.140
+Và chúng ta sẽ chỉ bạn cách làm điều đó chi tiết Excel vài video từ giờ.
+
+00:02:06.140 --> 00:02:07.140
+Được rồi.
+
+00:02:07.140 --> 00:02:13.140
+Nhưng câu hỏi là, phương trình này làm công việc khá dự đoán điều chúng ta quan tâm, là bán ô tô không?
+
+00:02:13.140 --> 00:02:17.140
+Số đầu tiên bạn nhìn sẽ là ý nghĩa F.
+
+00:02:17.140 --> 00:02:18.140
+Được rồi.
+
+00:02:18.140 --> 00:02:25.140
+Bất kỳ hồi quy nào, có ý nghĩa F, và số đó sẽ luôn giữa không và một.
+
+00:02:26.140 --> 00:02:31.140
+Về cơ bản giá trị nhỏ ý nghĩa F có nghĩa hồi quy có một số giá trị dự đoán.
+
+00:02:31.140 --> 00:02:32.140
+Nhỏ như thế nào?
+
+00:02:32.140 --> 00:02:35.140
+Nhà thống kê khác nhau điều này, nhưng tôi sẽ nói 0,1.
+
+00:02:35.140 --> 00:02:44.140
+Nếu ý nghĩa F ít hơn 0,1, thì phương trình hồi quy mọi biến cùng nhau có giá trị dự đoán đáng kể.
+
+00:02:44.140 --> 00:02:51.140
+Và nếu nó lớn hơn 0,1, phương trình hồi quy không có giá trị dự đoán đáng kể.
+
+00:02:51.140 --> 00:02:54.140
+Bạn chỉ có thể ném nó thùng rác thành thật.
+
+00:02:54.140 --> 00:02:59.140
+Hãy nhìn ý nghĩa F. Bạn có thể nhầm lẫn E-7.
+
+00:02:59.140 --> 00:03:03.140
+Đó là ký hiệu khoa học, bạn có thể chưa thấy đại số trung học.
+
+00:03:03.140 --> 00:03:10.140
+Nhưng về cơ bản điều đó có nghĩa dấu chấm sáu không và sau đó sáu, nếu bạn quên dấu chấm bảy.
+
+00:03:10.140 --> 00:03:17.140
+Cái này thực sự dấu chấm sáu không và sau đó sáu, bảy, chín, là số rất nhỏ.
+
+00:03:17.140 --> 00:03:22.140
+E trừ ba có nghĩa một phần nghìn. E trừ sáu có nghĩa một phần triệu.
+
+00:03:22.140 --> 00:03:32.140
+E trừ chín, nếu bạn từng thấy nó, có nghĩa một phần nghìn tỷ. E cộng ba có nghĩa nghìn. E cộng sáu có nghĩa triệu nếu bạn từng thấy điều đó bất cứ đâu Excel.
+
+00:03:32.140 --> 00:03:36.140
+Nhưng điểm là cái này là số thực sự nhỏ. Nó là gì? Nó là bảy mười triệu.
+
+00:03:36.140 --> 00:03:44.140
+Về cơ bản Excel đang nói chúng ta chỉ có bảy cơ hội mười triệu mọi biến độc lập này cùng nhau không giúp chúng ta dự đoán bán ô tô.
+
+00:03:44.140 --> 00:03:52.140
+Điều đó rất khuyến khích. Điều đó có nghĩa có khả năng cao những biến này cùng nhau thực sự dự đoán bán ô tô phương trình chúng ta đã hiển thị.
+
+00:03:52.140 --> 00:03:57.140
+Câu hỏi quan tâm tiếp theo sẽ là biến độc lập nào trong số này đáng kể quyền riêng của chúng?
+
+00:03:57.140 --> 00:04:09.140
+Ví dụ, nếu mỗi quý năm tôi sẽ đặt số thắng Cleveland Cavaliers có hoặc New York Yankees có hoặc San Francisco 49ers có, điều đó sẽ hợp pháp đặt điều đó.
+
+00:04:09.140 --> 00:04:19.140
+Nhưng tôi không nghĩ điều đó ảnh hưởng bán ô tô. Excel nên có thể nói chúng ta liệu biến độc lập có ảnh hưởng đáng kể điều chúng ta đang cố dự đoán, trường hợp này bán ô tô.
+
+00:04:19.140 --> 00:04:26.140
+Và cách chúng ta nói biến độc lập có ảnh hưởng đáng kể điều chúng ta đang cố dự đoán là cột giá trị p.
+
+00:04:26.140 --> 00:04:35.140
+Về cơ bản thống kê t dùng nhận giá trị p, nhưng bạn thực sự không cần biết điều đó. Làm sao bạn biết biến độc lập đang có ảnh hưởng đáng kể điều bạn muốn dự đoán?
+
+00:04:35.140 --> 00:04:48.140
+Mỗi biến độc lập có giá trị p giữa không và một. Về cơ bản giá trị p thấp có nghĩa biến độc lập đáng kể sau điều chỉnh mọi biến khác phương trình.
+
+00:04:48.140 --> 00:04:59.140
+Về cơ bản nếu bạn học thống kê hơn bạn sẽ thấy giá trị p nhiều. Về cơ bản giá trị p thấp có nghĩa điều bạn đang dùng dự đoán thứ gì đó đáng kể hoặc hữu ích.
+
+00:04:59.140 --> 00:05:06.140
+Bạn có thể thấy điều đó sau khóa học lynda.com khác, hoặc bạn có thể đã thấy điều đó khóa học lynda.com.
+
+00:05:06.140 --> 00:05:11.140
+Hãy nhìn mọi giá trị p này. Được rồi, tôi có ý gì giá trị p thấp ý nghĩa?
+
+00:05:11.140 --> 00:05:23.140
+Chúng ta sẽ nói 0,1 nữa. Nếu biến độc lập có giá trị p thấp, giả sử ít hơn 0,1, một số người nói 0,05, nhưng hồi quy tôi thích hơi linh hoạt hơn.
+
+00:05:23.140 --> 00:05:33.140
+Nếu không bạn có thể bỏ lỡ một số biến quan trọng. Nếu biến độc lập có giá trị p thấp, giả sử ít hơn 0,1, thì biến độc lập đáng kể và hữu ích.
+
+00:05:33.140 --> 00:05:45.140
+Và dự báo hữu ích Y biến phụ thuộc của chúng ta trường hợp này, bán ô tô. Và hữu ích có nghĩa sau điều chỉnh mọi thứ khác phương trình.
+
+00:05:45.140 --> 00:05:57.140
+Thực sự quan trọng hiểu giá trị p thay đổi nếu bạn thay đổi biến độc lập. Nếu bạn bỏ một biến độc lập của chúng ta bạn sẽ nhận giá trị p khác sau điều chỉnh mọi biến độc lập khác.
+
+00:05:57.140 --> 00:06:07.140
+Và cụm từ mọi người thường dùng là ceteris paribus. Cụm từ ceteris paribus bạn sẽ thường nghe hồi quy, tôi nghĩ nó Latin.
+
+00:06:07.140 --> 00:06:15.140
+Nó có nghĩa mọi thứ khác bằng nhau. Và giá trị p về cơ bản tính sau điều chỉnh mọi thứ khác.
+
+00:06:15.140 --> 00:06:21.140
+Hãy nhìn giá trị p của chúng ta. Được rồi, chặn chúng ta thực sự không quan tâm hằng của chúng ta. Chúng ta thường không nhìn điều đó.
+
+00:06:21.140 --> 00:06:36.140
+Giờ Q1 có giá trị p 0,13, và tôi vừa nói bạn nếu nó không ít hơn 0,1, điều đó không đáng kể. Và điều bạn thường làm biến không đáng kể, thường bạn ném biến không đáng kể.
+
+00:06:36.140 --> 00:06:44.140
+Ra hồi quy và chạy nó nữa không chúng, vì chúng không đáng kể, bạn không nên thực sự bao gồm chúng.
+
+00:06:44.140 --> 00:06:51.140
+Giữ mắt Q1 đó. Giá trị p là 0,12, biên giới gần 0,1, và tôi sẽ quay lại điều đó một phút.
+
+00:06:51.140 --> 00:07:04.140
+Nhưng nhìn giá trị p Q2. Điều đó là gì? Nó là 6 10.000. Điều đó có nghĩa chỉ có 6 cơ hội 10.000 biến Q2 không giúp chúng ta dự đoán bán ô tô sau điều chỉnh mọi thứ khác phương trình.
+
+00:07:04.140 --> 00:07:18.140
+Giá trị p Q3 0,04, chỉ cơ hội 4% giá trị p Q3 là 0,04, có nghĩa chỉ có cơ hội 4% sau điều chỉnh mọi biến độc lập khác Q3 không giúp chúng ta dự đoán bán ô tô.
+
+00:07:18.140 --> 00:07:27.140
+GNP trễ, giá trị p là 6 1.000. Chỉ 6 cơ hội 1.000. GNP quý cuối không giúp chúng ta dự đoán bán ô tô.
+
+00:07:27.140 --> 00:07:36.140
+Thất nghiệp trễ, giá trị p khoảng 3 1.000. Chỉ 3 cơ hội 1.000. Tỷ lệ thất nghiệp quý cuối không ảnh hưởng bán ô tô.
+
+00:07:36.140 --> 00:07:46.140
+Và lãi suất trễ khoảng giá trị p 3 10.000. Chỉ có khoảng 3 cơ hội 10.000 sau điều chỉnh mọi biến độc lập khác.
+
+00:07:46.140 --> 00:07:50.140
+Lãi suất trễ đó, lãi suất quý cuối, không ảnh hưởng bán ô tô.
+
+00:07:50.140 --> 00:07:55.140
+Điều tôi vừa nói, bạn nên ném Q1, nhưng tôi sẽ cho bạn lý do không ném nó.
+
+00:07:55.140 --> 00:08:01.140
+Và tôi nghĩ nhiều nhà thống kê sẽ ném Q1 và chạy hồi quy nữa, và nhiều sẽ để nó.
+
+00:08:01.140 --> 00:08:07.140
+Tôi bỏ phiếu để nó. Đây là tại sao. Q1 qua Q3 đang cố nắm tính mùa vụ.
+
+00:08:07.140 --> 00:08:14.140
+Nhớ, chúng ta bỏ Q4, và hóa ra những hệ số này tương đối Q4 chúng ta bỏ, và chúng ta sẽ nói điều đó hơn sau.
+
+00:08:15.140 --> 00:08:24.140
+Nhưng về cơ bản, Q1 qua Q3 hơi thỏa thuận gói. Chúng về cơ bản đại diện tính mùa vụ, và vì Q2 và Q3 đáng kể,
+
+00:08:24.140 --> 00:08:29.140
+tôi nghĩ nó không có ý nghĩa bỏ một quý biến độc lập.
+
+00:08:29.140 --> 00:08:33.140
+Tôi nghĩ bạn thực sự cần để tất cả chúng nếu bất kỳ chúng đáng kể.
+
+00:08:33.140 --> 00:08:37.140
+Nếu mọi biến này có giá trị p cao, thì về cơ bản tôi sẽ ném tất cả chúng.
+
+00:08:37.140 --> 00:08:40.140
+Nó có nghĩa thực sự không có tính mùa vụ đáng kể nào.
+
+00:08:40.140 --> 00:08:42.140
+Nhưng trường hợp này, tôi sẽ để chúng.
+
+00:08:42.140 --> 00:08:50.140
+Tóm lại, chúng ta có phương trình này chúng ta có thể dùng dự đoán bán ô tô. Giá trị p đều tốt, ngoại trừ có thể Q1, và chúng ta giải thích tại sao chúng ta để điều đó.
+
+00:08:50.140 --> 00:08:54.140
+Và video sau, chúng ta sẽ giải thích diễn giải những hệ số này.
+
+00:08:54.140 --> 00:08:59.140
+Công việc tiếp theo của chúng ta video tiếp theo là thảo luận độ khớp tốt.
+
+00:08:59.140 --> 00:09:06.140
+Bạn sẽ nhớ chương hai, khi chúng ta thảo luận đường xu hướng tuyến tính, chúng ta dùng R bình phương và sai số chuẩn đo độ khớp tốt đường xu hướng.
+
+00:09:06.140 --> 00:09:15.140
+Và hồi quy tuyến tính bội, chúng ta cũng sẽ dùng R bình phương và sai số chuẩn đo độ khớp tốt phương trình hồi quy bội.
+

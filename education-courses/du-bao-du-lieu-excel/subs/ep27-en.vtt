@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:07.110
+When you fit a linear trend line to time series data, a problem called auto correlation can often occur.
+
+00:00:07.110 --> 00:00:15.110
+In this video, we'll define auto correlation, tell you how to spot it, and tell you what the consequences are of auto correlation.
+
+00:00:15.110 --> 00:00:24.110
+If you want to follow along with me, you should open up the file auto correlation start in the Chapter 3 Video 5 folder.
+
+00:00:24.110 --> 00:00:30.110
+So, when you open up that file, you'll see our home run data that we've discussed in several videos in this chapter.
+
+00:00:30.110 --> 00:00:38.110
+And you'll notice an unusual pattern if you look at the dots which are the actual observations, and then the trend line which is the dotted line.
+
+00:00:38.110 --> 00:00:44.110
+You would expect that roughly half the time you see a point above the line, the next point would be below the line.
+
+00:00:44.110 --> 00:00:48.110
+And half the time you see a point below the line, the next point would be above the line.
+
+00:00:48.110 --> 00:00:52.110
+And if you look at this trend line graph, you'll see that doesn't happen.
+
+00:00:52.110 --> 00:01:00.110
+If you look in the late 1990s and early 2000s, you'll see 9 or 10 points in a row that are above the trend line.
+
+00:01:00.110 --> 00:01:02.110
+This really shouldn't happen by chance.
+
+00:01:02.110 --> 00:01:11.110
+And if you see many points in a row that are above a trend line or many points in a row that are below a trend line, you should suspect the presence of auto correlation.
+
+00:01:11.110 --> 00:01:14.110
+So, let's formally define auto correlation.
+
+00:01:14.110 --> 00:01:19.110
+What you want to look at is the signs of successive errors or residuals.
+
+00:01:19.110 --> 00:01:22.110
+And we have those errors from our previous video.
+
+00:01:22.110 --> 00:01:27.110
+So, what are the possible sequences of the signs of errors when you look at two consecutive errors?
+
+00:01:27.110 --> 00:01:29.110
+You could see two positive errors.
+
+00:01:29.110 --> 00:01:33.110
+You could see two negative errors, P for positive and for negative.
+
+00:01:33.110 --> 00:01:38.110
+You could see a negative error followed by a positive or a positive followed by a negative.
+
+00:01:38.110 --> 00:01:44.110
+Now, these two combinations are called sign changes because we go positive to negative or negative to positive.
+
+00:01:44.110 --> 00:01:50.110
+And basically, if you have auto correlation, the number of sign changes will be infrequent.
+
+00:01:50.110 --> 00:01:52.110
+So, what do I mean by infrequent?
+
+00:01:52.110 --> 00:01:56.110
+Well, look at these four possible sequences of sign changes.
+
+00:01:56.110 --> 00:02:01.110
+They should be equally likely because it's 50-50, a point is above the line or below the line.
+
+00:02:01.110 --> 00:02:07.110
+A point above the line gives you a positive error, a point below the line gives you a negative error.
+
+00:02:07.110 --> 00:02:15.110
+And so, if it's 50, 50, that a point is above or below the line, each of these four combinations should occur approximately one quarter of the time,
+
+00:02:15.110 --> 00:02:19.110
+which means the two in yellow should occur approximately half the time.
+
+00:02:19.110 --> 00:02:27.110
+If you have auto correlation, the sequence is negative positive for errors, positive negative for errors will occur a lot less than half the time.
+
+00:02:27.110 --> 00:02:28.110
+What do I mean by a lot less?
+
+00:02:28.110 --> 00:02:36.110
+If n is your number of observations, the cutoff point for auto correlation is the number of observations minus 1 divided by 2
+
+00:02:36.110 --> 00:02:40.110
+minus the square root of number of observations minus 1.
+
+00:02:40.110 --> 00:02:47.110
+And we usually like to check if the fraction of sign changes is less than a half to see how much less than a half than it is.
+
+00:02:47.110 --> 00:02:51.110
+Okay, so we got to find the sign changes basically in the sequence of errors.
+
+00:02:51.110 --> 00:02:52.110
+So, what's a sign change?
+
+00:02:52.110 --> 00:02:53.110
+Here's one.
+
+00:02:53.110 --> 00:02:55.110
+It's a 1967 positive error.
+
+00:02:55.110 --> 00:02:57.110
+1968 negative error.
+
+00:02:57.110 --> 00:03:00.110
+Okay, that's a sign change from positive to negative.
+
+00:03:00.110 --> 00:03:06.110
+From 1969 to 1970, there is no sign change in error because basically both those errors are positive.
+
+00:03:06.110 --> 00:03:10.110
+The key to counting the sign changes is to use an if statement.
+
+00:03:10.110 --> 00:03:14.110
+And we'll have a sign change under what situation.
+
+00:03:14.110 --> 00:03:20.110
+If the product of two consecutive errors is negative, because that means plus minus or minus plus.
+
+00:03:20.110 --> 00:03:29.110
+If you're two consecutive errors were plus plus or negative negative, then you wouldn't have a sign change because the product of two positives or two negatives is positive.
+
+00:03:29.110 --> 00:03:40.110
+We begin an E5 with an if statement, so we'd say if the product of the error before and the error in the current year is less than zero, we have a sign change.
+
+00:03:40.110 --> 00:03:46.110
+So, if that statement is true, the if statement will put a 1 in that cell, otherwise a 0.
+
+00:03:46.110 --> 00:03:48.110
+And then we can drag this down to the bottom.
+
+00:03:48.110 --> 00:03:51.110
+Whenever there's a 1, there's a sign change.
+
+00:03:51.110 --> 00:03:56.110
+So, for example, you see in 1968, error went from plus to minus.
+
+00:03:56.110 --> 00:03:57.110
+That's a sign change.
+
+00:03:57.110 --> 00:04:01.110
+In 1970, we had two consecutive positive errors, not a sign change.
+
+00:04:01.110 --> 00:04:04.110
+So, we can count the total number of sign changes.
+
+00:04:04.110 --> 00:04:09.520
+And if we add those up, we get 15 sign changes.
+
+00:04:09.520 --> 00:04:13.520
+Now, how many possible sign changes?
+
+00:04:13.520 --> 00:04:19.520
+That's the number of numbers in column E. So, how can we figure that out?
+
+00:04:19.520 --> 00:04:21.520
+We'll make the font a little bigger on that.
+
+00:04:21.520 --> 00:04:28.620
+How can we figure out how many possible sign changes there were?
+
+00:04:28.620 --> 00:04:31.620
+We have to count how many numbers in column E.
+
+00:04:31.620 --> 00:04:34.620
+So, there's a useful Excel function for this called the count function.
+
+00:04:34.620 --> 00:04:37.620
+If you remember the count from Sesame Street, the count counted numbers,
+
+00:04:37.620 --> 00:04:40.620
+and the count function counts how many numbers in a range.
+
+00:04:40.620 --> 00:04:48.500
+So, if I do count and I select this column, there were 49 possible sign changes.
+
+00:04:48.500 --> 00:04:56.500
+So, the fraction of possible sign changes is 15 out of 49, or approximately 30.6% or 31%.
+
+00:04:56.500 --> 00:05:00.500
+Let's create the cutoff for auto correlation.
+
+00:05:00.500 --> 00:05:02.500
+And the formula in row 11.
+
+00:05:02.500 --> 00:05:06.500
+So, the number of observations is one more than the number of sign changes,
+
+00:05:06.500 --> 00:05:10.500
+because if there's 49 numbers in column E, there were a total of 50 numbers.
+
+00:05:10.500 --> 00:05:19.500
+And so, the number of sign changes in the cutoff would be 50 minus 1 divided by 2
+
+00:05:19.500 --> 00:05:23.500
+minus the square root of 15 minus 1.
+
+00:05:23.500 --> 00:05:25.500
+And that's about 17 and a half.
+
+00:05:25.500 --> 00:05:31.500
+So, the actual sign changes was less than or equal to the cutoff,
+
+00:05:31.500 --> 00:05:33.500
+so we do have auto correlation.
+
+00:05:33.500 --> 00:05:39.500
+And again, looking at the picture, this is fairly clear why we have auto correlation.
+
+00:05:39.500 --> 00:05:42.500
+Again, you see 9 or 10 points in a row that are above the line,
+
+00:05:42.500 --> 00:05:45.500
+and here you see a bunch of points in a row that are below the line,
+
+00:05:45.500 --> 00:05:48.500
+and that just shouldn't happen by chance.
+
+00:05:48.500 --> 00:05:51.500
+So, what are the consequences of auto correlation?
+
+00:05:51.500 --> 00:05:54.500
+Well, basically, if auto correlation is present,
+
+00:05:54.500 --> 00:05:58.500
+most of what we touch in this chapter isn't valid, unfortunately.
+
+00:05:58.500 --> 00:06:04.500
+The interpretations that we've given you of R squared standard error
+
+00:06:04.500 --> 00:06:10.500
+and the trend line coefficients are no longer valid.
+
+00:06:10.500 --> 00:06:13.500
+So, what do you do if you spot auto correlation?
+
+00:06:13.500 --> 00:06:15.500
+Well, what you need is a more advanced reference,
+
+00:06:15.500 --> 00:06:20.500
+because the correction for auto correlation is beyond the scope of this course.
+
+00:06:20.500 --> 00:06:24.500
+So, if you want to learn more about time series, trend lines,
+
+00:06:24.500 --> 00:06:27.500
+and regression, which is coming up in our chapter 6 video,
+
+00:06:27.500 --> 00:06:31.500
+I strongly recommend the book Regression Analysis by Example,
+
+00:06:31.500 --> 00:06:35.500
+by Chatter G and Hadi, which has been sort of my Bible
+
+00:06:35.500 --> 00:06:38.500
+for learning about regression in a practical fashion.
+
+00:06:38.500 --> 00:06:41.500
+I think many of you will find this, will satisfy your need
+
+00:06:41.500 --> 00:06:46.500
+for more material on forecasting than we get to in this course.
+
+00:06:46.500 --> 00:06:49.500
+That concludes our discussion of auto correlation.
+
+00:06:49.500 --> 00:06:51.500
+In the next video, we'll give you a challenge
+
+00:06:51.500 --> 00:06:55.500
+so you can determine how well you've mastered the material in chapter 3.

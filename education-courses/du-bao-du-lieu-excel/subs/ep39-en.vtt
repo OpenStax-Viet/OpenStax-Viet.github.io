@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.180
+In this video, you'll learn how to estimate the trend of the time series.
+
+00:00:04.180 --> 00:00:07.180
+So recall the center moving average column, which is column G,
+
+00:00:07.180 --> 00:00:11.180
+gave an estimate of the level of the time series during each quarter
+
+00:00:11.180 --> 00:00:14.180
+and seasonality was washed out of that. So for example,
+
+00:00:14.180 --> 00:00:20.180
+that 55 in cell G7 is an estimate of the level of the time series in quarter 3.
+
+00:00:20.180 --> 00:00:25.180
+That 60.75 is an estimate of the level of the time series in quarter 4.
+
+00:00:25.180 --> 00:00:27.180
+So how could we estimate the trend?
+
+00:00:27.180 --> 00:00:32.180
+Well, we could create a trend line using quarters 3 through 18 on the x-axis
+
+00:00:32.180 --> 00:00:36.180
+because there's no seasonality. And the values of the center moving average
+
+00:00:36.180 --> 00:00:41.180
+on the y-axis, but there's actually a better way. Excel has functions
+
+00:00:41.180 --> 00:00:44.180
+to estimate the slope and intercept of a trend line.
+
+00:00:44.180 --> 00:00:47.180
+We haven't discussed these yet because the charting was to be honest,
+
+00:00:47.180 --> 00:00:51.180
+a simpler approach. But here we need the numbers in the spreadsheet.
+
+00:00:51.180 --> 00:00:55.180
+And so basically, you can use the slope function, which will show you in a minute,
+
+00:00:55.180 --> 00:01:00.180
+to estimate the slope of the trend line when you predict the yellow column,
+
+00:01:00.180 --> 00:01:04.180
+column G from the blue column, column B, and also the intercept.
+
+00:01:04.180 --> 00:01:08.180
+And these functions are slope and intercept, and they're really simple to use.
+
+00:01:08.180 --> 00:01:14.180
+So we can compute the slope of the trend line predicting column G from column B
+
+00:01:14.180 --> 00:01:19.180
+using the slope function. We type in slope, the known y's would be
+
+00:01:19.180 --> 00:01:24.180
+our center moving averages, the level of the series and the absence of seasonality,
+
+00:01:24.180 --> 00:01:32.160
+our known x's would be the quarter number, and we get a slope estimate of 6.94.
+
+00:01:32.160 --> 00:01:36.160
+And I had already done this in column F, and we can do the intercept.
+
+00:01:36.160 --> 00:01:41.160
+Let's do that to get the complete equation of the trend line.
+
+00:01:41.160 --> 00:01:45.160
+So the y-range or the known y's would be here.
+
+00:01:45.160 --> 00:01:50.160
+That's what you're trying to predict. The known x's would be here.
+
+00:01:50.160 --> 00:01:54.160
+And we get an intercept of 30.17.
+
+00:01:54.160 --> 00:02:00.160
+And we'll use these slopes and intercepts in the next video to try and create a forecast
+
+00:02:00.160 --> 00:02:04.160
+for what will happen each quarter in year six.

@@ -1,0 +1,263 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.580
+Trong video này, chúng ta sẽ thảo luận cách bạn có thể xác định phương trình hồi quy bội của bạn
+
+00:00:04.580 --> 00:00:09.460
+khớp dữ liệu tốt như thế nào và cũng cách bạn có thể xác định liệu có ngoại lệ nào
+
+00:00:09.460 --> 00:00:11.260
+điểm dữ liệu của bạn.
+
+00:00:11.260 --> 00:00:16.980
+Phần chính đầu ra chúng ta sẽ nhìn, và nó là tệp Fit Start
+
+00:00:16.980 --> 00:00:22.980
+chương 6, thư mục video 5 nếu bạn quan tâm, phần chính video chúng ta sẽ
+
+00:00:22.980 --> 00:00:25.820
+nhìn ngay lên đây.
+
+00:00:25.820 --> 00:00:28.300
+Cái này chứa thước đo độ khớp tốt.
+
+00:00:28.300 --> 00:00:32.660
+Hai cái chúng ta sẽ tập trung, thành thật, chỉ R bình phương và sai số chuẩn
+
+00:00:32.660 --> 00:00:33.660
+.
+
+00:00:33.660 --> 00:00:38.340
+Chúng ta sẽ không lo phần khác thống kê hồi quy trên bên trái
+
+00:00:38.340 --> 00:00:39.580
+góc ở đây.
+
+00:00:39.580 --> 00:00:44.580
+Được rồi, hãy bắt đầu R bình phương, từ đây bạn chương 2.
+
+00:00:44.580 --> 00:00:48.980
+Nhớ R bình phương và chương 2 đường xu hướng có nghĩa phần trăm biến thiên và
+
+00:00:48.980 --> 00:00:52.660
+giả sử home run mỗi năm được giải thích năm.
+
+00:00:52.660 --> 00:00:55.420
+R bình phương ở đây có diễn giải tương tự.
+
+00:00:55.500 --> 00:01:01.180
+R bình phương là phần trăm biến thiên biến phụ thuộc, giả sử, một
+
+00:01:01.180 --> 00:01:08.900
+doanh số, được giải thích mọi biến độc lập của chúng ta cùng nhau, được giải thích, hãy gọi nó
+
+00:01:08.900 --> 00:01:15.260
+phương trình hồi quy bội MRE liên quan mọi biến độc lập.
+
+00:01:15.260 --> 00:01:23.260
+Và R bình phương đó là 0,78, vì vậy điều chúng ta biết là phương trình của chúng ta, hãy gọi phương trình MRE,
+
+00:01:23.260 --> 00:01:29.660
+giải thích 78% biến thiên bán ô tô.
+
+00:01:29.660 --> 00:01:34.100
+Và 22% không được giải thích.
+
+00:01:34.100 --> 00:01:37.500
+Và chúng ta có thể nên tìm biến độc lập sẽ giải thích còn lại đó
+
+00:01:37.500 --> 00:01:41.700
+22%, và chúng ta không có thời gian điều đó, nhưng đó luôn là vấn đề.
+
+00:01:41.700 --> 00:01:46.180
+Bạn muốn giải thích nhiều biến thiên biến phụ thuộc của bạn có thể và có
+
+00:01:46.180 --> 00:01:50.060
+mọi biến độc lập của bạn có giá trị p thấp ít hơn 0,1.
+
+00:01:50.060 --> 00:01:53.580
+Đó hơi giấc mơ bạn có khi bạn thiết lập phương trình hồi quy.
+
+00:01:53.580 --> 00:01:56.620
+22% biến thiên không được giải thích.
+
+00:01:56.620 --> 00:02:01.020
+Nhưng thành thật, như chúng ta nhắc đường xu hướng, tôi quan tâm sai số chuẩn
+
+00:02:01.020 --> 00:02:06.000
+hơn tôi R bình phương, vì sai số chuẩn thực sự nói bạn dự đoán của bạn chính xác như thế nào
+
+00:02:06.000 --> 00:02:11.100
+và liệu chúng hữu ích đủ dùng đời thực.
+
+00:02:11.100 --> 00:02:16.300
+Được rồi, sai số chuẩn là 190.000, được rồi, vì điều đó nghìn.
+
+00:02:16.300 --> 00:02:22.500
+Về cơ bản điều đó nói chúng ta như nó làm chương hai, 68% dự báo của chúng ta khoảng
+
+00:02:22.500 --> 00:02:27.980
+chính xác trong một sai số chuẩn, là 190.000.
+
+00:02:27.980 --> 00:02:34.060
+Và nếu bạn gấp đôi điều đó khoảng 95% dự báo của chúng ta chính xác trong gấp đôi
+
+00:02:34.060 --> 00:02:39.140
+sai số chuẩn đó, và chúng ta gấp đôi điều đó nhận 381.000.
+
+00:02:39.140 --> 00:02:41.220
+Giờ câu hỏi là điều đó tốt không?
+
+00:02:41.220 --> 00:02:44.260
+Ở đây hãy nhìn ví dụ giả thuyết.
+
+00:02:44.260 --> 00:02:48.460
+Giả sử bạn có mô hình dự đoán chính phủ đang chi bao nhiêu tiền, và bạn có thể
+
+00:02:48.460 --> 00:02:54.220
+chắc chắn 95% bạn chính xác trong 381.000 dự đoán chính phủ chi bao nhiêu tiền
+
+00:02:54.220 --> 00:02:56.020
+, giả sử mỗi ngày.
+
+00:02:56.020 --> 00:03:00.340
+Điều đó sẽ thực sự tốt vì chính phủ chi tỷ đô la mỗi ngày.
+
+00:03:00.340 --> 00:03:04.700
+Giờ giả sử tôi có phương trình dự đoán con gái tôi tính thẻ tín dụng của cô ấy bao nhiêu tiền mỗi
+
+00:03:04.700 --> 00:03:06.300
+ngày.
+
+00:03:06.300 --> 00:03:12.180
+Nếu tôi chắc chắn 95% tôi chính xác trong 381.000, điều đó sẽ thực sự vô ích.
+
+00:03:12.180 --> 00:03:16.580
+Bạn phải thực sự diễn giải sai số chuẩn tương đối điều bạn đang dự đoán.
+
+00:03:16.580 --> 00:03:20.820
+Chúng ta cần quay lại dữ liệu gốc, ngay ở đây, tab dữ liệu.
+
+00:03:20.820 --> 00:03:25.900
+Nói cách khác, nếu chúng ta sẽ chính xác trong 381.000 hầu hết thời gian, liệu điều đó
+
+00:03:25.900 --> 00:03:29.820
+tốt phụ thuộc độ lớn điều chúng ta đang cố dự báo.
+
+00:03:29.820 --> 00:03:34.460
+Nếu bạn quay lại dữ liệu và bạn trung bình cột doanh số, là điều chúng ta đang cố
+
+00:03:34.460 --> 00:03:38.220
+dự báo, bạn nhận thứ gì hơn 2 triệu.
+
+00:03:38.220 --> 00:03:41.140
+Tôi trung bình cột đó, tôi nhận 2,4 triệu.
+
+00:03:41.140 --> 00:03:45.180
+Được rồi, giờ bạn có thể quyết định liệu những dự báo này tốt đủ.
+
+00:03:45.180 --> 00:03:51.820
+95% thời gian, khi chúng ta đang dự báo bán ô tô, chúng ta có thể chính xác trong 381.000.
+
+00:03:51.820 --> 00:03:58.460
+Và vì trung bình khoảng 2,4 triệu, đó là 95% thời gian chúng ta có thể trong khoảng 14%
+
+00:03:58.460 --> 00:03:59.460
+trung bình.
+
+00:03:59.460 --> 00:04:01.300
+Điều đó tốt đủ kinh doanh của bạn không?
+
+00:04:01.300 --> 00:04:02.980
+Bạn phải quyết định.
+
+00:04:02.980 --> 00:04:07.740
+Nhưng sai số chuẩn cho bạn thông tin bạn cần quyết định hồi quy bội
+
+00:04:07.740 --> 00:04:09.820
+thực sự sẽ hữu ích.
+
+00:04:09.820 --> 00:04:11.220
+Giờ còn ngoại lệ thì sao?
+
+00:04:11.220 --> 00:04:13.700
+Nhớ cách chúng ta định nghĩa ngoại lệ?
+
+00:04:13.700 --> 00:04:18.380
+Bất kỳ dự đoán nào lệch hơn gấp đôi sai số chuẩn sẽ là ngoại lệ.
+
+00:04:18.380 --> 00:04:21.780
+Chúng ta gấp đôi sai số chuẩn đó và nhận 381.000.
+
+00:04:21.780 --> 00:04:24.940
+Nhớ chúng ta kiểm tra hộp phần dư, điều đó cho bạn gì?
+
+00:04:24.940 --> 00:04:27.980
+Nó cho bạn thông tin bắt đầu hàng 27.
+
+00:04:27.980 --> 00:04:34.180
+Mỗi quan sát chúng ta có 31, chúng ta được cho doanh số dự đoán và phần dư là
+
+00:04:34.180 --> 00:04:35.180
+sai số.
+
+00:04:35.180 --> 00:04:36.380
+Thực tế trừ dự đoán.
+
+00:04:36.380 --> 00:04:41.140
+Nếu chúng ta lệch hơn gấp đôi điều đó, 381.000, chúng ta có ngoại lệ.
+
+00:04:41.140 --> 00:04:47.340
+Nếu bạn đi xuống phần dư hoặc sai số cột C, bạn sẽ thấy không cái nào vượt
+
+00:04:47.340 --> 00:04:52.140
+381.000 giá trị tuyệt đối, vì vậy không có ngoại lệ ở đây.
+
+00:04:52.140 --> 00:04:54.620
+Không phải điều đó tốt hoặc xấu, nó chỉ là thực tế.
+
+00:04:54.620 --> 00:04:58.860
+Nếu có ngoại lệ, bạn nên xem chúng vì nếu có mẫu ngoại lệ của bạn,
+
+00:04:58.860 --> 00:05:01.780
+thì bạn có thể kết hợp điều đó biến độc lập.
+
+00:05:01.780 --> 00:05:06.140
+Ví dụ, tôi đang cố dự đoán số khách hàng hàng ngày ngân hàng địa phương của chúng ta Bloomington,
+
+00:05:06.140 --> 00:05:11.100
+Indiana, và tôi tìm có nhiều ngoại lệ ba ngày đầu tháng.
+
+00:05:11.100 --> 00:05:14.740
+Chúng ta đang dự đoán thấp số khách hàng ba ngày đầu tháng.
+
+00:05:14.740 --> 00:05:19.780
+Cái này trước ngày gửi trực tiếp, vì vậy rõ ràng mọi người đang gửi séc
+
+00:05:19.780 --> 00:05:23.860
+nhận đầu tháng tài khoản của họ, và điều đó làm ngân hàng
+
+00:05:23.860 --> 00:05:25.100
+rất bận.
+
+00:05:25.100 --> 00:05:29.660
+Chúng ta kết hợp biến độc lập đầu tháng, và chúng ta nhận tốt hơn nhiều
+
+00:05:29.660 --> 00:05:32.220
+R bình phương và sai số chuẩn thấp hơn nhiều.
+
+00:05:32.220 --> 00:05:36.260
+Luôn nhìn và xem liệu có thứ gì chung ngoại lệ của bạn, và nếu có
+
+00:05:36.260 --> 00:05:40.700
+, bạn nên kết hợp điều đó biến độc lập phương trình của bạn.
+
+00:05:40.700 --> 00:05:45.460
+Trong video tiếp theo, chúng ta sẽ thảo luận cách chúng ta có thể làm dự báo dùng phương trình hồi quy bội
+
+00:05:45.460 --> 00:05:46.460
+.
+
+00:05:46.460 --> 00:05:50.900
+Chúng ta sẽ chỉ bạn chính xác cách dùng công thức Excel tạo dự báo.
+

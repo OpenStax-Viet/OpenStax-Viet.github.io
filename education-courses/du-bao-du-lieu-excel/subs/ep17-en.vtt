@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:07.680
+In this video, you will learn how to compute and interpret another measure of forecast accuracy, the maper, the mean absolute percentage error.
+
+00:00:07.680 --> 00:00:15.180
+So if you want to follow along with me, you should open up the file M-A-P-E-Start, which is in the chapter 2, video 3 folder.
+
+00:00:15.180 --> 00:00:17.180
+So what do we see in this file?
+
+00:00:17.180 --> 00:00:21.180
+Well, we see two time series of four months of sales.
+
+00:00:21.180 --> 00:00:27.180
+Series 1 and rows 5 through 8, series 2 and rows 13 through 16.
+
+00:00:27.180 --> 00:00:34.180
+We also see forecasts for each of those time series, and we want to evaluate which of these series are we doing a better job of forecasting?
+
+00:00:34.180 --> 00:00:37.180
+Series 1 or Series 2.
+
+00:00:37.180 --> 00:00:45.180
+So let's compute the mad for each series using what we learned in the previous video, and then we'll compute the mape, which is the mean absolute percentage error.
+
+00:00:45.180 --> 00:00:47.180
+So what do I mean by percentage error?
+
+00:00:47.180 --> 00:00:56.180
+Well, row 2 tells you, percentage error is the actual value of the series minus the forecasted value divided by the actual value.
+
+00:00:56.180 --> 00:01:08.180
+So now let's begin with series 1 and compute the error for each forecast, then the absolute error to get the mad, and then we can get the percentage error, and then the mape is the average of the absolute percentage errors.
+
+00:01:08.180 --> 00:01:12.180
+I'm using APE for absolute percentage error.
+
+00:01:12.180 --> 00:01:16.180
+So the error we know is actual minus forecasted.
+
+00:01:16.180 --> 00:01:20.180
+I can use the double clicking the left mouse trick, copy that down.
+
+00:01:20.180 --> 00:01:25.180
+The absolute error is the absolute value of those errors.
+
+00:01:25.180 --> 00:01:27.180
+I'll just drag it down.
+
+00:01:27.180 --> 00:01:32.180
+Now the percentage error is something new to us, so let's be careful in explaining that.
+
+00:01:32.180 --> 00:01:43.180
+We would take the actual sales, we need a left parentheses, minus forecasted value divided by actual value, and that's minus 15%.
+
+00:01:43.180 --> 00:01:45.180
+You could do this in your head.
+
+00:01:45.180 --> 00:01:50.180
+We actually sold 20, we forecasted 23, so the error was minus 3.
+
+00:01:50.180 --> 00:01:52.180
+What percentage of minus 3 is 20?
+
+00:01:52.180 --> 00:01:54.180
+The answer is minus 15%.
+
+00:01:54.180 --> 00:01:57.180
+So I can double click the left mouse and copy that down.
+
+00:01:57.180 --> 00:02:03.180
+Now I can get the absolute percentage error by just taking the absolute value of the percentage errors.
+
+00:02:03.180 --> 00:02:06.180
+Again, we don't want positive and negative percentage errors to cancel out.
+
+00:02:06.180 --> 00:02:10.180
+Take absolute value of percentage error there, drag that down.
+
+00:02:10.180 --> 00:02:26.660
+Now I can get the mean absolute deviation by averaging the absolute error column, and I can get the mape, the average absolute percentage error by averaging column i.
+
+00:02:26.660 --> 00:02:28.660
+So let's interpret this.
+
+00:02:28.660 --> 00:02:30.660
+We're off by an average of 9.6%.
+
+00:02:30.660 --> 00:02:32.660
+I can reformat this as percent if I want.
+
+00:02:32.660 --> 00:02:36.660
+I'm hitting Ctrl 1, and I can go percentage.
+
+00:02:36.660 --> 00:02:38.660
+There's other ways to do it.
+
+00:02:38.660 --> 00:02:43.660
+But I'm off by 9.63%, basically in my forecast for the first series.
+
+00:02:43.660 --> 00:02:46.660
+I'm off by an average of 3 units.
+
+00:02:46.660 --> 00:02:50.660
+Now I would like to do the same calculations for the second time series.
+
+00:02:50.660 --> 00:02:55.660
+And you might think I should go through and recompute all those formulas again, but I really don't have to.
+
+00:02:55.660 --> 00:03:01.660
+If you understand how the copy command works, then basically I could just copy these formulas as a block.
+
+00:03:01.660 --> 00:03:08.660
+Ctrl C and put them down here, Ctrl V, because they'll do everything in the same relative sense.
+
+00:03:08.660 --> 00:03:18.660
+In other words, when I copy the formulas from row 5 to row 8, basically we'll see the same things are being done in rows 13 through 16 that were done in rows 5 through row 8.
+
+00:03:18.660 --> 00:03:19.660
+Let's show you that.
+
+00:03:19.660 --> 00:03:24.660
+So I copy the formulas with Ctrl C, Ctrl V, I'll throw them down here.
+
+00:03:24.660 --> 00:03:35.660
+And so basically you can see my error was basically the actual minus the forecast, minus 10, actual 300 minus forecast 290 plus 10, so things are working out fine.
+
+00:03:35.660 --> 00:03:40.660
+So I have most of my basic calculations down here in rows 13 through 16.
+
+00:03:40.660 --> 00:03:43.660
+How can I recompute the mat and the mape?
+
+00:03:43.660 --> 00:03:47.660
+Well, I could put the formulas back in, but I could just copy the formulas from up here.
+
+00:03:47.660 --> 00:03:51.660
+Ctrl C and Ctrl V. Okay.
+
+00:03:51.660 --> 00:03:55.660
+Now the question is, which forecasts are better?
+
+00:03:55.660 --> 00:04:00.660
+The forecast from series 1 or the forecast from series 2 in terms of accuracy?
+
+00:04:00.660 --> 00:04:03.660
+Well, this is trickier than you might think.
+
+00:04:03.660 --> 00:04:06.660
+So let's look at the forecast's mat for each series.
+
+00:04:06.660 --> 00:04:09.660
+The mean absolute deviation for series 1 is 3 units.
+
+00:04:09.660 --> 00:04:11.660
+We're off by an average of 3 units.
+
+00:04:11.660 --> 00:04:16.660
+The mean absolute deviation for the forecast for series 2 is 10.
+
+00:04:16.660 --> 00:04:18.660
+So we're off by an average of 10 units.
+
+00:04:18.660 --> 00:04:27.660
+So based on MAD, it looks like series 2 had worse forecast or series 1 had better forecast.
+
+00:04:27.660 --> 00:04:30.660
+But that's probably not really the way things are.
+
+00:04:30.660 --> 00:04:36.660
+Let's look at the percentage error, which is what most people in the business role use to measure their forecast.
+
+00:04:36.660 --> 00:04:38.660
+They'll say, I'm off 5%.
+
+00:04:38.660 --> 00:04:41.660
+I'm off 3% when they're forecasting sales.
+
+00:04:41.660 --> 00:04:45.660
+So if you look at series 1, we're off around 10% per month.
+
+00:04:45.660 --> 00:04:48.660
+You look at series 2, we're off about 3% per month.
+
+00:04:48.660 --> 00:04:53.660
+So we're much better off from percentage error standpoint in forecasting series 2.
+
+00:04:53.660 --> 00:04:57.660
+Because you have to look at the size of your error relative to what you're forecasting.
+
+00:04:57.660 --> 00:05:03.660
+And you can see from series 2, we're off by only 3%, which is much better than 10%.
+
+00:05:03.660 --> 00:05:08.660
+Even though the absolute average error is higher, the percentage error is lower.
+
+00:05:08.660 --> 00:05:14.660
+So on the basis of accuracy, I think the forecasting for series 2 is better than this forecasting for series 1.
+
+00:05:14.660 --> 00:05:22.660
+In the next video, we'll talk about a more esoteric or advanced measure of forecast error called SSE or sum of squared errors,
+
+00:05:22.660 --> 00:05:28.660
+which you need to understand and order to understand regression and fitting trend lines to data.

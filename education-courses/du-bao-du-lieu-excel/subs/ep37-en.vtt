@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:09.140
+In this video, we show you how to compute a centered moving average which eliminates seasonality and gives an estimate of the level of the time series during each period.
+
+00:00:09.140 --> 00:00:21.140
+If you want to follow along with me, you should go to the Chapter 5 Video 3 folder and open up the file CMA Start, which is really the same file we looked at in the last video, but we gave it a name for this folder.
+
+00:00:21.140 --> 00:00:24.140
+Okay, so we're going to focus on columns F and G.
+
+00:00:24.140 --> 00:00:29.140
+So again, the goal is to get an idea of the level of the time series during each quarter.
+
+00:00:29.140 --> 00:00:35.140
+Now, why is that hard to do? Because of the seasonality, we'll see this company does well in the fourth quarter, but we don't know that yet.
+
+00:00:35.140 --> 00:00:41.140
+So to compute the centered moving average, we start with computing a four-period moving average.
+
+00:00:41.140 --> 00:00:45.140
+We use MA for short for moving average in column F.
+
+00:00:45.140 --> 00:00:50.140
+And so basically, if you look at the formula in F6, F2 key, we'll let you see that formula.
+
+00:00:50.140 --> 00:00:57.140
+We average quarters one through four, and then we'll copy that down, and then we'll average quarters two through five.
+
+00:00:57.140 --> 00:01:03.140
+So, for instance, cell F6 averages quarters one through four.
+
+00:01:03.140 --> 00:01:08.140
+Now, why do we average four quarters? Because we want seasonality to wash out.
+
+00:01:08.140 --> 00:01:21.140
+Remember, the moving average charts that we did in Chapter 1, we did a four-period moving average for quarterly, 12-period moving average for monthly, and you do the same here when you're using the ratio to moving average method.
+
+00:01:21.140 --> 00:01:32.140
+So basically, the average of the first four months, if you look at those, 68, 129, 208, they add up to 208 divided by four is 52.
+
+00:01:32.140 --> 00:01:34.140
+So you can check that works out.
+
+00:01:34.140 --> 00:01:40.140
+Now, cell F7 averages quarters two through five.
+
+00:01:40.140 --> 00:01:41.140
+Okay.
+
+00:01:41.140 --> 00:01:47.140
+Now, what do we do with this information in column G, which is called the centered moving average column?
+
+00:01:47.140 --> 00:01:54.140
+Well, let's suppose you want to have an idea of what the level of this time series was during quarter three.
+
+00:01:54.140 --> 00:02:04.140
+Why is that hard? Because of the seasonality, we can't just look at quarter three because that might have been a bad quarter for the company historically, or might have been a good quarter.
+
+00:02:04.140 --> 00:02:11.140
+But if we use the four-period moving averages, we can cleverly come up with an estimate of the level of the time series during any quarter.
+
+00:02:11.140 --> 00:02:12.140
+How do we do that?
+
+00:02:12.140 --> 00:02:16.140
+Well, recall, cell F6 averages quarters one through four.
+
+00:02:16.140 --> 00:02:22.140
+And if you average the numbers one through four, you get two and a half, one through four adds up to 10.
+
+00:02:22.140 --> 00:02:30.140
+So cell F6 is an average without seasonality at time 2.5, one through four divided by four.
+
+00:02:30.140 --> 00:02:33.140
+Now, cell F7 averages the quarters two through five.
+
+00:02:33.140 --> 00:02:39.140
+The numbers two through five add up to 14, and so they average to three and a half.
+
+00:02:39.140 --> 00:02:46.140
+So cell F7 is an average sort of calculated at time 3.5.
+
+00:02:46.140 --> 00:02:52.140
+So if you go over to column G and you average F6 and F7, what do you get?
+
+00:02:52.140 --> 00:03:05.140
+Since cell F6 is concentrated at time 2.5, and cell F7 is concentrated at time 3.5, when you average them, you get a number that's an average concentrated at time 3, which is exactly what you want.
+
+00:03:05.140 --> 00:03:09.140
+So here I averaged F6 through F7, just copy that down.
+
+00:03:09.140 --> 00:03:13.140
+We copy this down through the data we can do the calculation on.
+
+00:03:13.140 --> 00:03:15.140
+So we stop at row 18.
+
+00:03:15.140 --> 00:03:17.140
+Why do we stop there and not at row 20?
+
+00:03:17.140 --> 00:03:19.140
+Because we have data through row 20.
+
+00:03:19.140 --> 00:03:26.140
+Because we don't have enough information to compute these quantities for rows 19 and 20, or quarters 19 and 20.
+
+00:03:26.140 --> 00:03:28.140
+We just don't have enough information.
+
+00:03:28.140 --> 00:03:31.140
+Because we'd have to go into the future quarters, which we don't know about.
+
+00:03:31.140 --> 00:03:33.140
+Yeah, we want a forecast.
+
+00:03:33.140 --> 00:03:39.140
+Okay, so then cell G7 estimates the level at time 3.
+
+00:03:39.140 --> 00:03:42.140
+Again, there's no seasonality in there, and that's really important.
+
+00:03:42.140 --> 00:03:49.140
+Cell G8 then, of course, estimates the level at time 4.
+
+00:03:49.140 --> 00:03:56.140
+And so now we've got an estimate of the level of the time series during each quarter, quarters 3 through 18.
+
+00:03:56.140 --> 00:04:03.140
+Now in the next video, we'll show you how we can extract the seasonal indices, which we know are important, from the first video of this chapter.
+
+00:04:03.140 --> 00:04:05.140
+So we'll pick up with that in the next video.

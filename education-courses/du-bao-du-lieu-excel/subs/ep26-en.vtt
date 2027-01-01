@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:09.180
+In this video, we'll discuss an important measure of trend line performance, the standard error of the trend line, which is sometimes also called the standard error of the regression.
+
+00:00:09.180 --> 00:00:20.180
+We'll also discuss the important concept of outliers, and an outlier simply a point that doesn't fit the usual trend line pattern, and often you can learn a lot from your outliers.
+
+00:00:20.180 --> 00:00:33.180
+So let's open up the file standard error start in the chapter three video four folder, and you'll see two worksheets, one involving the Caucasian data, one involving the home run data, and we'll be using both here.
+
+00:00:33.180 --> 00:00:40.180
+So there's a function in Excel to compute the standard error of a trend line or regression, it's called STEYX.
+
+00:00:40.180 --> 00:00:53.180
+And so if you start typing STEYX, then Excel prompts you for the syntax, which is the known Y's, which is what you want to predict, and the known X's which you want to use to make the predictions.
+
+00:00:53.180 --> 00:01:02.180
+So the known Y's would be the percentage Caucasians, then you put a comma, and the known X's are the year.
+
+00:01:02.180 --> 00:01:19.180
+So the standard error of the regression here is about .63. So what does the standard error of the regression mean? Essentially it means 68% of your data points should be within one standard error of trend line, and we'll explain where that 68% comes from in a second.
+
+00:01:20.180 --> 00:01:40.180
+And 95% of your points should be within two standard errors of the trend line, and any point more than two standard errors from trend line is called an outlier, which means an unusual data point.
+
+00:01:40.180 --> 00:01:48.180
+Malcolm Gladwell wrote a book called Outliers, which he was talking about unusual data points, and that's where sort of the name came from.
+
+00:01:48.180 --> 00:02:07.180
+Okay, so let's see, do we have any outliers for the Caucasian data? And the answer is no. So if I wanted to determine if a point's an outlier, I need to compute the error associated with that point, which is the actual minus predicted, and then basically see if we're off by more than double that .63 or 1.26 units.
+
+00:02:07.180 --> 00:02:33.180
+So we could take the actual value of Caucasian percentage minus the predicted value, which is minus .4 from the equation times the year, plus 875.6, we get .4 is the error, minus .6 there, .4 minus .6 and .4, and the sum of the errors as we said before should be zero, because the line splits the points in half.
+
+00:02:33.180 --> 00:02:46.180
+Just to check that, it is zero. And are there any outliers? Well, no. As a matter of fact, none of our errors exceed an absolute value, even one standard error of the regression .63.
+
+00:02:46.180 --> 00:02:51.180
+So there are no outliers for the Caucasian data. Well, that'll change in our next example.
+
+00:02:51.180 --> 00:03:00.180
+Okay, let's look at the home run data, and we fit a trend line for that in our last video. So are there any outliers in the home run data?
+
+00:03:00.180 --> 00:03:12.180
+And you might suspect there would be when steroids were rampant, you might think some points would really exceed the trend line, and you'd be right as outliers, and you will find out that that was indeed the case.
+
+00:03:12.180 --> 00:03:18.180
+And so let's compute the outliers for the home run data, and then we can highlight them very nicely.
+
+00:03:18.180 --> 00:03:25.180
+So error is going to be actual minus predicted. We'll need that, but first let's get the standard error of the regression.
+
+00:03:25.180 --> 00:03:37.180
+So we'll do STEYX, or the standard error of the trend line. Those terms are use anonymously. STYX, the known Y's, will be the number of home runs we're trying to predict home runs for call.
+
+00:03:37.180 --> 00:03:46.180
+And the known X's are the year. And so our standard error is .11. Let's add a decimal point just in case here.
+
+00:03:46.180 --> 00:03:55.180
+We could do number three decimal points just to check if it's more than .11, and it's actually exactly .11.
+
+00:03:55.180 --> 00:04:04.180
+So what we want to do now is see if there's any outliers. Any data point that's more than double this amount off the line, or .22, would be an outlier.
+
+00:04:04.180 --> 00:04:14.180
+So I've created the forecast here .0078 times the year minus 14.67. Let's now compute the errors and see if there's any outliers.
+
+00:04:14.180 --> 00:04:24.180
+So I would say equals actual minus predicted to get the errors. Actual home runs minus forecasted home runs. Copy that down.
+
+00:04:24.180 --> 00:04:36.180
+So an outlier will occur if any of these numbers is greater than .22 or less than minus .22. And there's a neat way I can highlight those numbers using conditional formatting.
+
+00:04:36.180 --> 00:04:44.180
+If you go home conditional formatting, there are a bunch of options here. We're going to use the highlight cells option.
+
+00:04:44.180 --> 00:04:51.180
+And if you select greater than, you can say greater than two standard errors .22 and highlight those in red.
+
+00:04:51.180 --> 00:05:02.180
+And then you can say home conditional formatting, basically highlight cell rules, less than minus .22 and make that green.
+
+00:05:02.180 --> 00:05:17.180
+Any outlier will be highlighted in red or green. And we see only two outliers here and they're both in red. The positive outlier means that the data point was much further above the line than expected. There were no negative outliers.
+
+00:05:17.180 --> 00:05:25.180
+So in 1987 and 2000, many more home runs were hit than expected. In 2000, I'm sure that was due to steroids.
+
+00:05:25.180 --> 00:05:38.180
+In 1987, I'd really have to examine what happened during that season. Look at the injuries, the pitchers or injuries, the hitters or new people joining the league to explain why that outlier occurred. And I really didn't do that.
+
+00:05:38.180 --> 00:05:47.180
+But in summary, the standard error of the regression is nice because it lets you know in terms of the units that you're trying to predict how accurate your predictions are.
+
+00:05:47.180 --> 00:05:57.180
+Again, for home runs 95% of the time, we would be off by .22 home runs or less per game using this simple trend line.
+
+00:05:57.180 --> 00:06:10.180
+In the next video, we'll discuss the problem of auto correlation. And if auto correlation is present, that can invalidate our interpretations we gave you for trend line, slope, standard error, and R squared.

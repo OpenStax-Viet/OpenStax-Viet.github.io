@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:04.900
+Trong video này, chúng ta sẽ chỉ bạn cách sửa đổi phương pháp tỷ lệ trên trung bình trượt tạo
+
+00:00:04.900 --> 00:00:08.240
+dự báo dùng ước tính xu hướng gần đây hơn.
+
+00:00:08.240 --> 00:00:12.620
+Vì như chúng ta nhắc video trước, xu hướng liên tục thay đổi.
+
+00:00:12.620 --> 00:00:17.860
+Và dùng xu hướng gần đây hơn có thể cho bạn dự báo tốt hơn quý hoặc tháng tương lai.
+
+00:00:17.860 --> 00:00:20.180
+Được rồi, làm sao chúng ta sẽ làm điều này hoạt động?
+
+00:00:20.180 --> 00:00:23.780
+Chúng ta sẽ ước tính xu hướng dựa dữ liệu gần đây.
+
+00:00:23.780 --> 00:00:25.740
+Chúng ta sẽ chỉ chọn năm cuối.
+
+00:00:25.740 --> 00:00:29.900
+Về cơ bản, tôi có thể lấy bốn giai đoạn cuối trung bình trượt trung tâm, chúng ta có
+
+00:00:29.900 --> 00:00:31.340
+ngay ở đây.
+
+00:00:31.340 --> 00:00:36.820
+Và tôi có thể khớp độ dốc đường xu hướng điều đó dùng hàm SLOPE, là màu khác
+
+00:00:36.820 --> 00:00:37.820
+ở đó.
+
+00:00:37.820 --> 00:00:41.620
+Để, nếu tôi muốn dự đoán cam xanh, tôi có thể dùng hàm SLOPE
+
+00:00:41.620 --> 00:00:45.700
+nhận ước tính xu hướng gần đây hơn dựa bốn quý cuối trung bình trượt trung tâm của chúng ta
+
+00:00:45.700 --> 00:00:47.220
+.
+
+00:00:47.220 --> 00:00:54.820
+Tôi có thể làm điều đó dùng SLOPE, y đến trước, đó là trung bình trượt trung tâm, x đến thứ hai,
+
+00:00:54.820 --> 00:00:57.060
+đó là số quý.
+
+00:00:57.060 --> 00:00:59.420
+Và chúng ta nhận độ dốc 8,15.
+
+00:00:59.500 --> 00:01:03.900
+Nhớ video trước, độ dốc toàn bộ khung thời gian là 7.
+
+00:01:03.900 --> 00:01:07.620
+Dường như xu hướng đang tăng tốc một chút gần đây, tốt kinh doanh của chúng ta rõ ràng.
+
+00:01:07.620 --> 00:01:09.340
+Giờ tôi có thể nhận mức xu hướng mới quý 21 qua 24, nếu tôi có thể nhận
+
+00:01:09.340 --> 00:01:15.400
+điểm bắt đầu và chỉ thêm 8,15, xu hướng gần đây hơn mỗi quý.
+
+00:01:15.400 --> 00:01:19.820
+Điều tôi có thể dùng điểm bắt đầu nơi chúng ta ở mức quý 20 là gì?
+
+00:01:19.820 --> 00:01:24.380
+Điều tôi có thể làm là lấy doanh số quý 20 thực tế và loại mùa vụ nó.
+
+00:01:24.380 --> 00:01:30.300
+Bạn nhìn quý 20, chúng ta bán 192.
+
+00:01:30.300 --> 00:01:33.260
+Tính mùa vụ quý bốn, quý 20 là quý bốn, là 1,19.
+
+00:01:33.260 --> 00:01:38.280
+Nếu bạn nhớ thảo luận tính mùa vụ video đầu chương này, chúng ta có thể
+
+00:01:38.280 --> 00:01:42.340
+chia doanh số thực tế chia chỉ số mùa vụ nhận ước tính mức quý
+
+00:01:42.340 --> 00:01:48.020
+20.
+
+00:01:48.020 --> 00:01:49.020
+Chúng ta không có trung bình trượt trung tâm dùng, tôi ước chúng ta có.
+
+00:01:49.020 --> 00:01:51.940
+Được rồi.
+
+00:01:51.940 --> 00:01:52.940
+Ước tính này có 161,16.
+
+00:01:52.940 --> 00:01:56.780
+Về cơ bản tôi có ước tính mức quý 20 161,16 và sau đó về cơ bản điều tôi
+
+00:01:56.780 --> 00:02:04.860
+muốn làm là về cơ bản cập nhật điều đó mỗi quý xu hướng.
+
+00:02:04.860 --> 00:02:09.060
+Điều đó đơn giản.
+
+00:02:09.060 --> 00:02:10.260
+Tôi lấy ước tính mức đó, tôi dấu đô la nó, tôi không muốn điều đó thay đổi khi tôi sao chép
+
+00:02:10.260 --> 00:02:14.700
+nó xuống.
+
+00:02:14.700 --> 00:02:15.780
+Tôi dấu đô la cả chữ và số và sau đó tôi lấy xu hướng mỗi quý và sau đó
+
+00:02:15.780 --> 00:02:21.060
+tôi nhân bao nhiêu quý trước tôi đang đi và tôi đặt 1 qua 4 vì đó là
+
+00:02:21.060 --> 00:02:25.620
+số quý tôi đang đi trước.
+
+00:02:25.620 --> 00:02:27.780
+Chúng ta lấy 161 đó cộng 8, 161 đó cộng 16, v.v. và chúng ta làm lỗi ở đó điều
+
+00:02:27.780 --> 00:02:35.740
+ổn.
+
+00:02:35.740 --> 00:02:36.900
+Điều chúng ta quên làm là dấu đô la độ dốc đó.
+
+00:02:36.900 --> 00:02:41.660
+Nếu chúng ta sao chép điều đó xuống, chúng ta nhận 169, chúng ta nhận 177, chúng ta nhận 185, chúng ta nhận 193, v.v.
+
+00:02:41.660 --> 00:02:50.540
+Và giờ nếu chúng ta muốn nhận dự báo mới chúng ta có thể dùng chính xác điều chúng ta làm video cuối.
+
+00:02:51.180 --> 00:02:56.340
+Chúng ta sẽ lấy mức xu hướng mới
+
+00:02:56.340 --> 00:03:01.620
+và tra tính mùa vụ nhận dự báo của chúng ta
+
+00:03:01.620 --> 00:03:06.260
+bốn quý tiếp theo sẽ cao hơn dự báo trước của chúng ta
+
+00:03:06.260 --> 00:03:14.940
+vì ước tính xu hướng của chúng ta cao hơn.
+

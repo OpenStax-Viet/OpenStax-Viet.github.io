@@ -1,0 +1,185 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:06.680
+Trong video này, chúng ta sẽ giải thích cách bạn có thể chuẩn bị dữ liệu chuẩn bị chạy hồi quy tuyến tính bội.
+
+00:00:06.680 --> 00:00:13.380
+Nếu bạn muốn theo dõi, bạn nên mở tệp Preparing Start thư mục Chương 6 Bài tập 2.
+
+00:00:13.380 --> 00:00:22.880
+Dữ liệu nào chúng ta có ở đây? Nếu bạn tập trung cột A qua F, đây là dữ liệu gốc của chúng ta và chúng ta sẽ chỉ bạn điều đang diễn ra cột G qua L vài phút.
+
+00:00:22.880 --> 00:00:38.280
+Điều bạn có là 1979 qua 1986 bán ô tô quý. Quý 1 tháng Một qua tháng Ba, quý 2 tháng Tư qua tháng Sáu, quý 3 tháng Bảy qua tháng Chín, quý 4 tháng Mười qua tháng Mười Hai.
+
+00:00:38.280 --> 00:00:51.680
+Và doanh số này nghìn xe và GNP hoặc tổng sản phẩm quốc dân tỷ đô la. Tỷ lệ thất nghiệp chỉ tỷ lệ thất nghiệp và lãi suất chỉ lãi suất vay ô tô.
+
+00:00:52.280 --> 00:01:01.880
+Bạn sẽ nghĩ nếu bạn biết tổng sản phẩm quốc dân, tỷ lệ thất nghiệp và lãi suất, điều đó nên có sức dự đoán dự đoán bán ô tô và bạn sẽ thấy thực sự nó có.
+
+00:01:01.880 --> 00:01:10.680
+Nhưng cũng có tính mùa vụ đối phó. Nói cách khác, quý năm ảnh hưởng bán ô tô như thế nào? Và đó là biến định tính.
+
+00:01:10.680 --> 00:01:19.180
+Có bốn quý năm và đó là biến định tính. Và xử lý biến định tính thực sự hơi khó như chúng ta sẽ thấy một phút.
+
+00:01:19.580 --> 00:01:29.580
+Nếu tôi muốn dự đoán, giả sử, bán ô tô 1979 quý 2 dữ liệu kinh tế vĩ mô và cũng quý năm, làm sao tôi có thể chuẩn bị dữ liệu dự đoán đó?
+
+00:01:29.580 --> 00:01:38.580
+Bạn sẽ nói, tôi sẽ chỉ dùng tổng sản phẩm quốc dân 1979 quý 2 dự đoán bán ô tô, nhưng bạn không thể làm điều đó vì bạn chưa biết nó.
+
+00:01:38.580 --> 00:01:47.180
+GNP quý 2 không công bố đến lúc nào đó quý 3, vì vậy bạn phải dùng GNP quý cuối nếu bạn muốn dùng GNP.
+
+00:01:47.380 --> 00:02:02.980
+Đó gọi trễ, điều rất phổ biến dự báo. Điều chúng ta sẽ làm cột GNP trễ vài phút là quý 2 1979, chúng ta thực sự nhập GNP 1979 quý 1, v.v., tỷ lệ thất nghiệp và lãi suất.
+
+00:02:03.180 --> 00:02:17.380
+Bạn thấy, tôi đã ghi nhãn những cái này GNP trễ, tỷ lệ thất nghiệp trễ và lãi suất trễ. Điều đó có nghĩa, thật không may, tôi không thể dự đoán quý 1 1979 vì khi tôi trễ, tôi không có giá trị GNP tỷ lệ thất nghiệp và lãi suất.
+
+00:02:17.980 --> 00:02:29.480
+Và điểm quan trọng khi bạn đang chạy hồi quy bội, bạn cần tiêu đề hàng đầu tiên cột nơi bạn có biến độc lập. Cũng, biến độc lập của bạn phải cột liền kề.
+
+00:02:29.480 --> 00:02:46.380
+Được rồi, biến độc lập phải cột liền kề. Về cơ bản, hàng đầu tiên phạm vi dữ liệu của bạn nên chứa nhãn biến độc lập của bạn.
+
+00:02:46.380 --> 00:02:59.480
+Được rồi, giờ làm sao chúng ta xử lý biến phân loại quý năm? Giờ, cái này thực sự khó. Có bốn quý năm, và nếu bạn nhìn điều tôi có ở đây, tôi chỉ có ba cột biến phân loại quý năm.
+
+00:02:59.680 --> 00:03:12.980
+Bạn có thể nghĩ tôi làm lỗi, nhưng đây là thủ thuật. Nếu biến phân loại, biến độc lập, có thể giả định n giá trị, bạn cần hơi bỏ một giá trị đó.
+
+00:03:13.880 --> 00:03:25.080
+Và sau đó điều bạn làm là về cơ bản, cột Q1, đặt một bất cứ khi nào nó Q1, nếu không không. Cột Q2, đặt một bất cứ khi nào nó Q2, nếu không không.
+
+00:03:25.680 --> 00:03:33.580
+Cột Q3, đặt một bất cứ khi nào nó Q3, nếu không không. Và chúng ta bỏ Q4, và bạn sẽ thấy một phút tại sao ổn bỏ Q4.
+
+00:03:33.980 --> 00:03:38.180
+Và nếu bạn không bỏ Q4, bạn sẽ nhận thông báo lỗi khi bạn chạy hồi quy.
+
+00:03:38.180 --> 00:03:46.180
+Nếu bạn dùng biến độc lập phân loại, đừng quên điều này. Bạn có thể bỏ bất kỳ một n giá trị biến độc lập phân loại.
+
+00:03:46.180 --> 00:03:52.680
+Nó không quan trọng cái nào, và về cơ bản mã hóa như chúng ta nói, giá trị biến độc lập khác.
+
+00:03:52.680 --> 00:04:01.180
+Chúng ta sẵn sàng mã hóa dữ liệu này và nhận nó chuẩn bị chạy hồi quy, và sau đó chúng ta cần cài bổ trợ phân tích dữ liệu, dùng chạy hồi quy.
+
+00:04:01.680 --> 00:04:11.680
+Thật không may, bổ trợ phân tích dữ liệu, tôi không tin có sẵn Macintosh 2011, vì vậy bạn không thể thực sự chạy hồi quy Macintosh 2011.
+
+00:04:11.680 --> 00:04:20.680
+Được rồi, chúng ta cần tạo biến độc lập phân loại cột G qua I, và biến kinh tế vĩ mô trễ cột J qua L.
+
+00:04:20.680 --> 00:04:26.680
+Chúng ta có thể dùng câu lệnh IF thực sự dễ tạo biến phân loại. Đây là điều chúng ta làm.
+
+00:04:26.680 --> 00:04:35.680
+Chúng ta nói nếu số quý, một lần nữa đi một qua bốn, bằng một, thì chúng ta sẽ đặt một ở đây, nếu không không.
+
+00:04:35.680 --> 00:04:40.680
+Bất cứ khi nào có một cột Q1, nó quý đầu tiên và ngược lại.
+
+00:04:40.680 --> 00:04:44.680
+Bạn thấy, bất cứ khi nào nó quý đầu tiên, có một cột Q1.
+
+00:04:44.680 --> 00:04:50.680
+Bất cứ khi nào quý không quý đầu tiên, có không cột Q1. Giờ chúng ta có thể làm cùng Q2.
+
+00:04:50.680 --> 00:04:58.680
+Chúng ta có thể nói nếu số quý bằng hai, đặt một cột này, nếu không không, và sao chép điều đó xuống.
+
+00:04:58.680 --> 00:05:05.680
+Bạn nên thấy một bất cứ khi nào nó Q2 và không nếu không. Hàng 12 này là Q2, bạn thấy một.
+
+00:05:05.680 --> 00:05:17.680
+Hàng 13 là Q3, không Q2, bạn thấy không. Giờ chúng ta làm cùng Q3. Chúng ta nói nếu số quý là ba, đặt một, nếu không không.
+
+00:05:17.680 --> 00:05:24.680
+Nhấp đúp và sao chép điều đó xuống. Tôi yêu thủ thuật nhấp đúp đó. Bất cứ khi nào nó quý thứ ba, bạn thấy một.
+
+00:05:24.680 --> 00:05:30.680
+Bất cứ khi nào nó không quý thứ ba, bạn thấy không. Giờ tôi hy vọng bạn thấy tại sao chúng ta không cần Q4.
+
+00:05:30.680 --> 00:05:36.680
+Ví dụ, nhìn hàng 14. Đó là quý bốn, tháng Mười qua tháng Mười Hai.
+
+00:05:36.680 --> 00:05:41.680
+Làm sao Excel biết nó quý bốn? Vì Q1, Q2, và Q3 đều không.
+
+00:05:41.680 --> 00:05:50.680
+Nếu bạn thêm cột Q4 về bản chất, bạn xác định quá mức dữ liệu. Nói cách khác, mỗi hàng sẽ cộng một, và điều đó thực sự sẽ làm rối Excel chạy hồi quy.
+
+00:05:50.680 --> 00:05:59.680
+Nó thực sự quan trọng. Tôi sẽ nhấn mạnh lại nếu bạn có biến độc lập phân loại, bạn tùy ý bỏ một và mã hóa cái khác dùng câu lệnh IF.
+
+00:05:59.680 --> 00:06:10.680
+Giờ tôi có thể tạo tổng sản phẩm quốc dân trễ. Điều đó đơn giản. GNP trễ là GNP quý cuối. Tôi nói bằng D11 đi lên một hàng.
+
+00:06:10.680 --> 00:06:14.680
+Sao chép điều đó qua. Tôi nhận tỷ lệ thất nghiệp và lãi suất trễ.
+
+00:06:14.680 --> 00:06:20.680
+Được rồi, giờ sao chép điều đó xuống, tôi có thể dùng thủ thuật nhấp đúp nhiều cột. Chúng ta chưa phải làm điều đó.
+
+00:06:20.680 --> 00:06:31.680
+Nhưng nếu tôi chọn ba cột này và nhận dấu thập ở đây, và tôi nhấp đúp chuột trái, wow, tôi đã sao chép xuống ba cột đó dưới cùng bảng tính.
+
+00:06:31.680 --> 00:06:41.680
+Và bạn có thể kiểm tra mỗi quý, GNP trễ là bất cứ điều gì nó quý cuối. Tỷ lệ thất nghiệp là điều nó quý cuối.
+
+00:06:41.680 --> 00:06:47.680
+Lãi suất là điều nó quý cuối. Giờ dữ liệu thực sự chuẩn bị chạy hồi quy.
+
+00:06:47.680 --> 00:06:55.680
+Bạn sẽ thấy video tiếp theo, chúng ta sẽ chọn phạm vi Y, là điều chúng ta đang cố dự đoán, và điều đó sẽ là doanh số.
+
+00:06:55.680 --> 00:07:07.680
+Hãy đặt điều đó cam ở đây. Và sau đó biến độc lập, bao gồm tiêu đề của chúng, đó là tại sao chúng ta có nhãn ở đó để chúng ta biết biến độc lập nào chúng ta đang đối phó, sẽ ngay ở đó.
+
+00:07:07.680 --> 00:07:18.680
+Và một lần nữa, tôi sẽ nhấn mạnh biến độc lập cần cột liền kề. Ý tưởng đằng sau hồi quy bội, như bạn sẽ thấy video sau, là tôi muốn dự đoán cam xanh.
+
+00:07:18.680 --> 00:07:24.680
+Nói cách khác, nếu tôi biết xanh, tôi nên có thể tìm cam. Và chúng ta sẽ thấy cách làm điều đó video tiếp theo.
+
+00:07:24.680 --> 00:07:32.680
+Nhưng bước cuối chúng ta phải thực hiện chuẩn bị chạy hồi quy bội là cài bổ trợ phân tích dữ liệu.
+
+00:07:32.680 --> 00:07:39.680
+Và bạn có thể có nó. Nếu bạn đi Dữ liệu, bạn sẽ thấy bên phải Phân tích Dữ liệu. Tôi không thấy điều đó, vì vậy tôi phải cài nó.
+
+00:07:39.680 --> 00:07:52.680
+Tôi đi Tệp, Tùy chọn, Bổ trợ, Đi. Bổ trợ Analysis ToolPak nên kiểm tra. Đừng kiểm tra Analysis ToolPak VBA. Điều đó thực sự không liên quan.
+
+00:07:52.680 --> 00:08:00.680
+Nhưng khi tôi nhấp OK ở đây, tôi đi Dữ liệu. Giờ tôi thấy Phân tích Dữ liệu, chúng ta sẽ dùng phần còn lại video chương này.
+
+00:08:01.680 --> 00:08:09.680
+Giờ cảnh báo nhỏ, bổ trợ phân tích dữ liệu, và bạn sẽ không tìm điều này bất kỳ sách nào, bổ trợ phân tích dữ liệu thường biến mất.
+
+00:08:09.680 --> 00:08:15.680
+Nói cách khác, tôi cài nó. Tôi làm mọi thứ đúng. Nhưng tôi có thể quay lại một tuần sau và tìm nó không ở đó.
+
+00:08:15.680 --> 00:08:23.680
+Và bạn sẽ nhìn Tệp Tùy chọn Bổ trợ và bạn sẽ thấy nó ở đó và bạn thực sự nhầm lẫn. Nếu nó biến mất, bạn làm gì?
+
+00:08:24.680 --> 00:08:32.680
+Bỏ kiểm tra nó vì nó có thể kiểm tra vì bạn không làm bất cứ điều gì loại bỏ nó. Bỏ kiểm tra bổ trợ và cài lại nó.
+
+00:08:32.680 --> 00:08:42.680
+Điều này luôn hoạt động và đừng hỏi tôi tại sao vì tôi không biết. Nhưng nó chưa bao giờ thất bại tôi. Nhưng thường máy của tôi, bổ trợ phân tích dữ liệu sẽ biến mất.
+
+00:08:42.680 --> 00:08:49.680
+Tôi cá khi tôi quay lại khách sạn tối nay, tôi sẽ tìm nó biến mất và tôi sẽ phải cài lại nó nữa. Tôi thực sự không biết tại sao.
+
+00:08:49.680 --> 00:09:00.680
+Nhưng video tiếp theo, chúng ta sẽ thực hiện nhiệm vụ thú vị chạy hồi quy bội, tạo đầu ra, và sau đó chúng ta sẽ học cách diễn giải khía cạnh quan trọng đầu ra hồi quy bội.
+
+00:09:00.680 --> 00:09:06.680
+Và bạn nên có hiểu thực sự tốt cách dùng công cụ mạnh mẽ này dự báo.
+

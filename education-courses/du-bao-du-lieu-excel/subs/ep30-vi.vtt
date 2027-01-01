@@ -1,0 +1,161 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:07.180
+Hóa ra khá thường đường xu hướng tuyến tính sẽ không làm công việc tốt khớp dữ liệu chuỗi thời gian.
+
+00:00:07.180 --> 00:00:13.180
+Chúng ta muốn minh họa ý tưởng đó video này và sau đó giới thiệu bạn đường cong xu hướng hàm mũ mạnh mẽ,
+
+00:00:13.180 --> 00:00:18.180
+thường khớp dữ liệu chuỗi thời gian tốt khi đường xu hướng tuyến tính thất bại.
+
+00:00:18.180 --> 00:00:23.180
+Chúng ta có một số dữ liệu thực tế cho bạn tệp Linear Trend Fail Start,
+
+00:00:23.180 --> 00:00:26.180
+ở thư mục chương 4, video 1.
+
+00:00:26.180 --> 00:00:29.180
+Mở điều đó nếu bạn muốn theo dõi cùng tôi.
+
+00:00:29.180 --> 00:00:35.180
+Chúng ta có 1990 qua 1999, chúng ta có doanh số triệu đô la Cisco Systems.
+
+00:00:35.180 --> 00:00:38.180
+Đây thực sự 12 tỷ 1999.
+
+00:00:38.180 --> 00:00:44.180
+Thật ngạc nhiên Cisco nhỏ như thế nào 1990, họ lớn như thế nào 1999.
+
+00:00:44.180 --> 00:00:49.180
+Thực tế, năm 1999 vài tuần, tôi tin Cisco có vốn hóa thị trường lớn nhất thế giới,
+
+00:00:49.180 --> 00:00:52.180
+thậm chí vượt Microsoft và General Electric.
+
+00:00:52.180 --> 00:00:59.180
+Hãy bắt đầu vẽ dữ liệu và tạo đường xu hướng tuyến tính như chúng ta đã làm video trước.
+
+00:00:59.180 --> 00:01:01.180
+Và chúng ta sẽ thấy có vấn đề lớn.
+
+00:01:01.180 --> 00:01:06.180
+Chúng ta đi chèn, phân tán, hãy dùng đường điểm đánh dấu ở đây.
+
+00:01:06.180 --> 00:01:12.180
+Được rồi, giờ nếu bạn nhìn cái này, chúng ta có thể khớp đường xu hướng tuyến tính, nhưng bạn nên thấy ngay điều đó không có ý nghĩa.
+
+00:01:12.180 --> 00:01:17.180
+Điều đầu tiên bạn nên nhận thấy biểu đồ chuỗi thời gian này về cơ bản nó đang dốc hơn.
+
+00:01:17.180 --> 00:01:21.180
+Tính chất định nghĩa đường thẳng độ dốc cùng khắp nơi.
+
+00:01:21.180 --> 00:01:26.180
+Được rồi, và không cách nào thế giới độ dốc cùng khắp nơi biểu đồ này.
+
+00:01:26.180 --> 00:01:33.180
+Hãy khớp đường thẳng và bạn thực sự không nên làm điều này khi bạn thấy đồ thị không trông như đường thẳng.
+
+00:01:33.180 --> 00:01:35.180
+Đừng cố khớp đường thẳng.
+
+00:01:35.180 --> 00:01:42.180
+Tính chất định nghĩa một lần nữa biểu đồ này nó đang dốc hơn và chúng ta sẽ chỉ bạn điều bạn có thể làm điều đó chương này dùng đường cong tăng trưởng hàm mũ.
+
+00:01:42.180 --> 00:01:48.180
+Nhưng hãy thử đường thẳng chỉ vì chúng ta quen nó và nhiều người làm điều này không vẽ điểm.
+
+00:01:48.180 --> 00:01:52.180
+Chúng ta làm thêm đường xu hướng. Chúng ta không thực sự cần phương trình. Chúng ta chỉ cần tuyến tính.
+
+00:01:52.180 --> 00:01:56.180
+Và chúng ta có đường thẳng khớp tốt nhất dữ liệu, đường bình phương nhỏ nhất.
+
+00:01:56.180 --> 00:02:01.180
+Bạn có thể thấy về cơ bản đường chấm đó hiếm khi gần đường cong.
+
+00:02:01.180 --> 00:02:08.180
+Đó là vì độ dốc thực sự không hằng đường cong này và đường thẳng buộc có độ dốc hằng định nghĩa.
+
+00:02:08.180 --> 00:02:13.180
+Đồ thị dốc hơn, có nghĩa độ dốc lớn hơn.
+
+00:02:13.180 --> 00:02:18.180
+Đường thẳng không làm công việc tốt khớp dữ liệu này.
+
+00:02:18.180 --> 00:02:21.180
+Lựa chọn thay thế của chúng ta là gì?
+
+00:02:21.180 --> 00:02:26.180
+Hóa ra khi đồ thị dốc hơn, bạn nên thử khớp đường cong xu hướng hàm mũ.
+
+00:02:26.180 --> 00:02:29.620
+Điều đó có nghĩa gì?
+
+00:02:29.620 --> 00:02:37.620
+Phương trình đường cong xu hướng hàm mũ y bằng a lần e và bạn nâng số mũ bx.
+
+00:02:37.620 --> 00:02:41.620
+Control 1, thủ thuật thân thiện bx.
+
+00:02:41.620 --> 00:02:44.620
+Và bạn có thể nói e là gì?
+
+00:02:44.620 --> 00:02:51.620
+Nếu bạn học giải tích, và đặc biệt nếu bạn kỹ sư hoặc nhà khoa học, bạn biết e là 2,7182.
+
+00:02:51.620 --> 00:02:56.620
+Đó là cơ số logarit tự nhiên. Đó là xấp xỉ, nhân tiện.
+
+00:02:56.620 --> 00:03:04.620
+Nhưng về cơ bản, nếu bạn vẽ phương trình này, a và b dương, thường trường hợp dữ liệu chuỗi thời gian,
+
+00:03:04.620 --> 00:03:10.620
+đồ thị dốc hơn. Và Excel sẽ tìm cho bạn giá trị a và b tốt nhất.
+
+00:03:10.620 --> 00:03:17.620
+Bạn không phải biết a và b. Excel đường cong xu hướng tìm a và b.
+
+00:03:17.620 --> 00:03:25.620
+Khớp đường cong tốt nhất. Và chúng ta sẽ thấy Cisco, tăng trưởng hàm mũ làm công việc khá tốt khớp đường cong này ở đây vì nó dốc hơn.
+
+00:03:25.620 --> 00:03:31.620
+Được rồi, giờ tăng trưởng hàm mũ có tính chất gì? Hãy xem lại. Hãy nhìn đường thẳng nữa.
+
+00:03:31.620 --> 00:03:44.620
+y bằng a cộng bx là đường thẳng. Và chúng ta học video trước khi x tăng một, y luôn tăng độ dốc b.
+
+00:03:44.620 --> 00:03:52.620
+Vì đường thẳng cùng độ dốc khắp nơi. Giờ điều đúng tăng trưởng hàm mũ, và bạn có thể xác minh điều này nếu bạn thiên toán học, chúng ta sẽ không lo điều đó.
+
+00:03:52.620 --> 00:04:03.620
+Nhưng đây là tính chất quan trọng đường cong tăng trưởng hàm mũ. Khi x tăng một, y luôn tăng cùng phần trăm.
+
+00:04:03.620 --> 00:04:09.620
+Bạn có thể nói, tại sao thực tế này ngụ ý đường cong dốc hơn, độ dốc đang tăng?
+
+00:04:09.620 --> 00:04:15.620
+Lý do điều đó là, xem xét công ty doanh số tăng 5% năm.
+
+00:04:15.620 --> 00:04:21.620
+Và hầu hết công ty có mục tiêu tăng doanh số phần trăm. Giả sử doanh số triệu.
+
+00:04:21.620 --> 00:04:32.620
+5% triệu là gì? Nó là 50.000 đô la. Về cơ bản bạn sẽ kỳ vọng doanh số nếu bạn đang kế hoạch lên 50.000 đô la nếu chúng hiện triệu.
+
+00:04:32.620 --> 00:04:41.620
+Giờ giả sử doanh số của bạn 300 triệu đô la. Nếu doanh số của bạn lên 5% ở đó, thì về cơ bản điều đó sẽ là 15 triệu đô la.
+
+00:04:41.620 --> 00:04:52.620
+Trong năm doanh số 300 triệu đô la, độ dốc sẽ là 15 triệu đô la. Trong năm doanh số 1 triệu đô la, độ dốc đường cong xu hướng hoặc đường xu hướng sẽ là 50.000 đô la.
+
+00:04:52.620 --> 00:05:01.620
+Có khác biệt khổng lồ độ dốc. Khi bạn tăng cơ số lớn hơn và tăng trưởng phần trăm giữ cùng, đường cong dốc hơn vì bạn đang tăng cơ số lớn hơn.
+
+00:05:01.620 --> 00:05:08.620
+Và đó là điều xảy ra hầu hết công ty đầu. Và về cơ bản nó không tiếp tục mãi mãi và chúng ta sẽ nói điều đó video tiếp theo.
+
+00:05:08.620 --> 00:05:18.620
+Nhưng điều bạn sẽ thấy video tiếp theo là làm sao chúng ta khớp đường xu hướng hàm mũ hoặc đường cong xu hướng dữ liệu dốc hơn và sau đó làm sao chúng ta diễn giải điều đó?
+

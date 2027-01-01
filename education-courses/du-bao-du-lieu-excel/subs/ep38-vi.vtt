@@ -1,0 +1,299 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:02.740
+Trong video này, chúng ta sẽ chỉ bạn cách ước tính những
+
+00:00:02.740 --> 00:00:04.740
+chỉ số mùa vụ quan trọng đó.
+
+00:00:04.740 --> 00:00:07.380
+Tôi đã viết phác thảo cho bạn cách thủ tục này hoạt động
+
+00:00:07.380 --> 00:00:09.220
+vì nó khá phức tạp.
+
+00:00:09.220 --> 00:00:12.100
+Nhớ cột trung bình trượt trung tâm, là cột
+
+00:00:12.100 --> 00:00:15.020
+G, ước tính mức chuỗi thời gian.
+
+00:00:15.020 --> 00:00:17.700
+Nếu bạn lấy doanh số thực tế quý
+
+00:00:17.700 --> 00:00:20.220
+chia trung bình trượt trung tâm,
+
+00:00:20.220 --> 00:00:22.660
+về cơ bản đó hơi ước tính chỉ số mùa vụ
+
+00:00:22.660 --> 00:00:23.980
+quý đó.
+
+00:00:23.980 --> 00:00:27.500
+Ví dụ, hãy nhìn quý ba dữ liệu.
+
+00:00:27.500 --> 00:00:29.580
+Trung bình trượt trung tâm là 55.
+
+00:00:29.580 --> 00:00:32.540
+Đoán tốt nhất của chúng ta mức quý đó
+
+00:00:32.540 --> 00:00:34.820
+là chuỗi ở 55.
+
+00:00:34.820 --> 00:00:37.580
+Giờ điều chúng ta thực sự bán là 61, hơi
+
+00:00:37.580 --> 00:00:39.540
+cao hơn ước tính mức của chúng ta.
+
+00:00:39.540 --> 00:00:42.140
+Chúng ta sẽ ước tính tính mùa vụ lớn hơn 1.
+
+00:00:42.140 --> 00:00:45.300
+Chúng ta lấy doanh số thực tế chia mức.
+
+00:00:45.300 --> 00:00:46.700
+Và chúng ta nhận 1,11.
+
+00:00:46.700 --> 00:00:49.540
+Bạn lấy cột E chia cột G,
+
+00:00:49.540 --> 00:00:52.260
+và điều đó về cơ bản ước tính chỉ số mùa vụ
+
+00:00:52.260 --> 00:00:53.700
+quý cụ thể đó.
+
+00:00:53.700 --> 00:00:55.740
+Chúng ta làm điều đó mỗi quý chúng ta có
+
+00:00:55.740 --> 00:00:58.900
+trung bình trượt trung tâm bằng cách sao chép công thức này xuống
+
+00:00:58.900 --> 00:01:01.740
+hàng 7 hàng 22.
+
+00:01:01.740 --> 00:01:04.500
+Ước tính tốt chỉ số mùa vụ
+
+00:01:04.500 --> 00:01:06.300
+quý đầu tiên sẽ là gì?
+
+00:01:06.300 --> 00:01:11.380
+Bạn muốn trung bình cột H mỗi lần số quý,
+
+00:01:11.380 --> 00:01:14.300
+về cơ bản, cột D là 1.
+
+00:01:14.300 --> 00:01:18.620
+Đây là 1, đây là 1, đây là 1, đây là 1.
+
+00:01:18.620 --> 00:01:20.780
+Và điều đó sẽ khá tẻ nhạt.
+
+00:01:20.780 --> 00:01:23.740
+Nhưng may mắn, có hàm Excel cứu ngày ở đây
+
+00:01:23.740 --> 00:01:24.940
+gọi AVERAGEIF.
+
+00:01:24.940 --> 00:01:26.940
+Nó làm trung bình có điều kiện.
+
+00:01:26.940 --> 00:01:30.100
+Và nó chắc chắn nên hộp công cụ của bạn hàm Excel dùng rộng rãi
+
+00:01:30.100 --> 00:01:31.500
+.
+
+00:01:31.500 --> 00:01:36.580
+Điều chúng ta muốn làm là như trung bình cột H, nếu cột D
+
+00:01:36.580 --> 00:01:39.180
+bằng 1, 2, 3, hoặc 4.
+
+00:01:39.180 --> 00:01:42.580
+Cột K làm trung bình có điều kiện này và tìm ước tính
+
+00:01:42.580 --> 00:01:43.940
+chỉ số mùa vụ.
+
+00:01:43.940 --> 00:01:46.020
+Nhưng những công thức này rất quan trọng, và nó có thể
+
+00:01:46.020 --> 00:01:49.300
+không quen nhiều bạn cách dùng hàm AVERAGEIF.
+
+00:01:49.300 --> 00:01:51.100
+Chúng ta muốn đi qua nó chi tiết.
+
+00:01:51.100 --> 00:01:54.780
+Một lần nữa, ý tưởng là nếu chúng ta trung bình cột H mỗi lần
+
+00:01:54.780 --> 00:01:57.500
+có 2 cột D, chúng ta nhận ước tính
+
+00:01:57.500 --> 00:02:00.060
+chỉ số mùa vụ quý 2, v.v.
+
+00:02:00.060 --> 00:02:02.140
+Hãy chỉ bạn cách làm điều này.
+
+00:02:02.140 --> 00:02:04.420
+Chúng ta có thể đi trình hướng dẫn hàm,
+
+00:02:04.420 --> 00:02:07.020
+và chúng ta có thể đi mọi hàm.
+
+00:02:07.020 --> 00:02:09.500
+Và tôi có thể gõ AVERAGEIF thực sự nhanh có thể.
+
+00:02:09.500 --> 00:02:11.340
+Tôi không gõ nhanh như vậy.
+
+00:02:11.340 --> 00:02:14.380
+Nhưng tôi đi AVERAGEIF, và giờ cú pháp
+
+00:02:14.380 --> 00:02:16.100
+không rõ ràng chút nào.
+
+00:02:16.100 --> 00:02:18.740
+Phạm vi trung bình là phạm vi tôi muốn trung bình.
+
+00:02:18.740 --> 00:02:20.340
+Hãy đặt điều đó trước.
+
+00:02:20.340 --> 00:02:23.660
+Tôi muốn trung bình cột H. Và tôi
+
+00:02:23.660 --> 00:02:26.740
+cần dấu đô la điều đó vì bất kể điều xảy ra
+
+00:02:26.740 --> 00:02:30.180
+khi tôi sao chép cái này xuống, tôi muốn trung bình tập dữ liệu đó.
+
+00:02:30.180 --> 00:02:32.380
+Giờ phạm vi và tiêu chí, phạm vi
+
+00:02:32.380 --> 00:02:34.860
+là điều làm trung bình có điều kiện
+
+00:02:34.860 --> 00:02:36.220
+và nói tôi hàng nào trung bình.
+
+00:02:36.220 --> 00:02:39.220
+Đó là cột D. Và chúng ta bắt đầu hàng 7
+
+00:02:39.220 --> 00:02:42.980
+vì trung bình trượt trung tâm của chúng ta bắt đầu hàng 7.
+
+00:02:42.980 --> 00:02:44.580
+Và chúng ta sẽ cần dấu đô la điều đó.
+
+00:02:44.580 --> 00:02:47.140
+Nhớ thủ thuật F4 là dấu đô la cột.
+
+00:02:47.140 --> 00:02:48.940
+Chúng ta làm điều đó video trước.
+
+00:02:48.940 --> 00:02:51.540
+Và tiêu chí sẽ là 1 qua 4.
+
+00:02:51.540 --> 00:02:53.900
+Tiêu chí có thể là 1 ở đó.
+
+00:02:53.900 --> 00:02:58.340
+Điều đó nói trung bình cột H cột D có 1.
+
+00:02:58.340 --> 00:03:01.740
+Và khi bạn sao chép nó xuống, nó sẽ nói trung bình cột H
+
+00:03:01.740 --> 00:03:04.060
+cột D có 2, v.v.
+
+00:03:04.060 --> 00:03:07.340
+Và điều đó sẽ cho bạn ước tính tốt chỉ số mùa vụ.
+
+00:03:07.340 --> 00:03:11.180
+Tôi kéo điều đó xuống, và bạn có thể thấy điều đó khớp cột K.
+
+00:03:11.180 --> 00:03:14.100
+Tại sao tôi không dùng những cái đó chỉ số mùa vụ
+
+00:03:14.100 --> 00:03:16.260
+khi chúng ta đi trước và làm dự báo?
+
+00:03:16.260 --> 00:03:19.140
+Lý do chúng không khá trung bình 1.
+
+00:03:19.140 --> 00:03:21.860
+Nếu tôi trung bình cột K hoặc cột M,
+
+00:03:21.860 --> 00:03:23.820
+chúng không trung bình 1.
+
+00:03:23.820 --> 00:03:27.460
+Hơi lệch nhận 1,0059.
+
+00:03:27.460 --> 00:03:30.820
+Điều chúng ta làm là chúng ta chuẩn hóa những chỉ số mùa vụ đó
+
+00:03:30.820 --> 00:03:31.820
+để chúng trung bình 1.
+
+00:03:31.820 --> 00:03:33.900
+Và điều đó rất đơn giản cột L.
+
+00:03:33.900 --> 00:03:37.540
+Bạn lấy chỉ số mùa vụ hàm AVERAGEIF
+
+00:03:37.540 --> 00:03:39.780
+và bạn chia trung bình những cái này.
+
+00:03:39.780 --> 00:03:42.500
+Và điều đó sẽ đảm bảo những cái này trung bình 1.
+
+00:03:42.500 --> 00:03:46.900
+Giờ nếu tôi kiểm tra cột L, đó là trung bình cột K,
+
+00:03:47.900 --> 00:03:48.980
+nó không khá 1.
+
+00:03:48.980 --> 00:03:53.820
+Nhưng trung bình cột L sẽ bằng 1.
+
+00:03:53.820 --> 00:03:56.620
+Và những chỉ số mùa vụ đó sẽ dùng dự báo của chúng ta
+
+00:03:56.620 --> 00:03:58.260
+vài video.
+
+00:03:58.260 --> 00:03:59.900
+Điều chúng ta sẽ làm là chúng ta sẽ cố tìm
+
+00:03:59.900 --> 00:04:03.700
+mức chuỗi năm tiếp theo, năm 6, ở đâu,
+
+00:04:03.700 --> 00:04:06.420
+và sau đó lớp tính mùa vụ trên điều đó
+
+00:04:06.420 --> 00:04:10.180
+nhận dự báo cuối năm 6.
+
+00:04:10.180 --> 00:04:12.540
+Trong video tiếp theo, chúng ta cần học
+
+00:04:12.540 --> 00:04:15.220
+cách ước tính xu hướng chuỗi thời gian
+
+00:04:15.220 --> 00:04:17.860
+dùng cột trung bình trượt trung tâm G
+
+00:04:17.860 --> 00:04:20.380
+và khái niệm chúng ta học đường xu hướng
+
+00:04:20.380 --> 00:04:21.340
+video trước.
+

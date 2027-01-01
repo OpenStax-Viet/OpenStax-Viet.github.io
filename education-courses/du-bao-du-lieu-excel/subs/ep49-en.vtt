@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:05.430
+In the last video, we saw in the residual section, you got your errors and you got your predictions.
+
+00:00:05.430 --> 00:00:09.030
+But what if you want to manually create these and excel by yourself?
+
+00:00:09.030 --> 00:00:11.270
+Let's show you how that can be done.
+
+00:00:11.270 --> 00:00:16.850
+In the file forecast star which is in the chapter 6, video 6 folder,
+
+00:00:16.850 --> 00:00:20.090
+I've copied the coefficients for our regression equation.
+
+00:00:20.090 --> 00:00:27.010
+Remember, our independent variables are the categorical variables for the quarters of the year Q1 through Q3,
+
+00:00:27.090 --> 00:00:31.770
+and then the lag GNP, the lag done employment, and the lag interest rate variable.
+
+00:00:31.770 --> 00:00:38.770
+So how can we make a prediction and generate the errors on our own in excel without using the residual output?
+
+00:00:38.770 --> 00:00:40.270
+Well, it's really very simple.
+
+00:00:40.270 --> 00:00:43.810
+What I'm going to do is transpose these coefficients.
+
+00:00:43.810 --> 00:00:46.850
+So I'm going to copy them so I do control C.
+
+00:00:46.850 --> 00:00:50.050
+You see those flashing things, I call those moving ants.
+
+00:00:50.050 --> 00:00:55.610
+And then I come up to F8 and I do right click and there's a button here,
+
+00:00:55.610 --> 00:00:58.690
+a pay special transpose that turns these things around.
+
+00:00:58.690 --> 00:00:59.690
+It flips them around.
+
+00:00:59.690 --> 00:01:02.130
+You'll see why I want to do that in a second.
+
+00:01:02.130 --> 00:01:05.210
+Because now it'll be really easy to create the prediction.
+
+00:01:05.210 --> 00:01:08.890
+So I'm going to create the prediction or the forecast, whatever you want to call it.
+
+00:01:08.890 --> 00:01:12.010
+And now I'm going to create the errors.
+
+00:01:12.010 --> 00:01:14.930
+So now how would you create the prediction?
+
+00:01:14.930 --> 00:01:18.770
+What you would do is take the intercept, this number, let's focus on row 12.
+
+00:01:18.770 --> 00:01:21.010
+How would you create the prediction?
+
+00:01:21.010 --> 00:01:26.090
+Well, you would take the intercept plus you would take the Q1 value times the value of Q1,
+
+00:01:26.090 --> 00:01:33.690
+you'd take 157 times 0, the Q2 coefficient times the value of Q2 which is 380 times 1,
+
+00:01:33.690 --> 00:01:39.090
+the Q3 value which is 0 times the Q3 coefficient, 203, et cetera.
+
+00:01:39.090 --> 00:01:44.330
+Or you would multiply these numbers which I highlighted in red times the numbers in yellow,
+
+00:01:44.330 --> 00:01:47.210
+add them together and that add the constant.
+
+00:01:47.210 --> 00:01:53.810
+Now you could write this add as G9 times G12 plus H9 times H12 plus I9 times I12 and you'd
+
+00:01:53.810 --> 00:01:55.410
+get sick of it rather quickly.
+
+00:01:55.410 --> 00:02:00.250
+There should be an Excel function when you want to multiply together a row times a row
+
+00:02:00.250 --> 00:02:02.810
+or a column times a column and there is.
+
+00:02:02.810 --> 00:02:06.210
+There's a great Excel function called the SUMPRODUCT function.
+
+00:02:06.210 --> 00:02:10.290
+The SUMPRODUCT function lets you take a row times a row or a column times a column.
+
+00:02:10.290 --> 00:02:15.490
+You can even do a row times a row times another row but we won't worry about that.
+
+00:02:15.490 --> 00:02:20.210
+SUMPRODUCT function provides an easy way to create regression forecasts if you have the
+
+00:02:20.210 --> 00:02:25.730
+coefficients listed across like you have your independent variables and we've done that.
+
+00:02:25.730 --> 00:02:29.850
+So now to create the forecast I would take the intercept and you need the dollar sign that
+
+00:02:29.850 --> 00:02:31.690
+because you're going to copy it down.
+
+00:02:31.690 --> 00:02:36.890
+So remember that F4 trick, dollar sign the letter and the number and now we use our new
+
+00:02:36.890 --> 00:02:43.490
+trick the Excel function SUMPRODUCT and we multiply the values of the independent variables here
+
+00:02:43.490 --> 00:02:48.570
+times the coefficients but we need to dollar sign the coefficients because as we copy this
+
+00:02:48.570 --> 00:02:54.810
+formula down we don't want the nine to change to attend and we don't want the G through L
+
+00:02:54.810 --> 00:02:55.810
+to change.
+
+00:02:55.810 --> 00:02:59.610
+Actually you don't have to dollar sign the G through L because we're copying down a column
+
+00:02:59.610 --> 00:03:05.490
+but it doesn't hurt to do it but that is a really slick way to get our regression predictions.
+
+00:03:05.490 --> 00:03:11.330
+So now I can double click and copy that down and I can get the errors or actual minus
+
+00:03:11.330 --> 00:03:17.010
+predicted so our actual sales got to go over a bit.
+
+00:03:17.010 --> 00:03:23.410
+There's our actual sales minus our predicted or forecasted and let's sum those up because
+
+00:03:23.410 --> 00:03:28.050
+remember what should the sum of the errors be just like on the trend line the regression
+
+00:03:28.050 --> 00:03:32.930
+equation that Excel finds splits the points in half and basically Excel minimize the sum
+
+00:03:32.930 --> 00:03:35.290
+of the squared errors to find that equation.
+
+00:03:35.290 --> 00:03:39.770
+This fact that the sum of the errors equals zero is a beautiful property of the linear
+
+00:03:39.770 --> 00:03:43.050
+trend line and the multiple regression equation.
+
+00:03:43.050 --> 00:03:47.730
+So that shows you basically how easy it is to create your forecast once you have the regression
+
+00:03:47.730 --> 00:03:49.090
+equation.
+
+00:03:49.090 --> 00:03:53.210
+Just list your coefficients above your data and use the sum of product function and it's
+
+00:03:53.210 --> 00:03:58.570
+a snap to create your predictions or forecast from a multiple regression equation.
+
+00:03:58.570 --> 00:04:02.850
+Now in the next video we'll show you another even slicker way to create predictions from
+
+00:04:02.850 --> 00:04:08.890
+a multiple regression equation using an array formula or function called the trend function
+
+00:04:08.890 --> 00:04:14.050
+and this will help us validate a regression and the importance of the concept of validating
+
+00:04:14.050 --> 00:04:16.650
+a regression will become clear in the next video.

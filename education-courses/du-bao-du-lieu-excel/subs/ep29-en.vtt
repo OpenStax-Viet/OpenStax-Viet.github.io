@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:03.220 --> 00:00:07.220
+In this video, I'll show you my solution to the chapter 3 challenge.
+
+00:00:07.220 --> 00:00:15.720
+So recall the exercise file data has the years 1980 through 2013 and the average passing attempts per game in the NFL.
+
+00:00:15.720 --> 00:00:20.220
+And so first we're going to try and create a trend line that predicts past attempts per game.
+
+00:00:20.220 --> 00:00:26.220
+So we select the two columns, the X axis will be the year the Y axis will have the attempts.
+
+00:00:26.220 --> 00:00:31.220
+We'll go Insert, Scatter, No Markers,
+
+00:00:31.220 --> 00:00:40.220
+and we'll do right click, linear trend line, add trend line, check linear, display equation, display R squared.
+
+00:00:40.220 --> 00:00:46.220
+Okay, now you'll notice that Excel puts that chart near the bottom, and I'd really like it near the top,
+
+00:00:46.220 --> 00:00:49.220
+and I'd also like to enlarge the font on the equation.
+
+00:00:49.220 --> 00:00:57.220
+So to move the chart, I'll right click Cut, and then I can move up here, and then I can do right click paste.
+
+00:00:57.220 --> 00:01:03.220
+Now I have the chart, I need to make the equation bigger, so I select the equation as we've done many times,
+
+00:01:03.220 --> 00:01:14.870
+control one, font size, let's try 16 as we've tried, and then we'll move that equation so we can see it better.
+
+00:01:14.870 --> 00:01:15.870
+There we go.
+
+00:01:15.870 --> 00:01:20.870
+So what is the R squared value as one of our questions, and we've got the trend line, so we've answered that.
+
+00:01:20.870 --> 00:01:24.870
+So the R squared is 41% rounding off.
+
+00:01:24.870 --> 00:01:31.870
+So what that means is our model has predicted our trend line or model, whatever you want to call it,
+
+00:01:31.870 --> 00:01:39.870
+has explained 41% of the variation in passes per key.
+
+00:01:39.870 --> 00:01:45.870
+That means 59% is left to explain, so you might want to look for other factors to explain that,
+
+00:01:45.870 --> 00:01:50.870
+and if you're going to use more than one factor in trying to predict an element of a time series,
+
+00:01:50.870 --> 00:01:56.870
+you'll need to study multiple regression, which is introduced to you in chapter six of this course.
+
+00:01:56.870 --> 00:01:59.870
+So we've got the R squared value, interpret the trend line.
+
+00:01:59.870 --> 00:02:03.870
+Well, that intercept is just there really to fudge things, so the predictions are accurate.
+
+00:02:03.870 --> 00:02:05.870
+And what is the slope of that trend line?
+
+00:02:05.870 --> 00:02:08.870
+It's .0807, let's round off the .08.
+
+00:02:09.870 --> 00:02:22.870
+So that slope of .08 means every year NFL teams tend to have .08 more passing attempts.
+
+00:02:22.870 --> 00:02:25.870
+Or every 10 years, .8 more passing attempts.
+
+00:02:25.870 --> 00:02:28.870
+You can see there was an upper trend in passing attempts.
+
+00:02:28.870 --> 00:02:34.870
+If you followed football like I have, I used to believe in the Woody Hayes philosophy, three yards in a cladded dust.
+
+00:02:34.870 --> 00:02:38.870
+And basically, when you pass, three things could happen, and two of them were bad.
+
+00:02:38.870 --> 00:02:44.870
+But now NFL teams realize passing is a good thing, and so in the age of analytics, you see more passing.
+
+00:02:44.870 --> 00:02:47.870
+So we've interpreted the trend line, are there any outliers?
+
+00:02:47.870 --> 00:02:51.870
+Determined if there's any outliers, we need the standard error of the regression.
+
+00:02:51.870 --> 00:02:57.870
+So we go STEYX, we select the Y range, which is the attempts first.
+
+00:02:57.870 --> 00:02:59.870
+Then we go back and select the X range.
+
+00:02:59.870 --> 00:03:03.870
+I'm doing control shift down arrow here to select these ranges.
+
+00:03:03.870 --> 00:03:06.870
+Trick we've used many times.
+
+00:03:06.870 --> 00:03:10.870
+Okay, now that looks like a one there, but I'm going to add more decimal points.
+
+00:03:10.870 --> 00:03:12.870
+Or I'll just widen the column, I think that'll fix that.
+
+00:03:12.870 --> 00:03:14.870
+Yeah, it's .98.
+
+00:03:14.870 --> 00:03:17.870
+So the standard error of the regression is .98.
+
+00:03:17.870 --> 00:03:19.870
+So we're looking for outliers.
+
+00:03:19.870 --> 00:03:29.870
+What we know is 68% of our predictions should be accurate within .98, one standard error.
+
+00:03:29.870 --> 00:03:36.870
+95% accurate within 1.96 or two standard errors.
+
+00:03:36.870 --> 00:03:45.870
+So an outlier would be a situation where our data point was more than 1.96 pass attempts per game off the trend line.
+
+00:03:45.870 --> 00:03:51.870
+So to figure out if we have any outliers, we need to figure out a prediction for each data point using this equation.
+
+00:03:51.870 --> 00:03:57.870
+Then the error is the actual minus predicted, and then with conditional formatting, we can highlight any number in the error column,
+
+00:03:57.870 --> 00:04:02.870
+which is more than 1.96 or less than minus 1.96.
+
+00:04:02.870 --> 00:04:04.870
+So let's first concentrate on the predictions.
+
+00:04:04.870 --> 00:04:13.870
+So the predictions are the slope .0807 times the year minus 1.28.61.
+
+00:04:13.870 --> 00:04:15.870
+Double click and copy that down.
+
+00:04:15.870 --> 00:04:19.870
+We now have a prediction for pass attempts per game every year.
+
+00:04:19.870 --> 00:04:24.870
+The error, as you know by now, is actual attempts minus prediction.
+
+00:04:24.870 --> 00:04:26.870
+And so are there any outliers?
+
+00:04:26.870 --> 00:04:30.870
+Well, recall what we said defines an outlier in this situation.
+
+00:04:30.870 --> 00:04:36.870
+Any data point where the error is greater than 1.96 or less than minus 1.96.
+
+00:04:36.870 --> 00:04:39.870
+And we can highlight those with conditional formatting.
+
+00:04:39.870 --> 00:04:45.870
+So what we can do is we can go home, conditional formatting.
+
+00:04:45.870 --> 00:04:51.870
+So we're going to go highlight cell rules greater than 1.96.
+
+00:04:51.870 --> 00:04:53.870
+We'll use that in red.
+
+00:04:53.870 --> 00:05:01.870
+Home, conditional formatting, highlight cells, less than minus 1.96.
+
+00:05:01.870 --> 00:05:03.870
+Let's try green.
+
+00:05:03.870 --> 00:05:06.870
+And you'll see there are two outliers, I believe.
+
+00:05:06.870 --> 00:05:13.870
+Okay, in 1992, there were significantly less passes per game than expected.
+
+00:05:13.870 --> 00:05:18.870
+In 1995, significantly more pass attempts than expected.
+
+00:05:18.870 --> 00:05:22.870
+Now, without going back to really drill down to what went on during those seasons,
+
+00:05:22.870 --> 00:05:25.870
+it's hard to know the cause of those outliers or if they're just random.
+
+00:05:25.870 --> 00:05:29.870
+Because after all, we've got in this model 35 data points,
+
+00:05:29.870 --> 00:05:32.870
+so we'd expect one or two outliers just by chance.
+
+00:05:32.870 --> 00:05:37.870
+But it might be in 1995, a great quarterback came into the league causing more pass attempts.
+
+00:05:37.870 --> 00:05:40.870
+And maybe in 1992, the great quarterbacks were hurt,
+
+00:05:40.870 --> 00:05:43.870
+so that explained why there were less pass attempts than expected.
+
+00:05:43.870 --> 00:05:45.870
+It's really hard to know.
+
+00:05:45.870 --> 00:05:48.870
+And that completes the answer to our Chapter 3 challenge.

@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:05.410
+If you recall from the last video, the average bias for forecast 1 was 11%.
+
+00:00:05.410 --> 00:00:09.890
+And the average bias for forecast 2 was minus 21.5%.
+
+00:00:09.890 --> 00:00:12.650
+A question naturally presents itself.
+
+00:00:12.650 --> 00:00:17.290
+Which of any of these biases are statistically significantly different from zero?
+
+00:00:17.290 --> 00:00:22.050
+The way statisticians answer this question is they compute a 95% confidence interval for
+
+00:00:22.050 --> 00:00:24.810
+the quantity of interest, in this case bias.
+
+00:00:25.170 --> 00:00:29.970
+If zero is in the 95% confidence interval, the bias is not significant.
+
+00:00:29.970 --> 00:00:34.810
+If zero is not in the 95% confidence interval, the bias is significant.
+
+00:00:34.810 --> 00:00:39.970
+If you want to follow along with me, go to the chapter 2, video 6 folder, and
+
+00:00:39.970 --> 00:00:42.770
+open up the file advanced bias start.
+
+00:00:42.770 --> 00:00:46.850
+So in order to compute these confidence intervals, we need the standard deviation
+
+00:00:46.850 --> 00:00:48.090
+of the biases.
+
+00:00:48.090 --> 00:00:52.170
+And there is a standard deviation function in Excel SDDV.
+
+00:00:52.170 --> 00:00:55.650
+So we need to compute the standard deviation, first of all, for
+
+00:00:55.650 --> 00:00:58.130
+the first set of forecast biases.
+
+00:00:58.130 --> 00:01:04.570
+And that's the standard deviation of F3 through F7, which is 29.48%.
+
+00:01:04.570 --> 00:01:08.490
+And we need the standard deviation of the biases for forecast 2,
+
+00:01:08.490 --> 00:01:15.010
+which is standard deviation of F11 through F15, which is about 8%.
+
+00:01:15.010 --> 00:01:18.730
+Now we can use these formulas to compute the 95% confidence interval for
+
+00:01:18.730 --> 00:01:22.210
+the bias for each of our two forecasts.
+
+00:01:22.210 --> 00:01:25.290
+So let's do forecast 1 first.
+
+00:01:25.290 --> 00:01:30.610
+We take the mean bias for forecast 1 minus 2 times the standard deviation of
+
+00:01:30.610 --> 00:01:36.010
+the bias for forecast 1 divided by the square root of the number of observations,
+
+00:01:36.010 --> 00:01:38.330
+which in this case was 5.
+
+00:01:38.330 --> 00:01:42.050
+So the lower limit for our 95% confidence interval on the mean bias for
+
+00:01:42.050 --> 00:01:45.130
+forecast 1 is minus 15%.
+
+00:01:45.130 --> 00:01:48.810
+Now to get the upper limit, we just change the minus to a plus sign.
+
+00:01:48.810 --> 00:01:55.210
+We take the mean bias plus 2 times the standard deviation of the bias for
+
+00:01:55.210 --> 00:02:00.810
+forecast 1 divided by the square root of the number of observations.
+
+00:02:00.810 --> 00:02:03.690
+And that's 37.36%.
+
+00:02:03.690 --> 00:02:10.850
+So this means we're 95% sure the mean bias for forecast 1 is between minus 15 and 37%.
+
+00:02:10.850 --> 00:02:14.410
+That includes zero, so the bias is not significant.
+
+00:02:14.570 --> 00:02:18.690
+We really can't conclude that this bias indicates something that's statistically
+
+00:02:18.690 --> 00:02:21.370
+significantly different from a zero bias.
+
+00:02:21.370 --> 00:02:23.530
+Let's now do this for forecast 2.
+
+00:02:23.530 --> 00:02:29.730
+We take the mean bias for forecast 2 and g2 minus 2 times the standard deviation
+
+00:02:29.730 --> 00:02:34.250
+of the forecast bias from i2 divided by the square root of the number of
+
+00:02:34.250 --> 00:02:37.050
+observations, which is still 5.
+
+00:02:37.050 --> 00:02:40.730
+Then we will change the minus sign in that formula to a plus sign.
+
+00:02:40.730 --> 00:02:46.490
+So we'll take the mean bias plus 2 times the standard deviation
+
+00:02:46.490 --> 00:02:49.530
+divided by the square root of 5.
+
+00:02:49.530 --> 00:02:52.210
+And excel doesn't want to make that a percentage.
+
+00:02:52.210 --> 00:02:54.650
+For some reason, so we'll go through percentage.
+
+00:02:54.650 --> 00:02:57.850
+It put in 15 decimal points, I have no idea why.
+
+00:02:57.850 --> 00:03:03.210
+So I went control 1, I hit percentage, I brought up format cells,
+
+00:03:03.210 --> 00:03:06.090
+and we get minus 14.3%.
+
+00:03:06.090 --> 00:03:10.410
+So we're 95% sure that for forecast 2, the mean bias is between
+
+00:03:10.410 --> 00:03:13.170
+minus 14 and minus 29%.
+
+00:03:13.170 --> 00:03:16.090
+That doesn't include zero, so the bias is significant.
+
+00:03:16.090 --> 00:03:21.730
+In other words, there is a significant bias in the forecast made for series 2.
+
+00:03:21.730 --> 00:03:25.250
+What should the business person do in this situation?
+
+00:03:25.250 --> 00:03:28.170
+Try and understand why the bias exists.
+
+00:03:28.170 --> 00:03:33.370
+In other words, why are the actuals significantly higher than our forecasts?
+
+00:03:33.370 --> 00:03:37.890
+Because acting on bias forecast is going to cause the company lots of problems.
+
+00:03:37.890 --> 00:03:43.330
+It might cause basically a company to make too much of a product and result in excess inventory.
+
+00:03:43.330 --> 00:03:48.930
+In the next video, we'll give you a challenge to see if you've mastered the concepts of chapter 2.

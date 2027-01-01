@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:04.900
+In this video, we'll show you how to modify the ratio to moving average method to create
+
+00:00:04.900 --> 00:00:08.240
+forecast using a more recent estimate of trend.
+
+00:00:08.240 --> 00:00:12.620
+Because as we mentioned in the previous video, trend is constantly changing.
+
+00:00:12.620 --> 00:00:17.860
+And so using a more recent trend may give you better forecast for future quarters or months.
+
+00:00:17.860 --> 00:00:20.180
+Okay, so how are we going to make this work?
+
+00:00:20.180 --> 00:00:23.780
+Well, we're going to estimate a trend based on recent data.
+
+00:00:23.780 --> 00:00:25.740
+So we'll just pick the last year.
+
+00:00:25.740 --> 00:00:29.900
+So basically, I can take the last four periods of centered moving average, which we have
+
+00:00:29.900 --> 00:00:31.340
+right here.
+
+00:00:31.340 --> 00:00:36.820
+And I can fit a trend line slope to that using the slope function, which is a different color
+
+00:00:36.820 --> 00:00:37.820
+there.
+
+00:00:37.820 --> 00:00:41.620
+In order to, if I want to predict the orange from the blue, I can use the slope function
+
+00:00:41.620 --> 00:00:45.700
+to get an estimate of the more recent trend that's based on our last four quarters of centered
+
+00:00:45.700 --> 00:00:47.220
+moving average.
+
+00:00:47.220 --> 00:00:54.820
+So I can do that using slope, y comes first, that's the center moving average, x comes second,
+
+00:00:54.820 --> 00:00:57.060
+that's the quarter number.
+
+00:00:57.060 --> 00:00:59.420
+And so we get a slope of 8.15.
+
+00:00:59.500 --> 00:01:03.900
+Recall from the previous video, the slope for the whole timeframe was 7.
+
+00:01:03.900 --> 00:01:07.620
+So it looks like the trend is speeding up a little bit recently, which is good for our
+
+00:01:07.620 --> 00:01:09.340
+business clearly.
+
+00:01:09.340 --> 00:01:15.400
+So now I can get the level with the new trend for quarters 21 through 24, if I can get a
+
+00:01:15.400 --> 00:01:19.820
+starting point and just add 8.15, the more recent trend per quarter.
+
+00:01:19.820 --> 00:01:24.380
+So what could I use as a starting point for where we are on level in quarter 20?
+
+00:01:24.380 --> 00:01:30.300
+Well what I could do is take the actual quarter 20 sales and de-seasonalize it.
+
+00:01:30.300 --> 00:01:33.260
+So you look at quarter 20, we sold 192.
+
+00:01:33.260 --> 00:01:38.280
+In the fourth quarter seasonality, quarter 20 is the fourth quarter, was 1.19.
+
+00:01:38.280 --> 00:01:42.340
+So if you record discussion of seasonality in the first video of this chapter, we could
+
+00:01:42.340 --> 00:01:48.020
+divide the actual sales divided by the seasonal index to get an estimate of level during quarter
+
+00:01:48.020 --> 00:01:49.020
+20.
+
+00:01:49.020 --> 00:01:51.940
+We have no centered moving average to use, I wish we did.
+
+00:01:51.940 --> 00:01:52.940
+Okay.
+
+00:01:52.940 --> 00:01:56.780
+In this estimate there are 161.16.
+
+00:01:56.780 --> 00:02:04.860
+So basically I have an estimate of the quarter 20 level of 161.16 and then basically what I
+
+00:02:04.860 --> 00:02:09.060
+would like to do is basically update that each quarter by the trend.
+
+00:02:09.060 --> 00:02:10.260
+Well that's simple.
+
+00:02:10.260 --> 00:02:14.700
+I take that estimate of level, I dollar sign it, I don't want that to change when I copy
+
+00:02:14.700 --> 00:02:15.780
+it down.
+
+00:02:15.780 --> 00:02:21.060
+So I dollar sign both the letter and the number and then I take the trend per quarter and then
+
+00:02:21.060 --> 00:02:25.620
+I multiply by how many quarters ahead I'm going and I put in 1 through 4 because that's
+
+00:02:25.620 --> 00:02:27.780
+a number of quarters I'm going ahead.
+
+00:02:27.780 --> 00:02:35.740
+So we take that 161 plus 8, that 161 plus 16, et cetera and we made a mistake there which
+
+00:02:35.740 --> 00:02:36.900
+is okay.
+
+00:02:36.900 --> 00:02:41.660
+What we forgot to do was dollar sign that slope.
+
+00:02:41.660 --> 00:02:50.540
+So if we copy that down, we get 169, we get 177, we get 185, we get 193, et cetera.
+
+00:02:51.180 --> 00:02:56.340
+And now if we want to get the new forecast we can use exactly what we did in the last video.
+
+00:02:56.340 --> 00:03:01.620
+We would take the level with the new trend and look up the seasonality to get our forecast
+
+00:03:01.620 --> 00:03:06.260
+for the next four quarters which will be higher than our previous forecast because our trend
+
+00:03:06.260 --> 00:03:14.940
+estimate is higher.

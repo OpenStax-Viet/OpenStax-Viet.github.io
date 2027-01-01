@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:07.140
+In this video we'll discuss the multiple regression equation which was found by Excel and you saw that in the last video.
+
+00:00:07.140 --> 00:00:11.140
+So we're looking at the output actually that we generated in the last video.
+
+00:00:11.140 --> 00:00:18.140
+We'll also discuss how well does this equation fit the data because you can run a multiple regression on any set of data.
+
+00:00:18.140 --> 00:00:23.140
+And if your independent variables are not relevant to what you're trying to predict, it's pretty useless.
+
+00:00:23.140 --> 00:00:26.140
+And so we'll learn how to spot a useless regression.
+
+00:00:26.140 --> 00:00:30.140
+Okay, so where do we find the regression equation that Excel found?
+
+00:00:30.140 --> 00:00:33.140
+It's in the coefficients column right here.
+
+00:00:33.140 --> 00:00:45.140
+And so remember the form of the regression equation was you're trying to predict why is an interceptor constant plus multiples of each of the independent variables.
+
+00:00:45.140 --> 00:00:47.140
+And it just keeps going like that.
+
+00:00:47.140 --> 00:00:56.140
+And basically what you're seeing in column B row 17 through 23 are the intercept and the coefficients of the variables.
+
+00:00:56.140 --> 00:01:00.140
+So the predicted auto sales, and we have to be careful of units here.
+
+00:01:00.140 --> 00:01:08.140
+The predicted auto sales in thousands of cars, because that's the units of the data, would equal the constant or intercept.
+
+00:01:08.140 --> 00:01:16.140
+And we'll just round off here, 3155 plus 157 will round off again, times Q1.
+
+00:01:16.140 --> 00:01:22.140
+Remember Q1 is one if it's a first quarter or zero otherwise, plus 380 rounding off Q2.
+
+00:01:22.140 --> 00:01:30.140
+Remember Q2 is one if it's a second quarter of the year, zero otherwise, plus 203 Q3.
+
+00:01:30.140 --> 00:01:32.140
+That's right down here.
+
+00:01:32.140 --> 00:01:36.140
+Plus 0.174 times lag gross national product.
+
+00:01:36.140 --> 00:01:39.140
+And remember, GNP is in billions.
+
+00:01:39.140 --> 00:01:42.140
+That'll be important to us later.
+
+00:01:42.140 --> 00:01:50.140
+And then I'm going to put the rest on another line here, minus 94 times lag unemployment rate.
+
+00:01:50.140 --> 00:01:55.140
+And then minus 74 from cell B23 of lag interest rate.
+
+00:01:55.140 --> 00:02:01.140
+So essentially if you believe these were the proper independent variables to predict auto sales, you could just plug in their values and make a prediction.
+
+00:02:01.140 --> 00:02:06.140
+And we'll show you how to do that in detail in Excel in a couple of videos from now.
+
+00:02:06.140 --> 00:02:07.140
+Okay.
+
+00:02:07.140 --> 00:02:13.140
+But the question is, does this equation do a decent job of predicting what we're interested in, which is auto sales?
+
+00:02:13.140 --> 00:02:17.140
+So the first number you look at would be the significance F.
+
+00:02:17.140 --> 00:02:18.140
+Okay.
+
+00:02:18.140 --> 00:02:25.140
+So any regression, there's a significance F, and that number will always be between zero and one.
+
+00:02:26.140 --> 00:02:31.140
+And essentially a small value for significance F means the regression has some predictive value.
+
+00:02:31.140 --> 00:02:32.140
+So how small?
+
+00:02:32.140 --> 00:02:35.140
+Statisticians differ on this, but I'm going to say 0.1.
+
+00:02:35.140 --> 00:02:44.140
+If the significance F is less than 0.1, then the regression equation with all the variables together has significant predictive value.
+
+00:02:44.140 --> 00:02:51.140
+And if it's greater than 0.1, the regression equation does not have significant predictive value.
+
+00:02:51.140 --> 00:02:54.140
+You can just throw it in the trash can to be honest.
+
+00:02:54.140 --> 00:02:59.140
+So let us look at the significance F. Well, you might be confused by the E-7.
+
+00:02:59.140 --> 00:03:03.140
+That's scientific notation, which you may not have seen since high school algebra.
+
+00:03:03.140 --> 00:03:10.140
+But essentially that means point with six zeros and then a six, if you forget about the point seven.
+
+00:03:10.140 --> 00:03:17.140
+So this is really point six zeros and then a six, seven, nine, which is a very small number.
+
+00:03:17.140 --> 00:03:22.140
+E minus three means one one thousandth. E minus six means one one millionth.
+
+00:03:22.140 --> 00:03:32.140
+E minus nine, if you ever see it, means one trillionth. E plus three means thousand. E plus six means a million if you ever see that anywhere in Excel.
+
+00:03:32.140 --> 00:03:36.140
+But the point is this is a really small number. What is it? It's seven and ten million.
+
+00:03:36.140 --> 00:03:44.140
+So basically Excel is telling us there's only seven chances in ten million that all these independent variables together don't help us predict auto sales.
+
+00:03:44.140 --> 00:03:52.140
+That's very encouraging. That means there's a high likelihood that these variables together do predict auto sales with the equation we've shown.
+
+00:03:52.140 --> 00:03:57.140
+The next question of interest would be which of these independent variables are significant in their own right?
+
+00:03:57.140 --> 00:04:09.140
+For example, if for each quarter of the year I would put in the number of wins the Cleveland Cavaliers had or the New York Yankees had or the San Francisco 49ers had, that would be legitimate to put that in.
+
+00:04:09.140 --> 00:04:19.140
+But I don't think that affects auto sales. Excel should be able to tell us if an independent variable has a significant effect on what we're trying to predict, in this case auto sales.
+
+00:04:19.140 --> 00:04:26.140
+And the way we tell of an independent variable has a significant effect on what we're trying to predict is the p-value column.
+
+00:04:26.140 --> 00:04:35.140
+Essentially the t-stat is used to get the p-value, but you really don't need to know that. So how do you know of an independent variable is having a significant effect on what you want to predict?
+
+00:04:35.140 --> 00:04:48.140
+So each independent variable has a p-value between zero and one. And essentially a low p-value means the independent variable is significant after adjusting for all the other variables in the equation.
+
+00:04:48.140 --> 00:04:59.140
+Basically if you study further statistics you'll see p-values a lot. And basically a low p-value means that what you're using to predict something is significant or is useful.
+
+00:04:59.140 --> 00:05:06.140
+So you may see that later in other lynda.com courses, or you may have seen that already in lynda.com courses.
+
+00:05:06.140 --> 00:05:11.140
+So let's look at all these p-values. Okay, what do I mean by a low p-value for significance?
+
+00:05:11.140 --> 00:05:23.140
+So we'll say 0.1 again. If an independent variable has a low p-value, say less than 0.1, some people say 0.05, but in regression I like to be a bit more flexible.
+
+00:05:23.140 --> 00:05:33.140
+Otherwise you may miss some important variables. So if an independent variable has a low p-value, say less than 0.1, then the independent variable is significant and is useful.
+
+00:05:33.140 --> 00:05:45.140
+And as a useful predictor for why our dependent variable in this case, autosales. And the usefulness means after adjusting for everything else in the equation.
+
+00:05:45.140 --> 00:05:57.140
+It's really important to understand p-values change if you change the independent variables. If you left out one of our independent variables you'll get a different p-value after adjusting for all other independent variables.
+
+00:05:57.140 --> 00:06:07.140
+And a phrase people often use is ceteris parabits. The phrase ceteris parabits you'll often hear in regression, I think it's Latin.
+
+00:06:07.140 --> 00:06:15.140
+It means all other things being equal. And the p-values are basically computed after adjusting for everything else.
+
+00:06:15.140 --> 00:06:21.140
+So let's look at our p-values. Okay, the intercept we really don't care about are constant. We don't usually look at that.
+
+00:06:21.140 --> 00:06:36.140
+Now q1 has a p-value of 0.13, and I just told you if it's not less than 0.1, that's not significant. And what you usually do with non-significant or insignificant variables, usually you throw non-significant variables.
+
+00:06:36.140 --> 00:06:44.140
+Out of the regression and run it again without them, because they're not significant, you shouldn't really include them.
+
+00:06:44.140 --> 00:06:51.140
+Well, keep an eye on that q1. The p-value is 0.12, which is borderline close to 0.1, and I'll come back to that in a minute.
+
+00:06:51.140 --> 00:07:04.140
+But look at the q2 p-value. What is that? It's 6 and 10,000. That means there's only 6 chances in 10,000 that q2 variable does not help us predict autosales after adjusting for everything else in the equation.
+
+00:07:04.140 --> 00:07:18.140
+Q3 p-value 0.04, only a 4% chance that q3's p-value is 0.04, which means there's only a 4% chance after adjusting for all the other independent variables that q3 does not help us predict autosales.
+
+00:07:18.140 --> 00:07:27.140
+Lag GNP, the p-value is 6 and 1,000. Only 6 chances in 1,000. Last quarter's GNP does not help us predict autosales.
+
+00:07:27.140 --> 00:07:36.140
+Lagged unemployment, p-value about 3 and 1,000. Only 3 chances in 1,000. Unemployment rate last quarter doesn't affect autosales.
+
+00:07:36.140 --> 00:07:46.140
+And lagged interest rates about p-value of 3 and 10,000. So there's only about 3 chances in 10,000 after adjusting for all the other independent variables.
+
+00:07:46.140 --> 00:07:50.140
+That lagged interest rate, last quarter's interest rate, doesn't affect autosales.
+
+00:07:50.140 --> 00:07:55.140
+So by what I just said, you should throw out q1, but I'm going to give you a reason not to throw it out.
+
+00:07:55.140 --> 00:08:01.140
+And I think many statisticians would throw out q1 and run the regression again, and many would leave it in.
+
+00:08:01.140 --> 00:08:07.140
+I vote for leaving it in. Here's why. q1 through q3 are trying to capture seasonality.
+
+00:08:07.140 --> 00:08:14.140
+Remember, we left out q4, and it turns out these coefficients are relative to q4 that we left out, and we'll talk about that more later.
+
+00:08:15.140 --> 00:08:24.140
+But basically, the q1 through q3 are sort of a package deal. They basically represent seasonality, and since q2 and q3 are significant,
+
+00:08:24.140 --> 00:08:29.140
+I think it doesn't make sense to leave out one of the quarters as a independent variable.
+
+00:08:29.140 --> 00:08:33.140
+I think you really need to leave them all in if any of them are significant.
+
+00:08:33.140 --> 00:08:37.140
+If all of these variables had high p-values, then basically I'd throw them all out.
+
+00:08:37.140 --> 00:08:40.140
+It means there really isn't any significant seasonality.
+
+00:08:40.140 --> 00:08:42.140
+But in this case, I would leave them in.
+
+00:08:42.140 --> 00:08:50.140
+So in summary, we've got this equation we can use to predict auto sales. The p-values are all good, except perhaps q1, and we explained why we leave that in.
+
+00:08:50.140 --> 00:08:54.140
+And in a later video, we'll explain the interpretation of these coefficients.
+
+00:08:54.140 --> 00:08:59.140
+Our next order of business in the next video is to discuss goodness of fit.
+
+00:08:59.140 --> 00:09:06.140
+You'll recall in chapter two, when we discuss linear trend lines, we used r squared and standard error to measure goodness of fit of the trend line.
+
+00:09:06.140 --> 00:09:15.140
+And with multiple linear regression, we will also use r squared and standard error to measure the goodness of fit of the multiple regression equation.

@@ -1,0 +1,331 @@
+WEBVTT
+
+00:00:03.220 --> 00:00:07.720
+In this video, I'll show you my answer to the multiple regression challenge.
+
+00:00:07.720 --> 00:00:10.740
+So we have to begin by preparing the data to run a regression.
+
+00:00:10.740 --> 00:00:15.020
+So remember the categorical variables, the quarter number one through four, we've got
+
+00:00:15.020 --> 00:00:17.260
+to put in those indicator variables.
+
+00:00:17.260 --> 00:00:21.260
+We want to use the quarter number one through 20 as an independent variable.
+
+00:00:21.260 --> 00:00:24.140
+The independent variables must be in adjacent columns.
+
+00:00:24.140 --> 00:00:29.660
+So we should probably begin by inserting right click insert three blank columns.
+
+00:00:29.660 --> 00:00:36.020
+And then I can have the Q1 dummy or indicator variable, the Q2 dummy or indicator variable,
+
+00:00:36.020 --> 00:00:39.220
+the Q3 dummy or indicator variable right there.
+
+00:00:39.220 --> 00:00:42.260
+Okay, so I can use an if statement to put these in.
+
+00:00:42.260 --> 00:00:48.380
+And then these four columns would be my X or independent variables, my X range.
+
+00:00:48.380 --> 00:00:52.860
+And this column will be my Y, this will be my dependent variable.
+
+00:00:52.860 --> 00:00:56.660
+So a little trick with if statements, I'm going to put a one through three here to make
+
+00:00:56.660 --> 00:00:59.580
+my life easier to create these dummy variables.
+
+00:00:59.580 --> 00:01:05.580
+So I'd say if statement, I would say if the quarter number one through four, which is here,
+
+00:01:05.580 --> 00:01:10.340
+and I need to dollar sign the column to copy this, I dollar sign column D, if that equals
+
+00:01:10.340 --> 00:01:14.300
+a one let's say, and there I need to dollar sign the two.
+
+00:01:14.300 --> 00:01:17.660
+So this will copy a crossing down correctly, in other words I'm saying whenever there is
+
+00:01:17.660 --> 00:01:23.460
+a one in column D, I should put a one in the Q1 column, otherwise a zero.
+
+00:01:23.460 --> 00:01:25.100
+Let's see if we did that right.
+
+00:01:25.580 --> 00:01:30.420
+Okay, so we've got the D4 dollar sign, so we copy it across, the D won't change, copy
+
+00:01:30.420 --> 00:01:32.540
+it down, the four will change.
+
+00:01:32.540 --> 00:01:37.020
+We dollar sign the two here, so we copy it down, the two won't change, but the F will
+
+00:01:37.020 --> 00:01:42.860
+change to G and H, that should enable me to easily create these categorical variables.
+
+00:01:42.860 --> 00:01:48.260
+So I copy this across, I should be able to double click the left mouse to copy it down,
+
+00:01:48.260 --> 00:01:49.820
+and you see that worked.
+
+00:01:49.820 --> 00:01:52.020
+So this is a Q2, that's right.
+
+00:01:52.020 --> 00:01:54.100
+This is a Q3, that's right.
+
+00:01:54.180 --> 00:01:59.060
+This is a Q4, because it's not a Q1, not a Q2, and not a Q3.
+
+00:01:59.060 --> 00:02:05.420
+Okay, so I prepared the data to run the regression, so now I can use data analysis tool to run
+
+00:02:05.420 --> 00:02:06.740
+the regression.
+
+00:02:06.740 --> 00:02:12.080
+So I go to regression, if you've run several regressions in an Excel session, your settings
+
+00:02:12.080 --> 00:02:16.140
+from the last regression will be saved and you'll have to overwrite them, but that did
+
+00:02:16.140 --> 00:02:17.540
+not happen here.
+
+00:02:17.540 --> 00:02:22.500
+So my Y range would be what I'm trying to predict, which is sales.
+
+00:02:22.500 --> 00:02:24.060
+I'm going to enter to go back.
+
+00:02:24.060 --> 00:02:28.220
+My X range, click the little button to shrink the dialog box.
+
+00:02:28.220 --> 00:02:35.060
+My X range will be the quarter number one through 20, and then the categorical variables.
+
+00:02:35.060 --> 00:02:40.300
+Now we'll have labels checked because I used labels in row three, the first row.
+
+00:02:40.300 --> 00:02:45.300
+Let's put this in the same worksheet, usually we did a different worksheet, but it'll be convenient
+
+00:02:45.300 --> 00:02:47.860
+for us to put it in the same worksheet.
+
+00:02:47.860 --> 00:02:52.820
+So output range is the upper left-hand corner where the output goes, let's say L8, that should
+
+00:02:52.820 --> 00:02:54.660
+be okay.
+
+00:02:54.660 --> 00:02:59.180
+And then basically, we've got the results from our regression.
+
+00:02:59.180 --> 00:03:04.020
+We can start several places, we can look at the equation, the coefficient equation, that's
+
+00:03:04.020 --> 00:03:05.120
+right here.
+
+00:03:05.120 --> 00:03:10.100
+So what equation would be used to forecast Amazon revenues?
+
+00:03:10.100 --> 00:03:17.780
+So predicted revenues in millions would be 4411, I guess that's the intercept rounding,
+
+00:03:17.780 --> 00:03:33.220
+plus 507 times the quarter number, minus 3169 Q1, minus 3865 Q2, minus 3706 Q3.
+
+00:03:33.220 --> 00:03:35.380
+Now are all these variables significant?
+
+00:03:35.380 --> 00:03:36.380
+We should check that.
+
+00:03:36.380 --> 00:03:39.860
+Well first we should check as the whole equation significant.
+
+00:03:39.860 --> 00:03:46.980
+Since F is small, it's way less than 0.1, that e to the minus 8 is like 0.7 zeros and
+
+00:03:46.980 --> 00:03:48.060
+then a 7.
+
+00:03:48.060 --> 00:03:54.260
+So our equation does have predictive value, then we should check the individual coefficients.
+
+00:03:54.260 --> 00:03:59.220
+Each independent variable has a p-value less than 0.1.
+
+00:03:59.220 --> 00:04:01.660
+So they're all significant.
+
+00:04:01.660 --> 00:04:04.140
+So leave all independent variables in the equation.
+
+00:04:04.140 --> 00:04:09.060
+If an independent variable had a p-value higher than 0.1, we'd probably throw it out
+
+00:04:09.060 --> 00:04:10.700
+and run the model again.
+
+00:04:10.700 --> 00:04:15.460
+The goal is to get all your independent variables to have p-values less than 0.1.
+
+00:04:15.460 --> 00:04:18.920
+Let's talk about goodness of fit and then we can make the forecast.
+
+00:04:18.920 --> 00:04:26.780
+So the goodness of fit measures are up here, we like R squared and we like standard error.
+
+00:04:26.780 --> 00:04:34.420
+So essentially the R squared 0.92, let's make sure everything is a bigger font here, should
+
+00:04:34.420 --> 00:04:36.660
+make that bigger but it didn't.
+
+00:04:36.660 --> 00:04:43.980
+Means our model explains 92% of the quarterly variation in Amazon revenues.
+
+00:04:43.980 --> 00:04:50.660
+Our model meaning the equation we just showed you in amazon.com revenues and the standard
+
+00:04:50.660 --> 00:05:05.580
+error is 12.29, that tells us 68% of our forecasts accurate within 1229 million, 95% of our forecasts
+
+00:05:05.580 --> 00:05:12.460
+accurate within double that, again it's not showing a bigger font there, well we'll fix
+
+00:05:12.460 --> 00:05:20.620
+that in a second, accurate within double that which is 2458 million.
+
+00:05:20.620 --> 00:05:27.180
+That explains the goodness of fit and so all that's left to do is come up with the forecast
+
+00:05:27.180 --> 00:05:29.020
+for the next four quarters.
+
+00:05:29.020 --> 00:05:34.860
+Now what I want to do here is move this stuff down here because it's sort of going to prevent
+
+00:05:34.860 --> 00:05:41.220
+me from putting the next four rows there so I can do right click cut, right click paste.
+
+00:05:41.220 --> 00:05:49.030
+So I've moved that down and I guess I should move this stuff down and now we'll try and
+
+00:05:49.030 --> 00:05:54.130
+forecast 2012, the next four quarters.
+
+00:05:54.130 --> 00:05:59.810
+So it goes quarter one, two, three, four, notice my formula is automatically copied down there
+
+00:05:59.810 --> 00:06:05.770
+and then the quarter number, these are the quarters which I don't really know amazon's
+
+00:06:05.810 --> 00:06:12.890
+revenues, I want to use the regression equation we came up with here to basically forecast the
+
+00:06:12.890 --> 00:06:15.210
+revenues for these quarters.
+
+00:06:15.210 --> 00:06:22.210
+Now how can I do that, I can simply put these coefficients that we had right here right below
+
+00:06:22.210 --> 00:06:27.730
+row 27 and use that sum of product trick that we learned about here.
+
+00:06:27.730 --> 00:06:36.540
+So I can copy these, then I can do right click, paste special transpose.
+
+00:06:36.540 --> 00:06:42.860
+And now I've got those there, control one I can make the font a little bit bigger here.
+
+00:06:42.860 --> 00:06:49.260
+Okay, so now to make the forecast what I would do for each quarter is take that coefficient
+
+00:06:49.260 --> 00:06:56.700
+or intercept, constant or intercept right there and then I would do sum of product, take the
+
+00:06:56.700 --> 00:07:02.020
+values of the independent variables and multiply them by the coefficients making sure they're
+
+00:07:02.020 --> 00:07:03.380
+in the right order.
+
+00:07:03.380 --> 00:07:09.380
+So the quarter number is matching up with the quarter number coming first and then the seasonal
+
+00:07:09.380 --> 00:07:14.740
+variables are basically coming next so that'll work and then we have to interpret our regression
+
+00:07:14.740 --> 00:07:18.780
+coefficients which we haven't done yet.
+
+00:07:18.780 --> 00:07:24.380
+We need the dollar sign, row 28 so we'll use the F4 trick which we've used countless times
+
+00:07:24.380 --> 00:07:27.420
+in the class.
+
+00:07:27.420 --> 00:07:32.700
+And there is our prediction for the first quarter of 2012, dragging this formula down gives me
+
+00:07:32.700 --> 00:07:41.110
+the forecast for all four quarters of 2012 and again we'll change that font size.
+
+00:07:41.110 --> 00:07:47.270
+And so we've got forecast for the four quarters of 2012, note is expected, the fourth quarter
+
+00:07:47.270 --> 00:07:53.990
+of 2012 has our highest forecast, let's interpret the coefficients and then we're done with the
+
+00:07:53.990 --> 00:07:55.670
+challenge.
+
+00:07:55.670 --> 00:08:02.950
+The quarter number coefficient is the trend so basically the upward trend in Amazon revenues
+
+00:08:02.950 --> 00:08:08.430
+is 507 million per quarter after adjusting for seasonality.
+
+00:08:08.430 --> 00:08:13.710
+Now recall we left out the fourth quarter so all the categorical variable coefficients
+
+00:08:13.710 --> 00:08:18.550
+are negative, that makes sense because Q4 as we've been discussing throughout our course
+
+00:08:18.550 --> 00:08:20.830
+is the best quarter for Amazon.
+
+00:08:20.830 --> 00:08:24.830
+So basically all these coefficients are interpreted relative to Q4.
+
+00:08:24.830 --> 00:08:34.670
+So Q1 for Amazon is about 3.168 billion, that's a lot of money.
+
+00:08:34.670 --> 00:08:54.610
+Worse than Q4, Q2 is 3.865 billion, worse than Q4, Q3 is 3.705 billion, worse than Q4.
+
+00:08:54.610 --> 00:08:59.810
+So essentially you see all three quarters for Amazon other than Q4 are sort of equally
+
+00:08:59.810 --> 00:09:02.930
+bad relative to Q4.
+
+00:09:02.930 --> 00:09:08.250
+But that concludes our challenge here and so I hope this solution has really brought together
+
+00:09:08.250 --> 00:09:12.570
+for you all these important concepts we've learned concerning multiple regression.

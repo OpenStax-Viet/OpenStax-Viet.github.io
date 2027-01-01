@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.540
+In this video, we'll show you how to create an exponential trend curve and make forecasts
+
+00:00:04.540 --> 00:00:06.420
+based on the trend curve.
+
+00:00:06.420 --> 00:00:10.380
+If you want to follow along with me, you should open up the file Expo Star, which is
+
+00:00:10.380 --> 00:00:13.260
+in the Chapter 4 Video 2 folder.
+
+00:00:13.260 --> 00:00:16.820
+Okay, so let's review the data we had for Cisco Systems.
+
+00:00:16.820 --> 00:00:22.900
+We had revenues 1990 through 1999 and millions of dollars, and we realized a linear trend
+
+00:00:22.900 --> 00:00:26.260
+line would not do well because the curve got steeper.
+
+00:00:26.260 --> 00:00:28.140
+So we want to fit an exponential trend line.
+
+00:00:28.300 --> 00:00:34.220
+So you probably think just graph 1990 through 1999 and the x-axis and sales on the y-axis.
+
+00:00:34.220 --> 00:00:36.660
+Well, that won't work, I'll explain to you why.
+
+00:00:36.660 --> 00:00:41.660
+If x is 1990 and you put it in the exponential growth equation you see here, then you'd
+
+00:00:41.660 --> 00:00:46.020
+have something like 2.7, let's round to 3, to the 1990 power.
+
+00:00:46.020 --> 00:00:48.580
+That's too big a number for Excel to deal with.
+
+00:00:48.580 --> 00:00:52.820
+So if you want to fit an exponential trend curve, you should relabel your data point
+
+00:00:52.820 --> 00:00:56.340
+starting at 1, so they go 1, 2, 3, et cetera.
+
+00:00:56.340 --> 00:01:01.740
+So we're going to insert a blank column here.
+
+00:01:01.740 --> 00:01:07.900
+I guess I could call this the year number, and we'll go 1, 2, like this.
+
+00:01:07.900 --> 00:01:09.540
+You really have to do this.
+
+00:01:09.540 --> 00:01:11.980
+It's annoying, but it's something you need to do.
+
+00:01:11.980 --> 00:01:14.820
+Year number 1 corresponds to 1990.
+
+00:01:14.820 --> 00:01:18.060
+Year number 2 corresponds to 1991, et cetera.
+
+00:01:18.060 --> 00:01:22.740
+So now let's graph the data, just like we did before, but we'll have 1 through 10 on
+
+00:01:22.740 --> 00:01:26.460
+the x-axis instead of 1990 through 1999.
+
+00:01:26.540 --> 00:01:30.460
+So we go to scatter plot, let's just do the markers.
+
+00:01:30.460 --> 00:01:31.780
+So we've got 1 through whatever.
+
+00:01:31.780 --> 00:01:37.100
+We want to fit an exponential trend line here, or trend curve, whatever you want to call it.
+
+00:01:37.100 --> 00:01:38.100
+Okay.
+
+00:01:38.100 --> 00:01:44.780
+So now we right click, add trend line, and for the first time we do exponential, and we can
+
+00:01:44.780 --> 00:01:48.780
+do the equation in R squared.
+
+00:01:48.780 --> 00:01:54.220
+Our equation is very small, so we'd like to move it and resize it.
+
+00:01:54.220 --> 00:02:00.900
+So first we're going to move it, then we're going to select it, control 1, and then we're
+
+00:02:00.900 --> 00:02:06.150
+going to resize it, and we'll move the heading over.
+
+00:02:06.150 --> 00:02:07.150
+Okay.
+
+00:02:07.150 --> 00:02:13.390
+So what this says is A is 58.553, B is 0.5694.
+
+00:02:13.390 --> 00:02:18.990
+So we'll show you in a minute how we can create forecasts based on this equation, because you
+
+00:02:18.990 --> 00:02:22.510
+need to know how to do e to a power of an excel, and some of you may not know how to
+
+00:02:22.510 --> 00:02:23.510
+do that.
+
+00:02:23.510 --> 00:02:24.510
+Okay.
+
+00:02:24.510 --> 00:02:28.430
+The R squared value is fairly good, although it's difficult to interpret the R squared when
+
+00:02:28.430 --> 00:02:30.670
+you're fitting a nonlinear trend line.
+
+00:02:30.670 --> 00:02:34.470
+We won't really get into the details of interpreting that R squared, because that's pretty advanced
+
+00:02:34.470 --> 00:02:35.510
+and difficult.
+
+00:02:35.510 --> 00:02:39.950
+But if you simply look at the dotted line, you can see it does a really good job of fitting
+
+00:02:39.950 --> 00:02:44.590
+the points, except the last point is way below the curve, and we'll have more discussion
+
+00:02:44.590 --> 00:02:46.630
+of that in a couple of minutes.
+
+00:02:46.630 --> 00:02:50.670
+But let's create the forecast or predictions based on this curve.
+
+00:02:50.830 --> 00:02:51.830
+Okay.
+
+00:02:51.830 --> 00:02:59.310
+So we take 58.553 times exp is how you raise e to a power if you didn't know that.
+
+00:02:59.310 --> 00:03:06.750
+So we take the power 0.5694 times the year number, remember it's a one, not a 1990 when
+
+00:03:06.750 --> 00:03:13.150
+we run this exponential growth, copy those predictions down, and those are predictions
+
+00:03:13.150 --> 00:03:14.150
+for each year.
+
+00:03:14.150 --> 00:03:19.310
+And you can see, again, there's a really good fit to the revenues here until year 10.
+
+00:03:19.350 --> 00:03:26.390
+And what you'll find is with new high tech companies like Cisco was, exponential growth
+
+00:03:26.390 --> 00:03:30.720
+often fits the data well early on.
+
+00:03:30.720 --> 00:03:35.600
+But you have to be aware of extrapolating forward because a lot of times the sales will
+
+00:03:35.600 --> 00:03:39.960
+flatten out after a while and you'll see an S curve, and fitting S curves is beyond the
+
+00:03:39.960 --> 00:03:41.600
+scope of this course.
+
+00:03:41.600 --> 00:03:45.480
+But if you look at the last year in 1999, and if you remember there was a tech recession
+
+00:03:45.480 --> 00:03:52.160
+that started in 2000, NASDAQ was at 5,000 in early 2000 or 1999, then it dropped severely
+
+00:03:52.160 --> 00:03:53.160
+to 2,500.
+
+00:03:53.160 --> 00:03:57.480
+I hope you didn't buy NASDAQ at 5,000 then, still not back there.
+
+00:03:57.480 --> 00:04:01.320
+But basically the actual sales in 1999 were 12 billion.
+
+00:04:01.320 --> 00:04:04.200
+The prediction was 17.4 billion.
+
+00:04:04.200 --> 00:04:10.280
+So in 1999, Cisco fell well short of the predicted revenues from the exponential curve.
+
+00:04:10.280 --> 00:04:14.520
+And once you fall short of an exponential curve prediction, you usually don't make it back in
+
+00:04:14.520 --> 00:04:17.360
+catch up because that means growth is slowing.
+
+00:04:17.360 --> 00:04:24.280
+I don't think it's coincidental that in 2000 revenues for Cisco were way below the prediction
+
+00:04:24.280 --> 00:04:26.240
+from this curve.
+
+00:04:26.240 --> 00:04:30.920
+That's when Cisco in the internet industry was hitting a threshold of growth that basically
+
+00:04:30.920 --> 00:04:31.920
+growth was slowing down.
+
+00:04:31.920 --> 00:04:34.520
+And this happens to virtually every high tech company.
+
+00:04:34.520 --> 00:04:40.240
+A matter of fact, if you in 1999 use this equation to extrapolate forward to what Cisco would
+
+00:04:40.240 --> 00:04:45.600
+look like in 2005, that's your 16 because it's six years after year 10.
+
+00:04:45.600 --> 00:04:50.360
+You could just copy this formula down and you can see, sell automatically copied it.
+
+00:04:50.360 --> 00:05:01.690
+The exponential growth forecast as of 1999 per Cisco in 2005 was 530 billion.
+
+00:05:01.690 --> 00:05:03.730
+That's what this number is.
+
+00:05:03.730 --> 00:05:04.730
+Guess what?
+
+00:05:04.730 --> 00:05:10.530
+We're in 2014 as I taped this video, we're in July 2014 and no company in the world has
+
+00:05:10.530 --> 00:05:13.450
+530 billion dollars in revenue.
+
+00:05:13.450 --> 00:05:15.690
+It's really hard to keep growing fast.
+
+00:05:15.690 --> 00:05:20.090
+We'll have more to say about that in the next video when we show you how to use exponential
+
+00:05:20.090 --> 00:05:25.210
+trend curves to estimate a company's average annual growth rate in revenue, which is often
+
+00:05:25.210 --> 00:05:30.730
+known as a kegger, CAGR, which you may have seen in your MBA or undergrad business program.

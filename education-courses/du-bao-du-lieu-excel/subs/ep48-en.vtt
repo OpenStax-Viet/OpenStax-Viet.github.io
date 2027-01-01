@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:04.580
+In this video, we'll discuss how you can determine how well your multiple regression
+
+00:00:04.580 --> 00:00:09.460
+equation fits the data and also how you can determine if there are any outliers among
+
+00:00:09.460 --> 00:00:11.260
+your data points.
+
+00:00:11.260 --> 00:00:16.980
+So the key part of the output that we're going to look at, and it's the file fit start in
+
+00:00:16.980 --> 00:00:22.980
+chapter 6, video 5 folder if you're interested, the key part of the video that we're going
+
+00:00:22.980 --> 00:00:25.820
+to be looking at is right up here.
+
+00:00:25.820 --> 00:00:28.300
+This contains the goodness of fit measures.
+
+00:00:28.300 --> 00:00:32.660
+So the two we're going to focus on, to be honest, are just the R squared and the standard
+
+00:00:32.660 --> 00:00:33.660
+error.
+
+00:00:33.660 --> 00:00:38.340
+We're not going to worry about the other parts of the regression statistics in the upper left
+
+00:00:38.340 --> 00:00:39.580
+hand corner here.
+
+00:00:39.580 --> 00:00:44.580
+Okay, so let's start with R squared, which is from here to you from chapter 2.
+
+00:00:44.580 --> 00:00:48.980
+Remember R squared and chapter 2 for a trend line meant what percentage of variation and
+
+00:00:48.980 --> 00:00:52.660
+let's say home runs per year was explained by year.
+
+00:00:52.660 --> 00:00:55.420
+R squared here has a similar interpretation.
+
+00:00:55.500 --> 00:01:01.180
+R squared is the percentage of variation in the dependent variable, let's say, one of
+
+00:01:01.180 --> 00:01:08.900
+sales, explained by all our independent variables together, explained by, let's call it the
+
+00:01:08.900 --> 00:01:15.260
+MRE multiple regression equation involving all independent variables.
+
+00:01:15.260 --> 00:01:23.260
+And that R squared is 0.78, so what we know is our equation, let's call MRE R equation,
+
+00:01:23.260 --> 00:01:29.660
+explains 78% of the variation in auto sales.
+
+00:01:29.660 --> 00:01:34.100
+And 22% is not explained.
+
+00:01:34.100 --> 00:01:37.500
+And we should probably look for independent variables that would explain that remaining
+
+00:01:37.500 --> 00:01:41.700
+22%, and we don't have time for that, but that's always an issue.
+
+00:01:41.700 --> 00:01:46.180
+You would like to explain as much of the variation your dependent variables possible and have
+
+00:01:46.180 --> 00:01:50.060
+all your independent variables have low P values less than 0.1.
+
+00:01:50.060 --> 00:01:53.580
+That's sort of the dream that you have when you set up a regression equation.
+
+00:01:53.580 --> 00:01:56.620
+So 22% of variation is not explained.
+
+00:01:56.620 --> 00:02:01.020
+But to be honest, like we mentioned with the trend line, I'm more interested in the standard
+
+00:02:01.020 --> 00:02:06.000
+error than I am in the R squared, because the standard error really tells you how accurate
+
+00:02:06.000 --> 00:02:11.100
+your predictions are and whether they're useful enough to use in real life.
+
+00:02:11.100 --> 00:02:16.300
+Okay, so the standard error is 190,000, okay, because that's in thousands.
+
+00:02:16.300 --> 00:02:22.500
+So essentially that tells us like it did in chapter two, 68% of our forecast approximately
+
+00:02:22.500 --> 00:02:27.980
+are accurate within one standard error, which is 190,000.
+
+00:02:27.980 --> 00:02:34.060
+And if you double that approximately 95% of our forecast are accurate within double that
+
+00:02:34.060 --> 00:02:39.140
+standard error, and we double that to get 381,000.
+
+00:02:39.140 --> 00:02:41.220
+Now the question is that good?
+
+00:02:41.220 --> 00:02:44.260
+Well, here let's look at a hypothetical example.
+
+00:02:44.260 --> 00:02:48.460
+Suppose you had a model predict how much money the government was spending, and you could
+
+00:02:48.460 --> 00:02:54.220
+be 95% sure you're accurate within 381,000 in predicting how much money the government
+
+00:02:54.220 --> 00:02:56.020
+spends, let's say per day.
+
+00:02:56.020 --> 00:03:00.340
+That would be really good because the government spends billions of dollars per day.
+
+00:03:00.340 --> 00:03:04.700
+Now suppose I had an equation to predict how much money my daughter charges on her charge
+
+00:03:04.700 --> 00:03:06.300
+cards every day.
+
+00:03:06.300 --> 00:03:12.180
+If I was 95% sure I was accurate within 381,000, that would be really useless.
+
+00:03:12.180 --> 00:03:16.580
+So you have to really interpret the standard error relative to what you're predicting.
+
+00:03:16.580 --> 00:03:20.820
+So we need to go back to the original data, which is right here, in the data tab.
+
+00:03:20.820 --> 00:03:25.900
+In other words, if we're going to be accurate within 381,000 most of the time, whether that's
+
+00:03:25.900 --> 00:03:29.820
+good depends on the magnitude of what we're trying to forecast.
+
+00:03:29.820 --> 00:03:34.460
+So if you go back to data and you average the sales column, which is what we're trying
+
+00:03:34.460 --> 00:03:38.220
+to forecast, you get something over 2 million.
+
+00:03:38.220 --> 00:03:41.140
+I averaged that column, I got 2.4 million.
+
+00:03:41.140 --> 00:03:45.180
+Okay, so now you can decide whether these forecasts are good enough.
+
+00:03:45.180 --> 00:03:51.820
+So 95% in time, when we're forecasting auto sales, we can be accurate within 381,000.
+
+00:03:51.820 --> 00:03:58.460
+And since the average is about 2.4 million, that's 95% in time we can be within about 14%
+
+00:03:58.460 --> 00:03:59.460
+of the average.
+
+00:03:59.460 --> 00:04:01.300
+Is that good enough for your business?
+
+00:04:01.300 --> 00:04:02.980
+You have to decide.
+
+00:04:02.980 --> 00:04:07.740
+But the standard error gives you the information you need to decide of a multiple regression
+
+00:04:07.740 --> 00:04:09.820
+is really going to be useful.
+
+00:04:09.820 --> 00:04:11.220
+Now how about outliers?
+
+00:04:11.220 --> 00:04:13.700
+So remember how we defined outliers?
+
+00:04:13.700 --> 00:04:18.380
+Any prediction that's off by more than double the standard error is going to be an outlier.
+
+00:04:18.380 --> 00:04:21.780
+So we double that standard error and get 381,000.
+
+00:04:21.780 --> 00:04:24.940
+Remember we checked the residuals box, so what does that give you?
+
+00:04:24.940 --> 00:04:27.980
+It gives you the information starting in row 27.
+
+00:04:27.980 --> 00:04:34.180
+For every observation we have 31, we're given the predicted sales and the residuals are
+
+00:04:34.180 --> 00:04:35.180
+the error.
+
+00:04:35.180 --> 00:04:36.380
+Actual minus predicted.
+
+00:04:36.380 --> 00:04:41.140
+So if we're off by more than double that, 381,000, we have an outlier.
+
+00:04:41.140 --> 00:04:47.340
+If you go down the residuals or errors in column C, you will see that none of them exceed
+
+00:04:47.340 --> 00:04:52.140
+381,000 in absolute value, so there are no outliers here.
+
+00:04:52.140 --> 00:04:54.620
+Not that that's good or bad, it's just a fact.
+
+00:04:54.620 --> 00:04:58.860
+If there are outliers, you should examine them because if there's a pattern to your outliers,
+
+00:04:58.860 --> 00:05:01.780
+then you can incorporate that as an independent variable.
+
+00:05:01.780 --> 00:05:06.140
+For example, I was trying to predict daily customer count at our local bank in Bloomington,
+
+00:05:06.140 --> 00:05:11.100
+Indiana, and I found out there were many outliers for the first three days of the month.
+
+00:05:11.100 --> 00:05:14.740
+We were under predicting customer count the first three days of the month.
+
+00:05:14.740 --> 00:05:19.780
+This was before the days of direct deposit, so it's clear that people were depositing checks
+
+00:05:19.780 --> 00:05:23.860
+that received at the beginning of the month into their accounts, and that made the bank
+
+00:05:23.860 --> 00:05:25.100
+very busy.
+
+00:05:25.100 --> 00:05:29.660
+We incorporated independent variables for the beginning of the month, and we got a much better
+
+00:05:29.660 --> 00:05:32.220
+R squared and a much lower standard error.
+
+00:05:32.220 --> 00:05:36.260
+So always look and see if there's something in common with your outliers, and if there
+
+00:05:36.260 --> 00:05:40.700
+is, you should incorporate that as an independent variable into your equation.
+
+00:05:40.700 --> 00:05:45.460
+In the next video, we're going to discuss how we can make forecasts using a multiple
+
+00:05:45.460 --> 00:05:46.460
+regression equation.
+
+00:05:46.460 --> 00:05:50.900
+We'll show you exactly how to use Excel formulas to create the forecasts.
